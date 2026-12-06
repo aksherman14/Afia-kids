@@ -78,7 +78,7 @@ VIEWS.story=(app,{id})=>{
  const draw=()=>{const txt=s[lv];
   app.innerHTML=`<article><p class="small muted" style="margin:0">${esc(s.era)} · ${esc(s.place)}</p><h1>${esc(s.name)}</h1><p class="muted">${esc(s.years)}</p>
   ${lvs.length>1?`<div class="seg" style="margin-bottom:12px">${lvs.map(l=>`<button data-l="${l}" class="${l===lv?'on':''}">${SLV[l].n}</button>`).join('')}</div>`:''}
-  <div class="row" style="margin-bottom:14px"><span class="tag lv">${words(txt)} words · about ${Math.max(1,Math.round(words(txt)/SLV[lv].wpm))} min</span><span class="tag">${SLV[lv].a}</span>${sayBtn(txt,'en','Read it to me')}<button class="btn sm" id="fm" aria-label="smaller text">A−</button><button class="btn sm" id="fp" aria-label="larger text">A+</button></div>
+  <div class="row" style="margin-bottom:14px"><span class="tag lv">${words(txt)} words · about ${Math.max(1,Math.round(words(txt)/SLV[lv].wpm))} min</span><span class="tag">${SLV[lv].a}</span><button class="btn sm" id="fm" aria-label="smaller text">A−</button><button class="btn sm" id="fp" aria-label="larger text">A+</button></div>
   <div class="story card" style="--fs:${ui.fs}px">${txt.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div>
   <div class="note" style="margin-top:16px"><b>Talk about it:</b> ${esc(s.talk[lv])}</div>
   <div class="row" style="margin-top:16px"><button class="btn pri" id="fin">I finished reading</button></div></article>`;

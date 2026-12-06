@@ -44,7 +44,7 @@ function practice(ctx,make,{inputType='num'}={}){
  let wrong=[];const ansText=()=>q.opts?plain(q.opts[q.right]):String(q.ans);
  const done=()=>logQ(ctx.p,{act:ctx.id,q:(q.about?q.about+' — ':'')+plain(q.q),given:wrong.length?wrong.join(' · ')+' → '+ansText():ansText(),correct:ansText(),ok:true,first:tries===0,tries:tries+1});
  function next(){tries=0;wrong=[];q=make();draw()}
- function draw(){ctx.el.innerHTML=`<p class="prompt">${esc(q.q)}</p>${q.html||''}
+ function draw(){ctx.el.innerHTML=`<p class="prompt">${esc(q.q)}</p>${q.say?'':qSay(q.q)}${q.html||''}
   ${q.opts?`<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${q.optCls||''}" data-i="${i}">${o}</button>`).join('')}</div>`:`<form id="af" class="row"><input class="ansin" id="ai" ${q.frac||q.text?'type="text"':'type="text" inputmode="decimal"'} autocomplete="off" aria-label="Your answer" placeholder="${q.frac?'e.g. 7/12':'?'}"><button class="btn pri">Check</button></form>`}
   ${q.say?`<div style="margin-top:10px">${sayBtn(q.say,q.sayLang||'en')}</div>`:''}<div class="fb" id="fb"></div>`;
   const fail=()=>{tries++;const fb=$('#fb');fb.className='fb bad';fb.textContent=tries>=2&&q.hint?'Try again. Hint: '+q.hint:'Not yet — try again.'};
@@ -61,9 +61,10 @@ ACT.wordhunt={kind:'lesson',title:'Word Hunt',subj:'Language',langs:'EN · UZ ·
 ACT.readpractice={kind:'lesson',title:'Reading Practice',subj:'Reading',desc:'Read a short passage and answer questions about it.',run(ctx){
  const bank=READING[ctx.L];let pi=rnd(0,bank.length-1),qi=0;
  practice(ctx,()=>{const P=bank[pi];if(qi>=P.qs.length){qi=0;pi=(pi+1)%bank.length}const Pp=bank[pi],Q=Pp.qs[qi++];const opts=shuffle(Q.a);
-  return{q:Q.q,about:Pp.t,html:`<div class="card" style="margin-bottom:14px;box-shadow:none"><h3>${esc(Pp.t)}</h3><p style="font-size:18px;line-height:1.7;margin:0">${esc(Pp.p)}</p><div style="margin-top:10px">${sayBtn(Pp.p,'en','Listen to the passage')}</div></div>`,opts:opts.map(esc),right:opts.indexOf(Q.a[0]),skill:qi===3?'inference':'comprehension'}})}};
+  return{q:Q.q,about:Pp.t,html:`<div class="card" style="margin-bottom:14px;box-shadow:none"><h3>${esc(Pp.t)}</h3><p style="font-size:18px;line-height:1.7;margin:0">${esc(Pp.p)}</p></div>`,opts:opts.map(esc),right:opts.indexOf(Q.a[0]),skill:qi===3?'inference':'comprehension'}})}};
 
 // ---- School quizzes: first answer scored, review and practice afterwards ----
+const qSay=t=>/^[\x20-\x7E’‘“”—–…×÷]+$/.test(t)?`<div style="margin:-4px 0 10px">${sayBtn(t,'en','Read the question')}</div>`:'';
 function quiz(ctx,build,title){
  const key=ctx.runKey;let st=RUNS[key];
  if(!st){st=RUNS[key]={qs:build(),i:0,ans:[],done:false,practice:null}}
@@ -72,7 +73,7 @@ function quiz(ctx,build,title){
   if(st.i>=st.qs.length)return results();
   const q=st.qs[st.i],a=st.ans[st.i];
   ctx.el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="pill">Question ${st.i+1} of ${st.qs.length}</span><span class="small muted">${st.ans.filter(x=>x&&x.ok).length} correct so far</span></div>
-  ${q.pre||''}<p class="prompt">${esc(q.q)}</p><div class="opts">${q.o.map((o,i)=>`<button class="opt ${a?i===q.r?'ok':i===a.pick?'bad':'':''}" data-i="${i}" ${a?'disabled':''}>${esc(o)}</button>`).join('')}</div>
+  ${q.pre||''}<p class="prompt">${esc(q.q)}</p>${qSay(q.q)}<div class="opts">${q.o.map((o,i)=>`<button class="opt ${a?i===q.r?'ok':i===a.pick?'bad':'':''}" data-i="${i}" ${a?'disabled':''}>${esc(o)}</button>`).join('')}</div>
   ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?'Correct! +1 star':'The answer is: '+esc(q.o[q.r])}</div>${q.ex?`<p class="hint">${esc(q.ex)}</p>`:''}<button class="btn pri" id="nx">${st.i+1<st.qs.length?'Next question':'See results'}</button>`:''}`;
   if(!a)$$('.opt',ctx.el).forEach(b=>b.onclick=()=>{const pk=+b.dataset.i,ok=pk===q.r;st.ans[st.i]={pick:pk,ok};logQ(ctx.p,{act:ctx.id,q:q.q,given:q.o[pk],correct:q.o[q.r],ok,first:true,quiz:true});logTask(ctx.p,ctx.id,{first:ok,graded:true,star:ok,skill:q.skill});draw()});
   else $('#nx').onclick=()=>{st.i++;draw()};
@@ -95,7 +96,7 @@ function mathChoices(q){const a=q.ans;const n=typeof a==='number'?a:null;let o;
  o=shuffle(o.map(String));return{q:q.q,o,r:o.indexOf(String(a)),ex:q.hint||'',skill:q.skill}}
 ACT.quizmath={kind:'quiz',title:'Math Quiz',subj:'Math',desc:'Eight questions from your grade. First answers count.',run(ctx){quiz(ctx,()=>Array.from({length:8},()=>mathChoices(genMath(ctx.grade,Math.max(ctx.lvl,ctx.p.prog.mathpractice?.lvl||1)))))}};
 ACT.quizscience={kind:'quiz',title:'Science Quiz',subj:'Science',desc:'Questions matched to your grade band.',run(ctx){quiz(ctx,()=>fromBank(SCIENCE[ctx.L],'science'))}};
-ACT.quizreading={kind:'quiz',title:'Reading Quiz',subj:'Reading',desc:'Read the passage, then answer — no going back!',run(ctx){quiz(ctx,()=>{const P=pick(READING[ctx.L]);const pre=`<details class="card" style="box-shadow:none;margin:10px 0" open><summary style="font-weight:800;cursor:pointer">${esc(P.t)}</summary><p style="font-size:18px;line-height:1.7">${esc(P.p)}</p>${sayBtn(P.p,'en','Listen')}</details>`;return P.qs.map((x,i)=>{const o=shuffle(x.a);return{q:x.q,o,r:o.indexOf(x.a[0]),pre,skill:i===2?'inference':'comprehension'}})})}};
+ACT.quizreading={kind:'quiz',title:'Reading Quiz',subj:'Reading',desc:'Read the passage, then answer — no going back!',run(ctx){quiz(ctx,()=>{const P=pick(READING[ctx.L]);const pre=`<details class="card" style="box-shadow:none;margin:10px 0" open><summary style="font-weight:800;cursor:pointer">${esc(P.t)}</summary><p style="font-size:18px;line-height:1.7">${esc(P.p)}</p></details>`;return P.qs.map((x,i)=>{const o=shuffle(x.a);return{q:x.q,o,r:o.indexOf(x.a[0]),pre,skill:i===2?'inference':'comprehension'}})})}};
 ACT.quizlang={kind:'quiz',title:'World Languages Quiz',subj:'World languages',langs:'EN · UZ · RU · AR',desc:'How do you say it in Uzbek, Russian, Arabic or English?',run(ctx){
  const others=Object.keys(LANGS).filter(l=>l!==ctx.lang);
  quiz(ctx,()=>shuffle(VOCAB).slice(0,8).map(v=>{const tl=pick(others);const o=shuffle(shuffle(VOCAB).filter(x=>x!==v).slice(0,3).concat([v]));return{q:`How do you say “${v[ctx.lang]}” ${v.p} in ${LANGS[tl]}?`,o:o.map(x=>x[tl]),r:o.indexOf(v),ex:`${v.en} = ${v.uz} (Oʻzbekcha) = ${v.ru} (Русский) = ${v.ar} (العربية)`,skill:'translation'}}))}};

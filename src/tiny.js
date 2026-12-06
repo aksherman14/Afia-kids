@@ -91,7 +91,7 @@ const SPORTS=[
 VIEWS.sports=app=>{const ui=SES.ui.sp=SES.ui.sp||{};
  if(ui.open){const s=SPORTS.find(x=>x.id===ui.open);if(s){app.innerHTML=`<button class="btn sm" id="sb" style="margin-bottom:10px">← All sports</button><article class="card" style="max-width:640px"><div style="font-size:72px;line-height:1">${s.ic}</div><h1>${esc(s.n)}</h1>
   <h3>What is it?</h3><p>${esc(s.what)}</p><h3>What is it good for?</h3><p>${esc(s.good)}</p><h3>When can children start?</h3><p>${esc(s.age)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}
-  <div class="row" style="margin-top:12px">${sayBtn(`${s.n}. ${s.what} ${s.good} ${s.age}`,'en','Read it to me')}</div><p class="small muted" style="margin-top:12px">Ages are typical starting points. A coach or doctor can advise what suits your child.</p></article>`;
+  <p class="small muted" style="margin-top:12px">Ages are typical starting points. A coach or doctor can advise what suits your child.</p></article>`;
   $('#sb').onclick=()=>{ui.open=null;VIEWS.sports(app)};return}}
  app.innerHTML=`<p class="muted" style="max-width:640px">What each sport and exercise is, what it’s good for, and when children usually start.</p><div class="grid">${SPORTS.map(s=>`<button class="act" data-sp="${s.id}" style="min-height:140px"><span style="font-size:44px;line-height:1">${s.ic}</span><b>${esc(s.n)}</b><small>${esc(s.good.split('.')[0])}.</small></button>`).join('')}</div>`;
  $$('[data-sp]',app).forEach(b=>b.onclick=()=>{ui.open=b.dataset.sp;VIEWS.sports(app);scrollTo(0,0)})};

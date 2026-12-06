@@ -88,7 +88,9 @@ try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 let TTSP=null;const getTTS=()=>TTSP||(TTSP=(async()=>{try{return window.claude&&claude.use?await claude.use('tts'):null}catch(e){return null}})());
 let SPEAKING=null;// {btn}
 function setBtn(b,on){if(!b)return;b.classList.toggle('on',on);const l=b.querySelector('.lbl');if(l){if(!b.dataset.l0)b.dataset.l0=l.textContent;l.textContent=on?'Stop':b.dataset.l0}}
-function stopSpeak(){const t=TTSP&&window.__tts;try{t&&t.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(SPEAKING)setBtn(SPEAKING.btn,false);SPEAKING=null}
+function clipId(l,t){t=l+'|'+String(t).trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')+t.length.toString(16)}
+let CLIP=null;
+function stopSpeak(){if(CLIP){try{CLIP.pause()}catch(e){}CLIP=null}const t=TTSP&&window.__tts;try{t&&t.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(SPEAKING)setBtn(SPEAKING.btn,false);SPEAKING=null}
 const chunks=text=>{const out=[];text.split(/\n\n+/).forEach(par=>{let s=par.trim();while(s.length>1800){let k=s.lastIndexOf('. ',1800);if(k<200)k=1800;out.push(s.slice(0,k+1));s=s.slice(k+1).trim()}if(s)out.push(s)});return out};
 const BEST=/natural|neural|premium|enhanced|siri|google|samantha|ava|allison|zoe|evan|nicky|milena|yuri|maged|laila/i;
 function deviceSay(text,lang,btn){
@@ -102,6 +104,7 @@ async function say(text,lang='en',btn=null){
  const p=P();if(p&&p.muted)return;
  if(SPEAKING&&SPEAKING.btn===btn&&btn){stopSpeak();return}
  stopSpeak();SPEAKING={btn};setBtn(btn,true);
+ const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=new Audio('audio/'+id+'.mp3');CLIP=a;a.onended=()=>{if(CLIP===a){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};try{await a.play();return}catch(e){CLIP=null}}
  const t=await Promise.race([getTTS(),new Promise(r=>setTimeout(()=>r(null),1200))]);
  if(SPEAKING&&SPEAKING.btn!==btn)return;
  if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(SPEAKING&&SPEAKING.btn===btn)stopSpeak();return}catch(e){if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}

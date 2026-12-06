@@ -1,0 +1,2348 @@
+[
+{
+"lang": "en",
+"text": "apple",
+"kind": "word",
+"id": "81118cd68"
+},
+{
+"lang": "uz",
+"text": "olma",
+"kind": "word",
+"id": "dcf384fb7"
+},
+{
+"lang": "ru",
+"text": "яблоко",
+"kind": "word",
+"id": "4cd2fbc19"
+},
+{
+"lang": "ar",
+"text": "تفاحة",
+"kind": "word",
+"id": "89b44a268"
+},
+{
+"lang": "en",
+"text": "cat",
+"kind": "word",
+"id": "81727f066"
+},
+{
+"lang": "uz",
+"text": "mushuk",
+"kind": "word",
+"id": "e3f3d36f9"
+},
+{
+"lang": "ru",
+"text": "кот",
+"kind": "word",
+"id": "6c9ef91a6"
+},
+{
+"lang": "ar",
+"text": "قطة",
+"kind": "word",
+"id": "c24bb5a46"
+},
+{
+"lang": "en",
+"text": "dog",
+"kind": "word",
+"id": "91b134a06"
+},
+{
+"lang": "uz",
+"text": "it",
+"kind": "word",
+"id": "5ad85b6b5"
+},
+{
+"lang": "ru",
+"text": "собака",
+"kind": "word",
+"id": "2a204dd89"
+},
+{
+"lang": "ar",
+"text": "كلب",
+"kind": "word",
+"id": "a6c4e2f76"
+},
+{
+"lang": "en",
+"text": "house",
+"kind": "word",
+"id": "9e7666128"
+},
+{
+"lang": "uz",
+"text": "uy",
+"kind": "word",
+"id": "4de2d4505"
+},
+{
+"lang": "ru",
+"text": "дом",
+"kind": "word",
+"id": "120612f26"
+},
+{
+"lang": "ar",
+"text": "بيت",
+"kind": "word",
+"id": "9781ee326"
+},
+{
+"lang": "en",
+"text": "sun",
+"kind": "word",
+"id": "474c42e46"
+},
+{
+"lang": "uz",
+"text": "quyosh",
+"kind": "word",
+"id": "779cf80f9"
+},
+{
+"lang": "ru",
+"text": "солнце",
+"kind": "word",
+"id": "d2df3a5a9"
+},
+{
+"lang": "ar",
+"text": "شمس",
+"kind": "word",
+"id": "1ea7bb126"
+},
+{
+"lang": "en",
+"text": "book",
+"kind": "word",
+"id": "69cfe2277"
+},
+{
+"lang": "uz",
+"text": "kitob",
+"kind": "word",
+"id": "f33b23078"
+},
+{
+"lang": "ru",
+"text": "книга",
+"kind": "word",
+"id": "53764df48"
+},
+{
+"lang": "ar",
+"text": "كتاب",
+"kind": "word",
+"id": "305388a47"
+},
+{
+"lang": "en",
+"text": "fish",
+"kind": "word",
+"id": "46f478047"
+},
+{
+"lang": "uz",
+"text": "baliq",
+"kind": "word",
+"id": "26d913eb8"
+},
+{
+"lang": "ru",
+"text": "рыба",
+"kind": "word",
+"id": "f0b869947"
+},
+{
+"lang": "ar",
+"text": "سمكة",
+"kind": "word",
+"id": "8d827f6e7"
+},
+{
+"lang": "en",
+"text": "bird",
+"kind": "word",
+"id": "e30831ed7"
+},
+{
+"lang": "uz",
+"text": "qush",
+"kind": "word",
+"id": "a9337a137"
+},
+{
+"lang": "ru",
+"text": "птица",
+"kind": "word",
+"id": "fc3fe49d8"
+},
+{
+"lang": "ar",
+"text": "طائر",
+"kind": "word",
+"id": "f8db14e17"
+},
+{
+"lang": "en",
+"text": "tea",
+"kind": "word",
+"id": "634a640c6"
+},
+{
+"lang": "uz",
+"text": "choy",
+"kind": "word",
+"id": "fc3cb9f57"
+},
+{
+"lang": "ru",
+"text": "чай",
+"kind": "word",
+"id": "39ac88866"
+},
+{
+"lang": "ar",
+"text": "شاي",
+"kind": "word",
+"id": "b6bb651f6"
+},
+{
+"lang": "en",
+"text": "bread",
+"kind": "word",
+"id": "222beb948"
+},
+{
+"lang": "uz",
+"text": "non",
+"kind": "word",
+"id": "2d778a816"
+},
+{
+"lang": "ru",
+"text": "хлеб",
+"kind": "word",
+"id": "e74a55e27"
+},
+{
+"lang": "ar",
+"text": "خبز",
+"kind": "word",
+"id": "0d062a726"
+},
+{
+"lang": "en",
+"text": "water",
+"kind": "word",
+"id": "86bf9f8d8"
+},
+{
+"lang": "uz",
+"text": "suv",
+"kind": "word",
+"id": "ab4d32086"
+},
+{
+"lang": "ru",
+"text": "вода",
+"kind": "word",
+"id": "64c936207"
+},
+{
+"lang": "ar",
+"text": "ماء",
+"kind": "word",
+"id": "44cfddb56"
+},
+{
+"lang": "en",
+"text": "duck",
+"kind": "word",
+"id": "e759e7db7"
+},
+{
+"lang": "uz",
+"text": "oʻrdak",
+"kind": "word",
+"id": "4d6ebf0a9"
+},
+{
+"lang": "ru",
+"text": "утка",
+"kind": "word",
+"id": "59666b777"
+},
+{
+"lang": "ar",
+"text": "بطة",
+"kind": "word",
+"id": "b1db55766"
+},
+{
+"lang": "en",
+"text": "tree",
+"kind": "word",
+"id": "8ea771be7"
+},
+{
+"lang": "uz",
+"text": "daraxt",
+"kind": "word",
+"id": "8b53bde89"
+},
+{
+"lang": "ru",
+"text": "дерево",
+"kind": "word",
+"id": "46d240809"
+},
+{
+"lang": "ar",
+"text": "شجرة",
+"kind": "word",
+"id": "3002a1687"
+},
+{
+"lang": "en",
+"text": "horse",
+"kind": "word",
+"id": "995159af8"
+},
+{
+"lang": "uz",
+"text": "ot",
+"kind": "word",
+"id": "5ec9572d5"
+},
+{
+"lang": "ru",
+"text": "лошадь",
+"kind": "word",
+"id": "ae1560719"
+},
+{
+"lang": "ar",
+"text": "حصان",
+"kind": "word",
+"id": "da57dec17"
+},
+{
+"lang": "en",
+"text": "flower",
+"kind": "word",
+"id": "c2e7f9499"
+},
+{
+"lang": "uz",
+"text": "gul",
+"kind": "word",
+"id": "330bb97a6"
+},
+{
+"lang": "ru",
+"text": "цветок",
+"kind": "word",
+"id": "075eff5f9"
+},
+{
+"lang": "ar",
+"text": "زهرة",
+"kind": "word",
+"id": "1e8a19af7"
+},
+{
+"lang": "en",
+"text": "camel",
+"kind": "word",
+"id": "b42bba608"
+},
+{
+"lang": "uz",
+"text": "tuya",
+"kind": "word",
+"id": "9e476ff37"
+},
+{
+"lang": "ru",
+"text": "верблюд",
+"kind": "word",
+"id": "c39c6399a"
+},
+{
+"lang": "ar",
+"text": "جمل",
+"kind": "word",
+"id": "37fb894b6"
+},
+{
+"lang": "en",
+"text": "star",
+"kind": "word",
+"id": "4fd8108a7"
+},
+{
+"lang": "uz",
+"text": "yulduz",
+"kind": "word",
+"id": "7bd6a1d79"
+},
+{
+"lang": "ru",
+"text": "звезда",
+"kind": "word",
+"id": "947104ed9"
+},
+{
+"lang": "ar",
+"text": "نجمة",
+"kind": "word",
+"id": "aaa807d27"
+},
+{
+"lang": "en",
+"text": "grapes",
+"kind": "word",
+"id": "3789fd4e9"
+},
+{
+"lang": "uz",
+"text": "uzum",
+"kind": "word",
+"id": "88a8861b7"
+},
+{
+"lang": "ru",
+"text": "виноград",
+"kind": "word",
+"id": "88379082b"
+},
+{
+"lang": "ar",
+"text": "عنب",
+"kind": "word",
+"id": "5631c1676"
+},
+{
+"lang": "en",
+"text": "car",
+"kind": "word",
+"id": "8372822c6"
+},
+{
+"lang": "uz",
+"text": "mashina",
+"kind": "word",
+"id": "6cb97da3a"
+},
+{
+"lang": "ru",
+"text": "машина",
+"kind": "word",
+"id": "6c7ddcdd9"
+},
+{
+"lang": "ar",
+"text": "سيارة",
+"kind": "word",
+"id": "cc44d9c28"
+},
+{
+"lang": "en",
+"text": "pencil",
+"kind": "word",
+"id": "68ce2bf79"
+},
+{
+"lang": "uz",
+"text": "qalam",
+"kind": "word",
+"id": "512ccc8a8"
+},
+{
+"lang": "ru",
+"text": "карандаш",
+"kind": "word",
+"id": "39eef587b"
+},
+{
+"lang": "ar",
+"text": "قلم",
+"kind": "word",
+"id": "c6c20d7b6"
+},
+{
+"lang": "en",
+"text": "Apple",
+"kind": "word",
+"id": "2948fa768"
+},
+{
+"lang": "en",
+"text": "Ball",
+"kind": "word",
+"id": "b74c1fb37"
+},
+{
+"lang": "en",
+"text": "Cat",
+"kind": "word",
+"id": "e6777fa66"
+},
+{
+"lang": "en",
+"text": "Dog",
+"kind": "word",
+"id": "f43bcc406"
+},
+{
+"lang": "en",
+"text": "Egg",
+"kind": "word",
+"id": "62db3af36"
+},
+{
+"lang": "en",
+"text": "Fish",
+"kind": "word",
+"id": "c720c4247"
+},
+{
+"lang": "en",
+"text": "Grapes",
+"kind": "word",
+"id": "6450c26e9"
+},
+{
+"lang": "en",
+"text": "House",
+"kind": "word",
+"id": "2ae522b28"
+},
+{
+"lang": "en",
+"text": "Ice cream",
+"kind": "word",
+"id": "ab2357d7c"
+},
+{
+"lang": "en",
+"text": "Juice",
+"kind": "word",
+"id": "f606c77a8"
+},
+{
+"lang": "en",
+"text": "Kite",
+"kind": "word",
+"id": "e1ec93c97"
+},
+{
+"lang": "en",
+"text": "Lion",
+"kind": "word",
+"id": "7dbe54847"
+},
+{
+"lang": "en",
+"text": "Monkey",
+"kind": "word",
+"id": "98fd39379"
+},
+{
+"lang": "en",
+"text": "Nose",
+"kind": "word",
+"id": "4bdf5ad97"
+},
+{
+"lang": "en",
+"text": "Orange",
+"kind": "word",
+"id": "753ca00c9"
+},
+{
+"lang": "en",
+"text": "Pencil",
+"kind": "word",
+"id": "aee339179"
+},
+{
+"lang": "en",
+"text": "Queen",
+"kind": "word",
+"id": "6c9e84148"
+},
+{
+"lang": "en",
+"text": "Rabbit",
+"kind": "word",
+"id": "dd414b1e9"
+},
+{
+"lang": "en",
+"text": "Sun",
+"kind": "word",
+"id": "a9d86d846"
+},
+{
+"lang": "en",
+"text": "Tree",
+"kind": "word",
+"id": "0ed550de7"
+},
+{
+"lang": "en",
+"text": "Umbrella",
+"kind": "word",
+"id": "bd17d6d6b"
+},
+{
+"lang": "en",
+"text": "Van",
+"kind": "word",
+"id": "f1c0e06b6"
+},
+{
+"lang": "en",
+"text": "Water",
+"kind": "word",
+"id": "58ba222d8"
+},
+{
+"lang": "en",
+"text": "Box",
+"kind": "word",
+"id": "83b9361f6"
+},
+{
+"lang": "en",
+"text": "Yo-yo",
+"kind": "word",
+"id": "65b312c18"
+},
+{
+"lang": "en",
+"text": "Zebra",
+"kind": "word",
+"id": "593044b28"
+},
+{
+"lang": "uz",
+"text": "Ari",
+"kind": "word",
+"id": "244c19346"
+},
+{
+"lang": "uz",
+"text": "Baliq",
+"kind": "word",
+"id": "df86e18b8"
+},
+{
+"lang": "uz",
+"text": "Daraxt",
+"kind": "word",
+"id": "fda649089"
+},
+{
+"lang": "uz",
+"text": "Eshik",
+"kind": "word",
+"id": "2b3707ce8"
+},
+{
+"lang": "uz",
+"text": "Fil",
+"kind": "word",
+"id": "0ae6d3256"
+},
+{
+"lang": "uz",
+"text": "Gul",
+"kind": "word",
+"id": "9596511a6"
+},
+{
+"lang": "uz",
+"text": "Hamyon",
+"kind": "word",
+"id": "6e1006329"
+},
+{
+"lang": "uz",
+"text": "It",
+"kind": "word",
+"id": "5a88a98b5"
+},
+{
+"lang": "uz",
+"text": "Joʻja",
+"kind": "word",
+"id": "61a69b478"
+},
+{
+"lang": "uz",
+"text": "Kitob",
+"kind": "word",
+"id": "9b70fda78"
+},
+{
+"lang": "uz",
+"text": "Limon",
+"kind": "word",
+"id": "91d911918"
+},
+{
+"lang": "uz",
+"text": "Mushuk",
+"kind": "word",
+"id": "d14f108f9"
+},
+{
+"lang": "uz",
+"text": "Non",
+"kind": "word",
+"id": "9003b5216"
+},
+{
+"lang": "uz",
+"text": "Olma",
+"kind": "word",
+"id": "5f9a3a1b7"
+},
+{
+"lang": "uz",
+"text": "Poyezd",
+"kind": "word",
+"id": "4a716cf39"
+},
+{
+"lang": "uz",
+"text": "Qush",
+"kind": "word",
+"id": "2bdbc2337"
+},
+{
+"lang": "uz",
+"text": "Rasm",
+"kind": "word",
+"id": "ed9832c37"
+},
+{
+"lang": "uz",
+"text": "Sut",
+"kind": "word",
+"id": "0fd7ccce6"
+},
+{
+"lang": "uz",
+"text": "Tuya",
+"kind": "word",
+"id": "052707137"
+},
+{
+"lang": "uz",
+"text": "Uy",
+"kind": "word",
+"id": "4d9322705"
+},
+{
+"lang": "uz",
+"text": "Vilka",
+"kind": "word",
+"id": "01a552e18"
+},
+{
+"lang": "uz",
+"text": "Xoʻroz",
+"kind": "word",
+"id": "ce0a1b3f9"
+},
+{
+"lang": "uz",
+"text": "Yulduz",
+"kind": "word",
+"id": "6931def79"
+},
+{
+"lang": "uz",
+"text": "Zebra",
+"kind": "word",
+"id": "8c7333568"
+},
+{
+"lang": "uz",
+"text": "Oʻrdak",
+"kind": "word",
+"id": "ec3c092a9"
+},
+{
+"lang": "uz",
+"text": "Gʻisht",
+"kind": "word",
+"id": "74351d549"
+},
+{
+"lang": "uz",
+"text": "Sher",
+"kind": "word",
+"id": "7ed011f67"
+},
+{
+"lang": "uz",
+"text": "Choy",
+"kind": "word",
+"id": "631c51157"
+},
+{
+"lang": "uz",
+"text": "Tong",
+"kind": "word",
+"id": "768c0cb87"
+},
+{
+"lang": "ru",
+"text": "Арбуз",
+"kind": "word",
+"id": "3f063c698"
+},
+{
+"lang": "ru",
+"text": "Банан",
+"kind": "word",
+"id": "265fea978"
+},
+{
+"lang": "ru",
+"text": "Волк",
+"kind": "word",
+"id": "4380e4157"
+},
+{
+"lang": "ru",
+"text": "Гриб",
+"kind": "word",
+"id": "18f91ffc7"
+},
+{
+"lang": "ru",
+"text": "Дом",
+"kind": "word",
+"id": "e1fb60926"
+},
+{
+"lang": "ru",
+"text": "Ель",
+"kind": "word",
+"id": "3a7cc49c6"
+},
+{
+"lang": "ru",
+"text": "Ёж",
+"kind": "word",
+"id": "b6062f7b5"
+},
+{
+"lang": "ru",
+"text": "Жираф",
+"kind": "word",
+"id": "5015cbba8"
+},
+{
+"lang": "ru",
+"text": "Заяц",
+"kind": "word",
+"id": "5ae3765e7"
+},
+{
+"lang": "ru",
+"text": "Индюк",
+"kind": "word",
+"id": "da41d7c98"
+},
+{
+"lang": "ru",
+"text": "Йогурт",
+"kind": "word",
+"id": "9cb570139"
+},
+{
+"lang": "ru",
+"text": "Кот",
+"kind": "word",
+"id": "9067f37a6"
+},
+{
+"lang": "ru",
+"text": "Лев",
+"kind": "word",
+"id": "c50dbbbe6"
+},
+{
+"lang": "ru",
+"text": "Мяч",
+"kind": "word",
+"id": "42c9d5f66"
+},
+{
+"lang": "ru",
+"text": "Нос",
+"kind": "word",
+"id": "52470a8a6"
+},
+{
+"lang": "ru",
+"text": "Облако",
+"kind": "word",
+"id": "87f43dfe9"
+},
+{
+"lang": "ru",
+"text": "Птица",
+"kind": "word",
+"id": "2c2a8ebd8"
+},
+{
+"lang": "ru",
+"text": "Рыба",
+"kind": "word",
+"id": "33fee7f47"
+},
+{
+"lang": "ru",
+"text": "Солнце",
+"kind": "word",
+"id": "d963073a9"
+},
+{
+"lang": "ru",
+"text": "Торт",
+"kind": "word",
+"id": "8268b77a7"
+},
+{
+"lang": "ru",
+"text": "Утка",
+"kind": "word",
+"id": "b5f99ed77"
+},
+{
+"lang": "ru",
+"text": "Флаг",
+"kind": "word",
+"id": "2d59a5a07"
+},
+{
+"lang": "ru",
+"text": "Хлеб",
+"kind": "word",
+"id": "346e80827"
+},
+{
+"lang": "ru",
+"text": "Цветок",
+"kind": "word",
+"id": "afbd4abf9"
+},
+{
+"lang": "ru",
+"text": "Чай",
+"kind": "word",
+"id": "10da92266"
+},
+{
+"lang": "ru",
+"text": "Шар",
+"kind": "word",
+"id": "fefc55646"
+},
+{
+"lang": "ru",
+"text": "Щенок",
+"kind": "word",
+"id": "b23b81458"
+},
+{
+"lang": "ru",
+"text": "Подъезд",
+"kind": "word",
+"id": "512bf5f1a"
+},
+{
+"lang": "ru",
+"text": "Сыр",
+"kind": "word",
+"id": "597b01c46"
+},
+{
+"lang": "ru",
+"text": "Соль",
+"kind": "word",
+"id": "6ad2c12c7"
+},
+{
+"lang": "ru",
+"text": "Эскимо",
+"kind": "word",
+"id": "9ccaa28a9"
+},
+{
+"lang": "ru",
+"text": "Юбка",
+"kind": "word",
+"id": "5627935f7"
+},
+{
+"lang": "ru",
+"text": "Яблоко",
+"kind": "word",
+"id": "4014d1619"
+},
+{
+"lang": "ar",
+"text": "أسد",
+"kind": "word",
+"id": "566634ad6"
+},
+{
+"lang": "ar",
+"text": "ثعلب",
+"kind": "word",
+"id": "e6b93f4a7"
+},
+{
+"lang": "ar",
+"text": "دب",
+"kind": "word",
+"id": "e37c12dd5"
+},
+{
+"lang": "ar",
+"text": "ذرة",
+"kind": "word",
+"id": "765929546"
+},
+{
+"lang": "ar",
+"text": "رسالة",
+"kind": "word",
+"id": "3d25fdac8"
+},
+{
+"lang": "ar",
+"text": "صقر",
+"kind": "word",
+"id": "fe5a09dc6"
+},
+{
+"lang": "ar",
+"text": "ضفدع",
+"kind": "word",
+"id": "517b94e37"
+},
+{
+"lang": "ar",
+"text": "طائرة",
+"kind": "word",
+"id": "88de90d88"
+},
+{
+"lang": "ar",
+"text": "ظبي",
+"kind": "word",
+"id": "aa174b786"
+},
+{
+"lang": "ar",
+"text": "عين",
+"kind": "word",
+"id": "cc41c1856"
+},
+{
+"lang": "ar",
+"text": "غيمة",
+"kind": "word",
+"id": "570410c07"
+},
+{
+"lang": "ar",
+"text": "فيل",
+"kind": "word",
+"id": "f95339c76"
+},
+{
+"lang": "ar",
+"text": "ليمون",
+"kind": "word",
+"id": "107f9a218"
+},
+{
+"lang": "ar",
+"text": "موز",
+"kind": "word",
+"id": "b44719cf6"
+},
+{
+"lang": "ar",
+"text": "نحلة",
+"kind": "word",
+"id": "8995b9247"
+},
+{
+"lang": "ar",
+"text": "هدية",
+"kind": "word",
+"id": "739bd4b57"
+},
+{
+"lang": "ar",
+"text": "وردة",
+"kind": "word",
+"id": "43344fdd7"
+},
+{
+"lang": "ar",
+"text": "يد",
+"kind": "word",
+"id": "5c0d6f855"
+},
+{
+"lang": "en",
+"text": "dates",
+"kind": "word",
+"id": "dd250aef8"
+},
+{
+"lang": "uz",
+"text": "xurmo",
+"kind": "word",
+"id": "1668cc2d8"
+},
+{
+"lang": "ru",
+"text": "финики",
+"kind": "word",
+"id": "bf304b0f9"
+},
+{
+"lang": "ar",
+"text": "تمر",
+"kind": "word",
+"id": "52c992726"
+},
+{
+"lang": "en",
+"text": "masjid",
+"kind": "word",
+"id": "ba3cd1289"
+},
+{
+"lang": "uz",
+"text": "masjid",
+"kind": "word",
+"id": "17099fec9"
+},
+{
+"lang": "ru",
+"text": "мечеть",
+"kind": "word",
+"id": "1d79fe519"
+},
+{
+"lang": "ar",
+"text": "مسجد",
+"kind": "word",
+"id": "66ed79af7"
+},
+{
+"lang": "en",
+"text": "Quran",
+"kind": "word",
+"id": "a28cc5258"
+},
+{
+"lang": "uz",
+"text": "Qurʼon",
+"kind": "word",
+"id": "8925c6579"
+},
+{
+"lang": "ru",
+"text": "Коран",
+"kind": "word",
+"id": "98e906838"
+},
+{
+"lang": "ar",
+"text": "قرآن",
+"kind": "word",
+"id": "fd97559f7"
+},
+{
+"lang": "en",
+"text": "Kaaba",
+"kind": "word",
+"id": "9af0b5148"
+},
+{
+"lang": "uz",
+"text": "Kaʼba",
+"kind": "word",
+"id": "80e6f50b8"
+},
+{
+"lang": "ru",
+"text": "Кааба",
+"kind": "word",
+"id": "be50b5938"
+},
+{
+"lang": "ar",
+"text": "كعبة",
+"kind": "word",
+"id": "1c6f04817"
+},
+{
+"lang": "en",
+"text": "Ramadan",
+"kind": "word",
+"id": "62e5fcaca"
+},
+{
+"lang": "uz",
+"text": "Ramazon",
+"kind": "word",
+"id": "cd33f360a"
+},
+{
+"lang": "ru",
+"text": "Рамадан",
+"kind": "word",
+"id": "600e0323a"
+},
+{
+"lang": "ar",
+"text": "رمضان",
+"kind": "word",
+"id": "6f96690f8"
+},
+{
+"lang": "en",
+"text": "lantern",
+"kind": "word",
+"id": "ca73c422a"
+},
+{
+"lang": "uz",
+"text": "fonus",
+"kind": "word",
+"id": "16b5b7058"
+},
+{
+"lang": "ru",
+"text": "фонарь",
+"kind": "word",
+"id": "cd883d739"
+},
+{
+"lang": "ar",
+"text": "فانوس",
+"kind": "word",
+"id": "a17e73358"
+},
+{
+"lang": "en",
+"text": "mother",
+"kind": "word",
+"id": "76ff69fd9"
+},
+{
+"lang": "uz",
+"text": "ona",
+"kind": "word",
+"id": "a6b3fdfa6"
+},
+{
+"lang": "ru",
+"text": "мама",
+"kind": "word",
+"id": "c08809147"
+},
+{
+"lang": "ar",
+"text": "أم",
+"kind": "word",
+"id": "764c01325"
+},
+{
+"lang": "en",
+"text": "father",
+"kind": "word",
+"id": "61c382e09"
+},
+{
+"lang": "uz",
+"text": "ota",
+"kind": "word",
+"id": "82f46ca46"
+},
+{
+"lang": "ru",
+"text": "папа",
+"kind": "word",
+"id": "14c7ba5c7"
+},
+{
+"lang": "ar",
+"text": "أب",
+"kind": "word",
+"id": "5b4bd6b15"
+},
+{
+"lang": "en",
+"text": "milk",
+"kind": "word",
+"id": "12e94bc17"
+},
+{
+"lang": "uz",
+"text": "sut",
+"kind": "word",
+"id": "ad4d352e6"
+},
+{
+"lang": "ru",
+"text": "молоко",
+"kind": "word",
+"id": "c6a8c3c39"
+},
+{
+"lang": "ar",
+"text": "حليب",
+"kind": "word",
+"id": "61462d417"
+},
+{
+"lang": "en",
+"text": "honey",
+"kind": "word",
+"id": "e4ea7a7d8"
+},
+{
+"lang": "uz",
+"text": "asal",
+"kind": "word",
+"id": "8e2f2d4f7"
+},
+{
+"lang": "ru",
+"text": "мёд",
+"kind": "word",
+"id": "eff403ed6"
+},
+{
+"lang": "ar",
+"text": "عسل",
+"kind": "word",
+"id": "cbb539e66"
+},
+{
+"lang": "en",
+"text": "red",
+"kind": "word",
+"id": "e6e22b916"
+},
+{
+"lang": "uz",
+"text": "qizil",
+"kind": "word",
+"id": "93369fef8"
+},
+{
+"lang": "ru",
+"text": "красный",
+"kind": "word",
+"id": "dfe9c04ca"
+},
+{
+"lang": "ar",
+"text": "أحمر",
+"kind": "word",
+"id": "57ed43247"
+},
+{
+"lang": "en",
+"text": "blue",
+"kind": "word",
+"id": "f77bd1d27"
+},
+{
+"lang": "uz",
+"text": "koʻk",
+"kind": "word",
+"id": "3a63a9e67"
+},
+{
+"lang": "ru",
+"text": "синий",
+"kind": "word",
+"id": "69a5007b8"
+},
+{
+"lang": "ar",
+"text": "أزرق",
+"kind": "word",
+"id": "49e0177c7"
+},
+{
+"lang": "en",
+"text": "yellow",
+"kind": "word",
+"id": "c5eb08d29"
+},
+{
+"lang": "uz",
+"text": "sariq",
+"kind": "word",
+"id": "a5aa02068"
+},
+{
+"lang": "ru",
+"text": "жёлтый",
+"kind": "word",
+"id": "b2d39bf09"
+},
+{
+"lang": "ar",
+"text": "أصفر",
+"kind": "word",
+"id": "c23980587"
+},
+{
+"lang": "en",
+"text": "green",
+"kind": "word",
+"id": "fe6fcd258"
+},
+{
+"lang": "uz",
+"text": "yashil",
+"kind": "word",
+"id": "f94866929"
+},
+{
+"lang": "ru",
+"text": "зелёный",
+"kind": "word",
+"id": "b9d6c95ba"
+},
+{
+"lang": "ar",
+"text": "أخضر",
+"kind": "word",
+"id": "61884e267"
+},
+{
+"lang": "en",
+"text": "orange",
+"kind": "word",
+"id": "45fb71ec9"
+},
+{
+"lang": "uz",
+"text": "toʻq sariq",
+"kind": "word",
+"id": "44fe42a7d"
+},
+{
+"lang": "ru",
+"text": "оранжевый",
+"kind": "word",
+"id": "86472162c"
+},
+{
+"lang": "ar",
+"text": "برتقالي",
+"kind": "word",
+"id": "0f684a64a"
+},
+{
+"lang": "en",
+"text": "purple",
+"kind": "word",
+"id": "193e69789"
+},
+{
+"lang": "uz",
+"text": "binafsha",
+"kind": "word",
+"id": "fc4f1d96b"
+},
+{
+"lang": "ru",
+"text": "фиолетовый",
+"kind": "word",
+"id": "9b931b28d"
+},
+{
+"lang": "ar",
+"text": "بنفسجي",
+"kind": "word",
+"id": "78c552629"
+},
+{
+"lang": "en",
+"text": "circle",
+"kind": "word",
+"id": "acbd6c7a9"
+},
+{
+"lang": "uz",
+"text": "doira",
+"kind": "word",
+"id": "1915fd078"
+},
+{
+"lang": "ru",
+"text": "круг",
+"kind": "word",
+"id": "b4c11dfc7"
+},
+{
+"lang": "ar",
+"text": "دائرة",
+"kind": "word",
+"id": "de7484108"
+},
+{
+"lang": "en",
+"text": "square",
+"kind": "word",
+"id": "e64307119"
+},
+{
+"lang": "uz",
+"text": "kvadrat",
+"kind": "word",
+"id": "5a3c0299a"
+},
+{
+"lang": "ru",
+"text": "квадрат",
+"kind": "word",
+"id": "19374b12a"
+},
+{
+"lang": "ar",
+"text": "مربع",
+"kind": "word",
+"id": "884c86af7"
+},
+{
+"lang": "en",
+"text": "triangle",
+"kind": "word",
+"id": "f30e564ab"
+},
+{
+"lang": "uz",
+"text": "uchburchak",
+"kind": "word",
+"id": "b4da2ff4d"
+},
+{
+"lang": "ru",
+"text": "треугольник",
+"kind": "word",
+"id": "cad60129e"
+},
+{
+"lang": "ar",
+"text": "مثلث",
+"kind": "word",
+"id": "a2bf93837"
+},
+{
+"lang": "en",
+"text": "heart",
+"kind": "word",
+"id": "e3eccc668"
+},
+{
+"lang": "uz",
+"text": "yurak",
+"kind": "word",
+"id": "8935ed228"
+},
+{
+"lang": "ru",
+"text": "сердце",
+"kind": "word",
+"id": "e05ab8339"
+},
+{
+"lang": "ar",
+"text": "قلب",
+"kind": "word",
+"id": "61c16e7c6"
+},
+{
+"lang": "ru",
+"text": "кошка",
+"kind": "word",
+"id": "3f17c8068"
+},
+{
+"lang": "en",
+"text": "sheep",
+"kind": "word",
+"id": "55a6bad18"
+},
+{
+"lang": "uz",
+"text": "qoʻy",
+"kind": "word",
+"id": "daf40ee27"
+},
+{
+"lang": "ru",
+"text": "овца",
+"kind": "word",
+"id": "3ec99be27"
+},
+{
+"lang": "ar",
+"text": "خروف",
+"kind": "word",
+"id": "c291183c7"
+},
+{
+"lang": "en",
+"text": "cow",
+"kind": "word",
+"id": "808c15596"
+},
+{
+"lang": "uz",
+"text": "sigir",
+"kind": "word",
+"id": "5c6797608"
+},
+{
+"lang": "ru",
+"text": "корова",
+"kind": "word",
+"id": "14846a7c9"
+},
+{
+"lang": "ar",
+"text": "بقرة",
+"kind": "word",
+"id": "806d5a327"
+},
+{
+"lang": "en",
+"text": "chicken",
+"kind": "word",
+"id": "6d6c585da"
+},
+{
+"lang": "uz",
+"text": "tovuq",
+"kind": "word",
+"id": "2849b5558"
+},
+{
+"lang": "ru",
+"text": "курица",
+"kind": "word",
+"id": "0f1278459"
+},
+{
+"lang": "ar",
+"text": "دجاجة",
+"kind": "word",
+"id": "44c6edf98"
+},
+{
+"lang": "en",
+"text": "mama",
+"kind": "word",
+"id": "8623f96e7"
+},
+{
+"lang": "ar",
+"text": "ماما",
+"kind": "word",
+"id": "d614c9ea7"
+},
+{
+"lang": "en",
+"text": "papa",
+"kind": "word",
+"id": "07c04e1a7"
+},
+{
+"lang": "ar",
+"text": "بابا",
+"kind": "word",
+"id": "f079abba7"
+},
+{
+"lang": "en",
+"text": "grandma",
+"kind": "word",
+"id": "aad0a1c2a"
+},
+{
+"lang": "uz",
+"text": "buvi",
+"kind": "word",
+"id": "402f181a7"
+},
+{
+"lang": "ru",
+"text": "бабушка",
+"kind": "word",
+"id": "83b5c285a"
+},
+{
+"lang": "ar",
+"text": "جدة",
+"kind": "word",
+"id": "572b88126"
+},
+{
+"lang": "en",
+"text": "grandpa",
+"kind": "word",
+"id": "9ed74aa3a"
+},
+{
+"lang": "uz",
+"text": "bobo",
+"kind": "word",
+"id": "bf21f9ea7"
+},
+{
+"lang": "ru",
+"text": "дедушка",
+"kind": "word",
+"id": "870e6620a"
+},
+{
+"lang": "ar",
+"text": "جد",
+"kind": "word",
+"id": "fc782ccf5"
+},
+{
+"lang": "en",
+"text": "baby",
+"kind": "word",
+"id": "5f487aee7"
+},
+{
+"lang": "uz",
+"text": "chaqaloq",
+"kind": "word",
+"id": "d1beba0ab"
+},
+{
+"lang": "ru",
+"text": "малыш",
+"kind": "word",
+"id": "09fb3c7a8"
+},
+{
+"lang": "ar",
+"text": "طفل",
+"kind": "word",
+"id": "aebe481a6"
+},
+{
+"lang": "ar",
+"text": "ألف",
+"kind": "word",
+"id": "50ab1bcc6"
+},
+{
+"lang": "ar",
+"text": "باء",
+"kind": "word",
+"id": "19a072be6"
+},
+{
+"lang": "ar",
+"text": "تاء",
+"kind": "word",
+"id": "ee7f53546"
+},
+{
+"lang": "ar",
+"text": "ثاء",
+"kind": "word",
+"id": "4b50df4f6"
+},
+{
+"lang": "ar",
+"text": "جيم",
+"kind": "word",
+"id": "06d66b4f6"
+},
+{
+"lang": "ar",
+"text": "حاء",
+"kind": "word",
+"id": "62d2822d6"
+},
+{
+"lang": "ar",
+"text": "خاء",
+"kind": "word",
+"id": "03ea09f86"
+},
+{
+"lang": "ar",
+"text": "دال",
+"kind": "word",
+"id": "832f4d4c6"
+},
+{
+"lang": "ar",
+"text": "ذال",
+"kind": "word",
+"id": "0f28b9356"
+},
+{
+"lang": "ar",
+"text": "راء",
+"kind": "word",
+"id": "04d26a416"
+},
+{
+"lang": "ar",
+"text": "زاي",
+"kind": "word",
+"id": "6a0220bd6"
+},
+{
+"lang": "ar",
+"text": "سين",
+"kind": "word",
+"id": "b9f79c276"
+},
+{
+"lang": "ar",
+"text": "شين",
+"kind": "word",
+"id": "f9a3736a6"
+},
+{
+"lang": "ar",
+"text": "صاد",
+"kind": "word",
+"id": "7541c64b6"
+},
+{
+"lang": "ar",
+"text": "ضاد",
+"kind": "word",
+"id": "e2722c3a6"
+},
+{
+"lang": "ar",
+"text": "طاء",
+"kind": "word",
+"id": "274d662b6"
+},
+{
+"lang": "ar",
+"text": "ظاء",
+"kind": "word",
+"id": "752592ce6"
+},
+{
+"lang": "ar",
+"text": "غين",
+"kind": "word",
+"id": "b5e91db06"
+},
+{
+"lang": "ar",
+"text": "فاء",
+"kind": "word",
+"id": "795bc7d16"
+},
+{
+"lang": "ar",
+"text": "قاف",
+"kind": "word",
+"id": "7a73e6bc6"
+},
+{
+"lang": "ar",
+"text": "كاف",
+"kind": "word",
+"id": "ccc2b6f76"
+},
+{
+"lang": "ar",
+"text": "لام",
+"kind": "word",
+"id": "4df51e8e6"
+},
+{
+"lang": "ar",
+"text": "ميم",
+"kind": "word",
+"id": "4d463bd86"
+},
+{
+"lang": "ar",
+"text": "نون",
+"kind": "word",
+"id": "83e4794e6"
+},
+{
+"lang": "ar",
+"text": "هاء",
+"kind": "word",
+"id": "022d9ffb6"
+},
+{
+"lang": "ar",
+"text": "واو",
+"kind": "word",
+"id": "a05ea2396"
+},
+{
+"lang": "ar",
+"text": "ياء",
+"kind": "word",
+"id": "bd376c746"
+},
+{
+"lang": "en",
+"text": "What do plants need to grow?",
+"kind": "question",
+"id": "c8fa48901f"
+},
+{
+"lang": "en",
+"text": "Which one is a living thing?",
+"kind": "question",
+"id": "5726c4501f"
+},
+{
+"lang": "en",
+"text": "Which season is usually the coldest?",
+"kind": "question",
+"id": "5ac29e0d27"
+},
+{
+"lang": "en",
+"text": "What do we use to smell?",
+"kind": "question",
+"id": "b58042bb1b"
+},
+{
+"lang": "en",
+"text": "Where does a fish live?",
+"kind": "question",
+"id": "6bfbc41a1a"
+},
+{
+"lang": "en",
+"text": "What does a caterpillar turn into?",
+"kind": "question",
+"id": "d711290f25"
+},
+{
+"lang": "en",
+"text": "What part of a plant takes in water from the soil?",
+"kind": "question",
+"id": "eb9ca92735"
+},
+{
+"lang": "en",
+"text": "Which state of matter has a fixed shape?",
+"kind": "question",
+"id": "4f2050f12b"
+},
+{
+"lang": "en",
+"text": "What force pulls things toward the Earth?",
+"kind": "question",
+"id": "758e03ad2c"
+},
+{
+"lang": "en",
+"text": "Which planet do we live on?",
+"kind": "question",
+"id": "ca8ea8181e"
+},
+{
+"lang": "en",
+"text": "What happens to water when it freezes?",
+"kind": "question",
+"id": "1aace92d29"
+},
+{
+"lang": "en",
+"text": "A food chain starts with energy from…",
+"kind": "question",
+"id": "99e96f1928"
+},
+{
+"lang": "en",
+"text": "What gas do plants take in to make food?",
+"kind": "question",
+"id": "2289dc562b"
+},
+{
+"lang": "en",
+"text": "What is the basic unit of all living things?",
+"kind": "question",
+"id": "41cbc5e02f"
+},
+{
+"lang": "en",
+"text": "Which layer of the Earth do we live on?",
+"kind": "question",
+"id": "7c996d4d2a"
+},
+{
+"lang": "en",
+"text": "Why do we have day and night?",
+"kind": "question",
+"id": "3f2979cf20"
+},
+{
+"lang": "en",
+"text": "What does a closed circuit allow?",
+"kind": "question",
+"id": "4928a7f924"
+},
+{
+"lang": "en",
+"text": "Which is a renewable energy source?",
+"kind": "question",
+"id": "ca2b9ea726"
+},
+{
+"lang": "en",
+"text": "Water turning into vapour is called…",
+"kind": "question",
+"id": "a0c22e6227"
+},
+{
+"lang": "en",
+"text": "What is the chemical formula for water?",
+"kind": "question",
+"id": "b0f93b482a"
+},
+{
+"lang": "en",
+"text": "Which organelle releases energy from food in cells?",
+"kind": "question",
+"id": "4a35647936"
+},
+{
+"lang": "en",
+"text": "Newton’s first law is also called the law of…",
+"kind": "question",
+"id": "507432fb30"
+},
+{
+"lang": "en",
+"text": "DNA carries…",
+"kind": "question",
+"id": "ae8bba6ef"
+},
+{
+"lang": "en",
+"text": "What is the speed of light closest to?",
+"kind": "question",
+"id": "0e02693829"
+},
+{
+"lang": "en",
+"text": "An atom’s nucleus contains…",
+"kind": "question",
+"id": "0c60df121e"
+},
+{
+"lang": "en",
+"text": "What does pH measure?",
+"kind": "question",
+"id": "746175b018"
+},
+{
+"lang": "en",
+"text": "How many daily prayers do Muslims pray?",
+"kind": "question",
+"id": "9d4a97862a"
+},
+{
+"lang": "en",
+"text": "What is the first surah of the Quran?",
+"kind": "question",
+"id": "6a1b936c28"
+},
+{
+"lang": "en",
+"text": "In which month did the Quran begin to be revealed?",
+"kind": "question",
+"id": "245b891d35"
+},
+{
+"lang": "en",
+"text": "In which language was the Quran revealed?",
+"kind": "question",
+"id": "d9b060162c"
+},
+{
+"lang": "en",
+"text": "What do we say before we start reciting?",
+"kind": "question",
+"id": "0169ecef2b"
+},
+{
+"lang": "en",
+"text": "How many surahs are in the Quran?",
+"kind": "question",
+"id": "9b87313b24"
+},
+{
+"lang": "en",
+"text": "Which is the longest surah?",
+"kind": "question",
+"id": "47a5bcfc1e"
+},
+{
+"lang": "en",
+"text": "Which is the shortest surah?",
+"kind": "question",
+"id": "c40d3ebc1f"
+},
+{
+"lang": "en",
+"text": "What was the first word revealed?",
+"kind": "question",
+"id": "9a0c398d24"
+},
+{
+"lang": "en",
+"text": "How many parts (juz) is the Quran divided into?",
+"kind": "question",
+"id": "5f2eff6f32"
+},
+{
+"lang": "en",
+"text": "Which surah does not begin with Bismillah?",
+"kind": "question",
+"id": "0cadfc7b2d"
+},
+{
+"lang": "en",
+"text": "Ayat al-Kursi is found in which surah?",
+"kind": "question",
+"id": "ba492d7929"
+},
+{
+"lang": "en",
+"text": "Which surah is named after a woman?",
+"kind": "question",
+"id": "830d044726"
+},
+{
+"lang": "en",
+"text": "Which surah tells the story of the People of the Cave?",
+"kind": "question",
+"id": "e425df7139"
+},
+{
+"lang": "en",
+"text": "Which surah contains Bismillah twice?",
+"kind": "question",
+"id": "3d98f08928"
+},
+{
+"lang": "en",
+"text": "Which caliph sent standard copies of the Quran to different cities?",
+"kind": "question",
+"id": "e35987b546"
+},
+{
+"lang": "en",
+"text": "Which surah tells the whole story of one prophet from childhood?",
+"kind": "question",
+"id": "37d8bc3d43"
+},
+{
+"lang": "en",
+"text": "Over about how many years was the Quran revealed?",
+"kind": "question",
+"id": "577c8e5434"
+},
+{
+"lang": "en",
+"text": "Which surah is called Umm al-Kitab, \"Mother of the Book\"?",
+"kind": "question",
+"id": "cc3daffc3c"
+},
+{
+"lang": "en",
+"text": "Who led the compilation of the Quran under Abu Bakr?",
+"kind": "question",
+"id": "7429602137"
+},
+{
+"lang": "en",
+"text": "What does \"tajweed\" mean?",
+"kind": "question",
+"id": "e8d565351c"
+},
+{
+"lang": "en",
+"text": "What is a \"hafiz\"?",
+"kind": "question",
+"id": "c0c6f93c15"
+},
+{
+"lang": "en",
+"text": "Which surah tells of Prophet Musa travelling with al-Khidr?",
+"kind": "question",
+"id": "3f0b4c863e"
+},
+{
+"lang": "en",
+"text": "Surahs revealed before the Hijrah are called…",
+"kind": "question",
+"id": "200485cf30"
+},
+{
+"lang": "en",
+"text": "What colour is the kite?",
+"kind": "question",
+"id": "c62739fb1b"
+},
+{
+"lang": "en",
+"text": "Where does Sami run?",
+"kind": "question",
+"id": "9ca09a2e17"
+},
+{
+"lang": "en",
+"text": "What lifts the kite?",
+"kind": "question",
+"id": "89d8dad917"
+},
+{
+"lang": "en",
+"text": "Who was carrying bags?",
+"kind": "question",
+"id": "8c164f4c19"
+},
+{
+"lang": "en",
+"text": "How did Lina help?",
+"kind": "question",
+"id": "4c357d0515"
+},
+{
+"lang": "en",
+"text": "How did Lina feel?",
+"kind": "question",
+"id": "84ac975015"
+},
+{
+"lang": "en",
+"text": "Where do honey bees live?",
+"kind": "question",
+"id": "692b77a51c"
+},
+{
+"lang": "en",
+"text": "What do bees collect from flowers to make honey?",
+"kind": "question",
+"id": "bfe42c7733"
+},
+{
+"lang": "en",
+"text": "Why are bees important for food?",
+"kind": "question",
+"id": "ac90643b23"
+},
+{
+"lang": "en",
+"text": "When does Aziz help at the market?",
+"kind": "question",
+"id": "5ae9956f25"
+},
+{
+"lang": "en",
+"text": "What does Aziz do at the stall?",
+"kind": "question",
+"id": "a52da41d22"
+},
+{
+"lang": "en",
+"text": "Why does the uncle give Aziz apricots?",
+"kind": "question",
+"id": "2fef67ea29"
+},
+{
+"lang": "en",
+"text": "Why was parchment a problem?",
+"kind": "question",
+"id": "b39188a61f"
+},
+{
+"lang": "en",
+"text": "What was the main effect of cheaper paper?",
+"kind": "question",
+"id": "228b2ea42d"
+},
+{
+"lang": "en",
+"text": "What can you infer about Samarkand from the passage?",
+"kind": "question",
+"id": "db89d16237"
+},
+{
+"lang": "en",
+"text": "What is the \"biological pump\"?",
+"kind": "question",
+"id": "77bba12121"
+},
+{
+"lang": "en",
+"text": "What trade-off does the passage describe?",
+"kind": "question",
+"id": "3038ce8e2c"
+},
+{
+"lang": "en",
+"text": "Which word best describes phytoplankton’s role?",
+"kind": "question",
+"id": "ee154e3d32"
+},
+{
+"lang": "en",
+"text": "Which word matches the picture?",
+"kind": "question",
+"id": "d98e2e3a22"
+}
+]
