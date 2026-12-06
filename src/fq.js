@@ -1,0 +1,65 @@
+// ================= FAMILY QURAN (parent mode) =================
+css('fqcss',`.fam{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.mem{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--sh)}
+.mem h3{margin:0;display:flex;align-items:center;gap:10px}.mem .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brass);font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip2{font-size:13px;font-weight:700;padding:5px 10px;border-radius:12px;background:var(--soft)}.chip2.due{background:#F6E2C8;color:#8A5A12}.chip2.mz{background:var(--okbg);color:var(--ok)}
+.together{background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 75%,var(--brass)));color:var(--onpri);border-radius:22px;padding:16px;margin-bottom:14px}
+.together h3{margin:0 0 6px}.together .chip2{background:rgb(255 255 255/.16);color:inherit}
+.qact{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qprog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.qprog div{background:var(--soft);border-radius:14px;padding:10px 12px}.qprog b{display:block;font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.1}.qprog span{font-size:12px;color:var(--mut);font-weight:700}
+.seg.sm3{padding:3px}.seg.sm3 button{min-height:36px;padding:0 10px;font-size:13px}
+.stepper2{display:inline-flex;align-items:center;gap:4px}.stepper2 button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:900}.stepper2 b{min-width:64px;text-align:center;font-size:14px}`);
+function qStats(m){const today=dayKey(m);const it=Object.entries(m.quran||{}).map(([n,v])=>({s:SURAHS[n-1],...v}));return{it,today,due:it.filter(x=>x.st==='memorized'&&x.due&&x.due<=today),learning:it.filter(x=>x.st==='learning'),mem:it.filter(x=>x.st==='memorized'),ay:it.reduce((a,x)=>a+(x.st==='memorized'?x.s.ay:(x.done||0)),0)}}
+function qProg(m){const x=qStats(m);const k=x.mem.length,ay=x.ay;return `<div class="qprog"><div><b>${k}/114</b><span>surahs known</span></div><div><b>${ay.toLocaleString()}/6,236</b><span>ayahs</span></div><div><b>${x.learning.length}</b><span>learning now</span></div></div><div class="bar" style="margin:6px 0 12px"><i style="width:${(ay/6236*100).toFixed(1)}%"></i></div>`}
+function familyQuran(app,prm){
+ const ui=SES.ui.fq=SES.ui.fq||{who:'family',tab:'review',q:''};if(prm){ui.who=prm.who||'family';ui.tab=prm.tab||'all'}const me=P();const members=[me,...kids()];
+ if(ui.who!=='family'&&!byId(ui.who))ui.who='family';
+ const seg=`<div class="seg" style="margin-bottom:14px"><button data-w="family" class="${ui.who==='family'?'on':''}">Family</button>${members.map(m=>`<button data-w="${m.id}" class="${ui.who===m.id?'on':''}">${m.role==='parent'?'Me':esc(m.name)}</button>`).join('')}</div>`;
+ const bindSeg=()=>$$('[data-w]',app).forEach(b=>b.onclick=()=>{if(b.dataset.w===ui.who)return;go('quran',{who:b.dataset.w==='family'?null:b.dataset.w})});
+ if(ui.who==='family'){
+  const st=members.map(m=>({m,...qStats(m)}));
+  const learnMap={};st.forEach(x=>x.it.filter(i=>i.st==='learning').forEach(i=>{(learnMap[i.s.n]=learnMap[i.s.n]||[]).push(x.m)}));
+  const tog=Object.entries(learnMap).filter(([,ms])=>ms.length>1);
+  app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="margin:0">Family Quran</h1><button class="btn pri" id="grd">📖 Read & listen</button></div>${seg}
+  ${tog.length?`<div class="together"><h3>Learning together</h3><div class="chips">${tog.map(([n,ms])=>`<span class="chip2">${SURAHS[n-1].name} · ${ms.map(m=>m.role==='parent'?'you':esc(m.name)).join(', ')}</span>`).join('')}</div><p class="small" style="margin:0;opacity:.85">Recite these to each other — it helps everyone remember.</p></div>`:''}
+  <div class="fam">${st.map(x=>`<div class="mem"><h3><span class="av">${esc((x.m.role==='parent'?'Me':x.m.name)[0])}</span>${x.m.role==='parent'?'Me':esc(x.m.name)}</h3>
+   <p class="small muted" style="margin:6px 0 0"><b style="color:var(--ink)">${x.mem.length}/114 surahs</b> · ${x.learning.length} learning · ${x.ay.toLocaleString()} ayahs</p>
+   ${x.m.role==='child'&&!x.m.quranOK?'<p class="small" style="margin:8px 0">Quran is turned off for this child.</p>':''}
+   ${x.due.length?`<p class="small" style="margin:10px 0 4px;font-weight:800">Review today</p><div class="qact">${x.due.map(d=>`<button class="btn sm" data-rv="${x.m.id}|${d.s.n}">${d.s.name} ✓</button>`).join('')}</div><p class="small muted" style="margin:4px 0 0">${x.m.role==='parent'?'Tap after you recite it.':'Tap after you hear '+esc(x.m.name)+' recite it.'}</p>`:'<p class="small muted" style="margin:10px 0 0">Nothing to review today.</p>'}
+   ${x.learning.length?`<div class="chips">${x.learning.map(l=>`<span class="chip2">${l.s.name} ${l.done||0}/${l.s.ay}</span>`).join('')}</div>`:''}
+   <button class="btn sm pri" data-open="${x.m.id}" style="margin-top:8px">Open ${x.m.role==='parent'?'my':esc(x.m.name)+'’s'} Quran</button></div>`).join('')}</div>
+  <div class="row" style="margin-top:16px"><button class="btn" id="qq">Quran questions</button><button class="btn" id="gdu">🤲 Duas & adhkar</button></div>`;$('#gdu').onclick=()=>go('duas');
+  bindSeg();$('#grd').onclick=()=>go('reader');$$('[data-open]',app).forEach(b=>b.onclick=()=>go('quran',{who:b.dataset.open,tab:'all'}));
+  $$('[data-rv]',app).forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.rv.split('|');reviewed(byId(id),n);familyQuran(app)});
+  $('#qq').onclick=()=>openAct('quizquran');return}
+ const m=byId(ui.who),self=m.role==='parent',x=qStats(m);
+ const tabs=[['all','All surahs'],['review','Review'+(x.due.length?' ('+x.due.length+')':'')],['learning','Learning'],['mem','Known']];
+ app.innerHTML=`<h1>${self?'My Quran':esc(m.name)+'’s Quran'}</h1>${seg}${qProg(m)}
+ ${self?`<div class="card" id="sess" style="margin-bottom:12px"></div>`:`<div class="tog card" style="margin-bottom:12px;padding:12px 16px"><span><b>Quran is on for ${esc(m.name)}</b><br><small class="muted">Shows the Quran tab and Quran Questions to them.</small></span><input type="checkbox" id="qok" ${m.quranOK?'checked':''}></div>`}
+ <div class="seg" style="margin-bottom:10px">${tabs.map(([k,l])=>`<button data-t="${k}" class="${ui.tab===k?'on':''}">${l}</button>`).join('')}</div><div id="qp"></div>`;
+ bindSeg();$$('[data-t]',app).forEach(b=>b.onclick=()=>{ui.tab=b.dataset.t;familyQuran(app)});
+ if($('#qok'))$('#qok').onchange=e=>{m.quranOK=e.target.checked;save();toast('Saved')};
+ if(self)practiceCard($('#sess'),m);
+ const qp=$('#qp');const row=(it,acts)=>`<div class="qrow" style="flex-wrap:wrap"><span class="qn">${it.s.n}</span><b>${it.s.name}<br><small class="muted">${it.s.ay} ayahs${it.st==='memorized'?' · next review '+(it.due===x.today?'today':it.due):''}</small></b><div class="qact">${acts}</div></div>`;
+ const stepper=it=>`<span class="stepper2"><button data-dn="${it.s.n}|-1" aria-label="one less">−</button><b>${it.done||0}/${it.s.ay}</b><button data-dn="${it.s.n}|1" aria-label="one more">+</button></span>`;
+ if(ui.tab==='review')qp.innerHTML=x.due.length?x.due.map(d=>row(d,`<button class="btn sm pri" data-rv="${m.id}|${d.s.n}">${self?'I recited it':'Heard it ✓'}</button><button class="btn sm" data-nw="${d.s.n}">Needs work</button>`)).join(''):'<div class="empty">Nothing due today. Reviews come back after 1, 3, 7, 14, 30 and 60 days.</div>';
+ if(ui.tab==='learning')qp.innerHTML=x.learning.length?x.learning.map(l=>row(l,`${stepper(l)}<button class="btn sm pri" data-mm="${l.s.n}">Memorized</button><button class="btn sm" data-rm="${l.s.n}">Remove</button>`)).join('')+`<p class="small muted">Use + when ${self?'you have':esc(m.name)+' has'} memorized another ayah.</p>`:'<div class="empty">Nothing in progress. Add a surah.</div>';
+ if(ui.tab==='mem')qp.innerHTML=x.mem.length?x.mem.map(l=>row(l,`<button class="btn sm" data-nw="${l.s.n}">Review tomorrow</button><button class="btn sm" data-rm="${l.s.n}">Remove</button>`)).join(''):'<div class="empty">No memorized surahs yet.</div>';
+ if(ui.tab==='all'){ui.f=ui.f||'all';qp.innerHTML=`<div class="row" style="margin-bottom:8px"><input type="search" id="sq" placeholder="Search by name or number" value="${esc(ui.q)}" style="flex:1;min-width:160px"><div class="seg">${[['all','All 114'],['amma','Juz ‘Amma'],['known','Known'],['todo','Not yet']].map(([k,l])=>`<button data-f="${k}" class="${ui.f===k?'on':''}">${l}</button>`).join('')}</div></div>
+  <p class="small muted" style="margin:0 0 6px">Tap <b>Know it</b> for surahs ${self?'you already know':esc(m.name)+' already knows'}, or <b>Learning</b> to start one.${ui.f==='amma'?' <button class="btn sm" id="allamma">Mark all of Juz ‘Amma known</button>':''}</p><div id="sl"></div>`;
+  const dl=()=>{const q=ui.q.trim().toLowerCase();let list=SURAHS.filter(s=>!q||s.name.toLowerCase().includes(q)||String(s.n)===q);const st=n=>m.quran&&m.quran[n]?m.quran[n].st:'';
+   if(ui.f==='amma')list=list.filter(s=>s.n>=78);if(ui.f==='known')list=list.filter(s=>st(s.n)==='memorized');if(ui.f==='todo')list=list.filter(s=>st(s.n)!=='memorized');
+   $('#sl').innerHTML=list.length?list.map(s=>{const v=st(s.n);const others=members.filter(o=>o!==m&&o.quran&&o.quran[s.n]&&o.quran[s.n].st==='learning');return `<div class="qrow"><span class="qn">${s.n}</span><b>${s.name}<br><small class="muted">${s.ay} ayahs${others.length?' · '+others.map(o=>o.role==='parent'?'you':esc(o.name)).join(', ')+' learning':''}</small></b><div class="seg sm3"><button data-set="${s.n}|" class="${!v?'on':''}" aria-label="not started">–</button><button data-set="${s.n}|learning" class="${v==='learning'?'on':''}">Learning</button><button data-set="${s.n}|memorized" class="${v==='memorized'?'on':''}">Know it</button></div></div>`}).join(''):'<div class="empty">No surahs here.</div>';
+   $$('[data-set]',qp).forEach(b=>b.onclick=()=>{const[n,v]=b.dataset.set.split('|');m.quran=m.quran||{};if(!v)delete m.quran[n];else if(v==='learning')m.quran[n]={st:'learning',done:(m.quran[n]&&m.quran[n].st==='learning'?m.quran[n].done:0),step:0,due:null};else m.quran[n]={st:'memorized',done:SURAHS[n-1].ay,step:0,due:addDays(x.today,1)};save();const sc=scrollY;familyQuran(app);scrollTo(0,sc)})};
+  $('#sq').oninput=e=>{ui.q=e.target.value;dl()};$$('[data-f]',qp).forEach(b=>b.onclick=()=>{ui.f=b.dataset.f;familyQuran(app)});
+  if($('#allamma'))$('#allamma').onclick=()=>{const b=$('#allamma');if(!b.dataset.c){b.dataset.c=1;b.textContent='Tap again to confirm (37 surahs)';return}m.quran=m.quran||{};for(let n=78;n<=114;n++)if(!m.quran[n]||m.quran[n].st!=='memorized')m.quran[n]={st:'memorized',done:SURAHS[n-1].ay,step:0,due:addDays(x.today,1+(n%7))};save();toast('Juz ‘Amma marked as known');familyQuran(app)};
+  dl()}
+ $$('[data-rv]',qp).forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.rv.split('|');reviewed(byId(id),n);familyQuran(app)});
+ $$('[data-nw]',qp).forEach(b=>b.onclick=()=>{const it=m.quran[b.dataset.nw];it.step=0;it.due=addDays(x.today,1);save();toast('Back for review tomorrow');familyQuran(app)});
+ $$('[data-mm]',qp).forEach(b=>b.onclick=()=>{const it=m.quran[b.dataset.mm];it.st='memorized';it.done=SURAHS[b.dataset.mm-1].ay;it.step=0;it.due=addDays(x.today,1);save();toast('Masha’Allah! First review tomorrow');familyQuran(app)});
+ $$('[data-rm]',qp).forEach(b=>b.onclick=()=>{if(!b.dataset.c){b.dataset.c=1;b.textContent='Tap again to remove';return}delete m.quran[b.dataset.rm];save();familyQuran(app)});
+ $$('[data-dn]',qp).forEach(b=>b.onclick=()=>{const[n,d]=b.dataset.dn.split('|');const it=m.quran[n];it.done=Math.max(0,Math.min(SURAHS[n-1].ay,(it.done||0)+ +d));if(it.done===SURAHS[n-1].ay){it.st='memorized';it.step=0;it.due=addDays(x.today,1);toast('Whole surah memorized — Masha’Allah!')}save();familyQuran(app)});
+}
+function reviewed(m,n){const it=m.quran[n];const today=dayKey(m);it.step=Math.min((it.step||0)+1,INT.length-1);it.due=addDays(today,INT[it.step]);const r=rec(m);r.quran.reviews++;if(!r.quran.surahs.includes(+n))r.quran.surahs.push(+n);missionMark(m,'quran');save();toast('Reviewed · next in '+INT[it.step]+' days')}
+function practiceCard(el,p){let t0=null,iv=null;const draw=()=>{const s=t0?Math.floor((Date.now()-t0)/1000):0;el.innerHTML=`<div class="row" style="justify-content:space-between"><div><b>Practice session</b><br><small class="muted">Time your recitation practice.</small></div><div class="row"><span class="pill" style="font-size:18px">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span><button class="btn ${t0?'':'pri'}" id="ss">${t0?'Finish':'Start'}</button></div></div>`;
+ $('#ss',el).onclick=()=>{if(!t0){t0=Date.now();ACTIVE={kind:'quran'};iv=setInterval(()=>{if(!el.isConnected)return clearInterval(iv);draw()},1000)}else{clearInterval(iv);const d=(Date.now()-t0)/1000;t0=null;ACTIVE=null;if(d>=30){rec(p).quran.sessions++;save();toast('Session saved')}else toast('Sessions under 30 seconds aren’t counted')}draw()}};draw()}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F8F5EE">
+<title>Little Language Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Amiri:wght@400;700&display=swap">
+<style>
+/* VOICE: calm, warm, Afia — a quiet learning room, not an arcade.
+   IDEA: a family study table — ivory paper, olive ink, brass details.
+   PICTURE: each working game is the picture; cards carry small brass motifs.
+   COLOUR and TYPE: ivory #F8F5EE, olive #313B33, muted brass; Cormorant Garamond headings, Nunito Sans body, Amiri for Arabic.
+   LAYOUT: one column on phones with a floating bottom bar; card grids on wider screens. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F8F5EE,#1B201C);--card:light-dark(#FFFDF8,#252B26);--ink:light-dark(#313B33,#EEE8DA);--mut:light-dark(#6E7268,#A7A99B);
+--pri:light-dark(#313B33,#D8C79C);--onpri:light-dark(#F8F5EE,#1B201C);--brass:light-dark(#9C7B45,#C9A86A);--soft:light-dark(#EFE8D9,#2F3630);
+--line:light-dark(#E2DACA,#3A423B);--ok:light-dark(#3F7346,#8FC08C);--okbg:light-dark(#E4EFDF,#26382A);--bad:light-dark(#A4493D,#E3907F);--badbg:light-dark(#F6E2DC,#40292A);--sh:0 1px 2px rgb(49 59 51/.06),0 6px 18px rgb(49 59 51/.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,44px)}h2{font-size:28px}h3{font-size:22px}
+p{margin:0 0 .8em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.ar{font-family:Amiri,"Noto Naskh Arabic",serif;direction:rtl}
+body[data-kid=rose]{--bg:light-dark(#FDF1F4,#1B201C);--soft:light-dark(#F9DDE5,#2F3630);--pri:light-dark(#B4426A,#E79AB4);--onpri:light-dark(#fff,#1B201C);--brass:light-dark(#D9708F,#E79AB4);--line:light-dark(#F1CFD9,#3A423B);--ink:light-dark(#4A2633,#EEE8DA)}
+body[data-kid=ocean]{--bg:light-dark(#EEF5FB,#1B201C);--soft:light-dark(#D6E7F5,#2F3630);--pri:light-dark(#2F5F8F,#8DB9E0);--onpri:light-dark(#fff,#1B201C);--brass:light-dark(#4A8BC2,#8DB9E0);--line:light-dark(#CBDDEE,#3A423B);--ink:light-dark(#1F3449,#EEE8DA)}
+body[data-kid=mint]{--bg:light-dark(#EEF7F2,#1B201C);--soft:light-dark(#D3EBDD,#2F3630);--pri:light-dark(#2F6E54,#8FCBAE);--onpri:light-dark(#fff,#1B201C);--brass:light-dark(#4FA07C,#8FCBAE);--line:light-dark(#C9E2D3,#3A423B);--ink:light-dark(#1F3A2D,#EEE8DA)}
+body[data-kid=lavender]{--bg:light-dark(#F4F1FA,#1B201C);--soft:light-dark(#E3DCF2,#2F3630);--pri:light-dark(#5B4A8B,#B7A6E0);--onpri:light-dark(#fff,#1B201C);--brass:light-dark(#8A73C2,#B7A6E0);--line:light-dark(#DAD1EC,#3A423B);--ink:light-dark(#2E2645,#EEE8DA)}
+body[data-kid=sunshine]{--bg:light-dark(#FFF8E8,#1B201C);--soft:light-dark(#FBE8B8,#2F3630);--pri:light-dark(#8A5A12,#E9C46A);--onpri:light-dark(#fff,#1B201C);--brass:light-dark(#D99A1E,#E9C46A);--line:light-dark(#F1DDA8,#3A423B);--ink:light-dark(#3E2C0F,#EEE8DA)}
+body[data-kid] .top{background:color-mix(in srgb,var(--bg) 92%,transparent)}body[data-kid] .catt{background:linear-gradient(160deg,var(--soft) 0%,var(--card) 85%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-weight:700}
+.back[hidden]{display:none}
+@media(max-width:480px){.back:not([hidden])+.brand{visibility:hidden}}
+.brand{display:flex;flex-direction:column;line-height:1.05;margin-right:auto}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){.brand b{font-size:19px}.back~.brand small{display:none}.chip{max-width:28vw}}
+.brand small{font-size:12px;color:var(--mut);letter-spacing:.02em}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:20px;background:var(--soft);font-weight:800;white-space:nowrap}
+.pill svg{width:18px;height:18px;color:var(--brass)}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:700;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) 120px}
+.nav{position:fixed;z-index:30;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:30px;background:var(--pri);box-shadow:0 10px 30px rgb(0 0 0/.18);width:min(560px,calc(100vw - 20px))}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;border:0;border-radius:24px;background:transparent;color:var(--onpri);opacity:.72;font-size:12px;font-weight:700}
+.nav button svg{width:22px;height:22px}
+.nav button.on{opacity:1;background:color-mix(in srgb,var(--onpri) 14%,transparent)}
+.nav[hidden],body.gaming .nav{display:none}
+</style>
+<header class="top">
+ <button class="back" id="backBtn" hidden aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+ <div class="brand"><b>Little Language Club</b><small>by Afia</small></div>
+ <span class="pill" id="starPill" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span id="starN">0</span></span>
+ <button class="chip" id="whoBtn" hidden></button>
+</header>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh)}
+.act{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;min-height:170px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:16px;box-shadow:var(--sh);transition:transform .15s}
+.act:hover{transform:translateY(-2px)}
+.act .go{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;flex:1;border-radius:16px}.act .go:focus-visible{outline:3px solid var(--brass);outline-offset:6px}
+.starb{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brass);display:grid;place-items:center;padding:0}
+.starb svg{width:24px;height:24px}.starb.on{background:var(--brass);color:#fff;border-color:var(--brass)}
+.starb.inl{position:static;display:inline-grid;vertical-align:middle;margin-left:6px;width:42px;height:42px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.catt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:150px;padding:16px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,var(--tint) 0%,var(--card) 85%);box-shadow:var(--sh)}
+:root[data-theme=dark] .catt{background:var(--card)}
+.catt b{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.05}.catt small{color:var(--mut);font-size:13px;line-height:1.3}.catt .tag{margin-top:auto}
+.catt .mot{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--card);color:var(--brass)}.catt .mot svg{width:28px;height:28px}
+.sheet{position:fixed;inset:0;z-index:90;background:rgb(27 32 28/.45);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.sheetbox{width:min(480px,100%);background:var(--card);border-radius:24px;padding:20px;box-shadow:0 20px 50px rgb(0 0 0/.3);animation:tin .2s;margin-bottom:max(10px,env(safe-area-inset-bottom))}
+.who-row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);margin:0;min-height:52px;font-weight:600}.who-row input{width:24px;height:24px;accent-color:var(--brass);flex:none}.who-row span{display:flex;flex-direction:column}
+@media(min-width:700px){.sheet{align-items:center}}
+.act .mot{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--brass)}
+.act .mot svg{width:30px;height:30px}
+.act b{font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.05}
+.act small{color:var(--mut);font-size:14px}
+.act .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.tag.lv{color:var(--brass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:800}
+.btn.pri{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;gap:4px;padding:4px;border-radius:26px;background:var(--soft);width:max-content;max-width:100%;overflow-x:auto}
+.seg button{min-height:42px;padding:0 16px;border:0;border-radius:22px;background:transparent;font-weight:800;color:var(--mut);white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:14px}
+.filters button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+input[type=search],input[type=text],input[type=number],input[type=date],input[type=time],input[type=password],select,textarea{min-height:48px;width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:16px}
+label{font-weight:700;font-size:14px;display:block;margin:10px 0 4px}
+.muted{color:var(--mut)}
+.small{font-size:14px}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec h2{margin:0}
+.empty{padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:20px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:60;background:var(--pri);color:var(--onpri);padding:12px 20px;border-radius:20px;font-weight:700;max-width:90vw;box-shadow:var(--sh);animation:tin .25s}
+@keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
+.mission{background:var(--pri);color:var(--onpri);border-radius:22px;padding:18px;margin-bottom:16px}
+.mission h3{margin:0 0 6px}
+.mission li{list-style:none;display:flex;gap:10px;align-items:center;padding:4px 0}
+.mission ul{padding:0;margin:6px 0 12px}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;display:inline-grid;place-items:center;flex:none;font-size:12px}
+.dot.done{background:var(--brass);border-color:var(--brass);color:#fff}
+.mission .btn{background:var(--onpri);color:var(--pri)}
+</style>
+<main id="app"><p class="muted">Loading…</p></main>
+<nav class="nav" id="nav" hidden aria-label="Sections">
+ <button data-tab="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 14h.01"/></svg>Play</button>
+ <button data-tab="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>Quran</button>
+ <button data-tab="stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6"/></svg>Read</button>
+ <button data-tab="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-4-5-1.5S12 7 12 7zm0 0c1-3 5-4 5-1.5S12 7 12 7z"/></svg>Goals</button>
+ <button data-tab="parent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Parent</button>
+</nav>
+<style>
+/* activity stage */
+.stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,3vw,26px);box-shadow:var(--sh);min-height:380px}
+.ahead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.ahead h1{margin:0}
+.lvl{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mut);font-weight:700}
+.lvl i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.lvl i.f{background:var(--brass)}
+.prompt{font-size:clamp(19px,3vw,24px);font-weight:800;margin:6px 0 14px}
+.hint{color:var(--mut);font-size:15px}
+.fb{min-height:28px;font-weight:800;margin:10px 0}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.win{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--card) 82%,transparent);border-radius:24px;z-index:5;animation:tin .3s}
+.winbox{text-align:center;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);max-width:340px}
+.winbox .wt{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;line-height:1.1}
+.burst{width:70px;height:70px;margin:0 auto 6px;color:var(--brass)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.opt{min-height:56px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:17px;text-align:left;box-shadow:0 3px 0 var(--line);transition:transform .08s}.opt:active{transform:translateY(2px)}
+.confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.shake{animation:shk .35s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.say{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--soft);font-weight:800;font-size:14px}
+.say svg{width:18px;height:18px}.say.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.kbd{display:flex;gap:8px;flex-wrap:wrap}
+.ansin{max-width:220px;font-size:22px;font-weight:800;text-align:center}
+.timesup{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgb(27 32 28/.55);padding:20px}
+</style>
