@@ -1,5 +1,5 @@
 // ================= UMAR'S JOURNEY — platformer, 99 levels =================
-// A fictional boy named Umar, inspired by the courage and fairness of Umar ibn al-Khattab (RA). No enemies are hurt:
+// IBRAHIM'S JOURNEY — a fictional boy named Ibrahim. No enemies are hurt:
 // run, jump, ride flying carpets, dodge rolling barrels and thorns, collect dates and the three golden stars, reach the gate.
 const UW=[
  {n:'Oasis Gardens',from:1,to:16,sky:['#9FD3E6','#F4E9D2'],sun:'#FFE6A3',far:'#B9C9B4',mid:'#7FA27A',top:'#7DAF5E',fill:'#C9A56E',fill2:'#B48E58',plat:'#D9B87A',acc:'#2E7D6B',night:false,style:'oasis'},
@@ -59,7 +59,7 @@ function genLevelSeed(L,toks,K){
  // backdrop features
  return{L,W,cols,len:x,ents,cp,gate,start:{x:2*TS,y:6*TS}};
 }
-// Every level is checked against Umar's real jump physics; a level that can't be finished is rebuilt.
+// Every level is checked against Ibrahim's real jump physics; a level that can't be finished is rebuilt.
 function levelOK(lv){const C=lv.cols,N=lv.len;const solid=(x,y)=>{const c=C[x];return c&&(c[y]===1||c[y]===2||c[y]===4)};const spike=(x,y)=>C[x]&&C[x][y]===3;
  const nodes=new Map();for(let x=0;x<N;x++)for(let y=1;y<ROWS;y++)if(solid(x,y)&&!solid(x,y-1)&&!spike(x,y-1)&&!(y>1&&solid(x,y-2)&&false))nodes.set(x+','+y,[x,y]);
  const springs=new Set(lv.ents.springs.map(s=>Math.round(s.x/TS)));
@@ -81,7 +81,7 @@ function tileArt(W){if(TILE_CACHE[W.n])return TILE_CACHE[W.n];const mk=(fn)=>{co
  const crum=mk(g=>{g.drawImage(plat,0,0,TS,TS);g.strokeStyle='rgba(60,30,10,.55)';g.lineWidth=1.3;g.beginPath();g.moveTo(6,4);g.lineTo(11,10);g.lineTo(8,15);g.moveTo(20,3);g.lineTo(17,9);g.lineTo(23,14);g.stroke()});
  return TILE_CACHE[W.n]={fill,top,plat,crum}}
 // ---------- the game ----------
-AG('umar',{title:'Umar’s Journey',desc:'Run and jump through 99 levels of gardens, rooftops, dunes, bazaars, forts and a sky city.',run(ctx){
+AG('umar',{title:'Ibrahim’s Journey',desc:'Run and jump through 99 levels of gardens, rooftops, dunes, bazaars, forts and a sky city.',run(ctx){
  const p=ctx.p;p.umar=p.umar||{best:{},unlocked:1};const U=p.umar;if(U.hearts==null){U.hearts=5;U.next=null;U.k=0}
  const HDELAY=[30,60,180,300,600];
  const tickHearts=()=>{const now=Date.now();let ch=false;while(U.hearts<5&&U.next&&now>=U.next){U.hearts++;U.k++;ch=true;U.next=U.hearts<5?U.next+HDELAY[Math.min(U.k,4)]*1000:null}if(U.hearts>=5){U.next=null;U.k=0}if(U.hearts<5&&!U.next){U.next=now+HDELAY[Math.min(U.k,4)]*1000;ch=true}if(ch)save();return U.hearts};
@@ -115,7 +115,7 @@ AG('umar',{title:'Umar’s Journey',desc:'Run and jump through 99 levels of gard
  body.ufsb{overflow:hidden}body.ufsb .top{display:none}`);
  let view='map',lvl=Math.min(U.unlocked,99);
  function map(){view='map';stopLoop();document.body.classList.remove('gaming','ufsb');SES.ufs=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
-  ctx.el.innerHTML=`<div class="umap"><div class="row" style="justify-content:space-between"><p class="prompt" style="margin:0">Choose a level</p><span class="uhw">${heartsHTML()}</span></div><p class="hint" style="margin:4px 0 10px">Each fall or bump costs a heart. Hearts come back over time — or climb to a wisdom lamp and answer its question to earn one.</p><p class="hint" style="margin-top:-8px">Umar is a boy on a journey across six worlds. Collect dates and the three golden stars, then reach the gate. No one gets hurt — just jump, dodge and explore!</p>
+  ctx.el.innerHTML=`<div class="umap"><div class="row" style="justify-content:space-between"><p class="prompt" style="margin:0">Choose a level</p><span class="uhw">${heartsHTML()}</span></div><p class="hint" style="margin:4px 0 10px">Each fall or bump costs a heart. Hearts come back over time — or climb to a wisdom lamp and answer its question to earn one.</p><p class="hint" style="margin-top:-8px">Ibrahim is a boy on a journey across six worlds. Collect dates and the three golden stars, then reach the gate. No one gets hurt — just jump, dodge and explore!</p>
   ${UW.map((w,wi)=>`<div class="wld"><i style="background:${w.acc}"></i><b>World ${wi+1}: ${w.n}</b><span class="small muted">Levels ${w.from}–${w.to}</span></div><div class="ugrid">${Array.from({length:w.to-w.from+1},(_,i)=>{const n=w.from+i,lock=n>U.unlocked,b=U.best[n];return `<button class="ulv ${lock?'lock':''} ${n===lvl?'cur':''}" data-l="${n}" style="background:linear-gradient(160deg,${w.acc},${w.mid})" ${lock?'disabled aria-label="locked"':''}>${lock?'🔒':n}${b!=null?`<small>${'★'.repeat(b)}${'☆'.repeat(3-b)}</small>`:''}</button>`}).join('')}</div>`).join('')}</div>`;
   $$('.ulv',ctx.el).forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;if(tickHearts()<1){toast('No hearts left — the next one comes back soon');return}play()});
   const cur=$('.ulv.cur',ctx.el);if(cur&&U.unlocked>8)setTimeout(()=>cur.scrollIntoView({block:'center'}),50)}
