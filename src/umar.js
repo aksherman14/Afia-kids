@@ -81,7 +81,7 @@ function tileArt(W){if(TILE_CACHE[W.n])return TILE_CACHE[W.n];const mk=(fn)=>{co
  const crum=mk(g=>{g.drawImage(plat,0,0,TS,TS);g.strokeStyle='rgba(60,30,10,.55)';g.lineWidth=1.3;g.beginPath();g.moveTo(6,4);g.lineTo(11,10);g.lineTo(8,15);g.moveTo(20,3);g.lineTo(17,9);g.lineTo(23,14);g.stroke()});
  return TILE_CACHE[W.n]={fill,top,plat,crum}}
 // ---------- the game ----------
-AG('umar',{title:'Ibrahim’s Journey',desc:'Run and jump through 99 levels of gardens, rooftops, dunes, bazaars, forts and a sky city.',run(ctx){
+AG('umar',{noLevel:true,title:'Ibrahim’s Journey',desc:'Run and jump through 99 levels of gardens, rooftops, dunes, bazaars, forts and a sky city.',run(ctx){
  const p=ctx.p;p.umar=p.umar||{best:{},unlocked:1};const U=p.umar;if(U.hearts==null){U.hearts=5;U.next=null;U.k=0}
  const HDELAY=[30,60,180,300,600];
  const tickHearts=()=>{const now=Date.now();let ch=false;while(U.hearts<5&&U.next&&now>=U.next){U.hearts++;U.k++;ch=true;U.next=U.hearts<5?U.next+HDELAY[Math.min(U.k,4)]*1000:null}if(U.hearts>=5){U.next=null;U.k=0}if(U.hearts<5&&!U.next){U.next=now+HDELAY[Math.min(U.k,4)]*1000;ch=true}if(ch)save();return U.hearts};

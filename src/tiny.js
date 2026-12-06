@@ -56,7 +56,7 @@ function openTiny(ctx){const p=ctx.p,lang=p.lang||'en';let i=SES.ui.tinyI||0,el,
  function close(){clearInterval(tick);save();root.remove();document.body.classList.remove('ufsb');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}ACTIVE=null;logTask(p,'tiny',{first:true,star:false});back()}
  show();
 }
-ACT.tiny={kind:'game',subj:'Little ones',title:'Little Ones Play',desc:'Piano, drums, bubbles, colours, shapes, animals, family words, Alif Ba Ta and a night sky. Locked full screen — only a grown-up can leave.',run(ctx){
+ACT.tiny={noLevel:true,kind:'game',subj:'Little ones',title:'Little Ones Play',desc:'Piano, drums, bubbles, colours, shapes, animals, family words, Alif Ba Ta and a night sky. Locked full screen — only a grown-up can leave.',run(ctx){
  ctx.el.innerHTML=`<div style="text-align:center;padding:20px"><p class="prompt">Ready to play?</p><p class="hint">The screen locks while your little one plays. Swipe to change activity. A grown-up taps ✕ and answers a question to leave.</p><button class="btn pri" id="tgo" style="min-height:64px;font-size:20px;padding:0 34px">Start</button></div>`;$('#tgo').onclick=()=>openTiny(ctx)}};
 
 // ================= FIRST LETTER (ages 4–7) with Islamic & everyday words =================

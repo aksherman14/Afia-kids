@@ -20,7 +20,7 @@ function familyQuran(app,prm){
   const st=members.map(m=>({m,...qStats(m)}));
   const learnMap={};st.forEach(x=>x.it.filter(i=>i.st==='learning').forEach(i=>{(learnMap[i.s.n]=learnMap[i.s.n]||[]).push(x.m)}));
   const tog=Object.entries(learnMap).filter(([,ms])=>ms.length>1);
-  app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="margin:0">Family Quran</h1><button class="btn pri" id="grd">📖 Read & listen</button></div>${seg}
+  app.innerHTML=`<div class="row" style="justify-content:space-between"><h1 style="margin:0">Family Quran</h1><button class="btn pri" id="grd"><span class="bi">${MOT.Quran}</span>Read & listen</button></div>${seg}
   ${tog.length?`<div class="together"><h3>Learning together</h3><div class="chips">${tog.map(([n,ms])=>`<span class="chip2">${SURAHS[n-1].name} · ${ms.map(m=>m.role==='parent'?'you':esc(m.name)).join(', ')}</span>`).join('')}</div><p class="small" style="margin:0;opacity:.85">Recite these to each other — it helps everyone remember.</p></div>`:''}
   <div class="fam">${st.map(x=>`<div class="mem"><h3><span class="av">${esc((x.m.role==='parent'?'Me':x.m.name)[0])}</span>${x.m.role==='parent'?'Me':esc(x.m.name)}</h3>
    <p class="small muted" style="margin:6px 0 0"><b style="color:var(--ink)">${x.mem.length}/114 surahs</b> · ${x.learning.length} learning · ${x.ay.toLocaleString()} ayahs</p>
@@ -28,7 +28,7 @@ function familyQuran(app,prm){
    ${x.due.length?`<p class="small" style="margin:10px 0 4px;font-weight:800">Review today</p><div class="qact">${x.due.map(d=>`<button class="btn sm" data-rv="${x.m.id}|${d.s.n}">${d.s.name} ✓</button>`).join('')}</div><p class="small muted" style="margin:4px 0 0">${x.m.role==='parent'?'Tap after you recite it.':'Tap after you hear '+esc(x.m.name)+' recite it.'}</p>`:'<p class="small muted" style="margin:10px 0 0">Nothing to review today.</p>'}
    ${x.learning.length?`<div class="chips">${x.learning.map(l=>`<span class="chip2">${l.s.name} ${l.done||0}/${l.s.ay}</span>`).join('')}</div>`:''}
    <button class="btn sm pri" data-open="${x.m.id}" style="margin-top:8px">Open ${x.m.role==='parent'?'my':esc(x.m.name)+'’s'} Quran</button></div>`).join('')}</div>
-  <div class="row" style="margin-top:16px"><button class="btn" id="qq">Quran questions</button><button class="btn" id="gdu">🤲 Duas & adhkar</button></div>`;$('#gdu').onclick=()=>go('duas');
+  <div class="row" style="margin-top:16px"><button class="btn" id="qq">Quran questions</button><button class="btn" id="gdu"><span class="bi">${DUA_I}</span>Duas & adhkar</button></div>`;$('#gdu').onclick=()=>go('duas');
   bindSeg();$('#grd').onclick=()=>go('reader');$$('[data-open]',app).forEach(b=>b.onclick=()=>go('quran',{who:b.dataset.open,tab:'all'}));
   $$('[data-rv]',app).forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.rv.split('|');reviewed(byId(id),n);familyQuran(app)});
   $('#qq').onclick=()=>openAct('quizquran');return}
