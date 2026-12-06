@@ -4,7 +4,8 @@ Usage: AZ_KEY=... AZ_REGION=eastus python3 gen.py [--sample] [--only en,uz]
 Writes /home/claude/voice/out/<id>.mp3 and skips clips that already exist."""
 import json, os, sys, time, html, urllib.request, urllib.error
 
-KEY = os.environ['AZ_KEY']  # Azure Speech key (Free F0 tier). Never commit it.; REGION = os.environ.get('AZ_REGION', 'eastus')
+# Azure Speech key (Free F0 tier). Never commit it.
+KEY = os.environ['AZ_KEY']; REGION = os.environ.get('AZ_REGION', 'eastus')
 URL = f'https://{REGION}.tts.speech.microsoft.com/cognitiveservices/v1'
 VOICE = {'en': ('en-US', 'en-US-AvaNeural'), 'uz': ('uz-UZ', 'uz-UZ-MadinaNeural'),
          'ru': ('ru-RU', 'ru-RU-SvetlanaNeural'), 'ar': ('ar-SA', 'ar-SA-ZariyahNeural')}
