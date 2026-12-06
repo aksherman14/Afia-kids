@@ -101,8 +101,8 @@ G('memory',{title:'Memory',subj:'Language',desc:'Flip cards and find the matchin
  .mc .em{font-size:clamp(28px,7vw,42px)}`);
  let flips;
  function round(){flips=0;const L=ctx.L,lg=ctx.lang;let pairs;
-  if(L===0)pairs=shuffle(VOCAB).slice(0,6).map(v=>[`<span class="em">${v.p}</span>`,`<span class="em">${v.p}</span>`]);
-  else if(L===1)pairs=shuffle(VOCAB).slice(0,8).map(v=>[`<span class="em">${v.p}</span>`,`<span class="${lg==='ar'?'ar':''}">${esc(v[lg])}</span>`]);
+  if(L===0)pairs=shuffle(VOCAB).slice(0,6).map(v=>[`<span class="em">${pic(v.p)}</span>`,`<span class="em">${pic(v.p)}</span>`]);
+  else if(L===1)pairs=shuffle(VOCAB).slice(0,8).map(v=>[`<span class="em">${pic(v.p)}</span>`,`<span class="${lg==='ar'?'ar':''}">${esc(v[lg])}</span>`]);
   else if(L===2)pairs=shuffle([[6,7],[7,8],[8,9],[6,8],[7,9],[9,9],[12,4],[11,6],[8,8],[6,6]]).slice(0,8).map(([a,b])=>[`${a} × ${b}`,`${a*b}`]);
   else pairs=shuffle([['3/8','37.5%'],['1/3','33⅓%'],['5/8','62.5%'],['7/20','35%'],['2³','8'],['√81','9'],['10²','100'],['0.125','1/8'],['4/5','80%'],['3²+4²','5²']]).slice(0,10);
   const cards=shuffle(pairs.flatMap((p,i)=>[{h:p[0],i},{h:p[1],i}]));const n=cards.length<=12?4:cards.length<=16?4:5;
@@ -126,7 +126,7 @@ G('spelling',{title:'Spelling',subj:'Language',desc:'Build the word from letter 
  let tries;
  function round(){tries=0;const L=ctx.L;const lg=L>=2&&ctx.lang==='en'?'en':ctx.lang;let word,clue,model='',extra=0;
   if(L>=2&&lg==='en'){const d=pick(DEFS);word=d[0];clue=`<p class="prompt">${esc(d[1])}</p>`;extra=L===2?2:3}
-  else{const v=pick(VOCAB.filter(v=>toks(v[lg],lg).length<=(L===0?5:8)));word=v[lg];clue=`<div class="pic">${v.p}</div>`;if(L===0)model=word;extra=L===0?0:2;if(lg!=='en'&&L>=1)clue+=`<p class="hint" style="text-align:center">English: ${esc(v.en)}</p>`}
+  else{const v=pick(VOCAB.filter(v=>toks(v[lg],lg).length<=(L===0?5:8)));word=v[lg];clue=`<div class="pic">${pic(v.p)}</div>`;if(L===0)model=word;extra=L===0?0:2;if(lg!=='en'&&L>=1)clue+=`<p class="hint" style="text-align:center">English: ${esc(v.en)}</p>`}
   const t=toks(word,lg);const al=Array.from(ALPH[lg]);const pool=[...t];for(let i=0;i<extra;i++)pool.push(pick(al));
   const tiles=shuffle(pool).map((x,i)=>({x,i,used:false}));const slots=Array(t.length).fill(null);const rtl=lg==='ar';
   const draw=()=>{ctx.el.innerHTML=`${clue}${model?`<div class="model ${rtl?'ar':''}">${esc(model)}</div>`:''}<div class="row" style="justify-content:center">${sayBtn(word,lg,'Hear the word')}</div>

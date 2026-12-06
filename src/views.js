@@ -68,7 +68,7 @@ VIEWS.stories=app=>{
  $$('[data-set]',app).forEach(b=>b.onclick=()=>{ui.set=b.dataset.set;VIEWS.stories(app)});
  const kidOff=p.role==='child'?(p.storyOff||[]):[];
  const draw=()=>{const q=ui.q.trim().toLowerCase();const list=SET.filter(s=>!kidOff.includes(s.id)).filter(s=>!q||(s.name+' '+s.place+' '+s.era).toLowerCase().includes(q));
-  $('#sl').innerHTML=(ui.set==='prophets'?['Prophets']:ERAS).map(e=>{const xs=list.filter(s=>s.era===e);if(!xs.length)return'';return `<div class="sec"><h2>${e}</h2></div><div class="grid">${xs.map(s=>`<button class="act" data-s="${s.id}"><span class="mot">${MOT.Reading}</span><b>${esc(s.name)}</b><small>${esc(s.years)} · ${esc(s.place)}</small><span class="meta"><span class="tag lv">${Math.max(1,Math.round(words(s[lv])/SLV[lv].wpm))} min read</span><span class="tag">${SLV[lv].n}</span>${rec(p).storyDone&&rec(p).storyDone.includes(s.id)?'<span class="tag">Read today</span>':''}</span></button>`).join('')}</div>`}).join('')||'<div class="empty">No stories match.</div>';
+  $('#sl').innerHTML=(ui.set==='prophets'?['Prophets']:ERAS).map(e=>{const xs=list.filter(s=>s.era===e);if(!xs.length)return'';return `<div class="sec"><h2>${e}</h2></div><div class="grid">${xs.map(s=>`<button class="act" data-s="${s.id}"><img class="cov" src="art/cv-${s.id}.webp" loading="lazy" alt=""><b>${esc(s.name)}</b><small>${esc(s.years)} · ${esc(s.place)}</small><span class="meta"><span class="tag lv">${Math.max(1,Math.round(words(s[lv])/SLV[lv].wpm))} min read</span><span class="tag">${SLV[lv].n}</span>${rec(p).storyDone&&rec(p).storyDone.includes(s.id)?'<span class="tag">Read today</span>':''}</span></button>`).join('')}</div>`}).join('')||'<div class="empty">No stories match.</div>';
   $$('[data-s]',app).forEach(b=>b.onclick=()=>go('story',{id:b.dataset.s}))};
  $('#sq').oninput=e=>{ui.q=e.target.value;draw()};draw();
 };
@@ -76,7 +76,7 @@ VIEWS.story=(app,{id})=>{
  const p=P(),s=STORIES.find(x=>x.id===id)||PROPHETS.find(x=>x.id===id);if(!s)return back();
  const lvs=levelsFor(p);const ui=SES.ui.story=SES.ui.story||{fs:19};let lv=ui.lv&&lvs.includes(ui.lv)?ui.lv:lvs[lvs.length-1];
  const draw=()=>{const txt=s[lv];
-  app.innerHTML=`<article><p class="small muted" style="margin:0">${esc(s.era)} · ${esc(s.place)}</p><h1>${esc(s.name)}</h1><p class="muted">${esc(s.years)}</p>
+  app.innerHTML=`<article><p class="small muted" style="margin:0">${esc(s.era)} · ${esc(s.place)}</p><h1>${esc(s.name)}</h1><p class="muted">${esc(s.years)}</p><img class="cvb" src="art/cv-${s.id}.webp" alt="">
   ${lvs.length>1?`<div class="seg" style="margin-bottom:12px">${lvs.map(l=>`<button data-l="${l}" class="${l===lv?'on':''}">${SLV[l].n}</button>`).join('')}</div>`:''}
   <div class="row" style="margin-bottom:14px"><span class="tag lv">${words(txt)} words · about ${Math.max(1,Math.round(words(txt)/SLV[lv].wpm))} min</span><span class="tag">${SLV[lv].a}</span><button class="btn sm" id="fm" aria-label="smaller text">A−</button><button class="btn sm" id="fp" aria-label="larger text">A+</button></div>
   <div class="story card" style="--fs:${ui.fs}px">${txt.split('\n\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div>

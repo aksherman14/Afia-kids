@@ -55,8 +55,8 @@ function practice(ctx,make,{inputType='num'}={}){
 ACT.mathpractice={kind:'lesson',title:'Math Practice',subj:'Math',langs:'EN · UZ · RU · AR numbers',desc:'Grade-based math that grows with you. Six right answers unlock the next level.',run(ctx){practice(ctx,()=>genMath(ctx.grade,ctx.lvl))}};
 ACT.wordhunt={kind:'lesson',title:'Word Hunt',subj:'Language',langs:'EN · UZ · RU · AR',desc:'Match words, pictures and meanings.',run(ctx){
  practice(ctx,()=>{const L=ctx.L,lg=ctx.lang;
-  if(L===0){const opts=shuffle(VOCAB).slice(0,3);const t=pick(opts);return{q:'Which word matches the picture?',about:'Picture '+t.p,html:`<div style="font-size:84px;text-align:center">${t.p}</div>`,opts:opts.map(o=>`<span class="${lg==='ar'?'ar':''}" style="font-size:22px">${esc(o[lg])}</span>`),right:opts.indexOf(t),say:t[lg],sayLang:lg,skill:'vocabulary'}}
-  if(L===1){const opts=shuffle(VOCAB).slice(0,4);const t=pick(opts);return{q:`Find the picture for: ${t[lg]}`,opts:opts.map(o=>`<span style="font-size:44px">${o.p}</span>`),right:opts.indexOf(t),say:t[lg],sayLang:lg,skill:'vocabulary'}}
+  if(L===0){const opts=shuffle(VOCAB).slice(0,3);const t=pick(opts);return{q:'Which word matches the picture?',about:'Picture '+t.p,html:`<div style="font-size:84px;text-align:center">${pic(t.p)}</div>`,opts:opts.map(o=>`<span class="${lg==='ar'?'ar':''}" style="font-size:22px">${esc(o[lg])}</span>`),right:opts.indexOf(t),say:t[lg],sayLang:lg,skill:'vocabulary'}}
+  if(L===1){const opts=shuffle(VOCAB).slice(0,4);const t=pick(opts);return{q:`Find the picture for: ${t[lg]}`,opts:opts.map(o=>`<span style="font-size:44px">${pic(o.p)}</span>`),right:opts.indexOf(t),say:t[lg],sayLang:lg,skill:'vocabulary'}}
   const opts=shuffle(DEFS).slice(0,4);const t=pick(opts);return{q:`Which word means: “${t[1]}”?`,opts:opts.map(o=>esc(o[0])),right:opts.indexOf(t),say:t[1],skill:'vocabulary'}})}};
 ACT.readpractice={kind:'lesson',title:'Reading Practice',subj:'Reading',desc:'Read a short passage and answer questions about it.',run(ctx){
  const bank=READING[ctx.L];let pi=rnd(0,bank.length-1),qi=0;
