@@ -2802,7 +2802,9 @@ function mkProfile(name,age,grade,lang,role){
  return {id:uid(),name,age,grade,lang,role,stars:0,ap:{},apInit:false,quranOK:!(role==='child'&&+age<5),muted:false,sfxOff:false,cap:0,hoursOn:false,from:'15:00',to:'19:30',
   tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/New_York',quranCounts:true,mission:{on:false,acts:[]},goalsOn:true,rate:10,goal:null,prog:{},quran:{},storyLevel:null,recent:[]}
 }
-function load(){try{const j=localStorage.getItem(KEY);if(j)S=JSON.parse(j)}catch(e){}if(!S||!S.profiles)S=null;}
+function seedTest(){const ps=[mkProfile('Parent',34,13,'en','parent')];for(let a=2;a<=18;a++){const k=mkProfile('Age '+a,a,a>=18?13:Math.max(0,Math.min(12,a-5)),'en','child');k.quranOK=a>=5;ps.push(k)}return {demo:true,testFamily:true,pin:'111111',fails:0,lockUntil:0,days:{},profiles:ps}}
+function load(){try{const j=localStorage.getItem(KEY);if(j)S=JSON.parse(j)}catch(e){}if(!S||!S.profiles)S=null;
+ try{if(/[?&]testfamily=1/.test(location.search)&&!(S&&S.testFamily)){if(!S||S.demo){S=seedTest();localStorage.setItem(KEY,JSON.stringify(S))}}}catch(e){}}
 // Saved in this browser, and — for the owner and invited family members signed in to Claude — also in the page's private storage, so the family and PIN survive across devices and cleared browsers.
 // Safety: nothing is pushed until the first sync check has finished (so a new device can't overwrite the real family), and a sample (demo) family is never pushed.
 let SYNC=null,syncOff=false,pushT=null,pushing=false,pushAgain=false,SYNC_OK=false,SYNC_ON=false;const SYNC_WAIT=[];
@@ -2976,7 +2978,7 @@ function bindPin(root,done){const ins=$$('.pd',root);const val=()=>ins.map(y=>y.
   x.onfocus=()=>{const f=ins.findIndex(y=>!y.value);if(f>=0&&f<i)ins[f].focus()}});
  setTimeout(()=>{if(ins[0]&&!ins[0].disabled)ins[0].focus()},40);
  return{clear(){ins.forEach(y=>y.value='');ins[0]&&ins[0].focus()},dis(on){ins.forEach(y=>y.disabled=on)},shake(){const g=$('.pinbx',root);if(g){g.classList.add('shake');setTimeout(()=>g.classList.remove('shake'),400)}}}}
-const demoBanner=()=>S&&S.demo?`<div class="demob" role="note">Demo — parent PIN is 111111</div>`:'';
+const demoBanner=()=>S&&S.demo?`<div class="demob" role="note">${S.testFamily?'Test family (ages 2–18)':'Demo'} — parent PIN is 111111</div>`:'';
 const pinLen=()=>/^\d{4,12}$/.test(String(S&&S.pin||''))?String(S.pin).length:6;
 // PIN prompt (modal, above everything). Resolves true/false.
 function askPin(title,body=''){return new Promise(res=>{const d=document.createElement('div');d.className='timesup pinask';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
@@ -3240,7 +3242,7 @@ const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–
 const fitsAge=(p,a)=>{const[lo,hi]=a.ages||[3,99];return p.age>=lo&&p.age<=hi};
 // what one profile can see: approved, age-appropriate, plus anything a parent starred for them
 // sample family: every category, one item in each (tests set localStorage.llcTestFull='1' or window.__llcTest for everything)
-function demoLim(){if(!S||!S.demo)return false;try{if(window.__llcTest||localStorage.getItem('llcTestFull')==='1')return false}catch(e){}return true}
+function demoLim(){if(!S||!S.demo||S.testFamily)return false;try{if(window.__llcTest||localStorage.getItem('llcTestFull')==='1')return false}catch(e){}return true}
 const firstPer=r=>r.filter(([,a],i)=>r.findIndex(([,b])=>b.subj===a.subj)===i);
 const DEMO_NOTE=()=>`<div class="demon"><span${langAttr()}>${esc(L4({en:'Preview — sign up to unlock everything',uz:'Namuna — hammasini ochish uchun roʻyxatdan oʻting',ru:'Пробная версия — зарегистрируйтесь, чтобы открыть всё',ar:'معاينة — سجّل لفتح كل شيء'}))}</span></div>`;
 function visibleFor(p){const r=visibleFor0(p);return demoLim()?firstPer(r):r}
@@ -19276,6 +19278,7 @@ VIEWS.setup=(app,prm)=>{
  $$('[data-rk]',app).forEach(b=>b.onclick=()=>{keep();kidsF.splice(+b.dataset.rk,1);draw()});
  if($('#ak'))$('#ak').onclick=()=>{if(kidsF.length<8){keep();kidsF.push({name:'',age:''});draw();const n=$('#kn'+(kidsF.length-1));if(n)n.focus()}};
  if($('#demo'))$('#demo').onclick=()=>{S=seed();save();go('who',{},false,true)};
+ if($('#demo')&&!$('#testfam')){const b=document.createElement('button');b.id='testfam';b.className='btn';b.textContent='Load test family (one child for every age 2–18)';$('#demo').after(b);b.onclick=()=>{S=seedTest();save();go('who',{},false,true)}}
  const restore=txt=>{const m=$('#rm');try{txt=(txt||'').trim();let data;if(txt.startsWith('LLC1:'))data=JSON.parse(decodeURIComponent(escape(atob(txt.slice(5)))));else data=JSON.parse(txt);if(!data||!data.profiles||!data.pin)throw 0;S=data;save();m.className='fb ok';m.textContent=T('rsok');SES.ui={};SES.pid=null;SES.parent=false;setTimeout(()=>go('who',{},false,true),700)}catch(e){m.className='fb bad';m.textContent=T('rsbad')}};
  $('#rs1').onclick=()=>restore($('#rc').value);$('#rf').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>restore(rd.result);rd.readAsText(f)};
  $('#sf').onsubmit=e=>{e.preventDefault();keep();const m=$('#sm');const pn=su.pn.trim(),a=su.p1,b=su.p2;
@@ -20273,7 +20276,7 @@ VIEWS.psurahs=(app,{pid})=>{if(!guard(app))return;const k=byId(pid);if(!k)return
  $('#psq').oninput=e=>{ui.q=e.target.value;dl()};dl()};
 // "Learning level" lands on the grade field
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lrow[data-aptab="pf"]');if(b&&/Learning level/.test(b.textContent))setTimeout(()=>{const g=$('#gr');if(g){g.scrollIntoView({block:'center'});g.focus()}},120)},true);
-}</script><script>window.APPV="20261207-145553";
+}</script><script>window.APPV="20261207-154534";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

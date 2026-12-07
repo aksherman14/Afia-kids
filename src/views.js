@@ -283,6 +283,7 @@ VIEWS.setup=(app,prm)=>{
  $$('[data-rk]',app).forEach(b=>b.onclick=()=>{keep();kidsF.splice(+b.dataset.rk,1);draw()});
  if($('#ak'))$('#ak').onclick=()=>{if(kidsF.length<8){keep();kidsF.push({name:'',age:''});draw();const n=$('#kn'+(kidsF.length-1));if(n)n.focus()}};
  if($('#demo'))$('#demo').onclick=()=>{S=seed();save();go('who',{},false,true)};
+ if($('#demo')&&!$('#testfam')){const b=document.createElement('button');b.id='testfam';b.className='btn';b.textContent='Load test family (one child for every age 2–18)';$('#demo').after(b);b.onclick=()=>{S=seedTest();save();go('who',{},false,true)}}
  const restore=txt=>{const m=$('#rm');try{txt=(txt||'').trim();let data;if(txt.startsWith('LLC1:'))data=JSON.parse(decodeURIComponent(escape(atob(txt.slice(5)))));else data=JSON.parse(txt);if(!data||!data.profiles||!data.pin)throw 0;S=data;save();m.className='fb ok';m.textContent=T('rsok');SES.ui={};SES.pid=null;SES.parent=false;setTimeout(()=>go('who',{},false,true),700)}catch(e){m.className='fb bad';m.textContent=T('rsbad')}};
  $('#rs1').onclick=()=>restore($('#rc').value);$('#rf').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>restore(rd.result);rd.readAsText(f)};
  $('#sf').onsubmit=e=>{e.preventDefault();keep();const m=$('#sm');const pn=su.pn.trim(),a=su.p1,b=su.p2;

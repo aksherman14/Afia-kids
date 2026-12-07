@@ -1,0 +1,1867 @@
+{
+ "ages": {
+  "2": {
+   "categories": [
+    "Little ones",
+    "Math",
+    "Logic",
+    "Science",
+    "History",
+    "World languages"
+   ],
+   "activities": {
+    "Little ones": [
+     "Shadow Match [shadowmatch]",
+     "Tidy-Up Baskets [tidybaskets]",
+     "Big Piece Puzzles [bigpuzzles]",
+     "Bee Paths [beepaths]",
+     "Little Ones Play [tiny]"
+    ],
+    "Math": [
+     "Ten-Frame Dates [tenframe]"
+    ],
+    "Logic": [
+     "Sort It! [sortit]"
+    ],
+    "Science": [
+     "Sink or Float [sinkfloat]"
+    ],
+    "History": [
+     "Then & Now [thennow]"
+    ],
+    "World languages": [
+     "Listen & Tap [listentap]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 10,
+   "stories": "Great Muslims\nProphets\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: First reader (ages 4–7).\n\nRead together with a grown-up.\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nFirst reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1 min\nFirst reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1 min\nFirst reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1 min\nFirst reader\nAishah bint Abi",
+   "quran": "(tab not available)"
+  },
+  "3": {
+   "categories": [
+    "Little ones",
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Science",
+    "History",
+    "Money",
+    "World languages"
+   ],
+   "activities": {
+    "Little ones": [
+     "Shadow Match [shadowmatch]",
+     "Feed the Camel [feedcamel]",
+     "Tidy-Up Baskets [tidybaskets]",
+     "Big Piece Puzzles [bigpuzzles]",
+     "Bee Paths [beepaths]",
+     "What Happens Next? [whatnext]",
+     "Little Ones Play [tiny]",
+     "First Letter [firstletter]"
+    ],
+    "Action": [
+     "Letter Catch [lettercatch]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Ten-Frame Dates [tenframe]"
+    ],
+    "Logic": [
+     "Pattern Builder [patterns]",
+     "Sort It! [sortit]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Syllable Steps & Rhyme [syllablesteps]",
+     "Letters & tracing [letters]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Science": [
+     "Sink or Float [sinkfloat]"
+    ],
+    "History": [
+     "Then & Now [thennow]"
+    ],
+    "Money": [
+     "Coin Jars [coinjars]"
+    ],
+    "World languages": [
+     "Listen & Tap [listentap]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 21,
+   "stories": "Great Muslims\nProphets\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: First reader (ages 4–7).\n\nRead together with a grown-up.\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nFirst reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1 min\nFirst reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1 min\nFirst reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1 min\nFirst reader\nAishah bint Abi",
+   "quran": "(tab not available)"
+  },
+  "4": {
+   "categories": [
+    "Little ones",
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Science",
+    "History",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Little ones": [
+     "Shadow Match [shadowmatch]",
+     "Feed the Camel [feedcamel]",
+     "Date Palm Path [datepalmpath]",
+     "Tidy-Up Baskets [tidybaskets]",
+     "Big Piece Puzzles [bigpuzzles]",
+     "Bee Paths [beepaths]",
+     "What Happens Next? [whatnext]",
+     "Little Ones Play [tiny]",
+     "First Letter [firstletter]"
+    ],
+    "Action": [
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Letter Catch [lettercatch]",
+     "Red Lantern, Green Lantern [redlantern]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Ten-Frame Dates [tenframe]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Sudoku [sudoku]",
+     "Pattern Builder [patterns]",
+     "Sort It! [sortit]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Spelling [spelling]",
+     "Sound Blender [soundblender]",
+     "Syllable Steps & Rhyme [syllablesteps]",
+     "Letters & tracing [letters]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Science": [
+     "Sink or Float [sinkfloat]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Then & Now [thennow]"
+    ],
+    "Money": [
+     "Coin Jars [coinjars]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]"
+    ],
+    "World languages": [
+     "Listen & Tap [listentap]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 33,
+   "stories": "Great Muslims\nProphets\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: First reader (ages 4–7).\n\nRead together with a grown-up.\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nFirst reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1 min\nFirst reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1 min\nFirst reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1 min\nFirst reader\nAishah bint Abi",
+   "quran": "(tab not available)"
+  },
+  "5": {
+   "categories": [
+    "Little ones",
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Little ones": [
+     "Shadow Match [shadowmatch]",
+     "Feed the Camel [feedcamel]",
+     "Date Palm Path [datepalmpath]",
+     "Tidy-Up Baskets [tidybaskets]",
+     "Big Piece Puzzles [bigpuzzles]",
+     "What Happens Next? [whatnext]",
+     "Little Ones Play [tiny]",
+     "First Letter [firstletter]"
+    ],
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Letter Catch [lettercatch]",
+     "Red Lantern, Green Lantern [redlantern]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Number Line Rocket [rocket]",
+     "Ten-Frame Dates [tenframe]",
+     "Estimation Jar [estimationjar]",
+     "What Time Is It? [clock]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Pattern Builder [patterns]",
+     "Sort It! [sortit]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Spelling [spelling]",
+     "Sound Blender [soundblender]",
+     "Syllable Steps & Rhyme [syllablesteps]",
+     "Letters & tracing [letters]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Reading": [
+     "Read & Match [readmatch]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Food Chain [foodchain]",
+     "Sink or Float [sinkfloat]",
+     "Water Cycle Sim [watercycle]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Then & Now [thennow]"
+    ],
+    "Geography": [
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]",
+     "Coin Jars [coinjars]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]"
+    ],
+    "World languages": [
+     "Listen & Tap [listentap]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 51,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: First reader (ages 4–7).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nFirst reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1 min\nFirst reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1 min\nFirst reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1 min\nFirst reader\nAishah bint Abi Bakr (may Allah",
+   "quran": "(tab not available)"
+  },
+  "6": {
+   "categories": [
+    "Little ones",
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Little ones": [
+     "Date Palm Path [datepalmpath]",
+     "What Happens Next? [whatnext]",
+     "First Letter [firstletter]"
+    ],
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Caravan Gate Runner [gaterunner]",
+     "Letter Catch [lettercatch]",
+     "Red Lantern, Green Lantern [redlantern]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Bakery Orders [bakery]",
+     "Number Line Rocket [rocket]",
+     "Ten-Frame Dates [tenframe]",
+     "Estimation Jar [estimationjar]",
+     "Data Detective [datadetective]",
+     "What Time Is It? [clock]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Pattern Builder [patterns]",
+     "Code Breaker [codebreaker]",
+     "Sort It! [sortit]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Spelling [spelling]",
+     "Sentence Builder [sentencebuilder]",
+     "Sound Blender [soundblender]",
+     "Syllable Steps & Rhyme [syllablesteps]",
+     "Letters & tracing [letters]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Reading": [
+     "Read & Match [readmatch]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Food Chain [foodchain]",
+     "Light the Lamp [circuit]",
+     "Plant Lab [plantlab]",
+     "Sink or Float [sinkfloat]",
+     "Moon Watch [moonwatch]",
+     "Water Cycle Sim [watercycle]",
+     "Body Builder [bodybuilder]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Then & Now [thennow]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Country Puzzle [countrypuzzle]",
+     "Pack for the Trip [packtrip]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]",
+     "Coin Jars [coinjars]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]"
+    ],
+    "World languages": [
+     "Listen & Tap [listentap]",
+     "Word Garden [wordgarden]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 61,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: First reader (ages 4–7).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nFirst reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1 min\nFirst reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1 min\nFirst reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1 min\nFirst reader\nAishah bint Abi Bakr (may Allah",
+   "quran": "(tab not available)"
+  },
+  "7": {
+   "categories": [
+    "Little ones",
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Little ones": [
+     "First Letter [firstletter]"
+    ],
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Caravan Gate Runner [gaterunner]",
+     "Letter Catch [lettercatch]",
+     "Red Lantern, Green Lantern [redlantern]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Bakery Orders [bakery]",
+     "Number Line Rocket [rocket]",
+     "Ten-Frame Dates [tenframe]",
+     "Estimation Jar [estimationjar]",
+     "Cage Sums [cagesums]",
+     "Garden Plots [gardenplots]",
+     "Data Detective [datadetective]",
+     "What Time Is It? [clock]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Pattern Builder [patterns]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Spelling [spelling]",
+     "Sentence Builder [sentencebuilder]",
+     "Word Sorter [wordsorter]",
+     "Mini Crossword [minicrossword]",
+     "Sound Blender [soundblender]",
+     "Letters & tracing [letters]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Reading": [
+     "Read & Match [readmatch]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Food Chain [foodchain]",
+     "Light the Lamp [circuit]",
+     "Plant Lab [plantlab]",
+     "Moon Watch [moonwatch]",
+     "Water Cycle Sim [watercycle]",
+     "Body Builder [bodybuilder]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Country Puzzle [countrypuzzle]",
+     "Pack for the Trip [packtrip]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Binary Lanterns [binarylanterns]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Surah Detective [surahdetective]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 62,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: First reader (ages 4–7).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nFirst reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1 min\nFirst reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1 min\nFirst reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1 min\nFirst reader\nAishah bint Abi Bakr (may Allah",
+   "quran": "(tab not available)"
+  },
+  "8": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Caravan Gate Runner [gaterunner]",
+     "Red Lantern, Green Lantern [redlantern]",
+     "Girih Breaker [girihbreaker]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Bakery Orders [bakery]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Estimation Jar [estimationjar]",
+     "Cage Sums [cagesums]",
+     "Garden Plots [gardenplots]",
+     "Data Detective [datadetective]",
+     "What Time Is It? [clock]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Pattern Builder [patterns]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Spelling [spelling]",
+     "Sentence Builder [sentencebuilder]",
+     "Word Sorter [wordsorter]",
+     "Mini Crossword [minicrossword]",
+     "Letters & tracing [letters]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Reading": [
+     "Gap Reader [gapreader]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Food Chain [foodchain]",
+     "Light the Lamp [circuit]",
+     "Plant Lab [plantlab]",
+     "Moon Watch [moonwatch]",
+     "Ibn al-Haytham’s Mirrors [mirrors]",
+     "Water Cycle Sim [watercycle]",
+     "Body Builder [bodybuilder]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Who Am I? [whoami]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Ibn Battuta’s Journey [ibnbattuta]",
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Country Puzzle [countrypuzzle]",
+     "Pack for the Trip [packtrip]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Al-Kindi's Cipher Lab [cipherlab]",
+     "Binary Lanterns [binarylanterns]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Phrase Builder [phrasebuilder]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 68,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Young reader (ages 8–11).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nYoung reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nYoung reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nYoung reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nYoung reader\nAishah bint Abi Bakr (may A",
+   "quran": "(tab not available)"
+  },
+  "9": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Caravan Gate Runner [gaterunner]",
+     "Red Lantern, Green Lantern [redlantern]",
+     "Girih Breaker [girihbreaker]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Bakery Orders [bakery]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Estimation Jar [estimationjar]",
+     "Cage Sums [cagesums]",
+     "Garden Plots [gardenplots]",
+     "Data Detective [datadetective]",
+     "What Time Is It? [clock]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Pattern Builder [patterns]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Spelling [spelling]",
+     "Sentence Builder [sentencebuilder]",
+     "Word Sorter [wordsorter]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Reading": [
+     "Gap Reader [gapreader]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Food Chain [foodchain]",
+     "Light the Lamp [circuit]",
+     "Plant Lab [plantlab]",
+     "Moon Watch [moonwatch]",
+     "Ibn al-Haytham’s Mirrors [mirrors]",
+     "Water Cycle Sim [watercycle]",
+     "Body Builder [bodybuilder]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Who Am I? [whoami]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Ibn Battuta’s Journey [ibnbattuta]",
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Country Puzzle [countrypuzzle]",
+     "Pack for the Trip [packtrip]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]",
+     "Binary Lanterns [binarylanterns]",
+     "Algorithm Bazaar [algorithmbazaar]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Phrase Builder [phrasebuilder]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 72,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Young reader (ages 8–11).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nYoung reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nYoung reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nYoung reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nYoung reader\nAishah bint Abi Bakr (may A",
+   "quran": "(tab not available)"
+  },
+  "10": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Caravan Gate Runner [gaterunner]",
+     "Red Lantern, Green Lantern [redlantern]",
+     "Orbit Lab [orbitlab]",
+     "Girih Breaker [girihbreaker]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Bakery Orders [bakery]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Estimation Jar [estimationjar]",
+     "Cage Sums [cagesums]",
+     "Garden Plots [gardenplots]",
+     "Data Detective [datadetective]",
+     "What Time Is It? [clock]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Pattern Builder [patterns]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Spelling [spelling]",
+     "Sentence Builder [sentencebuilder]",
+     "Word Sorter [wordsorter]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Reading": [
+     "Gap Reader [gapreader]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Food Chain [foodchain]",
+     "Light the Lamp [circuit]",
+     "Plant Lab [plantlab]",
+     "Moon Watch [moonwatch]",
+     "Ibn al-Haytham’s Mirrors [mirrors]",
+     "Water Cycle Sim [watercycle]",
+     "Pendulum & Ramp Lab [pendulumlab]",
+     "Body Builder [bodybuilder]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Who Am I? [whoami]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Ibn Battuta’s Journey [ibnbattuta]",
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Country Puzzle [countrypuzzle]",
+     "Pack for the Trip [packtrip]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]",
+     "Binary Lanterns [binarylanterns]",
+     "Algorithm Bazaar [algorithmbazaar]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Phrase Builder [phrasebuilder]",
+     "Loanword Detective [loanword]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "Conversation Corner [conversationcorner]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 76,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Young reader (ages 8–11).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nYoung reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nYoung reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nYoung reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nYoung reader\nAishah bint Abi Bakr (may A",
+   "quran": "(tab not available)"
+  },
+  "11": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Caravan Gate Runner [gaterunner]",
+     "Orbit Lab [orbitlab]",
+     "Girih Breaker [girihbreaker]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Bakery Orders [bakery]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Estimation Jar [estimationjar]",
+     "Cage Sums [cagesums]",
+     "Garden Plots [gardenplots]",
+     "Data Detective [datadetective]",
+     "Line Rider Graphs [linerider]",
+     "What Time Is It? [clock]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Pattern Builder [patterns]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Spelling [spelling]",
+     "Sentence Builder [sentencebuilder]",
+     "Word Sorter [wordsorter]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Reading": [
+     "Gap Reader [gapreader]",
+     "Evidence Hunter [evidencehunter]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Food Chain [foodchain]",
+     "Light the Lamp [circuit]",
+     "Plant Lab [plantlab]",
+     "Moon Watch [moonwatch]",
+     "Ibn al-Haytham’s Mirrors [mirrors]",
+     "Build an Atom [buildatom]",
+     "Pendulum & Ramp Lab [pendulumlab]",
+     "Body Builder [bodybuilder]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Who Am I? [whoami]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Ibn Battuta’s Journey [ibnbattuta]",
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Country Puzzle [countrypuzzle]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]",
+     "Binary Lanterns [binarylanterns]",
+     "Algorithm Bazaar [algorithmbazaar]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Phrase Builder [phrasebuilder]",
+     "Loanword Detective [loanword]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "Conversation Corner [conversationcorner]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 76,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Older reader (ages 12+).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nOlder reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nOlder reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAishah bint Abi Bakr (may Al",
+   "quran": "(tab not available)"
+  },
+  "12": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Caravan Gate Runner [gaterunner]",
+     "Orbit Lab [orbitlab]",
+     "Girih Breaker [girihbreaker]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Bakery Orders [bakery]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Estimation Jar [estimationjar]",
+     "Cage Sums [cagesums]",
+     "Garden Plots [gardenplots]",
+     "Data Detective [datadetective]",
+     "Line Rider Graphs [linerider]",
+     "What Time Is It? [clock]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Pattern Builder [patterns]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Spelling [spelling]",
+     "Sentence Builder [sentencebuilder]",
+     "Word Sorter [wordsorter]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]",
+     "Word Hunt [wordhunt]"
+    ],
+    "Reading": [
+     "Gap Reader [gapreader]",
+     "Evidence Hunter [evidencehunter]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Food Chain [foodchain]",
+     "Light the Lamp [circuit]",
+     "Plant Lab [plantlab]",
+     "Moon Watch [moonwatch]",
+     "Ibn al-Haytham’s Mirrors [mirrors]",
+     "Build an Atom [buildatom]",
+     "Pendulum & Ramp Lab [pendulumlab]",
+     "Body Builder [bodybuilder]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Who Am I? [whoami]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Ibn Battuta’s Journey [ibnbattuta]",
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Country Puzzle [countrypuzzle]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]",
+     "Binary Lanterns [binarylanterns]",
+     "Algorithm Bazaar [algorithmbazaar]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Phrase Builder [phrasebuilder]",
+     "Loanword Detective [loanword]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "Conversation Corner [conversationcorner]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 76,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Older reader (ages 12+).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nOlder reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nOlder reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAishah bint Abi Bakr (may Al",
+   "quran": "(tab not available)"
+  },
+  "13": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Caravan Gate Runner [gaterunner]",
+     "Orbit Lab [orbitlab]",
+     "Girih Breaker [girihbreaker]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Bakery Orders [bakery]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Estimation Jar [estimationjar]",
+     "Cage Sums [cagesums]",
+     "Data Detective [datadetective]",
+     "Line Rider Graphs [linerider]",
+     "What Time Is It? [clock]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Pattern Builder [patterns]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Sentence Builder [sentencebuilder]",
+     "Word Sorter [wordsorter]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]"
+    ],
+    "Reading": [
+     "Gap Reader [gapreader]",
+     "Evidence Hunter [evidencehunter]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Light the Lamp [circuit]",
+     "Plant Lab [plantlab]",
+     "Ibn al-Haytham’s Mirrors [mirrors]",
+     "Build an Atom [buildatom]",
+     "Pendulum & Ramp Lab [pendulumlab]",
+     "Body Builder [bodybuilder]",
+     "Balance the Equation [balanceequation]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Who Am I? [whoami]",
+     "History Detective [historydetective]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Ibn Battuta’s Journey [ibnbattuta]",
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]",
+     "Binary Lanterns [binarylanterns]",
+     "Algorithm Bazaar [algorithmbazaar]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Phrase Builder [phrasebuilder]",
+     "Loanword Detective [loanword]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "Conversation Corner [conversationcorner]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 72,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Older reader (ages 12+).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nOlder reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nOlder reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAishah bint Abi Bakr (may Al",
+   "quran": "(tab not available)"
+  },
+  "14": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Caravan Gate Runner [gaterunner]",
+     "Orbit Lab [orbitlab]",
+     "Girih Breaker [girihbreaker]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Bakery Orders [bakery]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Estimation Jar [estimationjar]",
+     "Cage Sums [cagesums]",
+     "Data Detective [datadetective]",
+     "Line Rider Graphs [linerider]",
+     "What Time Is It? [clock]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Pattern Builder [patterns]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]",
+     "Shape Builder [shapebuilder]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Sentence Builder [sentencebuilder]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]"
+    ],
+    "Reading": [
+     "Gap Reader [gapreader]",
+     "Evidence Hunter [evidencehunter]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Light the Lamp [circuit]",
+     "Plant Lab [plantlab]",
+     "Ibn al-Haytham’s Mirrors [mirrors]",
+     "Build an Atom [buildatom]",
+     "Pendulum & Ramp Lab [pendulumlab]",
+     "Body Builder [bodybuilder]",
+     "Balance the Equation [balanceequation]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Who Am I? [whoami]",
+     "History Detective [historydetective]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Ibn Battuta’s Journey [ibnbattuta]",
+     "Treasure Map: Compass & Grid [treasuremap]",
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]",
+     "Binary Lanterns [binarylanterns]",
+     "Algorithm Bazaar [algorithmbazaar]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Phrase Builder [phrasebuilder]",
+     "Loanword Detective [loanword]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "Conversation Corner [conversationcorner]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 71,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Older reader (ages 12+).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nOlder reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nOlder reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAishah bint Abi Bakr (may Al",
+   "quran": "(tab not available)"
+  },
+  "15": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Orbit Lab [orbitlab]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Cage Sums [cagesums]",
+     "Line Rider Graphs [linerider]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]"
+    ],
+    "Reading": [
+     "Evidence Hunter [evidencehunter]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Light the Lamp [circuit]",
+     "Build an Atom [buildatom]",
+     "Pendulum & Ramp Lab [pendulumlab]",
+     "Balance the Equation [balanceequation]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "Who Am I? [whoami]",
+     "History Detective [historydetective]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]",
+     "Algorithm Bazaar [algorithmbazaar]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Phrase Builder [phrasebuilder]",
+     "Loanword Detective [loanword]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "Conversation Corner [conversationcorner]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 55,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Older reader (ages 12+).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nOlder reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nOlder reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAishah bint Abi Bakr (may Al",
+   "quran": "(tab not available)"
+  },
+  "16": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Orbit Lab [orbitlab]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Cage Sums [cagesums]",
+     "Line Rider Graphs [linerider]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]"
+    ],
+    "Reading": [
+     "Evidence Hunter [evidencehunter]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Light the Lamp [circuit]",
+     "Build an Atom [buildatom]",
+     "Pendulum & Ramp Lab [pendulumlab]",
+     "Balance the Equation [balanceequation]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "History Detective [historydetective]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Camel to the Oasis [camel]",
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]",
+     "Algorithm Bazaar [algorithmbazaar]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Loanword Detective [loanword]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "Conversation Corner [conversationcorner]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 53,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Older reader (ages 12+).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nOlder reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nOlder reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAishah bint Abi Bakr (may Al",
+   "quran": "(tab not available)"
+  },
+  "17": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Orbit Lab [orbitlab]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Cage Sums [cagesums]",
+     "Line Rider Graphs [linerider]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]"
+    ],
+    "Reading": [
+     "Evidence Hunter [evidencehunter]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Light the Lamp [circuit]",
+     "Build an Atom [buildatom]",
+     "Pendulum & Ramp Lab [pendulumlab]",
+     "Balance the Equation [balanceequation]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "History Detective [historydetective]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Loanword Detective [loanword]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "Conversation Corner [conversationcorner]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 51,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Older reader (ages 12+).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nOlder reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nOlder reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAishah bint Abi Bakr (may Al",
+   "quran": "(tab not available)"
+  },
+  "18": {
+   "categories": [
+    "Action",
+    "Math",
+    "Logic",
+    "Language",
+    "Reading",
+    "Science",
+    "History",
+    "Geography",
+    "Money",
+    "Coding",
+    "World languages"
+   ],
+   "activities": {
+    "Action": [
+     "Snake [snake]",
+     "Archery [archery]",
+     "Tower Stack [stack]",
+     "Fruit Merge [merge]",
+     "Orbit Lab [orbitlab]",
+     "Family Paddle [familypaddle]",
+     "Ibrahim’s Journey [umar]"
+    ],
+    "Math": [
+     "Number Trails [trails]",
+     "Balance Scale [balance]",
+     "Number Line Rocket [rocket]",
+     "Make the Number [makenumber]",
+     "Cage Sums [cagesums]",
+     "Line Rider Graphs [linerider]",
+     "Times Tables Challenge [tables]",
+     "Math Practice [mathpractice]"
+    ],
+    "Logic": [
+     "Puzzle Garage [garage]",
+     "Sudoku [sudoku]",
+     "Tower of Hanoi [hanoi]",
+     "Code Breaker [codebreaker]",
+     "Picture Grid [picturegrid]",
+     "Lantern Switch [lanternswitch]",
+     "Clue Detective [cluedetective]",
+     "Island Bridges [islandbridges]"
+    ],
+    "Language": [
+     "Memory [memory]",
+     "Daily Word [dailyword]",
+     "Mini Crossword [minicrossword]",
+     "Word Roots Lab [wordroots]"
+    ],
+    "Reading": [
+     "Evidence Hunter [evidencehunter]",
+     "Reading Speed Ladder [speedladder]",
+     "Reading Practice [readpractice]",
+     "Reading Quiz [quizreading]",
+     "Daily Review [review]",
+     "Story Check [storycheck]"
+    ],
+    "Science": [
+     "Light the Lamp [circuit]",
+     "Build an Atom [buildatom]",
+     "Pendulum & Ramp Lab [pendulumlab]",
+     "Balance the Equation [balanceequation]",
+     "Science Quiz [quizscience]"
+    ],
+    "History": [
+     "Timeline [timeline]",
+     "History Detective [historydetective]",
+     "Islamic Months [hijri]"
+    ],
+    "Geography": [
+     "Map Explorer [worldmap]"
+    ],
+    "Money": [
+     "Market Stall [market]"
+    ],
+    "Coding": [
+     "Pattern Turtle [patternturtle]",
+     "Al-Kindi's Cipher Lab [cipherlab]"
+    ],
+    "World languages": [
+     "Word Garden [wordgarden]",
+     "Loanword Detective [loanword]",
+     "Quranic Words [quranicwords]",
+     "Surah Detective [surahdetective]",
+     "Conversation Corner [conversationcorner]",
+     "World Languages Quiz [quizlang]"
+    ]
+   },
+   "tabs": [
+    "Shop",
+    "Learn",
+    "Quran",
+    "Reports",
+    "Settings",
+    "Play",
+    "Read",
+    "Quran",
+    "Goals",
+    "Parent"
+   ],
+   "n": 51,
+   "stories": "Great Muslims\nProphets\nSports & Health\nStories of great Muslims\n\nFrom the Prophet ﷺ to our own times. Level: Older reader (ages 12+).\n\n0 / 24 read\n\nThe Prophet’s time\n0 / 6 read\nProphet Muhammad ﷺ\nc. 570–632 · Makkah and Madinah\nabout 1½ min\nOlder reader\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nc. 555–619 · Makkah\nabout 1½ min\nOlder reader\nBilal ibn Rabah (may Allah be pleased with him)\nc. 580–640 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAbu Bakr as-Siddiq (may Allah be pleased with him)\nc. 573–634 · Makkah and Madinah\nabout 1½ min\nOlder reader\nAishah bint Abi Bakr (may Al",
+   "quran": "(tab not available)"
+  }
+ },
+ "errors": []
+}

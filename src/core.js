@@ -25,7 +25,9 @@ function mkProfile(name,age,grade,lang,role){
  return {id:uid(),name,age,grade,lang,role,stars:0,ap:{},apInit:false,quranOK:!(role==='child'&&+age<5),muted:false,sfxOff:false,cap:0,hoursOn:false,from:'15:00',to:'19:30',
   tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/New_York',quranCounts:true,mission:{on:false,acts:[]},goalsOn:true,rate:10,goal:null,prog:{},quran:{},storyLevel:null,recent:[]}
 }
-function load(){try{const j=localStorage.getItem(KEY);if(j)S=JSON.parse(j)}catch(e){}if(!S||!S.profiles)S=null;}
+function seedTest(){const ps=[mkProfile('Parent',34,13,'en','parent')];for(let a=2;a<=18;a++){const k=mkProfile('Age '+a,a,a>=18?13:Math.max(0,Math.min(12,a-5)),'en','child');k.quranOK=a>=5;ps.push(k)}return {demo:true,testFamily:true,pin:'111111',fails:0,lockUntil:0,days:{},profiles:ps}}
+function load(){try{const j=localStorage.getItem(KEY);if(j)S=JSON.parse(j)}catch(e){}if(!S||!S.profiles)S=null;
+ try{if(/[?&]testfamily=1/.test(location.search)&&!(S&&S.testFamily)){if(!S||S.demo){S=seedTest();localStorage.setItem(KEY,JSON.stringify(S))}}}catch(e){}}
 // Saved in this browser, and — for the owner and invited family members signed in to Claude — also in the page's private storage, so the family and PIN survive across devices and cleared browsers.
 // Safety: nothing is pushed until the first sync check has finished (so a new device can't overwrite the real family), and a sample (demo) family is never pushed.
 let SYNC=null,syncOff=false,pushT=null,pushing=false,pushAgain=false,SYNC_OK=false,SYNC_ON=false;const SYNC_WAIT=[];
@@ -199,7 +201,7 @@ function bindPin(root,done){const ins=$$('.pd',root);const val=()=>ins.map(y=>y.
   x.onfocus=()=>{const f=ins.findIndex(y=>!y.value);if(f>=0&&f<i)ins[f].focus()}});
  setTimeout(()=>{if(ins[0]&&!ins[0].disabled)ins[0].focus()},40);
  return{clear(){ins.forEach(y=>y.value='');ins[0]&&ins[0].focus()},dis(on){ins.forEach(y=>y.disabled=on)},shake(){const g=$('.pinbx',root);if(g){g.classList.add('shake');setTimeout(()=>g.classList.remove('shake'),400)}}}}
-const demoBanner=()=>S&&S.demo?`<div class="demob" role="note">Demo — parent PIN is 111111</div>`:'';
+const demoBanner=()=>S&&S.demo?`<div class="demob" role="note">${S.testFamily?'Test family (ages 2–18)':'Demo'} — parent PIN is 111111</div>`:'';
 const pinLen=()=>/^\d{4,12}$/.test(String(S&&S.pin||''))?String(S.pin).length:6;
 // PIN prompt (modal, above everything). Resolves true/false.
 function askPin(title,body=''){return new Promise(res=>{const d=document.createElement('div');d.className='timesup pinask';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
@@ -463,7 +465,7 @@ const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–
 const fitsAge=(p,a)=>{const[lo,hi]=a.ages||[3,99];return p.age>=lo&&p.age<=hi};
 // what one profile can see: approved, age-appropriate, plus anything a parent starred for them
 // sample family: every category, one item in each (tests set localStorage.llcTestFull='1' or window.__llcTest for everything)
-function demoLim(){if(!S||!S.demo)return false;try{if(window.__llcTest||localStorage.getItem('llcTestFull')==='1')return false}catch(e){}return true}
+function demoLim(){if(!S||!S.demo||S.testFamily)return false;try{if(window.__llcTest||localStorage.getItem('llcTestFull')==='1')return false}catch(e){}return true}
 const firstPer=r=>r.filter(([,a],i)=>r.findIndex(([,b])=>b.subj===a.subj)===i);
 const DEMO_NOTE=()=>`<div class="demon"><span${langAttr()}>${esc(L4({en:'Preview — sign up to unlock everything',uz:'Namuna — hammasini ochish uchun roʻyxatdan oʻting',ru:'Пробная версия — зарегистрируйтесь, чтобы открыть всё',ar:'معاينة — سجّل لفتح كل شيء'}))}</span></div>`;
 function visibleFor(p){const r=visibleFor0(p);return demoLim()?firstPer(r):r}
