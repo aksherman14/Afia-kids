@@ -366,7 +366,7 @@ Many Muslim scholars discourage boxing, because the Prophet ﷺ told people to a
 Ali died in 2016. His life raises big questions — about faith, conscience, and the price of standing by one’s principles — that people still discuss today.`,
 talk:{little:'What did Muhammad Ali do to help people in need?',young:'Ali kept helping people even when he was ill. What can you do to help others?',older:'Ali paid a high price for his principles. When is it worth standing firm, even at a cost?'}},
 
-{id:'aishah',name:'Aishah bint Abi Bakr (may Allah be pleased with her)',years:'died 678',era:'The Prophet’s time',place:'Makkah and Madinah',cover:null,
+{id:'aishah',name:'Aishah bint Abi Bakr (may Allah be pleased with her)',years:'died 678',era:'The Prophet’s time',place:'Makkah and Madinah',
 little:`Aishah was the daughter of Abu Bakr. She was a wife of the Prophet Muhammad ﷺ. She is called a Mother of the Believers.
 
 Aishah was very clever and loved to learn. When she did not understand something, she asked about it.
@@ -390,7 +390,7 @@ After the Prophet’s ﷺ death she lived for nearly fifty years and became one 
 She died in Madinah in 678 and was buried in al-Baqi‘.`,
 talk:{little:'What did Aishah do when she did not understand something?',young:'Why do you think so many people came to Aishah with their questions?',older:'Aishah corrected reports that did not match what she had seen. Why is checking what we hear so important?'}},
 
-{id:'nusaybah',name:'Nusaybah bint Ka‘b (may Allah be pleased with her)',years:'7th century',era:'The Prophet’s time',place:'Madinah',cover:null,
+{id:'nusaybah',name:'Nusaybah bint Ka‘b (may Allah be pleased with her)',years:'7th century',era:'The Prophet’s time',place:'Madinah',
 little:`Nusaybah lived in Madinah. People also called her Umm Umarah.
 
 It is told that she was one of only two women who went to meet the Prophet Muhammad ﷺ near Makkah and promised to help him.
@@ -412,7 +412,7 @@ The historians also tell that at Uhud she came out to give water to the wounded 
 Her life reminds us that the women of the Ansar were active in the community — in faith, learning and service — and that sincere questions are welcome in Islam.`,
 talk:{little:'What question did Nusaybah ask the Prophet ﷺ?',young:'Why do you think Nusaybah’s question mattered so much?',older:'Nusaybah asked with confidence about something that troubled her. How can you ask good questions about your faith?'}},
 
-{id:'uthman',name:'Uthman ibn Affan (may Allah be pleased with him)',years:'c. 576–656',era:'The early caliphs',place:'Makkah and Madinah',cover:null,
+{id:'uthman',name:'Uthman ibn Affan (may Allah be pleased with him)',years:'c. 576–656',era:'The early caliphs',place:'Makkah and Madinah',
 little:`Uthman ibn Affan was a friend of the Prophet Muhammad ﷺ. He was a gentle and very shy man, and he was rich from trading.
 
 In Madinah, people needed good water to drink. Uthman bought a well called Rumah and gave it to everyone, so all could drink.
@@ -436,7 +436,7 @@ In 644 a council chose him as the third caliph. His most lasting act concerned t
 His caliphate ended in a time of unrest, and he was killed in his home in Madinah in 656. Muslims honour him as one of the four rightly guided caliphs.`,
 talk:{little:'What did Uthman give to everyone in Madinah?',young:'Why was sending the same Quran copy to every city so important?',older:'Uthman used his wealth for things that kept helping people. What could “ongoing good” look like in your life?'}},
 
-{id:'ali-talib',name:'Ali ibn Abi Talib (may Allah be pleased with him)',years:'c. 600–661',era:'The early caliphs',place:'Makkah, Madinah and Kufa',cover:null,
+{id:'ali-talib',name:'Ali ibn Abi Talib (may Allah be pleased with him)',years:'c. 600–661',era:'The early caliphs',place:'Makkah, Madinah and Kufa',
 little:`Ali was the cousin of the Prophet Muhammad ﷺ. He grew up in the Prophet’s ﷺ home.
 
 Ali was one of the very first people to believe in Islam, when he was still a boy.
@@ -462,7 +462,7 @@ Ali was known for courage. On the day of Khaybar the Prophet ﷺ gave the flag t
 He was also known for deep knowledge of the Quran and for careful, fair judgement. In 656 he became the fourth caliph, at a very difficult time. He died in Kufa in 661, and Muslims honour him as one of the four rightly guided caliphs.`,
 talk:{little:'What did the Prophet ﷺ teach Ali and Fatimah to say before sleeping?',young:'Why do you think the Prophet ﷺ trusted Ali to give back people’s belongings?',older:'Ali and Fatimah asked for a servant but were given a dhikr instead. Why might that have been better for them?'}},
 
-{id:'four-imams',name:'The Four Imams',years:'699–855',era:'The Golden Age',place:'Kufa, Madinah, Egypt and Baghdad',cover:null,
+{id:'four-imams',name:'The Four Imams',years:'699–855',era:'The Golden Age',place:'Kufa, Madinah, Egypt and Baghdad',
 little:`Long ago there were four great teachers of Islam. Their names were Abu Hanifa, Malik, al-Shafi‘i and Ahmad.
 
 They studied the Quran and the sayings of the Prophet ﷺ very carefully. They taught people how to pray, fast and live well.
@@ -492,7 +492,7 @@ Ahmad ibn Hanbal (780–855) studied with al-Shafi‘i in Baghdad and compiled t
 Chains of teachers and students link all four. They sometimes reached different conclusions, yet each honoured the others. Sunni Muslims regard all four schools as valid paths, and their example teaches how to disagree with knowledge, humility and respect.`,
 talk:{little:'How did the four imams treat each other?',young:'Why is it important to respect people who give a different answer?',older:'The imams disagreed on some rulings yet honoured each other. How can you disagree with someone respectfully?'}},
 
-{id:'biruni',name:'Al-Biruni',years:'973–1048',era:'The Golden Age',place:'Khwarazm and Ghazni',cover:null,
+{id:'biruni',name:'Al-Biruni',years:'973–1048',era:'The Golden Age',place:'Khwarazm and Ghazni',
 little:`Al-Biruni was born in Khwarazm, a land that is now part of Uzbekistan.
 
 He was full of questions. He studied the stars, the sun, rocks and shining jewels.
@@ -518,7 +518,7 @@ In al-Qanun al-Mas‘udi he gathered the astronomy of his time. In other works h
 His work shows that careful measurement, honest reporting and humility before evidence are all part of the search for knowledge.`,
 talk:{little:'What did al-Biruni measure from the top of a mountain?',young:'Why did al-Biruni learn Sanskrit before writing about India?',older:'Al-Biruni tried to describe other people’s beliefs fairly, in their own terms. Why is that hard, and why does it matter?'}},
 
-{id:'tirmidhi',name:'Imam al-Tirmidhi',years:'c. 824–892',era:'The Golden Age',place:'Termez',cover:null,
+{id:'tirmidhi',name:'Imam al-Tirmidhi',years:'c. 824–892',era:'The Golden Age',place:'Termez',
 little:`Muhammad al-Tirmidhi was born near Termez, a city in the south of Uzbekistan.
 
 He loved the sayings of the Prophet ﷺ. He travelled far to learn them from teachers. One of his teachers was the great Imam al-Bukhari.
@@ -544,7 +544,7 @@ His al-Shama’il al-Muhammadiyya gathers reports on the Prophet’s ﷺ appeara
 It is told that he lost his sight in later life and continued to teach. He died in 892 near Termez. His method — giving the evidence, its strength and the scholars’ positions side by side — is a model of honest scholarship.`,
 talk:{little:'Who was one of al-Tirmidhi’s teachers?',young:'Why is it helpful to know how strong a hadith’s chain is?',older:'Al-Tirmidhi showed the evidence, its strength and different opinions side by side. Why is that an honest way to teach?'}},
 
-{id:'maturidi',name:'Imam Abu Mansur al-Maturidi',years:'c. 870–944',era:'The Golden Age',place:'Samarkand',cover:null,
+{id:'maturidi',name:'Imam Abu Mansur al-Maturidi',years:'c. 870–944',era:'The Golden Age',place:'Samarkand',
 little:`Abu Mansur al-Maturidi lived long ago in Samarkand, a city in Uzbekistan.
 
 He was a teacher who loved the Quran. He taught people what Muslims believe about Allah.
@@ -568,7 +568,7 @@ The school of creed named after him became one of the main Sunni schools of aqid
 He died in Samarkand in 944.`,
 talk:{little:'What does the Quran ask us to think about?',young:'Why do you think al-Maturidi used both the Quran and careful thinking?',older:'Two schools of creed differed on small points but respected each other. What can that teach us about disagreements today?'}},
 
-{id:'ulughbeg',name:'Ulugh Beg',years:'1394–1449',era:'The Middle Ages',place:'Samarkand',cover:null,
+{id:'ulughbeg',name:'Ulugh Beg',years:'1394–1449',era:'The Middle Ages',place:'Samarkand',
 little:`Ulugh Beg was a ruler of the city of Samarkand, in Uzbekistan. He loved the night sky.
 
 He built a big school, called a madrasa, where students learned maths and the stars.
@@ -594,7 +594,7 @@ The result was the Zij-i Sultani, a set of astronomical tables with a catalogue 
 His later reign was troubled by rivalries within his own family, and he was killed in 1449. The observatory fell into ruin, but its remains were uncovered in 1908, and his tables were later studied in Europe. Ulugh Beg is remembered in Uzbekistan as a ruler who placed learning at the heart of the state.`,
 talk:{little:'What did Ulugh Beg love to look at?',young:'Why do you think Ulugh Beg built a school before his observatory?',older:'Ulugh Beg’s year measurement was off by about a minute. Why does careful measurement matter in science?'}},
 
-{id:'fatih',name:'Sultan Muhammad al-Fatih',years:'1432–1481',era:'The Ottoman era',place:'Edirne and Istanbul',cover:null,
+{id:'fatih',name:'Sultan Muhammad al-Fatih',years:'1432–1481',era:'The Ottoman era',place:'Edirne and Istanbul',
 little:`Muhammad al-Fatih was a young Ottoman sultan. He loved learning and spoke several languages.
 
 He wanted to bring the great city of Constantinople into the Muslim lands. He made a clever plan: his men pulled ships over a hill on wooden rollers!
