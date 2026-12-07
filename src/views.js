@@ -223,7 +223,7 @@ const SETUP_T={
  langh:{en:'Used for you and your children. You can change it for each child later.',uz:'Siz va farzandlaringiz uchun. Keyin har bir farzand uchun oʻzgartirish mumkin.',ru:'Для вас и детей. Позже можно изменить для каждого ребёнка.',ar:'للغتك ولغة أطفالك. يمكن تغييرها لكل طفل لاحقًا.'},
  parent:{en:'Parent',uz:'Ota-ona',ru:'Родитель',ar:'وليّ الأمر'},
  name:{en:'Your name',uz:'Ismingiz',ru:'Ваше имя',ar:'اسمك'},
- pin:{en:'Parent PIN (4–12 digits)',uz:'Ota-ona PIN (4–12 raqam)',ru:'PIN родителя (4–12 цифр)',ar:'رمز PIN للوالدين (4–12 رقمًا)'},
+ pin:{en:'Parent PIN (6 digits)',uz:'Ota-ona PIN (6 raqam)',ru:'PIN родителя (6 цифр)',ar:'رمز PIN للوالدين (6 أرقام)'},
  pin2:{en:'Repeat PIN',uz:'PIN ni takrorlang',ru:'Повторите PIN',ar:'أعد كتابة الرمز'},
  pinh:{en:'Choose 6 digits. The PIN keeps Parent Tools away from the children.',uz:'6 ta raqam tanlang. PIN ota-ona sozlamalarini bolalardan himoya qiladi.',ru:'Выберите 6 цифр. PIN закрывает родительские настройки от детей.',ar:'اختر 6 أرقام. يحمي الرمز أدوات الوالدين من الأطفال.'},
  kids:{en:'Children',uz:'Farzandlar',ru:'Дети',ar:'الأطفال'},

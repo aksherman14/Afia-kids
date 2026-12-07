@@ -1,0 +1,4 @@
+shots/
+report-*.md
+.family.json
+__pycache__/

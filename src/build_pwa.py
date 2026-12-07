@@ -7,7 +7,7 @@ h=h.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n','')
 h=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^"]*">','<link rel="stylesheet" href="fonts.css">',h)
 h=h.replace('<meta name="viewport" content="width=device-width,initial-scale=1">','<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="Little Club">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="icon" href="icons/icon-32.png">')
 h=h.replace('</style>\n</head>','.top{padding-top:max(10px,env(safe-area-inset-top))}\n.upd{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 80px);transform:translateX(-50%);z-index:95;display:flex;gap:10px;align-items:center;background:var(--pri);color:var(--onpri);padding:10px 12px 10px 16px;border-radius:18px;box-shadow:0 10px 30px rgb(0 0 0/.25);font-weight:800}.upd button{background:var(--onpri);color:var(--pri);border:0;border-radius:12px;min-height:40px;padding:0 14px;font-weight:900}\n</style>\n</head>',1)
-sw_reg="""<script>
+sw_reg="""<script>window.APPV="V_PLACEHOLDER";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}
@@ -17,7 +17,7 @@ navigator.serviceWorker.register('sw.js').then(reg=>{if(reg.waiting&&navigator.s
 </script></body></html>"""
 assert h.endswith('</body></html>\n') or h.endswith('</body></html>')
 h=h.rstrip()
-h=h[:-len('</body></html>')]+sw_reg+'\n'
+h=h[:-len('</body></html>')]+sw_reg.replace('V_PLACEHOLDER',V)+'\n'
 os.makedirs(D,exist_ok=True)
 open(f'{D}/index.html','w').write(h)
 for f in ['fonts.css']: shutil.copy(f'/home/claude/dist/{f}',f'{D}/{f}')
