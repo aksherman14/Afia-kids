@@ -372,7 +372,7 @@ function render(){
  const v=CUR.v;
  if(v==='setup'&&!SYNC_OK){app.innerHTML=`<div class="card" style="max-width:420px;margin:40px auto;text-align:center"><p style="font-weight:800">Looking for your family…</p><p class="small muted">Checking your private Claude storage. This takes a few seconds.</p></div>`;$('#backBtn').hidden=true;updTop();whenSynced().then(()=>{if(CUR&&CUR.v==='setup')render()});return}
  const p=P();
- $('#backBtn').hidden=v==='who'||(HIST.length===0&&(TOPS.includes(v)||(v==='setup'&&!S)));
+ $('#backBtn').hidden=v==='who'||v==='hub'||(HIST.length===0&&!(SES.parent&&v!=='pin')&&(TOPS.includes(v)||(v==='setup'&&!S)));
  $('#backLbl').textContent=v==='act'?L4({en:'Exit',uz:'Chiqish',ru:'Выход',ar:'خروج'}):L4({en:'Back',uz:'Orqaga',ru:'Назад',ar:'رجوع'});
  const nt=navTab(v);$$('#nav button').forEach(b=>{const on=b.dataset.tab===nt;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  if(TOPS.includes(v))try{history.replaceState(history.state,'','#'+v)}catch(e){}

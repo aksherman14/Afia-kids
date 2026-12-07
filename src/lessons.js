@@ -42,7 +42,7 @@ const qt=(k,v={})=>L4(QT[k]).replace(/\{(\w)\}/g,(_,x)=>v[x]??'');
 const LNAME={en:{en:'English',uz:'Uzbek',ru:'Russian',ar:'Arabic'},uz:{en:'ingliz',uz:'oʻzbek',ru:'rus',ar:'arab'},ru:{en:'английском',uz:'узбекском',ru:'русском',ar:'арабском'},ar:{en:'الإنجليزية',uz:'الأوزبكية',ru:'الروسية',ar:'العربية'}};
 
 // ---------- speech: any language / characters ----------
-const PBUH={en:'sallallahu alayhi wa sallam',uz:'sollallohu alayhi va sallam',ru:'саллаллаху алейхи ва саллям',ar:'صلى الله عليه وسلم'};
+const PBUH={en:'peace be upon him',uz:'sollallohu alayhi va sallam',ru:'саллаллаху алейхи ва саллям',ar:'صلى الله عليه وسلم'};
 const SYMW={en:{'−':'minus','×':'times','÷':'divided by','=':'equals','<':'is less than','>':'is greater than','≤':'is less than or equal to','≥':'is greater than or equal to','√':'square root of','π':'pi','°':'degrees','≈':'is about'},
  uz:{'−':'minus','×':'karra','÷':'boʻlingan','=':'teng','<':'kichik','>':'katta','√':'kvadrat ildiz','π':'pi','°':'gradus'},
  ru:{'−':'минус','×':'умножить на','÷':'разделить на','=':'равно','<':'меньше','>':'больше','√':'корень из','π':'пи','°':'градусов'},
