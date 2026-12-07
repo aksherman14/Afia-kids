@@ -80,7 +80,10 @@ async function qFetch(n,tr){const eds=['quran-uthmani'];if(tr&&tr!=='none')eds.p
 function rdState(p){p.rd=p.rd||{};const d=p.rd;if(!d.tr)d.tr=p.lang==='uz'?'uz':p.lang==='ru'?'ru':p.lang==='ar'?'none':'en';if(!RECITERS[d.rec])d.rec='ar.alafasy';d.fs=d.fs||30;d.rep=d.rep||1;d.mem=!!d.mem;d.rng=d.rng||{a:1,b:3,t:3,gap:0,on:false};return d}
 const rdOff=()=>{try{return JSON.parse(localStorage.getItem('llc-qoff')||'[]')}catch(e){return[]}};
 const rdOffSet=(k,on)=>{let a=rdOff().filter(x=>x!==k);if(on)a.push(k);try{localStorage.setItem('llc-qoff',JSON.stringify(a))}catch(e){}};
-function rdAllowed(p){if(!p||p.role!=='child'||SES.parent)return null;return [...new Set([1,...Object.keys(p.quran||{}).map(Number)])].sort((a,b)=>a-b)}
+// approved surahs = the child's Quran list (p.quran). Until a parent chooses, a child with an empty list gets Al-Fatihah + the last 10 surahs.
+const Q_DEF=[1,105,106,107,108,109,110,111,112,113,114];
+function qDefaults(p){if(!p||p.role!=='child'||p.qSet)return;p.quran=p.quran||{};if(!Object.keys(p.quran).length)Q_DEF.forEach(n=>p.quran[n]={st:'learning',done:0,step:0,due:null});p.qSet=true;save()}
+function rdAllowed(p){if(!p||p.role!=='child'||SES.parent)return null;qDefaults(p);return [...new Set([1,...Object.keys(p.quran||{}).map(Number)])].sort((a,b)=>a-b)}
 // shared audio + controller, so core can stop recitation when time is up (finishes the current ayah first)
 let RD_AU=null,RD_CTL=null;
 function stopQuranAudio(now){if(RD_CTL)RD_CTL.stop(!!now);else if(RD_AU&&now)RD_AU.pause()}
@@ -96,6 +99,15 @@ css('rdcss',`.rd-ay{padding:14px 4px;border-bottom:1px solid var(--line);scroll-
 .rd-head{display:flex;align-items:center;gap:8px;justify-content:space-between}.rd-head h1{margin:0}.rd-arn{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:26px;color:var(--brass)}
 .rd-end{text-align:center;margin:16px 0}.rd-end .row{justify-content:center}
 .rd-set .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}.rd-set label{font-weight:800}.rd-rng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rd-rng input,.rd-rng select{min-width:0;width:100%}
+.rq-head{text-align:center;margin:0 0 14px}.rq-head h1{margin:0;font-size:46px}.rq-sub{display:flex;align-items:center;gap:12px;margin:4px 0 0;font-family:var(--afia-serif);font-size:20px;color:var(--brasst)}.rq-sub::before,.rq-sub::after{content:'';flex:1;height:1px;background:var(--brass);opacity:.6}
+.rq-card{position:relative;margin:26px 4px 20px;padding:40px 22px 36px;text-align:center;background:var(--card);border:1.5px solid var(--brass);border-radius:48px;box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px color-mix(in srgb,var(--brass) 55%,transparent)}
+.rq-card .orn{position:absolute;left:50%;width:40px;height:40px;transform:translateX(-50%);color:var(--brass);background:var(--bg);border-radius:50%}.rq-card .ot{top:-21px}.rq-card .ob{bottom:-21px}.rq-card .orn svg{width:40px;height:40px}
+.rq-ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:clamp(22px,6.6vw,34px);line-height:2;margin:0 0 10px;color:var(--ink)}.rq-tr{font-family:var(--afia-serif);font-size:21px;line-height:1.35;margin:0;color:var(--ink)}
+.rq{padding-bottom:90px}.rq .rd-bar{position:fixed;top:auto;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 86px);width:min(500px,calc(100vw - 28px));z-index:25;display:flex;align-items:center;gap:4px;padding:10px 10px 10px 16px;border-radius:var(--afia-radius);margin:0}
+.rq .rd-bar .btn{min-height:42px;min-width:42px;padding:0;border-radius:12px}.rq .rd-bar .rd-big{min-width:48px}.rq .rd-bar #rstop{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.rq-pl{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.rq-pl b{font-family:var(--afia-serif);font-size:19px}.rq-prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.rq-prog i{display:block;height:100%;width:0;background:var(--pri);border-radius:3px;transition:width .3s}
+.rq-pl .rd-pos{all:unset;cursor:pointer;font-size:12px;color:var(--mut)}
+.rq-nav{justify-content:center;margin:4px 0 12px}.rq-listen #ays,.rq-listen #rhint,.rq-listen #rend{display:none}
 .rd-list .qrow{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:56px}.rd-list .ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;color:var(--brass);margin-inline-start:auto;padding:0 8px}`);
 VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const ui=rdState(p);
  const kid=p.role==='child'&&!SES.parent;
@@ -121,9 +133,15 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  let data=null,cur=(prm.i!=null?+prm.i:(ui.pos&&ui.pos.n===n?ui.pos.i:0))||0,repLeft=ui.rep,playing=false,bas=false,stopAfter=false,rLeft=0,sleepAt=0,gapT=null,dlBusy=false;
  const au=RD_AU||(RD_AU=new Audio());au.preload='auto';try{au.pause()}catch(e){}
  const trSel=k=>ui.tr===k?'selected':'';
- app.innerHTML=`<div class="rd-head"><h1>${S0.name}</h1><span class="rd-arn" dir="rtl" lang="ar">${SURAH_AR[n-1]}</span></div>
- <div class="row" style="justify-content:space-between;margin:4px 0 8px"><span class="muted small">${S0.ay} ${rdT('ayahs')} · ${RECITERS[ui.rec]}</span><span class="row" style="gap:6px">${prevN?`<button class="btn sm" data-go="${prevN}" aria-label="${esc(rdT('prev'))}">‹ ${SURAHS[prevN-1].name}</button>`:''}${nextN?`<button class="btn sm" data-go="${nextN}" aria-label="${esc(rdT('next'))}">${SURAHS[nextN-1].name} ›</button>`:''}</span></div>
- <div class="rd-bar"><button class="btn" id="pv" aria-label="${esc(rdT('pAy'))}">${RICO.prev}</button><button class="btn pri rd-big" id="pp" aria-label="${esc(rdT('play'))}">${RICO.play}</button><button class="btn" id="nx" aria-label="${esc(rdT('nAy'))}">${RICO.next}</button><button class="btn rd-pos" id="pos"></button><button class="btn" id="st" aria-label="${esc(rdT('more'))}" aria-expanded="false">${RICO.more}</button></div>
+ if(prm.md)ui.md=prm.md;ui.md=ui.md==='listen'?'listen':'read';
+ const RL={read:{en:'Read',uz:'Oʻqish',ru:'Читать',ar:'اقرأ'},listen:{en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'},surah:{en:'Surah',uz:'Sura',ru:'Сура',ar:'سورة'},stop:{en:'Stop',uz:'Toʻxtatish',ru:'Стоп',ar:'إيقاف'}};
+ const ORN='<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4l4.6 11.4L36 20l-11.4 4.6L20 36l-4.6-11.4L4 20l11.4-4.6z"/><path d="M20 9l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="20" cy="20" r="3"/></g></svg>';
+ app.innerHTML=`<div class="rq ${ui.md==='listen'?'rq-listen':''}" id="rqw"><div class="rq-head"><h1>${S0.name}</h1><p class="rq-sub"><span>${L4(RL.surah)} ${n} · ${S0.ay} ${rdT('ayahs')}</span></p></div>
+ <div class="seg2" id="rmd" role="tablist"><button data-md="read" role="tab" class="${ui.md==='read'?'on':''}">${AIC.book}${L4(RL.read)}</button><button data-md="listen" role="tab" class="${ui.md==='listen'?'on':''}">${AIC.headph}${L4(RL.listen)}</button></div>
+ <label class="dd" style="margin:12px 0 16px"><span class="di">${AIC.mic}</span><select id="rr2" aria-label="${esc(rdT('reciter'))}">${Object.entries(RECITERS).map(([k,v])=>`<option value="${k}" ${ui.rec===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <div class="rq-card" id="rqc"><span class="orn ot">${ORN}</span><p class="rq-ar" id="rqa" lang="ar" dir="rtl"><span class="rd-arn">${SURAH_AR[n-1]}</span></p><p class="rq-tr" id="rqt"></p><span class="orn ob">${ORN}</span></div>
+ <div class="rd-bar"><div class="rq-pl"><b>${S0.name}</b><div class="rq-prog"><i id="rqp"></i></div><button class="rd-pos" id="pos"></button></div><button class="btn" id="pv" aria-label="${esc(rdT('pAy'))}">${RICO.prev}</button><button class="btn pri rd-big" id="pp" aria-label="${esc(rdT('play'))}">${RICO.play}</button><button class="btn" id="nx" aria-label="${esc(rdT('nAy'))}">${RICO.next}</button><button class="btn" id="rstop" aria-label="${esc(L4(RL.stop))}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button><button class="btn" id="st" aria-label="${esc(rdT('more'))}" aria-expanded="false">${RICO.more}</button></div>
+ <div class="row rq-nav">${prevN?`<button class="btn sm" data-go="${prevN}" aria-label="${esc(rdT('prev'))}">‹ ${SURAHS[prevN-1].name}</button>`:''}<button class="btn sm" id="rlist2">${rdT('list')}</button>${nextN?`<button class="btn sm" data-go="${nextN}" aria-label="${esc(rdT('next'))}">${SURAHS[nextN-1].name} ›</button>`:''}</div>
  <div class="card rd-set" id="rset" style="display:none;margin-bottom:10px"><div class="grid2">
   <div><label for="rgo">${rdT('goto')}</label><input type="number" id="rgo" min="1" max="${S0.ay}" inputmode="numeric" placeholder="1–${S0.ay}"></div>
   <div><label>${rdT('repeat')}</label><div class="seg" id="rrep">${[1,2,3,5].map(k=>`<button data-rep="${k}" class="${ui.rep===k?'on':''}">×${k}</button>`).join('')}</div></div>
@@ -139,13 +157,15 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
   <p class="small muted" style="margin:10px 0 0">${rdT('credit')}</p></div>
  <p class="small muted" id="rhint" style="margin:0 0 6px">${ui.mem?rdT('tapHintMem'):rdT('tapHint')}${ui.tr!=='none'?' · '+rdT('trBy')+' '+TRNAME[ui.tr]:''}</p>
  <div id="ays"><p class="muted">${rdT('loading')}</p></div>
- <div class="card rd-end" id="rend"><b>${rdT('end')}</b><div class="row" style="margin-top:10px">${prevN?`<button class="btn" data-go="${prevN}">‹ ${rdT('prev')}</button>`:''}<button class="btn" id="ragain">${rdT('again')}</button>${nextN?`<button class="btn pri" data-go="${nextN}">${rdT('next')} ›</button>`:''}</div><div class="row" style="margin-top:8px"><button class="btn sm" id="rlist">${rdT('list')}</button></div></div>`;
+ <div class="card rd-end" id="rend"><b>${rdT('end')}</b><div class="row" style="margin-top:10px">${prevN?`<button class="btn" data-go="${prevN}">‹ ${rdT('prev')}</button>`:''}<button class="btn" id="ragain">${rdT('again')}</button>${nextN?`<button class="btn pri" data-go="${nextN}">${rdT('next')} ›</button>`:''}</div><div class="row" style="margin-top:8px"><button class="btn sm" id="rlist">${rdT('list')}</button></div></div></div>`;
  const hint=()=>{$('#rhint').textContent=(ui.mem?rdT('tapHintMem'):rdT('tapHint'))+(ui.tr!=='none'?' · '+rdT('trBy')+' '+TRNAME[ui.tr]:'')};
  const ays=$('#ays');ays.style.setProperty('--qfs',ui.fs+'px');
  const len=()=>data?data[0].ayahs.length:S0.ay;
  const url=i=>QAUD+ui.rec+'/'+data[0].ayahs[i].number+'.mp3',basUrl=()=>QAUD+ui.rec+'/1.mp3';
  const setPP=()=>{const b=$('#pp');if(!b)return;b.innerHTML=playing?RICO.pause:RICO.play;b.setAttribute('aria-label',rdT(playing?'pause':'play'))};
- const mark=()=>{$$('.rd-ay',ays).forEach((e,i)=>e.classList.toggle('cur',i===cur));const bs=$('.rd-bs',ays);if(bs)bs.classList.toggle('cur',bas);if($('#pos'))$('#pos').textContent=`${rdT('ayah')} ${cur+1}/${S0.ay}${ui.rng.on?' · ⟲ '+ui.rng.a+'–'+ui.rng.b:''}`};
+ const mark=()=>{$$('.rd-ay',ays).forEach((e,i)=>e.classList.toggle('cur',i===cur));const bs=$('.rd-bs',ays);if(bs)bs.classList.toggle('cur',bas);if($('#pos'))$('#pos').textContent=`${rdT('ayah')} ${cur+1}/${S0.ay}${ui.rng.on?' · ⟲ '+ui.rng.a+'–'+ui.rng.b:''}`
+  const qa=$('#rqa');if(qa&&data){const A=data[0].ayahs[cur];qa.textContent=String(A?A.text:'').replace(/^\uFEFF/,'');const T=data[1]&&data[1].ayahs[cur];$('#rqt').textContent=T?T.text:'';$('#rqt').hidden=!T}
+  const pb=$('#rqp');if(pb)pb.style.width=Math.round(cur/S0.ay*100)+'%'};
  const media=()=>{try{if('mediaSession'in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:`${S0.name} · ${cur+1}`,artist:RECITERS[ui.rec],album:'Quran'});navigator.mediaSession.setActionHandler('play',()=>toggle());navigator.mediaSession.setActionHandler('pause',()=>toggle());navigator.mediaSession.setActionHandler('previoustrack',()=>{if(data&&cur>0)playAt(cur-1)});navigator.mediaSession.setActionHandler('nexttrack',()=>{if(data&&cur<len()-1)playAt(cur+1)})}}catch(e){}};
  const halt=()=>{clearTimeout(gapT);try{au.pause()}catch(e){}playing=false;stopAfter=false;if(ACTIVE&&ACTIVE.kind==='quran')ACTIVE=null;setPP()};
  const fail=()=>{clearTimeout(gapT);toast(rdT('playErr'));playing=false;bas=false;if(ACTIVE&&ACTIVE.kind==='quran')ACTIVE=null;setPP()};
@@ -167,6 +187,11 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
    const g=(ui.rng.gap||0)*1000;if(g){playing=true;gapT=setTimeout(()=>{if(RD_CTL===ctl&&playing)startAyah(nx)},g)}else startAyah(nx);return}
   if(cur<len()-1)startAyah(cur+1);else finish()};
  $('#pp').onclick=toggle;
+ au.ontimeupdate=()=>{const pb=$('#rqp');if(pb&&au.duration&&!bas)pb.style.width=Math.min(100,(cur+au.currentTime/au.duration)/S0.ay*100)+'%'};
+ $('#rstop').onclick=()=>{halt();try{au.currentTime=0}catch(e){}mark()};
+ $$('[data-md]',app).forEach(b=>b.onclick=()=>{ui.md=b.dataset.md;save();$$('[data-md]',app).forEach(x=>x.classList.toggle('on',x===b));$('#rqw').classList.toggle('rq-listen',ui.md==='listen');if(ui.md==='listen'&&!playing)toggle()});
+ $('#rr2').onchange=e=>{const r=$('#rr');r.value=e.target.value;r.onchange({target:r})};
+ $('#rlist2').onclick=()=>{halt();go('reader',{},false)};
  $('#pv').onclick=()=>{if(data&&cur>0)playAt(cur-1)};$('#nx').onclick=()=>{if(data&&cur<len()-1)playAt(cur+1)};
  const panel=show=>{const s=$('#rset');const on=show!=null?show:s.style.display==='none';s.style.display=on?'':'none';$('#st').setAttribute('aria-expanded',on)};
  $('#st').onclick=()=>panel();$('#pos').onclick=()=>{panel(true);setTimeout(()=>{const g=$('#rgo');if(g)g.focus()},50)};
@@ -177,7 +202,7 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  const rngRead=()=>{let a=Math.round(+$('#ra').value)||1,b=Math.round(+$('#rb').value)||a;a=Math.max(1,Math.min(S0.ay,a));b=Math.max(a,Math.min(S0.ay,b));$('#ra').value=a;$('#rb').value=b;ui.rng.a=a;ui.rng.b=b;ui.rng.t=+$('#rx').value;ui.rng.gap=+$('#rg').value;save()};
  ['#ra','#rb','#rx','#rg'].forEach(s=>$(s).onchange=()=>{rngRead();rLeft=ui.rng.on?ui.rng.t:0;mark()});
  $('#rgo2').onclick=()=>{rngRead();ui.rng.on=!ui.rng.on;rLeft=0;save();const b=$('#rgo2');b.textContent=ui.rng.on?rdT('rangeOff'):rdT('rangeOn');b.classList.toggle('pri',!ui.rng.on);mark();if(ui.rng.on){panel(false);playAt(ui.rng.a-1)}};
- $('#rr').onchange=e=>{ui.rec=e.target.value;save();$('#dld').hidden=!rdOff().includes(ui.rec+':'+n);if(playing)startAyah(cur)};
+ $('#rr').onchange=e=>{ui.rec=e.target.value;if($('#rr2'))$('#rr2').value=ui.rec;save();$('#dld').hidden=!rdOff().includes(ui.rec+':'+n);if(playing)startAyah(cur)};
  $('#rt').onchange=e=>{ui.tr=e.target.value;save();hint();load()};
  $('#fs').oninput=e=>{ui.fs=+e.target.value;ays.style.setProperty('--qfs',ui.fs+'px')};$('#fs').onchange=()=>save();
  $('#rsl').onchange=e=>{const m=+e.target.value;sleepAt=m?Date.now()+m*60000:0;$('#rsls').textContent=m?' '+rdT('sleepAt')+' '+new Date(sleepAt).toTimeString().slice(0,5):''};

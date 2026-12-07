@@ -227,8 +227,8 @@ VIEWS['p-limits']=app=>{if(!guard(app))return;
   $('#spl').onchange=e=>{sc.split=e.target.checked;if(sc.split&&!sc.we.from)sc.we={hoursOn:k.hoursOn,from:k.from,to:k.to,cap:k.cap};save();draw()};
   $$('[data-wd]',app).forEach(b=>b.onclick=()=>{const i=+b.dataset.wd;sc.days=sc.days.includes(i)?sc.days.filter(x=>x!==i):[...sc.days,i].sort();save();draw()});
   $$('[data-set]',app).forEach(b=>b.onclick=()=>{ui.set=b.dataset.set;draw()});
-  if($('#p15'))$('#p15').onclick=()=>{r.extra=(r.extra||0)+15;r.ended=false;save();toast(`15 more minutes for ${shortName(k)}`);draw()};
-  $('#end').onclick=()=>pvConfirm(`End play for ${shortName(k)} today?`,'Play stops now and opens again tomorrow. Use +15 to undo this.','End for today',()=>{r.ended=true;save();draw()});
+  if($('#p15'))$('#p15').onclick=()=>{r.extra=(r.extra||0)+15;if(r.ended){r.ended=false;r.unlockAt=Date.now()}save();toast(`15 more minutes for ${shortName(k)}`);draw()};
+  $('#end').onclick=()=>pvConfirm(`End play for ${shortName(k)} today?`,'Play stops now and opens again tomorrow. Use +15 to undo this.','End for today',()=>{r.ended=true;r.endAt=Date.now();save();draw()});
   $('#rst').onclick=()=>pvConfirm(`Reset today for ${shortName(k)}?`,'Today’s counted minutes and any extra time or “ended” go back to zero. Reports keep the activities.','Reset',()=>{r.sec=0;r.qsec=0;r.extra=0;r.ended=false;r.noCap=false;r.winUntil=null;save();draw()});
   if($('#all'))$('#all').onclick=()=>pvConfirm('Apply to all children?',`Every child gets ${nm}’s play hours, daily minutes, weekend rules and Quran setting.`,'Apply',()=>{kids().forEach(o=>{if(o===k)return;['hoursOn','from','to','cap','quranCounts'].forEach(f=>o[f]=k[f]);o.sched=JSON.parse(JSON.stringify(sc))});save();toast('Applied to all children')});
  };
@@ -511,7 +511,7 @@ VIEWS['p-settings']=app=>{if(!guard(app))return;
  // security
  $('#lk').onclick=lockNow;
  $('#ss').onsubmit=e=>{e.preventDefault();const z=$('#n0').value,a=$('#n1').value,b=$('#n2').value;const fb=$('#fb');const bad=t=>{fb.className='fb bad';fb.textContent=t};
-  const c=typeof checkPin==='function'?checkPin(z):{ok:z===S.pin,msg:'The current PIN isn’t right.'};if(!c.ok){bad(c.msg==='That PIN didn’t match.'?'The current PIN isn’t right.':c.msg);$('#n0').value='';return}if(!/^\d{4,12}$/.test(a)){bad('Use 4 to 12 digits.');return}if(a!==b){bad('The new PINs don’t match.');return}
+  const c=typeof checkPin==='function'?checkPin(z):{ok:z===S.pin,msg:'The current PIN isn’t right.'};if(!c.ok){bad(c.msg==='That PIN didn’t match.'?'The current PIN isn’t right.':c.msg);$('#n0').value='';return}if(!/^\d{6}$/.test(a)){bad('Use exactly 6 digits.');return}if(a!==b){bad('The new PINs don’t match.');return}
   S.pin=a;save();['n0','n1','n2'].forEach(i=>$('#'+i).value='');fb.className='fb ok';fb.textContent='PIN updated.';setTimeout(()=>{if(fb.isConnected)fb.textContent=''},4000)};
  // erase
  $('#rs').onclick=()=>eraseFamily();

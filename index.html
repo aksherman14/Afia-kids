@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-32.png">
-<meta name="theme-color" content="#F8F5EE">
-<title>Little Language Club</title>
+<meta name="theme-color" content="#F6EFE3">
+<title>AFIA Kids</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE: calm, warm, Afia — a quiet learning room, not an arcade.
@@ -19,17 +19,23 @@
    PICTURE: each working game is the picture; cards carry small brass motifs.
    COLOUR and TYPE: ivory #F8F5EE, olive #313B33, muted brass; Cormorant Garamond headings, Nunito Sans body, Amiri for Arabic.
    LAYOUT: one column on phones with a floating bottom bar; card grids on wider screens. */
+/* ===== AFIA design tokens (see DESIGN.md) ===== */
+:root{--afia-bg:#F6EFE3;--afia-card:#FBF7EF;--afia-line:#E6DCCB;--afia-green:#2E3B2A;--afia-on-green:#F6EFE3;--afia-gold:#B08A3E;--afia-gold-text:#7E612A;
+--afia-ink:#1F2A1D;--afia-mut:#6B6B5E;--afia-soft:#EFE5D2;--afia-pill:#E9DFCB;
+--afia-radius:18px;--afia-radius-sm:12px;--afia-radius-pill:999px;--afia-sp1:6px;--afia-sp2:10px;--afia-sp3:16px;--afia-sp4:24px;
+--afia-serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--afia-sans:"Nunito Sans",system-ui,sans-serif;--afia-arabic:Amiri,"Noto Naskh Arabic",serif;
+--afia-shadow:0 1px 2px rgb(46 59 42/.05),0 6px 16px rgb(46 59 42/.07)}
 :root{color-scheme:light dark;
---bg:light-dark(#F8F5EE,#1B201C);--card:light-dark(#FFFDF8,#252B26);--ink:light-dark(#313B33,#EEE8DA);--mut:light-dark(#6E7268,#A7A99B);
---pri:light-dark(#313B33,#D8C79C);--onpri:light-dark(#F8F5EE,#1B201C);--brass:light-dark(#9C7B45,#C9A86A);--soft:light-dark(#EFE8D9,#2F3630);
---brasst:light-dark(#7A5E2F,#C9A86A);--tap:56px;
---line:light-dark(#E2DACA,#3A423B);--ok:light-dark(#3F7346,#8FC08C);--okbg:light-dark(#E4EFDF,#26382A);--bad:light-dark(#A4493D,#E3907F);--badbg:light-dark(#F6E2DC,#40292A);--sh:0 1px 2px rgb(49 59 51/.06),0 6px 18px rgb(49 59 51/.07)}
+--bg:light-dark(var(--afia-bg),#1B201C);--card:light-dark(var(--afia-card),#252B26);--ink:light-dark(var(--afia-ink),#EEE8DA);--mut:light-dark(var(--afia-mut),#A7A99B);
+--pri:light-dark(var(--afia-green),#D8C79C);--onpri:light-dark(var(--afia-on-green),#1B201C);--brass:light-dark(var(--afia-gold),#C9A86A);--soft:light-dark(var(--afia-soft),#2F3630);
+--brasst:light-dark(var(--afia-gold-text),#C9A86A);--tap:56px;
+--line:light-dark(var(--afia-line),#3A423B);--ok:light-dark(#3F7346,#8FC08C);--okbg:light-dark(#E4EFDF,#26382A);--bad:light-dark(#A4493D,#E3907F);--badbg:light-dark(#F6E2DC,#40292A);--sh:var(--afia-shadow)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(32px,5vw,44px)}h2{font-size:28px}h3{font-size:22px}
+h1{font-size:clamp(36px,6vw,46px);letter-spacing:-.01em}h2{font-size:28px}h3{font-size:22px}
 p{margin:0 0 .8em}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -48,6 +54,12 @@ a{color:var(--brasst,#7A5E2F);text-decoration-thickness:1px;text-underline-offse
 img.pic{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;display:inline-block}
 .act .cov{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin:-4px 0 10px;display:block;background:var(--line)}
 .cvb{width:100%;max-height:320px;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin:4px 0 16px;display:block;background:var(--line)}
+.pinc{max-width:440px;margin:30px auto;text-align:center}.pinc h2{margin-bottom:6px}
+.pinbx{display:flex;justify-content:center;gap:8px;margin:16px 0 6px;direction:ltr}
+.pd{width:48px!important;min-width:0;height:60px;min-height:0;padding:0!important;text-align:center;font-size:28px!important;font-weight:800;border:1.5px solid var(--line)!important;border-radius:var(--afia-radius-sm)!important;background:var(--card);caret-color:var(--brass)}
+.pd:focus{border-color:var(--pri)!important;outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--brass) 35%,transparent)}.pd:disabled{opacity:.5}
+.demob{margin:-4px 0 12px;padding:10px 14px;border-radius:var(--afia-radius-sm);background:var(--afia-gold);color:#fff;font-weight:800;text-align:center}
+.demon{margin:8px 0 14px;padding:10px 14px;border-radius:var(--afia-radius-sm);border:1.5px dashed var(--brass);background:color-mix(in srgb,var(--brass) 10%,var(--card));font-weight:800;color:var(--brasst);text-align:center}
 .catt .cim{width:100%;max-width:220px;aspect-ratio:4/3;object-fit:contain;display:block;margin:-6px auto 8px}
 .top{padding-top:max(10px,env(safe-area-inset-top))}
 .upd{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 80px);transform:translateX(-50%);z-index:95;display:flex;gap:10px;align-items:center;background:var(--pri);color:var(--onpri);padding:10px 12px 10px 16px;border-radius:18px;box-shadow:0 10px 30px rgb(0 0 0/.25);font-weight:800}.upd button{background:var(--onpri);color:var(--pri);border:0;border-radius:12px;min-height:40px;padding:0 14px;font-weight:900}
@@ -55,37 +67,40 @@ img.pic{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;disp
 </head>
 <body>
 <style>
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-weight:700}
+.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px max(4vw,14px);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+.top .tl{display:flex;align-items:center}.top .tr{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;min-width:44px;padding:0 6px;border:0;border-radius:22px;background:transparent;color:var(--ink);font-weight:700}
+.back svg{width:24px;height:24px}#backLbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .back[hidden]{display:none}
-@media(max-width:480px){.back:not([hidden])+.brand{visibility:hidden}}
-.brand{display:flex;flex-direction:column;line-height:1.05;margin-right:auto}
-.brand b{font-family:"Cormorant Garamond",serif;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:480px){.brand b{font-size:19px}.back~.brand small{display:none}.chip{max-width:28vw}}
-.brand small{font-size:12px;color:var(--mut);letter-spacing:.02em}
-.pill[hidden]{display:none}.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:20px;background:var(--soft);font-weight:800;white-space:nowrap}
-.pill svg{width:18px;height:18px;color:var(--brass)}
-.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:700;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand{all:unset;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;gap:0;line-height:1;color:var(--ink);padding:4px 2px}
+.brand svg{width:20px;height:20px;color:var(--ink);margin:0 -2px 12px 0}
+.brand b{font-family:var(--afia-sans);font-weight:800;font-size:21px;letter-spacing:-.02em}
+.brand i{font-family:var(--afia-serif);font-style:italic;font-weight:600;font-size:25px;margin-left:5px}
+.pill[hidden]{display:none}.pill{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:18px;background:var(--soft);font-weight:800;white-space:nowrap;font-size:14px}
+.pill svg{width:16px;height:16px;flex:none;color:var(--brass)}
+.chip{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 main{max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) 120px}
-.nav{position:fixed;z-index:30;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:30px;background:var(--pri);box-shadow:0 10px 30px rgb(0 0 0/.18);width:min(560px,calc(100vw - 20px))}
-.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;border:0;border-radius:24px;background:transparent;color:var(--onpri);opacity:.72;font-size:12px;font-weight:700}
+.nav{position:fixed;z-index:30;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px;padding:6px 8px;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 28px rgb(46 59 42/.14);width:min(520px,calc(100vw - 20px))}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:0;border-radius:20px;background:transparent;color:var(--ink);font-size:12px;font-weight:600;font-family:var(--afia-sans)}
 .nav button svg{width:22px;height:22px}
-.nav button.on{opacity:1;background:color-mix(in srgb,var(--onpri) 14%,transparent)}
+.nav button.on{background:var(--afia-pill,var(--soft))}
+.nav button.mid{background:transparent!important}.nav button.mid .mc{display:grid;place-items:center;width:58px;height:58px;margin-top:-26px;border-radius:50%;background:var(--pri);color:var(--onpri);box-shadow:0 6px 16px rgb(46 59 42/.3),0 0 0 5px var(--card)}.nav button.mid .mc svg{width:28px;height:28px}
+.nav button[hidden]{display:none}.nav .set[hidden]{display:none}.nav .set{display:contents}
 .nav[hidden],body.gaming .nav,body.inact .nav{display:none}
 /* inside an activity: no bottom nav, one big Exit button (the header Back) */
 body.inact main{padding-bottom:28px}
-body.inact .back{min-height:56px;padding:0 20px 0 14px;font-size:17px;background:var(--pri);color:var(--onpri);border-color:var(--pri);box-shadow:var(--sh)}
+body.inact #backLbl{position:static;width:auto;height:auto;clip:auto}body.inact .back{min-height:56px;padding:0 20px 0 14px;font-size:17px;border:1px solid;background:var(--pri);color:var(--onpri);border-color:var(--pri);box-shadow:var(--sh)}
 </style>
 <header class="top">
- <button class="back" id="backBtn" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="backLbl">Back</span></button>
- <div class="brand"><b>Little Language Club</b><small>by Afia</small></div>
- <span class="pill" id="starPill" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span id="starN">0</span></span>
- <button class="chip" id="whoBtn" hidden></button>
+ <div class="tl"><button class="back" id="backBtn" hidden aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="backLbl">Back</span></button></div>
+ <button class="brand" id="brandBtn" aria-label="AFIA Kids home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 3v6M5.5 6.5l4.2 4.2M3 14h6M20 7l-4.5 4"/></svg><b>AFIA</b><i>Kids</i></button>
+ <div class="tr"><span class="pill" id="starPill" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><span id="starN">0</span></span>
+ <button class="chip" id="whoBtn" hidden></button></div>
 </header>
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--sh)}
-.act{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;min-height:170px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:16px;box-shadow:var(--sh);transition:transform .15s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--afia-radius);padding:18px;box-shadow:var(--sh)}
+.act{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;min-height:170px;border:1px solid var(--line);border-radius:var(--afia-radius);background:var(--card);padding:16px;box-shadow:var(--sh);transition:transform .15s}
 @media (hover:hover){.act:hover{transform:translateY(-2px)}}
 .act:active,.catt:active,.contb:active{transform:scale(.97)}
 .act .go{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:8px;flex:1;border-radius:16px}.act .go:focus-visible{outline:3px solid var(--brass);outline-offset:6px}
@@ -93,9 +108,9 @@ body.inact .back{min-height:56px;padding:0 20px 0 14px;font-size:17px;background
 .starb svg{width:24px;height:24px}.starb.on{background:var(--brass);color:#fff;border-color:var(--brass)}
 .starb.inl{position:static;display:inline-grid;vertical-align:middle;margin-left:6px;width:42px;height:42px}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
-.catt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:150px;padding:16px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,var(--tint) 0%,var(--card) 85%);box-shadow:var(--sh)}
+.catt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:150px;padding:16px;border-radius:var(--afia-radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--tint) 0%,var(--card) 85%);box-shadow:var(--sh)}
 :root[data-theme=dark] .catt{background:var(--card)}
-.catt b{font-family:"Nunito Sans",system-ui,sans-serif;font-weight:800;font-size:19px;line-height:1.15}.catt small{color:var(--mut);font-size:14px;line-height:1.3}.catt .tag{margin-top:auto}
+.catt b{font-family:var(--afia-serif);font-weight:700;font-size:23px;line-height:1.1}.catt small{color:var(--mut);font-size:14px;line-height:1.3}.catt .tag{margin-top:auto}
 .catt .mot{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--card);color:var(--brass)}.catt .mot svg{width:28px;height:28px}
 .sheet{position:fixed;inset:0;z-index:90;background:rgb(27 32 28/.45);display:flex;align-items:flex-end;justify-content:center;padding:10px}
 .sheetbox{width:min(480px,100%);background:var(--card);border-radius:24px;padding:20px;box-shadow:0 20px 50px rgb(0 0 0/.3);animation:popIn .2s;margin-bottom:max(10px,env(safe-area-inset-bottom))}
@@ -103,23 +118,23 @@ body.inact .back{min-height:56px;padding:0 20px 0 14px;font-size:17px;background
 @media(min-width:700px){.sheet{align-items:center}}
 .act .mot{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--brass)}
 .act .mot svg{width:30px;height:30px}
-.act b{font-family:"Nunito Sans",system-ui,sans-serif;font-weight:800;font-size:20px;line-height:1.15}
+.act b{font-family:var(--afia-serif);font-weight:700;font-size:23px;line-height:1.1}
 .act small{color:var(--mut);font-size:14px}
 .act small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.grid.many{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}.grid.many .act{min-height:150px;padding:14px}.grid.many .act b{font-size:18px}
+.grid.many{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}.grid.many .act{min-height:150px;padding:14px}.grid.many .act b{font-size:21px}
 .cjump{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}.cjump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;text-decoration:none}
 .wstars{display:flex;justify-content:center;gap:6px;margin:0 0 6px}.wstars span{width:34px;height:34px;color:var(--line)}.wstars span.on{color:var(--brass)}.wstars svg{width:100%;height:100%}
 .act .meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:13px;font-weight:800;padding:3px 9px;border-radius:12px;background:var(--soft);color:var(--ink);white-space:nowrap}
 .tag.lv{color:var(--brasst);background:color-mix(in srgb,var(--brass) 10%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brass) 40%,transparent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--afia-radius-sm);border:1px solid var(--line);background:var(--card);font-weight:800}
 .btn.pri{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
 .btn.sm{min-height:var(--tap);padding:0 14px;font-size:14px}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.seg{display:flex;gap:4px;padding:4px;border-radius:26px;background:var(--soft);width:max-content;max-width:100%;overflow-x:auto}
-.seg button{min-height:var(--tap);padding:0 16px;border:0;border-radius:22px;background:transparent;font-weight:800;color:var(--mut);white-space:nowrap}
-.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.seg{display:flex;gap:2px;padding:3px;border-radius:var(--afia-radius-sm);background:var(--card);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto}
+.seg button{min-height:var(--tap);padding:0 16px;border:0;border-radius:10px;background:transparent;font-weight:800;color:var(--mut);white-space:nowrap}
+.seg button.on{background:var(--pri);color:var(--onpri)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .filters button{min-height:var(--tap);padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:14px}
 .filters button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
@@ -134,7 +149,7 @@ label{font-weight:700;font-size:14px;display:block;margin:10px 0 4px}
 @keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
 @keyframes popIn{from{opacity:0;transform:scale(.96)}}
 body.inact .toast{bottom:24px}
-.mission{background:var(--pri);color:var(--onpri);border-radius:22px;padding:18px;margin-bottom:16px}
+.mission{background:var(--pri);color:var(--onpri);border-radius:var(--afia-radius);padding:18px;margin-bottom:16px}
 .mission h3{margin:0 0 6px}
 .mission li{list-style:none;display:flex;gap:10px;align-items:center;padding:4px 0}
 .mission ul{padding:0;margin:6px 0 12px}
@@ -147,18 +162,27 @@ body.inact .toast{bottom:24px}
 .mchip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:0 16px 0 10px;border-radius:28px;border:1px solid color-mix(in srgb,var(--onpri) 40%,transparent);background:transparent;color:var(--onpri);font-weight:800}
 .mchip.done{opacity:.7}.mchip:disabled{cursor:default}
 .cont{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
-.contb{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);text-align:left;transition:transform .1s}
+.contb{display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 14px;border-radius:var(--afia-radius);border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);text-align:left;transition:transform .1s}
 .contb .mot{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--brass)}.contb .mot svg{width:28px;height:28px}
 .contb b{display:block;font-size:17px}.contb small{color:var(--mut);font-weight:700}
 .cats.blocked .catt,.contb:disabled{opacity:.5}
 </style>
 <main id="app"><p class="muted">Loading…</p></main>
 <nav class="nav" id="nav" hidden aria-label="Sections">
- <button data-tab="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 14h.01"/></svg>Play</button>
- <button data-tab="quran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>Quran</button>
- <button data-tab="stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6"/></svg>Read</button>
- <button data-tab="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-4-5-1.5S12 7 12 7zm0 0c1-3 5-4 5-1.5S12 7 12 7z"/></svg>Goals</button>
- <button data-tab="parent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Parent</button>
+ <div class="set" id="navP">
+ <button data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 6l1.5-3h15L21 6v1.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 7.5zM9.5 20v-5h5v5"/></svg>Shop</button>
+ <button data-tab="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5"/></svg>Learn</button>
+ <button data-tab="reader" class="mid"><span class="mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13M7 9h2.5M7 12h2.5M14.5 9H17M14.5 12H17"/></svg></span>Quran</button>
+ <button data-tab="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V13M11 20V5M17 20v-9M3 20h18"/></svg>Reports</button>
+ <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+ </div>
+ <div class="set" id="navK">
+ <button data-tab="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 14h.01"/></svg>Play</button>
+ <button data-tab="stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM15 4v4h4M8 12h8M8 16h6"/></svg>Read</button>
+ <button data-tab="quran" class="mid"><span class="mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13M7 9h2.5M7 12h2.5M14.5 9H17M14.5 12H17"/></svg></span>Quran</button>
+ <button data-tab="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1-3-5-4-5-1.5S12 7 12 7zm0 0c1-3 5-4 5-1.5S12 7 12 7z"/></svg>Goals</button>
+ <button data-tab="parent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Parent</button>
+ </div>
 </nav>
 <style>
 /* activity stage */
@@ -2766,7 +2790,7 @@ const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const KEY='llc-afia-v1';
 let S=null;
 function seed(){
- return {demo:true,pin:'1234',fails:0,lockUntil:0,days:{},
+ return {demo:true,pin:'111111',fails:0,lockUntil:0,days:{},
   profiles:[
    mkProfile('Parent',34,13,'en','parent'),
    mkProfile('Yusuf (sample)',9,4,'en','child'),
@@ -2787,6 +2811,7 @@ const whenSynced=()=>SYNC_OK?Promise.resolve():new Promise(r=>SYNC_WAIT.push(r))
 setTimeout(syncDone,12000);
 function prune(){const ks=Object.keys(S.days||{}).sort();while(ks.length>90)delete S.days[ks.shift()];let j=JSON.stringify(S);while(j.length>230000&&Object.keys(S.days).length>7){delete S.days[Object.keys(S.days).sort()[0]];j=JSON.stringify(S)}return j}
 async function push(){if(syncOff||!SYNC_OK||(S&&S.demo))return;const ref=await getSync();if(!ref)return;if(pushing){pushAgain=true;return}pushing=true;
+ try{const sn=await ref.get();if(sn&&sn.exists){const d0=sn.data()||{};if(d0.json&&mergeLocks(JSON.parse(d0.json)))try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}catch(e){}
  try{await ref.set({savedAt:S?S.savedAt:Date.now(),json:S?prune():null})}catch(e){if(e&&e.code==='invalid_argument')syncOff=true}pushing=false;if(pushAgain){pushAgain=false;push()}}
 function save(){if(S)S.savedAt=Date.now();try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}clearTimeout(pushT);pushT=setTimeout(push,1500)}
 async function pullSync(){let ref=null;try{ref=await getSync();if(!ref)return;SYNC_ON=true;const snap=await ref.get();syncDone();if(!snap.exists){if(S&&!S.demo)push();return}const d=snap.data()||{};
@@ -2794,6 +2819,12 @@ async function pullSync(){let ref=null;try{ref=await getSync();if(!ref)return;SY
  if((d.savedAt||0)>((S&&S.savedAt)||0)||(localDemo&&cloudReal)||(!S&&cloud)){S=cloud;try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}
   if(!CUR||['who','setup','pin','pinreset'].includes(CUR.v)){SES.pid=null;SES.parent=false;go(S?'who':'setup',{},false,true)}else toast('Your family was updated from another device')}
  else if(S&&!S.demo&&(d.savedAt||0)<S.savedAt)push()}catch(e){}finally{syncDone()}}
+// screen locks set on another device (Turn off screen / pause all) win when they are newer
+function mergeLocks(c){if(!c||!S||!S.profiles)return false;let ch=false;
+ if(c.pauseAll&&(c.pauseAll.at||0)>((S.pauseAll&&S.pauseAll.at)||0)){S.pauseAll=c.pauseAll;ch=true}
+ S.profiles.filter(p=>p.role==='child').forEach(p=>{const k=dayKey(p),cr=c.days&&c.days[k]&&c.days[k][p.id];if(!cr)return;const r=rec(p);const ct=Math.max(cr.endAt||0,cr.unlockAt||0),lt=Math.max(r.endAt||0,r.unlockAt||0);if(ct>lt){r.ended=!!cr.ended;r.endAt=cr.endAt||0;r.unlockAt=cr.unlockAt||0;ch=true}});return ch}
+async function pullLocks(){if(!S||S.demo||!SYNC_OK)return;try{const ref=await getSync();if(!ref)return;const sn=await ref.get();if(!sn.exists)return;const d=sn.data()||{};if(d.json&&mergeLocks(JSON.parse(d.json)))try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}catch(e){}}
+setInterval(()=>{if(!document.hidden)pullLocks()},20000);
 load();
 const SES={pid:null,parent:false,ui:{},prevPid:null};
 const P=()=>S&&S.profiles.find(p=>p.id===SES.pid);
@@ -2916,9 +2947,9 @@ const capMin=p=>{const r=rec(p);return r.noCap?Infinity:LIM(p).cap+(r.extra||0)}
 function inWindow(p){const L=LIM(p);if(!L.hoursOn||!L.from||!L.to||L.from===L.to)return true;const t=hhmm(p),a=L.from,b=L.to;const inside=a<b?(t>=a&&t<b):(t>=a||t<b);if(inside)return true;const r=rec(p);return !!(r.winUntil&&t<r.winUntil)}
 function blockKind(p,kind='play'){
  if(!p||p.role==='parent')return null;
- if(kind==='quran'&&!p.quranCounts)return null;
- if(S&&S.pauseAll&&S.pauseAll.on)return 'pause';
+ if(S&&S.pauseAll&&S.pauseAll.on&&(!S.pauseAll.day||S.pauseAll.day===dayKey(p)))return 'pause';
  if(rec(p).ended)return 'ended';
+ if(kind==='quran'&&!p.quranCounts)return null;
  if(!inWindow(p))return 'hours';
  if(LIM(p).cap>0&&usedSec(p)>=capMin(p)*60)return 'cap';
  return null;
@@ -2935,12 +2966,22 @@ function pinFail(){S.fails=(S.fails||0)+1;if(S.fails>=5){S.lockN=(S.lockN||0)+1;
 function checkPin(v){if(!S)return{ok:false,msg:''};const w=pinWait();if(w)return{ok:false,msg:'Too many tries. Wait '+fmtWait(w)+'.'};
  if(String(v||'')===String(S.pin)){S.fails=0;S.lockN=0;S.lockUntil=0;save();return{ok:true}}
  pinFail();const w2=pinWait();return{ok:false,msg:w2?'Too many tries. Wait '+fmtWait(w2)+'.':'That PIN didn’t match.'}}
+// PIN digit boxes: auto-advance, Backspace goes back, paste fills, numeric keypad
+function pinBoxes(n,label){return `<div class="pinbx" role="group" aria-label="${esc(label)}">${Array.from({length:n},(_,i)=>`<input class="pd" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="${esc(label)} ${i+1}/${n}">`).join('')}</div>`}
+function bindPin(root,done){const ins=$$('.pd',root);const val=()=>ins.map(y=>y.value).join('');
+ ins.forEach((x,i)=>{x.oninput=()=>{const t=x.value.replace(/\D/g,'');if(t.length>1){t.split('').forEach((c,j)=>{if(ins[i+j])ins[i+j].value=c});const nx=ins[Math.min(i+t.length,ins.length-1)];nx.focus()}else{x.value=t;if(t&&i<ins.length-1)ins[i+1].focus()}if(val().length===ins.length)done(val())};
+  x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&i>0){e.preventDefault();ins[i-1].value='';ins[i-1].focus()}else if(e.key==='ArrowLeft'&&i>0)ins[i-1].focus();else if(e.key==='ArrowRight'&&i<ins.length-1)ins[i+1].focus()};
+  x.onfocus=()=>{const f=ins.findIndex(y=>!y.value);if(f>=0&&f<i)ins[f].focus()}});
+ setTimeout(()=>{if(ins[0]&&!ins[0].disabled)ins[0].focus()},40);
+ return{clear(){ins.forEach(y=>y.value='');ins[0]&&ins[0].focus()},dis(on){ins.forEach(y=>y.disabled=on)},shake(){const g=$('.pinbx',root);if(g){g.classList.add('shake');setTimeout(()=>g.classList.remove('shake'),400)}}}}
+const demoBanner=()=>S&&S.demo?`<div class="demob" role="note">Demo — parent PIN is 111111</div>`:'';
+const pinLen=()=>/^\d{4,12}$/.test(String(S&&S.pin||''))?String(S.pin).length:6;
 // PIN prompt (modal, above everything). Resolves true/false.
 function askPin(title,body=''){return new Promise(res=>{const d=document.createElement('div');d.className='timesup pinask';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<form class="winbox" style="max-width:380px"><p class="wt" style="font-size:24px">${esc(title)}</p>${body}<input type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Parent PIN" aria-label="Parent PIN"><div class="fb bad" aria-live="polite"></div><div class="row" style="justify-content:center"><button class="btn pri">OK</button><button type="button" class="btn" data-x>Cancel</button></div></form>`;
- const f=$('form',d),i=$('input',d),m=$('.fb',d);const done=v=>{d.remove();res(v)};$('[data-x]',d).onclick=()=>done(false);
+ d.innerHTML=`<div class="winbox" style="max-width:400px">${demoBanner()}<p class="wt" style="font-size:24px">${esc(title)}</p>${body}${pinBoxes(pinLen(),'Parent PIN')}<div class="fb bad" aria-live="polite"></div><div class="row" style="justify-content:center"><button type="button" class="btn" data-x>Cancel</button></div></div>`;
+ const m=$('.fb',d);const done=v=>{d.remove();res(v)};$('[data-x]',d).onclick=()=>done(false);
  if(pinWait())m.textContent='Too many tries. Wait '+fmtWait(pinWait())+'.';
- f.onsubmit=e=>{e.preventDefault();const c=checkPin(i.value);if(c.ok)done(true);else{m.textContent=c.msg;i.value=''}};document.body.appendChild(d);setTimeout(()=>i.focus(),30)})}
+ document.body.appendChild(d);const bx=bindPin(d,v=>{const c=checkPin(v);if(c.ok)done(true);else{m.textContent=c.msg;bx.shake();bx.clear()}})})}
 function nextHalfHours(p){const[h,m]=hhmm(p).split(':').map(Number);const base=h*60+m;const out=[];let t=Math.ceil((base+1)/30)*30;while(out.length<3&&t<24*60){if(t-base>=10)out.push(String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'));t+=30}if(!out.length)out.push('23:59');return out}
 // Time's-up overlay: above every layer, stops the running activity (a Quran recitation finishes its ayah first).
 function timesUp(msg,opt={}){
@@ -2956,7 +2997,7 @@ function timesUp(msg,opt={}){
  const close=()=>{d.remove();MEDIA_HOLD=false};
  $('#tok',d).onclick=()=>{close();if(!CUR||CUR.v!=='play')go('play',{},false,true)};
  $$('[data-add],[data-until]',d).forEach(b=>b.onclick=()=>{const c=checkPin($('#tpin',d).value);if(!c.ok){$('#tpm',d).textContent=c.msg;$('#tpin',d).value='';return}
-  const pp=P();if(pp){const r=rec(pp);if(b.dataset.until)r.winUntil=b.dataset.until;else if(b.dataset.add==='all')r.noCap=true;else r.extra=(r.extra||0)+(+b.dataset.add)}save();close();
+  const pp=P();if(pp){const r=rec(pp);if(r.ended){r.ended=false;r.unlockAt=Date.now()}if(S.pauseAll&&S.pauseAll.on)S.pauseAll={on:false,at:Date.now()};if(b.dataset.until)r.winUntil=b.dataset.until;else if(b.dataset.add==='all')r.noCap=true;else r.extra=(r.extra||0)+(+b.dataset.add)}save();close();
   toast(b.dataset.until?'Allowed until '+b.dataset.until:b.dataset.add==='all'?'No limit for the rest of today':'+'+b.dataset.add+' minutes');
   if(resume&&pp&&!blockKind(pp,'play'))go(resume.v,resume.params,!!CUR&&CUR.v!==resume.v)});
  if(pinWait())$('#tpm',d).textContent='Too many tries. Wait '+fmtWait(pinWait())+'.';
@@ -2968,6 +3009,8 @@ function timesUp(msg,opt={}){
  if(q){MEDIA_HOLD=true;let k=0;const f=()=>{if(k++)return;q.removeEventListener('ended',f);q.removeEventListener('pause',f);leave()};q.addEventListener('ended',f);q.addEventListener('pause',f);setTimeout(f,120000)}else leave();
 }
 let TICKN=0;
+// Turn off screen / pause all: the rest screen covers everything at once and comes back until a parent unlocks
+setInterval(()=>{const p=P();if(!p||p.role!=='child'||SES.parent||$('.timesup'))return;const k=blockKind(p,'play');if(k==='pause'||k==='ended')timesUp(blockReason(p))},1000);
 setInterval(()=>{
  const p=P();if(!p||!ACTIVE||document.hidden)return;
  if($('.salahb')||$('.timesup:not(.pinask)'))return; // Salah reminder showing: clock paused
@@ -3054,7 +3097,7 @@ function celebrate(el){sfx('win');
  const f=t=>{const dt=.016,el2=(t-t0)/1000;g.clearRect(0,0,W,H);ps.forEach(q=>{q.vy+=900*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=.2;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);g.restore()});if(el2<1.6&&c.isConnected)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
 // ---------- routing with a real Back stack (+ hardware / swipe Back) ----------
 const HIST=[];let CUR=null;
-const TOPS=['play','quran','stories','goals','parent'];
+const TOPS=['play','quran','stories','goals','parent','hub','learn','shop','reports','settings'];
 function go(v,params={},push=true,reset=false){
  if(reset)HIST.length=0;else if(push&&CUR){CUR.params={...(CUR.params||{}),y:scrollY};HIST.push(CUR);if(HIST.length>20)HIST.shift()}
  CUR={v,params};render();
@@ -3063,7 +3106,8 @@ function back(){
  if($('.tz')||$('.timesup:not(.pinask)'))return; // gated full-screen play / time's up: Back does nothing
  if(HIST.length){CUR=HIST.pop();render();return}
  if(!CUR||CUR.v==='who')return;
- if((CUR.v==='pin'||CUR.v==='pinreset')&&P()){go('play',{},false,true);return}// cancel PIN: keep the child signed in
+ if(SES.parent&&CUR.v!=='hub'&&CUR.v!=='pin'){go('hub',{},false,true);return}
+ if(['pin','pinreset','pinnew'].includes(CUR.v)&&P()){go('play',{},false,true);return}// cancel PIN: keep the child signed in
  go(S?'who':'setup',{},false,true);
 }
 // one "trap" history entry keeps hardware/swipe Back inside the app
@@ -3082,10 +3126,17 @@ $('#whoBtn').onclick=()=>{if(SES.parent){lockParent();return}
  const sw=()=>{SES.pid=null;go('who',{},false,true)};
  if(CUR&&(CUR.v==='act'||ACTIVE))confirmSheet(L4({en:'Switch person?',uz:'Boshqa odamga oʻtasizmi?',ru:'Сменить игрока?',ar:'تغيير الشخص؟'}),L4({en:'This will leave the activity you are playing.',uz:'Bu oʻynayotgan mashgʻulotingizdan chiqaradi.',ru:'Это закроет текущее занятие.',ar:'سيؤدي هذا إلى مغادرة النشاط الحالي.'}),L4({en:'Switch',uz:'Oʻtish',ru:'Сменить',ar:'تغيير'}),sw);
  else sw()};
-$$('#nav button').forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(t==='parent'&&!SES.parent){go('pin',{to:'parent'});return}if(CUR&&CUR.v===t&&!HIST.length)return;go(t,{},false,true)});
+$$('#nav button').forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(t==='parent'&&!SES.parent){go('pin',{to:'hub'});return}
+ if(t==='reader'){const pos=(P()&&P().rd&&P().rd.pos)||{n:1,i:0};go('reader',{n:pos.n,i:pos.i},false,true);return}
+ if(CUR&&CUR.v===t&&!HIST.length)return;go(t,{},false,true)});
+$('#brandBtn').onclick=()=>{const p=P();if(!p||$('.tz'))return;if(CUR&&CUR.v==='act')return back();go(SES.parent?'hub':'play',{},false,true)};
+// which bottom tab lights up for each view (parent set / kids set)
+const NAV_OF={shop:'shop',learn:'learn',learnsub:'learn',guides:'learn',liked:'learn',stories:'stories',story:'stories',sport:'stories',sports:'stories',play:'play',cat:'play',act:'play',duas:'quran',
+ reader:'reader',quran:'quran',reports:'reports',rep:'reports','p-reports':'reports','p-flags':'reports',settings:'settings',pman:'settings',parent:'settings',feedback:'settings',goals:'goals'};
+function navTab(v){if(!SES.parent)return NAV_OF[v]||v;if(v==='quran'||v==='p-quran')return 'reader';if(v.startsWith('p-'))return 'settings';const t=NAV_OF[v];return ['stories','play','quran'].includes(t)?'learn':t||v}
 function updTop(){
- const p=P();$('#starPill').hidden=!p;$('#whoBtn').hidden=!p;$('#nav').hidden=!p;
- if(p){$('#starN').textContent=p.stars.toLocaleString();$('#whoBtn').textContent=SES.parent?'Parent · Lock':p.role==='parent'?'Parent':p.name;
+ const p=P();$('#starPill').hidden=!p||SES.parent;$('#whoBtn').hidden=!p;$('#nav').hidden=!p;$('#navP').hidden=!SES.parent;$('#navK').hidden=!!SES.parent;
+ if(p){$('#starN').textContent=p.stars.toLocaleString();$('#whoBtn').textContent=SES.parent?'Lock':p.role==='parent'?'Parent':String(p.name).replace(/\s*\(sample\)\s*$/,'');
   $('#whoBtn').setAttribute('aria-label',SES.parent?'Lock Parent Tools':'Switch person ('+p.name+')');
   const gb=$('#nav [data-tab=goals]');gb.hidden=p.role!=='parent'&&!p.goalsOn;
   const qb=$('#nav [data-tab=quran]');qb.hidden=p.role!=='parent'&&!p.quranOK;}
@@ -3098,7 +3149,7 @@ function render(){
  const p=P();
  $('#backBtn').hidden=v==='who'||(HIST.length===0&&(TOPS.includes(v)||(v==='setup'&&!S)));
  $('#backLbl').textContent=v==='act'?L4({en:'Exit',uz:'Chiqish',ru:'Выход',ar:'خروج'}):L4({en:'Back',uz:'Orqaga',ru:'Назад',ar:'رجوع'});
- $$('#nav button').forEach(b=>{const on=b.dataset.tab===v||(v.startsWith('p-')&&b.dataset.tab==='parent')||((v==='act'||v==='cat')&&b.dataset.tab==='play')||((v==='story'||v==='sport'||v==='sports')&&b.dataset.tab==='stories');b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ const nt=navTab(v);$$('#nav button').forEach(b=>{const on=b.dataset.tab===nt;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  if(TOPS.includes(v))try{history.replaceState(history.state,'','#'+v)}catch(e){}
  document.body.classList.toggle('par',!!SES.parent||!!(p&&p.role==='parent'));document.body.classList.toggle('pre',isPreReader(p));
  updTop();applyTheme();
@@ -3130,24 +3181,32 @@ VIEWS.who=app=>{
  <div class="hero"><h1>Who’s learning today?</h1><p class="muted">Children tap their name to start. Parent Tools ask for the parent PIN.</p></div>
  <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
  <button class="kid par" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent · PIN</button></div>
- <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 1234). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
+ <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
  <div class="row" style="margin-top:6px"><button class="btn sm" id="fbk">Send feedback</button>${S.demo?'<button class="btn sm pri" id="own">Create my own family</button>':''}</div>`;
  $('#fbk',app).onclick=()=>go('feedback');if($('#own',app))$('#own',app).onclick=()=>go('setup',{fromDemo:1});
- $$('[data-k]',app).forEach(b=>b.onclick=()=>{SES.pid=b.dataset.k;SES.parent=false;go('play',{},false,true)});
- $('[data-parent]',app).onclick=()=>go('pin',{to:'parent'});
+ $$('[data-k]',app).forEach(b=>b.onclick=()=>{const k=byId(b.dataset.k);if(k&&k.kpin){go('kpin',{id:k.id});return}SES.pid=b.dataset.k;SES.parent=false;go('play',{},false,true)});
+ $('[data-parent]',app).onclick=()=>go('pin',{to:'hub'});
 };
-function unlockParent(to){SES.parent=true;const cur=P();if(cur&&cur.role==='child')SES.prevPid=cur.id;const par=S.profiles.find(p=>p.role==='parent');if(par&&(!cur||cur.role!=='parent'))SES.pid=par.id;lastInput=Date.now();go(VIEWS[to]?to:'parent',{},false,true)}
-VIEWS.pin=(app,prm)=>{
- app.innerHTML=`<div class="card" style="max-width:420px;margin:30px auto"><h2>Parent PIN</h2><p class="muted small">Enter your 4–12 digit parent PIN.</p>
- <form id="pf"><input type="password" inputmode="numeric" autocomplete="off" id="pinIn" maxlength="12" aria-label="PIN"><div class="fb bad" id="pmsg" aria-live="polite"></div><button class="btn pri" style="width:100%">Unlock Parent Tools</button></form>
+function unlockParent(to){SES.parent=true;const cur=P();if(cur&&cur.role==='child')SES.prevPid=cur.id;const par=S.profiles.find(p=>p.role==='parent');if(par&&(!cur||cur.role!=='parent'))SES.pid=par.id;lastInput=Date.now();go(VIEWS[to]?to:'hub',{},false,true)}
+VIEWS.pin=(app,prm)=>{if(S&&S.demo&&S.pin!=='111111'){S.pin='111111';save()}const n=pinLen();
+ app.innerHTML=`<div class="card pinc">${demoBanner()}<h2>Parent PIN</h2><p class="muted">Enter your ${n}-digit parent PIN.</p>${pinBoxes(n,'Parent PIN')}<div class="fb bad" id="pmsg" aria-live="polite"></div>
  <div class="row" style="margin-top:10px"><button class="btn" id="pcx" style="flex:1">Cancel</button><button class="btn" id="fgt" style="flex:1">Forgot PIN?</button></div></div>`;
  $('#pcx').onclick=back;$('#fgt').onclick=()=>go('pinreset',{to:prm.to});
- const m=$('#pmsg'),inp=$('#pinIn');let tl=0;
- const tickLock=()=>{const w=pinWait();inp.disabled=!!w;clearTimeout(tl);if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';tl=setTimeout(()=>{if(inp.isConnected)tickLock()},1000)}else if(/^Too many/.test(m.textContent)){m.textContent='';inp.focus()}};
- tickLock();if(!inp.disabled)inp.focus();
- $('#pf').onsubmit=e=>{e.preventDefault();const c=checkPin(inp.value);if(c.ok){unlockParent(prm.to);return}
-  m.textContent=c.msg;inp.value='';inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),400);tickLock()};
+ const m=$('#pmsg');let tl=0;
+ const bx=bindPin(app,v=>{const c=checkPin(v);if(c.ok){if(String(S.pin).length!==6&&!S.demo){SES.pinOK=Date.now();go('pinnew',{to:prm.to},false);return}unlockParent(prm.to);return}m.textContent=c.msg;bx.shake();bx.clear();tickLock()});
+ const tickLock=()=>{const w=pinWait();bx.dis(!!w);clearTimeout(tl);if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';tl=setTimeout(()=>{if(m.isConnected)tickLock()},1000)}else if(/^Too many/.test(m.textContent)){m.textContent='';bx.clear()}};
+ tickLock();
 };
+// older 4-digit (or other length) parent PINs move to 6 digits on the next unlock
+VIEWS.pinnew=(app,prm)=>{if(!SES.pinOK||Date.now()-SES.pinOK>300000)return go('pin',{to:prm.to},false,true);let first='';
+ const draw=msg=>{app.innerHTML=`<div class="card pinc"><h2>${first?'Repeat the new PIN':'Choose a new 6-digit PIN'}</h2><p class="muted">Parent PINs now have 6 digits. ${first?'Enter it once more.':'Pick 6 digits only grown-ups know.'}</p>${pinBoxes(6,'New parent PIN')}<div class="fb bad" aria-live="polite">${msg||''}</div></div>`;
+  bindPin(app,v=>{if(!first){first=v;draw();return}if(v!==first){first='';draw('The PINs didn’t match. Try again.');return}S.pin=v;S.fails=0;S.lockUntil=0;S.lockN=0;SES.pinOK=0;save();toast('New PIN saved');unlockParent(prm.to)})};
+ draw()};
+// a child's own 4-digit PIN (set by a parent in Settings → Manage profile)
+VIEWS.kpin=(app,{id})=>{const k=byId(id);if(!k||!k.kpin)return go('who',{},false,true);SES.kf=SES.kf||{};const f=SES.kf[id]=SES.kf[id]||{n:0,until:0};
+ app.innerHTML=`<div class="card pinc" style="text-align:center">${demoBanner()}<span class="avt lg" style="margin:0 auto 8px">${esc((Array.from(k.name)[0]||'?').toUpperCase())}</span><h2${langAttr()}>${esc(k.name)}</h2><p class="muted"${langAttr()}>${esc(L4({en:'Type your 4-digit PIN.',uz:'4 xonali PIN kodingizni kiriting.',ru:'Введи свой PIN из 4 цифр.',ar:'اكتب رمزك المكوّن من 4 أرقام.'}))}</p>${pinBoxes(4,'PIN')}<div class="fb bad" id="kmsg" aria-live="polite"></div><p class="small muted"${langAttr()}>${esc(L4({en:'Forgot it? Ask a parent.',uz:'Unutdingizmi? Ota-onangizdan soʻrang.',ru:'Забыл? Спроси у родителя.',ar:'نسيته؟ اسأل أحد والديك.'}))}</p></div>`;
+ const m=$('#kmsg');const wait=()=>{const w=Math.ceil((f.until-Date.now())/1000);bx.dis(w>0);if(w>0){m.textContent=L4({en:'Wait',uz:'Kuting',ru:'Подожди',ar:'انتظر'})+' '+w+' s';setTimeout(()=>{if(m.isConnected)wait()},1000)}else if(f.until){f.until=0;m.textContent='';bx.clear()}};
+ const bx=bindPin(app,v=>{if(v===String(k.kpin)){f.n=0;SES.pid=k.id;SES.parent=false;go('play',{},false,true);return}f.n++;bx.shake();bx.clear();m.textContent=L4({en:'That’s not your PIN.',uz:'Bu sizning PIN kodingiz emas.',ru:'Это не твой PIN.',ar:'هذا ليس رمزك.'});if(f.n>=5){f.n=0;f.until=Date.now()+30000;wait()}});wait()};
 // PIN reset: parent's full name + a 3-digit × 2-digit product (wrong answers count toward the PIN lockout), then a 60-second wait.
 VIEWS.pinreset=(app,prm)=>{
  const par=S.profiles.find(p=>p.role==='parent');let a,b,step=1,iv=0;const newQ=()=>{a=rnd(112,989);b=rnd(13,97)};newQ();
@@ -3156,7 +3215,7 @@ VIEWS.pinreset=(app,prm)=>{
  ${step===1?`<p class="muted small">Grown-ups only. Wrong answers count toward the PIN lockout.</p>
  <form id="rf"><label for="rn">Parent’s full name, exactly as it was set up</label><input type="text" id="rn" autocomplete="off" autocapitalize="words" spellcheck="false"><label for="ra">What is ${a} × ${b}?</label><input type="text" inputmode="numeric" id="ra" autocomplete="off"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Continue</button></form>`
  :step===2?`<p>For safety, please wait <b id="rw">60</b> seconds. A grown-up should stay with the device.</p>`
- :`<p class="muted small">Choose a new PIN of 4 to 12 digits.</p><form id="rf"><label for="n1">New PIN</label><input type="password" inputmode="numeric" id="n1" maxlength="12" autocomplete="new-password"><label for="n2">Repeat new PIN</label><input type="password" inputmode="numeric" id="n2" maxlength="12" autocomplete="new-password"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Save new PIN</button></form>`}
+ :`<p class="muted small">Choose a new 6-digit PIN.</p><form id="rf"><label for="n1">New PIN</label><input type="password" inputmode="numeric" id="n1" maxlength="6" autocomplete="new-password"><label for="n2">Repeat new PIN</label><input type="password" inputmode="numeric" id="n2" maxlength="12" autocomplete="new-password"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Save new PIN</button></form>`}
  <button class="btn" id="rcx" style="width:100%;margin-top:10px">Cancel</button></div>`;
   $('#rcx').onclick=back;
   if(step===2){let n=60;iv=setInterval(()=>{if(!$('#rw')){clearInterval(iv);return}n--;$('#rw').textContent=n;if(n<=0){step=3;draw()}},1000);return}
@@ -3165,7 +3224,7 @@ VIEWS.pinreset=(app,prm)=>{
    if(step===1){const w=pinWait();if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';return}
     if(par&&norm($('#rn').value)===norm(par.name)&&+$('#ra').value.trim()===a*b){step=2;draw();return}
     pinFail();newQ();draw(pinWait()?'Too many tries. Wait '+fmtWait(pinWait())+'.':'That’s not right. Ask a parent to help.');return}
-   const p1=$('#n1').value,p2=$('#n2').value;if(!/^\d{4,12}$/.test(p1)){m.textContent='Use 4 to 12 digits.';return}if(p1!==p2){m.textContent='The PINs don’t match.';return}
+   const p1=$('#n1').value,p2=$('#n2').value;if(!/^\d{6}$/.test(p1)){m.textContent='Use exactly 6 digits.';return}if(p1!==p2){m.textContent='The PINs don’t match.';return}
    S.pin=p1;S.fails=0;S.lockUntil=0;S.lockN=0;save();toast('PIN reset. Parent Tools unlocked.');unlockParent(prm.to)};
   const f=$('#rn')||$('#n1');f&&f.focus()};
  draw();
@@ -3178,7 +3237,12 @@ const aD=(id,a=ACT[id])=>a?(a.d4?L4({en:a.desc,...a.d4}):ACT_T4[id]?L4({en:a.des
 const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–4','#F6E3D6'],Action:['Action','Fast games for quick fingers','#E9DCC3'],Math:['Math','Numbers, fractions and equations','#E3E7D6'],Logic:['Puzzles & logic','Think it through','#E6DED3'],Language:['Words & spelling','Letters, words, four languages','#E8E1CC'],Reading:['Reading','Short passages and questions','#E1E6DF'],Science:['Science','Experiments, circuits, nature','#DCE6E0'],History:['History','Islamic history in order','#EADFD0'],Money:['Money','Earn, spend, save, give','#E4E3CF'],Coding:['Coding','Think like a programmer','#DFE2E6'],Geography:['Geography','Maps of the Muslim world','#DDE6DA'],'World languages':['World languages','English, Uzbek, Russian, Arabic','#E5DFE3']};
 const fitsAge=(p,a)=>{const[lo,hi]=a.ages||[3,99];return p.age>=lo&&p.age<=hi};
 // what one profile can see: approved, age-appropriate, plus anything a parent starred for them
-function visibleFor(p){if(p.range){const[lo,hi]=p.range;return Object.entries(ACT).filter(([id,a])=>{const[a1,a2]=a.ages||[3,99];return !a.hidden&&a.subj!=='Quran'&&a1<=hi&&a2>=lo})}return Object.entries(ACT).filter(([id,a])=>!a.hidden&&a.subj!=='Quran'&&(p.role==='parent'||(allowed(p,id)&&fitsAge(p,a))||(p.starred||[]).includes(id)))}
+// sample family: every category, one item in each (tests set localStorage.llcTestFull='1' or window.__llcTest for everything)
+function demoLim(){if(!S||!S.demo)return false;try{if(window.__llcTest||localStorage.getItem('llcTestFull')==='1')return false}catch(e){}return true}
+const firstPer=r=>r.filter(([,a],i)=>r.findIndex(([,b])=>b.subj===a.subj)===i);
+const DEMO_NOTE=()=>`<div class="demon"><span${langAttr()}>${esc(L4({en:'Preview — sign up to unlock everything',uz:'Namuna — hammasini ochish uchun roʻyxatdan oʻting',ru:'Пробная версия — зарегистрируйтесь, чтобы открыть всё',ar:'معاينة — سجّل لفتح كل شيء'}))}</span></div>`;
+function visibleFor(p){const r=visibleFor0(p);return demoLim()?firstPer(r):r}
+function visibleFor0(p){if(p.range){const[lo,hi]=p.range;return Object.entries(ACT).filter(([id,a])=>{const[a1,a2]=a.ages||[3,99];return !a.hidden&&a.subj!=='Quran'&&a1<=hi&&a2>=lo})}return Object.entries(ACT).filter(([id,a])=>!a.hidden&&a.subj!=='Quran'&&(p.role==='parent'||(allowed(p,id)&&fitsAge(p,a))||(p.starred||[]).includes(id)))}
 function viewer(){const p=P();const ui=SES.ui.play=SES.ui.play||{};if(p.role==='parent'){const ks=S.profiles.filter(x=>x.role==='child');if(ui.as===undefined&&ks.length)ui.as='kids';if(ui.as==='kids'&&ks.length){const ag=ks.map(k=>k.age);return{...p,range:[Math.min(...ag)-1,Math.max(...ag)+1],starred:p.starred}}if(ui.as){const k=byId(ui.as);if(k)return k}}return p}
 const STAR_O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 const STAR_F='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
@@ -3209,7 +3273,7 @@ VIEWS.play=app=>{
  const hi=L4({en:'Salaam, '+p.name+'!',uz:'Salom, '+p.name+'!',ru:'Салам, '+p.name+'!',ar:'السلام عليكم يا '+p.name+'!'}),pickT=L4({en:'Pick a category to start.',uz:'Boshlash uchun boʻlimni tanlang.',ru:'Выбери раздел.',ar:'اختر قسمًا للبدء.'});
  app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>
  ${p.role==='parent'?`<div class="row" style="margin:4px 0 6px"><span class="small muted">Showing what this person sees:</span></div><div class="seg" style="margin-bottom:6px">${kids().length?`<button data-as="kids" class="${ui.as==='kids'?'on':''}">My children’s ages</button>`:''}<button data-as="" class="${!ui.as?'on':''}">Everything</button>${kids().map(k=>`<button data-as="${k.id}" class="${ui.as===k.id?'on':''}">${esc(k.name)} (${k.age})</button>`).join('')}</div>${SES.parent?'<p class="small muted">Tap ☆ on any activity to add it for a child or yourself.</p>':''}`:`<p class="muted" style="margin:-4px 0 10px"${langAttr()}>${esc(pickT)}</p>`}
- ${mission}
+ ${demoLim()?DEMO_NOTE():''}${mission}
  ${why?`<div class="card note-block" style="margin:10px 0"${langAttr()}>${esc(why)}</div>`:''}
  ${cont.length?`<div class="sec"><h2${langAttr()}>${esc(L4({en:'Continue',uz:'Davom etish',ru:'Продолжить',ar:'تابع'}))}</h2></div><div class="cont">${cont.map(id=>{const a=ACT[id];return `<button class="contb" data-id="${id}" ${why?'disabled':''}><span class="mot">${actIcon(id,a)}</span><span><b${langAttr()}>${esc(aT(id,a))}</b>${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(p)?`<small>Level ${progR(p,id).lvl}</small>`:''}</span></button>`}).join('')}</div>`:''}
  ${starred.length?`<div class="sec"><h2>${p.role==='parent'&&(!ui.as||ui.as==='kids')?'My starred':'⭐ Picked for '+(v.role==='parent'?'me':esc(v.name))}</h2></div><div class="grid" id="stl">${starred.map(id=>card(id,ACT[id])).join('')}</div>`:''}
@@ -3226,7 +3290,7 @@ VIEWS.cat=(app,{s})=>{
  const p=P();if(!p)return go('who',{},false,true);const v=viewer();const ui=SES.ui.play||{};
  const items=visibleFor(v).filter(([,a])=>a.subj===s);
  const groups=[[L4({en:'Games',uz:'Oʻyinlar',ru:'Игры',ar:'ألعاب'}),items.filter(([,a])=>a.kind!=='lesson'&&a.kind!=='quiz')],[L4({en:'Practice',uz:'Mashq',ru:'Тренировка',ar:'تدريب'}),items.filter(([,a])=>a.kind==='lesson')],[L4({en:'Quizzes',uz:'Testlar',ru:'Тесты',ar:'اختبارات'}),items.filter(([,a])=>a.kind==='quiz')]].filter(([,x])=>x.length);
- app.innerHTML=`<h1>${CAT_INFO[s]?CAT_INFO[s][0]:esc(s)}</h1><p class="muted">${CAT_INFO[s]?CAT_INFO[s][1]:''}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>
+ app.innerHTML=`<h1>${CAT_INFO[s]?CAT_INFO[s][0]:esc(s)}</h1><p class="muted">${CAT_INFO[s]?CAT_INFO[s][1]:''}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>${demoLim()?DEMO_NOTE():''}
  ${items.length>=10&&groups.length>1?`<nav class="cjump" aria-label="Jump to">${groups.map(([t,x],i)=>`<a href="#cg${i}" data-cj="cg${i}"${langAttr()}>${esc(t)} (${x.length})</a>`).join('')}</nav>`:''}
  ${groups.map(([t,x],i)=>`${groups.length>1?`<div class="sec" id="cg${i}"><h2${langAttr()}>${esc(t)}</h2></div>`:''}<div class="grid${items.length>=10?' many':''}">${x.map(([id,a])=>card(id,a)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
  bindCards(app,()=>VIEWS.cat(app,{s}));
@@ -3240,6 +3304,7 @@ function openAct(id,extra={}){const p=P();if(!p||!ACT[id])return;const why=block
 const RUNS={};// preserved quiz state per profile+activity
 VIEWS.act=(app,{id})=>{
  const p=P(),a=ACT[id];if(!a||!p)return go('play',{},false,true);
+ if(demoLim()&&!a.hidden&&a.subj!=='Quran'&&!visibleFor(viewer()).some(([x])=>x===id)){app.innerHTML=DEMO_NOTE()+`<p style="text-align:center"><button class="btn pri" id="dsu">Create my own family</button></p>`;$('#dsu').onclick=()=>go('setup',{fromDemo:1});return}
  const blk=blockReason(p,a.subj==='Quran'?'quran':'play');if(blk){go('play',{},false,true);timesUp(blk,{resume:{v:'act',params:{id}}});return}
  ACTIVE={kind:a.subj==='Quran'?'quran':'play'};noteRecent(p,id);
  document.body.classList.add('inact','gaming');
@@ -18382,7 +18447,10 @@ async function qFetch(n,tr){const eds=['quran-uthmani'];if(tr&&tr!=='none')eds.p
 function rdState(p){p.rd=p.rd||{};const d=p.rd;if(!d.tr)d.tr=p.lang==='uz'?'uz':p.lang==='ru'?'ru':p.lang==='ar'?'none':'en';if(!RECITERS[d.rec])d.rec='ar.alafasy';d.fs=d.fs||30;d.rep=d.rep||1;d.mem=!!d.mem;d.rng=d.rng||{a:1,b:3,t:3,gap:0,on:false};return d}
 const rdOff=()=>{try{return JSON.parse(localStorage.getItem('llc-qoff')||'[]')}catch(e){return[]}};
 const rdOffSet=(k,on)=>{let a=rdOff().filter(x=>x!==k);if(on)a.push(k);try{localStorage.setItem('llc-qoff',JSON.stringify(a))}catch(e){}};
-function rdAllowed(p){if(!p||p.role!=='child'||SES.parent)return null;return [...new Set([1,...Object.keys(p.quran||{}).map(Number)])].sort((a,b)=>a-b)}
+// approved surahs = the child's Quran list (p.quran). Until a parent chooses, a child with an empty list gets Al-Fatihah + the last 10 surahs.
+const Q_DEF=[1,105,106,107,108,109,110,111,112,113,114];
+function qDefaults(p){if(!p||p.role!=='child'||p.qSet)return;p.quran=p.quran||{};if(!Object.keys(p.quran).length)Q_DEF.forEach(n=>p.quran[n]={st:'learning',done:0,step:0,due:null});p.qSet=true;save()}
+function rdAllowed(p){if(!p||p.role!=='child'||SES.parent)return null;qDefaults(p);return [...new Set([1,...Object.keys(p.quran||{}).map(Number)])].sort((a,b)=>a-b)}
 // shared audio + controller, so core can stop recitation when time is up (finishes the current ayah first)
 let RD_AU=null,RD_CTL=null;
 function stopQuranAudio(now){if(RD_CTL)RD_CTL.stop(!!now);else if(RD_AU&&now)RD_AU.pause()}
@@ -18398,6 +18466,15 @@ css('rdcss',`.rd-ay{padding:14px 4px;border-bottom:1px solid var(--line);scroll-
 .rd-head{display:flex;align-items:center;gap:8px;justify-content:space-between}.rd-head h1{margin:0}.rd-arn{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:26px;color:var(--brass)}
 .rd-end{text-align:center;margin:16px 0}.rd-end .row{justify-content:center}
 .rd-set .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}.rd-set label{font-weight:800}.rd-rng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rd-rng input,.rd-rng select{min-width:0;width:100%}
+.rq-head{text-align:center;margin:0 0 14px}.rq-head h1{margin:0;font-size:46px}.rq-sub{display:flex;align-items:center;gap:12px;margin:4px 0 0;font-family:var(--afia-serif);font-size:20px;color:var(--brasst)}.rq-sub::before,.rq-sub::after{content:'';flex:1;height:1px;background:var(--brass);opacity:.6}
+.rq-card{position:relative;margin:26px 4px 20px;padding:40px 22px 36px;text-align:center;background:var(--card);border:1.5px solid var(--brass);border-radius:48px;box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px color-mix(in srgb,var(--brass) 55%,transparent)}
+.rq-card .orn{position:absolute;left:50%;width:40px;height:40px;transform:translateX(-50%);color:var(--brass);background:var(--bg);border-radius:50%}.rq-card .ot{top:-21px}.rq-card .ob{bottom:-21px}.rq-card .orn svg{width:40px;height:40px}
+.rq-ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:clamp(22px,6.6vw,34px);line-height:2;margin:0 0 10px;color:var(--ink)}.rq-tr{font-family:var(--afia-serif);font-size:21px;line-height:1.35;margin:0;color:var(--ink)}
+.rq{padding-bottom:90px}.rq .rd-bar{position:fixed;top:auto;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 86px);width:min(500px,calc(100vw - 28px));z-index:25;display:flex;align-items:center;gap:4px;padding:10px 10px 10px 16px;border-radius:var(--afia-radius);margin:0}
+.rq .rd-bar .btn{min-height:42px;min-width:42px;padding:0;border-radius:12px}.rq .rd-bar .rd-big{min-width:48px}.rq .rd-bar #rstop{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.rq-pl{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.rq-pl b{font-family:var(--afia-serif);font-size:19px}.rq-prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.rq-prog i{display:block;height:100%;width:0;background:var(--pri);border-radius:3px;transition:width .3s}
+.rq-pl .rd-pos{all:unset;cursor:pointer;font-size:12px;color:var(--mut)}
+.rq-nav{justify-content:center;margin:4px 0 12px}.rq-listen #ays,.rq-listen #rhint,.rq-listen #rend{display:none}
 .rd-list .qrow{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:56px}.rd-list .ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;color:var(--brass);margin-inline-start:auto;padding:0 8px}`);
 VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const ui=rdState(p);
  const kid=p.role==='child'&&!SES.parent;
@@ -18423,9 +18500,15 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  let data=null,cur=(prm.i!=null?+prm.i:(ui.pos&&ui.pos.n===n?ui.pos.i:0))||0,repLeft=ui.rep,playing=false,bas=false,stopAfter=false,rLeft=0,sleepAt=0,gapT=null,dlBusy=false;
  const au=RD_AU||(RD_AU=new Audio());au.preload='auto';try{au.pause()}catch(e){}
  const trSel=k=>ui.tr===k?'selected':'';
- app.innerHTML=`<div class="rd-head"><h1>${S0.name}</h1><span class="rd-arn" dir="rtl" lang="ar">${SURAH_AR[n-1]}</span></div>
- <div class="row" style="justify-content:space-between;margin:4px 0 8px"><span class="muted small">${S0.ay} ${rdT('ayahs')} · ${RECITERS[ui.rec]}</span><span class="row" style="gap:6px">${prevN?`<button class="btn sm" data-go="${prevN}" aria-label="${esc(rdT('prev'))}">‹ ${SURAHS[prevN-1].name}</button>`:''}${nextN?`<button class="btn sm" data-go="${nextN}" aria-label="${esc(rdT('next'))}">${SURAHS[nextN-1].name} ›</button>`:''}</span></div>
- <div class="rd-bar"><button class="btn" id="pv" aria-label="${esc(rdT('pAy'))}">${RICO.prev}</button><button class="btn pri rd-big" id="pp" aria-label="${esc(rdT('play'))}">${RICO.play}</button><button class="btn" id="nx" aria-label="${esc(rdT('nAy'))}">${RICO.next}</button><button class="btn rd-pos" id="pos"></button><button class="btn" id="st" aria-label="${esc(rdT('more'))}" aria-expanded="false">${RICO.more}</button></div>
+ if(prm.md)ui.md=prm.md;ui.md=ui.md==='listen'?'listen':'read';
+ const RL={read:{en:'Read',uz:'Oʻqish',ru:'Читать',ar:'اقرأ'},listen:{en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'},surah:{en:'Surah',uz:'Sura',ru:'Сура',ar:'سورة'},stop:{en:'Stop',uz:'Toʻxtatish',ru:'Стоп',ar:'إيقاف'}};
+ const ORN='<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4l4.6 11.4L36 20l-11.4 4.6L20 36l-4.6-11.4L4 20l11.4-4.6z"/><path d="M20 9l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="20" cy="20" r="3"/></g></svg>';
+ app.innerHTML=`<div class="rq ${ui.md==='listen'?'rq-listen':''}" id="rqw"><div class="rq-head"><h1>${S0.name}</h1><p class="rq-sub"><span>${L4(RL.surah)} ${n} · ${S0.ay} ${rdT('ayahs')}</span></p></div>
+ <div class="seg2" id="rmd" role="tablist"><button data-md="read" role="tab" class="${ui.md==='read'?'on':''}">${AIC.book}${L4(RL.read)}</button><button data-md="listen" role="tab" class="${ui.md==='listen'?'on':''}">${AIC.headph}${L4(RL.listen)}</button></div>
+ <label class="dd" style="margin:12px 0 16px"><span class="di">${AIC.mic}</span><select id="rr2" aria-label="${esc(rdT('reciter'))}">${Object.entries(RECITERS).map(([k,v])=>`<option value="${k}" ${ui.rec===k?'selected':''}>${v}</option>`).join('')}</select></label>
+ <div class="rq-card" id="rqc"><span class="orn ot">${ORN}</span><p class="rq-ar" id="rqa" lang="ar" dir="rtl"><span class="rd-arn">${SURAH_AR[n-1]}</span></p><p class="rq-tr" id="rqt"></p><span class="orn ob">${ORN}</span></div>
+ <div class="rd-bar"><div class="rq-pl"><b>${S0.name}</b><div class="rq-prog"><i id="rqp"></i></div><button class="rd-pos" id="pos"></button></div><button class="btn" id="pv" aria-label="${esc(rdT('pAy'))}">${RICO.prev}</button><button class="btn pri rd-big" id="pp" aria-label="${esc(rdT('play'))}">${RICO.play}</button><button class="btn" id="nx" aria-label="${esc(rdT('nAy'))}">${RICO.next}</button><button class="btn" id="rstop" aria-label="${esc(L4(RL.stop))}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg></button><button class="btn" id="st" aria-label="${esc(rdT('more'))}" aria-expanded="false">${RICO.more}</button></div>
+ <div class="row rq-nav">${prevN?`<button class="btn sm" data-go="${prevN}" aria-label="${esc(rdT('prev'))}">‹ ${SURAHS[prevN-1].name}</button>`:''}<button class="btn sm" id="rlist2">${rdT('list')}</button>${nextN?`<button class="btn sm" data-go="${nextN}" aria-label="${esc(rdT('next'))}">${SURAHS[nextN-1].name} ›</button>`:''}</div>
  <div class="card rd-set" id="rset" style="display:none;margin-bottom:10px"><div class="grid2">
   <div><label for="rgo">${rdT('goto')}</label><input type="number" id="rgo" min="1" max="${S0.ay}" inputmode="numeric" placeholder="1–${S0.ay}"></div>
   <div><label>${rdT('repeat')}</label><div class="seg" id="rrep">${[1,2,3,5].map(k=>`<button data-rep="${k}" class="${ui.rep===k?'on':''}">×${k}</button>`).join('')}</div></div>
@@ -18441,13 +18524,15 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
   <p class="small muted" style="margin:10px 0 0">${rdT('credit')}</p></div>
  <p class="small muted" id="rhint" style="margin:0 0 6px">${ui.mem?rdT('tapHintMem'):rdT('tapHint')}${ui.tr!=='none'?' · '+rdT('trBy')+' '+TRNAME[ui.tr]:''}</p>
  <div id="ays"><p class="muted">${rdT('loading')}</p></div>
- <div class="card rd-end" id="rend"><b>${rdT('end')}</b><div class="row" style="margin-top:10px">${prevN?`<button class="btn" data-go="${prevN}">‹ ${rdT('prev')}</button>`:''}<button class="btn" id="ragain">${rdT('again')}</button>${nextN?`<button class="btn pri" data-go="${nextN}">${rdT('next')} ›</button>`:''}</div><div class="row" style="margin-top:8px"><button class="btn sm" id="rlist">${rdT('list')}</button></div></div>`;
+ <div class="card rd-end" id="rend"><b>${rdT('end')}</b><div class="row" style="margin-top:10px">${prevN?`<button class="btn" data-go="${prevN}">‹ ${rdT('prev')}</button>`:''}<button class="btn" id="ragain">${rdT('again')}</button>${nextN?`<button class="btn pri" data-go="${nextN}">${rdT('next')} ›</button>`:''}</div><div class="row" style="margin-top:8px"><button class="btn sm" id="rlist">${rdT('list')}</button></div></div></div>`;
  const hint=()=>{$('#rhint').textContent=(ui.mem?rdT('tapHintMem'):rdT('tapHint'))+(ui.tr!=='none'?' · '+rdT('trBy')+' '+TRNAME[ui.tr]:'')};
  const ays=$('#ays');ays.style.setProperty('--qfs',ui.fs+'px');
  const len=()=>data?data[0].ayahs.length:S0.ay;
  const url=i=>QAUD+ui.rec+'/'+data[0].ayahs[i].number+'.mp3',basUrl=()=>QAUD+ui.rec+'/1.mp3';
  const setPP=()=>{const b=$('#pp');if(!b)return;b.innerHTML=playing?RICO.pause:RICO.play;b.setAttribute('aria-label',rdT(playing?'pause':'play'))};
- const mark=()=>{$$('.rd-ay',ays).forEach((e,i)=>e.classList.toggle('cur',i===cur));const bs=$('.rd-bs',ays);if(bs)bs.classList.toggle('cur',bas);if($('#pos'))$('#pos').textContent=`${rdT('ayah')} ${cur+1}/${S0.ay}${ui.rng.on?' · ⟲ '+ui.rng.a+'–'+ui.rng.b:''}`};
+ const mark=()=>{$$('.rd-ay',ays).forEach((e,i)=>e.classList.toggle('cur',i===cur));const bs=$('.rd-bs',ays);if(bs)bs.classList.toggle('cur',bas);if($('#pos'))$('#pos').textContent=`${rdT('ayah')} ${cur+1}/${S0.ay}${ui.rng.on?' · ⟲ '+ui.rng.a+'–'+ui.rng.b:''}`
+  const qa=$('#rqa');if(qa&&data){const A=data[0].ayahs[cur];qa.textContent=String(A?A.text:'').replace(/^\uFEFF/,'');const T=data[1]&&data[1].ayahs[cur];$('#rqt').textContent=T?T.text:'';$('#rqt').hidden=!T}
+  const pb=$('#rqp');if(pb)pb.style.width=Math.round(cur/S0.ay*100)+'%'};
  const media=()=>{try{if('mediaSession'in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:`${S0.name} · ${cur+1}`,artist:RECITERS[ui.rec],album:'Quran'});navigator.mediaSession.setActionHandler('play',()=>toggle());navigator.mediaSession.setActionHandler('pause',()=>toggle());navigator.mediaSession.setActionHandler('previoustrack',()=>{if(data&&cur>0)playAt(cur-1)});navigator.mediaSession.setActionHandler('nexttrack',()=>{if(data&&cur<len()-1)playAt(cur+1)})}}catch(e){}};
  const halt=()=>{clearTimeout(gapT);try{au.pause()}catch(e){}playing=false;stopAfter=false;if(ACTIVE&&ACTIVE.kind==='quran')ACTIVE=null;setPP()};
  const fail=()=>{clearTimeout(gapT);toast(rdT('playErr'));playing=false;bas=false;if(ACTIVE&&ACTIVE.kind==='quran')ACTIVE=null;setPP()};
@@ -18469,6 +18554,11 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
    const g=(ui.rng.gap||0)*1000;if(g){playing=true;gapT=setTimeout(()=>{if(RD_CTL===ctl&&playing)startAyah(nx)},g)}else startAyah(nx);return}
   if(cur<len()-1)startAyah(cur+1);else finish()};
  $('#pp').onclick=toggle;
+ au.ontimeupdate=()=>{const pb=$('#rqp');if(pb&&au.duration&&!bas)pb.style.width=Math.min(100,(cur+au.currentTime/au.duration)/S0.ay*100)+'%'};
+ $('#rstop').onclick=()=>{halt();try{au.currentTime=0}catch(e){}mark()};
+ $$('[data-md]',app).forEach(b=>b.onclick=()=>{ui.md=b.dataset.md;save();$$('[data-md]',app).forEach(x=>x.classList.toggle('on',x===b));$('#rqw').classList.toggle('rq-listen',ui.md==='listen');if(ui.md==='listen'&&!playing)toggle()});
+ $('#rr2').onchange=e=>{const r=$('#rr');r.value=e.target.value;r.onchange({target:r})};
+ $('#rlist2').onclick=()=>{halt();go('reader',{},false)};
  $('#pv').onclick=()=>{if(data&&cur>0)playAt(cur-1)};$('#nx').onclick=()=>{if(data&&cur<len()-1)playAt(cur+1)};
  const panel=show=>{const s=$('#rset');const on=show!=null?show:s.style.display==='none';s.style.display=on?'':'none';$('#st').setAttribute('aria-expanded',on)};
  $('#st').onclick=()=>panel();$('#pos').onclick=()=>{panel(true);setTimeout(()=>{const g=$('#rgo');if(g)g.focus()},50)};
@@ -18479,7 +18569,7 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  const rngRead=()=>{let a=Math.round(+$('#ra').value)||1,b=Math.round(+$('#rb').value)||a;a=Math.max(1,Math.min(S0.ay,a));b=Math.max(a,Math.min(S0.ay,b));$('#ra').value=a;$('#rb').value=b;ui.rng.a=a;ui.rng.b=b;ui.rng.t=+$('#rx').value;ui.rng.gap=+$('#rg').value;save()};
  ['#ra','#rb','#rx','#rg'].forEach(s=>$(s).onchange=()=>{rngRead();rLeft=ui.rng.on?ui.rng.t:0;mark()});
  $('#rgo2').onclick=()=>{rngRead();ui.rng.on=!ui.rng.on;rLeft=0;save();const b=$('#rgo2');b.textContent=ui.rng.on?rdT('rangeOff'):rdT('rangeOn');b.classList.toggle('pri',!ui.rng.on);mark();if(ui.rng.on){panel(false);playAt(ui.rng.a-1)}};
- $('#rr').onchange=e=>{ui.rec=e.target.value;save();$('#dld').hidden=!rdOff().includes(ui.rec+':'+n);if(playing)startAyah(cur)};
+ $('#rr').onchange=e=>{ui.rec=e.target.value;if($('#rr2'))$('#rr2').value=ui.rec;save();$('#dld').hidden=!rdOff().includes(ui.rec+':'+n);if(playing)startAyah(cur)};
  $('#rt').onchange=e=>{ui.tr=e.target.value;save();hint();load()};
  $('#fs').oninput=e=>{ui.fs=+e.target.value;ays.style.setProperty('--qfs',ui.fs+'px')};$('#fs').onchange=()=>save();
  $('#rsl').onchange=e=>{const m=+e.target.value;sleepAt=m?Date.now()+m*60000:0;$('#rsls').textContent=m?' '+rdT('sleepAt')+' '+new Date(sleepAt).toTimeString().slice(0,5):''};
@@ -18950,6 +19040,7 @@ VIEWS.quran=function(app){
  const p=P();if(!p)return go('who',{},false,true);
  if(p.role==='parent'&&SES.parent)return familyQuran(app,arguments[1]||{});
  if(p.role!=='parent'&&!p.quranOK){app.innerHTML=`<div class="empty">${V4('Quran practice isn’t turned on for this profile yet. Ask a parent.','Bu profil uchun Qurʼon mashqi hali yoqilmagan. Ota-onangizdan soʻrang.','Занятия Кораном для этого профиля ещё не включены. Спроси у родителя.','تدريب القرآن غير مفعّل لهذا الملف بعد. اسأل أحد والديك.')}</div>`;return}
+ if(p.role==='child')qDefaults(p);
  const little=isLittle(p),rdOK=p.role==='parent'||(little?p.readerOK===true:p.readerOK!==false);
  const ui=SES.ui.quran=SES.ui.quran||{tab:'mem',q:''};const today=dayKey(p);
  if(ui.tab==='all'||(little&&ui.tab==='qs'))ui.tab='mem';
@@ -19001,7 +19092,8 @@ const isProphet=s=>PROPHETS.includes(s);
 const kidHidden=(p,id)=>p.role==='child'&&!SES.parent&&(p.storyOff||[]).includes(id);
 const storyReadLv=(p,id)=>((p.storyRead||{})[id])||[];
 // visible stories of one set, in reading order (eras in order, then any new eras, then stories without an era)
-function storyOrder(p,set){const vis=x=>x.filter(s=>!kidHidden(p,s.id));if(set==='prophets')return vis(PROPHETS);const xs=vis(STORIES);const eras=[...ERAS,...new Set(xs.map(s=>s.era).filter(e=>e&&!ERAS.includes(e)))];return [...eras.flatMap(e=>xs.filter(s=>s.era===e)),...xs.filter(s=>!s.era)]}
+function storyOrder(p,set){const o=storyOrder0(p,set);return typeof demoLim==='function'&&demoLim()?o.slice(0,1):o}
+function storyOrder0(p,set){const vis=x=>x.filter(s=>!kidHidden(p,s.id));if(set==='prophets')return vis(PROPHETS);const xs=vis(STORIES);const eras=[...ERAS,...new Set(xs.map(s=>s.era).filter(e=>e&&!ERAS.includes(e)))];return [...eras.flatMap(e=>xs.filter(s=>s.era===e)),...xs.filter(s=>!s.era)]}
 // placeholder (open book) when a story has no cover art yet (cover===null)
 const covImg=(s,c)=>s.cover===null?`<span class="${c} cph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 13c-5-4-12-4-18-2v26c6-2 13-2 18 2 5-4 12-4 18-2V11c-6-2-13-2-18 2zM24 13v26"/></svg></span>`:`<img class="${c}" src="art/cv-${s.id}.webp" loading="lazy" alt="">`;
 const metaLine=s=>[s.era&&s.era!=='Prophets'?eraName(s.era):'',s.place].filter(Boolean).map(esc).join(' · ');
@@ -19013,8 +19105,8 @@ VIEWS.stories=app=>{
  const segH=`<div class="seg" style="margin-bottom:12px"><button data-set="muslims" class="${ui.set==='muslims'?'on':''}"><span class="lgl">${V4('Great Muslims','Buyuk musulmonlar','Великие мусульмане','عظماء المسلمين')}</span><span class="shl">${V4('Muslims','Musulmonlar','Мусульмане','المسلمون')}</span></button><button data-set="prophets" class="${ui.set==='prophets'?'on':''}">${V4('Prophets','Paygʻambarlar','Пророки','الأنبياء')}</button>${little?'':`<button data-set="sports" class="${ui.set==='sports'?'on':''}"><span class="lgl">${V4('Sports & Health','Sport va salomatlik','Спорт и здоровье','الرياضة والصحة')}</span><span class="shl">${V4('Sports','Sport','Спорт','الرياضة')}</span></button>`}</div>`;
  const bindSeg=()=>$$('[data-set]',app).forEach(b=>b.onclick=()=>{ui.set=b.dataset.set;ui.q='';VIEWS.stories(app)});
  if(ui.set==='sports'){app.innerHTML=segH+'<div id="spv"></div>';bindSeg();VIEWS.sports($('#spv'));return}
- const pro=ui.set==='prophets',all=storyOrder(p,ui.set),nRead=all.filter(s=>storyReadLv(p,s.id).length).length;
- app.innerHTML=`${segH}<h1>${pro?V4('Stories of the Prophets','Paygʻambarlar qissalari','Истории пророков','قصص الأنبياء'):V4('Stories of great Muslims','Buyuk musulmonlar hikoyalari','Истории великих мусульман','قصص عظماء المسلمين')}</h1>
+ const pro=ui.set==='prophets',all=storyOrder(p,ui.set),dnote=demoLim()?DEMO_NOTE():'',nRead=all.filter(s=>storyReadLv(p,s.id).length).length;
+ app.innerHTML=`${segH}${dnote}<h1>${pro?V4('Stories of the Prophets','Paygʻambarlar qissalari','Истории пророков','قصص الأنبياء'):V4('Stories of great Muslims','Buyuk musulmonlar hikoyalari','Истории великих мусульман','قصص عظماء المسلمين')}</h1>
  <p class="muted" style="max-width:640px">${saw(esc(pro?V4('All 25 prophets named in the Quran, from Adam to Muhammad ﷺ.','Qurʼonda nomi zikr qilingan 25 paygʻambar — Odamdan Muhammad ﷺ gacha.','Все 25 пророков, названных в Коране, — от Адама до Мухаммада ﷺ.','الأنبياء الخمسة والعشرون المذكورون في القرآن، من آدم إلى محمد ﷺ.'):V4('From the Prophet ﷺ to our own times.','Paygʻambar ﷺ davridan bugungacha.','От времени Пророка ﷺ до наших дней.','من عهد النبي ﷺ إلى زمننا.')))} ${par?V4('Parents can open every reading level to read together.','Ota-onalar birga oʻqish uchun har bir darajani ocha oladi.','Родители могут открыть любой уровень, чтобы читать вместе.','يمكن للوالدين فتح كل المستويات للقراءة معًا.'):`${V4('Level:','Daraja:','Уровень:','المستوى:')} ${LT(SLV[lv].n4,curLang())} (${LT(SLV[lv].a4,curLang())}).`}</p>
  ${little?`<div class="note" style="margin-bottom:12px">${V4('Read together with a grown-up.','Kattalar bilan birga oʻqing.','Читайте вместе со взрослым.','اقرأ مع شخص كبير.')}</div>`:''}
  <p class="small" style="margin:0 0 8px"><span class="tag lv">${nRead} / ${all.length} ${V4('read','oʻqildi','прочитано','مقروءة')}</span></p>
@@ -19038,6 +19130,7 @@ VIEWS.story=(app,{id})=>{
  const set=isProphet(s)?'prophets':'muslims';
  const toList=()=>{(SES.ui.stories=SES.ui.stories||{q:''}).set=set;const t=HIST[HIST.length-1];if(t&&t.v==='stories')back();else go('stories',{},false,true)};
  if(kidHidden(p,id)){app.innerHTML=`<div class="empty">${V4('This story isn’t turned on for you yet. Ask a parent.','Bu hikoya siz uchun hali yoqilmagan. Ota-onangizdan soʻrang.','Этот рассказ для тебя пока не включён. Спроси у родителя.','هذه القصة غير مفعّلة لك بعد. اسأل أحد والديك.')}</div><p style="text-align:center"><button class="btn" id="tl">${V4('Back to stories','Hikoyalarga qaytish','К рассказам','العودة إلى القصص')}</button></p>`;$('#tl').onclick=toList;return}
+ if(demoLim()&&!storyOrder(p,set).some(x=>x.id===id)){app.innerHTML=DEMO_NOTE()+`<p style="text-align:center"><button class="btn" id="tl">${V4('Back to stories','Hikoyalarga qaytish','К рассказам','العودة إلى القصص')}</button></p>`;$('#tl').onclick=toList;return}
  const lvs=levelsFor(p);const ui=SES.ui.story=SES.ui.story||{};ui.fs=ui.fs||p.storyFs||19;let lv=ui.lv&&lvs.includes(ui.lv)?ui.lv:lvs[lvs.length-1];
  const order=storyOrder(p,set),ix=order.findIndex(x=>x.id===id),prev=ix>0?order[ix-1]:null,next=ix>=0&&ix<order.length-1?order[ix+1]:null;
  const draw=()=>{const txt=s[lv]||'',tk=talkOf(s,lv),rf=refOf(s),meta=metaLine(s),got=storyReadLv(p,s.id).includes(lv),t0=Date.now();let seen=false;
@@ -19047,13 +19140,14 @@ VIEWS.story=(app,{id})=>{
   <div class="row" style="margin:10px 0 14px"><span class="tag lv">${words(txt)} ${V4('words','soʻz','слов','كلمة')} · ${readTime(txt,lv)}</span><span class="tag">${LT(SLV[lv].a4,curLang())}</span><button class="btn sm" id="fm" aria-label="smaller text">A−</button><button class="btn sm" id="fp" aria-label="larger text">A+</button></div>
   <div class="story card" style="--fs:${ui.fs}px">${txt.split('\n\n').map(x=>`<p>${saw(esc(x))}</p>`).join('')}</div><div id="endm" style="height:1px"></div>
   ${tk?`<div class="note" style="margin-top:16px"><b>${V4('Talk about it:','Gaplashib koʻring:','Обсудите:','تحدّثوا عنها:')}</b> ${saw(esc(tk))}</div>`:''}
-  <div class="sbar"><button class="btn pri" id="fin" ${got?'':'aria-disabled="true"'}>${got?'✓ '+V4('Read — well done!','Oʻqildi — barakalla!','Прочитано — молодец!','قُرئت — أحسنت!'):V4('I finished reading','Oʻqib tugatdim','Я дочитал(а)','أنهيت القراءة')}</button>${ACT.storycheck?`<button class="btn" id="chk">${V4('Check yourself','Oʻzingizni tekshiring','Проверь себя','اختبر نفسك')}</button>`:''}</div>
+  <div class="sbar"><button class="btn pri" id="fin" ${got?'':'aria-disabled="true"'}>${got?'✓ '+V4('Read — well done!','Oʻqildi — barakalla!','Прочитано — молодец!','قُرئت — أحسنت!'):V4('I finished reading','Oʻqib tugatdim','Я дочитал(а)','أنهيت القراءة')}</button>${p.role==='child'&&!SES.parent?`<button class="likeb" id="lk" aria-pressed="${(p.liked||[]).includes(s.id)}"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16 26s-10-6.2-10-13a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 26 13c0 6.8-10 13-10 13z"/></svg>${V4('I like it','Menga yoqdi','Мне нравится','أعجبتني')}</button>`:''}${ACT.storycheck?`<button class="btn" id="chk">${V4('Check yourself','Oʻzingizni tekshiring','Проверь себя','اختبر نفسك')}</button>`:''}</div>
   <p class="small muted" id="finh" style="margin:6px 0 0">${got?'':V4('Read all the way to the end first.','Avval oxirigacha oʻqing.','Сначала дочитай до конца.','اقرأ حتى النهاية أولًا.')}</p>
   <div class="sbar">${prev?`<button class="btn" id="pv">← ${V4('Previous','Oldingi','Назад','السابقة')}</button>`:''}<button class="btn" id="tl">${V4('Back to stories','Hikoyalarga qaytish','К рассказам','العودة إلى القصص')}</button><span class="grow"></span>${next?`<button class="btn ${got?'pri':''}" id="nx">${V4('Next story','Keyingi hikoya','Следующий рассказ','القصة التالية')} →</button>`:''}</div></article>`;
   $$('[data-l]',app).forEach(b=>b.onclick=()=>{lv=ui.lv=b.dataset.l;draw()});
   const fs=d=>{ui.fs=Math.max(15,Math.min(28,ui.fs+d));p.storyFs=ui.fs;save();$('.story',app).style.setProperty('--fs',ui.fs+'px')};
   $('#fm').onclick=()=>fs(-2);$('#fp').onclick=()=>fs(2);
   $('#tl').onclick=toList;if(prev)$('#pv').onclick=()=>go('story',{id:prev.id},false);if(next)$('#nx').onclick=()=>go('story',{id:next.id},false);
+  if($('#lk'))$('#lk').onclick=()=>{p.liked=p.liked||[];const on=!p.liked.includes(s.id);p.liked=on?[...p.liked,s.id]:p.liked.filter(x=>x!==s.id);save();$('#lk').setAttribute('aria-pressed',on)};
   if($('#chk'))$('#chk').onclick=()=>openAct('storycheck',{story:s.id,lv});
   const fin=$('#fin'),endm=$('#endm');
   const mark=()=>{if(seen)return;seen=true;if(!got){fin.removeAttribute('aria-disabled');$('#finh').textContent=''}};
@@ -19122,7 +19216,7 @@ const SETUP_T={
  name:{en:'Your name',uz:'Ismingiz',ru:'Ваше имя',ar:'اسمك'},
  pin:{en:'Parent PIN (4–12 digits)',uz:'Ota-ona PIN (4–12 raqam)',ru:'PIN родителя (4–12 цифр)',ar:'رمز PIN للوالدين (4–12 رقمًا)'},
  pin2:{en:'Repeat PIN',uz:'PIN ni takrorlang',ru:'Повторите PIN',ar:'أعد كتابة الرمز'},
- pinh:{en:'The PIN keeps Parent Tools away from the children.',uz:'PIN ota-ona sozlamalarini bolalardan himoya qiladi.',ru:'PIN закрывает родительские настройки от детей.',ar:'يحمي الرمز أدوات الوالدين من الأطفال.'},
+ pinh:{en:'Choose 6 digits. The PIN keeps Parent Tools away from the children.',uz:'6 ta raqam tanlang. PIN ota-ona sozlamalarini bolalardan himoya qiladi.',ru:'Выберите 6 цифр. PIN закрывает родительские настройки от детей.',ar:'اختر 6 أرقام. يحمي الرمز أدوات الوالدين من الأطفال.'},
  kids:{en:'Children',uz:'Farzandlar',ru:'Дети',ar:'الأطفال'},
  kn:{en:'Child’s name',uz:'Farzand ismi',ru:'Имя ребёнка',ar:'اسم الطفل'},
  age:{en:'Age',uz:'Yoshi',ru:'Возраст',ar:'العمر'},
@@ -19143,7 +19237,7 @@ const SETUP_T={
  rsbad:{en:'That doesn’t look like a backup from this app.',uz:'Bu ushbu ilovaning zaxira nusxasiga oʻxshamaydi.',ru:'Это не похоже на резервную копию этого приложения.',ar:'لا يبدو هذا نسخة احتياطية من هذا التطبيق.'},
  priv:{en:'Your family is saved on this device. When you use the app inside Claude while signed in, it is also saved in your private Claude storage, so it syncs to your other devices. We don’t ask for email addresses.',uz:'Oilangiz shu qurilmada saqlanadi. Ilovani Claude ichida tizimga kirgan holda ishlatsangiz, u shaxsiy Claude xotirangizda ham saqlanadi va boshqa qurilmalaringiz bilan sinxronlanadi. Email soʻramaymiz.',ru:'Семья сохраняется на этом устройстве. Если вы пользуетесь приложением внутри Claude и вошли в аккаунт, данные также сохраняются в вашем личном хранилище Claude и синхронизируются с другими устройствами. Email мы не спрашиваем.',ar:'تُحفظ عائلتك على هذا الجهاز. وعند استخدام التطبيق داخل Claude مع تسجيل الدخول، تُحفظ أيضًا في مساحة Claude الخاصة بك وتتزامن مع أجهزتك الأخرى. لا نطلب بريدًا إلكترونيًا.'},
  e1:{en:'Please enter your name.',uz:'Ismingizni kiriting.',ru:'Введите ваше имя.',ar:'أدخل اسمك من فضلك.'},
- e2:{en:'The PIN must be 4 to 12 digits.',uz:'PIN 4–12 raqamdan iborat boʻlishi kerak.',ru:'PIN должен быть из 4–12 цифр.',ar:'يجب أن يكون الرمز من 4 إلى 12 رقمًا.'},
+ e2:{en:'The PIN must be exactly 6 digits.',uz:'PIN aynan 6 raqamdan iborat boʻlishi kerak.',ru:'PIN должен состоять ровно из 6 цифр.',ar:'يجب أن يتكون الرمز من 6 أرقام بالضبط.'},
  e3:{en:'The two PINs don’t match.',uz:'Ikkala PIN mos emas.',ru:'PIN-коды не совпадают.',ar:'الرمزان غير متطابقين.'},
  e4:{en:'Add at least one child.',uz:'Kamida bitta farzand qoʻshing.',ru:'Добавьте хотя бы одного ребёнка.',ar:'أضف طفلًا واحدًا على الأقل.'},
  e5:{en:'Each child needs a whole-number age between 2 and 18.',uz:'Har bir farzand yoshi 2 dan 18 gacha butun son boʻlishi kerak.',ru:'Возраст каждого ребёнка — целое число от 2 до 18.',ar:'يحتاج كل طفل إلى عمر بعدد صحيح بين 2 و18.'},
@@ -19160,7 +19254,7 @@ VIEWS.setup=(app,prm)=>{
  app.innerHTML=`<div style="max-width:620px;margin:0 auto" ${ar?'dir="rtl" lang="ar"':`lang="${su.lang}"`}><h1>${T('hi')}</h1><p class="muted">${T('intro')}</p>
  <form class="card" id="sf"><h3 style="margin-top:0">${T('lang')}</h3><div class="seg lgseg" role="group">${Object.entries(LANGS).map(([c,n])=>`<button type="button" data-lg="${c}" class="${c===su.lang?'on':''}" lang="${c}">${n}</button>`).join('')}</div><p class="small muted">${T('langh')}</p>
  <h3 style="margin-top:18px">${T('parent')}</h3><div class="two"><div><label for="pn">${T('name')}</label><input type="text" id="pn" maxlength="30" required autocomplete="off" value="${esc(su.pn)}"></div><input type="hidden" id="pa" value="35">
- <div><label for="p1">${T('pin')}</label><input type="password" inputmode="numeric" id="p1" maxlength="12" required value="${esc(su.p1)}"></div><div><label for="p2">${T('pin2')}</label><input type="password" inputmode="numeric" id="p2" maxlength="12" required value="${esc(su.p2)}"></div></div>
+ <div><label for="p1">${T('pin')}</label><input type="password" inputmode="numeric" id="p1" maxlength="6" pattern="[0-9]{6}" required value="${esc(su.p1)}"></div><div><label for="p2">${T('pin2')}</label><input type="password" inputmode="numeric" id="p2" maxlength="6" pattern="[0-9]{6}" required value="${esc(su.p2)}"></div></div>
  <p class="small muted">${T('pinh')}</p>
  <h3 style="margin-top:18px">${T('kids')}</h3><div id="kl">${kidsF.map((k,i)=>`<div class="two" style="align-items:end;margin-bottom:6px"><div><label for="kn${i}">${T('kn')}</label><input type="text" id="kn${i}" data-kn="${i}" value="${esc(k.name)}" maxlength="30"></div><div style="display:flex;gap:8px;align-items:end"><div style="flex:1"><label for="ka${i}">${T('age')}</label><input type="number" id="ka${i}" data-ka="${i}" min="2" max="18" step="1" inputmode="numeric" value="${esc(k.age)}"></div>${kidsF.length>1?`<button type="button" class="btn sm" data-rk="${i}" aria-label="${T('rm')}">✕</button>`:''}</div></div>`).join('')}</div>
  ${kidsF.length<8?`<button type="button" class="btn sm" id="ak">${T('add')}</button>`:''}
@@ -19183,7 +19277,7 @@ VIEWS.setup=(app,prm)=>{
  const restore=txt=>{const m=$('#rm');try{txt=(txt||'').trim();let data;if(txt.startsWith('LLC1:'))data=JSON.parse(decodeURIComponent(escape(atob(txt.slice(5)))));else data=JSON.parse(txt);if(!data||!data.profiles||!data.pin)throw 0;S=data;save();m.className='fb ok';m.textContent=T('rsok');SES.ui={};SES.pid=null;SES.parent=false;setTimeout(()=>go('who',{},false,true),700)}catch(e){m.className='fb bad';m.textContent=T('rsbad')}};
  $('#rs1').onclick=()=>restore($('#rc').value);$('#rf').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>restore(rd.result);rd.readAsText(f)};
  $('#sf').onsubmit=e=>{e.preventDefault();keep();const m=$('#sm');const pn=su.pn.trim(),a=su.p1,b=su.p2;
-  if(!pn){m.textContent=T('e1');return}if(!/^\d{4,12}$/.test(a)){m.textContent=T('e2');return}if(a!==b){m.textContent=T('e3');return}
+  if(!pn){m.textContent=T('e1');return}if(!/^\d{6}$/.test(a)){m.textContent=T('e2');return}if(a!==b){m.textContent=T('e3');return}
   if(kidsF.some(k=>!k.name.trim()&&String(k.age).trim())){m.textContent=T('e6');return}
   const ks=kidsF.filter(k=>k.name.trim());if(!ks.length){m.textContent=T('e4');return}if(ks.some(k=>!(Number.isInteger(+k.age)&&+k.age>=2&&+k.age<=18))){m.textContent=T('e5');return}
   try{localStorage.removeItem(KEY)}catch(e){}
@@ -19439,8 +19533,8 @@ VIEWS['p-limits']=app=>{if(!guard(app))return;
   $('#spl').onchange=e=>{sc.split=e.target.checked;if(sc.split&&!sc.we.from)sc.we={hoursOn:k.hoursOn,from:k.from,to:k.to,cap:k.cap};save();draw()};
   $$('[data-wd]',app).forEach(b=>b.onclick=()=>{const i=+b.dataset.wd;sc.days=sc.days.includes(i)?sc.days.filter(x=>x!==i):[...sc.days,i].sort();save();draw()});
   $$('[data-set]',app).forEach(b=>b.onclick=()=>{ui.set=b.dataset.set;draw()});
-  if($('#p15'))$('#p15').onclick=()=>{r.extra=(r.extra||0)+15;r.ended=false;save();toast(`15 more minutes for ${shortName(k)}`);draw()};
-  $('#end').onclick=()=>pvConfirm(`End play for ${shortName(k)} today?`,'Play stops now and opens again tomorrow. Use +15 to undo this.','End for today',()=>{r.ended=true;save();draw()});
+  if($('#p15'))$('#p15').onclick=()=>{r.extra=(r.extra||0)+15;if(r.ended){r.ended=false;r.unlockAt=Date.now()}save();toast(`15 more minutes for ${shortName(k)}`);draw()};
+  $('#end').onclick=()=>pvConfirm(`End play for ${shortName(k)} today?`,'Play stops now and opens again tomorrow. Use +15 to undo this.','End for today',()=>{r.ended=true;r.endAt=Date.now();save();draw()});
   $('#rst').onclick=()=>pvConfirm(`Reset today for ${shortName(k)}?`,'Today’s counted minutes and any extra time or “ended” go back to zero. Reports keep the activities.','Reset',()=>{r.sec=0;r.qsec=0;r.extra=0;r.ended=false;r.noCap=false;r.winUntil=null;save();draw()});
   if($('#all'))$('#all').onclick=()=>pvConfirm('Apply to all children?',`Every child gets ${nm}’s play hours, daily minutes, weekend rules and Quran setting.`,'Apply',()=>{kids().forEach(o=>{if(o===k)return;['hoursOn','from','to','cap','quranCounts'].forEach(f=>o[f]=k[f]);o.sched=JSON.parse(JSON.stringify(sc))});save();toast('Applied to all children')});
  };
@@ -19723,7 +19817,7 @@ VIEWS['p-settings']=app=>{if(!guard(app))return;
  // security
  $('#lk').onclick=lockNow;
  $('#ss').onsubmit=e=>{e.preventDefault();const z=$('#n0').value,a=$('#n1').value,b=$('#n2').value;const fb=$('#fb');const bad=t=>{fb.className='fb bad';fb.textContent=t};
-  const c=typeof checkPin==='function'?checkPin(z):{ok:z===S.pin,msg:'The current PIN isn’t right.'};if(!c.ok){bad(c.msg==='That PIN didn’t match.'?'The current PIN isn’t right.':c.msg);$('#n0').value='';return}if(!/^\d{4,12}$/.test(a)){bad('Use 4 to 12 digits.');return}if(a!==b){bad('The new PINs don’t match.');return}
+  const c=typeof checkPin==='function'?checkPin(z):{ok:z===S.pin,msg:'The current PIN isn’t right.'};if(!c.ok){bad(c.msg==='That PIN didn’t match.'?'The current PIN isn’t right.':c.msg);$('#n0').value='';return}if(!/^\d{6}$/.test(a)){bad('Use exactly 6 digits.');return}if(a!==b){bad('The new PINs don’t match.');return}
   S.pin=a;save();['n0','n1','n2'].forEach(i=>$('#'+i).value='');fb.className='fb ok';fb.textContent='PIN updated.';setTimeout(()=>{if(fb.isConnected)fb.textContent=''},4000)};
  // erase
  $('#rs').onclick=()=>eraseFamily();
@@ -19982,6 +20076,201 @@ VIEWS['p-salah']=app=>{if(!guard(app))return;
  draw()};
 
 (function boot(){go(S?'who':'setup',{},false,true);getTTS();pullSync();})();
+// ================= AFIA SHELL: Parent Hub, Learn, Shop, Reports, Settings (components documented in DESIGN.md) =================
+css('afiacss',`.ttl{margin:6px 0 14px}.sub2{font-family:var(--afia-serif);font-size:26px;font-weight:700;margin:18px 0 10px}
+.lrows{display:grid;gap:10px}
+.lrow{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 16px;border:1px solid var(--line);border-radius:var(--afia-radius);background:var(--card);box-shadow:var(--sh);text-align:left;color:var(--ink)}
+.lrow .li{width:30px;height:30px;flex:none;color:var(--brass);display:grid;place-items:center}.lrow .li svg{width:28px;height:28px}
+.lrow .lt{flex:1;min-width:0;display:flex;flex-direction:column}.lrow .lt b{font-family:var(--afia-serif);font-size:21px;font-weight:700;line-height:1.15}.lrow .lt small{font-family:var(--afia-serif);font-size:16px;color:var(--mut)}
+.lrow .chv{width:22px;height:22px;flex:none;color:var(--ink)}
+.lrow:active{transform:scale(.985)}
+.avt{width:48px;height:48px;flex:none;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-family:var(--afia-serif);font-size:28px;font-weight:700;box-shadow:0 0 0 2px var(--brass)}
+.avt.lg{width:72px;height:72px;font-size:42px}
+.crow{min-height:68px}.crow .lt b{font-size:24px}
+.phead{display:flex;align-items:center;gap:16px;margin:4px 0 16px}.phead h2{font-size:38px;margin:0}
+.schip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--afia-radius-sm);background:var(--soft);font-family:var(--afia-serif);font-size:22px;font-weight:700;color:var(--ink);flex:none}.schip svg{width:18px;height:18px}
+.btn.out{background:transparent;border:1.5px solid var(--pri);color:var(--ink);width:100%;font-family:var(--afia-serif);font-size:20px;font-weight:700;border-radius:var(--afia-radius-sm);margin-top:14px}
+.dd{position:relative;display:flex;align-items:center;border:1.5px solid var(--pri);border-radius:var(--afia-radius-sm);background:var(--card);min-height:48px}
+.dd .di{position:absolute;left:12px;width:22px;height:22px;color:var(--ink);pointer-events:none}.dd .di svg{width:22px;height:22px}
+.dd select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F2A1D' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px;padding:8px 40px 8px 44px;font-family:var(--afia-serif);font-size:20px;font-weight:700;min-height:46px;width:100%;color:var(--ink)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--afia-radius-sm);background:var(--card);overflow:hidden}
+.seg2 button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;background:transparent;font-family:var(--afia-serif);font-size:20px;font-weight:700;color:var(--ink)}.seg2 button svg{width:22px;height:22px}
+.seg2 button.on{background:var(--pri);color:var(--onpri);border-radius:var(--afia-radius-sm)}
+.hubtop{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.btn.pri.afb{border-radius:var(--afia-radius-sm);font-family:var(--afia-serif);font-size:18px;font-weight:700;white-space:nowrap}
+.hero{position:relative;display:block;overflow:hidden;margin:16px 0 6px;padding:20px;min-height:190px;border:1px solid var(--line);border-radius:var(--afia-radius);background:linear-gradient(120deg,#ECE4D0 0%,#E4E2CC 55%,#DCDDC4 100%);box-shadow:var(--sh)}
+:root[data-theme=dark] .hero{background:var(--card)}
+.hero h2{font-size:42px;margin:0}.hero p{font-family:var(--afia-serif);font-size:20px;margin:4px 0 16px;max-width:60%}
+.hero img{position:absolute;right:0;top:12px;width:38%;max-width:190px;object-fit:contain}
+.hero .row{position:relative;z-index:1}.hero .row{gap:8px;flex-wrap:nowrap}.hero .btn{min-height:42px;border-radius:10px;font-family:var(--afia-serif);font-size:18px;font-weight:700;padding:0 12px}.hero .btn .bi{margin-right:4px}.hero .btn:not(.pri){background:transparent;border:1.5px solid var(--pri)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;border:1px solid var(--line);border-radius:var(--afia-radius-sm);background:var(--card);box-shadow:var(--sh);font-family:var(--afia-serif);font-size:19px;font-weight:700;color:var(--ink)}.tile svg{width:34px;height:34px;color:var(--brass)}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -14px;padding-inline:14px}
+.scard{flex:0 0 82%;max-width:340px;scroll-snap-align:start;display:flex;align-items:stretch;border:1px solid var(--line);border-radius:var(--afia-radius-sm);background:var(--card);box-shadow:var(--sh);overflow:hidden;text-align:left;padding:0;color:var(--ink);min-height:108px}
+.scard img,.scard .cph{width:44%;flex:none;object-fit:cover;aspect-ratio:auto}.scard span.st{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px}.scard b{font-family:var(--afia-serif);font-size:21px;line-height:1.1}
+.heart{display:inline-flex;align-items:center;gap:6px;color:var(--brass)}.heart svg{width:22px;height:22px}
+.likeb{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:800;color:var(--ink)}.likeb svg{width:22px;height:22px;color:var(--brass)}.likeb[aria-pressed=true] svg{fill:var(--brass)}
+.lnk{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto;background:none;border:0;font-family:var(--afia-serif);font-size:20px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}.lnk svg{width:24px;height:24px}
+.lrow .tog{border:0;padding:0}.lrow input[type=checkbox]{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:99px;background:var(--line);position:relative;flex:none;cursor:pointer;margin:0;transition:background .2s}.lrow input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}.lrow input[type=checkbox]:checked{background:var(--pri)}.lrow input[type=checkbox]:checked::after{transform:translateX(20px)}
+.btn.offb{width:100%;min-height:54px;margin:0 0 14px;border-radius:var(--afia-radius-sm);font-family:var(--afia-serif);font-size:20px;font-weight:700;background:#7A2E22;border-color:#7A2E22;color:#fff}.btn.offb.on{background:transparent;color:var(--ink);border:1.5px solid var(--pri)}.btn.offb .bi svg{width:22px;height:22px}
+.pinwarn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px 14px;border-radius:var(--afia-radius-sm);border:1.5px solid var(--brass);background:color-mix(in srgb,var(--brass) 8%,var(--card))}.pinwarn b{flex:1 1 100%;font-family:var(--afia-serif);font-size:19px}
+.qchk{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 4px;border-bottom:1px solid var(--line);margin:0;font-weight:600}.qchk .qn{flex:none}.qchk span.nm{flex:1;font-family:var(--afia-serif);font-size:20px;font-weight:700}.qchk .ar{color:var(--brass);font-size:20px}
+.guide{padding:16px 18px}.guide h3{margin:0 0 6px}.guide p{margin:0;color:var(--ink)}`);
+const AI=(d,sw=1.6)=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const AIC={
+ quran:AI('<path d="M16 9c-3-2-8-2.5-12-1.5v12c4-1 9-.5 12 1.5 3-2 8-2.5 12-1.5v-12c-4-1-9-.5-12 1.5zM16 9v12M6 27l10-6 10 6M9 23l-3 4M23 23l3 4"/>'),
+ mosque:AI('<path d="M7 27V17h18v10M4 27h24M16 7c-4 2-7 5-7 10h14c0-5-3-8-7-10zM16 7V4M13 27v-5a3 3 0 0 1 6 0v5"/>'),
+ book:AI('<path d="M16 8c-3-2-8-2.5-12-1.5v18c4-1 9-.5 12 1.5 3-2 8-2.5 12-1.5v-18c-4-1-9-.5-12 1.5zM16 8v18"/>'),
+ game:AI('<path d="M9 10h14a6 6 0 0 1 6 7l-1 4a3 3 0 0 1-5 1l-3-3h-8l-3 3a3 3 0 0 1-5-1l-1-4a6 6 0 0 1 6-7zM10 13v5M7.5 15.5h5M21 14h.01M23 17h.01"/>'),
+ family:AI('<circle cx="10" cy="10" r="3"/><circle cx="22" cy="10" r="3"/><circle cx="16" cy="16" r="2.4"/><path d="M4 24c0-3.5 2.6-6 6-6M28 24c0-3.5-2.6-6-6-6M11 26c0-2.8 2.2-5 5-5s5 2.2 5 5"/>'),
+ guide:AI('<path d="M5 8l7-2 8 2 7-2v18l-7 2-8-2-7 2zM12 6v18M20 8v18"/>'),
+ heart:AI('<path d="M16 26s-10-6.2-10-13a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 26 13c0 6.8-10 13-10 13z"/>'),
+ pencil:AI('<path d="M6 26l1.5-6L21 6.5a2.8 2.8 0 0 1 4 4L11.5 24zM18 9.5l4 4"/>'),
+ layers:AI('<path d="M16 5l12 6-12 6-12-6zM4 17l12 6 12-6"/>'),
+ cal:AI('<rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6"/>'),
+ voice:AI('<path d="M5 12v8h5l7 5V7l-7 5zM21 12a5 5 0 0 1 0 8M24 9a9 9 0 0 1 0 14"/>'),
+ check:AI('<rect x="5" y="5" width="22" height="22" rx="4"/><path d="M10 16l4 4 8-8"/>'),
+ ccheck:AI('<circle cx="16" cy="16" r="11"/><path d="M11 16l4 4 7-8"/>',2.2),
+ clock:AI('<circle cx="16" cy="17" r="10"/><path d="M16 11v6l4 2M13 4h6"/>'),
+ salah:AI('<path d="M8 27V13l4-4 4 4v14M16 27V15h10v12M4 27h24M12 5v4M10 27v-5h4v5"/>'),
+ gift:AI('<path d="M5 13h22v5H5zM7 18h18v9H7zM16 13v14M16 13c-1.5-4-6-5-6-2s6 2 6 2zm0 0c1.5-4 6-5 6-2s-6 2-6 2z"/>'),
+ gear:AI('<circle cx="16" cy="16" r="4"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M7.5 24.5l2.8-2.8M21.7 10.3l2.8-2.8"/>'),
+ flag:AI('<path d="M7 28V5M7 6h15l-3 5 3 5H7"/>'),
+ chart:AI('<path d="M7 27V17M15 27V7M23 27V13M4 27h24"/>'),
+ lock:AI('<rect x="7" y="14" width="18" height="13" rx="2"/><path d="M11 14v-4a5 5 0 0 1 10 0v4"/>'),
+ puzzle:AI('<path d="M7 10h5a3 3 0 1 1 6 0h5v5a3 3 0 1 1 0 6v5h-5a3 3 0 1 0-6 0H7v-5a3 3 0 1 0 0-6z"/>'),
+ star:AI('<path d="M16 4l2.5 6.5 6.5.5-5 4.5 1.6 6.8L16 18.6l-5.6 3.7L12 15.5l-5-4.5 6.5-.5z"/>'),
+ shop:AI('<path d="M6 13v14h20V13M4 8l2-4h20l2 4v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM13 27v-7h6v7"/>'),
+ user:AI('<circle cx="16" cy="11" r="5"/><path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9"/>'),
+ mic:AI('<rect x="12" y="4" width="8" height="14" rx="4"/><path d="M8 15a8 8 0 0 0 16 0M16 23v5"/>'),
+ headph:AI('<path d="M5 20v-4a11 11 0 0 1 22 0v4M5 20h5v7H5zM22 20h5v7h-5z"/>'),
+ arrow:AI('<path d="M6 16h20M19 9l7 7-7 7"/>',2),
+ plus:AI('<path d="M16 7v18M7 16h18"/>',2)};
+const CHEV='<svg class="chv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+// list row: [icon, label, sub, attrs, right-side html]
+const lrow=(ic,label,sub,attr,right)=>`<button class="lrow" ${attr||''}><span class="li">${AIC[ic]||ic}</span><span class="lt"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span>${right!=null?right:CHEV}</button>`;
+const initial=k=>esc((Array.from(shortName(k)||'?')[0]||'?').toUpperCase());
+const crow=(k,attr)=>`<button class="lrow crow" ${attr}><span class="avt">${initial(k)}</span><span class="lt"><b>${esc(shortName(k))}</b></span>${CHEV}</button>`;
+const pickKid=()=>{const ks=kids();if(!ks.some(k=>k.id===SES.ui.pk))SES.ui.pk=(ks[0]||{}).id;return byId(SES.ui.pk)};
+const bindGo=app=>$$('[data-go]',app).forEach(b=>b.onclick=()=>{if(b.dataset.pk)SES.ui.pk=b.dataset.pk;if(b.dataset.aptab)(SES.ui.ap=SES.ui.ap||{tab:'ap',f:'fit',open:{}}).tab=b.dataset.aptab;go(b.dataset.go,b.dataset.prm?JSON.parse(b.dataset.prm):{})});
+const storyCovers=k=>{const all=k?[...storyOrder(k,'prophets'),...storyOrder(k,'muslims')]:[...PROPHETS,...STORIES];return all.filter(s=>s.cover!==null)};
+
+// ---------- Parent Hub ----------
+VIEWS.hub=app=>{if(!guard(app))return;pvMigrate();const ks=kids(),k=pickKid();
+ const me=P(),pos=(k&&k.rd&&k.rd.pos)||(me.rd&&me.rd.pos)||{n:1,i:0},sur=SURAHS[pos.n-1]||SURAHS[0];
+ const liked=k&&k.liked||[];const sts=storyCovers(k).slice(0,8);
+ app.innerHTML=`<h1 class="ttl">Parent Hub</h1>
+ ${ks.length?`<div class="hubtop"><label class="dd"><span class="di">${AIC.user}</span><select id="hk" aria-label="Choose a child">${ks.map(x=>`<option value="${x.id}" ${x===k?'selected':''}>${esc(shortName(x))}</option>`).join('')}</select></label><button class="btn pri afb" id="kmode">Open Kids Mode <span class="bi" style="margin:0 0 0 4px">${AIC.arrow}</span></button></div>`
+ :`<div class="card"><h2>Add your first child</h2><button class="btn pri" id="add1">+ Add a child</button></div>`}
+ ${ks.length?`<button class="btn offb ${pauseOn()?'on':''}" id="offall" style="margin-top:12px"><span class="bi">${AIC.lock}</span>${pauseOn()?'Turn kids’ screens back on':'Turn off all kids’ screens'}</button>`:''}
+ ${(()=>{const np=S.demo?[]:ks.filter(x=>!x.kpin&&!x.kpinNone);return np.length?`<div class="pinwarn"><b>Set a PIN so children can’t open each other’s profiles</b>${np.map(x=>`<button class="btn sm" data-go="pman" data-prm='${JSON.stringify({pid:x.id,pin:1})}'>Set PIN for ${esc(shortName(x))}</button>`).join('')}</div>`:''})()}
+ <section class="hero"><h2>Quran</h2><p>Continue ${esc(sur.name)}</p><div class="row"><button class="btn pri" id="hrd"><span class="bi">${AIC.book}</span>Read</button><button class="btn" id="hls"><span class="bi">${AIC.headph}</span>Listen</button></div><img src="art/stk-quran.webp" alt=""></section>
+ <h2 class="sub2">Family Learning</h2>
+ <div class="tiles"><button class="tile" data-go="play">${AIC.puzzle}Activities</button><button class="tile" data-go="cat" data-prm='{"s":"Reading"}'>${AIC.book}Reading</button><button class="tile" data-go="stories">${AIC.star}Stories</button></div>
+ ${sts.length?`<h2 class="sub2">Popular Stories</h2><div class="car">${sts.map(s=>`<button class="scard" data-st="${s.id}">${covImg(s,'')}<span class="st"><b>${saw(esc(s.name.replace(/\s*\(may Allah[^)]*\)/,'')))}</b>${liked.includes(s.id)?`<span class="heart" aria-label="${esc(shortName(k))} liked this">${AIC.heart.replace('fill="none"','fill="currentColor"')}</span>`:''}</span></button>`).join('')}</div>`:''}`;
+ bindGo(app);$$('[data-st]',app).forEach(b=>b.onclick=()=>go('story',{id:b.dataset.st}));
+ if($('#hk'))$('#hk').onchange=e=>{SES.ui.pk=e.target.value;VIEWS.hub(app)};
+ if($('#add1'))$('#add1').onclick=()=>addChildSheet(()=>VIEWS.hub(app));
+ if($('#kmode'))$('#kmode').onclick=()=>{const c=pickKid();if(!c)return;SES.parent=false;SES.prevPid=null;SES.pid=c.id;toast('Kids Mode: '+shortName(c));go('play',{},false,true)};
+ if($('#offall'))$('#offall').onclick=()=>{const on=!pauseOn();S.pauseAll={on,at:Date.now(),day:on?todayKey():null};save();toast(on?'All kids’ screens are off until you turn them back on (or tomorrow)':'Kids’ screens are back on');VIEWS.hub(app)};
+ $('#hrd').onclick=()=>go('reader',{n:sur.n,i:pos.n===sur.n?pos.i||0:0});
+ $('#hls').onclick=()=>go('reader',{n:sur.n,i:pos.n===sur.n?pos.i||0:0,md:'listen'});
+};
+
+// ---------- Learn ----------
+VIEWS.learn=app=>{if(!guard(app))return;const k=pickKid();
+ app.innerHTML=`<h1 class="ttl">Learn</h1><div class="lrows">
+ ${lrow('quran','Quran Learning','','data-go="quran"')}${lrow('mosque','Islamic Stories','','data-go="stories"')}${lrow('book','Reading & Languages','','data-go="learnsub" data-prm=\'{"k":"read"}\'')}
+ ${lrow('game','Activities & Games','','data-go="play"')}${lrow('family','Family Activities','','data-go="learnsub" data-prm=\'{"k":"fam"}\'')}${lrow('guide','Parent Guides','','data-go="guides"')}</div>
+ ${k?`<button class="lnk" data-go="liked">${AIC.heart}Liked Stories</button>`:''}`;bindGo(app)};
+VIEWS.learnsub=(app,{k})=>{if(!guard(app))return;
+ const L=k==='fam'?['Family Activities',[['quran','Family Quran','Surahs, reviews and Quran approval','p-quran'],['cal','Today’s Mission','Up to five activities a day','p-mission'],['heart','Duas & adhkar','Listen and say them together','duas']]]
+  :['Reading & Languages',[['book','Reading','Short passages and questions','cat','Reading'],['pencil','Words & spelling','Letters, words, four languages','cat','Language'],['layers','World languages','English, Uzbek, Russian, Arabic','cat','World languages']]];
+ app.innerHTML=`<h1 class="ttl">${L[0]}</h1><div class="lrows">${L[1].map(([ic,t,d,v,s])=>lrow(ic,t,d,`data-go="${v}"${s?` data-prm='${JSON.stringify({s})}'`:''}`)).join('')}</div>`;bindGo(app)};
+VIEWS.guides=app=>{if(!guard(app))return;
+ const G=[['Start with Kids Mode','Pick a child on the Parent Hub and tap “Open Kids Mode”. The app switches to that child’s own play screen. Tap “Lock” or “Parent” and enter your PIN to come back.'],
+  ['Choose what they can open','Settings → a child → Approvals. Activities that fit the child’s age are on by default; new stories stay off until you turn them on.'],
+  ['Set a daily mission','Settings → a child → Daily mission. Up to five activities a day; the child sees them at the top of Play.'],
+  ['Keep screen time calm','Settings → a child → Screen time sets daily minutes and play hours. “Pause play” on the Parent dashboard stops play for everyone at once.'],
+  ['Quran together','The Quran tab plays real recitation only. Use Read to follow along and Listen for audio. Mark memorised surahs in Family Quran after you hear your child recite.'],
+  ['Stories are read by the child','Stories have no read-aloud: children read them themselves (or with you). After reading they can try “Check yourself”.'],
+  ['Check progress','Reports shows today or this week for each child; “Full report” has every question answered and lets you report a problem with a question.'],
+  ['Back up your family','Settings → Backup & settings saves a backup file you can restore on another device.']];
+ app.innerHTML=`<h1 class="ttl">Parent Guides</h1><p class="muted">Short tips for using AFIA Kids. For questions of religious practice, please ask a scholar you trust.</p><div class="lrows">${G.map(([t,d])=>`<div class="card guide"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>`};
+VIEWS.liked=app=>{if(!guard(app))return;const k=pickKid();if(!k){app.innerHTML='<div class="empty">No children yet.</div>';return}
+ const ids=k.liked||[],all=[...STORIES,...PROPHETS],list=ids.map(id=>all.find(s=>s.id===id)).filter(Boolean);
+ app.innerHTML=`<h1 class="ttl">Liked Stories</h1>${kids().length>1?`<label class="dd" style="margin-bottom:14px"><span class="di">${AIC.user}</span><select id="lk">${kids().map(x=>`<option value="${x.id}" ${x===k?'selected':''}>${esc(shortName(x))}</option>`).join('')}</select></label>`:''}
+ ${list.length?`<div class="lrows">${list.map(s=>lrow('heart',saw(esc(s.name)),'',`data-go="story" data-prm='${JSON.stringify({id:s.id})}'`)).join('')}</div>`:`<div class="empty">${esc(shortName(k))} hasn’t liked a story yet. Children tap the heart on a story page.</div>`}`;
+ bindGo(app);if($('#lk'))$('#lk').onchange=e=>{SES.ui.pk=e.target.value;VIEWS.liked(app)}};
+
+// ---------- Shop ----------
+VIEWS.shop=app=>{if(!guard(app))return;
+ app.innerHTML=`<h1 class="ttl">AFIA Shop</h1><div class="card"><div class="lrow" style="box-shadow:none;border:0;padding:0;margin-bottom:10px"><span class="li">${AIC.shop}</span><span class="lt"><b>Halal shopping for the family</b></span></div>
+ <p>In the full AFIA app this tab connects to the AFIA marketplace: books, games and gifts for Muslim families.</p>
+ <p class="muted small">There are no purchases inside AFIA Kids. The button below opens afiaon.com in your browser (internet needed).</p>
+ <button class="btn pri afb" id="shopgo" style="width:100%">Open afiaon.com <span class="bi" style="margin:0 0 0 4px">${AIC.arrow}</span></button></div>`;
+ $('#shopgo').onclick=()=>{try{window.open('https://afiaon.com','_blank','noopener')}catch(e){}}};
+
+// ---------- Reports ----------
+VIEWS.reports=app=>{if(!guard(app))return;const ks=kids();
+ app.innerHTML=`<h1 class="ttl">Reports</h1><h2 class="sub2">Choose a child</h2>${ks.length?`<div class="lrows">${ks.map(k=>crow(k,`data-go="rep" data-prm='${JSON.stringify({pid:k.id})}'`)).join('')}</div>`:'<div class="empty">No children yet.</div>'}
+ ${lrow('chart','Full family report','','data-go="p-reports"')}`;bindGo(app);const fr=$('[data-go="p-reports"]',app);if(fr)fr.style.marginTop='14px'};
+VIEWS.rep=(app,{pid})=>{if(!guard(app))return;const k=byId(pid);if(!k)return go('reports',{},false,true);
+ const ui=SES.ui.rp=SES.ui.rp||{m:'week'};const T=dayKey(k),keys=ui.m==='day'?[T]:[...Array(7).keys()].map(i=>addDays(T,-i));const t=summarize(k,keys);
+ const nS=t.stories,nQ=t.q.sessions,nA=t.tasks;
+ const chip=(ic,n)=>`<span class="schip">${AIC[ic]}${n}</span>`;
+ app.innerHTML=`<h1 class="ttl">${esc(shortName(k))}’s report</h1>
+ <label class="dd" style="margin-bottom:16px"><span class="di">${AIC.cal}</span><select id="rpm" aria-label="Period"><option value="day" ${ui.m==='day'?'selected':''}>Today</option><option value="week" ${ui.m==='week'?'selected':''}>This week</option></select></label>
+ <div class="lrows">${lrow('quran','Quran practice',`${nQ} session${nQ===1?'':'s'} • ${mins(t.qsec)} min`,'data-go="p-quran" data-pk="'+k.id+'"',chip('ccheck',nQ))}
+ ${lrow('book','Stories read',`${nS} stor${nS===1?'y':'ies'}`,'data-go="stories"',chip('book',nS))}
+ ${lrow('puzzle','Activities completed',`${nA} activit${nA===1?'y':'ies'}`,`data-go="p-reports" data-prm='${JSON.stringify({pid:k.id})}'`,chip('puzzle',nA))}
+ ${lrow('chart','Full report','Time, accuracy, questions answered',`data-go="p-reports" data-prm='${JSON.stringify({pid:k.id})}'`)}</div>`;
+ bindGo(app);$('#rpm').onchange=e=>{ui.m=e.target.value;VIEWS.rep(app,{pid})}};
+
+// ---------- Settings ----------
+VIEWS.settings=app=>{if(!guard(app))return;pvMigrate();const ks=kids();
+ app.innerHTML=`<h1 class="ttl">Settings</h1><h2 class="sub2">Child profiles</h2>
+ <div class="lrows">${ks.map(k=>crow(k,`data-go="pman" data-prm='${JSON.stringify({pid:k.id})}'`)).join('')}</div>
+ <button class="btn out" id="addk"><span class="bi">${AIC.plus}</span>Add child</button>
+ <h2 class="sub2">Family</h2><div class="lrows">
+ ${lrow('chart','Parent dashboard','Today at a glance, pause play','data-go="parent"')}
+ ${lrow('quran','Family Quran','Surahs and Quran approval','data-go="p-quran"')}
+ ${lrow('flag','Reported questions','','data-go="p-flags"')}
+ ${lrow('gear','Backup & settings','Backup, voices, PIN, time zones','data-go="p-settings"')}
+ ${lrow('pencil','Send feedback','','data-go="feedback"')}
+ ${lrow('lock','Lock parent tools','','id="lockp"','')}</div>`;
+ bindGo(app);$('#addk').onclick=()=>addChildSheet(()=>VIEWS.settings(app));$('#lockp').onclick=lockNow};
+// set / reset a child's 4-digit PIN (parent area only); "No PIN" allowed for ages 4 and under
+function kidPinSheet(k,after){const little=k.age!=null&&k.age<=4;
+ const d=pvSheet(`New PIN for ${shortName(k)}`,`<p class="muted small" style="margin:0">${esc(shortName(k))} types these 4 digits to open their profile.</p>${pinBoxes(4,'Child PIN')}<div class="fb bad" id="kpm"></div>`,little?[['No PIN',()=>{k.kpin=null;k.kpinNone=true;save();toast(`${shortName(k)} opens without a PIN`);after&&after()}]]:[]);
+ bindPin(d,v=>{k.kpin=v;k.kpinNone=false;save();d.remove();toast(`PIN saved for ${shortName(k)}`);after&&after()})}
+VIEWS.pman=(app,{pid,pin})=>{if(!guard(app))return;const k=byId(pid);if(!k)return go('settings',{},false,true);SES.ui.pk=k.id;const r=rec(k),off=!!r.ended,nm=esc(shortName(k));
+ const R=(ic,t,v,tab,sub)=>lrow(ic,t,sub||'',`data-go="${v}" data-pk="${k.id}"${tab?` data-aptab="${tab}"`:''}`);
+ const nq=Object.keys(k.quran||{}).length,L=limitsFor(k);
+ app.innerHTML=`<h1 class="ttl">Manage profile</h1><div class="phead"><span class="avt lg">${initial(k)}</span><h2>${nm}</h2></div>
+ <button class="btn offb ${off?'on':''}" id="toff"><span class="bi">${AIC.lock}</span>${off?`Turn ${nm}’s screen back on`:`Turn off ${nm}’s screen now`}</button>
+ <div class="lrows">${R('pencil','Edit profile','p-profiles','pf')}${R('layers','Learning level','p-profiles','pf',esc(gradeName(k.grade)))}${R('cal','Daily mission','p-mission')}
+ ${R('clock','Screen time','p-limits','',L.cap?`${L.cap} min a day`:'No daily limit')}${lrow('quran','Quran surahs',k.qSet||nq?`${nq} approved`:'Al-Fatihah + last 10',`data-go="psurahs" data-prm='${JSON.stringify({pid:k.id})}'`)}
+ ${lrow('lock','Child PIN',k.kpin?'Set · tap to reset':k.kpinNone?'No PIN':'Not set yet','id="kpinr"')}
+ <label class="lrow" style="cursor:pointer"><span class="li">${AIC.voice}</span><span class="lt"><b>Game voice</b></span><input type="checkbox" id="gv" ${k.muted?'':'checked'} aria-label="Game voice"></label></div>
+ <h2 class="sub2">More for ${nm}</h2><div class="lrows">${R('check','Approvals','p-profiles','ap','What they can open')}${R('salah','Salah reminders','p-salah')}${R('gift','Toy goals','p-goals')}${lrow('chart','Report','',`data-go="rep" data-prm='${JSON.stringify({pid:k.id})}'`)}</div>`;
+ bindGo(app);$('#gv').onchange=e=>{k.muted=!e.target.checked;save();toast('Game voice '+(e.target.checked?'on':'off'))};
+ $('#toff').onclick=()=>{if(off){r.ended=false;r.unlockAt=Date.now()}else{r.ended=true;r.endAt=Date.now()}save();toast(off?`${shortName(k)}’s screen is back on`:`${shortName(k)}’s screen is off until you unlock it or tomorrow`);VIEWS.pman(app,{pid})};
+ const redo=()=>VIEWS.pman(app,{pid});$('#kpinr').onclick=()=>kidPinSheet(k,redo);if(pin&&!k.kpin)kidPinSheet(k,redo)};
+// which surahs a child learns (their Quran list; the reader and Family Quran use the same list)
+VIEWS.psurahs=(app,{pid})=>{if(!guard(app))return;const k=byId(pid);if(!k)return go('settings',{},false,true);qDefaults(k);k.quran=k.quran||{};const ui=SES.ui.psu=SES.ui.psu||{q:''};
+ app.innerHTML=`<h1 class="ttl">Quran surahs</h1><p class="muted">Choose the surahs ${esc(shortName(k))} learns. Only these show in ${esc(shortName(k))}’s Quran reader.</p>
+ <input type="search" id="psq" placeholder="Search: name, number or Arabic" value="${esc(ui.q)}"><p class="small" style="margin:10px 0"><span class="tag lv" id="psn"></span></p><div id="psl"></div>`;
+ const row=s=>`<label class="qchk"><input type="checkbox" data-qs="${s.n}" ${k.quran[s.n]?'checked':''}><span class="qn">${s.n}</span><span class="nm">${esc(s.name)}</span><span class="ar" dir="rtl" lang="ar">${SURAH_AR[s.n-1]}</span></label>`;
+ const dl=()=>{const hit=SURAHS.filter(s=>rdSurahHit(s,ui.q));const am=hit.filter(s=>s.n>=78),ot=hit.filter(s=>s.n<78);$('#psn').textContent=Object.keys(k.quran).length+' approved';
+  $('#psl').innerHTML=(am.length?`<h2 class="sub2">Juz ʿAmma</h2>${am.map(row).join('')}`:'')+(ot.length?`<h2 class="sub2">All other surahs</h2>${ot.map(row).join('')}`:'')||'<div class="empty">No surahs match.</div>';
+  $$('[data-qs]',app).forEach(c=>c.onchange=()=>{const n=c.dataset.qs,it=k.quran[n];
+   if(c.checked){k.quran[n]={st:'learning',done:0,step:0,due:null};k.qSet=true;save();$('#psn').textContent=Object.keys(k.quran).length+' approved';return}
+   const rm=()=>{delete k.quran[n];k.qSet=true;save();$('#psn').textContent=Object.keys(k.quran).length+' approved'};
+   if(it&&(it.st==='memorized'||it.done)){c.checked=true;pvConfirm(`Remove ${SURAHS[n-1].name}?`,`${esc(shortName(k))}’s memorization progress for this surah will be lost.`,'Remove',()=>{c.checked=false;rm()})}else rm()})};
+ $('#psq').oninput=e=>{ui.q=e.target.value;dl()};dl()};
+// "Learning level" lands on the grade field
+addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lrow[data-aptab="pf"]');if(b&&/Learning level/.test(b.textContent))setTimeout(()=>{const g=$('#gr');if(g){g.scrollIntoView({block:'center'});g.focus()}},120)},true);
 }</script><script>
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});

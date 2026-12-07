@@ -14,7 +14,7 @@ const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const KEY='llc-afia-v1';
 let S=null;
 function seed(){
- return {demo:true,pin:'1234',fails:0,lockUntil:0,days:{},
+ return {demo:true,pin:'111111',fails:0,lockUntil:0,days:{},
   profiles:[
    mkProfile('Parent',34,13,'en','parent'),
    mkProfile('Yusuf (sample)',9,4,'en','child'),
@@ -35,6 +35,7 @@ const whenSynced=()=>SYNC_OK?Promise.resolve():new Promise(r=>SYNC_WAIT.push(r))
 setTimeout(syncDone,12000);
 function prune(){const ks=Object.keys(S.days||{}).sort();while(ks.length>90)delete S.days[ks.shift()];let j=JSON.stringify(S);while(j.length>230000&&Object.keys(S.days).length>7){delete S.days[Object.keys(S.days).sort()[0]];j=JSON.stringify(S)}return j}
 async function push(){if(syncOff||!SYNC_OK||(S&&S.demo))return;const ref=await getSync();if(!ref)return;if(pushing){pushAgain=true;return}pushing=true;
+ try{const sn=await ref.get();if(sn&&sn.exists){const d0=sn.data()||{};if(d0.json&&mergeLocks(JSON.parse(d0.json)))try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}catch(e){}
  try{await ref.set({savedAt:S?S.savedAt:Date.now(),json:S?prune():null})}catch(e){if(e&&e.code==='invalid_argument')syncOff=true}pushing=false;if(pushAgain){pushAgain=false;push()}}
 function save(){if(S)S.savedAt=Date.now();try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}clearTimeout(pushT);pushT=setTimeout(push,1500)}
 async function pullSync(){let ref=null;try{ref=await getSync();if(!ref)return;SYNC_ON=true;const snap=await ref.get();syncDone();if(!snap.exists){if(S&&!S.demo)push();return}const d=snap.data()||{};
@@ -42,6 +43,12 @@ async function pullSync(){let ref=null;try{ref=await getSync();if(!ref)return;SY
  if((d.savedAt||0)>((S&&S.savedAt)||0)||(localDemo&&cloudReal)||(!S&&cloud)){S=cloud;try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}
   if(!CUR||['who','setup','pin','pinreset'].includes(CUR.v)){SES.pid=null;SES.parent=false;go(S?'who':'setup',{},false,true)}else toast('Your family was updated from another device')}
  else if(S&&!S.demo&&(d.savedAt||0)<S.savedAt)push()}catch(e){}finally{syncDone()}}
+// screen locks set on another device (Turn off screen / pause all) win when they are newer
+function mergeLocks(c){if(!c||!S||!S.profiles)return false;let ch=false;
+ if(c.pauseAll&&(c.pauseAll.at||0)>((S.pauseAll&&S.pauseAll.at)||0)){S.pauseAll=c.pauseAll;ch=true}
+ S.profiles.filter(p=>p.role==='child').forEach(p=>{const k=dayKey(p),cr=c.days&&c.days[k]&&c.days[k][p.id];if(!cr)return;const r=rec(p);const ct=Math.max(cr.endAt||0,cr.unlockAt||0),lt=Math.max(r.endAt||0,r.unlockAt||0);if(ct>lt){r.ended=!!cr.ended;r.endAt=cr.endAt||0;r.unlockAt=cr.unlockAt||0;ch=true}});return ch}
+async function pullLocks(){if(!S||S.demo||!SYNC_OK)return;try{const ref=await getSync();if(!ref)return;const sn=await ref.get();if(!sn.exists)return;const d=sn.data()||{};if(d.json&&mergeLocks(JSON.parse(d.json)))try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}catch(e){}}
+setInterval(()=>{if(!document.hidden)pullLocks()},20000);
 load();
 const SES={pid:null,parent:false,ui:{},prevPid:null};
 const P=()=>S&&S.profiles.find(p=>p.id===SES.pid);
@@ -164,9 +171,9 @@ const capMin=p=>{const r=rec(p);return r.noCap?Infinity:LIM(p).cap+(r.extra||0)}
 function inWindow(p){const L=LIM(p);if(!L.hoursOn||!L.from||!L.to||L.from===L.to)return true;const t=hhmm(p),a=L.from,b=L.to;const inside=a<b?(t>=a&&t<b):(t>=a||t<b);if(inside)return true;const r=rec(p);return !!(r.winUntil&&t<r.winUntil)}
 function blockKind(p,kind='play'){
  if(!p||p.role==='parent')return null;
- if(kind==='quran'&&!p.quranCounts)return null;
- if(S&&S.pauseAll&&S.pauseAll.on)return 'pause';
+ if(S&&S.pauseAll&&S.pauseAll.on&&(!S.pauseAll.day||S.pauseAll.day===dayKey(p)))return 'pause';
  if(rec(p).ended)return 'ended';
+ if(kind==='quran'&&!p.quranCounts)return null;
  if(!inWindow(p))return 'hours';
  if(LIM(p).cap>0&&usedSec(p)>=capMin(p)*60)return 'cap';
  return null;
@@ -183,12 +190,22 @@ function pinFail(){S.fails=(S.fails||0)+1;if(S.fails>=5){S.lockN=(S.lockN||0)+1;
 function checkPin(v){if(!S)return{ok:false,msg:''};const w=pinWait();if(w)return{ok:false,msg:'Too many tries. Wait '+fmtWait(w)+'.'};
  if(String(v||'')===String(S.pin)){S.fails=0;S.lockN=0;S.lockUntil=0;save();return{ok:true}}
  pinFail();const w2=pinWait();return{ok:false,msg:w2?'Too many tries. Wait '+fmtWait(w2)+'.':'That PIN didn’t match.'}}
+// PIN digit boxes: auto-advance, Backspace goes back, paste fills, numeric keypad
+function pinBoxes(n,label){return `<div class="pinbx" role="group" aria-label="${esc(label)}">${Array.from({length:n},(_,i)=>`<input class="pd" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="off" aria-label="${esc(label)} ${i+1}/${n}">`).join('')}</div>`}
+function bindPin(root,done){const ins=$$('.pd',root);const val=()=>ins.map(y=>y.value).join('');
+ ins.forEach((x,i)=>{x.oninput=()=>{const t=x.value.replace(/\D/g,'');if(t.length>1){t.split('').forEach((c,j)=>{if(ins[i+j])ins[i+j].value=c});const nx=ins[Math.min(i+t.length,ins.length-1)];nx.focus()}else{x.value=t;if(t&&i<ins.length-1)ins[i+1].focus()}if(val().length===ins.length)done(val())};
+  x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&i>0){e.preventDefault();ins[i-1].value='';ins[i-1].focus()}else if(e.key==='ArrowLeft'&&i>0)ins[i-1].focus();else if(e.key==='ArrowRight'&&i<ins.length-1)ins[i+1].focus()};
+  x.onfocus=()=>{const f=ins.findIndex(y=>!y.value);if(f>=0&&f<i)ins[f].focus()}});
+ setTimeout(()=>{if(ins[0]&&!ins[0].disabled)ins[0].focus()},40);
+ return{clear(){ins.forEach(y=>y.value='');ins[0]&&ins[0].focus()},dis(on){ins.forEach(y=>y.disabled=on)},shake(){const g=$('.pinbx',root);if(g){g.classList.add('shake');setTimeout(()=>g.classList.remove('shake'),400)}}}}
+const demoBanner=()=>S&&S.demo?`<div class="demob" role="note">Demo — parent PIN is 111111</div>`:'';
+const pinLen=()=>/^\d{4,12}$/.test(String(S&&S.pin||''))?String(S.pin).length:6;
 // PIN prompt (modal, above everything). Resolves true/false.
 function askPin(title,body=''){return new Promise(res=>{const d=document.createElement('div');d.className='timesup pinask';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
- d.innerHTML=`<form class="winbox" style="max-width:380px"><p class="wt" style="font-size:24px">${esc(title)}</p>${body}<input type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Parent PIN" aria-label="Parent PIN"><div class="fb bad" aria-live="polite"></div><div class="row" style="justify-content:center"><button class="btn pri">OK</button><button type="button" class="btn" data-x>Cancel</button></div></form>`;
- const f=$('form',d),i=$('input',d),m=$('.fb',d);const done=v=>{d.remove();res(v)};$('[data-x]',d).onclick=()=>done(false);
+ d.innerHTML=`<div class="winbox" style="max-width:400px">${demoBanner()}<p class="wt" style="font-size:24px">${esc(title)}</p>${body}${pinBoxes(pinLen(),'Parent PIN')}<div class="fb bad" aria-live="polite"></div><div class="row" style="justify-content:center"><button type="button" class="btn" data-x>Cancel</button></div></div>`;
+ const m=$('.fb',d);const done=v=>{d.remove();res(v)};$('[data-x]',d).onclick=()=>done(false);
  if(pinWait())m.textContent='Too many tries. Wait '+fmtWait(pinWait())+'.';
- f.onsubmit=e=>{e.preventDefault();const c=checkPin(i.value);if(c.ok)done(true);else{m.textContent=c.msg;i.value=''}};document.body.appendChild(d);setTimeout(()=>i.focus(),30)})}
+ document.body.appendChild(d);const bx=bindPin(d,v=>{const c=checkPin(v);if(c.ok)done(true);else{m.textContent=c.msg;bx.shake();bx.clear()}})})}
 function nextHalfHours(p){const[h,m]=hhmm(p).split(':').map(Number);const base=h*60+m;const out=[];let t=Math.ceil((base+1)/30)*30;while(out.length<3&&t<24*60){if(t-base>=10)out.push(String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'));t+=30}if(!out.length)out.push('23:59');return out}
 // Time's-up overlay: above every layer, stops the running activity (a Quran recitation finishes its ayah first).
 function timesUp(msg,opt={}){
@@ -204,7 +221,7 @@ function timesUp(msg,opt={}){
  const close=()=>{d.remove();MEDIA_HOLD=false};
  $('#tok',d).onclick=()=>{close();if(!CUR||CUR.v!=='play')go('play',{},false,true)};
  $$('[data-add],[data-until]',d).forEach(b=>b.onclick=()=>{const c=checkPin($('#tpin',d).value);if(!c.ok){$('#tpm',d).textContent=c.msg;$('#tpin',d).value='';return}
-  const pp=P();if(pp){const r=rec(pp);if(b.dataset.until)r.winUntil=b.dataset.until;else if(b.dataset.add==='all')r.noCap=true;else r.extra=(r.extra||0)+(+b.dataset.add)}save();close();
+  const pp=P();if(pp){const r=rec(pp);if(r.ended){r.ended=false;r.unlockAt=Date.now()}if(S.pauseAll&&S.pauseAll.on)S.pauseAll={on:false,at:Date.now()};if(b.dataset.until)r.winUntil=b.dataset.until;else if(b.dataset.add==='all')r.noCap=true;else r.extra=(r.extra||0)+(+b.dataset.add)}save();close();
   toast(b.dataset.until?'Allowed until '+b.dataset.until:b.dataset.add==='all'?'No limit for the rest of today':'+'+b.dataset.add+' minutes');
   if(resume&&pp&&!blockKind(pp,'play'))go(resume.v,resume.params,!!CUR&&CUR.v!==resume.v)});
  if(pinWait())$('#tpm',d).textContent='Too many tries. Wait '+fmtWait(pinWait())+'.';
@@ -216,6 +233,8 @@ function timesUp(msg,opt={}){
  if(q){MEDIA_HOLD=true;let k=0;const f=()=>{if(k++)return;q.removeEventListener('ended',f);q.removeEventListener('pause',f);leave()};q.addEventListener('ended',f);q.addEventListener('pause',f);setTimeout(f,120000)}else leave();
 }
 let TICKN=0;
+// Turn off screen / pause all: the rest screen covers everything at once and comes back until a parent unlocks
+setInterval(()=>{const p=P();if(!p||p.role!=='child'||SES.parent||$('.timesup'))return;const k=blockKind(p,'play');if(k==='pause'||k==='ended')timesUp(blockReason(p))},1000);
 setInterval(()=>{
  const p=P();if(!p||!ACTIVE||document.hidden)return;
  if($('.salahb')||$('.timesup:not(.pinask)'))return; // Salah reminder showing: clock paused
@@ -302,7 +321,7 @@ function celebrate(el){sfx('win');
  const f=t=>{const dt=.016,el2=(t-t0)/1000;g.clearRect(0,0,W,H);ps.forEach(q=>{q.vy+=900*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=.2;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);g.restore()});if(el2<1.6&&c.isConnected)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
 // ---------- routing with a real Back stack (+ hardware / swipe Back) ----------
 const HIST=[];let CUR=null;
-const TOPS=['play','quran','stories','goals','parent'];
+const TOPS=['play','quran','stories','goals','parent','hub','learn','shop','reports','settings'];
 function go(v,params={},push=true,reset=false){
  if(reset)HIST.length=0;else if(push&&CUR){CUR.params={...(CUR.params||{}),y:scrollY};HIST.push(CUR);if(HIST.length>20)HIST.shift()}
  CUR={v,params};render();
@@ -311,7 +330,8 @@ function back(){
  if($('.tz')||$('.timesup:not(.pinask)'))return; // gated full-screen play / time's up: Back does nothing
  if(HIST.length){CUR=HIST.pop();render();return}
  if(!CUR||CUR.v==='who')return;
- if((CUR.v==='pin'||CUR.v==='pinreset')&&P()){go('play',{},false,true);return}// cancel PIN: keep the child signed in
+ if(SES.parent&&CUR.v!=='hub'&&CUR.v!=='pin'){go('hub',{},false,true);return}
+ if(['pin','pinreset','pinnew'].includes(CUR.v)&&P()){go('play',{},false,true);return}// cancel PIN: keep the child signed in
  go(S?'who':'setup',{},false,true);
 }
 // one "trap" history entry keeps hardware/swipe Back inside the app
@@ -330,10 +350,17 @@ $('#whoBtn').onclick=()=>{if(SES.parent){lockParent();return}
  const sw=()=>{SES.pid=null;go('who',{},false,true)};
  if(CUR&&(CUR.v==='act'||ACTIVE))confirmSheet(L4({en:'Switch person?',uz:'Boshqa odamga oʻtasizmi?',ru:'Сменить игрока?',ar:'تغيير الشخص؟'}),L4({en:'This will leave the activity you are playing.',uz:'Bu oʻynayotgan mashgʻulotingizdan chiqaradi.',ru:'Это закроет текущее занятие.',ar:'سيؤدي هذا إلى مغادرة النشاط الحالي.'}),L4({en:'Switch',uz:'Oʻtish',ru:'Сменить',ar:'تغيير'}),sw);
  else sw()};
-$$('#nav button').forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(t==='parent'&&!SES.parent){go('pin',{to:'parent'});return}if(CUR&&CUR.v===t&&!HIST.length)return;go(t,{},false,true)});
+$$('#nav button').forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(t==='parent'&&!SES.parent){go('pin',{to:'hub'});return}
+ if(t==='reader'){const pos=(P()&&P().rd&&P().rd.pos)||{n:1,i:0};go('reader',{n:pos.n,i:pos.i},false,true);return}
+ if(CUR&&CUR.v===t&&!HIST.length)return;go(t,{},false,true)});
+$('#brandBtn').onclick=()=>{const p=P();if(!p||$('.tz'))return;if(CUR&&CUR.v==='act')return back();go(SES.parent?'hub':'play',{},false,true)};
+// which bottom tab lights up for each view (parent set / kids set)
+const NAV_OF={shop:'shop',learn:'learn',learnsub:'learn',guides:'learn',liked:'learn',stories:'stories',story:'stories',sport:'stories',sports:'stories',play:'play',cat:'play',act:'play',duas:'quran',
+ reader:'reader',quran:'quran',reports:'reports',rep:'reports','p-reports':'reports','p-flags':'reports',settings:'settings',pman:'settings',parent:'settings',feedback:'settings',goals:'goals'};
+function navTab(v){if(!SES.parent)return NAV_OF[v]||v;if(v==='quran'||v==='p-quran')return 'reader';if(v.startsWith('p-'))return 'settings';const t=NAV_OF[v];return ['stories','play','quran'].includes(t)?'learn':t||v}
 function updTop(){
- const p=P();$('#starPill').hidden=!p;$('#whoBtn').hidden=!p;$('#nav').hidden=!p;
- if(p){$('#starN').textContent=p.stars.toLocaleString();$('#whoBtn').textContent=SES.parent?'Parent · Lock':p.role==='parent'?'Parent':p.name;
+ const p=P();$('#starPill').hidden=!p||SES.parent;$('#whoBtn').hidden=!p;$('#nav').hidden=!p;$('#navP').hidden=!SES.parent;$('#navK').hidden=!!SES.parent;
+ if(p){$('#starN').textContent=p.stars.toLocaleString();$('#whoBtn').textContent=SES.parent?'Lock':p.role==='parent'?'Parent':String(p.name).replace(/\s*\(sample\)\s*$/,'');
   $('#whoBtn').setAttribute('aria-label',SES.parent?'Lock Parent Tools':'Switch person ('+p.name+')');
   const gb=$('#nav [data-tab=goals]');gb.hidden=p.role!=='parent'&&!p.goalsOn;
   const qb=$('#nav [data-tab=quran]');qb.hidden=p.role!=='parent'&&!p.quranOK;}
@@ -346,7 +373,7 @@ function render(){
  const p=P();
  $('#backBtn').hidden=v==='who'||(HIST.length===0&&(TOPS.includes(v)||(v==='setup'&&!S)));
  $('#backLbl').textContent=v==='act'?L4({en:'Exit',uz:'Chiqish',ru:'Выход',ar:'خروج'}):L4({en:'Back',uz:'Orqaga',ru:'Назад',ar:'رجوع'});
- $$('#nav button').forEach(b=>{const on=b.dataset.tab===v||(v.startsWith('p-')&&b.dataset.tab==='parent')||((v==='act'||v==='cat')&&b.dataset.tab==='play')||((v==='story'||v==='sport'||v==='sports')&&b.dataset.tab==='stories');b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ const nt=navTab(v);$$('#nav button').forEach(b=>{const on=b.dataset.tab===nt;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  if(TOPS.includes(v))try{history.replaceState(history.state,'','#'+v)}catch(e){}
  document.body.classList.toggle('par',!!SES.parent||!!(p&&p.role==='parent'));document.body.classList.toggle('pre',isPreReader(p));
  updTop();applyTheme();
@@ -378,24 +405,32 @@ VIEWS.who=app=>{
  <div class="hero"><h1>Who’s learning today?</h1><p class="muted">Children tap their name to start. Parent Tools ask for the parent PIN.</p></div>
  <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
  <button class="kid par" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent · PIN</button></div>
- <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 1234). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
+ <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
  <div class="row" style="margin-top:6px"><button class="btn sm" id="fbk">Send feedback</button>${S.demo?'<button class="btn sm pri" id="own">Create my own family</button>':''}</div>`;
  $('#fbk',app).onclick=()=>go('feedback');if($('#own',app))$('#own',app).onclick=()=>go('setup',{fromDemo:1});
- $$('[data-k]',app).forEach(b=>b.onclick=()=>{SES.pid=b.dataset.k;SES.parent=false;go('play',{},false,true)});
- $('[data-parent]',app).onclick=()=>go('pin',{to:'parent'});
+ $$('[data-k]',app).forEach(b=>b.onclick=()=>{const k=byId(b.dataset.k);if(k&&k.kpin){go('kpin',{id:k.id});return}SES.pid=b.dataset.k;SES.parent=false;go('play',{},false,true)});
+ $('[data-parent]',app).onclick=()=>go('pin',{to:'hub'});
 };
-function unlockParent(to){SES.parent=true;const cur=P();if(cur&&cur.role==='child')SES.prevPid=cur.id;const par=S.profiles.find(p=>p.role==='parent');if(par&&(!cur||cur.role!=='parent'))SES.pid=par.id;lastInput=Date.now();go(VIEWS[to]?to:'parent',{},false,true)}
-VIEWS.pin=(app,prm)=>{
- app.innerHTML=`<div class="card" style="max-width:420px;margin:30px auto"><h2>Parent PIN</h2><p class="muted small">Enter your 4–12 digit parent PIN.</p>
- <form id="pf"><input type="password" inputmode="numeric" autocomplete="off" id="pinIn" maxlength="12" aria-label="PIN"><div class="fb bad" id="pmsg" aria-live="polite"></div><button class="btn pri" style="width:100%">Unlock Parent Tools</button></form>
+function unlockParent(to){SES.parent=true;const cur=P();if(cur&&cur.role==='child')SES.prevPid=cur.id;const par=S.profiles.find(p=>p.role==='parent');if(par&&(!cur||cur.role!=='parent'))SES.pid=par.id;lastInput=Date.now();go(VIEWS[to]?to:'hub',{},false,true)}
+VIEWS.pin=(app,prm)=>{if(S&&S.demo&&S.pin!=='111111'){S.pin='111111';save()}const n=pinLen();
+ app.innerHTML=`<div class="card pinc">${demoBanner()}<h2>Parent PIN</h2><p class="muted">Enter your ${n}-digit parent PIN.</p>${pinBoxes(n,'Parent PIN')}<div class="fb bad" id="pmsg" aria-live="polite"></div>
  <div class="row" style="margin-top:10px"><button class="btn" id="pcx" style="flex:1">Cancel</button><button class="btn" id="fgt" style="flex:1">Forgot PIN?</button></div></div>`;
  $('#pcx').onclick=back;$('#fgt').onclick=()=>go('pinreset',{to:prm.to});
- const m=$('#pmsg'),inp=$('#pinIn');let tl=0;
- const tickLock=()=>{const w=pinWait();inp.disabled=!!w;clearTimeout(tl);if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';tl=setTimeout(()=>{if(inp.isConnected)tickLock()},1000)}else if(/^Too many/.test(m.textContent)){m.textContent='';inp.focus()}};
- tickLock();if(!inp.disabled)inp.focus();
- $('#pf').onsubmit=e=>{e.preventDefault();const c=checkPin(inp.value);if(c.ok){unlockParent(prm.to);return}
-  m.textContent=c.msg;inp.value='';inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),400);tickLock()};
+ const m=$('#pmsg');let tl=0;
+ const bx=bindPin(app,v=>{const c=checkPin(v);if(c.ok){if(String(S.pin).length!==6&&!S.demo){SES.pinOK=Date.now();go('pinnew',{to:prm.to},false);return}unlockParent(prm.to);return}m.textContent=c.msg;bx.shake();bx.clear();tickLock()});
+ const tickLock=()=>{const w=pinWait();bx.dis(!!w);clearTimeout(tl);if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';tl=setTimeout(()=>{if(m.isConnected)tickLock()},1000)}else if(/^Too many/.test(m.textContent)){m.textContent='';bx.clear()}};
+ tickLock();
 };
+// older 4-digit (or other length) parent PINs move to 6 digits on the next unlock
+VIEWS.pinnew=(app,prm)=>{if(!SES.pinOK||Date.now()-SES.pinOK>300000)return go('pin',{to:prm.to},false,true);let first='';
+ const draw=msg=>{app.innerHTML=`<div class="card pinc"><h2>${first?'Repeat the new PIN':'Choose a new 6-digit PIN'}</h2><p class="muted">Parent PINs now have 6 digits. ${first?'Enter it once more.':'Pick 6 digits only grown-ups know.'}</p>${pinBoxes(6,'New parent PIN')}<div class="fb bad" aria-live="polite">${msg||''}</div></div>`;
+  bindPin(app,v=>{if(!first){first=v;draw();return}if(v!==first){first='';draw('The PINs didn’t match. Try again.');return}S.pin=v;S.fails=0;S.lockUntil=0;S.lockN=0;SES.pinOK=0;save();toast('New PIN saved');unlockParent(prm.to)})};
+ draw()};
+// a child's own 4-digit PIN (set by a parent in Settings → Manage profile)
+VIEWS.kpin=(app,{id})=>{const k=byId(id);if(!k||!k.kpin)return go('who',{},false,true);SES.kf=SES.kf||{};const f=SES.kf[id]=SES.kf[id]||{n:0,until:0};
+ app.innerHTML=`<div class="card pinc" style="text-align:center">${demoBanner()}<span class="avt lg" style="margin:0 auto 8px">${esc((Array.from(k.name)[0]||'?').toUpperCase())}</span><h2${langAttr()}>${esc(k.name)}</h2><p class="muted"${langAttr()}>${esc(L4({en:'Type your 4-digit PIN.',uz:'4 xonali PIN kodingizni kiriting.',ru:'Введи свой PIN из 4 цифр.',ar:'اكتب رمزك المكوّن من 4 أرقام.'}))}</p>${pinBoxes(4,'PIN')}<div class="fb bad" id="kmsg" aria-live="polite"></div><p class="small muted"${langAttr()}>${esc(L4({en:'Forgot it? Ask a parent.',uz:'Unutdingizmi? Ota-onangizdan soʻrang.',ru:'Забыл? Спроси у родителя.',ar:'نسيته؟ اسأل أحد والديك.'}))}</p></div>`;
+ const m=$('#kmsg');const wait=()=>{const w=Math.ceil((f.until-Date.now())/1000);bx.dis(w>0);if(w>0){m.textContent=L4({en:'Wait',uz:'Kuting',ru:'Подожди',ar:'انتظر'})+' '+w+' s';setTimeout(()=>{if(m.isConnected)wait()},1000)}else if(f.until){f.until=0;m.textContent='';bx.clear()}};
+ const bx=bindPin(app,v=>{if(v===String(k.kpin)){f.n=0;SES.pid=k.id;SES.parent=false;go('play',{},false,true);return}f.n++;bx.shake();bx.clear();m.textContent=L4({en:'That’s not your PIN.',uz:'Bu sizning PIN kodingiz emas.',ru:'Это не твой PIN.',ar:'هذا ليس رمزك.'});if(f.n>=5){f.n=0;f.until=Date.now()+30000;wait()}});wait()};
 // PIN reset: parent's full name + a 3-digit × 2-digit product (wrong answers count toward the PIN lockout), then a 60-second wait.
 VIEWS.pinreset=(app,prm)=>{
  const par=S.profiles.find(p=>p.role==='parent');let a,b,step=1,iv=0;const newQ=()=>{a=rnd(112,989);b=rnd(13,97)};newQ();
@@ -404,7 +439,7 @@ VIEWS.pinreset=(app,prm)=>{
  ${step===1?`<p class="muted small">Grown-ups only. Wrong answers count toward the PIN lockout.</p>
  <form id="rf"><label for="rn">Parent’s full name, exactly as it was set up</label><input type="text" id="rn" autocomplete="off" autocapitalize="words" spellcheck="false"><label for="ra">What is ${a} × ${b}?</label><input type="text" inputmode="numeric" id="ra" autocomplete="off"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Continue</button></form>`
  :step===2?`<p>For safety, please wait <b id="rw">60</b> seconds. A grown-up should stay with the device.</p>`
- :`<p class="muted small">Choose a new PIN of 4 to 12 digits.</p><form id="rf"><label for="n1">New PIN</label><input type="password" inputmode="numeric" id="n1" maxlength="12" autocomplete="new-password"><label for="n2">Repeat new PIN</label><input type="password" inputmode="numeric" id="n2" maxlength="12" autocomplete="new-password"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Save new PIN</button></form>`}
+ :`<p class="muted small">Choose a new 6-digit PIN.</p><form id="rf"><label for="n1">New PIN</label><input type="password" inputmode="numeric" id="n1" maxlength="6" autocomplete="new-password"><label for="n2">Repeat new PIN</label><input type="password" inputmode="numeric" id="n2" maxlength="12" autocomplete="new-password"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Save new PIN</button></form>`}
  <button class="btn" id="rcx" style="width:100%;margin-top:10px">Cancel</button></div>`;
   $('#rcx').onclick=back;
   if(step===2){let n=60;iv=setInterval(()=>{if(!$('#rw')){clearInterval(iv);return}n--;$('#rw').textContent=n;if(n<=0){step=3;draw()}},1000);return}
@@ -413,7 +448,7 @@ VIEWS.pinreset=(app,prm)=>{
    if(step===1){const w=pinWait();if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';return}
     if(par&&norm($('#rn').value)===norm(par.name)&&+$('#ra').value.trim()===a*b){step=2;draw();return}
     pinFail();newQ();draw(pinWait()?'Too many tries. Wait '+fmtWait(pinWait())+'.':'That’s not right. Ask a parent to help.');return}
-   const p1=$('#n1').value,p2=$('#n2').value;if(!/^\d{4,12}$/.test(p1)){m.textContent='Use 4 to 12 digits.';return}if(p1!==p2){m.textContent='The PINs don’t match.';return}
+   const p1=$('#n1').value,p2=$('#n2').value;if(!/^\d{6}$/.test(p1)){m.textContent='Use exactly 6 digits.';return}if(p1!==p2){m.textContent='The PINs don’t match.';return}
    S.pin=p1;S.fails=0;S.lockUntil=0;S.lockN=0;save();toast('PIN reset. Parent Tools unlocked.');unlockParent(prm.to)};
   const f=$('#rn')||$('#n1');f&&f.focus()};
  draw();
@@ -426,7 +461,12 @@ const aD=(id,a=ACT[id])=>a?(a.d4?L4({en:a.desc,...a.d4}):ACT_T4[id]?L4({en:a.des
 const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–4','#F6E3D6'],Action:['Action','Fast games for quick fingers','#E9DCC3'],Math:['Math','Numbers, fractions and equations','#E3E7D6'],Logic:['Puzzles & logic','Think it through','#E6DED3'],Language:['Words & spelling','Letters, words, four languages','#E8E1CC'],Reading:['Reading','Short passages and questions','#E1E6DF'],Science:['Science','Experiments, circuits, nature','#DCE6E0'],History:['History','Islamic history in order','#EADFD0'],Money:['Money','Earn, spend, save, give','#E4E3CF'],Coding:['Coding','Think like a programmer','#DFE2E6'],Geography:['Geography','Maps of the Muslim world','#DDE6DA'],'World languages':['World languages','English, Uzbek, Russian, Arabic','#E5DFE3']};
 const fitsAge=(p,a)=>{const[lo,hi]=a.ages||[3,99];return p.age>=lo&&p.age<=hi};
 // what one profile can see: approved, age-appropriate, plus anything a parent starred for them
-function visibleFor(p){if(p.range){const[lo,hi]=p.range;return Object.entries(ACT).filter(([id,a])=>{const[a1,a2]=a.ages||[3,99];return !a.hidden&&a.subj!=='Quran'&&a1<=hi&&a2>=lo})}return Object.entries(ACT).filter(([id,a])=>!a.hidden&&a.subj!=='Quran'&&(p.role==='parent'||(allowed(p,id)&&fitsAge(p,a))||(p.starred||[]).includes(id)))}
+// sample family: every category, one item in each (tests set localStorage.llcTestFull='1' or window.__llcTest for everything)
+function demoLim(){if(!S||!S.demo)return false;try{if(window.__llcTest||localStorage.getItem('llcTestFull')==='1')return false}catch(e){}return true}
+const firstPer=r=>r.filter(([,a],i)=>r.findIndex(([,b])=>b.subj===a.subj)===i);
+const DEMO_NOTE=()=>`<div class="demon"><span${langAttr()}>${esc(L4({en:'Preview — sign up to unlock everything',uz:'Namuna — hammasini ochish uchun roʻyxatdan oʻting',ru:'Пробная версия — зарегистрируйтесь, чтобы открыть всё',ar:'معاينة — سجّل لفتح كل شيء'}))}</span></div>`;
+function visibleFor(p){const r=visibleFor0(p);return demoLim()?firstPer(r):r}
+function visibleFor0(p){if(p.range){const[lo,hi]=p.range;return Object.entries(ACT).filter(([id,a])=>{const[a1,a2]=a.ages||[3,99];return !a.hidden&&a.subj!=='Quran'&&a1<=hi&&a2>=lo})}return Object.entries(ACT).filter(([id,a])=>!a.hidden&&a.subj!=='Quran'&&(p.role==='parent'||(allowed(p,id)&&fitsAge(p,a))||(p.starred||[]).includes(id)))}
 function viewer(){const p=P();const ui=SES.ui.play=SES.ui.play||{};if(p.role==='parent'){const ks=S.profiles.filter(x=>x.role==='child');if(ui.as===undefined&&ks.length)ui.as='kids';if(ui.as==='kids'&&ks.length){const ag=ks.map(k=>k.age);return{...p,range:[Math.min(...ag)-1,Math.max(...ag)+1],starred:p.starred}}if(ui.as){const k=byId(ui.as);if(k)return k}}return p}
 const STAR_O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 const STAR_F='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
@@ -457,7 +497,7 @@ VIEWS.play=app=>{
  const hi=L4({en:'Salaam, '+p.name+'!',uz:'Salom, '+p.name+'!',ru:'Салам, '+p.name+'!',ar:'السلام عليكم يا '+p.name+'!'}),pickT=L4({en:'Pick a category to start.',uz:'Boshlash uchun boʻlimni tanlang.',ru:'Выбери раздел.',ar:'اختر قسمًا للبدء.'});
  app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>
  ${p.role==='parent'?`<div class="row" style="margin:4px 0 6px"><span class="small muted">Showing what this person sees:</span></div><div class="seg" style="margin-bottom:6px">${kids().length?`<button data-as="kids" class="${ui.as==='kids'?'on':''}">My children’s ages</button>`:''}<button data-as="" class="${!ui.as?'on':''}">Everything</button>${kids().map(k=>`<button data-as="${k.id}" class="${ui.as===k.id?'on':''}">${esc(k.name)} (${k.age})</button>`).join('')}</div>${SES.parent?'<p class="small muted">Tap ☆ on any activity to add it for a child or yourself.</p>':''}`:`<p class="muted" style="margin:-4px 0 10px"${langAttr()}>${esc(pickT)}</p>`}
- ${mission}
+ ${demoLim()?DEMO_NOTE():''}${mission}
  ${why?`<div class="card note-block" style="margin:10px 0"${langAttr()}>${esc(why)}</div>`:''}
  ${cont.length?`<div class="sec"><h2${langAttr()}>${esc(L4({en:'Continue',uz:'Davom etish',ru:'Продолжить',ar:'تابع'}))}</h2></div><div class="cont">${cont.map(id=>{const a=ACT[id];return `<button class="contb" data-id="${id}" ${why?'disabled':''}><span class="mot">${actIcon(id,a)}</span><span><b${langAttr()}>${esc(aT(id,a))}</b>${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(p)?`<small>Level ${progR(p,id).lvl}</small>`:''}</span></button>`}).join('')}</div>`:''}
  ${starred.length?`<div class="sec"><h2>${p.role==='parent'&&(!ui.as||ui.as==='kids')?'My starred':'⭐ Picked for '+(v.role==='parent'?'me':esc(v.name))}</h2></div><div class="grid" id="stl">${starred.map(id=>card(id,ACT[id])).join('')}</div>`:''}
@@ -474,7 +514,7 @@ VIEWS.cat=(app,{s})=>{
  const p=P();if(!p)return go('who',{},false,true);const v=viewer();const ui=SES.ui.play||{};
  const items=visibleFor(v).filter(([,a])=>a.subj===s);
  const groups=[[L4({en:'Games',uz:'Oʻyinlar',ru:'Игры',ar:'ألعاب'}),items.filter(([,a])=>a.kind!=='lesson'&&a.kind!=='quiz')],[L4({en:'Practice',uz:'Mashq',ru:'Тренировка',ar:'تدريب'}),items.filter(([,a])=>a.kind==='lesson')],[L4({en:'Quizzes',uz:'Testlar',ru:'Тесты',ar:'اختبارات'}),items.filter(([,a])=>a.kind==='quiz')]].filter(([,x])=>x.length);
- app.innerHTML=`<h1>${CAT_INFO[s]?CAT_INFO[s][0]:esc(s)}</h1><p class="muted">${CAT_INFO[s]?CAT_INFO[s][1]:''}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>
+ app.innerHTML=`<h1>${CAT_INFO[s]?CAT_INFO[s][0]:esc(s)}</h1><p class="muted">${CAT_INFO[s]?CAT_INFO[s][1]:''}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>${demoLim()?DEMO_NOTE():''}
  ${items.length>=10&&groups.length>1?`<nav class="cjump" aria-label="Jump to">${groups.map(([t,x],i)=>`<a href="#cg${i}" data-cj="cg${i}"${langAttr()}>${esc(t)} (${x.length})</a>`).join('')}</nav>`:''}
  ${groups.map(([t,x],i)=>`${groups.length>1?`<div class="sec" id="cg${i}"><h2${langAttr()}>${esc(t)}</h2></div>`:''}<div class="grid${items.length>=10?' many':''}">${x.map(([id,a])=>card(id,a)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
  bindCards(app,()=>VIEWS.cat(app,{s}));
@@ -488,6 +528,7 @@ function openAct(id,extra={}){const p=P();if(!p||!ACT[id])return;const why=block
 const RUNS={};// preserved quiz state per profile+activity
 VIEWS.act=(app,{id})=>{
  const p=P(),a=ACT[id];if(!a||!p)return go('play',{},false,true);
+ if(demoLim()&&!a.hidden&&a.subj!=='Quran'&&!visibleFor(viewer()).some(([x])=>x===id)){app.innerHTML=DEMO_NOTE()+`<p style="text-align:center"><button class="btn pri" id="dsu">Create my own family</button></p>`;$('#dsu').onclick=()=>go('setup',{fromDemo:1});return}
  const blk=blockReason(p,a.subj==='Quran'?'quran':'play');if(blk){go('play',{},false,true);timesUp(blk,{resume:{v:'act',params:{id}}});return}
  ACTIVE={kind:a.subj==='Quran'?'quran':'play'};noteRecent(p,id);
  document.body.classList.add('inact','gaming');

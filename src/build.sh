@@ -3,4 +3,4 @@ GAMES="garage trails memory spelling balance bakery rocket market camel sudoku h
 EXTRA=$(cat g/EXTRA 2>/dev/null)
 G=""; for n in $GAMES $EXTRA; do G="$G g/$n.js"; done
 CONTENT=$(ls content/*.js 2>/dev/null)
-{ cat head.html; echo '<script>{'; cat aud.js data.js $CONTENT stories.js prophets.js geo.js core.js games.js action.js $G umar.js learn.js tiny.js reader.js lessons.js views.js pviews.js fq.js salah.js; echo '}</script></body></html>'; } > index.html
+{ cat head.html; echo '<script>{'; cat aud.js data.js $CONTENT stories.js prophets.js geo.js core.js games.js action.js $G umar.js learn.js tiny.js reader.js lessons.js views.js pviews.js fq.js salah.js afia.js; echo '}</script></body></html>'; } > index.html

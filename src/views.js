@@ -49,6 +49,7 @@ VIEWS.quran=function(app){
  const p=P();if(!p)return go('who',{},false,true);
  if(p.role==='parent'&&SES.parent)return familyQuran(app,arguments[1]||{});
  if(p.role!=='parent'&&!p.quranOK){app.innerHTML=`<div class="empty">${V4('Quran practice isn’t turned on for this profile yet. Ask a parent.','Bu profil uchun Qurʼon mashqi hali yoqilmagan. Ota-onangizdan soʻrang.','Занятия Кораном для этого профиля ещё не включены. Спроси у родителя.','تدريب القرآن غير مفعّل لهذا الملف بعد. اسأل أحد والديك.')}</div>`;return}
+ if(p.role==='child')qDefaults(p);
  const little=isLittle(p),rdOK=p.role==='parent'||(little?p.readerOK===true:p.readerOK!==false);
  const ui=SES.ui.quran=SES.ui.quran||{tab:'mem',q:''};const today=dayKey(p);
  if(ui.tab==='all'||(little&&ui.tab==='qs'))ui.tab='mem';
@@ -100,7 +101,8 @@ const isProphet=s=>PROPHETS.includes(s);
 const kidHidden=(p,id)=>p.role==='child'&&!SES.parent&&(p.storyOff||[]).includes(id);
 const storyReadLv=(p,id)=>((p.storyRead||{})[id])||[];
 // visible stories of one set, in reading order (eras in order, then any new eras, then stories without an era)
-function storyOrder(p,set){const vis=x=>x.filter(s=>!kidHidden(p,s.id));if(set==='prophets')return vis(PROPHETS);const xs=vis(STORIES);const eras=[...ERAS,...new Set(xs.map(s=>s.era).filter(e=>e&&!ERAS.includes(e)))];return [...eras.flatMap(e=>xs.filter(s=>s.era===e)),...xs.filter(s=>!s.era)]}
+function storyOrder(p,set){const o=storyOrder0(p,set);return typeof demoLim==='function'&&demoLim()?o.slice(0,1):o}
+function storyOrder0(p,set){const vis=x=>x.filter(s=>!kidHidden(p,s.id));if(set==='prophets')return vis(PROPHETS);const xs=vis(STORIES);const eras=[...ERAS,...new Set(xs.map(s=>s.era).filter(e=>e&&!ERAS.includes(e)))];return [...eras.flatMap(e=>xs.filter(s=>s.era===e)),...xs.filter(s=>!s.era)]}
 // placeholder (open book) when a story has no cover art yet (cover===null)
 const covImg=(s,c)=>s.cover===null?`<span class="${c} cph" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M24 13c-5-4-12-4-18-2v26c6-2 13-2 18 2 5-4 12-4 18-2V11c-6-2-13-2-18 2zM24 13v26"/></svg></span>`:`<img class="${c}" src="art/cv-${s.id}.webp" loading="lazy" alt="">`;
 const metaLine=s=>[s.era&&s.era!=='Prophets'?eraName(s.era):'',s.place].filter(Boolean).map(esc).join(' · ');
@@ -112,8 +114,8 @@ VIEWS.stories=app=>{
  const segH=`<div class="seg" style="margin-bottom:12px"><button data-set="muslims" class="${ui.set==='muslims'?'on':''}"><span class="lgl">${V4('Great Muslims','Buyuk musulmonlar','Великие мусульмане','عظماء المسلمين')}</span><span class="shl">${V4('Muslims','Musulmonlar','Мусульмане','المسلمون')}</span></button><button data-set="prophets" class="${ui.set==='prophets'?'on':''}">${V4('Prophets','Paygʻambarlar','Пророки','الأنبياء')}</button>${little?'':`<button data-set="sports" class="${ui.set==='sports'?'on':''}"><span class="lgl">${V4('Sports & Health','Sport va salomatlik','Спорт и здоровье','الرياضة والصحة')}</span><span class="shl">${V4('Sports','Sport','Спорт','الرياضة')}</span></button>`}</div>`;
  const bindSeg=()=>$$('[data-set]',app).forEach(b=>b.onclick=()=>{ui.set=b.dataset.set;ui.q='';VIEWS.stories(app)});
  if(ui.set==='sports'){app.innerHTML=segH+'<div id="spv"></div>';bindSeg();VIEWS.sports($('#spv'));return}
- const pro=ui.set==='prophets',all=storyOrder(p,ui.set),nRead=all.filter(s=>storyReadLv(p,s.id).length).length;
- app.innerHTML=`${segH}<h1>${pro?V4('Stories of the Prophets','Paygʻambarlar qissalari','Истории пророков','قصص الأنبياء'):V4('Stories of great Muslims','Buyuk musulmonlar hikoyalari','Истории великих мусульман','قصص عظماء المسلمين')}</h1>
+ const pro=ui.set==='prophets',all=storyOrder(p,ui.set),dnote=demoLim()?DEMO_NOTE():'',nRead=all.filter(s=>storyReadLv(p,s.id).length).length;
+ app.innerHTML=`${segH}${dnote}<h1>${pro?V4('Stories of the Prophets','Paygʻambarlar qissalari','Истории пророков','قصص الأنبياء'):V4('Stories of great Muslims','Buyuk musulmonlar hikoyalari','Истории великих мусульман','قصص عظماء المسلمين')}</h1>
  <p class="muted" style="max-width:640px">${saw(esc(pro?V4('All 25 prophets named in the Quran, from Adam to Muhammad ﷺ.','Qurʼonda nomi zikr qilingan 25 paygʻambar — Odamdan Muhammad ﷺ gacha.','Все 25 пророков, названных в Коране, — от Адама до Мухаммада ﷺ.','الأنبياء الخمسة والعشرون المذكورون في القرآن، من آدم إلى محمد ﷺ.'):V4('From the Prophet ﷺ to our own times.','Paygʻambar ﷺ davridan bugungacha.','От времени Пророка ﷺ до наших дней.','من عهد النبي ﷺ إلى زمننا.')))} ${par?V4('Parents can open every reading level to read together.','Ota-onalar birga oʻqish uchun har bir darajani ocha oladi.','Родители могут открыть любой уровень, чтобы читать вместе.','يمكن للوالدين فتح كل المستويات للقراءة معًا.'):`${V4('Level:','Daraja:','Уровень:','المستوى:')} ${LT(SLV[lv].n4,curLang())} (${LT(SLV[lv].a4,curLang())}).`}</p>
  ${little?`<div class="note" style="margin-bottom:12px">${V4('Read together with a grown-up.','Kattalar bilan birga oʻqing.','Читайте вместе со взрослым.','اقرأ مع شخص كبير.')}</div>`:''}
  <p class="small" style="margin:0 0 8px"><span class="tag lv">${nRead} / ${all.length} ${V4('read','oʻqildi','прочитано','مقروءة')}</span></p>
@@ -137,6 +139,7 @@ VIEWS.story=(app,{id})=>{
  const set=isProphet(s)?'prophets':'muslims';
  const toList=()=>{(SES.ui.stories=SES.ui.stories||{q:''}).set=set;const t=HIST[HIST.length-1];if(t&&t.v==='stories')back();else go('stories',{},false,true)};
  if(kidHidden(p,id)){app.innerHTML=`<div class="empty">${V4('This story isn’t turned on for you yet. Ask a parent.','Bu hikoya siz uchun hali yoqilmagan. Ota-onangizdan soʻrang.','Этот рассказ для тебя пока не включён. Спроси у родителя.','هذه القصة غير مفعّلة لك بعد. اسأل أحد والديك.')}</div><p style="text-align:center"><button class="btn" id="tl">${V4('Back to stories','Hikoyalarga qaytish','К рассказам','العودة إلى القصص')}</button></p>`;$('#tl').onclick=toList;return}
+ if(demoLim()&&!storyOrder(p,set).some(x=>x.id===id)){app.innerHTML=DEMO_NOTE()+`<p style="text-align:center"><button class="btn" id="tl">${V4('Back to stories','Hikoyalarga qaytish','К рассказам','العودة إلى القصص')}</button></p>`;$('#tl').onclick=toList;return}
  const lvs=levelsFor(p);const ui=SES.ui.story=SES.ui.story||{};ui.fs=ui.fs||p.storyFs||19;let lv=ui.lv&&lvs.includes(ui.lv)?ui.lv:lvs[lvs.length-1];
  const order=storyOrder(p,set),ix=order.findIndex(x=>x.id===id),prev=ix>0?order[ix-1]:null,next=ix>=0&&ix<order.length-1?order[ix+1]:null;
  const draw=()=>{const txt=s[lv]||'',tk=talkOf(s,lv),rf=refOf(s),meta=metaLine(s),got=storyReadLv(p,s.id).includes(lv),t0=Date.now();let seen=false;
@@ -146,13 +149,14 @@ VIEWS.story=(app,{id})=>{
   <div class="row" style="margin:10px 0 14px"><span class="tag lv">${words(txt)} ${V4('words','soʻz','слов','كلمة')} · ${readTime(txt,lv)}</span><span class="tag">${LT(SLV[lv].a4,curLang())}</span><button class="btn sm" id="fm" aria-label="smaller text">A−</button><button class="btn sm" id="fp" aria-label="larger text">A+</button></div>
   <div class="story card" style="--fs:${ui.fs}px">${txt.split('\n\n').map(x=>`<p>${saw(esc(x))}</p>`).join('')}</div><div id="endm" style="height:1px"></div>
   ${tk?`<div class="note" style="margin-top:16px"><b>${V4('Talk about it:','Gaplashib koʻring:','Обсудите:','تحدّثوا عنها:')}</b> ${saw(esc(tk))}</div>`:''}
-  <div class="sbar"><button class="btn pri" id="fin" ${got?'':'aria-disabled="true"'}>${got?'✓ '+V4('Read — well done!','Oʻqildi — barakalla!','Прочитано — молодец!','قُرئت — أحسنت!'):V4('I finished reading','Oʻqib tugatdim','Я дочитал(а)','أنهيت القراءة')}</button>${ACT.storycheck?`<button class="btn" id="chk">${V4('Check yourself','Oʻzingizni tekshiring','Проверь себя','اختبر نفسك')}</button>`:''}</div>
+  <div class="sbar"><button class="btn pri" id="fin" ${got?'':'aria-disabled="true"'}>${got?'✓ '+V4('Read — well done!','Oʻqildi — barakalla!','Прочитано — молодец!','قُرئت — أحسنت!'):V4('I finished reading','Oʻqib tugatdim','Я дочитал(а)','أنهيت القراءة')}</button>${p.role==='child'&&!SES.parent?`<button class="likeb" id="lk" aria-pressed="${(p.liked||[]).includes(s.id)}"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16 26s-10-6.2-10-13a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 26 13c0 6.8-10 13-10 13z"/></svg>${V4('I like it','Menga yoqdi','Мне нравится','أعجبتني')}</button>`:''}${ACT.storycheck?`<button class="btn" id="chk">${V4('Check yourself','Oʻzingizni tekshiring','Проверь себя','اختبر نفسك')}</button>`:''}</div>
   <p class="small muted" id="finh" style="margin:6px 0 0">${got?'':V4('Read all the way to the end first.','Avval oxirigacha oʻqing.','Сначала дочитай до конца.','اقرأ حتى النهاية أولًا.')}</p>
   <div class="sbar">${prev?`<button class="btn" id="pv">← ${V4('Previous','Oldingi','Назад','السابقة')}</button>`:''}<button class="btn" id="tl">${V4('Back to stories','Hikoyalarga qaytish','К рассказам','العودة إلى القصص')}</button><span class="grow"></span>${next?`<button class="btn ${got?'pri':''}" id="nx">${V4('Next story','Keyingi hikoya','Следующий рассказ','القصة التالية')} →</button>`:''}</div></article>`;
   $$('[data-l]',app).forEach(b=>b.onclick=()=>{lv=ui.lv=b.dataset.l;draw()});
   const fs=d=>{ui.fs=Math.max(15,Math.min(28,ui.fs+d));p.storyFs=ui.fs;save();$('.story',app).style.setProperty('--fs',ui.fs+'px')};
   $('#fm').onclick=()=>fs(-2);$('#fp').onclick=()=>fs(2);
   $('#tl').onclick=toList;if(prev)$('#pv').onclick=()=>go('story',{id:prev.id},false);if(next)$('#nx').onclick=()=>go('story',{id:next.id},false);
+  if($('#lk'))$('#lk').onclick=()=>{p.liked=p.liked||[];const on=!p.liked.includes(s.id);p.liked=on?[...p.liked,s.id]:p.liked.filter(x=>x!==s.id);save();$('#lk').setAttribute('aria-pressed',on)};
   if($('#chk'))$('#chk').onclick=()=>openAct('storycheck',{story:s.id,lv});
   const fin=$('#fin'),endm=$('#endm');
   const mark=()=>{if(seen)return;seen=true;if(!got){fin.removeAttribute('aria-disabled');$('#finh').textContent=''}};
@@ -221,7 +225,7 @@ const SETUP_T={
  name:{en:'Your name',uz:'Ismingiz',ru:'Ваше имя',ar:'اسمك'},
  pin:{en:'Parent PIN (4–12 digits)',uz:'Ota-ona PIN (4–12 raqam)',ru:'PIN родителя (4–12 цифр)',ar:'رمز PIN للوالدين (4–12 رقمًا)'},
  pin2:{en:'Repeat PIN',uz:'PIN ni takrorlang',ru:'Повторите PIN',ar:'أعد كتابة الرمز'},
- pinh:{en:'The PIN keeps Parent Tools away from the children.',uz:'PIN ota-ona sozlamalarini bolalardan himoya qiladi.',ru:'PIN закрывает родительские настройки от детей.',ar:'يحمي الرمز أدوات الوالدين من الأطفال.'},
+ pinh:{en:'Choose 6 digits. The PIN keeps Parent Tools away from the children.',uz:'6 ta raqam tanlang. PIN ota-ona sozlamalarini bolalardan himoya qiladi.',ru:'Выберите 6 цифр. PIN закрывает родительские настройки от детей.',ar:'اختر 6 أرقام. يحمي الرمز أدوات الوالدين من الأطفال.'},
  kids:{en:'Children',uz:'Farzandlar',ru:'Дети',ar:'الأطفال'},
  kn:{en:'Child’s name',uz:'Farzand ismi',ru:'Имя ребёнка',ar:'اسم الطفل'},
  age:{en:'Age',uz:'Yoshi',ru:'Возраст',ar:'العمر'},
@@ -242,7 +246,7 @@ const SETUP_T={
  rsbad:{en:'That doesn’t look like a backup from this app.',uz:'Bu ushbu ilovaning zaxira nusxasiga oʻxshamaydi.',ru:'Это не похоже на резервную копию этого приложения.',ar:'لا يبدو هذا نسخة احتياطية من هذا التطبيق.'},
  priv:{en:'Your family is saved on this device. When you use the app inside Claude while signed in, it is also saved in your private Claude storage, so it syncs to your other devices. We don’t ask for email addresses.',uz:'Oilangiz shu qurilmada saqlanadi. Ilovani Claude ichida tizimga kirgan holda ishlatsangiz, u shaxsiy Claude xotirangizda ham saqlanadi va boshqa qurilmalaringiz bilan sinxronlanadi. Email soʻramaymiz.',ru:'Семья сохраняется на этом устройстве. Если вы пользуетесь приложением внутри Claude и вошли в аккаунт, данные также сохраняются в вашем личном хранилище Claude и синхронизируются с другими устройствами. Email мы не спрашиваем.',ar:'تُحفظ عائلتك على هذا الجهاز. وعند استخدام التطبيق داخل Claude مع تسجيل الدخول، تُحفظ أيضًا في مساحة Claude الخاصة بك وتتزامن مع أجهزتك الأخرى. لا نطلب بريدًا إلكترونيًا.'},
  e1:{en:'Please enter your name.',uz:'Ismingizni kiriting.',ru:'Введите ваше имя.',ar:'أدخل اسمك من فضلك.'},
- e2:{en:'The PIN must be 4 to 12 digits.',uz:'PIN 4–12 raqamdan iborat boʻlishi kerak.',ru:'PIN должен быть из 4–12 цифр.',ar:'يجب أن يكون الرمز من 4 إلى 12 رقمًا.'},
+ e2:{en:'The PIN must be exactly 6 digits.',uz:'PIN aynan 6 raqamdan iborat boʻlishi kerak.',ru:'PIN должен состоять ровно из 6 цифр.',ar:'يجب أن يتكون الرمز من 6 أرقام بالضبط.'},
  e3:{en:'The two PINs don’t match.',uz:'Ikkala PIN mos emas.',ru:'PIN-коды не совпадают.',ar:'الرمزان غير متطابقين.'},
  e4:{en:'Add at least one child.',uz:'Kamida bitta farzand qoʻshing.',ru:'Добавьте хотя бы одного ребёнка.',ar:'أضف طفلًا واحدًا على الأقل.'},
  e5:{en:'Each child needs a whole-number age between 2 and 18.',uz:'Har bir farzand yoshi 2 dan 18 gacha butun son boʻlishi kerak.',ru:'Возраст каждого ребёнка — целое число от 2 до 18.',ar:'يحتاج كل طفل إلى عمر بعدد صحيح بين 2 و18.'},
@@ -259,7 +263,7 @@ VIEWS.setup=(app,prm)=>{
  app.innerHTML=`<div style="max-width:620px;margin:0 auto" ${ar?'dir="rtl" lang="ar"':`lang="${su.lang}"`}><h1>${T('hi')}</h1><p class="muted">${T('intro')}</p>
  <form class="card" id="sf"><h3 style="margin-top:0">${T('lang')}</h3><div class="seg lgseg" role="group">${Object.entries(LANGS).map(([c,n])=>`<button type="button" data-lg="${c}" class="${c===su.lang?'on':''}" lang="${c}">${n}</button>`).join('')}</div><p class="small muted">${T('langh')}</p>
  <h3 style="margin-top:18px">${T('parent')}</h3><div class="two"><div><label for="pn">${T('name')}</label><input type="text" id="pn" maxlength="30" required autocomplete="off" value="${esc(su.pn)}"></div><input type="hidden" id="pa" value="35">
- <div><label for="p1">${T('pin')}</label><input type="password" inputmode="numeric" id="p1" maxlength="12" required value="${esc(su.p1)}"></div><div><label for="p2">${T('pin2')}</label><input type="password" inputmode="numeric" id="p2" maxlength="12" required value="${esc(su.p2)}"></div></div>
+ <div><label for="p1">${T('pin')}</label><input type="password" inputmode="numeric" id="p1" maxlength="6" pattern="[0-9]{6}" required value="${esc(su.p1)}"></div><div><label for="p2">${T('pin2')}</label><input type="password" inputmode="numeric" id="p2" maxlength="6" pattern="[0-9]{6}" required value="${esc(su.p2)}"></div></div>
  <p class="small muted">${T('pinh')}</p>
  <h3 style="margin-top:18px">${T('kids')}</h3><div id="kl">${kidsF.map((k,i)=>`<div class="two" style="align-items:end;margin-bottom:6px"><div><label for="kn${i}">${T('kn')}</label><input type="text" id="kn${i}" data-kn="${i}" value="${esc(k.name)}" maxlength="30"></div><div style="display:flex;gap:8px;align-items:end"><div style="flex:1"><label for="ka${i}">${T('age')}</label><input type="number" id="ka${i}" data-ka="${i}" min="2" max="18" step="1" inputmode="numeric" value="${esc(k.age)}"></div>${kidsF.length>1?`<button type="button" class="btn sm" data-rk="${i}" aria-label="${T('rm')}">✕</button>`:''}</div></div>`).join('')}</div>
  ${kidsF.length<8?`<button type="button" class="btn sm" id="ak">${T('add')}</button>`:''}
@@ -282,7 +286,7 @@ VIEWS.setup=(app,prm)=>{
  const restore=txt=>{const m=$('#rm');try{txt=(txt||'').trim();let data;if(txt.startsWith('LLC1:'))data=JSON.parse(decodeURIComponent(escape(atob(txt.slice(5)))));else data=JSON.parse(txt);if(!data||!data.profiles||!data.pin)throw 0;S=data;save();m.className='fb ok';m.textContent=T('rsok');SES.ui={};SES.pid=null;SES.parent=false;setTimeout(()=>go('who',{},false,true),700)}catch(e){m.className='fb bad';m.textContent=T('rsbad')}};
  $('#rs1').onclick=()=>restore($('#rc').value);$('#rf').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>restore(rd.result);rd.readAsText(f)};
  $('#sf').onsubmit=e=>{e.preventDefault();keep();const m=$('#sm');const pn=su.pn.trim(),a=su.p1,b=su.p2;
-  if(!pn){m.textContent=T('e1');return}if(!/^\d{4,12}$/.test(a)){m.textContent=T('e2');return}if(a!==b){m.textContent=T('e3');return}
+  if(!pn){m.textContent=T('e1');return}if(!/^\d{6}$/.test(a)){m.textContent=T('e2');return}if(a!==b){m.textContent=T('e3');return}
   if(kidsF.some(k=>!k.name.trim()&&String(k.age).trim())){m.textContent=T('e6');return}
   const ks=kidsF.filter(k=>k.name.trim());if(!ks.length){m.textContent=T('e4');return}if(ks.some(k=>!(Number.isInteger(+k.age)&&+k.age>=2&&+k.age<=18))){m.textContent=T('e5');return}
   try{localStorage.removeItem(KEY)}catch(e){}
