@@ -2,27 +2,30 @@
 const LANGS={en:'English',uz:'Oʻzbekcha',ru:'Русский',ar:'العربية'};
 const VOICE={en:'en',uz:'uz',ru:'ru',ar:'ar'};
 // Picture vocabulary in four languages. Uzbek letter combinations (sh, ch, oʻ, gʻ, ng) are single tiles.
+// Fields: p = picture (emoji key; drawn with pic()), img = sticker name in ART or null (null → no closed-eye sticker yet: don't use in picture modes),
+// ar = plain Arabic (audio clip id + spelling tiles), arv = vowelled Arabic for display, th = theme, age = youngest suggested age.
+// The first 20 entries keep their order (UWORDS, audio). More words are added in content/vocab.js.
 const VOCAB=[
- {p:'🍎',en:'apple',uz:'olma',ru:'яблоко',ar:'تفاحة'},
- {p:'🐱',en:'cat',uz:'mushuk',ru:'кот',ar:'قطة'},
- {p:'🐶',en:'dog',uz:'it',ru:'собака',ar:'كلب'},
- {p:'🏠',en:'house',uz:'uy',ru:'дом',ar:'بيت'},
- {p:'☀️',en:'sun',uz:'quyosh',ru:'солнце',ar:'شمس'},
- {p:'📖',en:'book',uz:'kitob',ru:'книга',ar:'كتاب'},
- {p:'🐟',en:'fish',uz:'baliq',ru:'рыба',ar:'سمكة'},
- {p:'🐦',en:'bird',uz:'qush',ru:'птица',ar:'طائر'},
- {p:'🍵',en:'tea',uz:'choy',ru:'чай',ar:'شاي'},
- {p:'🍞',en:'bread',uz:'non',ru:'хлеб',ar:'خبز'},
- {p:'💧',en:'water',uz:'suv',ru:'вода',ar:'ماء'},
- {p:'🦆',en:'duck',uz:'oʻrdak',ru:'утка',ar:'بطة'},
- {p:'🌳',en:'tree',uz:'daraxt',ru:'дерево',ar:'شجرة'},
- {p:'🐴',en:'horse',uz:'ot',ru:'лошадь',ar:'حصان'},
- {p:'🌸',en:'flower',uz:'gul',ru:'цветок',ar:'زهرة'},
- {p:'🐫',en:'camel',uz:'tuya',ru:'верблюд',ar:'جمل'},
- {p:'⭐',en:'star',uz:'yulduz',ru:'звезда',ar:'نجمة'},
- {p:'🍇',en:'grapes',uz:'uzum',ru:'виноград',ar:'عنب'},
- {p:'🚗',en:'car',uz:'mashina',ru:'машина',ar:'سيارة'},
- {p:'✏️',en:'pencil',uz:'qalam',ru:'карандаш',ar:'قلم'}
+ {p:'🍎',en:'apple',uz:'olma',ru:'яблоко',ar:'تفاحة',arv:'تُفَّاحَة',img:'apple',th:'food',age:3},
+ {p:'🐱',en:'cat',uz:'mushuk',ru:'кошка',ar:'قطة',arv:'قِطَّة',img:'cat',th:'animals',age:3},
+ {p:'🐶',en:'dog',uz:'it',ru:'собака',ar:'كلب',arv:'كَلْب',img:'dog',th:'animals',age:3},
+ {p:'🏠',en:'house',uz:'uy',ru:'дом',ar:'بيت',arv:'بَيْت',img:'house',th:'home',age:3},
+ {p:'☀️',en:'sun',uz:'quyosh',ru:'солнце',ar:'شمس',arv:'شَمْس',img:'sun',th:'nature',age:3},
+ {p:'📖',en:'book',uz:'kitob',ru:'книга',ar:'كتاب',arv:'كِتَاب',img:'book',th:'school',age:3},
+ {p:'🐟',en:'fish',uz:'baliq',ru:'рыба',ar:'سمكة',arv:'سَمَكَة',img:'fish',th:'animals',age:3},
+ {p:'🐦',en:'bird',uz:'qush',ru:'птица',ar:'طائر',arv:'طَائِر',img:'bird',th:'animals',age:3},
+ {p:'🍵',en:'tea',uz:'choy',ru:'чай',ar:'شاي',arv:'شَاي',img:'tea',th:'food',age:3},
+ {p:'🍞',en:'bread',uz:'non',ru:'хлеб',ar:'خبز',arv:'خُبْز',img:'non',th:'food',age:3},
+ {p:'💧',en:'water',uz:'suv',ru:'вода',ar:'ماء',arv:'مَاء',img:'drop',th:'nature',age:3},
+ {p:'🦆',en:'duck',uz:'oʻrdak',ru:'утка',ar:'بطة',arv:'بَطَّة',img:'duck',th:'animals',age:3},
+ {p:'🌳',en:'tree',uz:'daraxt',ru:'дерево',ar:'شجرة',arv:'شَجَرَة',img:'tree',th:'nature',age:3},
+ {p:'🐴',en:'horse',uz:'ot',ru:'лошадь',ar:'حصان',arv:'حِصَان',img:'horse',th:'animals',age:3},
+ {p:'🌸',en:'flower',uz:'gul',ru:'цветок',ar:'زهرة',arv:'زَهْرَة',img:'flower',th:'nature',age:3},
+ {p:'🐫',en:'camel',uz:'tuya',ru:'верблюд',ar:'جمل',arv:'جَمَل',img:'camel',th:'animals',age:3},
+ {p:'⭐',en:'star',uz:'yulduz',ru:'звезда',ar:'نجمة',arv:'نَجْمَة',img:'star',th:'nature',age:3},
+ {p:'🍇',en:'grapes',uz:'uzum',ru:'виноград',ar:'عنب',arv:'عِنَب',img:'grapes',th:'food',age:3},
+ {p:'🚗',en:'car',uz:'mashina',ru:'машина',ar:'سيارة',arv:'سَيَّارَة',img:null,th:'travel',age:3},
+ {p:'✏️',en:'pencil',uz:'qalam',ru:'карандаш',ar:'قلم رصاص',arv:'قَلَم رَصَاص',img:'pencil',th:'school',age:4}
 ];
 const UZ_DIGRAPHS=['sh','ch','oʻ','gʻ','ng'];
 // Older spelling: definitions
@@ -51,18 +54,18 @@ const DEFS=[
 // Quiz banks. Each: q, a (array, first is correct), ex (explanation)
 const SCIENCE={
 0:[{q:'What do plants need to grow?',a:['Water and sunlight','Sand and toys','Only darkness','Ice cream'],ex:'Plants use sunlight and water (and air) to make their food.'},
- {q:'Which one is a living thing?',a:['A bird','A rock','A chair','A spoon'],ex:'Living things grow, need food, and have babies. A bird does all of these.'},
+ {q:'Which one is a living thing?',a:['A bird','A rock','A chair','A spoon'],ex:'Living things grow, need food, and make young (reproduce). A bird does all of these.'},
  {q:'Which season is usually the coldest?',a:['Winter','Summer','Spring','Autumn'],ex:'Winter has the shortest days and the coldest weather.'},
  {q:'What do we use to smell?',a:['Our nose','Our ears','Our elbows','Our knees'],ex:'Our nose helps us notice smells.'},
  {q:'Where does a fish live?',a:['In water','In a tree','In the sand','In the sky'],ex:'Fish breathe through gills and live in water.'},
- {q:'What does a caterpillar turn into?',a:['A butterfly','A spider','A frog','A bee'],ex:'A caterpillar makes a chrysalis and changes into a butterfly.'}],
+ {q:'What does a caterpillar turn into?',a:['A butterfly','A spider','A frog','A bee'],ex:'A caterpillar makes a chrysalis and changes into a butterfly (some caterpillars become moths).'}],
 1:[{q:'What part of a plant takes in water from the soil?',a:['The roots','The petals','The fruit','The seeds'],ex:'Roots soak up water and minerals from the soil.'},
  {q:'Which state of matter has a fixed shape?',a:['Solid','Liquid','Gas','Steam'],ex:'Solids keep their shape. Liquids and gases take the shape of their container.'},
  {q:'What force pulls things toward the Earth?',a:['Gravity','Magnetism','Friction','Wind'],ex:'Gravity pulls objects toward the centre of the Earth.'},
  {q:'Which planet do we live on?',a:['Earth','Mars','Venus','Jupiter'],ex:'Earth is the third planet from the Sun.'},
  {q:'What happens to water when it freezes?',a:['It turns into ice','It turns into steam','It disappears','It turns into salt'],ex:'At 0 °C (32 °F) water freezes into solid ice.'},
  {q:'A food chain starts with energy from…',a:['The Sun','The Moon','Rocks','Rain'],ex:'Plants capture energy from the Sun, and animals get it by eating.'}],
-2:[{q:'What gas do plants take in to make food?',a:['Carbon dioxide','Oxygen','Helium','Nitrogen only'],ex:'In photosynthesis plants use carbon dioxide, water, and light, and release oxygen.'},
+2:[{q:'What gas do plants take in to make food?',a:['Carbon dioxide','Oxygen','Helium','Nitrogen'],ex:'In photosynthesis plants use carbon dioxide, water, and light, and release oxygen.'},
  {q:'What is the basic unit of all living things?',a:['The cell','The atom','The organ','The bone'],ex:'All living things are made of one or more cells.'},
  {q:'Which layer of the Earth do we live on?',a:['The crust','The mantle','The outer core','The inner core'],ex:'The crust is the thin, rocky outer layer.'},
  {q:'Why do we have day and night?',a:['The Earth spins on its axis','The Sun goes around the Earth','The Moon blocks the Sun','Clouds cover the Sun'],ex:'The Earth rotates once about every 24 hours, so each side faces the Sun and then turns away.'},
@@ -74,8 +77,8 @@ const SCIENCE={
  {q:'Newton’s first law is also called the law of…',a:['Inertia','Gravity','Energy','Reflection'],ex:'An object keeps its motion unless a force acts on it.'},
  {q:'DNA carries…',a:['Genetic instructions','Oxygen to cells','Electric signals only','Digestive acids'],ex:'DNA holds the code for building and running living things.'},
  {q:'What is the speed of light closest to?',a:['300,000 km per second','300 km per second','3,000 km per hour','30 km per second'],ex:'Light travels about 300,000 km every second.'},
- {q:'An atom’s nucleus contains…',a:['Protons and neutrons','Electrons only','Molecules','Cells'],ex:'Electrons are found outside the nucleus.'},
- {q:'What does pH measure?',a:['How acidic or basic something is','Temperature','Mass','Speed'],ex:'Below 7 is acidic, 7 is neutral, above 7 is basic.'}]
+ {q:'An atom’s nucleus contains…',a:['Protons and neutrons','Electrons only','Molecules','Cells'],ex:'Electrons are found outside the nucleus. (Ordinary hydrogen has just one proton and no neutron.)'},
+ {q:'What does pH measure?',a:['How acidic or basic something is','Temperature','Mass','Speed'],ex:'At room temperature, below 7 is acidic, 7 is neutral, above 7 is basic.'}]
 };
 const QURANQ={
 0:[{q:'How many daily prayers do Muslims pray?',a:['5','3','7','2'],ex:'Fajr, Dhuhr, Asr, Maghrib and Isha.'},
@@ -91,7 +94,7 @@ const QURANQ={
  {q:'Where was the Prophet ﷺ when the first revelation came?',a:['The Cave of Hira','The Cave of Thawr','Madinah','Jerusalem'],ex:'He was in the Cave of Hira on Mount an-Nur near Makkah.'},
  {q:'How many parts (juz) is the Quran divided into?',a:['30','40','12','60'],ex:'The Quran is divided into 30 juz to make it easier to read in a month.'},
  {q:'Which surah does not begin with Bismillah?',a:['At-Tawbah','Al-Ikhlas','Yusuf','Al-Kahf'],ex:'Surah At-Tawbah (9) is the only one without Bismillah at its start.'}],
-2:[{q:'Ayat al-Kursi is found in which surah?',a:['Al-Baqarah','Al-Imran','Yasin','Al-Kahf'],ex:'It is ayah 255 of Al-Baqarah.'},
+2:[{q:'Ayat al-Kursi is found in which surah?',a:['Al-Baqarah','Ali ʿImran','Yasin','Al-Kahf'],ex:'It is ayah 255 of Al-Baqarah.'},
  {q:'Which surah is named after a woman?',a:['Maryam','Hud','Luqman','Ibrahim'],ex:'Surah Maryam (19) is named after Maryam, the mother of Prophet Isa.'},
  {q:'Which surah tells the story of the People of the Cave?',a:['Al-Kahf','Al-Fil','Al-Ankabut','Yusuf'],ex:'Al-Kahf (18) means "The Cave."'},
  {q:'Which surah contains Bismillah twice?',a:['An-Naml','Al-Fatihah','At-Tawbah','Al-Ikhlas'],ex:'It opens An-Naml and also appears in ayah 30, in Prophet Sulayman’s letter.'},
@@ -115,18 +118,20 @@ const READING={
 3:[{t:'The Ocean’s Carbon Pump',p:'The ocean absorbs a large share of the carbon dioxide that humans release. Near the surface, tiny drifting algae called phytoplankton use carbon dioxide in photosynthesis. When they die or are eaten, some of that carbon sinks to the deep sea, where it can remain for centuries. Scientists call this the biological pump. However, absorbing more carbon dioxide also makes seawater more acidic, which can weaken the shells of corals and shellfish.',qs:[{q:'What is the "biological pump"?',a:['Carbon moving from surface life to the deep sea','A machine that cleans the ocean','Fish swimming upstream','Waves pushing water onto land']},{q:'What trade-off does the passage describe?',a:['Absorbing carbon helps the climate but acidifies seawater','Algae grow but fish disappear','The deep sea warms the surface','Shells make the ocean less salty']},{q:'Which word best describes phytoplankton’s role?',a:['Essential','Harmful','Unimportant','Decorative']}]}]
 };
 // Timeline / ordering sets
+// Legacy shape kept for g/timeline.js, g/foodchain.js. Bigger, banded sets: TL_SETS / FOOD_CHAINS / MONTHS4 in content/order.js.
+// c:true = approximate year ("c."). Food chain cards carry no emoji text: pictures come from p via pic() (closed-eye stickers only).
 const ORDER_SETS={
 history:[
- [{t:'The Hijrah to Madinah',y:622},{t:'Fatima al-Fihri founds al-Qarawiyyin in Fez',y:859},{t:'Salahuddin returns to Jerusalem',y:1187},{t:'Ibn Battuta sets out for Hajj',y:1325}],
- [{t:'Al-Khwarizmi works at the House of Wisdom',y:820},{t:'Imam al-Bukhari is born in Bukhara',y:810},{t:'Ibn Sina is born near Bukhara',y:980},{t:'Mimar Sinan completes the Süleymaniye Mosque',y:1557},{t:'Muhammad Ali wins Olympic gold',y:1960}],
- [{t:'The Prophet ﷺ is born in Makkah',y:570},{t:'Umar becomes the second caliph',y:634},{t:'The Selimiye Mosque is completed in Edirne',y:1575},{t:'Abdul Sattar Edhi starts his foundation',y:1951},{t:'Ibn Sina dies in Hamadan',y:1037}]
+ [{t:'The Hijrah to Madinah',y:622},{t:'Fatima al-Fihri founds al-Qarawiyyin in Fez',y:859},{t:'Salahuddin brings Jerusalem back under Muslim rule',y:1187},{t:'Ibn Battuta sets out for Hajj',y:1325}],
+ [{t:'Al-Khwarizmi writes his book on algebra',y:820,c:true},{t:'Imam al-Bukhari is born in Bukhara',y:810},{t:'Ibn Sina is born near Bukhara',y:980},{t:'Mimar Sinan completes the Süleymaniye Mosque',y:1557},{t:'Muhammad Ali embraces Sunni Islam',y:1975}],
+ [{t:'The Prophet ﷺ is born in Makkah',y:570,c:true},{t:'Umar becomes the second caliph',y:634},{t:'The Selimiye Mosque is completed in Edirne',y:1575},{t:'Abdul Sattar Edhi starts his foundation',y:1951},{t:'Ibn Sina dies in Hamadan',y:1037}]
 ],
 prayers:[{t:'Fajr',y:1},{t:'Dhuhr',y:2},{t:'Asr',y:3},{t:'Maghrib',y:4},{t:'Isha',y:5}],
 life:[{t:'🌰 Seed',y:1},{t:'🌱 Sprout',y:2},{t:'🌿 Young plant',y:3},{t:'🌳 Tree',y:4}],
 food:[
- [{t:'☀️ Sun',y:1},{t:'🌾 Grass',y:2},{t:'🐇 Rabbit',y:3},{t:'🦊 Fox',y:4}],
- [{t:'☀️ Sun',y:1},{t:'🌾 Grass',y:2},{t:'🦗 Grasshopper',y:3},{t:'🐸 Frog',y:4},{t:'🐍 Snake',y:5},{t:'🦅 Hawk',y:6}],
- [{t:'☀️ Sun',y:1},{t:'🟢 Phytoplankton',y:2},{t:'🦐 Zooplankton',y:3},{t:'🐟 Small fish',y:4},{t:'🐠 Tuna',y:5},{t:'🦈 Shark',y:6}]
+ [{t:'Sun',p:'☀️',y:1},{t:'Grass',p:'🌾',y:2},{t:'Rabbit',p:'🐇',y:3},{t:'Fox',p:'🦊',y:4}],
+ [{t:'Sun',p:'☀️',y:1},{t:'Flowers',p:'🌸',y:2},{t:'Bee',p:'🐝',y:3},{t:'Bird (bee-eater)',p:'🐦',y:4},{t:'Falcon',p:'🦅',y:5}],
+ [{t:'Sun',p:'☀️',y:1},{t:'Water plants (algae)',p:'🌿',y:2},{t:'Small fish',p:'🐟',y:3},{t:'Big fish',p:'🐟',y:4},{t:'Bear',p:'🐻',y:5}]
 ]};
 // All 114 surahs: [name, ayahs]
-const SURAHS='Al-Fatihah,7|Al-Baqarah,286|Al-Imran,200|An-Nisa,176|Al-Maidah,120|Al-Anam,165|Al-Araf,206|Al-Anfal,75|At-Tawbah,129|Yunus,109|Hud,123|Yusuf,111|Ar-Rad,43|Ibrahim,52|Al-Hijr,99|An-Nahl,128|Al-Isra,111|Al-Kahf,110|Maryam,98|Ta-Ha,135|Al-Anbiya,112|Al-Hajj,78|Al-Muminun,118|An-Nur,64|Al-Furqan,77|Ash-Shuara,227|An-Naml,93|Al-Qasas,88|Al-Ankabut,69|Ar-Rum,60|Luqman,34|As-Sajdah,30|Al-Ahzab,73|Saba,54|Fatir,45|Ya-Sin,83|As-Saffat,182|Sad,88|Az-Zumar,75|Ghafir,85|Fussilat,54|Ash-Shura,53|Az-Zukhruf,89|Ad-Dukhan,59|Al-Jathiyah,37|Al-Ahqaf,35|Muhammad,38|Al-Fath,29|Al-Hujurat,18|Qaf,45|Adh-Dhariyat,60|At-Tur,49|An-Najm,62|Al-Qamar,55|Ar-Rahman,78|Al-Waqiah,96|Al-Hadid,29|Al-Mujadilah,22|Al-Hashr,24|Al-Mumtahanah,13|As-Saff,14|Al-Jumuah,11|Al-Munafiqun,11|At-Taghabun,18|At-Talaq,12|At-Tahrim,12|Al-Mulk,30|Al-Qalam,52|Al-Haqqah,52|Al-Maarij,44|Nuh,28|Al-Jinn,28|Al-Muzzammil,20|Al-Muddaththir,56|Al-Qiyamah,40|Al-Insan,31|Al-Mursalat,50|An-Naba,40|An-Naziat,46|Abasa,42|At-Takwir,29|Al-Infitar,19|Al-Mutaffifin,36|Al-Inshiqaq,25|Al-Buruj,22|At-Tariq,17|Al-Ala,19|Al-Ghashiyah,26|Al-Fajr,30|Al-Balad,20|Ash-Shams,15|Al-Layl,21|Ad-Duha,11|Ash-Sharh,8|At-Tin,8|Al-Alaq,19|Al-Qadr,5|Al-Bayyinah,8|Az-Zalzalah,8|Al-Adiyat,11|Al-Qariah,11|At-Takathur,8|Al-Asr,3|Al-Humazah,9|Al-Fil,5|Quraysh,4|Al-Maun,7|Al-Kawthar,3|Al-Kafirun,6|An-Nasr,3|Al-Masad,5|Al-Ikhlas,4|Al-Falaq,5|An-Nas,6'.split('|').map((s,i)=>{const[n,a]=s.split(',');return{n:i+1,name:n,ay:+a}});
+const SURAHS='Al-Fatihah,7|Al-Baqarah,286|Ali ʿImran,200|An-Nisaʾ,176|Al-Maʾidah,120|Al-Anʿam,165|Al-Aʿraf,206|Al-Anfal,75|At-Tawbah,129|Yunus,109|Hud,123|Yusuf,111|Ar-Raʿd,43|Ibrahim,52|Al-Hijr,99|An-Nahl,128|Al-Israʾ,111|Al-Kahf,110|Maryam,98|Ta-Ha,135|Al-Anbiyaʾ,112|Al-Hajj,78|Al-Muʾminun,118|An-Nur,64|Al-Furqan,77|Ash-Shuʿaraʾ,227|An-Naml,93|Al-Qasas,88|Al-ʿAnkabut,69|Ar-Rum,60|Luqman,34|As-Sajdah,30|Al-Ahzab,73|Sabaʾ,54|Fatir,45|Ya-Sin,83|As-Saffat,182|Sad,88|Az-Zumar,75|Ghafir,85|Fussilat,54|Ash-Shura,53|Az-Zukhruf,89|Ad-Dukhan,59|Al-Jathiyah,37|Al-Ahqaf,35|Muhammad,38|Al-Fath,29|Al-Hujurat,18|Qaf,45|Adh-Dhariyat,60|At-Tur,49|An-Najm,62|Al-Qamar,55|Ar-Rahman,78|Al-Waqiʿah,96|Al-Hadid,29|Al-Mujadilah,22|Al-Hashr,24|Al-Mumtahanah,13|As-Saff,14|Al-Jumuʿah,11|Al-Munafiqun,11|At-Taghabun,18|At-Talaq,12|At-Tahrim,12|Al-Mulk,30|Al-Qalam,52|Al-Haqqah,52|Al-Maʿarij,44|Nuh,28|Al-Jinn,28|Al-Muzzammil,20|Al-Muddaththir,56|Al-Qiyamah,40|Al-Insan,31|Al-Mursalat,50|An-Nabaʾ,40|An-Naziʿat,46|ʿAbasa,42|At-Takwir,29|Al-Infitar,19|Al-Mutaffifin,36|Al-Inshiqaq,25|Al-Buruj,22|At-Tariq,17|Al-Aʿla,19|Al-Ghashiyah,26|Al-Fajr,30|Al-Balad,20|Ash-Shams,15|Al-Layl,21|Ad-Duha,11|Ash-Sharh,8|At-Tin,8|Al-ʿAlaq,19|Al-Qadr,5|Al-Bayyinah,8|Az-Zalzalah,8|Al-ʿAdiyat,11|Al-Qariʿah,11|At-Takathur,8|Al-ʿAsr,3|Al-Humazah,9|Al-Fil,5|Quraysh,4|Al-Maʿun,7|Al-Kawthar,3|Al-Kafirun,6|An-Nasr,3|Al-Masad,5|Al-Ikhlas,4|Al-Falaq,5|An-Nas,6'.split('|').map((s,i)=>{const[n,a]=s.split(',');return{n:i+1,name:n,ay:+a,alt:n.replace(/[ʿʾ]/g,'').replace(/^Ali /,'Al-')}});

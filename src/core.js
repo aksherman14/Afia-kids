@@ -6,7 +6,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 const uid=()=>Math.random().toString(36).slice(2,9);
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function toast(m,lang){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');if(lang&&lang!=='en'){t.lang=lang;if(lang==='ar')t.dir='rtl'}t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 const STAR='<svg class="burst" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 
@@ -20,35 +20,44 @@ function seed(){
    mkProfile('Yusuf (sample)',9,4,'en','child'),
    mkProfile('Maryam (sample)',6,1,'en','child')]};
 }
+// Quran access starts OFF for children under 5 (a parent turns it on in Profiles).
 function mkProfile(name,age,grade,lang,role){
- return {id:uid(),name,age,grade,lang,role,stars:0,ap:{},apInit:false,quranOK:true,muted:false,cap:0,hoursOn:false,from:'15:00',to:'19:30',
-  tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/New_York',quranCounts:true,mission:{on:false,acts:[]},goalsOn:true,rate:10,goal:null,prog:{},quran:{},storyLevel:null}
+ return {id:uid(),name,age,grade,lang,role,stars:0,ap:{},apInit:false,quranOK:!(role==='child'&&+age<5),muted:false,sfxOff:false,cap:0,hoursOn:false,from:'15:00',to:'19:30',
+  tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/New_York',quranCounts:true,mission:{on:false,acts:[]},goalsOn:true,rate:10,goal:null,prog:{},quran:{},storyLevel:null,recent:[]}
 }
 function load(){try{const j=localStorage.getItem(KEY);if(j)S=JSON.parse(j)}catch(e){}if(!S||!S.profiles)S=null;}
 // Saved in this browser, and — for the owner and invited family members signed in to Claude — also in the page's private storage, so the family and PIN survive across devices and cleared browsers.
-let SYNC=null,syncOff=false,pushT=null,pushing=false,pushAgain=false;
+// Safety: nothing is pushed until the first sync check has finished (so a new device can't overwrite the real family), and a sample (demo) family is never pushed.
+let SYNC=null,syncOff=false,pushT=null,pushing=false,pushAgain=false,SYNC_OK=false,SYNC_ON=false;const SYNC_WAIT=[];
 const getSync=()=>SYNC||(SYNC=(async()=>{try{if(!window.claude||!claude.use)return null;const t=new Promise(r=>setTimeout(()=>r([null,null]),10000));const[db,u]=await Promise.race([Promise.all([claude.use('db'),claude.use('user')]),t]);if(!db||!u)return null;const id=await u.id();return id?db.doc('data/users/'+id+'/family'):null}catch(e){return null}})());
+function syncDone(){if(SYNC_OK)return;SYNC_OK=true;SYNC_WAIT.splice(0).forEach(f=>{try{f()}catch(e){}})}
+const whenSynced=()=>SYNC_OK?Promise.resolve():new Promise(r=>SYNC_WAIT.push(r));
+setTimeout(syncDone,12000);
 function prune(){const ks=Object.keys(S.days||{}).sort();while(ks.length>90)delete S.days[ks.shift()];let j=JSON.stringify(S);while(j.length>230000&&Object.keys(S.days).length>7){delete S.days[Object.keys(S.days).sort()[0]];j=JSON.stringify(S)}return j}
-async function push(){if(syncOff)return;const ref=await getSync();if(!ref)return;if(pushing){pushAgain=true;return}pushing=true;
+async function push(){if(syncOff||!SYNC_OK||(S&&S.demo))return;const ref=await getSync();if(!ref)return;if(pushing){pushAgain=true;return}pushing=true;
  try{await ref.set({savedAt:S?S.savedAt:Date.now(),json:S?prune():null})}catch(e){if(e&&e.code==='invalid_argument')syncOff=true}pushing=false;if(pushAgain){pushAgain=false;push()}}
 function save(){if(S)S.savedAt=Date.now();try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}clearTimeout(pushT);pushT=setTimeout(push,1500)}
-async function pullSync(){const ref=await getSync();if(!ref)return;try{const snap=await ref.get();if(!snap.exists){if(S)push();return}const d=snap.data()||{};
- if((d.savedAt||0)>((S&&S.savedAt)||0)){S=d.json?JSON.parse(d.json):null;try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}
+async function pullSync(){let ref=null;try{ref=await getSync();if(!ref)return;SYNC_ON=true;const snap=await ref.get();syncDone();if(!snap.exists){if(S&&!S.demo)push();return}const d=snap.data()||{};
+ const cloud=d.json?JSON.parse(d.json):null;const localDemo=!!(S&&S.demo),cloudReal=!!(cloud&&!cloud.demo);
+ if((d.savedAt||0)>((S&&S.savedAt)||0)||(localDemo&&cloudReal)||(!S&&cloud)){S=cloud;try{S?localStorage.setItem(KEY,JSON.stringify(S)):localStorage.removeItem(KEY)}catch(e){}
   if(!CUR||['who','setup','pin','pinreset'].includes(CUR.v)){SES.pid=null;SES.parent=false;go(S?'who':'setup',{},false,true)}else toast('Your family was updated from another device')}
- else if(S&&(d.savedAt||0)<S.savedAt)push()}catch(e){}}
+ else if(S&&!S.demo&&(d.savedAt||0)<S.savedAt)push()}catch(e){}finally{syncDone()}}
 load();
-const SES={pid:null,parent:false,ui:{}};
+const SES={pid:null,parent:false,ui:{},prevPid:null};
 const P=()=>S&&S.profiles.find(p=>p.id===SES.pid);
 const byId=id=>S&&S.profiles.find(p=>p.id===id);
 
 // grade & level band
 const gradeName=g=>g===0?'Kindergarten':g>=13?'Adult':'Grade '+g;
 const suggestGrade=age=>age>=18?13:Math.max(0,Math.min(12,age-5));
-const bandOf=g=>g<=2?0:g<=5?1:g<=8?2:3;
+const bandOf=g=>g<=2?0:g<=5?1:g<=8?2:3;// ctx.L (kept for compatibility): 0 K–G2 · 1 G3–5 · 2 G6–8 · 3 G9+
 const BAND=['Ages 4–7','Ages 8–10','Ages 11–13','Ages 14+'];
+// ctx.band5 (finer): 0 K–G1 (ages ≤6) · 1 G2–G4 (7–9) · 2 G5–G7 (10–12) · 3 G8–G9 (13–14) · 4 G10+ (15–18 and adults)
+const band5Of=g=>g<=1?0:g<=4?1:g<=7?2:g<=9?3:4;
+const BAND5=['Ages 4–6','Ages 7–9','Ages 10–12','Ages 13–14','Ages 15–18'];
 // dates in the profile's time zone
 function dayKey(p,d=new Date()){try{return new Intl.DateTimeFormat('en-CA',{timeZone:p.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){const x=d;return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}}
-function hhmm(p){try{return new Intl.DateTimeFormat('en-GB',{timeZone:p.tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}catch(e){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}}
+function hhmm(p){try{return new Intl.DateTimeFormat('en-GB',{timeZone:p.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(/^24/,'00')}catch(e){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}}
 function addDays(key,n){const[y,m,d]=key.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
 function rec(p,key=dayKey(p)){S.days[key]=S.days[key]||{};const r=S.days[key][p.id]=S.days[key][p.id]||{sec:0,qsec:0,tasks:0,stars:0,first:0,graded:0,subj:{},skills:{},acts:{},quran:{sessions:0,reviews:0,surahs:[]},stories:0,mission:[]};return r}
 
@@ -59,6 +68,7 @@ const ageLabel=a=>{const[lo,hi]=a.ages||[3,99];return hi>=99?`Ages ${lo}+`:`Ages
 const CORE_SUBJ=['Math','Reading','Language','Science'];
 function allowed(p,id){if(p.role==='parent')return true;if(!p.apInit)return true;return !!p.ap[id]}
 function prog(p,id){return p.prog[id]=p.prog[id]||{lvl:1,n:0}}
+const progR=(p,id)=>(p&&p.prog&&p.prog[id])||{lvl:1,n:0};// read-only (no writes while browsing)
 
 // motifs per subject (simple brass line drawings)
 const MOT={
@@ -78,7 +88,7 @@ const MOT={
 };
 
 const ICO={'snake':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M25 7h-8c-3 0-5 2-5 4.5S14 16 17 16h-2c-3 0-5 2-5 4.5S12 25 15 25h11"/><path d="M25 7l3-1.5M25 7l3 1.5"/><circle cx="6" cy="25" r="1.6"/></svg>','stack':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22h18v5H7zM9 16h15v6H9zM11 10h12v6H11z"/><path d="M14 6h7" /></svg>','merge':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="19" r="8.5"/><path d="M15 10.5c0-3 1.5-5.5 4.5-6.5M19 7c2.5-1 5-.5 6.5 1-2 1.8-4.5 2-6.5 1"/></svg>','umar':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 27h9M17 27h12M8 21c2-9 12-12 16-4"/><path d="M24 17l1.5-3.5M24 17l-3.8-.4"/><circle cx="12" cy="9" r="2.4"/></svg>','mathpractice':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26l2-5L21 8l3 3L11 24zM18 11l3 3"/><path d="M21 23h7M24.5 19.5v7"/></svg>','wordhunt':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M11 17l3-7 3 7M12 15h4"/></svg>','letters':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 25l6-17 6 17M6.5 19h7"/><circle cx="23" cy="21" r="4"/><path d="M27 17v8"/></svg>','clock':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg>','hijri':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h22v18H5zM5 13h22M11 5v5M21 5v5"/><path d="M10 18h2M15 18h2M20 18h2M10 22h2M15 22h2"/></svg>','worldmap':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 28s-8-7.5-8-14a8 8 0 0 1 16 0c0 6.5-8 14-8 14z"/><circle cx="16" cy="14" r="3"/></svg>','firstletter':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5L16 5l10 4.5v13L16 27 6 22.5zM6 9.5l10 4.5 10-4.5M16 14v13"/><path d="M9.5 19l2-5 2 5"/></svg>','garage':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-4.5L7.5 10h17l3.5 6.5V21zM4 16.5h24"/><circle cx="10" cy="22" r="2.6"/><circle cx="22" cy="22" r="2.6"/></svg>','trails':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24l6-12 8 8 5-12"/><circle cx="7" cy="24" r="2.2"/><circle cx="13" cy="12" r="2.2"/><circle cx="21" cy="20" r="2.2"/><circle cx="26" cy="8" r="2.2"/></svg>','memory':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11v15H4zM18 7l10 2.5-3.2 14.5-6.8-1.6"/><path d="M8 16.5h3"/></svg>','spelling':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h7.5v8.5H3zM12.3 12h7.5v8.5h-7.5zM21.5 12H29v8.5h-7.5z"/><path d="M5 25h22"/></svg>','balance':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5v21M10 27h12M6 9h20M6 9l-3.5 8h7zM26 9l-3.5 8h7z"/></svg>','bakery':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-6 5-10 11-10s11 4 11 10zM5 19h22v6H5z"/><path d="M11 13.5l1 3M16 12.5v3M21 13.5l-1 3"/></svg>','rocket':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3.5c5 4 6.5 10 4.5 16.5h-9C9.5 13.5 11 7.5 16 3.5zM11.5 20L8 24v-6.5M20.5 20l3.5 4v-6.5M14 24v4M18 24v4"/><circle cx="16" cy="12" r="2.2"/></svg>','market':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l2-6h18l2 6zM5 12c0 1.7 1.6 3 3.6 3S12 13.7 12 12c0 1.7 1.8 3 4 3s4-1.3 4-3c0 1.7 1.5 3 3.4 3S27 13.7 27 12M7 15v11h18V15M13 26v-6h6v6"/></svg>','sudoku':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h22v22H5zM12.3 5v22M19.7 5v22M5 12.3h22M5 19.7h22"/></svg>','hanoi':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 27h26M8 27V9M16 27V9M24 27V9M3.5 23h9M4.5 19h7M5.5 15h5"/></svg>','patterns':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="16" r="3.4"/><path d="M13 12.6h6.8v6.8H13zM25 12l4 7.5h-8z"/></svg>','timeline':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h26"/><circle cx="8" cy="16" r="2.4"/><circle cx="16" cy="16" r="2.4"/><circle cx="24" cy="16" r="2.4"/><path d="M8 11V6M16 21v5M24 11V6"/></svg>','foodchain':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 23c0-8 5-13 12-13 0 8-5 13-12 13zM4 23l7-7"/><path d="M20 20h8M25 17l3 3-3 3"/></svg>','circuit':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3-2-5-5-5-8.5a9 9 0 0 1 18 0c0 3.5-2 6.5-5 8.5zM12 25h8M13.5 28.5h5M14 16l2 3 2-3"/></svg>','plantlab':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h14l-2 9H11zM16 18v-6"/><path d="M16 12c-4.5 0-6.5-3-6.5-6.5 4.5 0 6.5 3 6.5 6.5zM16 14c0-3.5 2-5.5 6.5-5.5 0 3.5-2 5.5-6.5 5.5z"/></svg>','_quiz':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h22v15H14l-6 5.5V21H5z"/><path d="M13.5 11.2a2.6 2.6 0 1 1 3.7 2.3c-.7.4-1.2.9-1.2 1.7M16 18h.01"/></svg>'};
-const ART={'🍎':'apple','🍇':'grapes','🍊':'orange','🍋':'lemon','🍌':'banana','🍉':'watermelon','🌴':'dates','🍞':'non','🧀':'cheese','🥚':'egg','🍦':'icecream','🧃':'juice','🥛':'milk','🍵':'tea','🍯':'honey','🎂':'cake','🧂':'salt','🌽':'corn','🐱':'cat','🐶':'dog','🐇':'rabbit','🐴':'horse','🐎':'horse','🐑':'sheep','🐄':'cow','🐔':'hen','🐓':'rooster','🦆':'duck','🦁':'lion','🐒':'monkey','🦓':'zebra','🐘':'elephant','🦒':'giraffe','🐻':'bear','🐺':'wolf','🦊':'fox','🦌':'deer','🐫':'camel','🐟':'fish','🐦':'bird','🐝':'bee','🦔':'hedgehog','🦃':'turkey','🦅':'falcon','🐸':'frog','🐤':'chick','☀':'sun','🌳':'tree','🌲':'firtree','🌸':'flower','🌹':'rose','🍄':'mushroom','☁':'cloud','💧':'drop','⭐':'star','🏠':'house','🚪':'door','🧱':'brick','📖':'book','✏':'pencil','☂':'umbrella','🪁':'kite','⚽':'ball','🪀':'yoyo','📦':'box','🎁':'gift','🎈':'balloon','✉':'envelope','🍴':'fork','👛':'purse','🖼':'picture','👑':'crown','🚩':'flag','🚐':'van','🚆':'train','✈':'plane','👗':'dress','👃':'nose','👁':'eye','✋':'hand','🏢':'building','🕌':'masjid','🕋':'kaaba','📗':'quran','🏮':'lantern','📚':'books','🌅':'sunset','👩':'mother','👨':'father','👵':'grandma','👴':'grandpa','👶':'baby'};
+const ART={'🍎':'apple','🍇':'grapes','🍊':'orange','🍋':'lemon','🍌':'banana','🍉':'watermelon','🌴':'dates','🍞':'non','🧀':'cheese','🥚':'egg','🍦':'icecream','🧃':'juice','🥛':'milk','🍵':'tea','🍯':'honey','🎂':'cake','🧂':'salt','🌽':'corn','🐱':'cat','🐶':'dog','🐇':'rabbit','🐴':'horse','🐎':'horse','🐑':'sheep','🐄':'cow','🐔':'hen','🐓':'rooster','🦆':'duck','🦁':'lion','🐒':'monkey','🦓':'zebra','🐘':'elephant','🦒':'giraffe','🐻':'bear','🐺':'wolf','🦊':'fox','🦌':'deer','🐫':'camel','🐟':'fish','🐦':'bird','🐝':'bee','🦔':'hedgehog','🦃':'turkey','🦅':'falcon','🐸':'frog','🐤':'chick','☀':'sun','🌳':'tree','🌲':'firtree','🌸':'flower','🌹':'rose','🍄':'mushroom','☁':'cloud','💧':'drop','⭐':'star','🏠':'house','🚪':'door','🧱':'brick','📖':'book','✏':'pencil','☂':'umbrella','🪁':'kite','⚽':'ball','🪀':'yoyo','📦':'box','🎁':'gift','🎈':'balloon','✉':'envelope','🍴':'fork','👛':'purse','🖼':'picture','👑':'crown','🚩':'flag','🚐':'van','🚆':'train','✈':'plane','👗':'dress','👃':'nose','👁':'eye','✋':'hand','🏢':'building','🕌':'masjid','🕋':'kaaba','📗':'quran','🏮':'lantern','📚':'books','🌅':'sunset','👩':'mother','👨':'father','👵':'grandma','👴':'grandpa','👶':'baby','📿':'tasbih','🟫':'rug','👥':'family'};
 const CIMG={'Little ones':'little',Action:'action',Math:'math',Logic:'logic',Language:'language',Reading:'reading',Science:'science',History:'history',Geography:'geography',Money:'money',Coding:'coding','World languages':'worldlang'};
 const pic=(e,cls='')=>{const n=ART[String(e).replace(/\uFE0F/g,'')];return n?`<img class="pic ${cls}" src="art/stk-${n}.webp" alt="" draggable="false">`:e};
 const DUA_I='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="16" cy="13" r="8.5" stroke-width="3.4" stroke-dasharray="0.1 4.4"/><path d="M16 21.5v5M13.5 27h5" stroke-width="2.1"/></svg>';
@@ -101,7 +111,7 @@ function deviceSay(text,lang,btn){
  const vs=VOICES.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(lang));
  if(!vs.length&&lang!=='en'){toast('No '+LANGS[lang]+' voice on this device');setBtn(btn,false);SPEAKING=null;return}
  const pref=S&&S.voice&&S.voice[lang];const best=(pref&&vs.find(v=>v.name===pref))||vs.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>BEST.test(v.name))||vs.find(v=>v.localService)||vs[0];
- try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=.92;u.pitch=1.02;if(i===parts.length-1)u.onend=()=>{if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()};speechSynthesis.speak(u)})}catch(e){}
+ try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=(S&&S.rate&&+S.rate[lang])||.92;u.pitch=1.02;if(i===parts.length-1)u.onend=()=>{if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()};speechSynthesis.speak(u)})}catch(e){}
 }
 async function say(text,lang='en',btn=null){
  const p=P();if(p&&p.muted)return;
@@ -116,85 +126,241 @@ async function say(text,lang='en',btn=null){
 function sayBtn(text,lang='en',label='Listen'){const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}">${SPK}<span class="lbl">${label}</span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.lang,b)});
 
+// ---------- shared contract (see reviews/BUILD.md) ----------
+const curLang=()=>{const p=P();return (p&&p.lang)||'en'};
+const L4=o=>o?(o[curLang()]||o.en||''):'';
+// L4 as HTML with the right lang/dir, for text that may be Arabic, Russian or Uzbek
+const langAttr=(l=curLang())=>l&&l!=='en'?` lang="${l}"${l==='ar'?' dir="rtl"':''}`:'';
+const L4h=o=>{const l=curLang(),t=o?(o[l]?l:'en'):'en';return `<span${langAttr(t)}>${esc(o?(o[t]||''):'')}</span>`};
+const tier=(ctx,n)=>{const lv=Math.max(1,Math.min(30,(ctx&&ctx.lvl)||1));return Math.max(0,Math.min(n-1,Math.floor((lv-1)*n/30)))};
+const isPreReader=p=>!!p&&p.role!=='parent'&&((p.age!=null&&p.age<=5)||(p.grade!=null&&p.grade<=0));
+const isTeen=p=>!!p&&(p.role==='parent'||(+p.age||0)>=12);// wording: "My Goals" instead of "Toy Goals"
+const isGentle=p=>!!p&&p.role!=='parent'&&(+p.age||0)<8&&p.gentle!==false;// under-8 Gentle mode (no instant fail, slower)
+// speaks automatically for pre-readers (respects mute inside say)
+function autoSay(text,lang){const p=P();if(!isPreReader(p)||!text)return;try{say(plain(String(text)),lang||curLang())}catch(e){}}
+function sfx(kind){try{const p=P();if(p&&(p.muted||p.sfxOff))return;if(typeof SFX!=='undefined'&&SFX.noise)SFX.noise(kind)}catch(e){}}
+
+// ---------- media: track every <audio>/Audio so limits and the Salah banner can stop it ----------
+const MEDIA=new Set();let MEDIA_HOLD=false;
+try{const op=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){try{this.__q=/quran/i.test(this.currentSrc||this.src||'')}catch(e){}
+ if(MEDIA_HOLD)return new Promise(()=>{});MEDIA.add(this);return op.apply(this,arguments)}}catch(e){}
+const mediaPlaying=(onlyQ)=>[...MEDIA].some(m=>!m.paused&&!m.ended&&(!onlyQ||m.__q));
+function stopMedia(keepQuran){MEDIA.forEach(m=>{try{if(!m.paused&&!(keepQuran&&m.__q))m.pause();if(m.paused||m.ended)MEDIA.delete(m)}catch(e){}})}
+// close full-screen layers (Little Ones .tz, Ibrahim .ufs) and stop sound; arena games pause on 'llc-pause'
+function haltActivity(keepQuran){
+ $$('.tz').forEach(x=>x.remove());$$('.uwrap.ufs').forEach(x=>x.classList.remove('ufs'));document.body.classList.remove('ufsb');
+ try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}
+ stopSpeak();stopMedia(keepQuran);try{dispatchEvent(new Event('llc-pause'))}catch(e){}
+}
+
 // ---------- time tracking & limits ----------
-let ACTIVE=null; // {kind:'play'|'quran'}
+let ACTIVE=null; // {kind:'play'|'quran', listen?:true}
 let lastInput=Date.now();
-['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,()=>lastInput=Date.now(),{passive:true}));
+// capture phase: games that stopPropagation() still count as input
+['pointerdown','keydown','touchstart','wheel'].forEach(t=>addEventListener(t,()=>{lastInput=Date.now()},{passive:true,capture:true}));
 function usedSec(p){const r=rec(p);return r.sec+(p.quranCounts?r.qsec:0)}
-function blockReason(p,kind='play'){
- if(p.role==='parent')return null;
+const LIM=p=>typeof limitsFor==='function'?limitsFor(p):p;
+const capMin=p=>{const r=rec(p);return r.noCap?Infinity:LIM(p).cap+(r.extra||0)};
+function inWindow(p){const L=LIM(p);if(!L.hoursOn||!L.from||!L.to||L.from===L.to)return true;const t=hhmm(p),a=L.from,b=L.to;const inside=a<b?(t>=a&&t<b):(t>=a||t<b);if(inside)return true;const r=rec(p);return !!(r.winUntil&&t<r.winUntil)}
+function blockKind(p,kind='play'){
+ if(!p||p.role==='parent')return null;
  if(kind==='quran'&&!p.quranCounts)return null;
- if(p.hoursOn){const t=hhmm(p),a=p.from,b=p.to;const inside=a<=b?(t>=a&&t<b):(t>=a||t<b);if(!inside)return `Play time is ${a}–${b}. See you then!`}
- if(p.cap>0&&usedSec(p)>=(p.cap+((rec(p).extra)||0))*60)return `That's all the play time for today (${p.cap} minutes). Great work!`;
+ if(S&&S.pauseAll&&S.pauseAll.on)return 'pause';
+ if(rec(p).ended)return 'ended';
+ if(!inWindow(p))return 'hours';
+ if(LIM(p).cap>0&&usedSec(p)>=capMin(p)*60)return 'cap';
  return null;
 }
-function timesUp(msg){
- if($('.timesup'))return;
- const d=document.createElement('div');d.className='timesup';
- d.innerHTML=`<div class="winbox">${STAR}<p class="wt">Time to rest</p><p>${esc(msg)}</p><button class="btn pri" id="tok">OK</button><details style="margin-top:12px;text-align:left"><summary class="small" style="cursor:pointer;font-weight:800">Parent: allow 15 more minutes</summary><form id="tpf" class="row" style="margin-top:8px"><input type="password" inputmode="numeric" id="tpin" placeholder="Parent PIN" style="flex:1;min-width:120px" autocomplete="off"><button class="btn sm pri">Allow</button></form><div class="fb bad" id="tpm"></div></details></div>`;
- d.querySelector('#tok').onclick=()=>{d.remove();go('play',{},false,true)};
- d.querySelector('#tpf').onsubmit=e=>{e.preventDefault();if($('#tpin',d).value===S.pin){const p=P();if(p){const r=rec(p);r.extra=(r.extra||0)+15;save()}d.remove();toast('15 more minutes')}else{$('#tpm',d).textContent='That PIN didn’t match.';$('#tpin',d).value=''}};
+function blockReason(p,kind='play'){const k=blockKind(p,kind);if(!k)return null;const L=LIM(p);
+ if(k==='pause')return L4(typeof PAUSE_MSG!=='undefined'?PAUSE_MSG:{en:'Time for a break.'});
+ if(k==='ended')return L4({en:'Play has ended for today. See you tomorrow!',uz:'Bugungi oʻyin tugadi. Ertaga koʻrishamiz!',ru:'На сегодня игры закончились. До завтра!',ar:'انتهى اللعب لهذا اليوم. نراك غدًا!'});
+ if(k==='hours')return L4({en:`Play time is ${L.from}–${L.to}. See you then!`,uz:`Oʻyin vaqti ${L.from}–${L.to}. Koʻrishguncha!`,ru:`Время игр: ${L.from}–${L.to}. До встречи!`,ar:`وقت اللعب ${L.from}–${L.to}. نراك لاحقًا!`});
+ const m=capMin(p);return L4({en:`That's all the play time for today (${m} minutes). Great work!`,uz:`Bugungi oʻyin vaqti tugadi (${m} daqiqa). Barakalla!`,ru:`На сегодня время игр закончилось (${m} мин). Молодец!`,ar:`انتهى وقت اللعب اليوم (${m} دقيقة). أحسنت!`})}
+// ---------- parent PIN: one lockout for every PIN box (escalates 30 s → 2 → 8 → 32 min → 1 h) ----------
+const pinWait=()=>Math.max(0,Math.ceil(((S&&S.lockUntil)||0)-Date.now())/1000|0);
+const fmtWait=s=>s>=90?Math.ceil(s/60)+' min':s+' s';
+function pinFail(){S.fails=(S.fails||0)+1;if(S.fails>=5){S.lockN=(S.lockN||0)+1;S.lockUntil=Date.now()+Math.min(3600,30*Math.pow(4,S.lockN-1))*1000;S.fails=0}save()}
+function checkPin(v){if(!S)return{ok:false,msg:''};const w=pinWait();if(w)return{ok:false,msg:'Too many tries. Wait '+fmtWait(w)+'.'};
+ if(String(v||'')===String(S.pin)){S.fails=0;S.lockN=0;S.lockUntil=0;save();return{ok:true}}
+ pinFail();const w2=pinWait();return{ok:false,msg:w2?'Too many tries. Wait '+fmtWait(w2)+'.':'That PIN didn’t match.'}}
+// PIN prompt (modal, above everything). Resolves true/false.
+function askPin(title,body=''){return new Promise(res=>{const d=document.createElement('div');d.className='timesup pinask';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ d.innerHTML=`<form class="winbox" style="max-width:380px"><p class="wt" style="font-size:24px">${esc(title)}</p>${body}<input type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Parent PIN" aria-label="Parent PIN"><div class="fb bad" aria-live="polite"></div><div class="row" style="justify-content:center"><button class="btn pri">OK</button><button type="button" class="btn" data-x>Cancel</button></div></form>`;
+ const f=$('form',d),i=$('input',d),m=$('.fb',d);const done=v=>{d.remove();res(v)};$('[data-x]',d).onclick=()=>done(false);
+ if(pinWait())m.textContent='Too many tries. Wait '+fmtWait(pinWait())+'.';
+ f.onsubmit=e=>{e.preventDefault();const c=checkPin(i.value);if(c.ok)done(true);else{m.textContent=c.msg;i.value=''}};document.body.appendChild(d);setTimeout(()=>i.focus(),30)})}
+function nextHalfHours(p){const[h,m]=hhmm(p).split(':').map(Number);const base=h*60+m;const out=[];let t=Math.ceil((base+1)/30)*30;while(out.length<3&&t<24*60){if(t-base>=10)out.push(String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'));t+=30}if(!out.length)out.push('23:59');return out}
+// Time's-up overlay: above every layer, stops the running activity (a Quran recitation finishes its ayah first).
+function timesUp(msg,opt={}){
+ if($('.timesup:not(.pinask)'))return;
+ const p=P();const kind=p?(blockKind(p,(ACTIVE&&ACTIVE.kind)||'play')||blockKind(p,'quran')||'cap'):'cap';
+ const running=!!ACTIVE||(CUR&&CUR.v==='act')||!!$('.tz');
+ const resume=opt.resume||(running&&CUR&&!['play','cat','who'].includes(CUR.v)?{v:CUR.v,params:{...(CUR.params||{}),y:0}}:null);
+ ACTIVE=null;haltActivity(true);try{dispatchEvent(new Event('timesup'))}catch(e){}
+ const d=document.createElement('div');d.className='timesup';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Time to rest');
+ const grant=kind==='hours'?nextHalfHours(p).map(t=>`<button type="button" class="btn sm" data-until="${t}">Allow until ${t}</button>`).join(''):`<button type="button" class="btn sm" data-add="15">+15 min</button><button type="button" class="btn sm" data-add="30">+30 min</button><button type="button" class="btn sm" data-add="all">Rest of today</button>`;
+ d.innerHTML=`<div class="winbox">${STAR}<p class="wt">${L4h({en:'Time to rest',uz:'Dam olish vaqti',ru:'Время отдохнуть',ar:'وقت الراحة'})}</p><p${langAttr()}>${esc(msg)}</p><button class="btn pri" id="tok">OK</button>
+ <details style="margin-top:12px;text-align:left"><summary class="small" style="cursor:pointer;font-weight:800">Parent: allow more time</summary><input type="password" inputmode="numeric" id="tpin" placeholder="Parent PIN" autocomplete="off" maxlength="12" aria-label="Parent PIN" style="margin-top:8px"><div class="row" style="margin-top:8px">${grant}</div><div class="fb bad" id="tpm" aria-live="polite"></div></details></div>`;
+ const close=()=>{d.remove();MEDIA_HOLD=false};
+ $('#tok',d).onclick=()=>{close();if(!CUR||CUR.v!=='play')go('play',{},false,true)};
+ $$('[data-add],[data-until]',d).forEach(b=>b.onclick=()=>{const c=checkPin($('#tpin',d).value);if(!c.ok){$('#tpm',d).textContent=c.msg;$('#tpin',d).value='';return}
+  const pp=P();if(pp){const r=rec(pp);if(b.dataset.until)r.winUntil=b.dataset.until;else if(b.dataset.add==='all')r.noCap=true;else r.extra=(r.extra||0)+(+b.dataset.add)}save();close();
+  toast(b.dataset.until?'Allowed until '+b.dataset.until:b.dataset.add==='all'?'No limit for the rest of today':'+'+b.dataset.add+' minutes');
+  if(resume&&pp&&!blockKind(pp,'play'))go(resume.v,resume.params,!!CUR&&CUR.v!==resume.v)});
+ if(pinWait())$('#tpm',d).textContent='Too many tries. Wait '+fmtWait(pinWait())+'.';
  document.body.appendChild(d);
+ // stop the activity underneath; if a Quran recitation is playing, let the current ayah end first
+ if(!running)return;
+ const leave=()=>{if(d.isConnected&&CUR&&CUR.v!=='play')go('play',{},false,true)};
+ const q=[...MEDIA].find(m=>m.__q&&!m.paused&&!m.ended);
+ if(q){MEDIA_HOLD=true;let k=0;const f=()=>{if(k++)return;q.removeEventListener('ended',f);q.removeEventListener('pause',f);leave()};q.addEventListener('ended',f);q.addEventListener('pause',f);setTimeout(f,120000)}else leave();
 }
+let TICKN=0;
 setInterval(()=>{
  const p=P();if(!p||!ACTIVE||document.hidden)return;
- if(Date.now()-lastInput>60000)return; // idle: stop the clock
+ if($('.salahb')||$('.timesup:not(.pinask)'))return; // Salah reminder showing: clock paused
+ if(!ACTIVE.listen&&Date.now()-lastInput>60000&&!mediaPlaying(true))return; // idle (Quran listening still counts)
  const r=rec(p);if(ACTIVE.kind==='quran')r.qsec++;else{r.sec++;if(CUR&&CUR.v==='act'&&CUR.params&&CUR.params.id){r.actSec=r.actSec||{};r.actSec[CUR.params.id]=(r.actSec[CUR.params.id]||0)+1}}
- if(r.sec%15===0)save();
- const why=blockReason(p,ACTIVE.kind);if(why){ACTIVE=null;save();timesUp(why)}
+ if(++TICKN%15===0)save();
+ if(p.role!=='parent'&&LIM(p).cap>0&&!r.noCap&&(ACTIVE.kind!=='quran'||p.quranCounts)&&capMin(p)*60-usedSec(p)===300)toast(L4({en:'5 minutes left — finish your round',uz:'5 daqiqa qoldi — oʻyinni yakunlang',ru:'Осталось 5 минут — закончи раунд',ar:'بقيت 5 دقائق — أنهِ جولتك'}),curLang());
+ const why=blockReason(p,ACTIVE.kind);if(why){save();timesUp(why)}
 },1000);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+// ---------- Parent Tools auto-lock: 5 min idle, or the app was in the background ≥20 s ----------
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();save();try{dispatchEvent(new Event('llc-pause'))}catch(e){}}else{if(SES.parent&&hiddenAt&&Date.now()-hiddenAt>=20000)lockParent(true);hiddenAt=0}});
+setInterval(()=>{if(SES.parent&&Date.now()-lastInput>300000)lockParent(true)},5000);
+// lockParent(): leave Parent Tools. Returns to the child who was playing before the PIN, else to "Who's learning".
+function lockParent(auto){if(!SES.parent)return;SES.parent=false;const k=SES.prevPid&&byId(SES.prevPid);SES.prevPid=null;$$('.sheet,.pinask').forEach(x=>x.remove());
+ if(k){SES.pid=k.id;go('play',{},false,true)}else{SES.pid=null;go(S?'who':'setup',{},false,true)}toast(auto?'Parent Tools locked':'Parent Tools locked')}
+
+// ---------- backup / restore / erase helpers (UI lives in Parent → Settings) ----------
+// backupCode(): never contains the PIN or lockout state; keeps at most 365 days.
+function backupCode(){const c=JSON.parse(JSON.stringify(S));delete c.pin;delete c.fails;delete c.lockUntil;delete c.lockN;const ks=Object.keys(c.days||{}).sort();while(ks.length>365)delete c.days[ks.shift()];c.backupAt=Date.now();
+ return 'LLC1:'+btoa(unescape(encodeURIComponent(JSON.stringify(c))))}
+function parseBackup(txt){try{txt=(txt||'').trim();if(!txt.startsWith('LLC1:'))return null;const d=JSON.parse(decodeURIComponent(escape(atob(txt.slice(5)))));if(!d||!Array.isArray(d.profiles)||!d.profiles.length)return null;d.days=d.days||{};d.flags=d.flags||[];return d}catch(e){return null}}
+function backupSummary(d){const when=new Date(d.backupAt||d.savedAt||Date.now());return `Backup from ${when.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})} · ${d.profiles.map(p=>p.name).join(', ')} · ${Object.keys(d.days||{}).length} days of progress`}
+async function shareBackup(){const c=backupCode();const name='little-language-club-backup-'+dayKey(S.profiles[0])+'.txt';
+ try{const f=new File([c],name,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Backup'});S.lastBackup=Date.now();save();return true}}catch(e){if(e&&e.name==='AbortError')return false}
+ try{const b=new Blob([c],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();S.lastBackup=Date.now();save();return true}catch(e){return false}}
+// restoreBackup(txt[,newPin]): asks for the PIN, shows a preview, keeps an undo copy for 24 h. Resolves true when done.
+async function restoreBackup(txt,newPin){const d=parseBackup(txt);if(!d){toast('That doesn’t look like a backup from this app.');return false}
+ if(S&&!await askPin('Replace current data?',`<p class="small">${esc(backupSummary(d))}</p><p class="small muted">This replaces the family on this device${SYNC_ON?' and on every device signed in to this account':''}. Enter the parent PIN to continue.</p>`))return false;
+ const pin=(S&&S.pin)||d.pin||newPin;if(!/^\d{4,12}$/.test(String(pin||''))){toast('Choose a parent PIN first.');return false}
+ try{if(S)localStorage.setItem(KEY+'-undo',JSON.stringify({at:Date.now(),S}))}catch(e){}
+ d.pin=String(pin);d.fails=0;d.lockUntil=0;d.lockN=0;delete d.demo;S=d;save();SES.pid=null;SES.parent=false;SES.prevPid=null;toast('Restored');go('who',{},false,true);return true}
+function canUndoRestore(){try{const u=JSON.parse(localStorage.getItem(KEY+'-undo')||'null');return !!(u&&Date.now()-u.at<86400000)}catch(e){return false}}
+async function undoRestore(){try{const u=JSON.parse(localStorage.getItem(KEY+'-undo')||'null');if(!u||Date.now()-u.at>86400000)return false;if(!await askPin('Undo the restore?'))return false;S=u.S;localStorage.removeItem(KEY+'-undo');save();SES.pid=null;SES.parent=false;go('who',{},false,true);return true}catch(e){return false}}
+// eraseFamily(): offers a backup first, needs the PIN, states the scope.
+async function eraseFamily(){const ok=await askPin('Erase everything?',`<p class="small">This erases all profiles, stars and reports on this device${SYNC_ON?' <b>and on every device signed in to this account</b>':''}. It can’t be undone.</p><p><button type="button" class="btn sm pri" id="ebk">Save a backup first</button></p><p class="small muted">Enter the parent PIN to erase.</p>`);
+ if(!ok)return false;S=null;save();SES.pid=null;SES.parent=false;SES.prevPid=null;SES.ui={};go('setup',{},false,true);return true}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='ebk'){e.preventDefault();shareBackup().then(ok=>toast(ok?'Backup saved':'Saving files isn’t available here — use Copy backup code'))}});
 
 // ---------- stars, tasks, missions ----------
-function award(p,n=1){p.stars+=n;rec(p).stars+=n;updTop()}
-function logTask(p,id,{ok=true,first=false,graded=false,star=true,skill=null}={}){
- const a=ACT[id];const r=rec(p);const academic=!(a&&a.subj==='Quran');
- if(academic){r.tasks++;r.graded++;if(first)r.first++;
- const s=a?a.subj:'Other';r.subj[s]=r.subj[s]||{c:0,a:0};r.subj[s].a++;if(first)r.subj[s].c++}
- if(academic&&skill){r.skills[skill]=r.skills[skill]||{c:0,a:0};r.skills[skill].a++;if(first)r.skills[skill].c++}
+// award(): at most 3 stars per activity per day and 20 per child per day (toy goals stay realistic);
+// pass key to refuse a second star for the same content on the same day. Returns stars actually given.
+const STAR_CAP_ACT=3,STAR_CAP_DAY=20;
+function award(p,n=1,id=null,key=null){if(!p||n<=0)return 0;const r=rec(p);r.starBy=r.starBy||{};
+ if(!id)id=CUR?(CUR.v==='act'&&CUR.params?CUR.params.id:CUR.v+(CUR.params&&CUR.params.id!=null?':'+CUR.params.id:'')):'misc';
+ const k=key!=null?id+'|'+key:null;r.starKeys=r.starKeys||[];if(k&&r.starKeys.includes(k))return 0;
+ const give=Math.max(0,Math.min(n,STAR_CAP_ACT-(r.starBy[id]||0),STAR_CAP_DAY-(r.stars||0)));if(!give)return 0;
+ if(k)r.starKeys.push(k);r.starBy[id]=(r.starBy[id]||0)+give;p.stars+=give;r.stars+=give;
+ if(p.sadaqah){const ev=+p.sadaqah||10;for(let i=0;i<give;i++){p.sqN=(p.sqN||0)+1;if(p.sqN%ev===0&&p.stars>0){p.stars--;p.sjar=(p.sjar||0)+1}}}
+ updTop();return give}
+const mPlan=p=>typeof missionPlan==='function'?missionPlan(p):((p.mission&&p.mission.acts)||[]);
+function missionActs(p){return (p.mission&&p.mission.on&&p.role!=='parent')?mPlan(p).filter(id=>(typeof PSEUDO!=='undefined'&&PSEUDO[id])?(id!=='quran'||p.quranOK):ACT[id]&&allowed(p,id)):[]}
+function nextMissionStep(p,except){const r=rec(p);return missionActs(p).find(id=>id!==except&&!r.mission.includes(id))}
+// missionStep(p,id): credit one mission step (only call on success). Completion: toast + 2 bonus stars once a day (not when the mission contains Quran).
+function missionStep(p,id){const r=rec(p);if(!p.mission||!p.mission.on||!mPlan(p).includes(id)||r.mission.includes(id))return false;r.mission.push(id);
+ const all=missionActs(p);if(all.length&&all.every(x=>r.mission.includes(x))&&!r.missionDone){r.missionDone=true;sfx('win');
+  if(!all.includes('quran')){p.stars+=2;r.stars+=2;updTop()}toast(L4({en:'Mission complete! Masha’Allah',uz:'Vazifa bajarildi! Mashaalloh',ru:'Миссия выполнена! Машаллах',ar:'اكتملت المهمة! ما شاء الله'}),curLang())}
+ else toast(L4({en:'Mission step complete!',uz:'Vazifa bosqichi bajarildi!',ru:'Шаг миссии выполнен!',ar:'اكتملت خطوة من المهمة!'}),curLang());save();return true}
+// logTask: ok=success; graded defaults to true except Action / Little ones / Quran (or a.noGrade).
+// Stars, level steps and mission credit only on ok. Returns stars given.
+const NOGRADE=['Action','Little ones','Quran'];
+function logTask(p,id,{ok=true,first=false,graded,star=true,skill=null,level=true,key=null}={}){
+ const a=ACT[id]||{};const r=rec(p);if(graded===undefined)graded=!NOGRADE.includes(a.subj)&&!a.noGrade;
+ if(a.subj!=='Quran')r.tasks++;
+ if(graded){r.graded++;if(first&&ok)r.first++;const s=a.subj||'Other';r.subj[s]=r.subj[s]||{c:0,a:0};r.subj[s].a++;if(first&&ok)r.subj[s].c++;
+  if(skill){r.skills[skill]=r.skills[skill]||{c:0,a:0};r.skills[skill].a++;if(first&&ok)r.skills[skill].c++}}
+ else r.plays=(r.plays||0)+1;
  r.acts[id]=(r.acts[id]||0)+1;
- if(star&&ok)award(p,1);
- if(p.mission.on&&p.mission.acts.includes(id)&&!r.mission.includes(id)){r.mission.push(id);toast('Mission step complete!')}
- const g=prog(p,id);g.n++;if(g.n>=6&&g.lvl<30){g.lvl++;g.n=0;toast('Level '+g.lvl+' unlocked!')}
- save();
+ const got=star&&ok?award(p,1,id,key):0;
+ if(ok)missionStep(p,id);
+ if(ok&&level&&!a.noLevel&&a.kind!=='quiz'){const g=prog(p,id);g.n++;if(g.n>=6&&g.lvl<30){g.lvl++;g.n=0;toast(L4({en:'Level '+g.lvl+' unlocked!',uz:g.lvl+'-daraja ochildi!',ru:'Открыт уровень '+g.lvl+'!',ar:'فُتح المستوى '+g.lvl+'!'}),curLang())}}
+ save();return got;
 }
-
-function logQ(p,e){const r=rec(p);r.ql=r.ql||[];if(r.ql.length>=400)r.ql.shift();r.ql.push({at:hhmm(p),...e});save()}
+// recent activities per profile (Continue row)
+function noteRecent(p,id){if(!p||!id)return;p.recent=[id,...(p.recent||[]).filter(x=>x!==id)].slice(0,6)}
+const recentActs=p=>((p&&p.recent)||[]).filter(id=>ACT[id]&&ACT[id].subj!=='Quran').slice(0,3);
+// logQ: every question gets a stable id (flags should use it, not the array index)
+let QN=0;
+function logQ(p,e){const r=rec(p);r.ql=r.ql||[];if(r.ql.length>=400)r.ql.shift();r.ql.push({id:Date.now().toString(36)+'-'+(QN++).toString(36),at:hhmm(p),...e});save()}
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return (d.textContent||'').trim()||h};
-function celebrate(el){try{SFX.tone(660,.1,'triangle',.12);setTimeout(()=>SFX.tone(880,.14,'triangle',.12),90);setTimeout(()=>SFX.tone(1175,.2,'triangle',.1),190)}catch(e){}
+function celebrate(el){sfx('win');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.className='confetti';el.appendChild(c);const W=c.width=el.clientWidth,H=c.height=el.clientHeight,g=c.getContext('2d');
  const cols=['#9C7B45','#C9A86A','#313B33','#7C8A6E','#B0413E','#E2B33C'];const ps=[...Array(70)].map(()=>({x:W/2,y:H*.45,vx:(Math.random()-.5)*520,vy:-Math.random()*520-120,r:Math.random()*6,s:3+Math.random()*5,c:cols[Math.floor(Math.random()*cols.length)]}));let t0=performance.now();
  const f=t=>{const dt=.016,el2=(t-t0)/1000;g.clearRect(0,0,W,H);ps.forEach(q=>{q.vy+=900*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=.2;g.save();g.translate(q.x,q.y);g.rotate(q.r);g.fillStyle=q.c;g.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);g.restore()});if(el2<1.6&&c.isConnected)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}
-// ---------- routing with a real Back stack ----------
+// ---------- routing with a real Back stack (+ hardware / swipe Back) ----------
 const HIST=[];let CUR=null;
 const TOPS=['play','quran','stories','goals','parent'];
 function go(v,params={},push=true,reset=false){
- if(reset)HIST.length=0;else if(push&&CUR){CUR.params={...(CUR.params||{}),y:scrollY};HIST.push(CUR)}
+ if(reset)HIST.length=0;else if(push&&CUR){CUR.params={...(CUR.params||{}),y:scrollY};HIST.push(CUR);if(HIST.length>20)HIST.shift()}
  CUR={v,params};render();
 }
 function back(){
- if(CUR&&CUR.v==='pin'){go('who',{},false,true);return}
- if(HIST.length){CUR=HIST.pop();render()}else if(CUR&&CUR.v!=='who'){go('who',{},false,true)}
+ if($('.tz')||$('.timesup:not(.pinask)'))return; // gated full-screen play / time's up: Back does nothing
+ if(HIST.length){CUR=HIST.pop();render();return}
+ if(!CUR||CUR.v==='who')return;
+ if((CUR.v==='pin'||CUR.v==='pinreset')&&P()){go('play',{},false,true);return}// cancel PIN: keep the child signed in
+ go(S?'who':'setup',{},false,true);
 }
+// one "trap" history entry keeps hardware/swipe Back inside the app
+let HTRAP=false;
+function armHist(){if(HTRAP)return;try{history.pushState({llc:1},'');HTRAP=true}catch(e){}}
+addEventListener('popstate',()=>{HTRAP=false;if(!CUR||CUR.v==='who'||CUR.v==='setup')return;
+ if($('.sheet')){$$('.sheet').forEach(x=>x.remove());armHist();return}
+ if(HIST.length||!TOPS.includes(CUR.v))back();
+ armHist()});
+function confirmSheet(title,text,yes,cb){const d=document.createElement('div');d.className='sheet';
+ d.innerHTML=`<div class="sheetbox" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h3${langAttr()}>${esc(title)}</h3><p class="muted"${langAttr()}>${esc(text)}</p><div class="row"><button class="btn pri" data-y>${esc(yes)}</button><button class="btn" data-n>${esc(L4({en:'Cancel',uz:'Bekor qilish',ru:'Отмена',ar:'إلغاء'}))}</button></div></div>`;
+ document.body.appendChild(d);const ek=e=>{if(e.key==='Escape')close()};const close=()=>{d.remove();removeEventListener('keydown',ek)};addEventListener('keydown',ek);
+ d.onclick=e=>{if(e.target===d)close()};$('[data-n]',d).onclick=close;$('[data-y]',d).onclick=()=>{close();cb()};setTimeout(()=>$('[data-y]',d).focus(),20)}
 $('#backBtn').onclick=back;
-$('#whoBtn').onclick=()=>{SES.parent=false;go('who',{},false,true)};
-$$('#nav button').forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(t==='parent'&&!SES.parent){go('pin',{to:'parent'});return}if(CUR&&CUR.v===t)return;go(t,{})});
+$('#whoBtn').onclick=()=>{if(SES.parent){lockParent();return}
+ const sw=()=>{SES.pid=null;go('who',{},false,true)};
+ if(CUR&&(CUR.v==='act'||ACTIVE))confirmSheet(L4({en:'Switch person?',uz:'Boshqa odamga oʻtasizmi?',ru:'Сменить игрока?',ar:'تغيير الشخص؟'}),L4({en:'This will leave the activity you are playing.',uz:'Bu oʻynayotgan mashgʻulotingizdan chiqaradi.',ru:'Это закроет текущее занятие.',ar:'سيؤدي هذا إلى مغادرة النشاط الحالي.'}),L4({en:'Switch',uz:'Oʻtish',ru:'Сменить',ar:'تغيير'}),sw);
+ else sw()};
+$$('#nav button').forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(t==='parent'&&!SES.parent){go('pin',{to:'parent'});return}if(CUR&&CUR.v===t&&!HIST.length)return;go(t,{},false,true)});
 function updTop(){
  const p=P();$('#starPill').hidden=!p;$('#whoBtn').hidden=!p;$('#nav').hidden=!p;
- if(p){$('#starN').textContent=p.stars.toLocaleString();$('#whoBtn').textContent=p.role==='parent'?'Parent':p.name;
+ if(p){$('#starN').textContent=p.stars.toLocaleString();$('#whoBtn').textContent=SES.parent?'Parent · Lock':p.role==='parent'?'Parent':p.name;
+  $('#whoBtn').setAttribute('aria-label',SES.parent?'Lock Parent Tools':'Switch person ('+p.name+')');
   const gb=$('#nav [data-tab=goals]');gb.hidden=p.role!=='parent'&&!p.goalsOn;
   const qb=$('#nav [data-tab=quran]');qb.hidden=p.role!=='parent'&&!p.quranOK;}
 }
 function render(){
- const app=$('#app');ACTIVE=null;stopSpeak();document.body.classList.remove('gaming');
+ const app=$('#app');ACTIVE=null;stopSpeak();stopMedia();document.body.classList.remove('gaming','inact');
+ $$('.tz,.sheet').forEach(x=>x.remove());if(document.body.classList.contains('ufsb')){document.body.classList.remove('ufsb');try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
  const v=CUR.v;
+ if(v==='setup'&&!SYNC_OK){app.innerHTML=`<div class="card" style="max-width:420px;margin:40px auto;text-align:center"><p style="font-weight:800">Looking for your family…</p><p class="small muted">Checking your private Claude storage. This takes a few seconds.</p></div>`;$('#backBtn').hidden=true;updTop();whenSynced().then(()=>{if(CUR&&CUR.v==='setup')render()});return}
+ const p=P();
  $('#backBtn').hidden=v==='who'||(HIST.length===0&&(TOPS.includes(v)||(v==='setup'&&!S)));
- $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===v||(v.startsWith('p-')&&b.dataset.tab==='parent')||((v==='act'||v==='cat')&&b.dataset.tab==='play')||(v==='story'&&b.dataset.tab==='stories')));
- if(TOPS.includes(v))try{history.replaceState(null,'','#'+v)}catch(e){}
+ $('#backLbl').textContent=v==='act'?L4({en:'Exit',uz:'Chiqish',ru:'Выход',ar:'خروج'}):L4({en:'Back',uz:'Orqaga',ru:'Назад',ar:'رجوع'});
+ $$('#nav button').forEach(b=>{const on=b.dataset.tab===v||(v.startsWith('p-')&&b.dataset.tab==='parent')||((v==='act'||v==='cat')&&b.dataset.tab==='play')||((v==='story'||v==='sport'||v==='sports')&&b.dataset.tab==='stories');b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ if(TOPS.includes(v))try{history.replaceState(history.state,'','#'+v)}catch(e){}
+ document.body.classList.toggle('par',!!SES.parent||!!(p&&p.role==='parent'));document.body.classList.toggle('pre',isPreReader(p));
  updTop();applyTheme();
- const fn=VIEWS[v];app.innerHTML='';fn(app,CUR.params||{});
+ const fn=VIEWS[v];app.innerHTML='';$$('.uov').forEach(x=>x.remove());fn(app,CUR.params||{});
  const y=CUR.params&&CUR.params.y||0;scrollTo(0,y);if(y)requestAnimationFrame(()=>scrollTo(0,y));
+ if(v!=='who'&&v!=='setup')armHist();
 }
+// screen-reader feedback + Salah banner: watch for new nodes
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;
+ if(n.classList.contains('fb')&&!n.hasAttribute('aria-live'))n.setAttribute('aria-live','polite');
+ if(n.querySelectorAll)n.querySelectorAll('.fb:not([aria-live])').forEach(x=>x.setAttribute('aria-live','polite'));
+ if(n.classList.contains('salahb')){if($('.tz'))go('play',{},false,true);haltActivity(true);if(mediaPlaying(true))MEDIA_HOLD=true;}}
+ for(const m of ms)for(const n of m.removedNodes)if(n.nodeType===1&&n.classList&&n.classList.contains('salahb')&&!$('.timesup:not(.pinask)'))MEDIA_HOLD=false;
+}).observe(document.body,{childList:true,subtree:true});
 const KID_THEMES={afia:['Afia (default)','#313B33','#F8F5EE'],rose:['Pink','#B4426A','#FDF1F4'],ocean:['Blue','#2F5F8F','#EEF5FB'],mint:['Green','#2F6E54','#EEF7F2'],lavender:['Purple','#5B4A8B','#F4F1FA'],sunshine:['Yellow','#8A5A12','#FFF8E8']};
 function applyTheme(){const p=P();const t=p&&p.role==='child'&&!SES.parent&&p.theme&&p.theme!=='afia'?p.theme:'';if(t)document.body.dataset.kid=t;else delete document.body.dataset.kid}
 const VIEWS={};
@@ -202,117 +368,152 @@ const VIEWS={};
 // ---------- who's playing ----------
 VIEWS.who=app=>{
  if(!S)return go('setup',{},false,true);
- SES.pid=null;updTop();
+ SES.pid=null;SES.parent=false;SES.prevPid=null;updTop();
  const kids=S.profiles.filter(p=>p.role==='child');
- app.innerHTML=`<style>.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;margin-top:18px}
- .kid{min-height:150px;border-radius:24px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px}
+ app.innerHTML=`<style>.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:14px;margin-top:18px}
+ .kid{min-height:140px;border-radius:24px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;padding:10px}
+ .kid.par{min-height:64px;flex-direction:row;font-size:16px;grid-column:1/-1;justify-self:start;padding:0 18px;border-radius:32px}.kid.par .av{width:40px;height:40px}.kid.par .av svg{width:22px;height:22px}
  .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brass);font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700}
- .kid small{font-size:13px;color:var(--mut);font-weight:700}.hero{display:grid;gap:6px;max-width:640px}</style>
+ .kid small{font-size:14px;color:var(--mut);font-weight:700}.hero{display:grid;gap:6px;max-width:640px}</style>
  <div class="hero"><h1>Who’s learning today?</h1><p class="muted">Children tap their name to start. Parent Tools ask for the parent PIN.</p></div>
- <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(k.name[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
- <button class="kid" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent<small>PIN required</small></button></div>
- <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 1234). ':''}Your family’s profiles and progress are saved on this device and browser only.</p>
+ <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
+ <button class="kid par" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent · PIN</button></div>
+ <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 1234). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
  <div class="row" style="margin-top:6px"><button class="btn sm" id="fbk">Send feedback</button>${S.demo?'<button class="btn sm pri" id="own">Create my own family</button>':''}</div>`;
  $('#fbk',app).onclick=()=>go('feedback');if($('#own',app))$('#own',app).onclick=()=>go('setup',{fromDemo:1});
  $$('[data-k]',app).forEach(b=>b.onclick=()=>{SES.pid=b.dataset.k;SES.parent=false;go('play',{},false,true)});
  $('[data-parent]',app).onclick=()=>go('pin',{to:'parent'});
 };
+function unlockParent(to){SES.parent=true;const cur=P();if(cur&&cur.role==='child')SES.prevPid=cur.id;const par=S.profiles.find(p=>p.role==='parent');if(par&&(!cur||cur.role!=='parent'))SES.pid=par.id;lastInput=Date.now();go(VIEWS[to]?to:'parent',{},false,true)}
 VIEWS.pin=(app,prm)=>{
- const locked=()=>Date.now()<S.lockUntil;
  app.innerHTML=`<div class="card" style="max-width:420px;margin:30px auto"><h2>Parent PIN</h2><p class="muted small">Enter your 4–12 digit parent PIN.</p>
- <form id="pf"><input type="password" inputmode="numeric" autocomplete="off" id="pinIn" maxlength="12" aria-label="PIN"><div class="fb bad" id="pmsg"></div><button class="btn pri" style="width:100%">Unlock Parent Tools</button></form><button class="btn" id="fgt" style="width:100%;margin-top:10px">Forgot PIN? Reset it</button></div>`;
- $('#fgt').onclick=()=>go('pinreset',{to:prm.to});
- const m=$('#pmsg');
- if(locked())m.textContent='Too many tries. Wait a moment and try again.';
- $('#pinIn').focus();
- $('#pf').onsubmit=e=>{e.preventDefault();
-  if(locked()){m.textContent='Too many tries. Wait '+Math.ceil((S.lockUntil-Date.now())/1000)+' seconds.';return}
-  if($('#pinIn').value===S.pin){S.fails=0;save();SES.parent=true;const par=S.profiles.find(p=>p.role==='parent');if(!P()||P().role!=='parent')SES.pid=par.id;go(VIEWS[prm.to]?prm.to:'parent',{},false,true)}
-  else{S.fails++;if(S.fails>=5){S.lockUntil=Date.now()+30000;S.fails=0}save();m.textContent='That PIN didn’t match.';$('#pinIn').value='';$('#pinIn').classList.add('shake');setTimeout(()=>$('#pinIn').classList.remove('shake'),400)}
- };
+ <form id="pf"><input type="password" inputmode="numeric" autocomplete="off" id="pinIn" maxlength="12" aria-label="PIN"><div class="fb bad" id="pmsg" aria-live="polite"></div><button class="btn pri" style="width:100%">Unlock Parent Tools</button></form>
+ <div class="row" style="margin-top:10px"><button class="btn" id="pcx" style="flex:1">Cancel</button><button class="btn" id="fgt" style="flex:1">Forgot PIN?</button></div></div>`;
+ $('#pcx').onclick=back;$('#fgt').onclick=()=>go('pinreset',{to:prm.to});
+ const m=$('#pmsg'),inp=$('#pinIn');let tl=0;
+ const tickLock=()=>{const w=pinWait();inp.disabled=!!w;clearTimeout(tl);if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';tl=setTimeout(()=>{if(inp.isConnected)tickLock()},1000)}else if(/^Too many/.test(m.textContent)){m.textContent='';inp.focus()}};
+ tickLock();if(!inp.disabled)inp.focus();
+ $('#pf').onsubmit=e=>{e.preventDefault();const c=checkPin(inp.value);if(c.ok){unlockParent(prm.to);return}
+  m.textContent=c.msg;inp.value='';inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),400);tickLock()};
 };
-
+// PIN reset: parent's full name + a 3-digit × 2-digit product (wrong answers count toward the PIN lockout), then a 60-second wait.
 VIEWS.pinreset=(app,prm)=>{
- const a=rnd(12,29),b=rnd(11,19);let step=1;
- const draw=()=>{app.innerHTML=`<div class="card" style="max-width:440px;margin:30px auto"><h2>Reset parent PIN</h2>
- ${step===1?`<p class="muted small">First, confirm you’re a grown-up. In the Afia app this step asks for your Afia account password instead.</p>
- <form id="rf"><label for="ra">What is ${a} × ${b}?</label><input type="text" inputmode="numeric" id="ra" autocomplete="off"><div class="fb bad" id="rm"></div><button class="btn pri" style="width:100%">Continue</button></form>`
- :`<p class="muted small">Choose a new PIN of 4 to 12 digits.</p><form id="rf"><label for="n1">New PIN</label><input type="password" inputmode="numeric" id="n1" maxlength="12"><label for="n2">Repeat new PIN</label><input type="password" inputmode="numeric" id="n2" maxlength="12"><div class="fb bad" id="rm"></div><button class="btn pri" style="width:100%">Save new PIN</button></form>`}</div>`;
-  $('#rf').onsubmit=e=>{e.preventDefault();const m=$('#rm');
-   if(step===1){if(+$('#ra').value.trim()===a*b){step=2;draw();$('#n1').focus()}else{m.textContent='That’s not right. Ask a parent to help.';$('#ra').value=''}return}
+ const par=S.profiles.find(p=>p.role==='parent');let a,b,step=1,iv=0;const newQ=()=>{a=rnd(112,989);b=rnd(13,97)};newQ();
+ const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+ const draw=msg=>{clearInterval(iv);app.innerHTML=`<div class="card" style="max-width:460px;margin:30px auto"><h2>Reset parent PIN</h2>
+ ${step===1?`<p class="muted small">Grown-ups only. Wrong answers count toward the PIN lockout.</p>
+ <form id="rf"><label for="rn">Parent’s full name, exactly as it was set up</label><input type="text" id="rn" autocomplete="off" autocapitalize="words" spellcheck="false"><label for="ra">What is ${a} × ${b}?</label><input type="text" inputmode="numeric" id="ra" autocomplete="off"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Continue</button></form>`
+ :step===2?`<p>For safety, please wait <b id="rw">60</b> seconds. A grown-up should stay with the device.</p>`
+ :`<p class="muted small">Choose a new PIN of 4 to 12 digits.</p><form id="rf"><label for="n1">New PIN</label><input type="password" inputmode="numeric" id="n1" maxlength="12" autocomplete="new-password"><label for="n2">Repeat new PIN</label><input type="password" inputmode="numeric" id="n2" maxlength="12" autocomplete="new-password"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Save new PIN</button></form>`}
+ <button class="btn" id="rcx" style="width:100%;margin-top:10px">Cancel</button></div>`;
+  $('#rcx').onclick=back;
+  if(step===2){let n=60;iv=setInterval(()=>{if(!$('#rw')){clearInterval(iv);return}n--;$('#rw').textContent=n;if(n<=0){step=3;draw()}},1000);return}
+  const m=$('#rm');if(msg)m.textContent=msg;else if(step===1&&pinWait())m.textContent='Too many tries. Wait '+fmtWait(pinWait())+'.';
+  $('#rf').onsubmit=e=>{e.preventDefault();
+   if(step===1){const w=pinWait();if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';return}
+    if(par&&norm($('#rn').value)===norm(par.name)&&+$('#ra').value.trim()===a*b){step=2;draw();return}
+    pinFail();newQ();draw(pinWait()?'Too many tries. Wait '+fmtWait(pinWait())+'.':'That’s not right. Ask a parent to help.');return}
    const p1=$('#n1').value,p2=$('#n2').value;if(!/^\d{4,12}$/.test(p1)){m.textContent='Use 4 to 12 digits.';return}if(p1!==p2){m.textContent='The PINs don’t match.';return}
-   S.pin=p1;S.fails=0;S.lockUntil=0;save();SES.parent=true;const par=S.profiles.find(p=>p.role==='parent');if(!P()||P().role!=='parent')SES.pid=par.id;toast('PIN reset. Parent Tools unlocked.');go(VIEWS[prm.to]?prm.to:'parent',{},false,true)};
-  const f=$('#ra')||$('#n1');f&&f.focus()};
+   S.pin=p1;S.fails=0;S.lockUntil=0;S.lockN=0;save();toast('PIN reset. Parent Tools unlocked.');unlockParent(prm.to)};
+  const f=$('#rn')||$('#n1');f&&f.focus()};
  draw();
 };
+// activity titles/descriptions in 4 languages (en stays on ACT[id].title/desc); a game may also carry its own t4/d4
+const ACT_T4={letters:{t:{uz:'Harflar va yozish',ru:'Буквы и прописи',ar:'الحروف والكتابة'},d:{uz:'Harflarni yozing, nomi va tovushini eshiting, toʻrt tilda fonetika oʻyinlari.',ru:'Обводи буквы, слушай их названия и звуки, играй в звуки на четырёх языках.',ar:'تتبّع الحروف واسمع أسماءها وأصواتها، والعب ألعاب الأصوات بأربع لغات.'}},tables:{t:{uz:'Karra jadvali',ru:'Таблица умножения',ar:'تحدي جدول الضرب'},d:{uz:'Xotirjam mashq, 60 soniyalik raundlar va yetishmayotgan son jumboqlari.',ru:'Спокойная тренировка, раунды по 60 секунд и задачи с пропущенным числом.',ar:'تدريب هادئ وجولات من 60 ثانية وألغاز العدد الناقص.'}},clock:{t:{uz:'Soat necha?',ru:'Который час?',ar:'كم الساعة؟'},d:{uz:'Soatni oʻqing va qoʻying: butun, yarim, chorak, har qanday daqiqa.',ru:'Читай и ставь время: ровно, половина, четверть, любая минута.',ar:'اقرأ الساعة واضبطها: تمامًا، والنصف، والربع، وأي دقيقة.'}},hijri:{t:{uz:'Islomiy oylar',ru:'Исламские месяцы',ar:'الشهور الهجرية'},d:{uz:'Hijriy taqvim va oy: 12 oy tartibi va bugungi hijriy sana.',ru:'Календарь хиджры и луна: 12 месяцев по порядку и сегодняшняя дата.',ar:'التقويم الهجري والقمر: الشهور الاثنا عشر بالترتيب وتاريخ اليوم.'}},worldmap:{t:{uz:'Xarita kashfiyotchisi',ru:'Исследователь карты',ar:'مستكشف الخريطة'},d:{uz:'Xaritada mamlakatlar, poytaxtlar, daryolar va islomiy meros joylarini toping.',ru:'Найди на карте страны, столицы, реки и места исламского наследия.',ar:'اعثر على الدول والعواصم والأنهار ومواقع التراث الإسلامي على الخريطة.'}},mathpractice:{t:{uz:'Matematika mashqi',ru:'Тренировка по математике',ar:'تمارين الرياضيات'},d:{uz:'Sinfingizga mos matematika: mashq, aralash takror yoki test.',ru:'Математика по классу: тренировка, повторение или тест.',ar:'رياضيات تناسب صفك: تدريب أو مراجعة أو اختبار.'}},quizmath:{t:{uz:'Matematika testi',ru:'Тест по математике',ar:'اختبار الرياضيات'},d:{uz:'Sinfingizdan sakkiz savol.',ru:'Восемь вопросов по твоему классу.',ar:'ثمانية أسئلة من صفك.'}},wordhunt:{t:{uz:'Soʻz ovi',ru:'Охота за словами',ar:'صيد الكلمات'},d:{uz:'Soʻzlar, rasmlar va maʼnolarni moslang.',ru:'Соединяй слова, картинки и значения.',ar:'طابق الكلمات والصور والمعاني.'}},readpractice:{t:{uz:'Oʻqish mashqi',ru:'Тренировка чтения',ar:'تدريب القراءة'},d:{uz:'Avval qisqa matnni oʻqing, keyin savollarga javob bering.',ru:'Прочитай короткий текст, потом ответь на вопросы.',ar:'اقرأ نصًا قصيرًا ثم أجب عن الأسئلة.'}},quizreading:{t:{uz:'Oʻqish testi',ru:'Тест по чтению',ar:'اختبار القراءة'},d:{uz:'Matnni oʻqing va javob bering.',ru:'Прочитай текст и ответь.',ar:'اقرأ النص ثم أجب.'}},quizscience:{t:{uz:'Fan testi',ru:'Тест по науке',ar:'اختبار العلوم'},d:{uz:'Sinfingizga mos sakkiz savol.',ru:'Восемь вопросов для твоего класса.',ar:'ثمانية أسئلة تناسب صفك.'}},quizquran:{t:{uz:'Qurʼon savollari',ru:'Вопросы о Коране',ar:'أسئلة عن القرآن'},d:{uz:'Qurʼon, uning suralari va tarixi haqida savollar.',ru:'Вопросы о Коране, его сурах и истории.',ar:'أسئلة عن القرآن وسوره وتاريخه.'}},quizlang:{t:{uz:'Dunyo tillari testi',ru:'Тест по языкам мира',ar:'اختبار لغات العالم'},d:{uz:'Oʻzbek, rus, arab yoki ingliz tilida qanday aytiladi? Har soʻzni eshiting.',ru:'Как сказать это по-узбекски, по-русски, по-арабски или по-английски?',ar:'كيف تقولها بالأوزبكية أو الروسية أو العربية أو الإنجليزية؟'}},review:{t:{uz:'Kunlik takror',ru:'Ежедневное повторение',ar:'المراجعة اليومية'},d:{uz:'Xato qilgan savollaringiz kerakli kunda qaytadi.',ru:'Вопросы с ошибками возвращаются в нужный день.',ar:'الأسئلة التي أخطأت فيها تعود في اليوم المناسب.'}},storycheck:{t:{uz:'Hikoya savollari',ru:'Вопросы к рассказу',ar:'أسئلة القصة'},d:{uz:'Hikoyani oʻzingiz oʻqing, keyin savollarga javob bering.',ru:'Прочитай рассказ сам, потом ответь на вопросы.',ar:'اقرأ القصة بنفسك ثم أجب عن الأسئلة.'}},tiny:{t:{uz:'Kichkintoylar oʻyini',ru:'Игры для малышей',ar:'ألعاب الصغار'},d:{uz:'Bosing va tinglang: ranglar, shakllar, sanash va boshqalar.',ru:'Нажимай и слушай: цвета, фигуры, счёт и многое другое.',ar:'المس واستمع: ألوان وأشكال وعدّ والمزيد.'}},firstletter:{t:{uz:'Birinchi harf',ru:'Первая буква',ar:'الحرف الأول'},d:{uz:'Qarang, tinglang va soʻz qaysi harf bilan boshlanishini tanlang.',ru:'Смотри, слушай и выбери, с какой буквы начинается слово.',ar:'انظر واستمع واختر الحرف الذي تبدأ به الكلمة.'}},bakery:{t:{uz:'Novvoyxona buyurtmalari',ru:'Заказы в пекарне',ar:'طلبات المخبز'},d:{uz:'Pirog va laganlarni teng qismlarga boʻling: kasrlar.',ru:'Режь пироги на равные части: дроби.',ar:'قطّع الفطائر إلى أجزاء متساوية: الكسور.'}},camel:{t:{uz:'Tuya vohaga',ru:'Верблюд к оазису',ar:'الجمل إلى الواحة'},d:{uz:'Tuyani dasturlang: strelkalar, takrorlar, shartlar.',ru:'Запрограммируй верблюда: стрелки, циклы, условия.',ar:'برمج الجمل: أسهم وتكرار وشروط.'}},foodchain:{t:{uz:'Oziq zanjiri',ru:'Пищевая цепь',ar:'السلسلة الغذائية'},d:{uz:'Oziq zanjirlarini tuzing: kim nimani yeydi.',ru:'Строй пищевые цепи: кто кого ест.',ar:'ابنِ السلاسل الغذائية: من يأكل ماذا.'}},hanoi:{t:{uz:'Xanoy minorasi',ru:'Ханойская башня',ar:'برج هانوي'},d:{uz:'Minorani belgilangan qoziqqa oʻtkazing.',ru:'Перенеси башню на отмеченный стержень.',ar:'انقل البرج كله إلى الوتد المحدد.'}},memory:{t:{uz:'Xotira',ru:'Память',ar:'الذاكرة'},d:{uz:'Kartalarni oching va juftlarni toping.',ru:'Открывай карточки и находи пары.',ar:'اقلب البطاقات وجد الأزواج المتطابقة.'}},patterns:{t:{uz:'Naqsh quruvchi',ru:'Узоры',ar:'صانع الأنماط'},d:{uz:'Qoidani toping va naqshni davom ettiring.',ru:'Найди правило и продолжи узор.',ar:'اكتشف القاعدة وأكمل النمط.'}},rocket:{t:{uz:'Son oʻqi raketasi',ru:'Ракета на числовой прямой',ar:'صاروخ خط الأعداد'},d:{uz:'Raketani son oʻqi boʻylab uchiring.',ru:'Запусти ракету по числовой прямой.',ar:'طِر بالصاروخ على خط الأعداد.'}},spelling:{t:{uz:'Imlo',ru:'Правописание',ar:'التهجئة'},d:{uz:'Soʻzni harf kartalaridan tuzing.',ru:'Собери слово из букв.',ar:'ركّب الكلمة من بطاقات الحروف.'}},sudoku:{t:{uz:'Sudoku',ru:'Судоку',ar:'سودوكو'},d:{uz:'Har qator, ustun va qutida har belgi bir marta boʻlsin.',ru:'Заполни сетку: каждый символ по разу в строке, столбце и блоке.',ar:'املأ الشبكة: كل رمز مرة واحدة في كل صف وعمود ومربع.'}},trails:{t:{uz:'Son yoʻlakchalari',ru:'Числовые тропинки',ar:'مسارات الأعداد'},d:{uz:'Yoʻlakni toʻgʻri tartibda bosib tugating.',ru:'Нажимай плитки по порядку.',ar:'المس البلاطات بالترتيب الصحيح.'}},balance:{t:{uz:'Tarozi',ru:'Весы',ar:'الميزان'},d:{uz:'Ikki tomonni tenglashtiradigan nomaʼlum vaznni toping.',ru:'Найди неизвестный вес, чтобы весы уравновесились.',ar:'جد الوزن المجهول الذي يوازن الكفتين.'}},circuit:{t:{uz:'Chiroqni yoq',ru:'Зажги лампу',ar:'أضئ المصباح'},d:{uz:'Zanjirni yoping: batareya, simlar, kalitlar, chiroqlar.',ru:'Замкни цепь: батарейка, провода, выключатели, лампы.',ar:'أغلق الدائرة: بطارية وأسلاك ومفاتيح ومصابيح.'}},garage:{t:{uz:'Jumboq garaji',ru:'Гараж-головоломка',ar:'مرآب الألغاز'},d:{uz:'Qizil mashinaga yoʻl ochish uchun mashinalarni suring.',ru:'Двигай машины, чтобы освободить путь красной.',ar:'حرّك السيارات لتفتح الطريق للسيارة الحمراء.'}},market:{t:{uz:'Bozor rastasi',ru:'Торговая лавка',ar:'كشك السوق'},d:{uz:'Soting, byudjet bilan xarid qiling, jamgʻaring va ulashing.',ru:'Продавай, покупай по бюджету, копи и делись.',ar:'بِع واشترِ بميزانية وادّخر وتصدّق.'}},merge:{t:{uz:'Meva birlashtirish',ru:'Слияние фруктов',ar:'دمج الفواكه'},d:{uz:'Ikkita bir xil meva birlashib kattarogʻiga aylanadi.',ru:'Два одинаковых фрукта сливаются в больший.',ar:'ثمرتان متشابهتان تندمجان في ثمرة أكبر.'}},plantlab:{t:{uz:'Oʻsimlik laboratoriyasi',ru:'Лаборатория растений',ar:'مختبر النبات'},d:{uz:'Har bir oʻsimlikka nima kerakligini adolatli tajriba bilan toping.',ru:'Честные опыты: что нужно каждому растению.',ar:'أجرِ تجارب عادلة لتعرف ما يحتاجه كل نبات.'}},snake:{t:{uz:'Ilon',ru:'Змейка',ar:'الثعبان'},d:{uz:'Ilonni xurmolarga yoʻnaltiring.',ru:'Веди змейку к финикам.',ar:'وجّه الثعبان إلى التمر.'}},stack:{t:{uz:'Minora',ru:'Башня',ar:'برج المكعبات'},d:{uz:'Har bir blokni tushirish uchun bosing. Minoralar quring.',ru:'Нажимай, чтобы ронять блоки. Строй минареты.',ar:'المس لإسقاط كل مكعب. ابنِ المآذن.'}},timeline:{t:{uz:'Vaqt chizigʻi',ru:'Лента времени',ar:'الخط الزمني'},d:{uz:'Voqealarni tartibga qoʻying: Siyrat va islom tarixi.',ru:'Расставь события по порядку: Сира и история ислама.',ar:'رتّب الأحداث: السيرة والتاريخ الإسلامي.'}},archery:{t:{uz:'Kamondan otish',ru:'Стрельба из лука',ar:'الرماية'},d:{uz:'Torting, oltinni nishonga oling va shamolga eʼtibor bering.',ru:'Натягивай, целься в золото и учитывай ветер.',ar:'اسحب وصوّب نحو الذهبي وانتبه للريح.'}},umar:{t:{uz:'Ibrohimning sayohati',ru:'Путешествие Ибрахима',ar:'رحلة إبراهيم'},d:{uz:'Ibrohim bilan 99 bosqich boʻylab yuguring va sakrang.',ru:'Беги и прыгай с Ибрахимом через 99 уровней.',ar:'اركض واقفز مع إبراهيم عبر 99 مستوى.'}}};
+const aT=(id,a=ACT[id])=>a?(a.t4?L4({en:a.title,...a.t4}):ACT_T4[id]?L4({en:a.title,...ACT_T4[id].t}):a.title):id;
+const aD=(id,a=ACT[id])=>a?(a.d4?L4({en:a.desc,...a.d4}):ACT_T4[id]?L4({en:a.desc,...ACT_T4[id].d}):a.desc):'';
 // ---------- Play home: categories first ----------
-const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–4','#F6E3D6'],Action:['Action','Fast games for quick fingers','#E9DCC3'],Math:['Math','Numbers, fractions and equations','#E3E7D6'],Logic:['Puzzles & logic','Think it through','#E6DED3'],Language:['Words & spelling','Letters, words, four languages','#E8E1CC'],Reading:['Reading','Short passages and questions','#E1E6DF'],Science:['Science','Experiments, circuits, nature','#DCE6E0'],History:['History','Islamic history in order','#EADFD0'],Money:['Money','Shopping and change','#E4E3CF'],Coding:['Coding','Program a camel','#DFE2E6'],Geography:['Geography','Maps of the Muslim world','#DDE6DA'],'World languages':['World languages','English, Uzbek, Russian, Arabic','#E5DFE3']};
+const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–4','#F6E3D6'],Action:['Action','Fast games for quick fingers','#E9DCC3'],Math:['Math','Numbers, fractions and equations','#E3E7D6'],Logic:['Puzzles & logic','Think it through','#E6DED3'],Language:['Words & spelling','Letters, words, four languages','#E8E1CC'],Reading:['Reading','Short passages and questions','#E1E6DF'],Science:['Science','Experiments, circuits, nature','#DCE6E0'],History:['History','Islamic history in order','#EADFD0'],Money:['Money','Earn, spend, save, give','#E4E3CF'],Coding:['Coding','Think like a programmer','#DFE2E6'],Geography:['Geography','Maps of the Muslim world','#DDE6DA'],'World languages':['World languages','English, Uzbek, Russian, Arabic','#E5DFE3']};
 const fitsAge=(p,a)=>{const[lo,hi]=a.ages||[3,99];return p.age>=lo&&p.age<=hi};
 // what one profile can see: approved, age-appropriate, plus anything a parent starred for them
-function visibleFor(p){if(p.range){const[lo,hi]=p.range;return Object.entries(ACT).filter(([id,a])=>{const[a1,a2]=a.ages||[3,99];return a.subj!=='Quran'&&a1<=hi&&a2>=lo})}return Object.entries(ACT).filter(([id,a])=>a.subj!=='Quran'&&(p.role==='parent'||(allowed(p,id)&&fitsAge(p,a))||(p.starred||[]).includes(id)))}
+function visibleFor(p){if(p.range){const[lo,hi]=p.range;return Object.entries(ACT).filter(([id,a])=>{const[a1,a2]=a.ages||[3,99];return !a.hidden&&a.subj!=='Quran'&&a1<=hi&&a2>=lo})}return Object.entries(ACT).filter(([id,a])=>!a.hidden&&a.subj!=='Quran'&&(p.role==='parent'||(allowed(p,id)&&fitsAge(p,a))||(p.starred||[]).includes(id)))}
 function viewer(){const p=P();const ui=SES.ui.play=SES.ui.play||{};if(p.role==='parent'){const ks=S.profiles.filter(x=>x.role==='child');if(ui.as===undefined&&ks.length)ui.as='kids';if(ui.as==='kids'&&ks.length){const ag=ks.map(k=>k.age);return{...p,range:[Math.min(...ag)-1,Math.max(...ag)+1],starred:p.starred}}if(ui.as){const k=byId(ui.as);if(k)return k}}return p}
 const STAR_O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 const STAR_F='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 const isStarred=id=>S.profiles.some(p=>(p.starred||[]).includes(id));
-function card(id,a){const g=prog(viewer(),id);const st=SES.parent?`<button class="starb ${isStarred(id)?'on':''}" data-star="${id}" aria-label="Add ${esc(a.title)} for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:'';
- return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b>${esc(a.title)}</b><small>${esc(a.desc)}</small><span class="meta"><span class="tag">${ageLabel(a)}</span><span class="tag">${a.kind==='game'?'Game':a.kind==='quiz'?'Quiz':'Practice'}</span>${a.kind!=='quiz'&&!a.noLevel?`<span class="tag lv">Level ${g.lvl}</span>`:''}</span></button>${st}</div>`}
+function card(id,a){const v=viewer(),g=progR(v,id),kid=!SES.parent&&P()&&P().role!=='parent';const st=SES.parent?`<button class="starb ${isStarred(id)?'on':''}" data-star="${id}" aria-label="Add ${esc(a.title)} for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:'';
+ return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span><span class="tag">${a.kind==='game'?'Game':a.kind==='quiz'?'Quiz':'Practice'}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv">Level ${g.lvl}</span>`:''}</span></button>${st}</div>`}
 function bindCards(root,refresh){$$('.act .go',root).forEach(b=>b.onclick=()=>openAct(b.dataset.id));$$('[data-star]',root).forEach(b=>b.onclick=e=>{e.stopPropagation();starSheet(b.dataset.star,refresh)})}
 // star sheet: choose who this activity is for
 function starSheet(id,after){const a=ACT[id];const d=document.createElement('div');d.className='sheet';
  const rows=S.profiles.map(p=>{const on=(p.starred||[]).includes(id);const note=p.role==='child'&&!fitsAge(p,a)?`<small class="muted">${ageLabel(a)} · ${esc(p.name)} is ${p.age}</small>`:'';return `<label class="who-row"><input type="checkbox" data-p="${p.id}" ${on?'checked':''}><span><b>${p.role==='parent'?'Me ('+esc(p.name)+')':esc(p.name)}</b>${note}</span></label>`}).join('');
- d.innerHTML=`<div class="sheetbox" role="dialog" aria-label="Add for"><h3>Add “${esc(a.title)}” for…</h3><p class="muted small" style="margin:0 0 8px">Starred activities appear first on that person’s Play screen, and children are allowed to open them.</p>${rows}<div class="row" style="margin-top:12px"><button class="btn pri" id="sv">Done</button><button class="btn" id="cx">Cancel</button></div></div>`;
- document.body.appendChild(d);const close=()=>d.remove();d.onclick=e=>{if(e.target===d)close()};$('#cx',d).onclick=close;
+ d.innerHTML=`<div class="sheetbox" role="dialog" aria-modal="true" aria-label="Add for"><h3>Add “${esc(a.title)}” for…</h3><p class="muted small" style="margin:0 0 8px">Starred activities appear first on that person’s Play screen, and children are allowed to open them.</p>${rows}<div class="row" style="margin-top:12px"><button class="btn pri" id="sv">Done</button><button class="btn" id="cx">Cancel</button></div></div>`;
+ document.body.appendChild(d);const ek=e=>{if(e.key==='Escape')close()};const close=()=>{d.remove();removeEventListener('keydown',ek)};addEventListener('keydown',ek);d.onclick=e=>{if(e.target===d)close()};$('#cx',d).onclick=close;
  $('#sv',d).onclick=()=>{$$('[data-p]',d).forEach(c=>{const p=byId(c.dataset.p);p.starred=p.starred||[];const has=p.starred.includes(id);
-   if(c.checked&&!has){p.starred.push(id);if(p.apInit)p.ap[id]=true}if(!c.checked&&has)p.starred=p.starred.filter(x=>x!==id)});save();close();toast('Saved');after&&after()};
+   if(c.checked===has)return;if(typeof setStar==='function')setStar(p,id,c.checked,after);else{if(c.checked){p.starred.push(id);if(p.apInit)p.ap[id]=true}else p.starred=p.starred.filter(x=>x!==id)}});save();close();toast('Saved');after&&after()};
 }
 VIEWS.play=app=>{
  const p=P();if(!p)return go('who',{},false,true);
- const ui=SES.ui.play=SES.ui.play||{};const v=viewer();const r=rec(p);
- let mission='';
- if(p.mission.on&&p.role!=='parent'){
-  const acts=p.mission.acts.filter(id=>PSEUDO[id]?(id!=='quran'||p.quranOK):ACT[id]&&allowed(p,id));
-  if(acts.length){const done=acts.filter(id=>r.mission.includes(id)).length;const nxt=acts.find(id=>!r.mission.includes(id));
-   mission=`<section class="mission"><h3>Today’s Mission</h3><p class="small" style="opacity:.8;margin:0">${done} of ${acts.length} done</p><ul>${acts.map(id=>`<li><span class="dot ${r.mission.includes(id)?'done':''}">${r.mission.includes(id)?'✓':''}</span>${esc(actTitle(id))}</li>`).join('')}</ul>
-   ${nxt?`<button class="btn" data-go="${nxt}">${done?'Continue mission':'Start mission'}</button>`:'<b>Mission complete! Masha’Allah.</b>'}</section>`}
- }
- const pool=visibleFor(v);const starred=(v.starred||[]).filter(id=>ACT[id]&&ACT[id].subj!=='Quran');
+ const ui=SES.ui.play=SES.ui.play||{};const v=viewer();const r=rec(p);const why=blockReason(p);
+ const kid=p.role!=='parent';
+ let mission='';const macts=missionActs(p);
+ if(macts.length){const done=macts.filter(id=>r.mission.includes(id)).length;const nxt=macts.find(id=>!r.mission.includes(id));
+  mission=`<section class="mission ${why?'blocked':''}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Today’s Mission</h3><span class="small">${done} of ${macts.length} done</span></div><div class="mbar"><i style="width:${Math.round(done/macts.length*100)}%"></i></div>
+  <div class="mchips">${macts.map(id=>{const d=r.mission.includes(id);return `<button class="mchip ${d?'done':''}" data-go="${id}" ${d||why?'disabled':''}><span class="dot ${d?'done':''}">${d?'✓':''}</span>${esc(actTitle(id))}</button>`}).join('')}</div>
+  ${why?'':nxt?`<button class="btn" data-go="${nxt}">${done?'Continue mission':'Start mission'}</button>`:'<b>Mission complete! Masha’Allah.</b>'}</section>`}
+ const pool=visibleFor(v);const poolIds=pool.map(([id])=>id);const starred=(v.starred||[]).filter(id=>ACT[id]&&ACT[id].subj!=='Quran');
+ const cont=kid?recentActs(p).filter(id=>poolIds.includes(id)):[];
  const cats=SUBJ_ORDER.map(s=>[s,pool.filter(([,a])=>a.subj===s)]).filter(([,x])=>x.length);
- const why=blockReason(p);
- app.innerHTML=`${mission}<h1>${p.role==='parent'?'Explore activities':'Salaam, '+esc(p.name)+'!'}</h1>
- ${p.role==='parent'?`<div class="row" style="margin:4px 0 6px"><span class="small muted">Showing what this person sees:</span></div><div class="seg" style="margin-bottom:6px">${kids().length?`<button data-as="kids" class="${ui.as==='kids'?'on':''}">My children’s ages</button>`:''}<button data-as="" class="${!ui.as?'on':''}">Everything</button>${kids().map(k=>`<button data-as="${k.id}" class="${ui.as===k.id?'on':''}">${esc(k.name)} (${k.age})</button>`).join('')}</div>${SES.parent?'<p class="small muted">Tap ☆ on any activity to add it for a child or yourself.</p>':''}`:`<p class="muted" style="margin:-4px 0 10px">Pick a category to start.</p>`}
- ${why?`<div class="card" style="margin:10px 0">${esc(why)}</div>`:''}
+ const hi=L4({en:'Salaam, '+p.name+'!',uz:'Salom, '+p.name+'!',ru:'Салам, '+p.name+'!',ar:'السلام عليكم يا '+p.name+'!'}),pickT=L4({en:'Pick a category to start.',uz:'Boshlash uchun boʻlimni tanlang.',ru:'Выбери раздел.',ar:'اختر قسمًا للبدء.'});
+ app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>
+ ${p.role==='parent'?`<div class="row" style="margin:4px 0 6px"><span class="small muted">Showing what this person sees:</span></div><div class="seg" style="margin-bottom:6px">${kids().length?`<button data-as="kids" class="${ui.as==='kids'?'on':''}">My children’s ages</button>`:''}<button data-as="" class="${!ui.as?'on':''}">Everything</button>${kids().map(k=>`<button data-as="${k.id}" class="${ui.as===k.id?'on':''}">${esc(k.name)} (${k.age})</button>`).join('')}</div>${SES.parent?'<p class="small muted">Tap ☆ on any activity to add it for a child or yourself.</p>':''}`:`<p class="muted" style="margin:-4px 0 10px"${langAttr()}>${esc(pickT)}</p>`}
+ ${mission}
+ ${why?`<div class="card note-block" style="margin:10px 0"${langAttr()}>${esc(why)}</div>`:''}
+ ${cont.length?`<div class="sec"><h2${langAttr()}>${esc(L4({en:'Continue',uz:'Davom etish',ru:'Продолжить',ar:'تابع'}))}</h2></div><div class="cont">${cont.map(id=>{const a=ACT[id];return `<button class="contb" data-id="${id}" ${why?'disabled':''}><span class="mot">${actIcon(id,a)}</span><span><b${langAttr()}>${esc(aT(id,a))}</b>${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(p)?`<small>Level ${progR(p,id).lvl}</small>`:''}</span></button>`}).join('')}</div>`:''}
  ${starred.length?`<div class="sec"><h2>${p.role==='parent'&&(!ui.as||ui.as==='kids')?'My starred':'⭐ Picked for '+(v.role==='parent'?'me':esc(v.name))}</h2></div><div class="grid" id="stl">${starred.map(id=>card(id,ACT[id])).join('')}</div>`:''}
  <div class="sec"><h2>Categories</h2></div>
- <div class="cats">${cats.map(([s,x])=>`<button class="catt" data-cat="${s}" style="--tint:${CAT_INFO[s][2]}">${CIMG[s]?`<img class="cim" src="art/cat-${CIMG[s]}.webp" alt="">`:`<span class="mot">${MOT[s]||MOT.Logic}</span>`}<b>${CAT_INFO[s][0]}</b><small>${CAT_INFO[s][1]}</small><span class="tag">${x.length} ${x.length===1?'activity':'activities'}</span></button>`).join('')||'<div class="empty">Nothing is turned on yet. Ask a parent.</div>'}</div>`;
- $$('[data-go]',app).forEach(b=>b.onclick=()=>{const id=b.dataset.go;if(PSEUDO[id])go(id,{});else openAct(id)});
+ <div class="cats ${why&&kid?'blocked':''}">${cats.map(([s,x])=>`<button class="catt" data-cat="${s}" style="--tint:${CAT_INFO[s][2]}">${CIMG[s]?`<img class="cim" src="art/cat-${CIMG[s]}.webp" alt="">`:`<span class="mot">${MOT[s]||MOT.Logic}</span>`}<b>${CAT_INFO[s][0]}</b><small>${CAT_INFO[s][1]}</small><span class="tag">${x.length} ${x.length===1?'activity':'activities'}</span></button>`).join('')||'<div class="empty">Nothing is turned on yet. Ask a parent.</div>'}</div>`;
+ $$('[data-go]',app).forEach(b=>b.onclick=()=>{const id=b.dataset.go;if(typeof PSEUDO!=='undefined'&&PSEUDO[id]){const w=id==='quran'?blockReason(p,'quran'):null;if(w){timesUp(w);return}go(id,{})}else openAct(id)});
+ $$('.contb',app).forEach(b=>b.onclick=()=>openAct(b.dataset.id));
  $$('[data-as]',app).forEach(b=>b.onclick=()=>{ui.as=b.dataset.as||null;VIEWS.play(app)});
  $$('[data-cat]',app).forEach(b=>b.onclick=()=>go('cat',{s:b.dataset.cat}));
  if($('#stl'))bindCards($('#stl'),()=>VIEWS.play(app));
+ if(kid&&SES.ui.greeted!==p.id){SES.ui.greeted=p.id;autoSay(hi+' '+pickT)}
 };
 VIEWS.cat=(app,{s})=>{
- const p=P();if(!p)return go('who',{},false,true);const v=viewer();
+ const p=P();if(!p)return go('who',{},false,true);const v=viewer();const ui=SES.ui.play||{};
  const items=visibleFor(v).filter(([,a])=>a.subj===s);
- const groups=[['Games',items.filter(([,a])=>a.kind==='game')],['Practice',items.filter(([,a])=>a.kind==='lesson')],['Quizzes',items.filter(([,a])=>a.kind==='quiz')]].filter(([,x])=>x.length);
- app.innerHTML=`<h1>${CAT_INFO[s]?CAT_INFO[s][0]:esc(s)}</h1><p class="muted">${CAT_INFO[s]?CAT_INFO[s][1]:''}${v!==p?` · showing what ${esc(v.name)} sees`:''}</p>
- ${groups.map(([t,x])=>`${groups.length>1?`<div class="sec"><h2>${t}</h2></div>`:''}<div class="grid">${x.map(([id,a])=>card(id,a)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
+ const groups=[[L4({en:'Games',uz:'Oʻyinlar',ru:'Игры',ar:'ألعاب'}),items.filter(([,a])=>a.kind!=='lesson'&&a.kind!=='quiz')],[L4({en:'Practice',uz:'Mashq',ru:'Тренировка',ar:'تدريب'}),items.filter(([,a])=>a.kind==='lesson')],[L4({en:'Quizzes',uz:'Testlar',ru:'Тесты',ar:'اختبارات'}),items.filter(([,a])=>a.kind==='quiz')]].filter(([,x])=>x.length);
+ app.innerHTML=`<h1>${CAT_INFO[s]?CAT_INFO[s][0]:esc(s)}</h1><p class="muted">${CAT_INFO[s]?CAT_INFO[s][1]:''}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>
+ ${items.length>=10&&groups.length>1?`<nav class="cjump" aria-label="Jump to">${groups.map(([t,x],i)=>`<a href="#cg${i}" data-cj="cg${i}"${langAttr()}>${esc(t)} (${x.length})</a>`).join('')}</nav>`:''}
+ ${groups.map(([t,x],i)=>`${groups.length>1?`<div class="sec" id="cg${i}"><h2${langAttr()}>${esc(t)}</h2></div>`:''}<div class="grid${items.length>=10?' many':''}">${x.map(([id,a])=>card(id,a)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
  bindCards(app,()=>VIEWS.cat(app,{s}));
+ $$('[data-cj]',app).forEach(b=>b.onclick=e=>{e.preventDefault();const t=$('#'+b.dataset.cj,app);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 };
-function openAct(id){const p=P();const why=blockReason(p,ACT[id].subj==='Quran'?'quran':'play');if(why){timesUp(why);return}go('act',{id})}
+function openAct(id,extra={}){const p=P();if(!p||!ACT[id])return;const why=blockReason(p,ACT[id].subj==='Quran'?'quran':'play');if(why){timesUp(why,{resume:{v:'act',params:{...extra,id}}});return}go('act',{...extra,id})}
 
 // ---------- activity runner ----------
+// ctx: p,id,el,L (0..3),band5 (0..4),grade,lvl,lang,muted,gentle,pre,teen,
+//      win(msg,first,next,skill,opt) success · lose(msg,next) failed attempt · play(skill) non-graded play · task(first,skill,opt) raw log · say(text,lang) speaks for pre-readers
 const RUNS={};// preserved quiz state per profile+activity
 VIEWS.act=(app,{id})=>{
  const p=P(),a=ACT[id];if(!a||!p)return go('play',{},false,true);
- ACTIVE={kind:a.subj==='Quran'?'quran':'play'};
- const g=prog(p,id);
- app.innerHTML=`<div class="ahead"><div><h1>${esc(a.title)}${SES.parent&&a.subj!=='Quran'?` <button class="starb inl ${isStarred(id)?'on':''}" id="hst" aria-label="Add for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:''}</h1><p class="muted small" style="margin:0">${esc(a.desc)} · ${ageLabel(a)}</p></div>
- ${a.kind!=='quiz'&&!a.noLevel?`<div class="lvl" title="Six tasks unlock the next level">Level ${g.lvl}/30&nbsp;${[0,1,2,3,4,5].map(i=>`<i class="${i<g.n?'f':''}"></i>`).join('')}</div>`:''}</div><div class="stage" id="stage"></div>`;
+ const blk=blockReason(p,a.subj==='Quran'?'quran':'play');if(blk){go('play',{},false,true);timesUp(blk,{resume:{v:'act',params:{id}}});return}
+ ACTIVE={kind:a.subj==='Quran'?'quran':'play'};noteRecent(p,id);
+ document.body.classList.add('inact','gaming');
+ const g=prog(p,id);const showLvl=a.kind!=='quiz'&&!a.noLevel&&!isPreReader(p);
+ const lvlH=gg=>`Level ${gg.lvl}/30&nbsp;${[0,1,2,3,4,5].map(i=>`<i class="${i<gg.n?'f':''}"></i>`).join('')}`;
+ app.innerHTML=`<div class="ahead"><div><h1${langAttr()}>${esc(aT(id,a))}${SES.parent&&a.subj!=='Quran'?` <button class="starb inl ${isStarred(id)?'on':''}" id="hst" aria-label="Add for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:''}</h1><p class="muted small" style="margin:0"${langAttr()}>${esc(aD(id,a))}${SES.parent?' · '+ageLabel(a):''}</p></div>
+ ${showLvl?`<div class="lvl" title="Six wins unlock the next level">${lvlH(g)}</div>`:''}</div><div class="stage" id="stage"></div>`;
  const el=$('#stage');if($('#hst'))$('#hst').onclick=()=>starSheet(id,()=>{const b=$('#hst');if(b){b.classList.toggle('on',isStarred(id));b.innerHTML=isStarred(id)?STAR_F:STAR_O}});
- const ctx={p,id,el,L:bandOf(p.grade),grade:p.grade,lvl:g.lvl,lang:p.lang,muted:p.muted,busy:false,
-  task(first,skill,opt={}){logTask(p,id,{first,skill,...opt});const lv=$('.lvl',app);if(lv){const gg=prog(p,id);lv.innerHTML=`Level ${gg.lvl}/30&nbsp;${[0,1,2,3,4,5].map(i=>`<i class="${i<gg.n?'f':''}"></i>`).join('')}`}ctx.lvl=prog(p,id).lvl},
-  win(msg,first,next,skill){if(ctx.busy)return;ctx.busy=true;ctx.task(first,skill);celebrate(el);const d=document.createElement('div');d.className='win';
-   d.innerHTML=`<div class="winbox">${STAR}<p class="wt">${esc(msg)}</p><p class="muted">+1 star${first?' · first try!':''}</p><button class="btn pri">Next round</button></div>`;
-   d.querySelector('button').onclick=()=>{d.remove();ctx.busy=false;next()};el.appendChild(d);d.querySelector('button').focus()},
+ const refresh=()=>{const lv=$('.lvl',app);if(lv)lv.innerHTML=lvlH(prog(p,id));ctx.lvl=prog(p,id).lvl};
+ const box=(inner)=>{const d=document.createElement('div');d.className='win';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.innerHTML=`<div class="winbox">${inner}</div>`;el.appendChild(d);return d};
+ const ctx={p,id,el,L:bandOf(p.grade),band5:band5Of(p.grade),grade:p.grade,lvl:g.lvl,lang:p.lang,muted:p.muted,gentle:isGentle(p),pre:isPreReader(p),teen:isTeen(p),busy:false,
+  say:(t,l)=>autoSay(t,l),
+  task(first,skill,opt={}){const got=logTask(p,id,{first,skill,...opt});refresh();return got},
+  win(msg,first,next,skill,opt={}){if(ctx.busy)return;if(typeof opt==='number')opt={stars:opt};const ns=Math.max(0,Math.min(3,Math.round(+opt.stars||0)));opt={...opt};delete opt.stars;ctx.busy=true;const got=logTask(p,id,{ok:true,first,skill,...opt});refresh();celebrate(el);autoSay(msg);
+   const nm=p.mission&&p.mission.on&&mPlan(p).includes(id)?nextMissionStep(p,id):null;const capped=!got&&opt.star!==false;
+   const sub=got?L4h({en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'})+(first?' · '+L4h({en:'first try!',uz:'birinchi urinishda!',ru:'с первой попытки!',ar:'من أول محاولة!'}):'')
+    :capped?L4h({en:'You’ve earned today’s stars here. Keep practising!',uz:'Bugungi yulduzlarni oldingiz. Mashq qilishda davom eting!',ru:'Звёзды здесь на сегодня собраны. Продолжай тренироваться!',ar:'حصلت على نجوم اليوم هنا. واصل التدريب!'}):first?L4h({en:'First try!',uz:'Birinchi urinishda!',ru:'С первой попытки!',ar:'من أول محاولة!'}):'';
+   const d=box(`${got?STAR:''}${ns?`<p class="wstars" role="img" aria-label="${ns} of 3 stars">${[1,2,3].map(i=>`<span class="${i<=ns?'on':''}">${i<=ns?STAR_F:STAR_O}</span>`).join('')}</p>`:''}<p class="wt"${langAttr()}>${esc(msg)}</p><p class="muted">${sub}</p><button class="btn pri" data-n>${L4h({en:'Next round',uz:'Keyingi raund',ru:'Следующий раунд',ar:'الجولة التالية'})}</button>${nm?`<button class="btn" data-m style="margin-top:8px">${L4h({en:'Next mission step →',uz:'Keyingi vazifa →',ru:'Следующий шаг миссии →',ar:'خطوة المهمة التالية ←'})}: ${esc(actTitle(nm))}</button>`:''}`);
+   $('[data-n]',d).onclick=()=>{d.remove();ctx.busy=false;next&&next()};
+   if(nm)$('[data-m]',d).onclick=()=>{d.remove();ctx.busy=false;if(typeof PSEUDO!=='undefined'&&PSEUDO[nm])go(nm,{});else openAct(nm)};
+   $('[data-n]',d).focus()},
+  lose(msg,next){if(ctx.busy)return;ctx.busy=true;logTask(p,id,{ok:false,first:false,star:false});refresh();if(!ctx.pre&&!ctx.gentle)sfx('bad');
+   const t=msg||L4({en:'Nice try!',uz:'Yaxshi urinish!',ru:'Хорошая попытка!',ar:'محاولة جيدة!'});autoSay(t);
+   const d=box(`<p class="wt"${langAttr()}>${esc(t)}</p><button class="btn pri">${L4h({en:'Try again',uz:'Yana urinib koʻring',ru:'Ещё раз',ar:'حاول مرة أخرى'})}</button>`);
+   $('button',d).onclick=()=>{d.remove();ctx.busy=false;next&&next()};$('button',d).focus()},
+  play(skill){const r=rec(p);r.acts[id]=(r.acts[id]||0)+1;r.plays=(r.plays||0)+1;save()},
   runKey:p.id+':'+id};
  try{a.run(ctx)}catch(err){el.innerHTML='<p class="fb bad">Something went wrong loading this activity.</p>';console.error(err)}
 };

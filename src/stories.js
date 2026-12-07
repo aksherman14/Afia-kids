@@ -1,5 +1,6 @@
 // Stories of famous Muslims. Three reading levels:
-// little = read-aloud, ages 4–7 · young = ages 8–11 · older = ages 12+
+// little = first reader (kids read it themselves), ages 4–7 · young = ages 8–11 · older = ages 12+
+// Companions are never depicted: new stories have cover:null until symbolic (no people) art exists.
 const STORIES = [
 {id:'prophet',name:'Prophet Muhammad ﷺ',years:'c. 570–632',era:'The Prophet’s time',place:'Makkah and Madinah',
 little:`Long ago, a baby boy was born in the city of Makkah. His name was Muhammad ﷺ.
@@ -31,7 +32,7 @@ In 622 he migrated to Madinah. There he joined the emigrants and the people of M
 In 630 he returned to Makkah with thousands of followers. Instead of taking revenge on those who had fought him for years, he declared a general pardon. He died in Madinah in 632. Muslims follow his example — his Sunnah — in worship, character, and daily life.`,
 talk:{little:'How can you be honest like Al-Amin today?',young:'Why do you think the Black Stone solution worked so well?',older:'Forgiveness after victory is rare in history. Why might it have been so powerful in Makkah?'}},
 
-{id:'khadijah',name:'Khadijah bint Khuwaylid',years:'c. 555–619',era:'The Prophet’s time',place:'Makkah',
+{id:'khadijah',name:'Khadijah bint Khuwaylid (may Allah be pleased with her)',years:'c. 555–619',era:'The Prophet’s time',place:'Makkah',
 little:`Khadijah lived in Makkah. She was a clever businesswoman who sent goods to faraway cities on camels.
 
 She chose Muhammad ﷺ to lead one of her trips because he was so honest. Later, they got married.
@@ -55,7 +56,7 @@ Her most famous moment came after the first revelation. When he returned from Hi
 Khadijah became the first believer. During the boycott of Banu Hashim, when Muslims and their supporters were cut off from trade and food, she shared their hardship, and her wealth helped sustain the community. She died in 619, shortly before the Hijrah. The Prophet ﷺ spoke of her with love for the rest of his life, and Muslims honour her as one of the greatest women in history.`,
 talk:{little:'How did Khadijah help when someone was scared?',young:'What did Khadijah notice about Muhammad’s ﷺ character before anything else?',older:'Khadijah supported a message before it was popular. What does real support look like when something is hard?'}},
 
-{id:'bilal',name:'Bilal ibn Rabah',years:'c. 580–640',era:'The Prophet’s time',place:'Makkah and Madinah',
+{id:'bilal',name:'Bilal ibn Rabah (may Allah be pleased with him)',years:'c. 580–640',era:'The Prophet’s time',place:'Makkah and Madinah',
 little:`Bilal had a strong and beautiful voice.
 
 When the Muslims built their mosque in Madinah, they needed someone to call people to prayer. The Prophet ﷺ chose Bilal.
@@ -78,10 +79,10 @@ His owner, Umayyah ibn Khalaf, tried to force him to renounce his faith through 
 
 In Madinah, after the community settled on the adhan as the call to prayer, the Prophet ﷺ chose Bilal to call it because of his strong and beautiful voice. A formerly enslaved African man was given one of the most visible roles in the community, heard five times a day by everyone. When Makkah was opened to the Muslims in 630, Bilal climbed onto the Kaaba and called the adhan — in the same city where he had once been tortured.
 
-After the Prophet’s ﷺ death, Bilal found it too painful to continue calling the adhan in Madinah, and he later moved to Syria, where he died around 640. His life reflects a principle stated in the Quran: the most honoured in the sight of Allah are those with the most taqwa — God-consciousness — not those of a particular race or rank.`,
+It is told that after the Prophet’s ﷺ death, Bilal found it too painful to keep calling the adhan in Madinah. He later moved to Syria, where he died around 640. His life reflects a principle stated in the Quran: the most honoured in the sight of Allah are those with the most taqwa — God-consciousness — not those of a particular race or rank.`,
 talk:{little:'What words did Bilal call out for prayer?',young:'Bilal stayed patient when things were very hard. What helps you stay patient?',older:'Why was it meaningful that Bilal was chosen to call the adhan from the Kaaba?'}},
 
-{id:'abubakr',name:'Abu Bakr as-Siddiq',years:'c. 573–634',era:'The Prophet’s time',place:'Makkah and Madinah',
+{id:'abubakr',name:'Abu Bakr as-Siddiq (may Allah be pleased with him)',years:'c. 573–634',era:'The Prophet’s time',place:'Makkah and Madinah',
 little:`Abu Bakr was the best friend of the Prophet Muhammad ﷺ.
 
 When the Prophet ﷺ shared his message, Abu Bakr believed him right away. People called him As-Siddiq, which means "the one who always believes the truth."
@@ -109,17 +110,17 @@ When the Prophet ﷺ died in 632, many were shaken. Abu Bakr steadied the commun
 He led for just over two years and died in 634. He asked to be buried simply, and he returned to the public treasury what he had received as a salary.`,
 talk:{little:'How was Abu Bakr a good friend?',young:'Why do you think Abu Bakr used his money to free people?',older:'Abu Bakr’s speech calmed people at a frightening moment. What makes a leader trustworthy in a crisis?'}},
 
-{id:'umar',name:'Umar ibn al-Khattab',years:'c. 584–644',era:'The early caliphs',place:'Madinah',
+{id:'umar',name:'Umar ibn al-Khattab (may Allah be pleased with him)',years:'c. 584–644',era:'The early caliphs',place:'Madinah',
 little:`Umar was a leader of the Muslims. He wanted everyone to be treated fairly.
 
 At night, Umar walked through the streets to see if anyone needed help.
 
-One night he found a mother whose children were hungry. Umar hurried away and came back carrying a heavy bag of flour on his own back.
+It is told that one night he found a mother whose children were hungry. Umar hurried away and came back carrying a heavy bag of flour on his own back.
 
 He cooked food for the children until they were full and smiling. A good leader takes care of people.`,
 young:`Umar ibn al-Khattab was the second caliph of the Muslims. He was known as Al-Faruq, the one who separates right from wrong, because he cared so much about justice.
 
-Umar often walked through Madinah at night to see how people were really living. One night he heard children crying. He found a mother with a pot on the fire, but there was no food in it — only water, to calm her hungry children until they fell asleep.
+Umar often walked through Madinah at night to see how people were really living. It is told that one night he heard children crying. He found a mother with a pot on the fire, but there was no food in it — only water, to calm her hungry children until they fell asleep.
 
 Umar rushed to the storehouse and lifted a sack of flour onto his own back. His helper offered to carry it, but Umar said that on the Day of Judgement, no one would carry his responsibilities for him. He cooked for the family himself and stayed until the children were fed and happy.
 
@@ -128,7 +129,7 @@ older:`Umar ibn al-Khattab was at first a fierce opponent of Islam, but after ac
 
 During his rule the Muslim state grew quickly, and he built institutions to manage it. He organised a public treasury, set up registers to pay stipends to citizens, and created support for the poor, widows, and the elderly. He adopted the Hijri calendar, dating years from the Prophet’s ﷺ migration to Madinah.
 
-Umar held himself and his governors accountable. Ordinary people could question him in public, and he investigated complaints against officials. A well-known story describes his night patrols: finding a mother boiling only water to comfort her hungry children, he carried a sack of flour from the storehouse on his own back, refusing help, and cooked for the family himself.
+Umar held himself and his governors accountable. Ordinary people could question him in public, and he investigated complaints against officials. It is told that on one of his night patrols, finding a mother boiling only water to comfort her hungry children, he carried a sack of flour from the storehouse on his own back, refusing help, and cooked for the family himself.
 
 When Jerusalem came under Muslim rule, Umar travelled there and gave its people guarantees for their lives, property, and places of worship. He lived simply, wearing patched clothes despite ruling a large state.
 
@@ -199,7 +200,7 @@ young:`Muhammad ibn Ismail al-Bukhari was born in 810 in Bukhara, a city in toda
 
 As a child he began memorising hadith — reports of what the Prophet ﷺ said and did. He had an extraordinary memory. At sixteen he went on Hajj with his mother and brother, and then stayed to study.
 
-For many years he travelled to cities such as Makkah, Madinah, Baghdad, Basra, and Cairo to learn from scholars. He collected a huge number of hadith reports, but he did not accept them all. He checked who had passed on each report, whether those people were honest, and whether they had really met each other.
+For many years he travelled to cities such as Makkah, Madinah, Baghdad and Basra, and to Egypt, to learn from scholars. He collected a huge number of hadith reports, but he did not accept them all. He checked who had passed on each report, whether those people were honest, and whether they had really met each other.
 
 From this huge collection he chose only the most reliable reports for his book, known as Sahih al-Bukhari. It is said he prayed two rak'ahs before adding each hadith to it. Today, many Muslims consider it the most trusted book after the Quran. He is buried near Samarkand.`,
 older:`Abu Abdullah Muhammad ibn Ismail al-Bukhari was born in Bukhara in 810. Raised by his mother after his father’s early death, he showed exceptional memory and began studying hadith as a boy. At about sixteen he performed Hajj and remained in the Hijaz to study, beginning decades of travel.
@@ -225,7 +226,7 @@ young:`Ibn Sina was born in 980 in a village near Bukhara, in today’s Uzbekist
 
 He was a fast learner. By ten, he had memorised the Quran, and he went on to study mathematics, logic, and medicine. When he was only about eighteen, he helped cure the ruler of Bukhara, who had become very ill. As a reward, he was allowed to read in the ruler’s royal library, which was full of rare books.
 
-Ibn Sina wrote many books, but the most famous is The Canon of Medicine. It organised what was known about diseases, medicines, and keeping healthy. He wrote that some diseases can spread through water and soil, and that new medicines should be tested carefully.
+Ibn Sina wrote many books, but the most famous is The Canon of Medicine. It organised what was known about diseases, medicines, and keeping healthy. He wrote that some illnesses can pass from one person to another, that cleanliness and good food help keep people healthy, and that new medicines should be tested carefully.
 
 The Canon was translated into Latin and used to teach doctors in Europe for about five hundred years.`,
 older:`Abu Ali al-Husayn ibn Abdullah ibn Sina was born in 980 in Afshana, near Bukhara, then the capital of the Samanid state. He memorised the Quran by about the age of ten and studied jurisprudence, logic, mathematics, and natural science, largely teaching himself medicine as a teenager.
@@ -234,7 +235,7 @@ At around eighteen he successfully treated the Samanid ruler Nuh ibn Mansur, ear
 
 His Canon of Medicine (al-Qanun fi al-Tibb) organised the medical knowledge of Greek, Persian, Indian, and Islamic traditions with his own observations. It discussed the contagious nature of some diseases, the importance of hygiene and diet, and rules for testing drugs — for example, testing a remedy on a simple, uncomplicated case and checking whether its effect was consistent. Translated into Latin in the twelfth century, it remained a standard medical textbook in Europe into the 1600s.
 
-He was also one of the most influential philosophers in history. His Book of Healing covered logic, natural science, mathematics, and metaphysics, and his arguments shaped both Islamic and European philosophy.
+He also wrote on philosophy. Some of his ideas about Allah and the soul were strongly criticised by later Muslim scholars such as al-Ghazali, so Muslims honour him above all as a physician.
 
 He died in Hamadan in 1037. His story shows how a love of learning, hard work, and access to books can change many lives.`,
 talk:{little:'What job did Ibn Sina do to help people?',young:'Why was the royal library such a special reward?',older:'Ibn Sina tested medicines carefully. How do doctors test medicines today?'}},
@@ -334,32 +335,286 @@ The foundation grew into a vast network: thousands of ambulances, orphanages, sh
 
 Edhi refused government funding and large conditional donations, relying on ordinary people’s contributions. He served people of every religion and background. He owned two sets of clothes and lived in a small room by his office.
 
-He died in 2016 and was given a state funeral. His life is often summed up by his own conviction that humanity is the highest religion of service — that helping people in need is a duty for everyone.`,
+He died in 2016 and was given a state funeral. He believed that serving people in need is a duty Allah loves, and he spent his whole life doing it.`,
 talk:{little:'How did Edhi’s mother teach him to share?',young:'Edhi started with just one old van. Why do small beginnings matter?',older:'Edhi refused funding that came with conditions. Why might independence matter for a charity?'}},
 
 {id:'ali',name:'Muhammad Ali',years:'1942–2016',era:'Modern times',place:'Louisville, USA',
-little:`When Muhammad Ali was a boy, someone stole his bicycle. He was very upset.
+little:`Muhammad Ali was born in Louisville, a city in America. His name at birth was Cassius Clay.
 
-A police officer who taught boxing told him, "You should learn to fight first." So he started training.
+He trained very hard and became a world-famous sports champion.
 
-He worked very hard every day. He became one of the greatest boxers who ever lived!
+As a young man he joined a group called the Nation of Islam. Later, in 1975, he became a Sunni Muslim, following Islam the way most Muslims do.
 
-Muhammad Ali was a Muslim. He also spent his life helping people in need and visiting sick children.`,
-young:`Muhammad Ali was born in Louisville, Kentucky, in 1942. His name at birth was Cassius Clay.
+He stood up for what he believed. He also spent his life helping people in need and visiting sick children.`,
+young:`Muhammad Ali was born in Louisville, Kentucky, in 1942. His name at birth was Cassius Clay. He started boxing at twelve, trained hard, and in 1964 became the heavyweight champion of the world.
 
-When he was twelve, his bicycle was stolen. Angry, he told a police officer he wanted to beat up the thief. The officer, Joe Martin, also coached boxing. He told the boy he had better learn how to box first. That was the start of an amazing career.
+That same year he announced that he had joined the Nation of Islam, a group whose teachings were different from mainstream Islam, and he changed his name to Muhammad Ali. In 1975 he embraced Sunni Islam, the Islam followed by most Muslims around the world, and his faith grew deeper for the rest of his life.
 
-In 1960 he won a gold medal at the Olympic Games in Rome. Four years later he became the heavyweight champion of the world. Around that time he became a Muslim and changed his name to Muhammad Ali.
+In 1967 Ali refused to join the army in the Vietnam War because of his beliefs. He lost his title and could not compete for over three years, but he did not give up his principles.
 
-Ali stood up for his beliefs, even when it cost him his title and years of his career. Later in life he became ill with Parkinson’s disease, but he kept helping people. He raised money for charities, visited people in need around the world, and lit the Olympic flame in 1996.`,
-older:`Muhammad Ali was born Cassius Marcellus Clay Jr. in Louisville, Kentucky, in 1942, in a segregated United States. He took up boxing at twelve after his bicycle was stolen and a police officer, Joe Martin, suggested he learn to box. He won Olympic gold in the light heavyweight division at Rome in 1960, and in 1964 he defeated Sonny Liston to become world heavyweight champion.
+Later he became ill with Parkinson’s disease, but he kept helping people. He raised money for hungry people, visited people in need around the world, and lit the Olympic flame in 1996.`,
+older:`Muhammad Ali was born Cassius Marcellus Clay Jr. in Louisville, Kentucky, in 1942, in a segregated United States. He took up boxing at twelve, won an Olympic gold medal in 1960, and in 1964 became world heavyweight champion.
 
-Soon after, he announced he had joined the Nation of Islam and took the name Muhammad Ali. In 1975 he embraced mainstream Sunni Islam, and his faith deepened throughout his life.
+Soon after, he announced that he had joined the Nation of Islam — a movement whose beliefs differ from mainstream Islamic teaching — and took the name Muhammad Ali. In 1975 he embraced Sunni Islam, and his faith deepened throughout his life.
 
-In 1967 Ali refused to be drafted into the US Army during the Vietnam War, citing his religious beliefs. He was convicted, stripped of his title, and barred from boxing for over three years during his prime. In 1971 the US Supreme Court overturned his conviction. He returned to the ring and became heavyweight champion again in 1974 and once more in 1978.
+In 1967 Ali refused to be drafted into the US Army during the Vietnam War, citing his religious beliefs. He was convicted, stripped of his title, and barred from competing for over three years during his prime. In 1971 the US Supreme Court overturned his conviction.
 
-Diagnosed with Parkinson’s syndrome in 1984, Ali shifted his energy to humanitarian work: supporting hunger relief, travelling on goodwill missions, and helping secure the release of hostages in Iraq in 1990. In 1996, his hands trembling, he lit the Olympic flame in Atlanta.
+Diagnosed with Parkinson’s syndrome in 1984, Ali turned his energy to humanitarian work: supporting hunger relief, travelling on goodwill missions, and helping secure the release of hostages in Iraq in 1990. In 1996, his hands trembling, he lit the Olympic flame in Atlanta.
+
+Many Muslim scholars discourage boxing, because the Prophet ﷺ told people to avoid striking the face (Muslim 2612). That is why this story focuses on Ali’s faith, conscience and charity rather than his fights.
 
 Ali died in 2016. His life raises big questions — about faith, conscience, and the price of standing by one’s principles — that people still discuss today.`,
-talk:{little:'What did Muhammad Ali do when he felt upset?',young:'Ali kept helping people even when he was ill. What can you do to help others?',older:'Ali paid a high price for his principles. When is it worth standing firm, even at a cost?'}}
+talk:{little:'What did Muhammad Ali do to help people in need?',young:'Ali kept helping people even when he was ill. What can you do to help others?',older:'Ali paid a high price for his principles. When is it worth standing firm, even at a cost?'}},
+
+{id:'aishah',name:'Aishah bint Abi Bakr (may Allah be pleased with her)',years:'died 678',era:'The Prophet’s time',place:'Makkah and Madinah',cover:null,
+little:`Aishah was the daughter of Abu Bakr. She was a wife of the Prophet Muhammad ﷺ. She is called a Mother of the Believers.
+
+Aishah was very clever and loved to learn. When she did not understand something, she asked about it.
+
+She remembered many things the Prophet ﷺ said and did. Later, many people came to her with questions, and she taught them. Even great Companions learned from Aishah.`,
+young:`Aishah bint Abi Bakr was the daughter of Abu Bakr as-Siddiq, the Prophet’s ﷺ closest friend. She married the Prophet ﷺ and lived with him in Madinah. Like all his wives, she is called a Mother of the Believers, as the Quran says (33:6).
+
+Aishah had a sharp mind and an excellent memory. She listened carefully, and whenever she heard something she did not understand, she asked about it until she did (Bukhari 103). Once, on a journey, the Prophet ﷺ even had a running race with her (Abu Dawud 2578).
+
+After the Prophet ﷺ died, Aishah became one of the greatest teachers of Islam. She passed on more than two thousand hadith. Students and Companions came to her with questions about the Quran, prayer, fasting and family life. Abu Musa said that whenever the Companions found a hadith unclear, they asked Aishah and found knowledge with her (Tirmidhi 3883).
+
+She lived simply and was known for her generosity. She died in Madinah in 678.`,
+older:`Aishah bint Abi Bakr grew up in a Muslim home: her father, Abu Bakr as-Siddiq, was the Prophet’s ﷺ closest companion. She became the Prophet’s ﷺ wife and, with his other wives, is honoured by the Quran as a Mother of the Believers (33:6).
+
+Her quick mind showed in her habit of asking. When the Prophet ﷺ said that whoever is questioned closely on the Day of Judgement will be punished, she asked how that fit the verse about an easy reckoning, and he explained the difference (Bukhari 103). The Prophet ﷺ praised her, saying that her excellence over other women was like the excellence of tharid over other foods (Bukhari 3770).
+
+When she faced a false accusation, the Quran itself declared her innocence in Surah An-Nur (24:11–26). Those verses also teach believers not to spread rumours.
+
+After the Prophet’s ﷺ death she lived for nearly fifty years and became one of the leading scholars of the first generation. She narrated more than two thousand hadith, explained the reasons behind verses and rulings, and corrected people when a report did not match what she had seen. Abu Musa al-Ash‘ari said that whenever a hadith was unclear to the Companions, they asked Aishah and found knowledge with her (Tirmidhi 3883). Many scholars of Madinah, including her nephew Urwah ibn al-Zubayr, learned from her.
+
+She died in Madinah in 678 and was buried in al-Baqi‘.`,
+talk:{little:'What did Aishah do when she did not understand something?',young:'Why do you think so many people came to Aishah with their questions?',older:'Aishah corrected reports that did not match what she had seen. Why is checking what we hear so important?'}},
+
+{id:'nusaybah',name:'Nusaybah bint Ka‘b (may Allah be pleased with her)',years:'7th century',era:'The Prophet’s time',place:'Madinah',cover:null,
+little:`Nusaybah lived in Madinah. People also called her Umm Umarah.
+
+It is told that she was one of only two women who went to meet the Prophet Muhammad ﷺ near Makkah and promised to help him.
+
+Nusaybah loved to learn. One day she asked the Prophet ﷺ why the Quran spoke so often about men. Then Allah sent a verse about both men and women (Tirmidhi 3211)!`,
+young:`Nusaybah bint Ka‘b, also known as Umm Umarah, was from the Ansar — the people of Madinah who welcomed the Prophet ﷺ.
+
+The books of sira tell that she was one of only two women in the group from Madinah who met the Prophet ﷺ at al-‘Aqabah, near Makkah, and promised to support him. This was before the Hijrah.
+
+She cared deeply about her faith. One day she told the Prophet ﷺ that it seemed everything was for men, and women were not mentioned. Then Allah revealed a verse that names Muslim men and Muslim women, believing men and believing women, and promises them all forgiveness and a great reward (Tirmidhi 3211; Quran 33:35).
+
+It is told that at the Battle of Uhud she brought water to the wounded, and that when the Prophet ﷺ was in danger she stood near him to protect him and was injured. Her husband and sons also served Islam bravely.`,
+older:`Nusaybah bint Ka‘b of the Banu Najjar, known as Umm Umarah, belonged to the Ansar of Madinah. According to the early books of sira, she was one of two women among the seventy or so people from Madinah who met the Prophet ﷺ secretly at al-‘Aqabah and gave the pledge that opened the way for the Hijrah.
+
+The best-supported moment of her life concerns the Quran. She came to the Prophet ﷺ and said that she saw everything was addressed to men, and that women were not mentioned. Then verse 33:35 was revealed: "Indeed, the Muslim men and Muslim women, the believing men and believing women…" It lists ten qualities and promises forgiveness and a great reward to men and women alike (Tirmidhi 3211, graded hasan). Her question shows a believer who took the Quran personally and asked about it with confidence.
+
+The historians also tell that at Uhud she came out to give water to the wounded and, when the Muslim lines broke and the Prophet ﷺ was in danger, stood near him to defend him and was wounded several times. Many of these details come from later collections whose chains are not all strong, so they are told as "it is reported."
+
+Her life reminds us that the women of the Ansar were active in the community — in faith, learning and service — and that sincere questions are welcome in Islam.`,
+talk:{little:'What question did Nusaybah ask the Prophet ﷺ?',young:'Why do you think Nusaybah’s question mattered so much?',older:'Nusaybah asked with confidence about something that troubled her. How can you ask good questions about your faith?'}},
+
+{id:'uthman',name:'Uthman ibn Affan (may Allah be pleased with him)',years:'c. 576–656',era:'The early caliphs',place:'Makkah and Madinah',cover:null,
+little:`Uthman ibn Affan was a friend of the Prophet Muhammad ﷺ. He was a gentle and very shy man, and he was rich from trading.
+
+In Madinah, people needed good water to drink. Uthman bought a well called Rumah and gave it to everyone, so all could drink.
+
+Later, Uthman became the leader of the Muslims. He had copies of the Quran carefully written and sent to many cities.`,
+young:`Uthman ibn Affan was a successful merchant in Makkah and one of the first people to accept Islam. He was famous for being gentle, generous and very modest. The Prophet ﷺ said that even the angels felt shy before Uthman (Muslim 2401).
+
+He married Ruqayyah, the daughter of the Prophet ﷺ, and after she died he married her sister Umm Kulthum. So people called him Dhun-Nurayn, "the one with two lights."
+
+In Madinah, good drinking water was hard to find. Uthman bought the well of Rumah and gave it to all the Muslims. When the Muslims needed supplies for a long, hard journey to Tabuk, he paid to equip the army (Bukhari 2778).
+
+After Umar, Uthman became the third caliph and led for about twelve years. He had the Quran copied carefully into one standard text and sent copies to the great cities, so that everyone would read it the same way (Bukhari 4987).`,
+older:`Uthman ibn Affan, of the Umayyad clan of Quraysh, was a wealthy and respected merchant in Makkah. He accepted Islam early and was known all his life for modesty, generosity and gentleness. The Prophet ﷺ said of him, "Should I not feel shy before a man whom the angels feel shy before?" (Muslim 2401).
+
+He married Ruqayyah, the Prophet’s ﷺ daughter, and after her death her sister Umm Kulthum, earning the title Dhun-Nurayn, "possessor of the two lights." He was among the Muslims who migrated to Abyssinia to escape persecution, and he later settled in Madinah.
+
+His wealth served the community. In Madinah he bought the well of Rumah and made its water free for all, and he equipped the army for the difficult expedition to Tabuk. Years later he reminded people that the Prophet ﷺ had promised Paradise to whoever did these two things (Bukhari 2778).
+
+In 644 a council chose him as the third caliph. His most lasting act concerned the Quran. As Islam spread, people in different regions recited in different ways, so he had Zayd ibn Thabit and other Companions prepare copies of one standard text, based on the collection made under Abu Bakr, and sent them to the main cities (Bukhari 4987). The written Quran in our hands today follows that text.
+
+His caliphate ended in a time of unrest, and he was killed in his home in Madinah in 656. Muslims honour him as one of the four rightly guided caliphs.`,
+talk:{little:'What did Uthman give to everyone in Madinah?',young:'Why was sending the same Quran copy to every city so important?',older:'Uthman used his wealth for things that kept helping people. What could “ongoing good” look like in your life?'}},
+
+{id:'ali-talib',name:'Ali ibn Abi Talib (may Allah be pleased with him)',years:'c. 600–661',era:'The early caliphs',place:'Makkah, Madinah and Kufa',cover:null,
+little:`Ali was the cousin of the Prophet Muhammad ﷺ. He grew up in the Prophet’s ﷺ home.
+
+Ali was one of the very first people to believe in Islam, when he was still a boy.
+
+He grew up brave, wise and fair. He married Fatimah, the Prophet’s ﷺ daughter.
+
+The Prophet ﷺ taught them to say SubhanAllah, Alhamdulillah and Allahu Akbar before sleeping (Bukhari 3705). Many Muslims still do this every night.`,
+young:`Ali ibn Abi Talib was the son of Abu Talib, the uncle who raised the Prophet ﷺ. When Ali was a small child, the Prophet ﷺ took him into his own home. Ali was one of the first people to accept Islam, while he was still a boy.
+
+When the Prophet ﷺ left Makkah for Madinah, the books of sira tell that Ali stayed behind for a few days to give back the things people had left with the Prophet ﷺ for safekeeping. Then he joined the Muslims in Madinah.
+
+On the day of Khaybar, the Prophet ﷺ said he would give the flag to a man who loves Allah and His Messenger, and whom Allah and His Messenger love. Then he called for Ali and gave it to him (Muslim 2406).
+
+Ali married Fatimah, the Prophet’s ﷺ daughter, and their sons were al-Hasan and al-Husayn. Ali was known for his knowledge of the Quran and his fair judgements. He became the fourth caliph in 656 and led until he died in 661.`,
+older:`Ali ibn Abi Talib was the Prophet’s ﷺ cousin, raised in his household from early childhood. He was among the very first to accept Islam, as a boy, and stood by the Prophet ﷺ through the hard years in Makkah.
+
+The books of sira report that on the night of the Hijrah Ali slept in the Prophet’s ﷺ bed, and that he stayed behind in Makkah to return goods that people had entrusted to the Prophet ﷺ — a sign of how much the Prophet ﷺ was trusted, even by those who opposed him.
+
+He married Fatimah, the Prophet’s ﷺ daughter. When the couple asked for a servant to ease their heavy housework, the Prophet ﷺ taught them instead to say SubhanAllah 33 times, Alhamdulillah 33 times and Allahu Akbar 34 times before sleeping, saying this was better for them than a servant (Bukhari 3705).
+
+Ali was known for courage. On the day of Khaybar the Prophet ﷺ gave the flag to "a man who loves Allah and His Messenger, and Allah and His Messenger love him" — and that man was Ali (Muslim 2406). When the Prophet ﷺ left him in charge of Madinah during the expedition to Tabuk, he told him, "Are you not pleased to be to me as Harun was to Musa? But there is no prophet after me" (Bukhari 4416).
+
+He was also known for deep knowledge of the Quran and for careful, fair judgement. In 656 he became the fourth caliph, at a very difficult time. He died in Kufa in 661, and Muslims honour him as one of the four rightly guided caliphs.`,
+talk:{little:'What did the Prophet ﷺ teach Ali and Fatimah to say before sleeping?',young:'Why do you think the Prophet ﷺ trusted Ali to give back people’s belongings?',older:'Ali and Fatimah asked for a servant but were given a dhikr instead. Why might that have been better for them?'}},
+
+{id:'four-imams',name:'The Four Imams',years:'699–855',era:'The Golden Age',place:'Kufa, Madinah, Egypt and Baghdad',cover:null,
+little:`Long ago there were four great teachers of Islam. Their names were Abu Hanifa, Malik, al-Shafi‘i and Ahmad.
+
+They studied the Quran and the sayings of the Prophet ﷺ very carefully. They taught people how to pray, fast and live well.
+
+Sometimes they gave different answers to small questions. But they loved and respected each other. Some of them were even teachers and students of one another!`,
+young:`More than a thousand years ago, four great scholars helped Muslims understand how to follow the Quran and the Sunnah in daily life. Their names were Abu Hanifa, Malik, al-Shafi‘i and Ahmad ibn Hanbal.
+
+Abu Hanifa lived in Kufa, in Iraq. He was a cloth merchant known for his honesty, and he taught his students to think through questions together.
+
+Malik lived in Madinah, the city of the Prophet ﷺ. He wrote al-Muwatta, one of the earliest books of hadith and law.
+
+Al-Shafi‘i travelled to Madinah to study with Malik. He also learned from students of Abu Hanifa, and later taught in Baghdad and Egypt.
+
+Ahmad ibn Hanbal studied with al-Shafi‘i. He collected a huge book of hadith called the Musnad.
+
+Sometimes these imams reached different answers on smaller questions. But they did not insult one another. They respected each other as teachers and students. Today, Muslims around the world follow their four schools, and all four imams are honoured.`,
+older:`The four Sunni schools of fiqh (Islamic law) take their names from four scholars of the eighth and ninth centuries. Each worked to understand how the Quran and the Sunnah apply to worship, trade, family life and justice.
+
+Abu Hanifa al-Nu‘man (699–767) lived in Kufa. A silk merchant known for honesty, he taught through discussion: his students talked a question through until they reached the strongest answer. His method paid careful attention to reasoning by analogy.
+
+Malik ibn Anas (711–795) spent nearly his whole life in Madinah. His al-Muwatta brought together hadith, the sayings of the Companions and the practice of the people of Madinah. It is reported that when he was unsure, he often answered "I do not know" rather than guess.
+
+Muhammad ibn Idris al-Shafi‘i (767–820) studied the Muwatta with Malik himself, and learned the method of Abu Hanifa’s school from Muhammad al-Shaybani. In al-Risala he set out principles for deriving rulings — the beginnings of usul al-fiqh. It is reported that he said all people in fiqh depend on Abu Hanifa.
+
+Ahmad ibn Hanbal (780–855) studied with al-Shafi‘i in Baghdad and compiled the Musnad, a vast collection of hadith. He stayed patient and firm through imprisonment during the Mihnah, when rulers tried to force scholars to accept a belief they rejected.
+
+Chains of teachers and students link all four. They sometimes reached different conclusions, yet each honoured the others. Sunni Muslims regard all four schools as valid paths, and their example teaches how to disagree with knowledge, humility and respect.`,
+talk:{little:'How did the four imams treat each other?',young:'Why is it important to respect people who give a different answer?',older:'The imams disagreed on some rulings yet honoured each other. How can you disagree with someone respectfully?'}},
+
+{id:'biruni',name:'Al-Biruni',years:'973–1048',era:'The Golden Age',place:'Khwarazm and Ghazni',cover:null,
+little:`Al-Biruni was born in Khwarazm, a land that is now part of Uzbekistan.
+
+He was full of questions. He studied the stars, the sun, rocks and shining jewels.
+
+One day he climbed a mountain. With careful measuring and clever maths, he worked out how big the whole Earth is. His answer was very close to the real size!
+
+He wrote more than one hundred books.`,
+young:`Abu Rayhan al-Biruni was born in 973 near Kath, in Khwarazm. Today that area is Karakalpakstan, in Uzbekistan, where a town called Beruniy is named after him.
+
+As a young man he studied mathematics and astronomy. Later he lived at the court of Sultan Mahmud of Ghazni and travelled with him to India. There he learned the Sanskrit language and wrote a careful book about the people of India, their sciences and their customs.
+
+Al-Biruni loved measuring. He stood on a mountain, measured how far the horizon dipped below him, and used maths to work out the size of the Earth. His result was very close to the size scientists measure today. He also weighed precious stones and metals very carefully to compare them.
+
+He wrote more than a hundred books on astronomy, maths, geography, medicines and history. He believed in checking facts and being fair, even when he wrote about people very different from himself.`,
+older:`Abu Rayhan Muhammad ibn Ahmad al-Biruni was born in 973 near Kath, the old capital of Khwarazm on the Amu Darya, in present-day Karakalpakstan, Uzbekistan. He trained in mathematics and astronomy and, as a young man, exchanged letters with Ibn Sina, debating questions of physics and astronomy.
+
+After working at several courts in Central Asia, he joined the court of Mahmud of Ghazni and travelled with his campaigns into India. Instead of writing only about conquest, he learned Sanskrit, studied Indian texts with local scholars, and wrote a careful description of Indian sciences, religions and customs, often called the India. He tried to report other people’s beliefs accurately and in their own terms — an early model of fair, source-based study.
+
+His method for measuring the Earth was simple and clever. From the top of a mountain near Nandana, in today’s Pakistan, he measured the angle by which the horizon dipped. Knowing the mountain’s height, he calculated the Earth’s radius at about 6,340 kilometres — within about one per cent of the modern value.
+
+In al-Qanun al-Mas‘udi he gathered the astronomy of his time. In other works he wrote on minerals, measuring the specific gravity of gems and metals, and on medicines. He wrote well over a hundred works in Arabic, and he died in Ghazni around 1048.
+
+His work shows that careful measurement, honest reporting and humility before evidence are all part of the search for knowledge.`,
+talk:{little:'What did al-Biruni measure from the top of a mountain?',young:'Why did al-Biruni learn Sanskrit before writing about India?',older:'Al-Biruni tried to describe other people’s beliefs fairly, in their own terms. Why is that hard, and why does it matter?'}},
+
+{id:'tirmidhi',name:'Imam al-Tirmidhi',years:'c. 824–892',era:'The Golden Age',place:'Termez',cover:null,
+little:`Muhammad al-Tirmidhi was born near Termez, a city in the south of Uzbekistan.
+
+He loved the sayings of the Prophet ﷺ. He travelled far to learn them from teachers. One of his teachers was the great Imam al-Bukhari.
+
+He wrote a famous book of hadith. He also wrote a book about the Prophet’s ﷺ good manners, his clothes, his food and how he lived.`,
+young:`Abu Isa Muhammad ibn Isa al-Tirmidhi was born around 824 near Termez, on the Amu Darya river in today’s Uzbekistan.
+
+He travelled to Khurasan, Iraq and the Hijaz to learn hadith. His most famous teacher was Imam al-Bukhari. It is told that al-Bukhari once said he had benefited from al-Tirmidhi more than al-Tirmidhi had benefited from him.
+
+Al-Tirmidhi wrote al-Jami‘, also known as Sunan al-Tirmidhi. In it he did something very helpful: after many hadith he explained how strong its chain of narrators was, and which scholars acted on it. This helped students understand both the hadith and how to use it.
+
+He also wrote al-Shama’il, a book describing the Prophet’s ﷺ character, habits, clothing and manners in words.
+
+It is told that he lost his sight in his later years but kept teaching. He died in 892 near Termez, where a memorial to him stands today.`,
+older:`Abu Isa Muhammad ibn Isa al-Tirmidhi was born around 824 in the region of Termez, on the northern bank of the Amu Darya in present-day Uzbekistan. Like many students of hadith in his time, he travelled widely — through Khurasan, Iraq and the Hijaz — to hear reports directly from their transmitters.
+
+He studied closely with al-Bukhari and also learned from Abu Dawud, Muslim ibn al-Hajjaj and many others. It is told that al-Bukhari said to him, "I benefited from you more than you benefited from me" — a sign of the respect between teacher and student.
+
+His major work, al-Jami‘ (also called Sunan al-Tirmidhi), is one of the six major hadith collections. What made it special was its commentary: after many hadith he graded the chain — using terms such as sahih, hasan and da‘if — mentioned other reports on the same topic, and recorded which Companions and jurists acted on it. He was among the first to use the term hasan widely, for good reports a little below the highest grade.
+
+His al-Shama’il al-Muhammadiyya gathers reports on the Prophet’s ﷺ appearance, manners, food, clothing and worship. Students still read it to come to know the Prophet ﷺ through words rather than pictures.
+
+It is told that he lost his sight in later life and continued to teach. He died in 892 near Termez. His method — giving the evidence, its strength and the scholars’ positions side by side — is a model of honest scholarship.`,
+talk:{little:'Who was one of al-Tirmidhi’s teachers?',young:'Why is it helpful to know how strong a hadith’s chain is?',older:'Al-Tirmidhi showed the evidence, its strength and different opinions side by side. Why is that an honest way to teach?'}},
+
+{id:'maturidi',name:'Imam Abu Mansur al-Maturidi',years:'c. 870–944',era:'The Golden Age',place:'Samarkand',cover:null,
+little:`Abu Mansur al-Maturidi lived long ago in Samarkand, a city in Uzbekistan.
+
+He was a teacher who loved the Quran. He taught people what Muslims believe about Allah.
+
+He said: the Quran asks us to think about the sky, the earth and ourselves. When we think carefully, we can see that everything was made by Allah. A good mind and the Quran lead us to the same truth.`,
+young:`Abu Mansur Muhammad al-Maturidi was born around 870 in Maturid, a neighbourhood of Samarkand in today’s Uzbekistan.
+
+He studied in the Hanafi tradition of Imam Abu Hanifa. He became a great teacher of aqidah — what Muslims believe about Allah, His prophets and the Last Day.
+
+In his time, many people argued about belief. Al-Maturidi explained Islam using the Quran and the Sunnah, and also with careful thinking. He taught that the Quran itself asks people to reflect on the heavens, the earth and themselves, and that a sound mind can see that the world has a Creator.
+
+His books include Kitab al-Tawhid, about belief in one God, and a long explanation of the Quran. Today many Sunni Muslims — especially Hanafis in Central Asia, Türkiye and South Asia — follow his way of explaining belief. He died in Samarkand in 944, and a memorial to him stands there today.`,
+older:`Abu Mansur Muhammad ibn Muhammad al-Maturidi was born around 870 in Maturid, a quarter of Samarkand, and spent his life in Transoxiana, the land between the Amu Darya and Syr Darya rivers. He studied Hanafi law and theology through a chain of teachers going back to Abu Hanifa.
+
+Samarkand in his time was a meeting point of many ideas, and Muslims faced challenges from rival groups and philosophies. Al-Maturidi defended the beliefs of Ahl al-Sunnah using the Quran and the Sunnah together with reasoned argument. He held that revelation and sound reason do not contradict each other, and that the Quran’s repeated invitations to reflect — on the heavens, the earth and the self — show that reason can recognise that the world has a wise Creator.
+
+His Kitab al-Tawhid sets out arguments for the existence and oneness of Allah and answers other views of his time. His Ta’wilat Ahl al-Sunnah is a large commentary on the Quran.
+
+The school of creed named after him became one of the main Sunni schools of aqidah, alongside the Ash‘ari school of his contemporary Abu al-Hasan al-Ash‘ari. On most questions the two agree, and later scholars generally treated their differences as minor, studying both with respect. Many Hanafis — in Central Asia, Türkiye, South Asia and beyond — follow the Maturidi school today.
+
+He died in Samarkand in 944.`,
+talk:{little:'What does the Quran ask us to think about?',young:'Why do you think al-Maturidi used both the Quran and careful thinking?',older:'Two schools of creed differed on small points but respected each other. What can that teach us about disagreements today?'}},
+
+{id:'ulughbeg',name:'Ulugh Beg',years:'1394–1449',era:'The Middle Ages',place:'Samarkand',cover:null,
+little:`Ulugh Beg was a ruler of the city of Samarkand, in Uzbekistan. He loved the night sky.
+
+He built a big school, called a madrasa, where students learned maths and the stars.
+
+Then he built an observatory on a hill. Inside was a giant curved track for measuring the sun and the stars.
+
+His team made a list of more than a thousand stars!`,
+young:`Muhammad Taraghay, known as Ulugh Beg ("great ruler"), was born in 1394. He was a grandson of Amir Temur, and as a young man he became the governor of Samarkand, in today’s Uzbekistan. He ruled there for about forty years.
+
+Ulugh Beg loved mathematics and astronomy. On the Registan square in Samarkand he built a madrasa where students studied the Quran, mathematics and astronomy. It still stands today.
+
+In the 1420s he built an observatory on a hill outside the city. Its main instrument was a huge curved arc set deep into the ground, used to measure the positions of the sun, the moon and the stars very exactly.
+
+Ulugh Beg and his team of scholars made a catalogue of more than a thousand stars. They also measured the length of a year, and their answer was off by only about a minute! You can still visit what remains of the observatory in Samarkand.`,
+older:`Ulugh Beg (1394–1449), born Muhammad Taraghay, was a grandson of Amir Temur. From 1409 he governed Samarkand, and for about forty years he made it one of the leading centres of science in the Muslim world.
+
+Between 1417 and 1420 he built a madrasa on the Registan square, where astronomy and mathematics were taught alongside the religious sciences. He gathered a remarkable team there, including the mathematician Ghiyath al-Din al-Kashi, the scholar Qadi Zada al-Rumi and, later, Ali Qushji.
+
+In the 1420s he built an observatory on Kohak hill outside Samarkand. Its central instrument was an enormous meridian arc — a curved track about 40 metres in radius, partly cut into the rock — that allowed very precise measurements of the sun and stars as they crossed the meridian.
+
+The result was the Zij-i Sultani, a set of astronomical tables with a catalogue of 1,018 stars, the first major new star catalogue in centuries. The team measured the year as 365 days, 6 hours, 10 minutes and 8 seconds, within about a minute of the modern value, and calculated the tilt of the Earth’s axis with great accuracy.
+
+His later reign was troubled by rivalries within his own family, and he was killed in 1449. The observatory fell into ruin, but its remains were uncovered in 1908, and his tables were later studied in Europe. Ulugh Beg is remembered in Uzbekistan as a ruler who placed learning at the heart of the state.`,
+talk:{little:'What did Ulugh Beg love to look at?',young:'Why do you think Ulugh Beg built a school before his observatory?',older:'Ulugh Beg’s year measurement was off by about a minute. Why does careful measurement matter in science?'}},
+
+{id:'fatih',name:'Sultan Muhammad al-Fatih',years:'1432–1481',era:'The Ottoman era',place:'Edirne and Istanbul',cover:null,
+little:`Muhammad al-Fatih was a young Ottoman sultan. He loved learning and spoke several languages.
+
+He wanted to bring the great city of Constantinople into the Muslim lands. He made a clever plan: his men pulled ships over a hill on wooden rollers!
+
+The city was opened in 1453. Today it is called Istanbul. Al-Fatih built a mosque, schools and a hospital there.`,
+young:`Mehmed II, known as Muhammad al-Fatih ("the Conqueror"), was born in 1432 in Edirne. His teachers made him study hard: he learned the Quran, mathematics, history and several languages.
+
+He became sultan of the Ottoman state in 1451, when he was about nineteen. His great goal was Constantinople, the strong capital of the Byzantine Empire, protected by thick walls and by a great chain across its harbour, the Golden Horn.
+
+Al-Fatih had huge cannons built, and he came up with a bold plan: his men dragged ships over a hill on greased wooden rollers and slid them into the harbour behind the chain. In 1453, after a long siege, the city fell. He was only twenty-one.
+
+He made the city his capital, and it came to be called Istanbul. He promised safety to the Christians and Jews who lived there and let them keep their own leaders. Around his new mosque he built eight madrasas, a hospital and a kitchen for the poor.`,
+older:`Mehmed II (1432–1481), remembered by Muslims as Muhammad al-Fatih, was the son of Sultan Murad II. As a boy he was taught by scholars such as Ak Shams al-Din and Molla Gürani, and he learned Arabic, Persian and other languages as well as mathematics and history.
+
+He became sultan for good in 1451 and set his sights on Constantinople, which had resisted Muslim armies for centuries. He built the fortress of Rumeli Hisarı on the Bosphorus to control the strait and had large cannons cast. The city’s harbour, the Golden Horn, was closed by a chain, so in a famous move his forces hauled around seventy ships overland on greased wooden rollers and launched them into the harbour behind it. On 29 May 1453, after a siege of nearly two months, the city fell.
+
+Al-Fatih made it his capital. He granted safety to the remaining inhabitants, invited people to resettle the city, and recognised Gennadios as Orthodox Patriarch with authority over his own community. The great church of Hagia Sophia was turned into a mosque.
+
+He rebuilt the city as a centre of learning. His Fatih mosque complex included eight madrasas, a hospital, a library and a public kitchen. He died in 1481.
+
+His story shows careful planning, persistence and fair treatment of other communities after victory.`,
+talk:{little:'How did al-Fatih’s men get their ships into the harbour?',young:'Why do you think al-Fatih built schools and a hospital after the city was opened?',older:'Al-Fatih protected the city’s Christians and Jews after his victory. Why does fairness after winning matter?'}}
 ];

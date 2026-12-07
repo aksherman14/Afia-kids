@@ -1,6 +1,7 @@
 // The 25 prophets named in the Quran. Three reading levels each, following the Quran’s account.
+// Prophets are never depicted or voiced. `ref` lists the verses each text draws on (scholar to check against tafsir).
 const PROPHETS=[
-{id:'adam',name:'Adam (peace be upon him)',ref:'Al-Baqarah 2:30–37',
+{id:'adam',era:'Prophets',years:'',place:'',name:'Adam (peace be upon him)',ref:'Al-Baqarah 2:30–37',
 little:`Allah made Adam, the very first person, from clay. He taught Adam the names of all things.
 
 Adam and his wife Hawwa lived in a beautiful garden. When they made a mistake, they felt sorry and asked Allah to forgive them. Allah is kind, and He forgave them.`,
@@ -15,11 +16,13 @@ When Allah commanded the angels to prostrate to Adam, Iblis refused out of arrog
 
 Adam and his wife lived in the Garden, free to enjoy everything except one tree. Shaytan whispered to them, and they ate from it. Unlike Iblis, they did not argue or blame others: they admitted their mistake and repented with words Allah taught them. Allah accepted their repentance.
 
-The story teaches that everyone makes mistakes, but the right response is humility and returning to Allah — not pride.`,talk:'What is the difference between how Iblis and Adam reacted to their mistakes?'},
-{id:'idris',name:'Idris (peace be upon him)',ref:'Maryam 19:56–57, Al-Anbiya 21:85',
-little:`Idris was a prophet who always told the truth. The Quran says he was patient and good.
+The story teaches that everyone makes mistakes, but the right response is humility and returning to Allah — not pride.`,talk:{little:'What did Adam and Hawwa do after their mistake?',young:'Why was Iblis’s pride so wrong?',older:'What is the difference between how Iblis and Adam reacted to their mistakes?'}},
+{id:'idris',era:'Prophets',years:'',place:'',name:'Idris (peace be upon him)',ref:'Maryam 19:56–57, Al-Anbiya 21:85',
+little:`Idris was a prophet. The Quran tells us he was a man of truth: he always told the truth.
 
-Allah loved him and raised him to a high place.`,
+The Quran also says he was patient. He stayed calm and kept doing good, even when things were hard.
+
+Allah raised him to a high place. Allah counted him among the good and righteous people, and took him into His mercy.`,
 young:`Idris is one of the prophets the Quran mentions by name. It describes him as a man of truth and a prophet, and says Allah raised him to a high station.
 
 The Quran also lists him among the patient ones, together with Ismail and Dhul-Kifl.
@@ -29,8 +32,8 @@ older:`The Quran mentions Idris briefly but with great honour. In Surah Maryam, 
 
 Many later traditions add stories about Idris — for example, that he was among the first to write with a pen — but these come from sources outside the Quran, and scholars treat them with caution.
 
-His story reminds us that a person can be remembered forever not for fame or adventure, but for character: truthfulness and patience.`,talk:'Why might Allah describe someone mainly by their character rather than their deeds?'},
-{id:'nuh',name:'Nuh (peace be upon him)',ref:'Hud 11:25–48, Nuh 71',
+His story reminds us that a person can be remembered forever not for fame or adventure, but for character: truthfulness and patience.`,talk:{little:'What does the Quran say Idris always told?',young:'Why do you think being truthful and patient matters so much?',older:'Why might Allah describe someone mainly by their character rather than their deeds?'}},
+{id:'nuh',era:'Prophets',years:'',place:'',name:'Nuh (peace be upon him)',ref:'Hud 11:25–48, Nuh 71, Al-‘Ankabut 29:14',
 little:`Prophet Nuh asked his people to worship only Allah, but most of them laughed at him.
 
 Allah told Nuh to build a big ark. Nuh, the believers and pairs of animals went inside. A great flood came, and the ark carried them safely.`,
@@ -45,8 +48,8 @@ Allah commanded Nuh to build the ark under His watch. The leaders mocked him as 
 
 In one of the Quran’s most moving scenes, Nuh called to his son to join them, but the son replied that he would climb a mountain to escape. A wave came between them. Nuh asked Allah about his son, and Allah taught him that true family is bound by faith and righteous deeds.
 
-The ark settled on Mount Judi. The story speaks of patience in calling to good, and of trusting Allah even when results seem slow.`,talk:'Nuh kept trying for a very long time. When is it hard to keep going?'},
-{id:'hud',name:'Hud (peace be upon him)',ref:'Hud 11:50–60',
+The ark settled on Mount Judi. The story speaks of patience in calling to good, and of trusting Allah even when results seem slow.`,talk:{little:'What did Allah tell Nuh to build?',young:'Why do you think Nuh kept calling his people for so long?',older:'Nuh kept trying for a very long time. When is it hard to keep going?'}},
+{id:'hud',era:'Prophets',years:'',place:'',name:'Hud (peace be upon him)',ref:'Hud 11:50–60, Al-Ahqaf 46:21–25, Al-Haqqah 69:6–8',
 little:`The people of ‘Ad were very strong and built tall buildings. But they forgot Allah.
 
 Prophet Hud told them to be thankful and worship Allah. When they refused, a strong wind came, and only Hud and the believers were saved.`,
@@ -63,8 +66,8 @@ The leaders accused him of foolishness and claimed their idols had harmed him. H
 
 The punishment came as a cloud they mistook for rain — instead it was a violent, cold wind lasting seven nights and eight days. Hud and the believers were saved by Allah’s mercy.
 
-The story warns against arrogance in power and wealth, and shows courage built on trust in Allah.`,talk:'Why do you think strong people sometimes forget to be grateful?'},
-{id:'salih',name:'Salih (peace be upon him)',ref:'Hud 11:61–68, Ash-Shams 91',
+The story warns against arrogance in power and wealth, and shows courage built on trust in Allah.`,talk:{little:'What did Hud ask his people to be?',young:'Why did Hud ask for no reward from his people?',older:'Why do you think strong people sometimes forget to be grateful?'}},
+{id:'salih',era:'Prophets',years:'',place:'',name:'Salih (peace be upon him)',ref:'Hud 11:61–68, Ash-Shams 91',
 little:`The people of Thamud carved houses into mountains. Prophet Salih told them to worship Allah.
 
 Allah gave them a special she-camel as a sign. Salih said, "Do not hurt her." But some people hurt the camel, and they were punished.`,
@@ -79,14 +82,14 @@ Some of the people had once had hopes for Salih and were disappointed that he ch
 
 The Quran describes how the most wretched among them was urged on and hamstrung the camel, and the people then mocked Salih to bring the promised punishment. After three days, a tremendous blast struck them.
 
-The story is about honouring Allah’s signs, about fairness and sharing, and about how a whole community can share responsibility when it encourages or excuses wrongdoing.`,talk:'Why did Salih ask the people to share the water fairly?'},
-{id:'ibrahim',name:'Ibrahim (peace be upon him)',ref:'Al-Anbiya 21:51–70, Al-Baqarah 2:124–129',
+The story is about honouring Allah’s signs, about fairness and sharing, and about how a whole community can share responsibility when it encourages or excuses wrongdoing.`,talk:{little:'What sign did Allah send to the people of Thamud?',young:'Why did Salih ask the people to share the water fairly?',older:'How can a whole group share the blame when it excuses wrongdoing?'}},
+{id:'ibrahim',era:'Prophets',years:'',place:'',name:'Ibrahim (peace be upon him)',ref:'Al-An‘am 6:74–79, Al-Anbiya 21:51–70, Al-Baqarah 2:124–129',
 little:`Ibrahim knew that statues cannot hear or help. He told people to worship only Allah.
 
 Some angry people threw him into a fire. But Allah said, "O fire, be cool and safe for Ibrahim!" And Ibrahim was safe. Later, Ibrahim and his son Ismail built the Kaaba.`,
-young:`Ibrahim grew up among people who worshipped statues. Even his father made idols. Ibrahim thought carefully and asked: how can something that cannot hear, see or help be a god?
+young:`Ibrahim grew up among people who worshipped statues. Even his father worshipped idols. Ibrahim thought carefully and asked: how can something that cannot hear, see or help be a god?
 
-One day, while the people were away, he broke the idols but left the biggest one, hanging the axe on it. When the people returned, he told them to ask the big idol what happened. They admitted idols cannot speak — but they still grew angry.
+One day, while the people were away, he broke the idols but left the biggest one. It is told that he hung his axe on it. When the people returned, he told them to ask the big idol what happened. They admitted idols cannot speak — but they still grew angry.
 
 They built a huge fire and threw Ibrahim into it. Allah commanded: "O fire, be coolness and safety for Ibrahim." He walked out unharmed.
 
@@ -97,11 +100,13 @@ He broke his people’s idols, leaving the largest intact, to make them confront
 
 Ibrahim faced many tests: leaving his homeland, leaving his wife Hajar and infant Ismail in the valley of Makkah by Allah’s command, and the trial of the sacrifice. Through each, he submitted to Allah.
 
-With Ismail he raised the foundations of the Kaaba, praying for Allah to accept their work and to send a messenger from among the people of that land — a prayer Muslims see fulfilled in Prophet Muhammad ﷺ.`,talk:'Ibrahim asked good questions. Why is asking “why?” important?'},
-{id:'lut',name:'Lut (peace be upon him)',ref:'Hud 11:77–83',
-little:`Prophet Lut lived among people who did very bad things and would not stop.
+With Ismail he raised the foundations of the Kaaba, praying for Allah to accept their work and to send a messenger from among the people of that land — a prayer Muslims see fulfilled in Prophet Muhammad ﷺ.`,talk:{little:'What did Allah tell the fire to be?',young:'Ibrahim asked good questions. Why is asking “why?” important?',older:'Ibrahim reasoned calmly with his people. How can you share the truth kindly with someone who disagrees?'}},
+{id:'lut',era:'Prophets',years:'',place:'',name:'Lut (peace be upon him)',ref:'Hud 11:77–83, Al-‘Ankabut 29:28–35, Ash-Shu‘ara 26:160–175',
+little:`Prophet Lut lived in a town where people did very bad things and would not stop. They even robbed travellers on the road.
 
-Lut kept telling them to be good. Allah saved Lut and the believers, and the town was destroyed.`,
+Lut kept telling them, "Fear Allah and do what is right." But they did not listen.
+
+Allah told Lut to leave the town at night with the believers. Allah saved them, and the town was destroyed.`,
 young:`Lut was the nephew of Prophet Ibrahim. Allah sent him to a town whose people were doing shameful things openly, and who also robbed travellers.
 
 Lut warned them many times to stop and to fear Allah. Instead of listening, they threatened to throw him out of the town.
@@ -113,11 +118,11 @@ Angels visited Ibrahim first with good news of a son, then went to Lut. The town
 
 At dawn the city was turned upside down and stones rained upon it.
 
-The story teaches the importance of standing for what is right even when you are alone, and shows that being related to a prophet does not save a person — only faith and righteous action do.`,talk:'Lut stood alone for what was right. What helps you do the right thing when others don’t?'},
-{id:'ismail',name:'Ismail (peace be upon him)',ref:'As-Saffat 37:100–107, Maryam 19:54–55',
-little:`Ismail was the son of Prophet Ibrahim. When he was a baby in the desert, Allah made the water of Zamzam flow for him and his mother Hajar.
+The story teaches the importance of standing for what is right even when you are alone, and shows that being related to a prophet does not save a person — only faith and righteous action do.`,talk:{little:'Who did Allah save?',young:'Why did Lut keep warning his people?',older:'Lut stood alone for what was right. What helps you do the right thing when others don’t?'}},
+{id:'ismail',era:'Prophets',years:'',place:'',name:'Ismail (peace be upon him)',ref:'Al-Baqarah 2:127–129, As-Saffat 37:100–107, Maryam 19:54–55 (Zamzam: Bukhari 3364)',
+little:`Ismail was the son of Prophet Ibrahim. When he was a baby in the dry valley of Makkah, his mother Hajar looked everywhere for water. Allah made the water of Zamzam flow for them.
 
-Ismail grew up to help his father build the Kaaba.`,
+Ismail grew up patient and good. He helped his father build the Kaaba, and the Quran says he always kept his promises.`,
 young:`By Allah’s command, Ibrahim left his wife Hajar and baby Ismail in the dry valley of Makkah. When their water ran out, Hajar ran between the hills of Safa and Marwah looking for help. Allah made the spring of Zamzam burst from the ground. Pilgrims still walk between Safa and Marwah today.
 
 When Ismail was older, Ibrahim saw in a dream that he was to sacrifice him. Ismail said, "Father, do as you are commanded. You will find me, if Allah wills, among the patient." Allah stopped the sacrifice and replaced it with a ram.
@@ -129,9 +134,11 @@ When Ismail reached the age of working alongside his father, Ibrahim told him of
 
 Ismail and Ibrahim together raised the foundations of the Kaaba. The Quran praises Ismail as true to his promise, a messenger and prophet, who commanded his family to pray and give zakah.
 
-The Arabs of the Hijaz, including Prophet Muhammad ﷺ, trace their ancestry to Ismail.`,talk:'What does Ismail’s answer to his father tell us about his character?'},
-{id:'ishaq',name:'Ishaq (peace be upon him)',ref:'Hud 11:69–73, As-Saffat 37:112–113',
-little:`Prophet Ibrahim and his wife Sarah were very old and had no children together. Angels brought good news: they would have a baby named Ishaq!
+The Arabs of the Hijaz, including Prophet Muhammad ﷺ, trace their ancestry to Ismail.`,talk:{little:'What water did Allah make flow for Ismail and Hajar?',young:'What does Ismail’s answer to his father tell us about his character?',older:'The Quran calls Ismail “true to his promise.” Why is keeping promises so important?'}},
+{id:'ishaq',era:'Prophets',years:'',place:'',name:'Ishaq (peace be upon him)',ref:'Hud 11:69–73, As-Saffat 37:112–113',
+little:`Prophet Ibrahim and his wife Sarah were very old and had no children together. One day guests came, and Ibrahim quickly brought them food. The guests were angels!
+
+They brought good news: Ibrahim and Sarah would have a baby named Ishaq.
 
 Sarah laughed with surprise and joy. Ishaq grew up to be a prophet too.`,
 young:`Angels visited Prophet Ibrahim. He hurried to cook a roasted calf for his guests, but they did not eat — they were angels. They told him not to be afraid, because they brought good news: Ibrahim and his wife Sarah would have a son, Ishaq, and after him a grandson, Ya‘qub.
@@ -145,11 +152,13 @@ Sarah’s astonishment is described with human tenderness: she wondered how an o
 
 The Quran praises Ishaq as a prophet among the righteous, and blessings were placed on him and his father. From his line came Ya‘qub and the prophets of the Children of Israel.
 
-The story is about hope, Allah’s power beyond normal expectations, and the blessing of generosity.`,talk:'Ibrahim was generous to guests. How can we be good hosts?'},
-{id:'yaqub',name:'Ya‘qub (peace be upon him)',ref:'Yusuf 12, Al-Baqarah 2:132–133',
-little:`Ya‘qub was the father of twelve sons, including Yusuf. When Yusuf was lost, Ya‘qub was very sad, but he never stopped trusting Allah.
+The story is about hope, Allah’s power beyond normal expectations, and the blessing of generosity.`,talk:{little:'What good news did the angels bring?',young:'Ibrahim was generous to guests. How can we be good hosts?',older:'Sarah was amazed at news that seemed impossible. How does this story give us hope?'}},
+{id:'yaqub',era:'Prophets',years:'',place:'',name:'Ya‘qub (peace be upon him)',ref:'Yusuf 12, Al-Baqarah 2:132–133',
+little:`Ya‘qub was a prophet and the father of twelve sons, including Yusuf. When Yusuf was lost, Ya‘qub was very sad. But he never stopped trusting Allah.
 
-He said, "Beautiful patience!" — and in the end, he and Yusuf were together again.`,
+He said, "Beautiful patience!" He told his sons never to lose hope in Allah’s mercy.
+
+In the end, the whole family was together again.`,
 young:`Prophet Ya‘qub, also called Israil, was the son of Ishaq and grandson of Ibrahim. He had twelve sons. He loved young Yusuf dearly, which made the older brothers jealous.
 
 One day the brothers came home without Yusuf, saying a wolf had eaten him. Ya‘qub knew something was wrong. He said, "Beautiful patience — and Allah is the one whose help is sought."
@@ -163,31 +172,33 @@ When the brothers returned with Yusuf’s shirt stained with false blood, Ya‘q
 
 When Yusuf’s shirt was cast over his face, his sight returned, and he reminded his sons that he knew from Allah what they did not. The family reunited in Egypt.
 
-On his deathbed (Al-Baqarah 2:133), he asked his sons what they would worship after him — a father’s final concern being their faith.`,talk:'What is “beautiful patience”? How is it different from just waiting?'},
-{id:'yusuf',name:'Yusuf (peace be upon him)',ref:'Surah Yusuf (12)',
+On his deathbed (Al-Baqarah 2:133), he asked his sons what they would worship after him — a father’s final concern being their faith.`,talk:{little:'What did Ya‘qub say when he was very sad?',young:'Why did Ya‘qub tell his sons never to lose hope?',older:'What is “beautiful patience”? How is it different from just waiting?'}},
+{id:'yusuf',era:'Prophets',years:'',place:'',name:'Yusuf (peace be upon him)',ref:'Surah Yusuf (12)',
 little:`Yusuf dreamed that the sun, the moon and eleven stars bowed to him. His jealous brothers threw him into a well!
 
 Yusuf was taken to Egypt. He stayed good and honest, even in prison. Allah made him a great leader, and he forgave his brothers.`,
 young:`As a boy, Yusuf dreamed that eleven stars, the sun and the moon bowed to him. His father Ya‘qub told him to keep it secret, because his brothers were jealous.
 
-The brothers threw Yusuf into a well. Travellers found him and sold him in Egypt. He grew up in the house of a powerful official. When the official’s wife tried to make him do wrong, Yusuf refused — and was put in prison for years, even though he was innocent.
+The brothers threw Yusuf into a well. Travellers found him and sold him in Egypt. He grew up in the house of a powerful official. When the official’s wife tried to lead him into wrongdoing, Yusuf refused — and was put in prison for years, even though he was innocent.
 
 In prison he explained people’s dreams. Later he explained the king’s dream about seven fat cows and seven thin cows: seven good harvests would be followed by seven years of hunger. The king put Yusuf in charge of the food stores.
 
 During the famine, his brothers came to buy food. Yusuf recognized them and forgave them: "No blame on you today."`,
 older:`Surah Yusuf, which the Quran calls "the best of stories," follows Yusuf from childhood to leadership. His dream of eleven stars, the sun and the moon bowing to him foreshadows the end of the story.
 
-Driven by jealousy, his brothers threw him into a well. Sold into slavery in Egypt, he was raised in the house of the ‘Aziz. When the ‘Aziz’s wife tried to seduce him, Yusuf sought refuge in Allah, choosing prison over sin: "My Lord, prison is dearer to me than what they invite me to."
+Driven by jealousy, his brothers threw him into a well. Sold into slavery in Egypt, he was raised in the house of the ‘Aziz. When the ‘Aziz’s wife tried to lead him into sin, Yusuf sought refuge in Allah, choosing prison over sin: "My Lord, prison is dearer to me than what they invite me to."
 
 In prison he interpreted the dreams of two fellow prisoners, using the opportunity to speak about worshipping Allah alone. Years later, the king’s dream of seven fat and seven lean cows reached him. Yusuf interpreted it and proposed a plan to store grain. Before leaving prison, he insisted his innocence be publicly established.
 
 As minister over Egypt’s stores, he met his brothers during the famine. After testing them, he revealed himself and forgave them completely. The family was reunited, and the dream was fulfilled.
 
-The story teaches patience, integrity under temptation, wise planning, and the power of forgiveness.`,talk:'Yusuf forgave his brothers after everything. Why is forgiving strong, not weak?'},
-{id:'ayyub',name:'Ayyub (peace be upon him)',ref:'Al-Anbiya 21:83–84, Sad 38:41–44',
-little:`Ayyub had a big family, lots of animals and good health. Then he lost almost everything and became very sick.
+The story teaches patience, integrity under temptation, wise planning, and the power of forgiveness.`,talk:{little:'What did Yusuf do for his brothers at the end?',young:'Why did Yusuf stay honest, even when it meant going to prison?',older:'Yusuf forgave his brothers after everything. Why is forgiving strong, not weak?'}},
+{id:'ayyub',era:'Prophets',years:'',place:'',name:'Ayyub (peace be upon him)',ref:'Al-Anbiya 21:83–84, Sad 38:41–44',
+little:`Prophet Ayyub was tested with a long, hard illness, and he lost his family.
 
-But Ayyub never complained about Allah. He kept praying. Allah healed him and gave him back even more.`,
+But Ayyub never complained about Allah. He prayed, "Harm has touched me, and You are the Most Merciful."
+
+Allah answered him. He made a cool spring come out of the ground for him. Allah healed him and gave his family back to him, and more besides.`,
 young:`Prophet Ayyub was blessed with wealth, children and good health. Then Allah tested him: he lost his wealth, his children and his health, and he suffered from illness for a long time.
 
 Through it all, Ayyub stayed patient. He did not blame Allah. He simply called out to Him: "Harm has touched me, and You are the Most Merciful of the merciful."
@@ -199,11 +210,13 @@ In Surah Sad, Allah tells him to strike the ground with his foot, revealing a co
 
 The Quran concludes: "Indeed, We found him patient — an excellent servant; he was one who often turned back to Allah."
 
-Ayyub’s story is a comfort for anyone facing illness or loss: patience does not mean pretending not to hurt, but turning to Allah with hope.`,talk:'How can we help someone who is sick or going through a hard time?'},
-{id:'shuayb',name:'Shu‘ayb (peace be upon him)',ref:'Hud 11:84–95',
+Ayyub’s story is a comfort for anyone facing illness or loss: patience does not mean pretending not to hurt, but turning to Allah with hope.`,talk:{little:'What did Ayyub do instead of complaining?',young:'Why do you think Ayyub’s prayer was so gentle?',older:'How can we help someone who is sick or going through a hard time?'}},
+{id:'shuayb',era:'Prophets',years:'',place:'',name:'Shu‘ayb (peace be upon him)',ref:'Hud 11:84–95, Al-A‘raf 7:85–93',
 little:`The people of Madyan cheated when they sold things. They gave people less than they paid for.
 
-Prophet Shu‘ayb told them, "Be fair! Measure and weigh honestly." Most of them did not listen.`,
+Prophet Shu‘ayb told them, "Worship Allah alone. Be fair! Measure and weigh honestly, and do not cheat people."
+
+Most of them did not listen, and they were punished. Allah saved Shu‘ayb and the believers.`,
 young:`Prophet Shu‘ayb was sent to the people of Madyan, who were traders. Many of them cheated: they used false scales and gave customers less than they paid for.
 
 Shu‘ayb told them to worship Allah alone and to give full measure and weight. "Do not cheat people of their things, and do not spread corruption in the land," he said.
@@ -217,8 +230,8 @@ The people answered with sarcasm: "Does your prayer command you that we should l
 
 Most rejected him, and punishment seized them.
 
-The story shows that faith is not only about worship but also honesty in work and trade — a lesson for every marketplace, including online ones.`,talk:'Why does honesty in buying and selling matter so much?'},
-{id:'musa',name:'Musa (peace be upon him)',ref:'Ta-Ha 20, Al-Qasas 28',
+The story shows that faith is not only about worship but also honesty in work and trade — a lesson for every marketplace, including online ones.`,talk:{little:'What did Shu‘ayb tell people to do when they sold things?',young:'Why does honesty in buying and selling matter so much?',older:'Shu‘ayb said, “I only intend reform as much as I am able.” What could you make better where you are?'}},
+{id:'musa',era:'Prophets',years:'',place:'',name:'Musa (peace be upon him)',ref:'Ta-Ha 20, Al-Qasas 28',
 little:`Baby Musa was put in a basket on the river to keep him safe. Allah took care of him.
 
 When he grew up, Allah spoke to him and sent him to Pharaoh. Allah split the sea so Musa and his people could walk across safely.`,
@@ -233,11 +246,13 @@ After accidentally killing a man while defending another, Musa fled to Madyan, w
 
 Pharaoh’s magicians, after seeing Musa’s staff devour their illusions, believed and refused to recant even under threat. Pharaoh persisted through many plagues. Musa led the Children of Israel out by night; when trapped at the sea, he trusted Allah: "Indeed, with me is my Lord; He will guide me." The sea parted, and Pharaoh’s army was drowned when it followed.
 
-Musa later received the Torah. His story covers courage before tyranny, trust in Allah, and the long patience of leading a people.`,talk:'Musa said, “My Lord is with me.” When do you need that kind of trust?'},
-{id:'harun',name:'Harun (peace be upon him)',ref:'Ta-Ha 20:25–36, 90–94',
-little:`Harun was Musa’s older brother. He was very good at speaking.
+Musa later received the Torah. His story covers courage before tyranny, trust in Allah, and the long patience of leading a people.`,talk:{little:'Where was baby Musa put to keep him safe?',young:'How could Musa stay calm with the sea in front of him and an army behind?',older:'Musa said, “My Lord is with me.” When do you need that kind of trust?'}},
+{id:'harun',era:'Prophets',years:'',place:'',name:'Harun (peace be upon him)',ref:'Ta-Ha 20:25–36, 90–94, Maryam 19:53',
+little:`Harun was Musa’s brother. He was very good at speaking.
 
-Musa asked Allah to let Harun help him, and Allah said yes! The two brothers worked together to help their people.`,
+When Allah sent Musa to Pharaoh, Musa asked Allah to let Harun help him. Allah said yes, and made Harun a prophet too!
+
+The two brothers worked together. Harun spoke kindly and tried to keep his people together on the right path.`,
 young:`When Allah sent Musa to Pharaoh, Musa prayed: "My Lord, open my chest for me, make my task easy, untie the knot from my tongue, and give me a helper from my family — my brother Harun." Harun spoke more fluently than Musa, and Allah made him a prophet too.
 
 The brothers stood together before Pharaoh.
@@ -249,21 +264,27 @@ When Musa went to the mountain for forty nights, he left Harun in charge. A man 
 
 On his return, Musa, in anger, seized his brother. Harun explained that he had feared causing division among the people. Musa then prayed for forgiveness for himself and his brother.
 
-Harun’s story shows the value of working as a team, speaking with wisdom, and the difficult balance between firmness and keeping a community together.`,talk:'How do Musa and Harun show good teamwork?'},
-{id:'dhulkifl',name:'Dhul-Kifl (peace be upon him)',ref:'Al-Anbiya 21:85–86, Sad 38:48',
-little:`Dhul-Kifl is a prophet named in the Quran. Allah says he was patient and among the best people.`,
-young:`The Quran mentions Dhul-Kifl twice. In one place, Allah names him with Ismail and Idris and says they were all patient, and that Allah admitted them into His mercy because they were righteous. In another, he is counted among "the best."
+Harun’s story shows the value of working as a team, speaking with wisdom, and the difficult balance between firmness and keeping a community together.`,talk:{little:'Who did Musa ask Allah to send as his helper?',young:'How do Musa and Harun show good teamwork?',older:'Harun was afraid of dividing the people. How can you stay firm and still keep a group together?'}},
+{id:'dhulkifl',era:'Prophets',years:'',place:'',name:'Dhul-Kifl (peace be upon him)',ref:'Al-Anbiya 21:85–86, Sad 38:48',
+little:`Dhul-Kifl is named twice in the Quran. Many scholars say he was a prophet.
+
+The Quran does not tell us his whole story. But Allah tells us the most important things about him.
+
+He was patient. He was righteous, which means very good. Allah counted him among the best people, and Allah took him into His mercy.`,
+young:`The Quran mentions Dhul-Kifl twice. Many scholars say he was a prophet; others say he was a very righteous man. In one place, Allah names him with Ismail and Idris and says they were all patient, and that Allah admitted them into His mercy because they were righteous. In another, he is counted among "the best."
 
 The Quran does not tell us his full story. His name may mean "the one with a share" or "the one who fulfilled a responsibility." What we know for sure is what Allah tells us: he was patient, good and among the best.`,
 older:`Dhul-Kifl appears in two brief passages. In Surah Al-Anbiya: "And Ismail and Idris and Dhul-Kifl — all were of the patient. And We admitted them into Our mercy; indeed, they were of the righteous." In Surah Sad he is listed among "the outstanding" or "the best."
 
 Because the Quran gives no narrative, scholars differed about who he was. Some considered him a prophet; others a righteous man who took on a responsibility (kifl) and fulfilled it faithfully. Various identifications have been suggested, but none is certain.
 
-His inclusion is itself a lesson: Allah honours patience and righteousness, whether or not people know the details of someone’s life.`,talk:'Can someone be great even if few people know their story?'},
-{id:'dawud',name:'Dawud (peace be upon him)',ref:'Al-Baqarah 2:251, Saba 34:10–11',
-little:`Young Dawud was brave. He defeated the giant Jalut with Allah’s help.
+His inclusion is itself a lesson: Allah honours patience and righteousness, whether or not people know the details of someone’s life.`,talk:{little:'What good things does Allah say about Dhul-Kifl?',young:'Why is it enough to know what Allah says about someone?',older:'Can someone be great even if few people know their story?'}},
+{id:'dawud',era:'Prophets',years:'',place:'',name:'Dawud (peace be upon him)',ref:'Al-Baqarah 2:251, Saba 34:10–11, Al-Anbiya 21:79–80, Sad 38:17–26',
+little:`Young Dawud was brave. A big army came with a giant warrior named Jalut. Dawud trusted Allah, and with Allah’s help he defeated Jalut.
 
-Later he became a king and a prophet. He had a beautiful voice, and even the mountains and birds praised Allah with him!`,
+Later Allah made Dawud a king and a prophet. Allah taught him to make strong armour from iron.
+
+When Dawud praised Allah, the mountains and the birds praised Allah with him!`,
 young:`When the army of King Talut faced the huge warrior Jalut (Goliath), many soldiers were afraid. But young Dawud trusted Allah, and with Allah’s help he defeated Jalut.
 
 Allah later made Dawud a king and a prophet, and gave him wisdom and the Zabur (Psalms). Dawud had such a beautiful voice that the mountains and birds joined him in praising Allah.
@@ -275,11 +296,13 @@ He received the Zabur. The Quran describes the mountains and birds glorifying Al
 
 The Quran also recounts Dawud judging a dispute between two men, then realizing he had been tested, and seeking forgiveness with humility.
 
-His life joins courage, worship, craftsmanship and justice — a ruler who stayed a humble servant.`,talk:'Dawud was a king but still worked with his hands. Why is that admirable?'},
-{id:'sulayman',name:'Sulayman (peace be upon him)',ref:'An-Naml 27:15–44',
-little:`Sulayman was the son of Dawud. Allah let him understand the language of birds and ants!
+His life joins courage, worship, craftsmanship and justice — a ruler who stayed a humble servant.`,talk:{little:'Who praised Allah together with Dawud?',young:'Dawud was a king but still worked with his hands. Why is that admirable?',older:'Dawud sought forgiveness after judging a dispute. Why is it good for leaders to admit mistakes?'}},
+{id:'sulayman',era:'Prophets',years:'',place:'',name:'Sulayman (peace be upon him)',ref:'An-Naml 27:15–44, Saba 34:12',
+little:`Sulayman was the son of Dawud. He was a king and a prophet. Allah taught him to understand the speech of birds!
 
-Once, an ant warned the other ants to hide from his army. Sulayman smiled and thanked Allah.`,
+Once his army was marching through a valley. A little ant called out, "Ants, go into your homes, so you are not stepped on!"
+
+Sulayman heard it and smiled. He thanked Allah for all His gifts.`,
 young:`Prophet Sulayman inherited the kingdom of his father Dawud. Allah gave him amazing gifts: he understood the speech of birds and animals, the wind moved at his command, and jinn worked for him.
 
 One day his army marched through a valley of ants. An ant said, "Ants, go into your homes so Sulayman and his soldiers don’t crush you without noticing!" Sulayman heard it and smiled. He prayed to be thankful for Allah’s blessings.
@@ -289,13 +312,15 @@ older:`Sulayman, son of Dawud, was granted a kingdom unlike any after him: under
 
 In the valley of the ants, an ant urged its colony to shelter so Sulayman’s army would not crush them unknowingly. Sulayman smiled and prayed: "My Lord, enable me to be grateful for Your favour… and to do righteousness that pleases You."
 
-Inspecting the birds, he noticed the hoopoe missing. It returned with news of Saba, ruled by a queen whose people worshipped the sun. Sulayman sent a letter beginning with "Bismillah ar-Rahman ar-Rahim" — one reason this phrase appears in Surah An-Naml. The queen consulted her advisers, sent gifts that Sulayman declined, and finally visited him. Seeing his palace and its glass floor, she recognized the truth and submitted to Allah.
+Inspecting the birds, he noticed the hoopoe missing. It returned with news of Saba, ruled by a queen whose people worshipped the sun. Sulayman sent a letter beginning with "Bismillah ar-Rahman ar-Rahim." This is why the Basmala appears twice in Surah An-Naml (27:30). The queen consulted her advisers, sent gifts that Sulayman declined, and finally visited him. Seeing his palace and its glass floor, she recognized the truth and submitted to Allah.
 
-The story shows power used with gratitude, justice even toward ants, and wise diplomacy.`,talk:'Sulayman noticed even a tiny ant. How can we be careful with small creatures?'},
-{id:'ilyas',name:'Ilyas (peace be upon him)',ref:'As-Saffat 37:123–132',
-little:`Prophet Ilyas told his people to stop praying to an idol called Ba‘l and to worship Allah, the best Creator.
+The story shows power used with gratitude, justice even toward ants, and wise diplomacy.`,talk:{little:'What did the little ant tell the other ants?',young:'Sulayman noticed even a tiny ant. How can we be careful with small creatures?',older:'Sulayman used great power with gratitude. How can we use our own gifts with gratitude?'}},
+{id:'ilyas',era:'Prophets',years:'',place:'',name:'Ilyas (peace be upon him)',ref:'As-Saffat 37:123–132, Al-An‘am 6:85',
+little:`Prophet Ilyas lived among people who prayed to an idol called Ba‘l.
 
-Some people listened, and Allah blessed Ilyas.`,
+Ilyas asked them, "Will you not fear Allah? Why do you pray to an idol and leave Allah, the best Creator?"
+
+Most people did not listen, but some sincere servants of Allah believed. Allah sends peace on him: "Peace be upon Ilyas."`,
 young:`Allah sent Prophet Ilyas to a people who worshipped an idol named Ba‘l. Ilyas asked them: "Will you not fear Allah? Do you call on Ba‘l and leave the best of creators — Allah, your Lord and the Lord of your forefathers?"
 
 Most of the people denied him, but some sincere servants of Allah believed. The Quran sends peace upon him: "Peace be upon Ilyas," and calls him one of Allah’s believing servants.`,
@@ -305,9 +330,13 @@ His message was direct: "Will you not be conscious of Allah? Do you call upon Ba
 
 Allah honoured him with lasting mention: "Peace be upon Ilyas. Indeed, thus do We reward the doers of good. Indeed, he was of Our believing servants."
 
-His story is short but powerful: the call to return from created things to the Creator, and the reward of being remembered with peace.`,talk:'What does it mean to be remembered “with peace”?'},
-{id:'alyasa',name:'Al-Yasa‘ (peace be upon him)',ref:'Al-An‘am 6:86, Sad 38:48',
-little:`Al-Yasa‘ is a prophet named in the Quran. Allah says he was among the best people and chosen above others.`,
+His story is short but powerful: the call to return from created things to the Creator, and the reward of being remembered with peace.`,talk:{little:'Who did Ilyas tell his people to worship?',young:'Why is it wrong to pray to an idol instead of the Creator?',older:'What does it mean to be remembered “with peace”?'}},
+{id:'alyasa',era:'Prophets',years:'',place:'',name:'Al-Yasa‘ (peace be upon him)',ref:'Al-An‘am 6:86, Sad 38:48',
+little:`Al-Yasa‘ is a prophet named twice in the Quran.
+
+The Quran does not tell us his whole story. But Allah tells us that He guided him, and that Al-Yasa‘ was among the best people.
+
+Allah chose him and other prophets above everyone else in their time. All the prophets called people to worship Allah alone.`,
 young:`Al-Yasa‘ (known in English as Elisha) is mentioned twice in the Quran. Allah names him with Ismail, Yunus and Lut, and says each of them was preferred above the worlds. In Surah Sad he is listed among "the best."
 
 Many scholars say he followed and continued the work of Prophet Ilyas. Like several prophets, his detailed story is not told in the Quran — but Allah’s praise tells us he was chosen and good.`,
@@ -315,8 +344,8 @@ older:`Al-Yasa‘ appears in Surah Al-An‘am, in a long list of prophets Allah 
 
 The Quran does not narrate his life, but its brief mentions place him firmly within the chain of guided prophets who were "preferred above the worlds" in their times.
 
-His presence in the Quran reminds us that the work of guidance is often carried on by successors — people who continue the good their teachers began.`,talk:'Who are people you learn from, and how can you continue their good work?'},
-{id:'yunus',name:'Yunus (peace be upon him)',ref:'Al-Anbiya 21:87–88, As-Saffat 37:139–148',
+His presence in the Quran reminds us that the work of guidance is often carried on by successors — people who continue the good their teachers began.`,talk:{little:'What does Allah say about Al-Yasa‘?',young:'Why might it be good to continue the work of someone who taught you?',older:'Who are people you learn from, and how can you continue their good work?'}},
+{id:'yunus',era:'Prophets',years:'',place:'',name:'Yunus (peace be upon him)',ref:'Al-Anbiya 21:87–88, As-Saffat 37:139–148',
 little:`Prophet Yunus left his people too soon and went on a ship. He ended up inside a big fish!
 
 In the dark, he prayed: "There is no god but You. Glory be to You! I was wrong." Allah saved him.`,
@@ -331,11 +360,13 @@ In layers of darkness he made the prayer that the Prophet ﷺ later said no Musl
 
 He was cast onto open land, ill, and Allah grew a gourd plant over him. He was sent back to his people, numbering a hundred thousand or more, and they believed — the only people in the Quran described as turning back as a whole before punishment fell.
 
-The story teaches patience in calling to good, admitting mistakes, and never giving up on Allah’s mercy.`,talk:'Yunus said, “I was wrong.” Why is it brave to admit a mistake?'},
-{id:'zakariya',name:'Zakariya (peace be upon him)',ref:'Maryam 19:2–11, Al ‘Imran 3:37–41',
-little:`Zakariya was old and had no children. He took care of young Maryam in the place of prayer.
+The story teaches patience in calling to good, admitting mistakes, and never giving up on Allah’s mercy.`,talk:{little:'What did Yunus say when he prayed in the dark?',young:'Why do you think Allah answered Yunus?',older:'Yunus said, “I was wrong.” Why is it brave to admit a mistake?'}},
+{id:'zakariya',era:'Prophets',years:'',place:'',name:'Zakariya (peace be upon him)',ref:'Maryam 19:2–11, Al ‘Imran 3:37–41',
+little:`Zakariya was an old prophet who had no children. He took care of young Maryam in the place of prayer. Whenever he visited her, she had food from Allah.
 
-He prayed quietly to Allah for a child. Allah gave him a son named Yahya!`,
+So Zakariya prayed quietly to Allah: "My Lord, give me a good child."
+
+Allah answered his prayer and gave him a son named Yahya!`,
 young:`Prophet Zakariya looked after young Maryam, who worshipped in the sanctuary. Whenever he visited her, he found food with her. She said, "It is from Allah."
 
 Seeing this, Zakariya was inspired to ask Allah for something that seemed impossible. He was old and his wife could not have children, but he prayed quietly: "My Lord, my bones have weakened and my head is full of white hair, but I have never been disappointed in calling on You."
@@ -347,11 +378,13 @@ This moved Zakariya, elderly and with a wife who had been unable to bear childre
 
 Angels announced Yahya, a name given to no one before. When Zakariya asked how this could be, he was told it was easy for Allah, who created him when he was nothing. His sign was three days of silence toward people, while he glorified Allah morning and evening.
 
-The story teaches us to pray with hope even when something seems impossible.`,talk:'Zakariya prayed even when it seemed impossible. What would you ask Allah for?'},
-{id:'yahya',name:'Yahya (peace be upon him)',ref:'Maryam 19:12–15',
-little:`Yahya was the son of Prophet Zakariya. Even as a child, he was wise, kind to his parents and very good.
+The story teaches us to pray with hope even when something seems impossible.`,talk:{little:'What did Zakariya ask Allah for?',young:'Why did Zakariya keep hoping, even when he was old?',older:'Zakariya prayed even when it seemed impossible. What would you ask Allah for?'}},
+{id:'yahya',era:'Prophets',years:'',place:'',name:'Yahya (peace be upon him)',ref:'Maryam 19:12–15, Al ‘Imran 3:39',
+little:`Yahya was the son of Prophet Zakariya. Allah made him a prophet and gave him wisdom when he was still a child.
 
-Allah said: "Peace be upon him the day he was born."`,
+Yahya was gentle and pure. He was kind to his parents and never proud or disobedient.
+
+Allah said: "Peace be upon him the day he was born, the day he dies, and the day he is raised alive."`,
 young:`Allah gave Zakariya a son named Yahya, and made him a prophet. Allah told him, "O Yahya, take the Scripture with strength," and gave him wisdom while he was still a child.
 
 The Quran describes Yahya as gentle, pure and mindful of Allah. He was kind and dutiful to his parents, and he was never arrogant or disobedient.
@@ -363,8 +396,8 @@ He was "dutiful to his parents, and he was not a disobedient tyrant." In Surah A
 
 The Quran closes his mention with peace on the three great moments of every life: birth, death and resurrection.
 
-Yahya’s life shows that wisdom and goodness are not only for grown-ups — even a young person can be strong in faith and kind to their parents.`,talk:'What does it look like to be kind and dutiful to your parents?'},
-{id:'isa',name:'Isa (peace be upon him)',ref:'Maryam 19:16–36, Al ‘Imran 3:45–51',
+Yahya’s life shows that wisdom and goodness are not only for grown-ups — even a young person can be strong in faith and kind to their parents.`,talk:{little:'How did Yahya treat his parents?',young:'What does it look like to be kind and dutiful to your parents?',older:'What could being “strong in faith” look like for a young person today?'}},
+{id:'isa',era:'Prophets',years:'',place:'',name:'Isa (peace be upon him)',ref:'Maryam 19:16–36, Al ‘Imran 3:45–51',
 little:`Maryam was a good and pure woman. By Allah’s will she had a baby boy, Isa, without a father.
 
 Baby Isa spoke from his cradle and said he was Allah’s servant. When he grew up, he healed the sick by Allah’s permission.`,
@@ -381,11 +414,13 @@ Isa received the Injil and performed miracles by Allah’s permission: making a 
 
 The Quran states that he was not killed or crucified, but Allah raised him to Himself, and Muslims believe he will return before the Last Day.
 
-Muslims love and honour Isa as one of the five greatest messengers.`,talk:'Isa’s first words were about being Allah’s servant. Why do you think that mattered?'},
-{id:'muhammad',name:'Muhammad ﷺ',ref:'Al-Ahzab 33:40, Al-Anbiya 21:107',
-little:`Prophet Muhammad ﷺ is the last prophet. Allah sent him as a mercy to all the worlds.
+Muslims love and honour Isa as one of the five greatest messengers.`,talk:{little:'What did baby Isa say from the cradle?',young:'Isa’s first words were about being Allah’s servant. Why do you think that mattered?',older:'Isa called people to worship Allah alone. Why is that the same message all the prophets brought?'}},
+{id:'muhammad',era:'Prophets',years:'',place:'',name:'Muhammad ﷺ',ref:'Al-Ahzab 33:40, Al-Anbiya 21:107',
+little:`Prophet Muhammad ﷺ is the last prophet. The Quran calls him the "seal of the prophets." Allah sent him as a mercy to all the worlds.
 
-He was honest, kind and gentle. Read his full story in Stories of great Muslims.`,
+He was honest, kind and gentle. He taught people to worship Allah alone and to care for the poor and for orphans.
+
+Read his full story in Stories of great Muslims.`,
 young:`Muhammad ﷺ is the last of the prophets — the Quran calls him the "seal of the prophets." Allah sent him as "a mercy to the worlds."
 
 He was born in Makkah, received the Quran through the angel Jibril over twenty-three years, and taught people to worship Allah alone, to be honest, and to care for the poor, orphans, neighbours and animals.
@@ -395,5 +430,5 @@ older:`Prophet Muhammad ﷺ completes the chain of prophethood that began with A
 
 Every earlier prophet in this list taught the same core message he brought: worship Allah alone and live with justice and good character. Muslims believe in and honour all of them, without making distinction among them in faith.
 
-His full life story — from Makkah to Madinah — is in the Stories of great Muslims section, at all three reading levels.`,talk:'What message did all the prophets share?'}
+His full life story — from Makkah to Madinah — is in the Stories of great Muslims section, at all three reading levels.`,talk:{little:'Who is the last prophet?',young:'What did Muhammad ﷺ teach people to care for?',older:'What message did all the prophets share?'}}
 ];
