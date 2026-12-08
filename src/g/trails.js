@@ -19,7 +19,7 @@ const TRT={
  beat:{en:'Beat your trail',uz:'Oʻz rekordingni yangila',ru:'Побей свой рекорд',ar:'تحدَّ رقمك'},
  tapN:{en:'Tap 1 to {0} in order',uz:'1 dan {0} gacha tartib bilan bosing',ru:'Нажимай от 1 до {0} по порядку',ar:'اضغط من 1 إلى {0} بالترتيب'},
  tapDown:{en:'Count down! Tap {0} down to {1}',uz:'Teskari sanang! {0} dan {1} gacha bosing',ru:'Обратный отсчёт! Нажимай от {0} до {1}',ar:'عُدّ تنازليًا! اضغط من {0} إلى {1}'},
- tapBy:{en:'Count down by {2}s: {0}, then down to {1}',uz:'{2} tadan teskari sanang: {0} dan {1} gacha',ru:'Считай назад по {2}: от {0} до {1}',ar:'عُدّ تنازليًا بخطوة {2}: من {0} إلى {1}'},
+ tapBy:{en:'Count down by {2}s! Tap {0} down to {1}',uz:'{2} tadan teskari sanang: {0} dan {1} gacha',ru:'Считай назад по {2}: от {0} до {1}',ar:'عُدّ تنازليًا بخطوة {2}: من {0} إلى {1}'},
  skip:{en:'Count by {0}s — tap them from smallest to largest',uz:'{0} tadan sanang — kichigidan kattasiga bosing',ru:'Считай по {0} — нажимай от меньшего к большему',ar:'عُدّ بخطوة {0} — اضغط من الأصغر إلى الأكبر'},
  mult:{en:'Tap the multiples of {0}, from smallest to largest',uz:'{0} ning karralilarini kichigidan kattasiga bosing',ru:'Нажимай числа, кратные {0}, от меньшего к большему',ar:'اضغط مضاعفات {0} من الأصغر إلى الأكبر'},
  sums:{en:'Work out each sum. Tap them from the smallest answer to the largest',uz:'Har bir yigʻindini toping. Eng kichik javobdan kattasiga bosing',ru:'Посчитай каждую сумму. Нажимай от меньшего ответа к большему',ar:'احسب كل مجموع. اضغط من أصغر ناتج إلى أكبره'},
@@ -53,7 +53,7 @@ const TRT={
  newBest:{en:'New personal best: {0} s!',uz:'Yangi shaxsiy rekord: {0} s!',ru:'Новый личный рекорд: {0} с!',ar:'رقم شخصي جديد: {0} ث!'},
  of:{en:'of',uz:'ning',ru:'от',ar:'من'}
 };
-const TR_ABC={en:'ABCDEFGHIJKL',uz:['A','B','D','E','F','G','H','I','J','K','L','M'],ru:'АБВГДЕЖЗИКЛМ',ar:['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س']};
+const TR_ABC={en:'ABCDEFGHIJKL',uz:['A','B','D','E','F','G','H','I','J','K','L','M'],ru:'АБВГДЕЁЖЗИЙК',ar:['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س']};
 const trSup=s=>String(s).replace(/[0-9-]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||'⁻');
 const trM=x=>String(x).replace('-','−');
 G('trails',{title:'Number Trails',subj:'Math',desc:'Tap tiles in the right order to complete the trail.',run(ctx){
@@ -92,7 +92,7 @@ G('trails',{title:'Number Trails',subj:'Math',desc:'Tap tiles in the right order
   const L=ctx.L,s=tier(ctx,5),lv=ctx.lvl;
   if(L===0){
    if(s===2)return countdown(true);
-   const n=[pre?5:6,10,10,15,20][s];const seq=Array.from({length:n},(_,i)=>i+1);
+   const n=Math.min([pre?5:6,10,10,15,20][s],ag<=3?10:ag<=4?15:20);const seq=Array.from({length:n},(_,i)=>i+1);
    return board(T(TRT.tapN,n),shuffle(seq).map(x=>({t:x,v:x})),seq,'counting',{speak:true,slip:1,big:n<=10})}
   if(L===1){
    if(s===3){const facts=[],seen=new Set;const top=10+Math.min(10,lv-18);let g=0;while(facts.length<8&&g++<500){const a=rnd(1,top-1),b=rnd(1,Math.max(1,top-a));if(!seen.has(a+b)){seen.add(a+b);facts.push({t:`${a} + ${b}`,v:a+b})}}
@@ -112,8 +112,8 @@ G('trails',{title:'Number Trails',subj:'Math',desc:'Tap tiles in the right order
      return board(T(TRT.primes),shuffle([...seq,...comp]).map(x=>({t:x,v:x})),seq,'prime numbers')}
     const sq=[1,4,9,16,25,36,49,64,81,100,121,144];const seq=shuffle(sq).slice(0,7).sort((a,b)=>a-b);const ex=new Set;while(ex.size<9){const x=rnd(2,150);if(!sq.includes(x))ex.add(x)}
     return board(T(TRT.squares),shuffle([...seq,...ex]).map(x=>({t:x,v:x})),seq,'square numbers')}
-   const its=[],seen=new Set;let g=0;while(its.length<8&&g++<800){let t,v;if(rnd(0,1)){const pc=[10,20,25,50,75][rnd(0,lv>=28?4:3)];const base=pc===25||pc===75?4*rnd(2,20):10*rnd(1,15);t=`${pc}% ${L4(TRT.of)} ${base}`;v=pc*base/100}
-    else{const b=[2,3,4,5,10][rnd(0,4)],a=rnd(1,b-1),base=b*rnd(2,12);t=`${a}/${b} ${L4(TRT.of)} ${base}`;v=a*base/b}
+   const its=[],seen=new Set;let g=0;while(its.length<8&&g++<800){let t,v;if(rnd(0,1)){const pc=[10,20,25,50,75][rnd(0,lv>=28?4:3)];const base=pc===25||pc===75?4*rnd(2,20):10*rnd(1,15);t=lang==='uz'?`${base} ning ${pc}%`:`${pc}% ${L4(TRT.of)} ${base}`;v=pc*base/100}
+    else{const b=[2,3,4,5,10][rnd(0,4)],a=rnd(1,b-1),base=b*rnd(2,12);t=lang==='uz'?`${base} ning ${a}/${b} qismi`:`${a}/${b} ${L4(TRT.of)} ${base}`;v=a*base/b}
     if(!seen.has(v)){seen.add(v);its.push({t,v})}}
    return board(T(TRT.pct),shuffle(its),its.map(f=>f.v).sort((x,y)=>x-y),'ratio and percent')}
   // L3
@@ -153,7 +153,7 @@ G('trails',{title:'Number Trails',subj:'Math',desc:'Tap tiles in the right order
     if(mist>2||pre){const nt=tiles.find(x=>x.v===seq[i]);const nb=$$('.tt',ctx.el).find(x=>tiles[x.dataset.j]===nt);if(nb)nb.classList.add('hl');const msg=T(TRT.next,nt.t);tbFb('bad',msg);if(pre)say(msg,lang)}
     else tbFb('bad',L4(TRT.notYet))}})}
  function countdown(fromPath){const s=tier(ctx,5);let top,step;
-  if(ctx.L===0&&(fromPath||s<2)){top=pre&&s===0?5:10;step=1}else{const o=[[10,1],[20,2],[100,10],[50,5],[100,10]][s];top=o[0];step=o[1]}
+  if(ctx.L===0&&(fromPath||s<2)){top=pre&&s===0?5:10;step=1}else{const o=[[10,1],[20,2],[100,10],[50,5],[30,3]][s];top=o[0];step=o[1]}
   const seq=[];for(let x=top;x>=(step===1?1:0);x-=step)seq.push(x);const end=seq[seq.length-1];
   board(step===1?T(TRT.tapDown,top,end):T(TRT.tapBy,top,end,step),shuffle(seq).map(x=>({t:x,v:x})),seq,'counting back',{speak:true,slip:1,big:seq.length<=10,lamp:true,winMsg:TRT.lamp})}
  function oddEven(){const n=[pre?6:8,10,12,14,16][tier(ctx,5)];const all=Array.from({length:n},(_,i)=>i+1);const od=all.filter(x=>x%2),ev=all.filter(x=>x%2===0);

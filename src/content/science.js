@@ -53,7 +53,21 @@ SCIENCE[0].push(
  {q:'A baby frog that lives in water is called a…',a:['Tadpole','Puppy','Calf','Chick'],ex:'Tadpoles swim with a tail and slowly grow legs to become frogs.'},
  {q:'Which tool makes tiny things look bigger?',a:['A magnifying glass','A spoon','A ruler','A broom'],ex:'Its curved glass lens makes small things look larger.'},
  {q:'What do we feel hot or cold with?',a:['Our skin','Our hair','Our nails','Our teeth'],ex:'Our skin has tiny sensors for heat, cold and touch.'},
- {q:'What makes a shadow?',a:['Something blocking the light','Water on the ground','Wind','A loud sound'],ex:'When an object blocks light, a dark shape (a shadow) forms behind it.'}
+ {q:'What makes a shadow?',a:['Something blocking the light','Water on the ground','Wind','A loud sound'],ex:'When an object blocks light, a dark shape (a shadow) forms behind it.'},
+ {q:'Which sense do we use to taste food?',a:['Taste, with our tongue','Hearing, with our ears','Sight, with our eyes','Touch, with our feet'],ex:'Our tongue has thousands of tiny taste buds.'},
+ {q:'What do we call the time when the Sun goes down?',a:['Sunset','Sunrise','Noon','Morning'],ex:'At sunset the Sun goes down in the west. Muslims pray Maghrib then.'},
+ {q:'What do our teeth help us do?',a:['Chew food','Hear sounds','See colours','Smell flowers'],ex:'Teeth bite and chew food into small pieces.'},
+ {q:'Where do most birds lay their eggs?',a:['In a nest','In the sea','In a cloud','In a shoe'],ex:'Birds build nests to keep their eggs safe and warm.'},
+ {q:'Which season comes after winter?',a:['Spring','Summer','Autumn','Winter again'],ex:'Winter, spring, summer, autumn — then winter again.'},
+ {q:'A baby sheep is called a…',a:['Lamb','Kitten','Foal','Puppy'],ex:'A baby sheep is a lamb.'},
+ {q:'A baby horse is called a…',a:['Foal','Lamb','Calf','Chick'],ex:'A young horse is a foal.'},
+ {q:'What happens to a puddle on a hot, sunny day?',a:['It dries up','It gets bigger','It turns to ice','It turns to sand'],ex:'The Sun’s heat turns the water into invisible vapour (evaporation).'},
+ {q:'What helps a fish swim?',a:['Fins and a tail','Legs','Wings','Hands'],ex:'A fish pushes the water with its tail and steers with its fins.'},
+ {q:'When can we see a rainbow?',a:['When the Sun shines while it rains','At midnight','When it snows in the dark','When the Moon is full'],ex:'Sunlight passing through raindrops splits into colours.'},
+ {q:'Which animal can fly?',a:['A bird','A dog','A cow','A fish'],ex:'Birds have wings and light, hollow bones.'},
+ {q:'Which of these is hot?',a:['Fire','Snow','Ice','A cold drink'],ex:'Fire is very hot. Never touch it!'},
+ {q:'How many legs does a cow have?',a:['4','2','6','8'],ex:'Cows, camels and horses walk on four legs.'},
+ {q:'Which of these do we see in the sky at night?',a:['The Moon and stars','A rainbow','The Sun at noon','A tree'],ex:'At night we can see the Moon and many stars.'}
 );
 SCIENCE[1].push(
  {q:'Which organ pumps blood around the body?',a:['The heart','The lungs','The stomach','The brain'],ex:'The heart is a strong muscle that beats about 60–100 times a minute.'},
@@ -86,7 +100,20 @@ SCIENCE[1].push(
  {q:'Hot melted rock that flows out of a volcano is called…',a:['Lava','Ice','Sand','Clay'],ex:'Under the ground it is called magma; once it flows out it is lava.'},
  {q:'A compass needle points to the…',a:['North','South','Sun','Moon'],ex:'The needle is a small magnet that lines up with the Earth’s magnetism.'},
  {q:'The layer of air around the Earth is called the…',a:['Atmosphere','Crust','Ocean','Core'],ex:'The atmosphere gives us air to breathe and protects us from the Sun’s harmful rays.'},
- {q:'Rain, snow and hail are all called…',a:['Precipitation','Evaporation','Erosion','Gravity'],ex:'Precipitation is any water that falls from clouds.'}
+ {q:'Rain, snow and hail are all called…',a:['Precipitation','Evaporation','Erosion','Gravity'],ex:'Precipitation is any water that falls from clouds.'},
+ {q:'Which planet is closest to the Sun?',a:['Mercury','Venus','Earth','Mars'],ex:'Mercury is the smallest planet and the closest to the Sun.'},
+ {q:'Which planet has a giant storm called the Great Red Spot?',a:['Jupiter','Mars','Venus','Mercury'],ex:'This storm on Jupiter is wider than the whole Earth.'},
+ {q:'What is the hardest natural material?',a:['Diamond','Gold','Iron','Glass'],ex:'Diamond is made of carbon atoms joined very strongly.'},
+ {q:'The places where two bones meet, like your knee, are called…',a:['Joints','Lungs','Nerves','Veins'],ex:'Joints let the body bend and move.'},
+ {q:'Which gas do we breathe out more of than we breathe in?',a:['Carbon dioxide','Oxygen','Helium','Hydrogen'],ex:'Our body uses oxygen and makes carbon dioxide, which we breathe out.'},
+ {q:'Air is which state of matter?',a:['Gas','Solid','Liquid','Metal'],ex:'Air is a mix of gases. It spreads to fill any space.'},
+ {q:'A ramp is which simple machine?',a:['An inclined plane','A pulley','A lever','A gear'],ex:'A ramp lets you raise a heavy load with less force over a longer distance.'},
+ {q:'Animals that are active at night, like owls and bats, are called…',a:['Nocturnal','Herbivores','Amphibians','Reptiles'],ex:'Nocturnal animals sleep in the day and look for food at night.'},
+ {q:'The dark circle in the middle of your eye that lets light in is the…',a:['Pupil','Eyelash','Eyebrow','Tear'],ex:'The pupil gets smaller in bright light and bigger in the dark.'},
+ {q:'About how much of the Earth’s surface is covered by water?',a:['About 70%','About 10%','About 30%','All of it'],ex:'Most of it is salty ocean water.'},
+ {q:'About how long does the Moon take to go around the Earth?',a:['About a month','A day','A year','An hour'],ex:'The Moon orbits the Earth in about 27 days; its phases repeat every 29½ days.'},
+ {q:'Which of these is a source of light?',a:['A candle flame','A mirror','The Moon','A window'],ex:'A flame makes its own light. Mirrors and the Moon only reflect light.'},
+ {q:'Sound travels fastest through…',a:['Steel','Air','Empty space','It is the same in all'],ex:'Sound moves faster through solids than through air, and not at all through empty space.'}
 );
 SCIENCE[2].push(
  {q:'The most common gas in the air is…',a:['Nitrogen','Oxygen','Carbon dioxide','Hydrogen'],ex:'Air is about 78% nitrogen and 21% oxygen.'},
@@ -121,7 +148,19 @@ SCIENCE[2].push(
  {q:'What does the ozone layer protect us from?',a:['Harmful ultraviolet (UV) rays','Rain','Meteors only','Sound'],ex:'Ozone high in the atmosphere absorbs much of the Sun’s UV light.'},
  {q:'Most earthquakes happen because…',a:['Tectonic plates move','The Moon pulls on houses','The wind is strong','Rivers flood'],ex:'The Earth’s crust is broken into plates that slowly move and sometimes slip suddenly.'},
  {q:'A seesaw is an example of which simple machine?',a:['A lever','A pulley','A wheel and axle','A screw'],ex:'A lever turns around a fixed point called the fulcrum.'},
- {q:'Gravity on the Moon is about … of the Earth’s.',a:['One sixth','Twice','The same as','Ten times'],ex:'That is why astronauts could bounce so high on the Moon.'}
+ {q:'Gravity on the Moon is about … of the Earth’s.',a:['One sixth','Twice','The same as','Ten times'],ex:'That is why astronauts could bounce so high on the Moon.'},
+ {q:'What is the chemical symbol for gold?',a:['Au','Go','Gd','Ag'],ex:'Au comes from the Latin aurum. Ag is silver.'},
+ {q:'Which part of a plant cell is a strong outer layer that animal cells do not have?',a:['The cell wall','The cell membrane','The nucleus','The cytoplasm'],ex:'The cell wall, made of cellulose, gives plant cells their shape.'},
+ {q:'Which vitamin does your skin make in sunlight?',a:['Vitamin D','Vitamin C','Vitamin A','Vitamin K'],ex:'Vitamin D helps the body use calcium for strong bones.'},
+ {q:'What kind of energy is stored in food and batteries?',a:['Chemical energy','Sound energy','Kinetic energy','Nuclear energy'],ex:'Chemical reactions release the energy stored in the bonds.'},
+ {q:'The height of a wave from its middle line to its top is its…',a:['Amplitude','Wavelength','Frequency','Speed'],ex:'Louder sounds and brighter light have bigger amplitudes.'},
+ {q:'Which layer of the atmosphere do we live in?',a:['The troposphere','The stratosphere','The mesosphere','The thermosphere'],ex:'Almost all weather happens in the troposphere, the lowest layer.'},
+ {q:'Water pressure increases with…',a:['Depth','Colour','The width of the lake','Sunlight'],ex:'Deeper water presses harder, so dams are built thicker at the bottom.'},
+ {q:'Which planet spins tipped over on its side?',a:['Uranus','Mars','Mercury','Venus'],ex:'Uranus’s axis is tilted by about 98°.'},
+ {q:'In a lunar eclipse, what blocks sunlight from reaching the Moon?',a:['The Earth','The Sun','Venus','Clouds'],ex:'The Moon passes into the Earth’s shadow.'},
+ {q:'Density is calculated as…',a:['Mass ÷ volume','Volume ÷ mass','Mass × volume','Weight × time'],ex:'Things denser than water (1 g/cm³) sink in it.'},
+ {q:'Which organ stores bile made by the liver?',a:['The gallbladder','The pancreas','The kidney','The lungs'],ex:'Bile helps break down fats in the small intestine.'},
+ {q:'Which is a chemical change?',a:['An iron nail rusting','Butter melting','Water freezing','Sugar dissolving'],ex:'Rust is a new substance (iron oxide). The others only change state or mix.'}
 );
 SCIENCE[3].push(
  {q:'An element’s atomic number equals its number of…',a:['Protons','Neutrons','Electrons in the outer shell','Molecules'],ex:'Carbon always has 6 protons, so its atomic number is 6.'},
@@ -156,7 +195,17 @@ SCIENCE[3].push(
  {q:'A catalyst…',a:['Speeds up a reaction without being used up','Stops all reactions','Is always a gas','Makes reactions colder'],ex:'Catalytic converters in cars use metals like platinum as catalysts.'},
  {q:'In a parallel circuit, if one bulb breaks…',a:['The other bulbs stay lit','All bulbs go out','The battery explodes','The current stops everywhere'],ex:'Each bulb has its own path back to the battery.'},
  {q:'Which electromagnetic waves carry the most energy?',a:['Gamma rays','Radio waves','Microwaves','Visible light'],ex:'Energy rises with frequency: radio < micro < infrared < visible < UV < X-rays < gamma.'},
- {q:'Which gas is the main greenhouse gas released by burning fossil fuels?',a:['Carbon dioxide','Oxygen','Nitrogen','Helium'],ex:'More CO₂ traps more heat in the atmosphere.'}
+ {q:'Which gas is the main greenhouse gas released by burning fossil fuels?',a:['Carbon dioxide','Oxygen','Nitrogen','Helium'],ex:'More CO₂ traps more heat in the atmosphere.'},
+ {q:'The SI unit of electric current is the…',a:['Ampere','Volt','Ohm','Watt'],ex:'Current is the rate of flow of charge: 1 A = 1 coulomb per second.'},
+ {q:'Which particle in the atom has no charge?',a:['Neutron','Proton','Electron','Ion'],ex:'Neutrons sit in the nucleus with the positive protons.'},
+ {q:'Gravitational potential energy is calculated as…',a:['mass × g × height','½ × mass × speed²','mass × acceleration','force × time'],ex:'Lifting 2 kg by 3 m stores about 2 × 9.8 × 3 ≈ 59 J.'},
+ {q:'Which radiation passes through paper but is stopped by a few millimetres of aluminium?',a:['Beta','Alpha','Gamma','Radio waves'],ex:'Alpha is stopped by paper; gamma needs thick lead or concrete.'},
+ {q:'Group 1 metals such as sodium and potassium…',a:['React strongly with water','Never react with anything','Are gases at room temperature','Have full outer shells'],ex:'They have one outer electron that they lose easily.'},
+ {q:'Plants losing water vapour from their leaves is called…',a:['Transpiration','Respiration','Digestion','Condensation'],ex:'Water is pulled up from the roots to replace it.'},
+ {q:'Diffusion is the spreading of particles from…',a:['High concentration to low concentration','Low concentration to high concentration','Liquids into solids only','Cold places to hot places only'],ex:'That is how the smell of food spreads across a room.'},
+ {q:'Which part of the blood helps it to clot?',a:['Platelets','Red blood cells','Plasma water','White blood cells'],ex:'Platelets gather at a cut and help form a scab.'},
+ {q:'The resistance of a metal wire is bigger when the wire is…',a:['Longer','Shorter','Thicker','Colder'],ex:'Long, thin and hot wires resist current more.'},
+ {q:'A 60 kg astronaut goes to the Moon. Their mass there is…',a:['60 kg','10 kg','360 kg','0 kg'],ex:'Mass is the amount of matter and does not change. Weight (the pull of gravity) is about one sixth.'}
 );
 SCIENCE[4]=[
  {q:'What is the electron arrangement of sodium (11 electrons)?',a:['2, 8, 1','2, 9','8, 2, 1','2, 2, 7'],ex:'Shells fill 2, then 8, then the rest. The single outer electron makes sodium very reactive.'},
@@ -196,6 +245,15 @@ SCIENCE[4]=[
  {q:'Antibodies are made by…',a:['White blood cells (B lymphocytes)','Red blood cells','Platelets','Skin cells'],ex:'Each antibody fits a particular germ’s antigen.'},
  {q:'Antibiotics work against…',a:['Bacteria','Viruses','All germs equally','Allergies'],ex:'They do not kill viruses, so they don’t cure colds or flu.'},
  {q:'A vaccine protects you by…',a:['Training the immune system to recognise a germ','Killing every germ in the body','Replacing white blood cells','Lowering body temperature'],ex:'The immune system remembers and responds faster if the real germ comes.'},
- {q:'The Coriolis effect, caused by the Earth’s spin, makes winds in the Northern Hemisphere turn…',a:['To the right','To the left','Straight up','Not at all'],ex:'In the Southern Hemisphere they turn to the left.'}
+ {q:'The Coriolis effect, caused by the Earth’s spin, makes winds in the Northern Hemisphere turn…',a:['To the right','To the left','Straight up','Not at all'],ex:'In the Southern Hemisphere they turn to the left.'},
+ {q:'The SI unit of electric charge is the…',a:['Coulomb','Ampere','Tesla','Henry'],ex:'One electron carries about 1.6 × 10⁻¹⁹ coulombs.'},
+ {q:'An object moving in a circle at a steady speed is accelerating because…',a:['Its direction keeps changing','Its speed keeps rising','No force acts on it','Its mass changes'],ex:'A centripetal force toward the centre keeps changing its direction.'},
+ {q:'Hooke’s law says that the extension of a spring is…',a:['Proportional to the force, up to the limit of proportionality','Proportional to the square of the force','Independent of the force','Proportional to the spring’s colour'],ex:'F = kx, where k is the spring constant.'},
+ {q:'A radioactive sample has a half-life of 5 years. What fraction is left after 15 years?',a:['1/8','1/3','1/6','1/16'],ex:'15 years is 3 half-lives: ½ × ½ × ½ = ⅛.'},
+ {q:'Raising the temperature usually speeds up a reaction because particles…',a:['Collide more often and with more energy','Become heavier','Stop moving','Lose their charge'],ex:'More collisions have at least the activation energy.'},
+ {q:'In most compounds, oxygen has an oxidation state of…',a:['−2','+2','0','−1'],ex:'Exceptions include peroxides (−1) and O₂ itself (0).'},
+ {q:'Which blood vessel carries oxygen-poor blood from the heart to the lungs?',a:['The pulmonary artery','The aorta','The pulmonary vein','The vena cava'],ex:'This lung circulation was described by Ibn al-Nafis in the 1200s.'},
+ {q:'Resistors of 4 Ω and 6 Ω in series give a total resistance of…',a:['10 Ω','2.4 Ω','24 Ω','2 Ω'],ex:'In series, resistances add: R = R₁ + R₂.'},
+ {q:'Two 4 Ω resistors in parallel give a total resistance of…',a:['2 Ω','8 Ω','16 Ω','4 Ω'],ex:'1/R = 1/4 + 1/4 = 1/2, so R = 2 Ω.'}
 ];
 SCI_ISLAM.forEach(x=>SCIENCE[x.b].push({q:x.q,a:x.a,ex:x.ex,t:'scientists'}));

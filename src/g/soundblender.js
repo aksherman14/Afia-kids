@@ -106,7 +106,7 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
  let it,ph,tapped,tries,lit=-1,blended=false,said=-1;
  function round(){if(!alive)return;items=mkItems();ix=0;allFirst=true;start()}
  function start(){it=items[ix];ph=0;tapped=new Set;tries=0;lit=-1;blended=false;said=-1;
-  if(tier(ctx,4)>=2&&!pre)ph=1;draw();autoSay(ph===0?T(trk==='en'?sb_TX.tap:sb_TX.tapS):T(sb_TX.slide))}
+  if(tier(ctx,4)>=2&&!pre)ph=1;draw();say(ph===0?T(trk==='en'?sb_TX.tap:sb_TX.tapS):T(sb_TX.slide),curLang())}/*owner fix: spoken for every age*/
  function draw(){if(!alive||!ctx.el.isConnected)return;const rtl=it.lang==='ar',la=rtl?' dir="rtl" lang="ar"':` lang="${it.lang}"`;
   const instr=ph===0?T(trk==='en'?sb_TX.tap:sb_TX.tapS):ph===1?T(sb_TX.slide):T(it.kind==='pic'?sb_TX.pick:sb_TX.pickS);
   const g=trk==='en'?sb_grp(ctx.lvl):-1;
@@ -125,7 +125,7 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
  function bind(){const el=ctx.el;
   $$('[data-trk]',el).forEach(b=>b.onclick=()=>{if(b.dataset.trk===trk)return;trk=b.dataset.trk;p.sbTrack=trk;save();stopAuto();sfx('tap');round()});
   $$('.sbt',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.s;sfx('tap');sayTile(i);tapped.add(i);lit=i;
-   if(ph===0&&tapped.size===it.segs.length){ph=1;setTimeout(()=>{if(ph===1&&alive){lit=-1;draw();autoSay(T(sb_TX.slide))}},700)}draw()});
+   if(ph===0&&tapped.size===it.segs.length){ph=1;setTimeout(()=>{if(ph===1&&alive){lit=-1;draw();say(T(sb_TX.slide),curLang())}},700)}draw()});
   const r=$('#sbr',el),bb=$('#sbb',el);
   if(r&&ph===1){const n=it.segs.length;
    const onv=()=>{const v=+r.value;const k=Math.min(n-1,Math.floor(v/1000*n));if(k!==said){said=k;sayTile(k)}$$('.sbt',el).forEach((t,j)=>t.classList.toggle('lit',j===k));if(v>=970)finish()};
@@ -133,8 +133,10 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
   if(bb&&ph===1)bb.onclick=()=>{stopAuto();let v=0;const n=it.segs.length;said=-1;timer=setInterval(()=>{if(!alive||!r.isConnected)return stopAuto();v=Math.min(1000,v+Math.ceil(1000/n/3));r.value=v;r.dispatchEvent(new Event('input'));if(v>=1000)stopAuto()},260)};
   $$('.sbo',el).forEach(b=>b.onclick=()=>choose(+b.dataset.o,b))}
  function finish(){if(blended)return;blended=true;stopAuto();ph=2;lit=-1;sfx('whoosh');
-  setTimeout(()=>{if(!alive)return;say(it.sayW,it.lang);draw();if(pre)setTimeout(()=>autoSay(T(it.kind==='pic'?sb_TX.pick:sb_TX.pickS)),1100)},350)}
- function choose(i,b){if(ctx.busy||b.classList.contains('no'))return;const o=it.opts[i],ok=o===it.ans,fb=$('#sbfb',ctx.el);
+  setTimeout(()=>{if(!alive)return;say(it.sayW,it.lang);draw();setTimeout(()=>{if(alive&&ph===2)say(T(it.kind==='pic'?sb_TX.pick:sb_TX.pickS),curLang())},1300)},350)}
+ // name of a picture / syllable option in the track's language (spoken on tap)
+ const optName=o=>{if(it.kind!=='pic')return o;const src=it.lang==='en'?SB_EN:it.lang==='ru'?SB_RU:it.lang==='uz'?SB_UZ:SB_AR;const w=src.find(x=>x[1]===o);return w?w[0].split('-').join(''):''};
+ function choose(i,b){if(ctx.busy||b.classList.contains('no'))return;const o=it.opts[i],ok=o===it.ans,fb=$('#sbfb',ctx.el);{const nm=optName(o);if(nm)say(nm,it.lang)}
   if(ok){sfx('good');b.classList.add('ok');$$('.sbo',ctx.el).forEach(x=>x.disabled=true);if(it.tl)fb.innerHTML=`<span class="ok">${esc(it.word)} = ${esc(it.tl[it.word])}</span>`;
    if(tries)allFirst=false;
    setTimeout(()=>{if(!alive)return;ix++;if(ix<items.length)return start();ctx.win(T(sb_TX.win),allFirst,round,sb_skill(trk))},900);return}

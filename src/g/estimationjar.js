@@ -53,7 +53,7 @@ G('estimationjar',{title:'Estimation Jar',subj:'Math',ages:[5,14],desc:'Guess ho
  const ac=new AbortController();let finishNow=null;
  addEventListener('llc-pause',()=>{if(!alive()){ac.abort();return}timers.forEach(clearTimeout);timers=[];if(finishNow)finishNow()},{signal:ac.signal});
  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
- const stage=()=>Math.min(5,tier(ctx,6)+(age>=9?1:0)+(age>=12?1:0));
+ const stage=()=>Math.min(age<=6?2:age<=8?3:5,tier(ctx,6)+(age>=9?1:0)+(age>=12?1:0));
  const KIND=[['jar'],['jar'],['jar'],['jar','jar','len'],['jar','len','ang'],['jar','ang','pct','len']];
  let Q=null,rounds=0;
  // ---- jar geometry: body x 20..180, y 50..250 (rounded bottom); items packed bottom-up on a jittered hex grid ----
@@ -78,7 +78,7 @@ G('estimationjar',{title:'Estimation Jar',subj:'Math',ages:[5,14],desc:'Guess ho
    const bench=st===0?0:st<=2?10:st<=4?(n>120?50:25):0;const fill=.45+Math.random()*.45;
    const{r,pts}=layout(n,fill);let bpts=null;if(bench)bpts=pack(bench,r);
    const max=st===0?0:nice(NR[1]*1.25);
-   const tol=age<8?Math.max(2,Math.round(n*.2)):Math.max(1,Math.round(n*.1));
+   const tol=age<8?Math.max(2,Math.round(n*.2)):Math.max(2,Math.round(n*.1));
    const q={kind,ob,n,r,pts,bench,bpts:bpts||[],max,tol,bounds:st>=2&&age>=9,step:1};
    if(st===0){const c=[n,Math.max(2,Math.round(n/3)),Math.round(n*3)];q.ch=[...new Set(c)].sort((a,b)=>a-b)}
    return q}
@@ -106,7 +106,7 @@ G('estimationjar',{title:'Estimation Jar',subj:'Math',ages:[5,14],desc:'Guess ho
  const unit=()=>Q.kind==='ang'?'°':'';
  function draw(){if(!alive())return;const el=ctx.el;const prompt=phase==='lo'?t('lo'):phase==='hi'?t('hi'):phase==='guess'&&Q.bounds?t('gs'):question();
   const mn=phase==='hi'?lo+Q.step:phase==='guess'&&lo!=null?lo:0,mx=phase==='guess'&&hi!=null?hi:Q.max;
-  el.innerHTML=`<div class="ej"><div class="row" style="justify-content:center"><p class="prompt" style="margin:4px 0"${LA}>${esc(phase==='lo'||phase==='hi'||Q.bounds&&phase==='guess'?question():prompt)}</p>${sayBtn(prompt,lang)}</div>
+  el.innerHTML=`<div class="ej"><div class="row" style="justify-content:center"><p class="prompt" style="margin:4px 0"${LA}>${esc(phase==='lo'||phase==='hi'||Q.bounds&&phase==='guess'?question():prompt)}</p>${sayBtn(prompt,lang,L4(TB_LISTEN))}</div>
   ${Q.ch?'':`<span class="zone"${LA}>⭐ ${esc(t('zone',{t:fmtN(Q.tol)+unit()}))}</span>`}
   ${scene()}
   ${phase==='pick'?`<div class="ch" id="ejch">${Q.ch.map(v=>`<button data-v="${v}" class="${sel===v?'on':''}">${v}</button>`).join('')}</div><button class="btn pri" style="min-height:72px;min-width:150px;font-size:22px" id="ejgo">✓ ${esc(t('lock'))}</button>`:''}

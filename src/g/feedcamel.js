@@ -1,4 +1,5 @@
 // ---------- Feed the Camel (Little ones, 3–5): counting, one-to-one, cardinality ----------
+// Every date put in the bowl gets its own number badge, and the number said is always the number of dates in the bowl.
 // The (closed-eye) camel asks for N dates. The child taps or drags dates into the bowl; every date is counted aloud.
 // Wrong amount → the camel counts the bowl together with the child (no fail screen) and says "add one / take one back".
 // Levels: 1–3/4 → 1–5 → 1–10 → mixed: "put 2 more" (counting on) and "which plate has more / fewer / the same?".
@@ -56,6 +57,7 @@ G('feedcamel',{title:'Feed the Camel',subj:'Little ones',ages:[3,5],desc:'Give t
  .fcm .bowl .cnt{position:absolute;top:-16px;inset-inline-end:-10px;min-width:40px;height:40px;border-radius:20px;background:var(--brass);color:#fff;font-weight:900;font-size:22px;display:grid;place-items:center;padding:0 8px;box-shadow:0 3px 8px rgb(0 0 0/.2)}
  .fcm .d{width:100%;max-width:56px;aspect-ratio:2/3;border:0;background:none;padding:0;display:grid;place-items:center;touch-action:none;transition:transform .2s,opacity .3s}
  .fcm .d svg{width:78%;height:auto;filter:drop-shadow(0 2px 2px rgb(0 0 0/.25))}
+ .fcm .bowl .d{position:relative}.fcm .bowl .d .bn{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:900;color:#fff;background:rgb(0 0 0/.35);border-radius:8px;padding:0 5px;line-height:16px;pointer-events:none}
  .fcm .d.lit{transform:scale(1.25)}.fcm .d.lit svg{filter:drop-shadow(0 0 6px #F3D27A) drop-shadow(0 0 3px #F3D27A)}.fcm .d.gone{opacity:0;transform:scale(.3) translateY(-30px)}
  .fcm .tray{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:520px;margin:6px auto;padding:10px;border-radius:20px;background:var(--soft);min-height:96px;touch-action:none}
  .fcm .tray .d{width:72px;max-width:72px;height:84px;aspect-ratio:auto}
@@ -91,7 +93,7 @@ G('feedcamel',{title:'Feed the Camel',subj:'Little ones',ages:[3,5],desc:'Give t
  function draw(){const tk=tasks[ti];const ask_n=tk.kind==='more'?tk.m:tk.n;
   ctx.el.innerHTML=`<div class="fcm">${pre?'':`<p class="hint" style="margin:0 0 4px"${langAttr()}>${esc(L4(feedcamel_T.how))}</p>`}${topH(tk)}
   <div class="scene"><div class="bub"><b>${tk.kind==='more'?'+'+ask_n:ask_n}</b>${feedcamel_dots(ask_n)}</div><div class="camel" id="fcCam">${pic('🐫')}</div></div>
-  <div class="bowl" id="fcBowl" aria-label="bowl"><span class="cnt" id="fcCnt">${c}</span>${Array.from({length:c},(_,k)=>`<button class="d" data-b="${k}" aria-label="date in bowl">${feedcamel_DATE}</button>`).join('')}</div>
+  <div class="bowl" id="fcBowl" aria-label="bowl"><span class="cnt" id="fcCnt">${c}</span>${Array.from({length:c},(_,k)=>`<button class="d" data-b="${k}" aria-label="date ${k+1} in bowl">${feedcamel_DATE}<b class="bn">${k+1}</b></button>`).join('')}</div>
   <div class="tray" id="fcTray">${Array.from({length:tray},(_,k)=>`<button class="d" data-t="${k}" aria-label="date">${feedcamel_DATE}</button>`).join('')}</div>
   <button class="btn pri give" id="fcGive">${pic('🐫')} ${esc(L4(feedcamel_T.give))}</button></div>`;
   $('#fcSay',ctx.el).onclick=ask;$('#fcGive',ctx.el).onclick=give;

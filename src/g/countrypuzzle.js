@@ -10,8 +10,8 @@ const CP_REG=[['ca',{en:'Central Asia',uz:'Markaziy Osiyo',ru:'Централь�
  ['sa',{en:'Iran and South Asia',uz:'Eron va Janubiy Osiyo',ru:'Иран и Южная Азия',ar:'إيران وجنوب آسيا'},['Iran','Afghanistan','Pakistan','India','Bangladesh']],
  ['cau',{en:'Türkiye and the Caucasus',uz:'Turkiya va Kavkaz',ru:'Турция и Кавказ',ar:'تركيا والقوقاز'},['Türkiye','Georgia','Armenia','Azerbaijan','Iran','Syria']],
  ['eu',{en:'Southern Europe',uz:'Janubiy Yevropa',ru:'Южная Европа',ar:'جنوب أوروبا'},['Portugal','Spain','Italy','Greece','Albania','Bosnia and Herzegovina']],
- ['wa',{en:'West Africa',uz:'Gʻarbiy Afrika',ru:'Западная Африка',ar:'غرب أفريقيا'},['Senegal','Mauritania','Mali','Guinea','Burkina Faso','Niger','Nigeria','Chad']],
- ['ea',{en:'East and Southeast Asia',uz:'Sharqiy va Janubi-Sharqiy Osiyo',ru:'Восточная и Юго-Восточная Азия',ar:'شرق وجنوب شرق آسيا'},['China','Mongolia','Malaysia','Indonesia','Brunei','Kazakhstan']]];
+ ['wa',{en:'West Africa',uz:'Gʻarbiy Afrika',ru:'Западная Африка',ar:'غرب أفريقيا'},['Senegal','Mauritania','Mali','Guinea','Burkina Faso','Niger','Nigeria','Sierra Leone']],
+ ['ea',{en:'East and Southeast Asia',uz:'Sharqiy va Janubi-Sharqiy Osiyo',ru:'Восточная и Юго-Восточная Азия',ar:'شرق وجنوب شرق آسيا'},['China','Mongolia','Malaysia','Indonesia','Brunei']]];
 const CP_POOL=[['ca','ar','na'],['ca','ar','na','me','ha'],['me','ha','sa','cau','eu','ar','na'],['sa','cau','eu','wa','ea','me','ha'],null];
 const CP_SKIP=['Russia','France','Kosovo'];
 const CP_COL=['#C98B5B','#6F9A6B','#5E8DB0','#B0715E','#8C79B5','#C2A14D','#4F9A92','#B56A8A','#7A8F4A','#A0785A'];

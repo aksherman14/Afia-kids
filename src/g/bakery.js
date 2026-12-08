@@ -85,7 +85,7 @@ G('bakery',{title:'Bakery Orders',subj:'Math',desc:'Cut pies and trays into equa
  let mode='orders',count=0,timer=null;const recent=[];
  const fresh=k=>{if(recent.includes(k))return false;recent.push(k);if(recent.length>5)recent.shift();return true};
  const host=()=>$('.bkb',ctx.el);
- const stage=()=>Math.min(7,[0,1,3,4][ctx.L]+tier(ctx,[3,6,5,4][ctx.L]));
+ const stage=()=>Math.min(gr<=1?1:7,[0,1,3,4][ctx.L]+tier(ctx,[3,6,5,4][ctx.L]));
  const autoSay=s=>{if(isPreReader(p)||age<=6)say(s,lang)};
  function shell(){clearInterval(timer);ctx.el.innerHTML=`<div class="bkm seg">${MODES.map(m=>`<button data-m="${m[0]}" class="${m[0]===mode?'on':''}">${W(BK[m[1]])}</button>`).join('')}</div><div class="bkb"></div>`;
   $$('.bkm button',ctx.el).forEach(b=>b.onclick=()=>{if(ctx.busy)return;mode=b.dataset.m;sfx('tap');shell()});next()}
@@ -102,7 +102,7 @@ G('bakery',{title:'Bakery Orders',subj:'Math',desc:'Cut pies and trays into equa
   if(st<=2){const d=pick([[2,4],[2,3,4,6],[3,5,6,8,10,4]][st]);o.d=d;o.N=coprime(d);o.cuts=cutters(d,12,st===0?2:3)}
   else if(st===3){const d=pick([2,3,4,5,6]);o.d=d;o.N=coprime(d);const k=rnd(2,Math.floor(12/d));o.cuts=[k*d];o.forced=k}
   else if(st===4){const d=pick([2,3,4]),w=rnd(1,2);o.d=d;o.N=w*d+coprime(d);o.pies=w+1;o.k='big';o.mixed=Math.random()<.5;o.cuts=cutters(d,8,3)}
-  else if(st===5||st===6){let a,b,c,e,N,D,t=0;do{b=pick([2,3,4,6,8,12]);e=pick([2,3,4,6,8,12]);a=rnd(1,b-1);c=rnd(1,e-1);N=st===5?a*e+c*b:a*e-c*b;D=b*e;t++}while((lcmN(b,e)>12||N<=0||N>=D||(N*12)%D)&&t<200);
+  else if(st===5||st===6){let a,b,c,e,N,D,t=0;do{b=pick([2,3,4,6,8,12]);e=pick([2,3,4,6,8,12]);a=rnd(1,b-1);c=rnd(1,e-1);N=st===5?a*e+c*b:a*e-c*b;D=b*e;t++}while((gcd(a,b)>1||gcd(c,e)>1||lcmN(b,e)>12||N<=0||N>=D||(N*12)%D)&&t<200);
    if(t>=200){a=1;b=2;c=1;e=4;N=st===5?6:2;D=8}const g=gcd(N,D);o.N=N/g;o.d=D/g;o.k=st===5?'add':'sub';o.parts=[[a,b],[c,e]];o.cuts=cutters(o.d,12,3)}
   else{if(Math.random()<.33){o.k='price';return o}const pc=Math.random()<.5;const v=pick(pc?[50,25,75,20,40,60,80,10,30,70,90]:[.5,.25,.75,.2,.4,.6,.8,.1,.3,.7,.9]);
    const num=pc?v:Math.round(v*100),g=gcd(num,100);o.N=num/g;o.d=100/g;o.lab=pc?v+'%':String(v);o.k='dec';o.cuts=cutters(o.d,12,3)}

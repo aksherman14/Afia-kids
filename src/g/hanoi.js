@@ -77,7 +77,7 @@ G('hanoi',{title:'Tower of Hanoi',subj:'Logic',desc:'Move the whole tower to the
  function round(){sel=null;hist=[];hinted=false;restarted=false;moves=0;budget=0;disc=mode==="disc"?(disc&&disc.s<=4&&disc.active?disc:{s:1,rec:[],active:true}):null;
   const L=ctx.L,T=x=>tier(ctx,x);k=3;tg=2;
   if(mode==='pic'){n=ctx.lvl<=3?2:ctx.lvl<=20?3:4;if(age>=6&&ctx.lvl>10)n=Math.max(n,3)}
-  else if(mode==='classic')n=Math.min([6,7,8,8][L],[3,3,4,4][L]+T(6));
+  else if(mode==='classic')n=Math.min([5,7,8,8][L],[3,3,4,4][L]+T(6));
   else if(mode==='budget')n=Math.min(7,[3,3,4,4][L]+T(4));
   else if(mode==='four'){k=4;tg=3;n=Math.min(8,5+T(4))}
   else if(mode==='disc')n=disc.s;

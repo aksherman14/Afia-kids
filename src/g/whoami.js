@@ -8,7 +8,7 @@ const whoami_S=[
  {k:'ibnsina',c:'p',lv:0,st:'ibnsina',n:['Ibn Sina (Avicenna)','Ibn Sino','Ибн Сина (Авиценна)','ابن سينا'],cl:[
   ['As a teenager I treated a sick ruler of Bukhara, and he let me use his great library.','Oʻsmirligimda Buxoroning kasal hukmdorini davoladim, u menga oʻzining katta kutubxonasidan foydalanishga ruxsat berdi.','Подростком я вылечил больного правителя Бухары, и он открыл мне свою большую библиотеку.','عالجتُ في صباي حاكم بخارى المريض، فسمح لي باستعمال مكتبته الكبيرة.'],
   ['I was born near Bukhara in the year 980.','Men 980-yilda Buxoro yaqinida tugʻilganman.','Я родился недалеко от Бухары в 980 году.','وُلدتُ قرب بخارى سنة 980.'],
-  ['I wrote about medicine, philosophy, mathematics and music theory.','Men tibbiyot, falsafa va matematika haqida yozganman.','Я писал о медицине, философии и математике.','كتبتُ في الطب والفلسفة والرياضيات.'],
+  ['I wrote about medicine, philosophy and mathematics.','Men tibbiyot, falsafa va matematika haqida yozganman.','Я писал о медицине, философии и математике.','كتبتُ في الطب والفلسفة والرياضيات.'],
   ['My big medical book was taught in Europe’s universities for hundreds of years.','Mening katta tibbiyot kitobim Yevropa universitetlarida yuzlab yillar oʻqitilgan.','Мою большую книгу по медицине сотни лет изучали в университетах Европы.','دُرِّس كتابي الكبير في الطب في جامعات أوروبا مئات السنين.'],
   ['In Europe they called me Avicenna. I wrote The Canon of Medicine.','Yevropada meni Avitsenna deb atashgan. Men «Tib qonunlari»ni yozganman.','В Европе меня звали Авиценной. Я написал «Канон врачебной науки».','سمّاني الأوروبيون «أفيسينا»، وأنا مؤلف كتاب «القانون في الطب».']]},
  {k:'khwarizmi',c:'p',lv:0,st:'khwarizmi',n:['Al-Khwarizmi','Al-Xorazmiy','Аль-Хорезми','الخوارزمي'],cl:[
@@ -102,6 +102,30 @@ const whoami_S=[
   ['I wrote in Chagatai Turkic, the old form of Uzbek.','Men oʻzbek tilining qadimgi shakli — chigʻatoy turkiysida yozganman.','Я писал на чагатайском — старой форме узбекского языка.','كتبتُ بالتركية الجغتائية، الصورة القديمة للأوزبكية.'],
   ['A city and a region of Uzbekistan carry my name.','Oʻzbekistonning bir shahri va viloyati mening nomim bilan atalgan.','Город и область в Узбекистане носят моё имя.','تحمل مدينة وولاية في أوزبكستان اسمي.']]},
  // ---- places ----
+ {k:'nafis',c:'p',lv:1,n:['Ibn al-Nafis','Ibn an-Nafis','Ибн ан-Нафис','ابن النفيس'],cl:[
+  ['I gave my house and my library to a hospital.','Men uyimni va kutubxonamni shifoxonaga vaqf qilganman.','Я завещал свой дом и библиотеку больнице.','أوقفتُ بيتي ومكتبتي على مستشفى.'],
+  ['I was born near Damascus around 1213.','Men taxminan 1213-yilda Damashq yaqinida tugʻilganman.','Я родился недалеко от Дамаска около 1213 года.','وُلدتُ قرب دمشق نحو سنة 1213.'],
+  ['I was the head doctor of the great Mansuri hospital in Cairo.','Men Qohiradagi katta Mansuriy shifoxonasining bosh tabibi boʻlganman.','Я был главным врачом большой больницы аль-Мансури в Каире.','كنتُ رئيس الأطباء في البيمارستان المنصوري الكبير بالقاهرة.'],
+  ['I said the wall in the middle of the heart is solid, with no hidden holes.','Men yurak oʻrtasidagi devor qattiq, unda yashirin teshiklar yoʻq, dedim.','Я сказал, что стенка посередине сердца сплошная и в ней нет скрытых отверстий.','قلتُ إن الجدار في وسط القلب مصمت ليس فيه ثقوب خفية.'],
+  ['I described how blood travels from the heart to the lungs and back.','Men qon yurakdan oʻpkaga va yana orqaga qanday oqishini tasvirlaganman.','Я описал, как кровь идёт от сердца к лёгким и обратно.','وصفتُ كيف ينتقل الدم من القلب إلى الرئتين ثم يعود.']]},
+ {k:'kindi',c:'p',lv:2,n:['Al-Kindi','Al-Kindiy','Аль-Кинди','الكندي'],cl:[
+  ['I wrote about maths, medicine, light — and even about making swords.','Men matematika, tibbiyot, yorugʻlik va hatto qilich yasash haqida yozganman.','Я писал о математике, медицине, свете и даже о том, как делать мечи.','كتبتُ في الرياضيات والطب والضوء، بل وفي صناعة السيوف.'],
+  ['I was born in Kufa, Iraq, around 801.','Men taxminan 801-yilda Iroqning Kufa shahrida tugʻilganman.','Я родился в Куфе (Ирак) около 801 года.','وُلدتُ في الكوفة بالعراق نحو سنة 801.'],
+  ['I worked in Baghdad with the translators of the House of Wisdom.','Men Bagʻdodda «Bayt al-hikma» tarjimonlari bilan ishlaganman.','Я работал в Багдаде вместе с переводчиками Дома мудрости.','عملتُ في بغداد مع مترجمي بيت الحكمة.'],
+  ['People called me “the philosopher of the Arabs”.','Odamlar meni «arablar faylasufi» deb atashgan.','Меня называли «философом арабов».','لقّبني الناس «فيلسوف العرب».'],
+  ['I wrote the oldest known book on breaking secret codes by counting letters.','Men harflarni sanash orqali maxfiy yozuvlarni ochish haqidagi eng qadimgi maʼlum kitobni yozganman.','Я написал древнейшую известную книгу о взломе шифров с помощью подсчёта букв.','كتبتُ أقدم كتاب معروف في كسر الشيفرات بعدّ الحروف.']]},
+ {k:'fez',c:'l',lv:0,n:['Fez','Fes','Фес','فاس'],cl:[
+  ['Fatima al-Fihri’s family came to me from Kairouan.','Fotima al-Fihriyaning oilasi menga Qayrovondan kelgan.','Семья Фатимы аль-Фихри переселилась ко мне из Кайруана.','جاءت أسرة فاطمة الفهرية إليّ من القيروان.'],
+  ['My old city has thousands of narrow lanes, and donkeys still carry goods there.','Eski shahrimda minglab tor koʻchalar bor, u yerda hali ham eshaklar yuk tashiydi.','В моём старом городе тысячи узких улочек, и там до сих пор грузы возят на осликах.','في مدينتي القديمة آلاف الأزقّة الضيقة، وما زالت الحمير تحمل البضائع فيها.'],
+  ['Ibn Battuta told the story of his travels to the Sultan here.','Ibn Battuta oʻz sayohatlari haqida shu yerda Sultonga hikoya qilib bergan.','Здесь Ибн Баттута рассказал султану о своих путешествиях.','هنا حكى ابن بطوطة قصة رحلاته للسلطان.'],
+  ['Al-Qarawiyyin, one of the oldest universities still teaching, is here.','Hozir ham dars beradigan eng qadimiy universitetlardan biri — al-Qaraviyin shu yerda.','Здесь находится аль-Карауин — один из старейших действующих университетов.','هنا جامعة القرويين، من أقدم الجامعات التي ما زالت تُدرِّس.'],
+  ['I am an old city in Morocco.','Men Marokashdagi qadimiy shaharman.','Я — старинный город в Марокко.','أنا مدينة قديمة في المغرب.']]},
+ {k:'cairo',c:'l',lv:1,n:['Cairo','Qohira','Каир','القاهرة'],cl:[
+  ['The Nilometer on Roda Island measured my river’s floods.','Roda orolidagi Nilometr daryomning toshqinlarini oʻlchagan.','Ниломер на острове Рода измерял разливы моей реки.','كان مقياس النيل في جزيرة الروضة يقيس فيضان نهري.'],
+  ['Ibn Khaldun worked as a judge here.','Ibn Xaldun shu yerda qozi boʻlib ishlagan.','Здесь Ибн Хальдун работал судьёй.','عمل ابن خلدون هنا قاضيًا.'],
+  ['Al-Azhar has taught students here since the 900s.','Al-Azhar bu yerda 900-yillardan beri talabalarga dars bermoqda.','Аль-Азхар учит здесь студентов с X века.','يُدرِّس الأزهر الطلاب هنا منذ القرن العاشر.'],
+  ['The great pyramids stand near me, at Giza.','Buyuk ehromlar yaqinimda, Gizada turibdi.','Рядом со мной, в Гизе, стоят великие пирамиды.','تقف الأهرامات الكبرى قربي في الجيزة.'],
+  ['I am the capital of Egypt, on the River Nile.','Men Misrning poytaxtiman, Nil daryosi boʻyida joylashganman.','Я — столица Египта на реке Нил.','أنا عاصمة مصر على نهر النيل.']]},
  {k:'samarkand',c:'l',lv:0,n:['Samarkand','Samarqand','Самарканд','سمرقند'],cl:[
   ['Paper-making spread from me to the rest of the Muslim world in the 700s.','700-yillarda qogʻoz ishlab chiqarish mendan butun musulmon olamiga tarqalgan.','В VIII веке от меня изготовление бумаги распространилось по всему мусульманскому миру.','انتشرت صناعة الورق مني إلى بقية العالم الإسلامي في القرن الثامن.'],
   ['I was a big stop on the Silk Road.','Men Buyuk Ipak yoʻlining katta bekati edim.','Я был большой остановкой на Великом шёлковом пути.','كنتُ محطة كبيرة على طريق الحرير.'],

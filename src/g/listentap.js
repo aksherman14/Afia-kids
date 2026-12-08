@@ -33,7 +33,8 @@ G('listentap',{title:'Listen & Tap',subj:'World languages',ages:[2,6],langs:'EN 
  const timers=[];const later=(f,ms)=>timers.push(setTimeout(()=>{if(ctx.el.isConnected)f()},ms));
  const clear=()=>{timers.forEach(clearTimeout);timers.length=0};
  // one picture per sticker (no two words share a picture on screen)
- function pool(){const st=tier(ctx,5),maxAge=Math.min(7,3+st+(age>=5?1:0));const seen=new Set();
+ // ages 2–3: first words only (vocab age 2); 4–5: simple nouns (age ≤4, a few ≤5 at the top steps); 6+: harder words step by step
+ function pool(){const st=tier(ctx,5),maxAge=age<=3?2:age===4?4:age===5?(st>=3?5:4):Math.min(7,4+st);const seen=new Set();
   return vocabPick({pic:true,age:maxAge}).filter(v=>{if(seen.has(v.img))return false;seen.add(v.img);return !!word(v)})}
  // non-repeating draw per language
  function draw(P,n){p.ltDeck=p.ltDeck||{};let d=(p.ltDeck[lg]||[]).filter(k=>P.some(v=>v.en===k));
@@ -42,7 +43,7 @@ G('listentap',{title:'Listen & Tap',subj:'World languages',ages:[2,6],langs:'EN 
  let R=null;
  function newRound(){clear();if(!ctx.el.isConnected)return;const st=tier(ctx,5),n=[2,3,4,5,6][st];let P=pool();
   // easy steps: prefer words with a recorded clip in this language when there are enough
-  if(st<=1){const c=P.filter(hasClip);if(c.length>=8)P=c}
+  if(st<=1){const c=P.filter(hasClip);if(c.length>=Math.min(8,P.length))P=c}
   const len=st>=3?6:5;const targets=draw(P,len);const all=pool();
   R={st,n,items:targets.map(t=>{let others=all.filter(v=>v.img!==t.img&&shown(v)!==shown(t));
     const same=others.filter(v=>v.th===t.th),diff=others.filter(v=>v.th!==t.th);

@@ -129,7 +129,7 @@ G('picturegrid',{title:'Picture Grid',subj:'Logic',ages:[7,18],desc:'Use the num
    if(runs(sol).length===0)continue;const{R,C}=cluesOf(sol,n),g=fullSolve(R,C,n);if(g&&!g.includes(-1)&&!R.some(x=>!x.length)&&!C.some(x=>!x.length))return{id:'pat',col:['#2F6E54','#2F6496','#9C7B45','#6B5B8C','#B0413E'][Math.floor(Math.random()*5)],nm:TX.pattern,n,sol}}
   return null}
  // ---- difficulty: size and auto-check by age start + level tier ----
- const start0=age<=9?0:1,idx=()=>pre?0:Math.min(3,start0+tier(ctx,3));
+ const start0=age<=9?0:1,idx=()=>pre?0:Math.min(age<=8?1:3,start0+tier(ctx,3));
  const STEP=[{n:5,auto:1},{n:10,auto:1},{n:10,auto:0},{n:15,auto:0}];
  const MODES=['pics','pat','book'];
  let mode=MODES.includes(p.pgMode)?p.pgMode:'pics',cur,st,hist,tool='f',mistakes,hinted,checks,auto,done=false,hl=null,drag=null,lpT=0;

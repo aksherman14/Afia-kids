@@ -2,7 +2,7 @@
 // Modes unlock with the level (tier of 5): noun/verb · noun/verb/adjective · one/many (AR: one/two/many) · RU он/она/оно, AR مذكر/مؤنث, UZ kim?/nima?, EN past/present · tenses.
 // Nouns come from the shared word bank (vocabPick); verbs, adjectives, plurals, genders and tenses are authored here. UZ/RU/AR: native-speaker check welcome.
 const WORDSORTER_V={
- en:['run','jump','eat','drink','read','write','swim','sleep','help','build','cook','wash','open','carry','climb','draw','listen','speak','walk','think','learn','share','throw','catch','smile','give','bring','sit','visit','sweep'],
+ en:['run','jump','eat','pour','read','write','swim','sleep','grow','build','bake','wash','open','carry','climb','draw','listen','speak','buy','think','learn','share','throw','hide','find','give','bring','sit','choose','sweep'],
  uz:['yugurmoq','sakramoq','yemoq','ichmoq','oʻqimoq','yozmoq','suzmoq','uxlamoq','oʻynamoq','qurmoq','pishirmoq','yuvmoq','ochmoq','yopmoq','koʻtarmoq','chizmoq','tinglamoq','gapirmoq','yurmoq','uchmoq','oʻylamoq','oʻrganmoq','ekmoq','tozalamoq','otmoq','ushlamoq','kulmoq','bermoq','olmoq','oʻtirmoq'],
  ru:['бегать','прыгать','есть','пить','читать','писать','плавать','спать','играть','помогать','строить','готовить','мыть','открывать','закрывать','нести','рисовать','слушать','говорить','ходить','летать','думать','учить','сажать','убирать','бросать','ловить','улыбаться','давать','брать'],
  ar:['يجري','يقفز','يأكل','يشرب','يقرأ','يكتب','يسبح','ينام','يلعب','يساعد','يبني','يطبخ','يغسل','يفتح','يغلق','يحمل','يرسم','يستمع','يتكلم','يمشي','يطير','يفكر','يتعلم','يزرع','ينظف','يرمي','يمسك','يبتسم','يعطي','يأخذ']};
@@ -66,7 +66,7 @@ G('wordsorter',{title:'Word Sorter',subj:'Language',ages:[7,13],langs:'EN · UZ 
  let mode=(unlocked().find(m=>m.id===p.wsMode)||unlocked().slice(-1)[0]).id;
  const draw=(key,arr,n)=>{p.wsDeck=p.wsDeck||{};let d=(p.wsDeck[key]||[]).filter(i=>i<arr.length);const out=[];let g=0;while(out.length<n&&g++<500){if(!d.length)d=shuffle([...arr.keys()]);const i=d.shift();if(!out.includes(arr[i]))out.push(arr[i])}p.wsDeck[key]=d;save();return out};
  const nouns=()=>{let v=[];try{v=vocabPick({one:true,lang:lg,age:Math.max(age,7)})}catch(e){v=VOCAB}
-  return [...new Set(v.filter(x=>!['deen','numbers','colours','polite'].includes(x.th)&&!x.sacred&&x[lg]&&!/\s/.test(x[lg])&&!(lg==='en'&&WORDSORTER_ENX.has(String(x.en).toLowerCase()))).map(x=>lg==='ar'?x.ar:x[lg]))]};
+  return [...new Set(v.filter(x=>!['deen','numbers','colours','polite'].includes(x.th)&&!x.sacred&&x[lg]&&!/\s/.test(x[lg])&&!WORDSORTER_V.en.includes(String(x.en).toLowerCase())&&!['more','yes','no'].includes(String(x.en).toLowerCase())&&!(lg==='en'&&WORDSORTER_ENX.has(String(x.en).toLowerCase()))).map(x=>lg==='ar'?x.ar:x[lg]))]};
  const N=()=>{const t=tier(ctx,5);return pre?6:t<1?6:t<3?8:t<4?9:10};
  // build one round: {baskets:[{k,label}], words:[{w,k}], tip}
  function build(){const n=N();let B=[],W=[],tip=null;

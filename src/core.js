@@ -112,13 +112,21 @@ let SPEAKING=null;// {btn}
 function setBtn(b,on){if(!b)return;b.classList.toggle('on',on);const l=b.querySelector('.lbl');if(l){if(!b.dataset.l0)b.dataset.l0=l.textContent;l.textContent=on?'Stop':b.dataset.l0}}
 function clipId(l,t){t=l+'|'+String(t).trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')+t.length.toString(16)}
 let CLIP=null;
-function stopSpeak(){if(CLIP){try{CLIP.pause()}catch(e){}CLIP=null}const t=TTSP&&window.__tts;try{t&&t.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(SPEAKING)setBtn(SPEAKING.btn,false);SPEAKING=null}
+// iPad/iOS only lets audio play from a user gesture. Use ONE shared <audio> element for every voice clip, unlocked on the
+// first touch/pointer/key anywhere (muted silent play), and keep speechSynthesis primed, so say() from timers still speaks.
+const SILENT=(()=>{try{const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,x)=>{for(let i=0;i<x.length;i++)b[o+i]=x.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}catch(e){return ''}})();
+let VA=null,VUNL=false;const vEl=()=>VA||(VA=new Audio());
+function unlockVoice(){if(VUNL)return;VUNL=true;
+ try{const a=vEl();if(!CLIP&&SILENT){a.muted=true;a.src=SILENT;const pr=a.play();if(pr&&pr.then)pr.then(()=>{if(!CLIP)a.pause();a.muted=false}).catch(()=>{a.muted=false;VUNL=false})}}catch(e){VUNL=false}
+ try{if('speechSynthesis'in window&&!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+['touchstart','pointerdown','keydown'].forEach(t=>document.addEventListener(t,unlockVoice,{capture:true,passive:true}));
+function stopSpeak(){if(CLIP){try{VA&&VA.pause()}catch(e){}CLIP=null}const t=TTSP&&window.__tts;try{t&&t.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(SPEAKING)setBtn(SPEAKING.btn,false);SPEAKING=null}
 const chunks=text=>{const out=[];text.split(/\n\n+/).forEach(par=>{let s=par.trim();while(s.length>1800){let k=s.lastIndexOf('. ',1800);if(k<200)k=1800;out.push(s.slice(0,k+1));s=s.slice(k+1).trim()}if(s)out.push(s)});return out};
 const BEST=/natural|neural|premium|enhanced|siri|google|samantha|ava|allison|zoe|evan|nicky|milena|yuri|maged|laila/i;
 function deviceSay(text,lang,btn){
  if(!('speechSynthesis'in window)){toast('Read-aloud isn’t available on this device');setBtn(btn,false);SPEAKING=null;return}
  const vs=VOICES.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(lang));
- if(!vs.length&&lang!=='en'){toast('No '+LANGS[lang]+' voice on this device');setBtn(btn,false);SPEAKING=null;return}
+ if(!vs.length&&lang!=='en'){toast('No '+(LANGS[lang]||{es:'Spanish',fr:'French',tr:'Turkish',ur:'Urdu',zh:'Chinese',hi:'Hindi'}[lang]||lang)+' voice on this device');setBtn(btn,false);SPEAKING=null;return}
  const pref=S&&S.voice&&S.voice[lang];const best=(pref&&vs.find(v=>v.name===pref))||vs.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>BEST.test(v.name))||vs.find(v=>v.localService)||vs[0];
  try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=(S&&S.rate&&+S.rate[lang])||.92;u.pitch=1.02;if(i===parts.length-1)u.onend=()=>{if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()};speechSynthesis.speak(u)})}catch(e){}
 }
@@ -126,7 +134,7 @@ async function say(text,lang='en',btn=null){
  const p=P();if(p&&p.muted)return;
  if(SPEAKING&&SPEAKING.btn===btn&&btn){stopSpeak();return}
  stopSpeak();SPEAKING={btn};setBtn(btn,true);
- const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=new Audio('audio/'+id+'.mp3');CLIP=a;a.onended=()=>{if(CLIP===a){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};try{await a.play();return}catch(e){CLIP=null}}
+ const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=vEl(),tok={};CLIP=tok;a.onended=()=>{if(CLIP===tok){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};a.muted=false;a.src='audio/'+id+'.mp3';try{await a.play();return}catch(e){if(CLIP!==tok)return;CLIP=null}}
  const t=await Promise.race([getTTS(),new Promise(r=>setTimeout(()=>r(null),1200))]);
  if(SPEAKING&&SPEAKING.btn!==btn)return;
  if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(SPEAKING&&SPEAKING.btn===btn)stopSpeak();return}catch(e){if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
@@ -511,7 +519,7 @@ VIEWS.play=app=>{
  $$('[data-as]',app).forEach(b=>b.onclick=()=>{ui.as=b.dataset.as||null;VIEWS.play(app)});
  $$('[data-cat]',app).forEach(b=>b.onclick=()=>go('cat',{s:b.dataset.cat}));
  if($('#stl'))bindCards($('#stl'),()=>VIEWS.play(app));
- if(kid&&SES.ui.greeted!==p.id){SES.ui.greeted=p.id;autoSay(hi+' '+pickT)}
+ if(kid&&SES.ui.greeted!==p.id){SES.ui.greeted=p.id;autoSay(pickT)}// no spoken name greeting (names can't be pre-recorded)
 };
 VIEWS.cat=(app,{s})=>{
  const p=P();if(!p)return go('who',{},false,true);const v=viewer();const ui=SES.ui.play||{};

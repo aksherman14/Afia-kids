@@ -1,0 +1,12 @@
+ASL handshape images used by the "Sign Language" activity (g/signs.js). All files unmodified (renamed only).
+
+a.svg ... z.svg  = Wikimedia Commons "File:Sign language A.svg" ... "File:Sign language Z.svg"
+  (category: ASL letters). Author: Paul Sherman / wpclipart.com. Licence: Public domain (PD-author:
+  released into the public domain worldwide). https://commons.wikimedia.org/wiki/File:Sign_language_A.svg
+  Bytes checked against two independent published checksum lists (Commons SHA-1 list in
+  github.com/lanixiligan/sema docs/ATTRIBUTION.md, SHA-256 list in github.com/mmongan/openchartxr asl/sources.json).
+
+n1.jpg ... n9.jpg = Wikimedia Commons "File:LSQ 1.jpg" ... "File:LSQ 9.jpg" (hand-only photos of number
+  handshapes 1-9, shared by LSQ and ASL). Author: Danielle-Claude Belanger (Commons user Dcbelanger).
+  Licence: Public domain. https://commons.wikimedia.org/wiki/File:LSQ_1.jpg
+  SHA-256 checked against github.com/mmongan/openchartxr asl/sources.json.

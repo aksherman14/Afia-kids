@@ -24,28 +24,31 @@ AG('lettercatch',{title:'Letter Catch',desc:'Drag the basket to catch falling le
  d4:{uz:'Savatni surib, tushayotgan harflarni tuting va soʻzni yozing. Har bir harf aytiladi. Kichkintoylar xurmo tutib sanaydi.',ru:'Двигай корзинку, лови падающие буквы и собирай слово. Каждая буква звучит. Малыши ловят финики и считают.',ar:'حرّك السلة والتقط الحروف المتساقطة لتكوّن الكلمة. يُنطق كل حرف. والصغار يلتقطون التمر ويعدّون.'},
  ages:[3,7],run(ctx){
  const p=ctx.p,st=(p.lcset=p.lcset||{}),W=420,H=560,BY=488,young=(p.age||6)<=4;
- if(!st.mode)st.mode=young?'dates':'letters';if(!st.lang||!LETTERCATCH_ABC[st.lang])st.lang=curLang();
+ // v2 (owner fix): letters are the default from age 4; Dates is the default only for age ≤3 (still a choice for everyone)
+ if(st.v!==2){st.mode=(p.age||6)<=3?'dates':'letters';st.v=2}if(!st.lang||!LETTERCATCH_ABC[st.lang])st.lang=curLang();
  const T=()=>tier(ctx,5);
  const nWords=()=>[2,3,3,4,4][T()],nDates=()=>[5,6,8,9,10][T()];
  const goal=st.mode==='dates'?nDates():nWords();
  const A=arena(ctx,{W,H,mw:480,goal,unit:st.mode==='dates'?lettercatch_t('datesU'):lettercatch_t('words'),hint:L4h(st.mode==='dates'?LETTERCATCH_T.howD:LETTERCATCH_T.how)});const g=A.g; {const MW=480,ar=$('.arena',ctx.el),fh=()=>{if(ar)ar.style.setProperty('--mw',Math.round(Math.max(300,Math.min(MW,(innerHeight-250)*W/H)))+'px')};fh();addEventListener('resize',function rz(){if(!ctx.el.isConnected||!ar.isConnected){removeEventListener('resize',rz);return}fh()})}
  const ex=$('#extra',ctx.el);
- const chips=()=>{ex.innerHTML=`<div class="lcx"><div class="smr">${st.mode==='letters'?`<button class="say" id="lcsay">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(lettercatch_t('hear'))}</span></button>`:''}${['letters','dates'].map(m=>`<button class="gc ${st.mode===m?'on':''}" data-m="${m}">${esc(lettercatch_t(m))}</button>`).join('')}</div>
+ const chips=()=>{ex.innerHTML=`<div class="lcx"><div class="smr">${st.mode==='dates'?`<button class="say" id="lcsayd">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(lettercatch_t('hear'))}</span></button>`:''}${st.mode==='letters'?`<button class="say" id="lcsay">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(lettercatch_t('hear'))}</span></button>`:''}${['letters','dates'].map(m=>`<button class="gc ${st.mode===m?'on':''}" data-m="${m}">${esc(lettercatch_t(m))}</button>`).join('')}</div>
   ${st.mode==='letters'?`<div class="smr"><span class="small muted">${esc(lettercatch_t('lang'))}</span>${Object.keys(LANGS).map(l=>`<button class="gc ${st.lang===l?'on':''}" data-l="${l}"${l==='ar'?' lang="ar"':''}>${esc(LANGS[l])}</button>`).join('')}</div>`:''}</div>`;
   // mode change rebuilds the game (goal and unit differ); language change starts a new word
   $$('[data-m]',ex).forEach(b=>b.onclick=()=>{if(st.mode===b.dataset.m)return;st.mode=b.dataset.m;save();ACT.lettercatch.run(ctx)});
   $$('[data-l]',ex).forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;save();chips();newWord();if(!A.running)drawOnly()});
-  const sb=$('#lcsay',ex);if(sb)sb.onclick=()=>{if(R.word)say(R.word.w,R.word.l)}};
- const R={bx:W/2,tx:W/2,tiles:[],parts:[],spawn:0,word:null,got:0,done:0,count:0,t:0,flash:0,pause:0,used:{}};
+  const sb=$('#lcsay',ex);if(sb)sb.onclick=()=>{if(R.word)say(R.word.w,R.word.l)};const sd=$('#lcsayd',ex);if(sd)sd.onclick=()=>say(L4(LETTERCATCH_T.catchN).replace('{n}',nDates()),curLang())};
+ const R={boost:1,bx:W/2,tx:W/2,tiles:[],parts:[],spawn:0,word:null,got:0,done:0,count:0,t:0,flash:0,pause:0,used:{}};
  const bw=()=>young?150:[136,126,116,108,100][T()];
- const fall=()=>[46,54,62,72,82][T()]*(young?.8:1)+(st.mode==='dates'?6:0);
- const every=()=>[1.5,1.35,1.2,1.05,.95][T()];
+ const fall=()=>([46,54,62,72,82][T()]*(young?.8:1)+(st.mode==='dates'?6:0))*R.boost;
+ const every=()=>[1.5,1.35,1.2,1.05,.95][T()]/Math.sqrt(R.boost);
+ // gentle in-game ramp: a little faster after every finished word (or every 2 dates), capped at +35%
+ const faster=k=>{R.boost=Math.min(1.35,R.boost+k)};
  function pickWord(){const l=st.lang,mx=[3,4,5,5,6][T()],mn=T()>=3?3:2;let pool=VOCAB.filter(v=>v.img&&v[l]&&!/[\s-]/.test(v[l])&&(v.age||3)<=Math.max(4,(p.age||5)+1));
   const ok=pool.filter(v=>{const n=lettercatch_toks(v[l],l).length;return n>=mn&&n<=mx});if(ok.length)pool=ok;
   const fresh=pool.filter(v=>!R.used[v[l]]);const v=pick(fresh.length?fresh:pool);R.used[v[l]]=1;
   return{v,l,w:v[l],toks:lettercatch_toks(v[l],l),img:v.img,show:l==='ar'?(v.arv||v.ar):v[l]}}
  function newWord(){R.word=pickWord();R.got=0;R.tiles=R.tiles.filter(t=>t.bounce);R.spawn=.4;if(A.running)setTimeout(()=>{if(ctx.el.isConnected&&R.word)say(R.word.w,R.word.l)},250)}
- function reset(){Object.assign(R,{tiles:[],parts:[],spawn:.3,got:0,done:0,count:0,flash:0,pause:0});A.setScore(0);if(st.mode==='letters')newWord();else{R.word=null;autoSay(L4(LETTERCATCH_T.catchN).replace('{n}',nDates()))}}
+ function reset(){Object.assign(R,{boost:1,tiles:[],parts:[],spawn:.3,got:0,done:0,count:0,flash:0,pause:0});A.setScore(0);if(st.mode==='letters')newWord();else{R.word=null;autoSay(L4(LETTERCATCH_T.catchN).replace('{n}',nDates()))}}
  const need=()=>R.word?R.word.toks[R.got]:null;
  function spawn(){const sz=young?66:58,x=sz/2+8+Math.random()*(W-sz-16);
   if(st.mode==='dates'){const good=Math.random()<.62||!R.tiles.some(t=>t.good&&!t.bounce);R.tiles.push({x,y:70,s:sz,good,kind:good?'date':'stone',vy:fall()*(.85+Math.random()*.3)});return}
@@ -54,9 +57,9 @@ AG('lettercatch',{title:'Letter Catch',desc:'Drag the basket to catch falling le
   if(!onScreen||Math.random()<pNeed)ch=n;else{const abc=LETTERCATCH_ABC[R.word.l];const wordL=R.word.toks.filter(c=>c!==n);ch=T()>=2&&wordL.length&&Math.random()<.5?pick(wordL):pick(abc.filter(c=>c!==n))}
   R.tiles.push({x,y:70,s:sz,ch,vy:fall()*(.85+Math.random()*.3)})}
  function caught(t){const bx=R.bx;
-  if(st.mode==='dates'){if(t.good){R.count++;A.setScore(R.count);sfx('pop');burst(R.parts,t.x,BY-10,'#8B5E34',12);say(String(R.count),curLang());t.gone=true;if(R.count>=nDates())finish()}else bounce(t);return}
+  if(st.mode==='dates'){if(t.good){R.count++;A.setScore(R.count);sfx('pop');burst(R.parts,t.x,BY-10,'#8B5E34',12);say(String(R.count),curLang());if(R.count%2===0)faster(.05);t.gone=true;if(R.count>=nDates())finish()}else bounce(t);return}
   if(t.ch===need()){R.got++;sfx('good');say(t.ch,R.word.l);burst(R.parts,t.x,BY-10,'#C9A227',12);t.gone=true;
-   if(R.got>=R.word.toks.length){R.done++;A.setScore(R.done);R.flash=1.6;R.pause=1.6;R.tiles.forEach(x=>x.bounce=x.bounce||!x.gone);setTimeout(()=>{if(ctx.el.isConnected&&R.word)say(R.word.w,R.word.l)},500);
+   if(R.got>=R.word.toks.length){R.done++;faster(.08);A.setScore(R.done);R.flash=1.6;R.pause=1.6;R.tiles.forEach(x=>x.bounce=x.bounce||!x.gone);setTimeout(()=>{if(ctx.el.isConnected&&R.word)say(R.word.w,R.word.l)},500);
     if(R.done>=nWords())setTimeout(()=>{if(ctx.el.isConnected)finish()},1500)}}
   else bounce(t)}
  function bounce(t){t.bounce=true;t.vy=-260;t.vx=(t.x<R.bx?-1:1)*90;sfx('tap')}

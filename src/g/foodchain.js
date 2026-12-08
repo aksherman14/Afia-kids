@@ -39,7 +39,12 @@ const FCX={
 const FC_DESC=[{en:'Who eats what? Put the plants and animals in order.',uz:'Kim nimani yeydi? Oʻsimlik va hayvonlarni tartiblang.',ru:'Кто кого ест? Расставь растения и животных по порядку.',ar:'من يأكل ماذا؟ رتّب النباتات والحيوانات.'},
  {en:'Build food chains with producers, consumers and decomposers, and see how energy passes from the Sun.',uz:'Ishlab chiqaruvchi, isteʼmolchi va parchalovchilardan oziq zanjirlarini tuzing — energiya Quyoshdan qanday oʻtishini koʻring.',ru:'Собирай пищевые цепи из продуцентов, консументов и редуцентов и смотри, как энергия идёт от Солнца.',ar:'ابنِ سلاسل غذائية من منتِجات ومستهلكات ومحلّلات، وشاهد انتقال الطاقة من الشمس.'},
  {en:'Food chains, food webs and the energy pyramid.',uz:'Oziq zanjirlari, oziq toʻrlari va energiya piramidasi.',ru:'Пищевые цепи, пищевые сети и пирамида энергии.',ar:'السلاسل الغذائية والشبكات الغذائية وهرم الطاقة.'}];
-const FC_BG={field:'#F3EBD3',savanna:'#F4E2C4',forest:'#E1EAD9',garden:'#F2E4E1',farm:'#F1E6D2',pond:'#DDEBEB',meadow:'#E6EED8'};
+const FC_BG={field:'#F3EBD3',savanna:'#F4E2C4',forest:'#E1EAD9',garden:'#F2E4E1',farm:'#F1E6D2',pond:'#DDEBEB',meadow:'#E6EED8',desert:'#F5E6C8'};
+// Broad real-world diets: a wrong option in Missing link must never also be a true answer (e.g. a wolf also eats rabbits).
+const FC_DIET={rabbit:'grass leaves flowers corn seeds shrubs',sheep:'grass leaves flowers corn seeds shrubs',zebra:'grass leaves',deer:'grass leaves flowers corn seeds shrubs',giraffe:'leaves flowers shrubs',cow:'grass corn leaves seeds shrubs',horse:'grass corn leaves seeds shrubs',camel:'shrubs leaves grass seeds',elephant:'grass leaves shrubs flowers',
+ hen:'corn seeds grass bee flowers leaves',duck:'algae seeds smallfish tadpole corn grass leaves',bird:'seeds corn bee flowers',bee:'flowers',beeeater:'bee',falcon:'bird beeeater duck hen rabbit',eagle:'rabbit bird beeeater duck hen smallfish bigfish',
+ fox:'rabbit hen duck bird beeeater smallfish tadpole bee',wolf:'rabbit sheep deer hen duck bird fox',lion:'zebra giraffe cow sheep horse camel deer rabbit',bear:'smallfish bigfish bee deer sheep rabbit corn seeds flowers grass leaves',smallfish:'algae tadpole',bigfish:'smallfish tadpole',tadpole:'algae'};
+const fcEats=(a,b)=>!!(FC_DIET[a]&&FC_DIET[a].split(' ').includes(b));
 const FC_ST={};
 const fcHabKey=c=>Object.keys(FC_HAB).find(k=>FC_HAB[k]===c.hab)||'field';
 const fcAll=()=>{const m=new Map();[0,1,2,3].forEach(b=>(FOOD_CHAINS[b]||[]).forEach(c=>{if(!m.has(c.id))m.set(c.id,c)}));return [...m.values()]};
@@ -91,8 +96,11 @@ G('foodchain',{title:'Food Chain',subj:'Science',desc:'Build food chains and see
  // ---- Missing link: one blank, pick from pictures (tap = hear + select, Submit = check) ----
  function missing(){const c=nextChain(),its=c.items,idxs=its.map((x,i)=>i).filter(i=>i>0&&its[i].k!=='decomp');const gi=pick(idxs),ans=its[gi];
   const all=fcAll().flatMap(ch=>ch.items),inChain=new Set(its.map(x=>x.k)),isPlant=ans.r==='producer',seen=new Set();
-  const cands=all.filter(x=>!inChain.has(x.k)&&x.k!=='sun'&&x.k!=='decomp'&&(isPlant?x.r!=='producer':x.r==='producer')&&!seen.has(x.k)&&seen.add(x.k));
-  const nd=tier(ctx,3)===2?3:2,opts=shuffle([ans,...shuffle(cands).slice(0,nd)]),r=opts.indexOf(ans);let tries=0;
+  const prev=its[gi-1],nxt=its[gi+1]&&its[gi+1].k!=='decomp'?its[gi+1]:null;
+  const fits=x=>isPlant?(nxt&&fcEats(nxt.k,x.k)):(fcEats(x.k,prev.k)||(nxt&&fcEats(nxt.k,x.k)));
+  const ok1=x=>!inChain.has(x.k)&&x.k!=='sun'&&x.k!=='decomp'&&!seen.has(x.k)&&seen.add(x.k),same=shuffle(all.filter(x=>(isPlant?x.r==='producer':x.r!=='producer')&&!fits(x)&&ok1(x))),other=shuffle(all.filter(x=>(isPlant?x.r!=='producer':x.r==='producer')&&ok1(x)));
+  // level 1–10: the wrong options are the other kind (plant vs animal); from level 11 they are the same kind, chosen so none is also a true answer
+  const nd=tier(ctx,3)===2?3:2,cands=(tier(ctx,3)===0||pre?other:same.concat(other)).slice(0,nd),opts=shuffle([ans,...cands]),r=opts.indexOf(ans);let tries=0;
   frame(c,L4(FCX.mP),`${chainRow(its,{gap:gi})}<div data-q></div>`);
   oChoice($('[data-q]',ctx.el),{big,r,opts:opts.map(x=>({h:`${icon(x)}<span${langAttr()}>${esc(nm(x))}</span>`,say:speakOn?nm(x):null,lang})),
    onRight:first=>{const f=$('[data-fb]',ctx.el);f.className='fb good';f.innerHTML=reveal(c);setTimeout(()=>ctx.win(winMsg(),first,round,'ecosystems'),1300)},

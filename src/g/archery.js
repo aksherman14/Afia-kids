@@ -65,7 +65,7 @@ const ARC={
  mode:{little:{en:'Little Archer',uz:'Kichik kamonchi',ru:'Юный лучник',ar:'الرامي الصغير'},range:{en:'Range Path',uz:'Mashq yoʻli',ru:'Путь стрелка',ar:'مسار الرماية'},
   number:{en:'Number Target',uz:'Raqamli nishon',ru:'Числовая мишень',ar:'هدف الأرقام'},angle:{en:'Angle Lab',uz:'Burchak laboratoriyasi',ru:'Лаборатория углов',ar:'مختبر الزوايا'},
   lantern:{en:'Lantern Pop',uz:'Fonuslar',ru:'Фонарики',ar:'فرقعة الفوانيس'},flight:{en:'Flight Shot',uz:'Uzoqqa otish',ru:'Дальний выстрел',ar:'الرمي البعيد'},family:{en:'Family Match',uz:'Oilaviy bellashuv',ru:'Семейный матч',ar:'مباراة العائلة'}},
- hint:{little:{en:'Tap the target to shoot!',uz:'Otish uchun nishonga bosing!',ru:'Нажми на мишень, чтобы выстрелить!',ar:'اضغط على الهدف لترمي!'},
+ hint:{little:{en:'Watch the green sight. Tap when it is on the gold!',uz:'Yashil nishonchaga qarang. U oltin markazda boʻlganda bosing!',ru:'Следи за зелёным прицелом. Нажми, когда он на золотом центре!',ar:'راقب المؤشّر الأخضر. اضغط عندما يكون على المركز الذهبي!'},
   range:{en:'Drag back anywhere to pull the bow, then let go. All 6 arrows stay in the target.',uz:'Kamonni tortish uchun orqaga suring, keyin qoʻyib yuboring. 6 ta oʻq ham nishonda qoladi.',ru:'Потяни назад, чтобы натянуть лук, и отпусти. Все 6 стрел остаются в мишени.',ar:'اسحب للخلف لشدّ القوس ثم اترك. تبقى الأسهم الستة في الهدف.'},
   number:{en:'Read the task, then aim for the right numbers.',uz:'Topshiriqni oʻqing, keyin kerakli sonlarni nishonga oling.',ru:'Прочитай задание и целься в нужные числа.',ar:'اقرأ المهمة ثم صوّب نحو الأعداد الصحيحة.'},
   angle:{en:'Choose an angle and power, guess where the arrow lands, then watch it fly.',uz:'Burchak va kuchni tanlang, oʻq qayerga tushishini taxmin qiling va kuzating.',ru:'Выбери угол и силу, угадай, куда упадёт стрела, и посмотри.',ar:'اختر الزاوية والقوة، وتوقّع أين يسقط السهم، ثم شاهد.'},
@@ -110,7 +110,7 @@ AG('archery',{title:'Archery',desc:'Pull back, aim for the gold and mind the win
  let mode=MODES.find(m=>m.id===p.arcMode)?p.arcMode:(pre||age<6?'little':'range');if(!MODES.find(m=>m.id===mode))mode=MODES[0].id;
  const W=480,H=320,key='archery:'+mode,A=skArena(ctx,{W,H,mw:620,modes:MODES,mode,key,onMode:id=>{p.arcMode=id;save();ACT.archery.run(ctx)}});const g=A.g;
  const BX=62,BY=208,GR=262,GRAV=420,rI=tier(ctx,5),f=(lv-1)/29;
- const PR=mode==='little'?{x:300,r:64,wmax:0,move:0,dots:26,goal:24,n:6}:mode==='number'?{x:310,r:90,wmax:0,move:0,dots:20,n:2}:mode==='family'?{x:340,r:40,wmax:Math.min(2,rI),move:0,dots:8,n:6}
+ const PR=mode==='little'?{x:300,r:64,wmax:0,move:lv<10?0:rI<3?8:14,dots:26,goal:24,n:6}:mode==='number'?{x:310,r:90,wmax:0,move:0,dots:20,n:2}:mode==='family'?{x:340,r:40,wmax:Math.min(2,rI),move:0,dots:8,n:6}
   :mode==='lantern'?{wmax:rI>=2?1:0,dots:Math.max(4,16-rI*3),n:8,lr:Math.round(18-f*6),time:Math.round(60-f*25),swing:rI>=1}:mode==='flight'?{wmax:Math.min(3,Math.floor(lv/10)),dots:6,n:3,goal:Math.round(220+f*150)}
   :mode==='angle'?{n:5}:{x:Math.round(260+f*180),r:Math.round(44-f*20),wmax:lv<6?0:rI<2?1:rI<4?2:3,move:lv<10?0:rI<3?10:Math.round(18+(lv-19)*2.5),dots:Math.max(0,Math.round(20*(25-lv)/24)),goal:Math.round(30+f*18),n:6,windEach:rI>=4};
  const Z=(W-BX-24)/1200,MPX=.35;// flight shot: world zoom and metres per world pixel
@@ -120,7 +120,7 @@ AG('archery',{title:'Archery',desc:'Pull back, aim for the gold and mind the win
  function newTarget(){const r=PR.r,y=rnd(Math.max(100,r+30),Math.min(200,GR-r-8));R.t={x:PR.x,y,r,base:y,ph:Math.random()*6,move:PR.move}}
  function scoreLine(){if(mode==='lantern')A.setScore(R.lant.filter(l=>l.pop).length,L4(ARC.lanterns));else if(mode==='number')A.setScore(R.right,L4(ARC.taskN)+' '+Math.min(R.ti+1,5)+'/5 ·');else if(mode==='flight')A.setScore(R.far+' m',L4(ARC.far));else if(mode==='angle')A.setScore(R.right,'✓');else A.setScore(R.score,`${L4(ARC.arrow)} ${Math.min(R.n+1,PR.n)}/${PR.n} · ${L4(ARC.pts)}`)}
  // ---------- round setup per mode ----------
- function reset(){A.clear();A.task('');R={n:0,score:0,shots:[],angs:[],over:false,ready:true,w:pickWind(),slow:0,right:0,ti:0,far:0};stuck=[];arrow=null;aim=null;pops=[];
+ function reset(){A.clear();A.task('');R={n:0,score:0,shots:[],angs:[],over:false,ready:true,w:pickWind(),slow:0,right:0,ti:0,far:0};newAim();stuck=[];arrow=null;aim=null;pops=[];
   if(['range','little','family','number'].includes(mode))newTarget();
   if(mode==='number')setupNumber();
   if(mode==='lantern'){R.lant=[...Array(5)].map((_,i)=>{const len=rnd(30,140);return{ax:250+i*48+rnd(-8,8),len,r:PR.lr,ph:Math.random()*6,sw:PR.swing?.18+rI*.05:0,pop:false}});R.time=PR.time;R.sec=-1}
@@ -170,9 +170,14 @@ AG('archery',{title:'Archery',desc:'Pull back, aim for the gold and mind the win
  function famTurn(){R.fam=FAM;R.t={...FAM.t};R.w=FAM.w;stuck=[];R.n=0;R.score=0;R.shots=[];R.over=false;R.ready=true;scoreLine();A.running=false;
   A.ov(`<h3>${esc(L4(ARC.player))} ${FAM.cur+1}</h3><p class="muted small" style="margin:0">${esc(L4(ARC.turn))}</p>`,()=>{A.hide();A.running=true;sfx('tap')})}
  // ---------- shooting ----------
- const aimVals=()=>{const dx=aim.s.x-aim.c.x,dy=aim.s.y-aim.c.y;let ang=Math.atan2(-dy,dx);ang=Math.max(-.6,Math.min(1.35,ang));return{ang,pow:Math.min(1,Math.hypot(dx,dy)/140)}};
- function fire(ang,v){arrow={x:BX,y:BY,vx:Math.cos(ang)*v,vy:-Math.sin(ang)*v,trail:[],ang};R.ready=false;sfx('whoosh')}
- function autoShot(){const t=R.t,v=560*(1+(Math.random()*2-1)*.06),dx=t.x-4-BX,dy=BY-t.y,k=GRAV*dx*dx/(2*v*v),disc=dx*dx-4*k*(dy+k);fire(Math.atan((dx-Math.sqrt(Math.max(0,disc)))/(2*k)),v)}
+ // owner fix: no free bullseye. Little mode: a sight bobs over the target from a random start and the tap fires at it.
+ // Drag modes: the bow sways a little (more at higher levels) from a random resting angle, so the child must aim and time the release.
+ function newAim(){R.sight={ph:Math.random()*Math.PI*2,spd:1.5+rI*.45+(lv-1)*.015};R.swP=Math.random()*Math.PI*2;R.swA=.012+.04*f+(rI>=3?.01:0);R.swW=2.2+f*1.6;R.rest=.05+Math.random()*.45}
+ const sway=()=>mode==='little'||!R||!R.swA?0:R.swA*Math.sin(performance.now()/1000*R.swW+R.swP);
+ const sightY=()=>R.t.y+Math.sin(R.sight.ph)*R.t.r*(1+.05*rI);
+ const aimVals=()=>{const dx=aim.s.x-aim.c.x,dy=aim.s.y-aim.c.y;let ang=Math.atan2(-dy,dx)+sway();ang=Math.max(-.6,Math.min(1.35,ang));return{ang,pow:Math.min(1,Math.hypot(dx,dy)/140)}};
+ function fire(ang,v){arrow={x:BX,y:BY,vx:Math.cos(ang)*v,vy:-Math.sin(ang)*v,trail:[],ang};R.ready=false;sfx('whoosh');newAim()}
+ function autoShot(){const t=R.t,v=560*(1+(Math.random()*2-1)*.03),dx=t.x-4-BX,dy=BY-sightY(),k=GRAV*dx*dx/(2*v*v),disc=dx*dx-4*k*(dy+k);fire(Math.atan((dx-Math.sqrt(Math.max(0,disc)))/(2*k)),v)}
  A.cv.onpointerdown=e=>{if(!A.live()||arrow||!R.ready||R.over||mode==='angle')return;if(mode==='little'){autoShot();return}try{A.cv.setPointerCapture(e.pointerId)}catch(_){}aim={s:A.pos(e),c:A.pos(e)}};
  A.cv.onpointermove=e=>{if(aim)aim.c=A.pos(e)};
  A.cv.onpointercancel=()=>{aim=null};
@@ -201,6 +206,7 @@ AG('archery',{title:'Archery',desc:'Pull back, aim for the gold and mind the win
  function update(dt){if(R.slow>0){R.slow-=dt;dt*=.35}
   if(mode==='lantern'&&A.live()&&!R.over){R.time-=dt;const s=Math.ceil(R.time);if(s!==R.sec){R.sec=s;goalLine()}if(R.time<=0&&!arrow){R.over=true;endRound();return}R.lant.forEach(l=>l.ph+=dt*1.3)}
   const t=R.t;if(t&&t.move){t.ph+=dt*1.6;t.y=t.base+Math.sin(t.ph)*t.move}
+  if(mode==='little'&&R.sight&&!arrow)R.sight.ph+=dt*R.sight.spd;
   clouds.forEach(c=>{c.x+=(8+R.w*12)*c.s*dt;if(c.x>W+60)c.x=-60;if(c.x<-60)c.x=W+60});
   if(R.fly)R.fly.forEach(q=>{q.t=Math.min(q.t+dt*1.2,2*q.vy/GRAV)});
   if(!arrow)return;const a=arrow;a.trail.push([a.x,a.y]);if(a.trail.length>12)a.trail.shift();a.vy+=GRAV*dt;a.vx+=R.w*35*dt;const nx=a.x+a.vx*dt,ny=a.y+a.vy*dt;
@@ -240,14 +246,14 @@ AG('archery',{title:'Archery',desc:'Pull back, aim for the gold and mind the win
  function draw(dt){scenery();
   if(mode==='lantern'){g.strokeStyle='#6B4A2B';g.lineWidth=4;[232,472].forEach(x=>{g.beginPath();g.moveTo(x,GR);g.lineTo(x,36);g.stroke()});g.lineWidth=2;g.beginPath();g.moveTo(232,40);g.lineTo(472,40);g.stroke();R.lant.forEach(lantern)}
   if(mode==='flight'||mode==='angle'){g.font='800 11px Nunito Sans, sans-serif';g.textAlign='center';[100,200,300,400].forEach(m=>{const x=mode==='flight'?BX+m/MPX*Z:BX+m;if(x>W-4)return;g.fillStyle='#F3F0E8';g.fillRect(x-1.5,GR-22,3,22);g.fillStyle='#B0413E';g.fillRect(x+1.5,GR-22,12,8);g.fillStyle='#313B33';g.fillText(m+' m',x,GR+16)})}
-  if(R.t&&mode!=='angle'&&mode!=='flight'&&mode!=='lantern'){const t=R.t;target(t);stuck.forEach(s=>{if(s.ground)return;s.wob=Math.max(0,s.wob-dt);drawArrow(t.x-2,t.y+s.dy,s.ang+Math.sin(performance.now()/40)*s.wob*.25,40)})}
+  if(R.t&&mode!=='angle'&&mode!=='flight'&&mode!=='lantern'){const t=R.t;target(t);if(mode==='little'&&R.sight&&!arrow&&R.ready&&!R.over){const sy=sightY();g.save();g.strokeStyle='#1F8A87';g.lineWidth=3;g.beginPath();g.arc(t.x,sy,11,0,7);g.moveTo(t.x-18,sy);g.lineTo(t.x+18,sy);g.moveTo(t.x,sy-18);g.lineTo(t.x,sy+18);g.stroke();g.restore()}stuck.forEach(s=>{if(s.ground)return;s.wob=Math.max(0,s.wob-dt);drawArrow(t.x-2,t.y+s.dy,s.ang+Math.sin(performance.now()/40)*s.wob*.25,40)})}
   stuck.forEach(s=>{if(s.ground)drawArrow(s.x,GR+2,s.ang,mode==='flight'?20:40)});
   for(let i=hitR.length-1;i>=0;i--){const h=hitR[i];h.t-=dt;if(h.t<=0){hitR.splice(i,1);continue}g.strokeStyle=`rgba(255,255,255,${h.t*1.6})`;g.lineWidth=3;g.beginPath();g.ellipse(h.x,h.y,(.5-h.t)*40*.4+4,(.5-h.t)*40+6,0,0,7);g.stroke()}
   if(mode==='angle'){g.save();g.strokeStyle='#6B4A2B';g.lineWidth=4;g.beginPath();g.arc(BX,GR-4,22,Math.PI*1.1,Math.PI*1.9);g.stroke();g.restore();
    (R.fly||[]).forEach(q=>{g.strokeStyle=q.col;g.lineWidth=2;g.setLineDash([4,4]);g.beginPath();for(let s=0;s<=q.t;s+=.02){const x=BX+q.vx*s,y=GR-4-(q.vy*s-GRAV*s*s/2);s?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();g.setLineDash([]);
     const x=BX+q.vx*q.t,y=GR-4-(q.vy*q.t-GRAV*q.t*q.t/2),vy=q.vy-GRAV*q.t;drawArrow(Math.min(x,W+40),y,Math.atan2(-vy,q.vx),30);if(q.t>=2*q.vy/GRAV-1e-6){g.fillStyle=q.col;g.font='900 13px Nunito Sans, sans-serif';g.textAlign='center';g.fillText(Math.round(q.d)+' m · '+q.a+'°',Math.min(W-40,x),GR-30-(R.fly.indexOf(q)%3)*14)}})}
   else{// bow & aim
-   let ang=.25,pow=0;if(aim)({ang,pow}=aimVals());
+   let ang=(R&&R.rest!=null?R.rest:.25)+sway(),pow=0;if(aim)({ang,pow}=aimVals());
    if(aim&&PR.dots){const v=270+pow*430;let x=BX,y=BY,vx=Math.cos(ang)*v,vy=-Math.sin(ang)*v;g.fillStyle='rgba(49,59,51,.45)';const zz=mode==='flight'?Z:1;
     for(let i=0;i<PR.dots;i++){for(let k=0;k<4;k++){vy+=GRAV/240;vx+=R.w*35/240;x+=vx/240;y+=vy/240}g.beginPath();g.arc(BX+(x-BX)*zz,BY+(y-BY)*zz,Math.max(1,3-i*.1),0,7);g.fill()}}
    if(pow>=1){g.fillStyle='rgba(226,179,60,.28)';g.beginPath();g.arc(BX,BY,44,0,7);g.fill()}
@@ -264,6 +270,6 @@ AG('archery',{title:'Archery',desc:'Pull back, aim for the gold and mind the win
   A.extra(`${mode==='range'?`<p class="small" style="margin:0 0 6px"><b>${esc(L4(ARC.today))}:</b> ${esc(L4(ARC.ch[challenge()]))}${p.arcCh===dk?' ✓ '+esc(L4(ARC.done)):''}</p>`:''}
    ${pre?'':`<p class="small muted" style="margin:0 0 6px">${esc(L4(mode==='flight'?ARC.okm:ARC.facts[fi]))}</p>`}<button class="btn sm" id="arlearn">${esc(L4(ARC.learn))}</button>`);
   const b=$('#arlearn',ctx.el);if(b)b.onclick=()=>{SES.ui.sp={open:'archery'};go('sports',{})}}
- reset();showExtra();A.loop(dt=>{if(A.live())update(dt);draw(dt)});
+ A.cv._st=()=>R;reset();showExtra();A.loop(dt=>{if(A.live())update(dt);draw(dt)});
  if(mode==='family')famPick();else A.open(ARC.hint[mode],()=>{if(mode==='number'){const t=R.tasks[R.ti];skSay(ctx,taskText(t))}});
 }});

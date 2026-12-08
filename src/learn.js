@@ -11,18 +11,18 @@ function lAsk(ctx,o){const pre=isPreReader(ctx.p);let sel=-1,tries=0,done=false;
  ctx.el.innerHTML=`${o.head||''}<p class="prompt" style="text-align:center" ${o.prtl?'dir="rtl" lang="ar"':''}>${o.prompt}</p>${o.ps?`<div style="text-align:center;margin:-6px 0 10px">${sayBtn(o.ps[0],o.ps[1],o.psl||L4(LR_T.read))}</div>`:''}${o.top||''}
  <div class="lopts ${o.big||pre?'big':''}">${o.opts.map((x,i)=>`<button class="opt" data-i="${i}" ${x.rtl?'dir="rtl" lang="ar"':''}>${x.h}</button>`).join('')}</div>
  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" id="lsub" disabled>${L4(LR_T.submit)}</button></div><div class="fb" id="lfb" style="text-align:center"></div><div id="lnx" style="text-align:center"></div>`;
- if(pre&&o.ps)setTimeout(()=>{if(ctx.el.isConnected&&!done)say(o.ps[0],o.ps[1])},350);
+ if((pre||o.auto)&&o.ps)setTimeout(()=>{if(ctx.el.isConnected&&!done)say(o.ps[0],o.ps[1])},350);
  const bs=$$('.lopts .opt',ctx.el),fb=$('#lfb',ctx.el),sub=$('#lsub',ctx.el);
  bs.forEach(b=>b.onclick=()=>{if(done)return;sel=+b.dataset.i;bs.forEach(x=>x.classList.toggle('sel',x===b));const s=o.opts[sel].s;if(s)say(s[0],s[1]);else sfx('tap');sub.disabled=false});
  sub.onclick=()=>{if(done||sel<0)return;const b=bs[sel];b.classList.remove('sel');
-  if(sel===o.r){done=true;b.classList.add('ok');sfx('good');fb.className='fb ok';fb.textContent=L4(LR_T.good);if(pre)say(L4(LR_T.good),curLang());sub.disabled=true;o.onDone&&o.onDone(tries===0,true)}
+  if(sel===o.r){done=true;b.classList.add('ok');sfx('good');fb.className='fb ok';fb.textContent=L4(LR_T.good);if(pre||o.auto)say(L4(LR_T.good),curLang());sub.disabled=true;o.onDone&&o.onDone(tries===0,true)}
   else{tries++;sfx('bad');b.classList.add('bad');sel=-1;sub.disabled=true;
    if(o.retry){b.disabled=true;fb.className='fb bad';fb.textContent=(o.hint&&o.hint(tries))||L4(LR_T.again);o.onWrong&&o.onWrong(tries)}
-   else{done=true;bs[o.r].classList.add('ok');fb.className='fb bad';fb.innerHTML=`${esc(L4(LR_T.right))} <b>${o.opts[o.r].h}</b>`;const s=o.opts[o.r].s;if(s&&pre)setTimeout(()=>say(s[0],s[1]),500);o.onDone&&o.onDone(false,false)}}};
+   else{done=true;bs[o.r].classList.add('ok');fb.className='fb bad';fb.innerHTML=`${esc(L4(LR_T.right))} <b>${o.opts[o.r].h}</b>`;const s=o.opts[o.r].s;if(s&&(pre||o.auto))setTimeout(()=>say(s[0],s[1]),500);o.onDone&&o.onDone(false,false)}}};
 }
 // a round of n questions; win if enough were right first time; little ones never see a fail box
 function lSeries(ctx,o){let i=0,c=0;const pre=isPreReader(ctx.p);
- const step=()=>{if(!ctx.el.isConnected)return;if(i>=o.n)return end();const q=o.make(i);q.head=`<div class="lqh"><span class="pill">${i+1} / ${o.n}</span><span class="pill">✓ ${c}</span></div>`+(q.head||'');
+ const step=()=>{if(!ctx.el.isConnected)return;if(i>=o.n)return end();const q=o.make(i);if(o.auto)q.auto=true;q.head=`<div class="lqh"><span class="pill">${i+1} / ${o.n}</span><span class="pill">✓ ${c}</span></div>`+(q.head||'');
   q.onDone=(first,ok)=>{if(ok&&first)c++;i++;if(ok)setTimeout(step,900);else{const nx=$('#lnx',ctx.el);nx.innerHTML=`<button class="btn pri">${L4(LR_T.next)}</button>`;nx.firstChild.onclick=step}};lAsk(ctx,q)};
  const end=()=>{const need=Math.ceil(o.n*(o.pass||.7));
   if(c>=need)ctx.win(o.winMsg||L4(LR_T.good),c===o.n,restart,o.skill);
@@ -73,7 +73,7 @@ css('ducss',`.duaar{font-size:30px;line-height:1.9;text-align:right;margin:0}.ta
 
 // ---------- Letters in four languages: tracing + phonics ----------
 const ALPHA={
- en:{n:'English',l:'A Apple 🍎|B Ball ⚽|C Cat 🐱|D Dog 🐶|E Egg 🥚|F Fish 🐟|G Grapes 🍇|H House 🏠|I Ice cream 🍦|J Juice 🧃|K Kite 🪁|L Lion 🦁|M Monkey 🐒|N Nose 👃|O Orange 🍊|P Pencil ✏️|Q Queen 👑|R Rabbit 🐇|S Sun ☀️|T Tree 🌳|U Umbrella ☂️|V Van 🚐|W Water 💧|X Box 📦 (ends with x)|Y Yo-yo 🪀|Z Zebra 🦓'},
+ en:{n:'English',l:'A Apple 🍎|B Ball ⚽|C Cat 🐱|D Dog 🐶|E Egg 🥚|F Fish 🐟|G Grapes 🍇|H House 🏠|I Ice cream 🍦 (here I says its name)|J Juice 🧃|K Kite 🪁|L Lion 🦁|M Monkey 🐒|N Nose 👃|O Orange 🍊|P Pencil ✏️|Q Queen 👑|R Rabbit 🐇|S Sun ☀️|T Tree 🌳|U Umbrella ☂️|V Van 🚐|W Water 💧|X Box 📦 (ends with x)|Y Yo-yo 🪀|Z Zebra 🦓'},
  uz:{n:'Oʻzbekcha',l:'A Ari 🐝|B Baliq 🐟|D Daraxt 🌳|E Eshik 🚪|F Fil 🐘|G Gul 🌸|H Hamyon 👛|I It 🐶|J Joʻja 🐤|K Kitob 📖|L Limon 🍋|M Mushuk 🐱|N Non 🍞|O Olma 🍎|P Poyezd 🚆|Q Qush 🐦|R Rasm 🖼️|S Sut 🥛|T Tuya 🐫|U Uy 🏠|V Vaqt ⏰|X Xoʻroz 🐓|Y Yulduz ⭐|Z Zebra 🦓|Oʻ Oʻrdak 🦆|Gʻ Gʻisht 🧱|Sh Sher 🦁|Ch Choy 🍵|Ng Tong 🌅 (end of words)'},
  ru:{n:'Русский',l:'А Арбуз 🍉|Б Банан 🍌|В Волк 🐺|Г Гриб 🍄|Д Дом 🏠|Е Ель 🌲|Ё Ёж 🦔|Ж Жираф 🦒|З Заяц 🐇|И Индюк 🦃|Й Йогурт 🥛|К Кот 🐱|Л Лев 🦁|М Мяч ⚽|Н Нос 👃|О Облако ☁️|П Птица 🐦|Р Рыба 🐟|С Солнце ☀️|Т Торт 🎂|У Утка 🦆|Ф Флаг 🚩|Х Хлеб 🍞|Ц Цветок 🌸|Ч Чай 🍵|Ш Шар 🎈|Щ Щенок 🐶|Ъ Подъезд 🏢 (inside words)|Ы Сыр 🧀 (inside words)|Ь Соль 🧂 (end of words)|Э Эскимо 🍦|Ю Юла 🪀|Я Яблоко 🍎'},
  ar:{n:'العربية',l:'ا أسد 🦁 (ا carries hamza here: أ)|ب بطة 🦆|ت تفاحة 🍎|ث ثعلب 🦊|ج جمل 🐫|ح حصان 🐴|خ خبز 🍞|د دب 🐻|ذ ذرة 🌽|ر رسالة ✉️|ز زهرة 🌸|س سمكة 🐟|ش شمس ☀️|ص صقر 🦅|ض ضفدع 🐸|ط طائرة ✈️|ظ ظبي 🦌|ع عين 👁️|غ غيمة ☁️|ف فيل 🐘|ق قطة 🐱|ك كتاب 📖|ل ليمون 🍋|م موز 🍌|ن نحلة 🐝|ه هدية 🎁|و وردة 🌹|ي يد ✋'}};
@@ -138,8 +138,9 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
   if(mode==='trace')grid(body);else if(mode==='hunt')hunt(sub);else if(mode==='cas')caseMatch(sub);else if(mode==='miss')missing(sub);else if(mode==='forms')formsFind(sub);else harakat(sub)}
  // ---- Trace ----
  function grid(el){const A=ALPHA[lang],done=p.letters[lang]||[];
-  el.innerHTML=`<p class="prompt" style="margin-top:0">${A.items.length} ${esc(L4(LL_T.letters))} · ${done.length} ${esc(L4(LL_T.traced))}</p><div class="lgrid ${lang==='ar'?'ar':''}" ${lang==='ar'?'dir="rtl" lang="ar"':''}>${A.items.map((it,i)=>`<button class="lg ${done.includes(it.ch)?'ok':''} ${lang==='ar'?'ar':'lzz'}" data-i="${i}">${esc(it.ch)}</button>`).join('')}</div>${ACT.firstletter&&lang!=='ar'?`<p style="margin-top:12px"><button class="btn sm" id="lfl">${esc(L4(LL_T.fl))}</button></p>`:''}`;
-  $$('.lg',el).forEach(b=>b.onclick=()=>{idx=+b.dataset.i;letter(el)});if($('#lfl',el))$('#lfl',el).onclick=()=>openAct('firstletter')}
+  const tapQ=L4({en:'Tap a letter to hear it and trace it.',uz:'Harfni bosing: uni eshiting va chizing.',ru:'Нажми на букву, чтобы услышать её и обвести.',ar:'اضغط على حرف لتسمعه وتتتبّعه.'});
+  el.innerHTML=`<p class="prompt" style="margin-top:0">${esc(tapQ)}</p><p class="small muted" style="margin:-4px 0 8px">${A.items.length} ${esc(L4(LL_T.letters))} · ${done.length} ${esc(L4(LL_T.traced))}</p><div class="lgrid ${lang==='ar'?'ar':''}" ${lang==='ar'?'dir="rtl" lang="ar"':''}>${A.items.map((it,i)=>`<button class="lg ${done.includes(it.ch)?'ok':''} ${lang==='ar'?'ar':'lzz'}" data-i="${i}">${esc(it.ch)}</button>`).join('')}</div>${ACT.firstletter&&lang!=='ar'?`<p style="margin-top:12px"><button class="btn sm" id="lfl">${esc(L4(LL_T.fl))}</button></p>`:''}`;
+  say(tapQ,curLang());$$('.lg',el).forEach(b=>b.onclick=()=>{idx=+b.dataset.i;letter(el)});/*letter() speaks the tapped letter*/if($('#lfl',el))$('#lfl',el).onclick=()=>openAct('firstletter')}
  function letter(el){const A=ALPHA[lang],it=A.items[idx],ar=lang==='ar';const up=it.ch,low=ar?null:lLow(lang,it.ch);const nm=lName(lang,it.ch),sd=lSnd(lang,it.ch);
   // what to trace: uppercase only for little ones; A / a choice for others; Arabic: alone / start / middle / end
   const fs=ar?(NONJOIN.includes(up)?[['alone',up],['end',TATW+up]]:[['alone',up],['start',up+TATW],['mid',TATW+up+TATW],['end',TATW+up]]):[['up',up],...(low!==up&&!little?[['low',low]]:[])];
@@ -148,12 +149,12 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
   <div class="lhead"><div class="lbig ${ar?'ar':'lzz'}" ${ar?'lang="ar"':''}>${esc(up)}${low&&low!==up&&!little?`<span style="font-size:.6em;opacity:.7"> ${esc(low)}</span>`:''}</div><div><div style="font-size:56px;line-height:1">${pic(it.pic)}</div><b class="${ar?'ar':''}" ${ar?'lang="ar"':''} style="font-size:26px">${esc(it.word)}</b>${it.note?`<p class="small muted" style="margin:0">${esc(it.note)}</p>`:''}
   <div class="row" style="margin-top:6px">${sayBtn(nm,lang,L4(LL_T.name))}${sayBtn(sd,lang,L4(LL_T.snd))}${sayBtn(it.word,lang,L4(LL_T.word))}</div></div></div>
   ${fs.length>1?`${ar?`<p class="small muted" style="margin:12px 0 4px">${esc(L4(LL_T.forms2))}</p>`:''}<div class="lforms ${ar?'ar':''}" style="margin-top:10px">${fs.map(([k,g])=>`<button data-f="${k}" class="${k===fk?'on':''}"><b class="${ar?'':'lzz'}" ${ar?'lang="ar"':''}>${esc(g)}</b>${ar?esc(L4(LL_T[k])):(k==='up'?'ABC':'abc')}</button>`).join('')}</div>`:''}
-  <p class="prompt" style="text-align:center;margin:14px 0 0">${esc(L4(LL_T.tr))}</p><div class="trace" id="tr"><canvas id="tg"></canvas><canvas id="td"></canvas></div>
+  <p class="prompt" style="text-align:center;margin:14px 0 0">${esc(L4(LL_T.tr))} ${sayBtn(L4(LL_T.tr),curLang(),'')}</p><div class="trace" id="tr"><canvas id="tg"></canvas><canvas id="td"></canvas></div>
   <div class="row" style="justify-content:center"><button class="btn" id="tc">${esc(L4(LL_T.clear))}</button><button class="btn pri" id="tk">${esc(L4(LL_T.check))}</button></div><div class="fb" id="tf" style="text-align:center"></div>`;
   $('#lb',el).onclick=()=>grid(el);$('#lp',el).onclick=()=>{idx--;letter(el)};$('#ln',el).onclick=()=>{idx++;letter(el)};
   $$('[data-f]',el).forEach(b=>b.onclick=()=>{if(ar)SES.ui.letForm=b.dataset.f;else SES.ui.letCase=b.dataset.f;letter(el)});
-  const fbk=(cls,t)=>{const f=$('#tf',el);if(!f)return;f.className='fb '+cls;f.textContent=t;if(pre)say(t,curLang())};
-  if(pre)setTimeout(()=>{if(el.isConnected)say(sd,lang)},300);
+  const fbk=(cls,t)=>{const f=$('#tf',el);if(!f)return;f.className='fb '+cls;f.textContent=t;say(t,curLang())};
+  say(pre?sd:nm,lang);/*owner fix: every letter page speaks (name for readers, sound for pre-readers)*/
   const g1=$('#tg',el).getContext('2d'),c2=$('#td',el),g2=c2.getContext('2d');const S2=300;[$('#tg',el),c2].forEach(c=>{c.width=S2;c.height=S2});
   const font=ar?'Amiri, serif':'"Nunito Sans", Arial, sans-serif';let guide=[];
   const drawGuide=()=>{if(!c2.isConnected)return;g1.clearRect(0,0,S2,S2);let size=ar?190:210;g1.font=`700 ${size}px ${font}`;const w=g1.measureText(glyph).width;if(w>250){size=Math.floor(size*250/w);g1.font=`700 ${size}px ${font}`}
@@ -175,12 +176,12 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
     // a star only for the first trace of each letter per day
     const r=rec(p);r.ltr=r.ltr||[];const key=lang+':'+it.ch,starNow=!r.ltr.includes(key);
     if(starNow){r.ltr.push(key);ctx.task(first,'letters',{star:true})}else save();
-    celebrate(ctx.el);fbk('ok',L4(LL_T.nice)+(starNow?' '+L4(LL_T.star):''));if(!pre)say(it.word,lang)}
+    celebrate(ctx.el);fbk('ok',L4(LL_T.nice)+(starNow?' '+L4(LL_T.star):''));setTimeout(()=>{if(el.isConnected)say(it.word,lang)},1800)}
    else fbk('bad',L4(cov<=.62?LL_T.more:LL_T.stay))}}
  // ---- Sound Hunt: hear a sound (or a syllable for RU/UZ), tap the letter ----
  function hunt(sc){const ord=lOrder(lang),pool=ord.slice(0,poolN(ord.length)),ar=lang==='ar',nOpt=little?3:4,syl=(lang==='ru'||lang==='uz')&&tier(ctx,5)>=2&&!little;let last=null;
   const disp=ch=>ar||little?ch:(lLow(lang,ch)!==ch?ch+' '+lLow(lang,ch):ch);
-  lSeries(sc,{n:little?5:8,skill:'letters:sounds',winMsg:L4(LR_T.good),make(i){
+  lSeries(sc,{n:little?5:8,skill:'letters:sounds',auto:true,winMsg:L4(LR_T.good),make(i){
    if(syl&&i%2){const V=LR_VOW[lang],cons=pool.filter(x=>!V.includes(x.ch)&&LR_SND[lang][x.ch]&&!/знак/.test(LR_SND[lang][x.ch])&&x.ch!=='Ng');const c=pick(cons.length?cons:pool).ch,v=pick(V);
     const mk=(c,v)=>({t:c+lLow(lang,v),s:lLow(lang,c)+lLow(lang,v)});const ans=mk(c,v);const set=[ans];
     shuffle(V.filter(x=>x!==v)).forEach(x=>{if(set.length<3)set.push(mk(c,x))});shuffle(cons.filter(x=>x.ch!==c)).forEach(x=>{if(set.length<nOpt)set.push(mk(x.ch,v))});
@@ -190,10 +191,10 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
  // ---- Upper ↔ lower match (drag, or tap then tap) ----
  function caseMatch(sc){const el=sc.el,ord=lOrder(lang),n=age<6?4:6,set=shuffle(ord.slice(0,Math.max(n,poolN(ord.length)))).slice(0,n);const tiles=shuffle(set.map((x,i)=>i));let wrong=0,placed=0,sel=null;
   el.innerHTML=`<p class="prompt" style="text-align:center">${esc(L4(LL_T.qc))}</p><div style="text-align:center">${sayBtn(L4(LL_T.qc),curLang(),L4(LR_T.read))}</div><div class="cmt-w">${set.map((x,i)=>`<div class="cmt lzz" data-t="${i}"><span>${esc(x.ch)}</span><span class="slot"></span></div>`).join('')}</div><div class="cml-w">${tiles.map(i=>`<button class="cml lzz" data-k="${i}">${esc(lLow(lang,set[i].ch))}</button>`).join('')}</div><div class="fb" id="cfb" style="text-align:center"></div>`;
-  if(pre)setTimeout(()=>{if(el.isConnected)say(L4(LL_T.qc),curLang())},300);
+  setTimeout(()=>{if(el.isConnected)say(L4(LL_T.qc),curLang())},300);
   const tryPut=(b,t)=>{const k=+b.dataset.k,ti=+t.dataset.t;if(k===ti){b.remove();$('.slot',t).textContent=lLow(lang,set[ti].ch);t.classList.add('done');sfx('good');say(lSnd(lang,set[ti].ch),lang);placed++;sel=null;
     if(placed===n)setTimeout(()=>ctx.win(L4(LL_T.cdone),wrong===0,()=>show(),'letters:case'),500)}
-   else{wrong++;sfx('bad');b.classList.remove('sel');sel=null;b.style.transform='';}};
+   else{wrong++;sfx('bad');say(lName(lang,set[k].ch),lang);b.classList.remove('sel');sel=null;b.style.transform='';}};
   $$('.cmt',el).forEach(t=>t.onclick=()=>{if(sel)tryPut(sel,t);else say(lName(lang,set[+t.dataset.t].ch),lang)});
   $$('.cml',el).forEach(b=>{let st=null,moved=false;
    b.onpointerdown=e=>{st=[e.clientX,e.clientY];moved=false;try{b.setPointerCapture(e.pointerId)}catch(_){}};
@@ -203,7 +204,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
     else{$$('.cml',el).forEach(x=>x.classList.remove('sel'));sel=b;b.classList.add('sel');say(lSnd(lang,set[+b.dataset.k].ch),lang)}}})}
  // ---- Missing letter (picture + word with a gap) ----
  function missing(sc){const words=ALPHA[lang].items.filter(x=>!x.note&&!/[\s-]/.test(x.word)),ord=lOrder(lang),known=new Set(ord.slice(0,poolN(ord.length)).map(x=>x.ch));const anyPos=tier(ctx,3)>=1;let last=null;
-  lSeries(sc,{n:6,skill:'letters:missing',make(){let it,parts,cand;
+  lSeries(sc,{n:6,skill:'letters:missing',auto:true,make(){let it,parts,cand;
    for(let k=0;k<30;k++){it=pick(words);if(it===last)continue;parts=lSplit(lang,it.word);cand=parts.map((x,i)=>i).filter(i=>parts[i].ch&&(anyPos||i===0));if(cand.length&&(k>20||known.has(parts[0].ch)))break}
    last=it;const pos=anyPos?pick(cand):0,ans=parts[pos].ch,cs=x=>pos===0?x:lLow(lang,x);
    const others=shuffle(ord.filter(x=>x.ch!==ans)).slice(0,3).map(x=>x.ch);const opts=shuffle([ans,...others]);
@@ -211,13 +212,13 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
    return{prompt:esc(L4(LL_T.qm)),ps:[it.word,lang],psl:L4(LL_T.word),top:`<div class="lpic">${pic(it.pic)}</div><div class="mword lzz">${w}</div>`,opts:opts.map(o=>({h:`<span class="lzz">${esc(cs(o))}</span>`,s:[lSnd(lang,o),lang]})),r:opts.indexOf(ans),big:true}}})}
  // ---- Arabic letter forms: find the letter inside real words ----
  function formsFind(sc){const bank=[...ALPHA.ar.items.map(x=>x.word),...AR_EXTRA],ord=ALPHA.ar.items.filter(x=>x.ch!=='ا').slice(0,Math.max(10,Math.ceil(27*(tier(ctx,3)+1)/3)));
-  lSeries(sc,{n:6,skill:'letters:arabic forms',make(){let t,yes,no;for(let k=0;k<40;k++){t=pick(ord).ch;yes=bank.filter(w=>arBare(w).includes(t));no=bank.filter(w=>!arBare(w).includes(t));if(yes.length&&no.length>=3)break}
+  lSeries(sc,{n:6,skill:'letters:arabic forms',auto:true,make(){let t,yes,no;for(let k=0;k<40;k++){t=pick(ord).ch;yes=bank.filter(w=>arBare(w).includes(t));no=bank.filter(w=>!arBare(w).includes(t));if(yes.length&&no.length>=3)break}
    const ans=pick(yes),opts=shuffle([ans,...shuffle(no).slice(0,3)]);
    const fm=NONJOIN.includes(t)?[['alone',t],['end',TATW+t]]:[['alone',t],['start',t+TATW],['mid',TATW+t+TATW],['end',TATW+t]];
    return{prompt:esc(L4(LL_T.qf)),ps:[lName('ar',t),'ar'],psl:L4(LL_T.name),top:`<div class="lforms ar" dir="rtl" lang="ar" style="justify-content:center;margin-bottom:12px">${fm.map(([k,g])=>`<span><b>${g}</b>${esc(L4(LL_T[k]))}</span>`).join('')}</div>`,opts:opts.map(w=>({h:`<span class="arw">${esc(w)}</span>`,s:[w,'ar'],rtl:true})),r:opts.indexOf(ans)}}})}
  // ---- Harakat lab: بَ بِ بُ ----
  function harakat(sc){const L=ALPHA.ar.items.map(x=>x.ch==='ا'?'أ':x.ch),pool=L.slice(0,Math.max(8,Math.ceil(28*(tier(ctx,3)+1)/3))),mix=tier(ctx,3)>=1;
-  lSeries(sc,{n:8,skill:'letters:harakat',make(){const t=pick(pool),h=pick(HARAKA),ans=t+h[0];let set=HARAKA.map(x=>t+x[0]);
+  lSeries(sc,{n:8,skill:'letters:harakat',auto:true,make(){const t=pick(pool),h=pick(HARAKA),ans=t+h[0];let set=HARAKA.map(x=>t+x[0]);
    if(mix){const u=pick(pool.filter(x=>x!==t));set=[ans,...shuffle(HARAKA.filter(x=>x!==h)).slice(0,1).map(x=>t+x[0]),u+h[0],u+pick(HARAKA)[0]];set=[...new Set(set)]}
    const opts=shuffle(set);
    return{prompt:esc(L4(LL_T.qs)),ps:[ans,'ar'],psl:L4(LR_T.sound),opts:opts.map(o=>{const hk=HARAKA.find(x=>o.endsWith(x[0]));return{h:`<span class="hb" dir="rtl" lang="ar">${o}</span><small>${hk[1]} (${hk[2]})</small>`,s:[o,'ar']}}),r:opts.indexOf(ans),big:true}}})}
@@ -301,20 +302,27 @@ const CK_T={read:{en:'Read the clock',uz:'Soatni oʻqi',ru:'Узнай врем�
  win:{en:'Right on time!',uz:'Aynan vaqtida!',ru:'Точно вовремя!',ar:'في الوقت تمامًا!'}};
 const CK_CTX=[{en:'Quran class starts at {a} and ends at {b}. How long is it?',uz:'Qurʼon darsi {a} da boshlanib, {b} da tugaydi. Dars qancha davom etadi?',ru:'Урок Корана начинается в {a} и заканчивается в {b}. Сколько он длится?',ar:'يبدأ درس القرآن الساعة {a} وينتهي الساعة {b}. كم مدته؟',k:'d'},
  {en:'The bus leaves at {a} and arrives at {b}. How long is the ride?',uz:'Avtobus {a} da joʻnab, {b} da yetib keladi. Yoʻl qancha vaqt oladi?',ru:'Автобус отправляется в {a} и прибывает в {b}. Сколько длится поездка?',ar:'تنطلق الحافلة الساعة {a} وتصل الساعة {b}. كم تستغرق الرحلة؟',k:'d'},
- {en:'We put the bread in the oven at {a}. It bakes for {d}. When is it ready?',uz:'Nonni {a} da pechga qoʻydik. U {d} pishadi. Qachon tayyor boʻladi?',ru:'Мы поставили хлеб в печь в {a}. Он печётся {d}. Когда он будет готов?',ar:'وضعنا الخبز في الفرن الساعة {a}، ويُخبز لمدة {d}. متى يجهز؟',k:'e'},
+ {en:'We put the bread in the oven at {a}. It bakes for {d}. When is it ready?',uz:'Nonni {a} da pechga qoʻydik. U {d} pishadi. Qachon tayyor boʻladi?',ru:'Мы поставили хлеб в печь в {a}. Он печётся {d}. Когда он будет готов?',ar:'وضعنا الخبز في الفرن الساعة {a}، ويُخبز لمدة {d}. متى يجهز؟',k:'e',mx:45},
  {en:'Homework starts at {a} and takes {d}. When will it be finished?',uz:'Uy vazifasi {a} da boshlanadi va {d} davom etadi. Qachon tugaydi?',ru:'Домашнее задание начинается в {a} и занимает {d}. Когда оно закончится?',ar:'يبدأ الواجب الساعة {a} ويستغرق {d}. متى ينتهي؟',k:'e'},
- {en:'Grandma comes to visit at {a} and goes home at {b}. How long is her visit?',uz:'Buvijon {a} da mehmonga kelib, {b} da uyiga ketadi. U qancha vaqt boʻladi?',ru:'Бабушка приходит в гости в {a} и уходит домой в {b}. Сколько длится её визит?',ar:'تأتي الجدة للزيارة الساعة {a} وتعود إلى بيتها الساعة {b}. كم مدة زيارتها؟',k:'d'}];
+ {en:'Grandma comes to visit at {a} and goes home at {b}. How long is her visit?',uz:'Buvijon {a} da mehmonga kelib, {b} da uyiga ketadi. U qancha vaqt boʻladi?',ru:'Бабушка приходит в гости в {a} и уходит домой в {b}. Сколько длится её визит?',ar:'تأتي الجدة للزيارة الساعة {a} وتعود إلى بيتها الساعة {b}. كم مدة زيارتها؟',k:'d'},
+ {en:'We leave home for the masjid at {a} and arrive at {b}. How long is the trip?',uz:'Uydan masjidga {a} da chiqib, {b} da yetib boramiz. Yoʻl qancha vaqt oladi?',ru:'Мы выходим из дома в мечеть в {a} и приходим в {b}. Сколько длится дорога?',ar:'نخرج من البيت إلى المسجد الساعة {a} ونصل الساعة {b}. كم تستغرق الطريق؟',k:'d',mx:45},
+ {en:'The football match starts at {a} and ends at {b}. How long does it last?',uz:'Futbol oʻyini {a} da boshlanib, {b} da tugaydi. Oʻyin qancha davom etadi?',ru:'Футбольный матч начинается в {a} и заканчивается в {b}. Сколько он длится?',ar:'تبدأ مباراة كرة القدم الساعة {a} وتنتهي الساعة {b}. كم تستمر؟',k:'d',mn:45},
+ {en:'We start the drive to Grandpa’s house at {a}. The drive takes {d}. When do we arrive?',uz:'Bobomnikiga {a} da yoʻlga chiqamiz. Yoʻl {d} davom etadi. Qachon yetib boramiz?',ru:'Мы выезжаем к дедушке в {a}. Дорога занимает {d}. Когда мы приедем?',ar:'ننطلق بالسيارة إلى بيت الجد الساعة {a}، والطريق تستغرق {d}. متى نصل؟',k:'e'},
+ {en:'The library opens at {a}. We leave at {b}. How long were we there?',uz:'Kutubxona {a} da ochiladi. Biz {b} da chiqib ketamiz. U yerda qancha vaqt boʻldik?',ru:'Библиотека открывается в {a}. Мы уходим в {b}. Сколько времени мы там пробыли?',ar:'تفتح المكتبة الساعة {a}، ونغادر الساعة {b}. كم بقينا هناك؟',k:'d'},
+ {en:'Swimming lessons start at {a} and last {d}. When do they finish?',uz:'Suzish darsi {a} da boshlanadi va {d} davom etadi. Qachon tugaydi?',ru:'Урок плавания начинается в {a} и длится {d}. Когда он закончится?',ar:'يبدأ درس السباحة الساعة {a} ويستمر {d}. متى ينتهي؟',k:'e',mx:60},
+ {en:'Mum starts planting seeds in the garden at {a} and finishes at {b}. How long did she work?',uz:'Onam bogʻda {a} da urugʻ eka boshlab, {b} da tugatdi. U qancha vaqt ishladi?',ru:'Мама начала сажать семена в саду в {a} и закончила в {b}. Сколько она работала?',ar:'بدأت أمي زراعة البذور في الحديقة الساعة {a} وانتهت الساعة {b}. كم عملت؟',k:'d'}];
 const ckFmt=(h,m)=>`${h}:${String(m).padStart(2,'0')}`;
 const ckWords=(h,m,l)=>{const n=h%12+1,ordRu=['первого','второго','третьего','четвёртого','пятого','шестого','седьмого','восьмого','девятого','десятого','одиннадцатого','двенадцатого'][n-1];
  if(l==='uz')return m===0?`soat ${h}`:m===30?`soat ${h} yarim`:m<30?`soat ${h} dan ${m} daqiqa oʻtdi`:`soat ${n} ga ${60-m} daqiqa qoldi`;
  if(l==='ru')return m===0?`ровно ${h}`:m===30?`половина ${ordRu}`:m===15?`четверть ${ordRu}`:m===45?`без четверти ${n}`:m<30?`${m} мин. ${ordRu}`:`без ${60-m} мин. ${n}`;
  if(l==='ar')return m===0?`الساعة ${h}`:m===30?`الساعة ${h} والنصف`:m===15?`الساعة ${h} والربع`:m===45?`الساعة ${n} إلا ربعًا`:m<30?`الساعة ${h} و${m} دقيقة`:`الساعة ${n} إلا ${60-m} دقيقة`;
- return m===0?`${h} o’clock`:m===30?`half past ${h}`:m===15?`quarter past ${h}`:m===45?`quarter to ${n}`:m<30?`${m} minutes past ${h}`:`${60-m} minutes to ${n}`};
+ return m===0?`${h} o’clock`:m===30?`half past ${h}`:m===15?`quarter past ${h}`:m===45?`quarter to ${n}`:m<30?`${m} minute${m===1?'':'s'} past ${h}`:`${60-m} minute${m===59?'':'s'} to ${n}`};
 const ckDur=(d,l)=>{const h=Math.floor(d/60),m=d%60;const U={en:['hour','hours','minutes'],uz:['soat','soat','daqiqa'],ru:['ч','ч','мин'],ar:['ساعة','ساعات','دقيقة']}[l]||['hour','hours','minutes'];return [h?`${h} ${h===1?U[0]:U[1]}`:'',m?`${m} ${U[2]}`:''].filter(Boolean).join(' ')};
 ACT.clock={kind:'game',subj:'Math',title:'What Time Is It?',desc:'Read and set the clock — o’clock, half past, quarters, 5 minutes, any minute, then elapsed time and 24-hour time. Link it to today’s salah times.',run(ctx){
  const p=ctx.p,lang=curLang(),pre=isPreReader(p);let mode=SES.ui.ckMode||'read';
  const STEP=['oclock','half','quarter','five','minute','elapsed','h24'];
- const stepNow=()=>{const base=[0,2,3,4][ctx.L]||0,cap=ctx.L===0?4:6;return Math.min(cap,base+tier(ctx,7))};
+ const stepNow=()=>{const base=[0,2,3,4][ctx.L]||0,cap=ctx.L===0?((ctx.grade|0)<=0?2:3):6;// K: up to quarters; G1–2: up to 5 minutes
+ return Math.min(cap,base+tier(ctx,7))};
  const face=(h,m,o={})=>{const ha=((h%12)+m/60)*30,ma=m*6;let ticks='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?88:82;ticks+=`<line x1="${100+Math.sin(a)*r1}" y1="${100-Math.cos(a)*r1}" x2="${100+Math.sin(a)*92}" y2="${100-Math.cos(a)*92}" stroke="#313B33" stroke-width="${i%5?1:3}"/>`}
   let nums='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;nums+=`<text x="${100+Math.sin(a)*68}" y="${106-Math.cos(a)*68}" text-anchor="middle" font-size="17" font-weight="800" fill="#313B33" font-family="Nunito Sans,sans-serif">${i}</text>`;if(o.ring)nums+=`<text x="${100+Math.sin(a)*106}" y="${104-Math.cos(a)*106}" text-anchor="middle" font-size="10" font-weight="800" fill="#1F8A87" font-family="Nunito Sans,sans-serif">${(i*5)%60||'00'}</text>`}
   return `<svg viewBox="${o.ring?'-16 -16 232 232':'0 0 200 200'}" class="ckf" ${o.id?`id="${o.id}"`:''} style="width:min(260px,72vw);display:block;margin:0 auto;touch-action:none"><circle cx="100" cy="100" r="96" fill="#FFFBF2" stroke="#9C7B45" stroke-width="6"/>${ticks}${nums}<line id="ckh" x1="100" y1="100" x2="${100+Math.sin(ha*Math.PI/180)*45}" y2="${100-Math.cos(ha*Math.PI/180)*45}" stroke="${o.hh?'#B0413E':'#313B33'}" stroke-width="7" stroke-linecap="round"/><line id="ckm" x1="100" y1="100" x2="${100+Math.sin(ma*Math.PI/180)*72}" y2="${100-Math.cos(ma*Math.PI/180)*72}" stroke="#9C7B45" stroke-width="${o.set?6:4}" stroke-linecap="round"/>${o.set?`<circle id="ckk" cx="${100+Math.sin(ma*Math.PI/180)*72}" cy="${100-Math.cos(ma*Math.PI/180)*72}" r="10" fill="#9C7B45" opacity=".85"/>`:''}<circle cx="100" cy="100" r="6" fill="#313B33"/></svg>`};
@@ -325,7 +333,7 @@ ACT.clock={kind:'game',subj:'Math',title:'What Time Is It?',desc:'Read and set t
  function readQ(sc){let s=stepNow();if(s>0&&Math.random()<.3)s=rnd(0,s-1);// some review of earlier steps
   let h=rnd(1,12);let m=pick(minsFor(s===6?3:s));if(s===4&&m%5===0)m=rnd(1,59);
   const nxt=()=>readQ(sc),skill='clock:'+STEP[s];
-  if(s===5){const c=pick(CK_CTX),d=pick([15,20,25,30,35,40,45,50,55,60,75,90,105,120]),t2=h*60+m+d,h2=((Math.floor(t2/60)-1)%12)+1,m2=t2%60,fill=x=>L4(c).replace('{a}',ckFmt(h,m)).replace('{b}',ckFmt(h2,m2)).replace('{d}',ckDur(d,lang));
+  if(s===5){const c=pick(CK_CTX),d=pick(c.mx?[15,20,25,30,35,40,45,50,55,60].filter(x=>x<=c.mx):[15,20,25,30,35,40,45,50,55,60,75,90,105,120].filter(x=>x>=(c.mn||0))),t2=h*60+m+d,h2=((Math.floor(t2/60)-1)%12)+1,m2=t2%60,fill=x=>L4(c).replace('{a}',ckFmt(h,m)).replace('{b}',ckFmt(h2,m2)).replace('{d}',ckDur(d,lang));
    let ans,set;if(c.k==='d'){ans=ckDur(d,lang);set=[d+5,d-5,d+10,d-10,d+15,d+60].filter(x=>x>0).map(x=>ckDur(x,lang))}else{ans=ckFmt(h2,m2);set=[5,-5,10,-10,60,-60].map(x=>{const t=t2+x;return ckFmt(((Math.floor(t/60)-1)%12+12)%12+1,((t%60)+60)%60)})}
    const opts=shuffle([ans,...shuffle([...new Set(set)].filter(x=>x!==ans)).slice(0,3)]);
    return lAsk(sc,{prompt:esc(fill()),ps:[fill(),lang],top:face(h,m),opts:opts.map(o=>({h:esc(o),s:[o,lang]})),r:opts.indexOf(ans),retry:true,onDone:f=>ctx.win(L4(CK_T.win),f,nxt,skill)})}
@@ -416,7 +424,7 @@ ACT.hijri={kind:'game',subj:'History',title:'Islamic Months',desc:'The Hijri cal
   if(mode==='order')order(sub);else if(mode==='which')which(sub);else moon(sub)}
  const label=i=>`${hjName(i)}${lang!=='ar'?' · '+hjName(i,'ar'):''}`;
  function order(sc){const lvl=Math.max(ctx.L,tier(ctx,4)),n=[4,6,8,8][lvl];
-  orderGame(sc,()=>{const s=lvl?rnd(0,11):rnd(0,12-n);return [...Array(n)].map((_,i)=>{const k=(s+i)%12;const tag=lvl===0?(k===8?' (fasting)':k===11?' (Hajj)':k===0?' (new year)':''):'';return{t:label(k)+tag,y:i+1}})},esc(L4(HJ_T.put)),L4({en:'All in order. Masha’Allah!',uz:'Hammasi tartibda. Mashaalloh!',ru:'Всё по порядку. Машаллах!',ar:'كلها بالترتيب. ما شاء الله!'}),'Hijri calendar',true,'months')}
+  orderGame(sc,()=>{const s=rnd(0,12-n);/* no wrap past Dhul-Hijjah, so “first to last” has one answer */return [...Array(n)].map((_,i)=>{const k=(s+i)%12;const tag=lvl===0?(k===8?' ('+L4({en:'fasting',uz:'roʻza',ru:'пост',ar:'الصيام'})+')':k===11?' ('+L4({en:'Hajj',uz:'haj',ru:'хадж',ar:'الحج'})+')':k===0?' ('+L4({en:'new year',uz:'yangi yil',ru:'новый год',ar:'رأس السنة'})+')':''):'';return{t:label(k)+tag,y:i+1}})},esc(L4(HJ_T.put)),L4({en:'All in order. Masha’Allah!',uz:'Hammasi tartibda. Mashaalloh!',ru:'Всё по порядку. Машаллах!',ar:'كلها بالترتيب. ما شاء الله!'}),'Hijri calendar',true,'months')}
  function which(sc){const bank=HJ_Q.filter(q=>(q[2]||0)<=age);let used=[];
   lSeries(sc,{n:Math.min(6,bank.length),skill:'Hijri calendar',make(){let q;do{q=pick(bank)}while(used.includes(q)&&used.length<bank.length);used.push(q);
    const ans=q[1],pool=q[3]||[...Array(12).keys()].filter(i=>i!==ans);const opts=shuffle([ans,...shuffle(pool.filter(i=>i!==ans)).slice(0,3)]);
@@ -443,7 +451,7 @@ const MP_T={countries:{en:'Countries',uz:'Davlatlar',ru:'Страны',ar:'ال�
  two:{en:'That country is in two continents. Try another one!',uz:'Bu davlat ikki qitʼada joylashgan. Boshqasini tanlang!',ru:'Эта страна в двух частях света. Выбери другую!',ar:'هذه الدولة في قارتين. اختر غيرها!'},
  inX:{en:'{a} is in {b}!',uz:'{a} — {b} da!',ru:'{a} — в стране {b}!',ar:'{a} في {b}!'},yes:{en:'That’s {x}!',uz:'Bu — {x}!',ru:'Это {x}!',ar:'هذه {x}!'},
  qq:{en:'From {x}, which way is the Qibla (Makkah)?',uz:'{x} dan Qibla (Makka) qaysi tomonda?',ru:'Из города {x} в какой стороне кибла (Мекка)?',ar:'من {x}، في أيّ اتجاه القبلة (مكة)؟'},
- qn:{en:'Approximate direction from a flat map. For prayer, use a compass or Qibla app at home.',uz:'Tekis xaritadan taxminiy yoʻnalish. Namoz uchun uyda kompas yoki Qibla ilovasidan foydalaning.',ru:'Приблизительное направление по плоской карте. Для намаза используй компас или приложение «Кибла».',ar:'اتجاه تقريبي من خريطة مسطحة. للصلاة استخدم البوصلة أو تطبيق القبلة في البيت.'}};
+ qn:{en:'Approximate direction along the shortest path on the globe. For prayer, use a compass or Qibla app at home.',uz:'Globusdagi eng qisqa yoʻl boʻyicha taxminiy yoʻnalish. Namoz uchun uyda kompas yoki Qibla ilovasidan foydalaning.',ru:'Приблизительное направление по кратчайшему пути на глобусе. Для намаза используй компас или приложение «Кибла».',ar:'اتجاه تقريبي على أقصر طريق فوق الكرة الأرضية. للصلاة استخدم البوصلة أو تطبيق القبلة في البيت.'}};
 const MP_DIR=[{en:'North',uz:'Shimol',ru:'Север',ar:'الشمال'},{en:'North-east',uz:'Shimoli-sharq',ru:'Северо-восток',ar:'الشمال الشرقي'},{en:'East',uz:'Sharq',ru:'Восток',ar:'الشرق'},{en:'South-east',uz:'Janubi-sharq',ru:'Юго-восток',ar:'الجنوب الشرقي'},{en:'South',uz:'Janub',ru:'Юг',ar:'الجنوب'},{en:'South-west',uz:'Janubi-gʻarb',ru:'Юго-запад',ar:'الجنوب الغربي'},{en:'West',uz:'Gʻarb',ru:'Запад',ar:'الغرب'},{en:'North-west',uz:'Shimoli-gʻarb',ru:'Северо-запад',ar:'الشمال الغربي'}];
 const MP_REG={af:'Africa',as:'Asia',eu:'Europe'};
 const mpLL=(x,y)=>[(417.6-y)/6.253,(x-124.9)/6.253];
@@ -478,7 +486,7 @@ ACT.worldmap={kind:'game',subj:'Geography',title:'Map Explorer',desc:'Find count
   sc.el.innerHTML=`<p class="prompt" style="margin-bottom:6px" ${lang==='ar'?'dir="rtl"':''}>${esc(q.say)}</p><div style="margin-bottom:8px">${sayBtn(q.say,lang,L4(LR_T.read))}</div>
   ${tint?`<div class="mleg">${['af','as','eu'].map(r=>`<span class="r-${r}" style="background:${{af:'#E8C48A',as:'#C9D9A7',eu:'#C7C3E0'}[r]}">${esc(geoName(MP_REG[r]))}</span>`).join('')}</div>`:''}
   <div class="mapw"><div class="mz"><button class="btn sm" id="zi" aria-label="Zoom in">＋</button><button class="btn sm" id="zo" aria-label="Zoom out">－</button><button class="btn sm" id="zr" aria-label="Reset map">⟲</button></div>${svgMap(extra,(n,i)=>tint?(reg[n]||reg['#'+i]?'r-'+(reg[n]||reg['#'+i]):''):'')}</div><div class="fb mapfb" id="fb"></div>`;
-  if(pre)setTimeout(()=>{if(sc.el.isConnected)say(q.say,lang)},300);
+  setTimeout(()=>{if(sc.el.isConnected)say(q.say,lang)},300);/*owner fix: the question is spoken for every age*/
   const sv=$('#mp',sc.el);let vb=[0,0,1000,560],dragged=false;// the whole map again each round
   const setVB=()=>{vb[2]=Math.max(160,Math.min(1000,vb[2]));vb[3]=vb[2]*.56;vb[0]=Math.max(-50,Math.min(1050-vb[2],vb[0]));vb[1]=Math.max(-30,Math.min(590-vb[3],vb[1]));sv.setAttribute('viewBox',vb.join(' '))};
   const zoom=(f,cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2)=>{const nw=vb[2]*f;vb[0]=cx-(cx-vb[0])*f;vb[1]=cy-(cy-vb[1])*f;vb[2]=nw;setVB()};
@@ -500,12 +508,12 @@ ACT.worldmap={kind:'game',subj:'Geography',title:'Map Explorer',desc:'Find count
    tap(h)};
   function tap(h){const fb=$('#fb',sc.el);
    const good=q.ok?q.ok(h):q.w?h.w===q.w:h.c===q.country;
-   if(h.c)say(geoName(h.c),lang);else if(h.w)say(h.w,'en');
+   if(good)say(q.win,lang);/*right: "That’s Egypt!" (wrong taps speak the feedback below, which names the place)*/
    if(good){(q.ok?[h.el]:tgtEls()).forEach(t=>t&&t.classList.add('ok'));if(q.pin)$('#pin',sv).innerHTML=pinAt(...q.pin);sfx('good');setTimeout(()=>ctx.win(q.win,tries===0,()=>round(sc),'geography:'+mode),q.pin?500:200);return}
    tries++;sfx('bad');if(h.el&&h.c){h.el.classList.add('bad');setTimeout(()=>h.el.classList.remove('bad'),700)}
    const why=mode==='cont'&&TWO.includes(h.c)?L4(MP_T.two):h.c?fill(MP_T.thats,{x:geoName(h.c)}):h.w?fill(MP_T.thats,{x:h.w}):h.el?L4(MP_T.notToday):L4(MP_T.sea);
    const hint=tries>=2?(q.pin?L4(MP_T.pinH):q.reg?'':L4(MP_T.glow)):L4(MP_T.again);
-   fb.className='fb bad';fb.textContent=why+(why===L4(MP_T.notToday)||why===L4(MP_T.sea)||why===L4(MP_T.two)?'':' '+hint);if(pre)say(fb.textContent,lang);
+   fb.className='fb bad';fb.textContent=why+(why===L4(MP_T.notToday)||why===L4(MP_T.sea)||why===L4(MP_T.two)?'':' '+hint);say(fb.textContent,lang);
    if(tries>=2){if(q.pin)$('#pin',sv).innerHTML=pinAt(...q.pin);else if(q.reg)$$('path,circle.geo-c',sv).filter(t=>reg[t.dataset.c]===q.reg||reg['#'+t.dataset.i]===q.reg).forEach(t=>t.classList.add('hint'));else tgtEls().forEach(t=>t.classList.add('hint'))}}}
  // Qibla direction from a city (approximate, labelled)
  function qibla(sc){const all=[...Object.entries(GEOCITY).map(([n,[x,y]])=>[n,x,y]),...GEOCAP.map(c=>[c[0],c[1],c[2]])].filter(c=>c[0]!=='Makkah');const seen=new Set(),cities=all.filter(c=>!seen.has(c[0])&&seen.add(c[0]));
@@ -514,7 +522,7 @@ ACT.worldmap={kind:'game',subj:'Geography',title:'Map Explorer',desc:'Find count
   const opts=shuffle([k,(k+1)%8,(k+7)%8,(k+4)%8]);const mk=[374,284];
   const mini=done=>`<svg viewBox="0 0 1000 560" style="width:100%;border-radius:14px;background:#BFDDE6">${GEO.map(([n,d])=>`<path d="${d}" fill="#E9CE9B" stroke="#fff" stroke-width=".8" vector-effect="non-scaling-stroke"/>`).join('')}${done?`<line x1="${c[1]}" y1="${c[2]}" x2="${mk[0]}" y2="${mk[1]}" stroke="#1F8A87" stroke-width="3" stroke-dasharray="8 6"/>`:''}${pinAt(c[1],c[2])}${pinAt(mk[0],mk[1],'#313B33')}<text x="${mk[0]+10}" y="${mk[1]+16}" font-size="18" font-weight="800" fill="#313B33">Makkah</text><text x="${c[1]+10}" y="${c[2]-10}" font-size="18" font-weight="800" fill="#B0413E">${esc(c[0])}</text></svg>`;
   const qs=fill(MP_T.qq,{x:c[0]});
-  lAsk(sc,{prompt:esc(qs),ps:[qs,lang],top:`<div id="qmap" style="margin-bottom:10px">${mini(false)}</div><p class="small muted">${esc(L4(MP_T.qn))}</p>`,opts:opts.map(i=>({h:esc(L4(MP_DIR[i])),s:[L4(MP_DIR[i]),lang]})),r:opts.indexOf(k),retry:true,
+  lAsk(sc,{prompt:esc(qs),ps:[qs,lang],top:`<div id="qmap" style="margin-bottom:10px">${mini(false)}</div><p class="small muted">${esc(L4(MP_T.qn))}</p>`,opts:opts.map(i=>({h:esc(L4(MP_DIR[i])),s:[L4(MP_DIR[i]),lang]})),r:opts.indexOf(k),retry:true,auto:true,
    onDone:f=>{const m=$('#qmap',sc.el);if(m)m.innerHTML=mini(true);setTimeout(()=>ctx.win(`${L4(MP_DIR[k])} (≈${Math.round(brg)}°)`,f,()=>qibla(sc),'geography:qibla'),900)}})}
  show();
 }};

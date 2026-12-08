@@ -16,8 +16,9 @@ function mwE(o){try{if(!o)return null;if(Array.isArray(o))o=typeof o[1]==='objec
 const mwSacred=w=>w.sacred||MW_SAC.has(mwKey(w.p))||/islam|deen/i.test(w.th)||['en','uz','ru','ar'].some(k=>MW_SACW.test(String(w[k]).trim()));
 let MW_CACHE=null,MW_N=-1;
 function mwBank(){let src=[];try{if(typeof WORDS!=='undefined'&&Array.isArray(WORDS))src=src.concat(WORDS)}catch(e){}try{if(typeof VOCAB!=='undefined'&&Array.isArray(VOCAB))src=src.concat(VOCAB)}catch(e){}
- if(MW_CACHE&&MW_N===src.length)return MW_CACHE;const seen=new Set(),out=[];
- src.concat(MW_EXTRA).forEach(o=>{const w=mwE(o);if(!w)return;const k=w.en.toLowerCase().trim();if(seen.has(k))return;seen.add(k);out.push(w)});
+ if(MW_CACHE&&MW_N===src.length)return MW_CACHE;const seen=new Set(),seenP=new Set(),out=[];
+ // one entry per sticker (mama/mother, grandpa/grandfather would otherwise make two identical cards)
+ src.concat(MW_EXTRA).forEach(o=>{const w=mwE(o);if(!w)return;const k=w.en.toLowerCase().trim(),pk=mwKey(w.p);if(seen.has(k)||(mwArt(w.p)&&seenP.has(pk)))return;seen.add(k);if(mwArt(w.p))seenP.add(pk);out.push(w)});
  MW_N=src.length;return MW_CACHE=out}
 // Islamic words: IWORDS (tiny.js) when available, else the bank's islamic theme. Allah's name never appears.
 function mwIslamic(){let a=[];try{if(typeof VOCAB_SACRED!=='undefined'&&Array.isArray(VOCAB_SACRED))a=a.concat(VOCAB_SACRED.map(mwE).filter(Boolean))}catch(e){}try{if(typeof vocabPick==='function')a=a.concat(vocabPick({th:'deen',pic:true}).map(mwE).filter(Boolean))}catch(e){}try{if(typeof IWORDS!=='undefined'&&Array.isArray(IWORDS))a=a.concat(IWORDS.map(mwE).filter(Boolean))}catch(e){}

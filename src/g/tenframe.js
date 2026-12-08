@@ -24,7 +24,7 @@ G('tenframe',{title:'Ten-Frame Dates',subj:'Math',ages:[2,7],desc:'Put dates in 
  const T={
   show:{en:'Put {n} in the frame.',uz:'Ramkaga {n} ta qoʻying.',ru:'Положи в рамку {n}.',ar:'ضع {n} في الإطار.'},
   showHow:{en:'Tap a square to put one in. Tap again to take it out.',uz:'Bittasini qoʻyish uchun katakni bosing. Olish uchun yana bosing.',ru:'Нажми на клетку, чтобы положить. Нажми ещё раз, чтобы убрать.',ar:'اضغط مربعًا لتضع واحدة. اضغط مرة أخرى لتزيلها.'},
-  count:{en:'How many?',uz:'Nechta?',ru:'Сколько?',ar:'كم عددها؟'},
+  count:{en:'How many? Tap each one to count it.',uz:'Nechta? Har birini bosib sanang.',ru:'Сколько? Нажимай на каждый и считай.',ar:'كم عددها؟ اضغط كل واحدة لتعدّها.'},
   flash:{en:'Look fast! How many did you see?',uz:'Tez qarang! Nechta koʻrdingiz?',ru:'Смотри быстро! Сколько ты увидел?',ar:'انظر بسرعة! كم رأيت؟'},
   more:{en:'How many more to make 10?',uz:'10 boʻlishi uchun yana nechta kerak?',ru:'Сколько ещё нужно до 10?',ar:'كم نحتاج بعد لنكمل 10؟'},
   moreHow:{en:'Tip: tap the empty squares to fill them and count.',uz:'Maslahat: boʻsh kataklarni bosib toʻldiring va sanang.',ru:'Подсказка: нажимай на пустые клетки и считай.',ar:'تلميح: اضغط المربعات الفارغة لتملأها وعُدّ.'},
@@ -52,13 +52,14 @@ G('tenframe',{title:'Ten-Frame Dates',subj:'Math',ages:[2,7],desc:'Put dates in 
  const stopT=()=>{timers.forEach(clearTimeout);timers=[]};
  const ac=new AbortController();addEventListener('llc-pause',()=>{if(!alive()){ac.abort();return}stopT();if(it&&it.flashing){it.flashing=false;draw()}},{signal:ac.signal});
  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
- const stage=()=>Math.min(5,tier(ctx,6)+(age>=6?1:0));
+ // owner fix: little ones stay with small numbers (2–3: 1–5 only; 4: up to stage 2; 5: up to stage 3)
+ const stage=()=>Math.min(age<=3?0:age===4?2:age===5?3:5,tier(ctx,6)+(age>=6?1:0));
  // item factory per stage
  const KINDS=[['show','count'],['show','count'],['flash','more','scatter'],['flash','more','bond'],['bond','teen','more'],['teenflash','teenshow','add']];
  function mk(kind,st,used){let n,o={kind};const fresh=f=>{for(let k=0;k<20;k++){const v=f();if(!used.has(v)){used.add(v);return v}}return f()};
   switch(kind){
-   case'show':n=fresh(()=>st===0?R(1,5):R(2,10));return{...o,n,frames:1};
-   case'count':n=fresh(()=>st===0?R(1,5):R(3,10));return{...o,n,frames:1,order:true};
+   case'show':n=fresh(()=>st===0?R(1,age<=2?3:5):R(2,10));return{...o,n,frames:1};
+   case'count':n=fresh(()=>st===0?R(1,age<=2?3:5):R(3,10));return{...o,n,frames:1,order:true};
    case'scatter':n=fresh(()=>R(3,9));return{...o,kind:'count',n,frames:1,order:false};
    case'flash':n=fresh(()=>R(st>=3?3:2,st>=3?10:8));return{...o,n,frames:1,order:st<3,ms:st>=3?1000:1500};
    case'more':n=fresh(()=>R(st>=4?1:3,9));return{...o,n,ans:10-n,frames:1,order:true};
@@ -72,7 +73,7 @@ G('tenframe',{title:'Ten-Frame Dates',subj:'Math',ages:[2,7],desc:'Put dates in 
   const ks=KINDS[st];const prev=st>0?KINDS[st-1]:ks;
   items=[mk(ks[R(0,ks.length-1)],st,used),mk(ks[R(0,ks.length-1)],st,used),mk(prev[R(0,prev.length-1)],Math.max(0,st-1),used)];
   items.sort(()=>Math.random()-.5);ix=0;miss=0;start()}
- function start(){it=items[ix];it.sel=null;it.bad=new Set();it.tries=0;it.lab=false;
+ function start(){it=items[ix];it.sel=null;it.bad=new Set();it.tries=0;it.lab=false;it.cnt=new Map();
   const cells=it.frames*10;it.c=new Array(cells).fill(0);
   if(it.kind==='count'||it.kind==='flash'||it.kind==='more'){if(it.order||it.frames===2)for(let i=0;i<it.n;i++)it.c[i]=1;else{const pos=[...Array(10).keys()].sort(()=>Math.random()-.5).slice(0,it.n);pos.forEach(i=>it.c[i]=1)}}
   if(it.kind==='bond'){for(let i=0;i<10;i++)it.c[i]=i<it.n?1:i<it.w?3:-1}
@@ -85,10 +86,11 @@ G('tenframe',{title:'Ten-Frame Dates',subj:'Math',ages:[2,7],desc:'Put dates in 
   const cand=[a-1,a+1,a-2,a+2,a+10>hi?a-10:a+10].filter(x=>x>=lo&&x<=hi&&x!==a).sort(()=>Math.random()-.5);
   for(const x of cand){if(s.size>=3)break;s.add(x)}while(s.size<3)s.add(R(lo,hi));
   return it.ch=[...s].sort((x,y)=>x-y)}
- function cellHTML(v,i){const lab=it.lab&&v===1?`<b class="n">${it.c.slice(0,i+1).filter(x=>x===1).length}</b>`:'';
+ // one-to-one: a date the child has tapped is lit and keeps its own number; the number said = how many are lit
+ function cellHTML(v,i){const cn=v===1&&it.cnt.get(i),lab=cn?`<b class="n">${cn}</b>`:it.lab&&v===1?`<b class="n">${it.c.slice(0,i+1).filter(x=>x===1).length}</b>`:'';
   if(v===-1)return`<button class="off" disabled aria-hidden="true"></button>`;
   if(v===3)return`<button class="cv" data-i="${i}" aria-label="?"></button>`;
-  return`<button data-i="${i}" class="${v===2?'gh':''}" aria-label="${v?'1':'0'}">${v?pic(obj):''}${lab}</button>`}
+  return`<button data-i="${i}" class="${v===2?'gh':''}${cn?' hi':''}" aria-label="${v?'1':'0'}">${v?pic(obj):''}${lab}</button>`}
  function draw(){if(!alive())return;const el=ctx.el;const k=it.kind,ask=k!=='show';
   const fr=[...Array(it.frames).keys()].map(f=>`<div class="fr">${it.c.slice(f*10,f*10+10).map((v,j)=>cellHTML(v,f*10+j)).join('')}${it.flashing===false&&k==='flash'&&!it.revealed?`<div class="cloth">?</div>`:''}</div>`).join('');
   const bond=k==='bond'?`<svg class="bond" viewBox="0 0 190 120" aria-hidden="true"><line x1="95" y1="34" x2="45" y2="86" stroke="#9C7B45" stroke-width="3"/><line x1="95" y1="34" x2="145" y2="86" stroke="#9C7B45" stroke-width="3"/><circle cx="95" cy="30" r="26" fill="#F2E6CC" stroke="#9C7B45" stroke-width="3"/><circle cx="45" cy="90" r="24" fill="#FFF8EA" stroke="#9C7B45" stroke-width="3"/><circle cx="145" cy="90" r="24" fill="#FFF8EA" stroke="#6E7F4F" stroke-width="3" stroke-dasharray="5 4"/><text x="95" y="39" text-anchor="middle">${it.w}</text><text x="45" y="99" text-anchor="middle">${it.n}</text><text x="145" y="99" text-anchor="middle">${it.solved?it.ans:'?'}</text></svg>`:'';
@@ -112,13 +114,13 @@ G('tenframe',{title:'Ten-Frame Dates',subj:'Math',ages:[2,7],desc:'Put dates in 
   if(k==='show'){it.c[i]=it.c[i]?0:1;sfx(it.c[i]?'pop':'tap');const c=it.c.filter(x=>x===1).length;if(it.c[i])say(String(c),lang);draw();return}
   if(k==='more'&&!it.c[i]){it.c[i]=2;sfx('pop');say(String(it.c.filter(x=>x===2).length),lang);draw();return}
   if(k==='more'&&it.c[i]===2){it.c[i]=0;sfx('tap');draw();return}
-  if(it.c[i]===1){sfx('tap');say(String(it.c.slice(0,i+1).filter(x=>x===1).length),lang)}}
+  if(it.c[i]===1&&!it.flashing){if(!it.cnt.has(i)){it.cnt.set(i,it.cnt.size+1);sfx('pop');draw()}else sfx('tap');say(String(it.cnt.get(i)),lang)}}
  function checkShow(){const c=it.c.filter(x=>x===1).length;
   if(c===it.n)return good();miss++;sfx('tap');const m=t(c>it.n?'tooMany':'tooFew',{c,n:it.n});fb(m,1);autoSay(m)}
  function checkAns(){if(it.sel==null){fb(t('pick'),1);autoSay(t('pick'));return}
   if(it.sel===it.ans)return good();
   miss++;it.bad.add(it.sel);it.sel=null;if(!pre&&!ctx.gentle)sfx('bad');else sfx('tap');
-  if(it.kind==='count'||it.kind==='flash'){it.flashing=false;it.revealed=true;it.lab=true}
+  if(it.kind==='count'||it.kind==='flash'){it.flashing=false;it.revealed=true;it.lab=true;it.cnt=new Map()}
   if(it.kind==='more')for(let i=0;i<10;i++)if(!it.c[i])it.c[i]=2;
   if(it.kind==='bond')for(let i=0;i<10;i++)if(it.c[i]===3)it.c[i]=2;
   if(it.kind==='add'&&!it.moved){const m=10-it.a;for(let i=it.a;i<10;i++)it.c[i]=1;for(let i=0;i<10;i++)it.c[10+i]=i<it.b-m?1:0;it.moved=true}

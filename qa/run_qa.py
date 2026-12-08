@@ -74,9 +74,13 @@ INIT = r"""
 window.__qa={lt:[],speak:0,play:0};
 try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__qa.lt.push([Math.round(e.startTime),Math.round(e.duration)])}).observe({type:'longtask',buffered:true})}catch(e){}
 try{const s=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=u=>{window.__qa.speak++;try{s(u)}catch(e){}}}catch(e){}
+window.__said=new Map();window.__rec=(l,t,hit)=>{const k=l+'\u0001'+t;const o=window.__said.get(k);if(o)o.n++;else window.__said.set(k,{l,t,hit,n:1})};
 try{const pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__qa.play++;return pl.apply(this,arguments)}}catch(e){}
 """
 HOOK = ';window.__QAe=function(s){return eval(s)};'
+SAY_SIG = "async function say(text,lang='en',btn=null){"
+# voice coverage: record every say() line and whether a recorded clip exists for it (else device TTS)
+SAY_REC = "try{const __t=String(text).trim();if(__t&&window.__rec)window.__rec(lang||'en',__t,typeof AUD!=='undefined'&&AUD.has(clipId(lang||'en',text)))}catch(e){}"
 BASM = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'
 
 
@@ -84,7 +88,8 @@ def instrumented_html():
     h = (ROOT / 'index.html').read_text(encoding='utf-8')
     sw = h.find("<script>\n(function(){if(!('serviceWorker'")
     i = h.rfind('}</script>', 0, sw if sw > 0 else len(h))
-    return h[:i] + HOOK + h[i:]
+    h = h[:i] + HOOK + h[i:]
+    return h.replace(SAY_SIG, SAY_SIG + SAY_REC, 1)
 
 
 def mock_surah(n):
@@ -916,8 +921,33 @@ def t_activities(browser, base, family, quick=False):
     if HANDS:
         NOTES.append('Hand emoji shown in activities (manual review, not people/faces): ' + '; '.join(f'{k} in {sorted(v)}' for k, v in HANDS.items()))
     check('Kids', 'No JS errors in activity sweep', not a.errs, a.errs[:3])
+    voice_coverage(a, 'activity sweep')
     a.close()
     return meta
+
+
+def voice_coverage(a, where):
+    """Share of spoken lines (unique lang+text passed to say()) that have no recorded clip and fall back to device TTS."""
+    try:
+        said = a.page.evaluate('[...window.__said.values()]')
+    except Exception as ex:
+        NOTES.append(f'Voice coverage ({where}): not measured ({ex})')
+        return
+    if not said:
+        NOTES.append(f'Voice coverage ({where}): no spoken lines')
+        return
+    names = re.compile(r'Amina|Bilal|Hamza|Parent|Age \d+')       # user-typed names are never pre-recorded
+    lines = [x for x in said if not names.search(x['t'])]
+    miss = [x for x in lines if not x['hit']]
+    pct = 100 * len(miss) / max(1, len(lines))
+    NOTES.append(f'Voice coverage ({where}): {len(lines)} unique spoken lines, {len(miss)} on device voice ({pct:.1f}%)')
+    ok = check('Voice', f'Recorded voice covers spoken lines ({where}): {pct:.1f}% device-TTS fallback', pct <= 5,
+               '; '.join(f"{x['l']}:{x['t'][:40]}" for x in miss[:8]))
+    if not ok:
+        finding('Medium', 'Voice', f'{pct:.0f}% of spoken lines use the device voice instead of recorded clips ({where})',
+                'Open activities as a pre-reader (age ≤5) and listen to prompts/praise', '≤5% of say() lines fall back to device TTS',
+                '; '.join(f"{x['l']}: {x['t'][:50]}" for x in miss[:12]), '',
+                'record them: /home/claude/voice capture.py → static.py → merge.py --apply → gen.py; regenerate aud.js')
 
 
 # ================================================================ 5b. stars, levels, limits, back

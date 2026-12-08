@@ -248,7 +248,7 @@ G('patterns',{title:'Pattern Builder',subj:'Logic',desc:'Spot the rule and conti
    cards=items.map((ix,j)=>j===gap?`<div class="ps e" style="width:84px;height:84px">?</div>`:`<div class="ps" style="width:84px;height:84px;background:none">${sky(ix,78)}<span class="lb">${esc(t('pr_'+SAL[ix]))}</span></div>`);
    const an=items[gap],wr=rs([0,1,2,3,4].filter(x=>x!==an)).slice(0,tiny?1:2);const all=[an,...wr];
    screen(q,`<div class="pseq big" style="margin-bottom:24px">${cards.join('')}</div>`);
-   return choose(all.map(ix=>`<div style="display:grid;justify-items:center;gap:2px">${sky(ix,72)}<span style="font-size:13px">${esc(t('t_'+SAL[ix]))}</span></div>`),0,{big:true,names:all.map(ix=>t('t_'+SAL[ix])),onWin:()=>win(t('w_day')+' '+t('sal_note'),'sequencing'),h1:t('h_day')})}
+   return choose(all.map(ix=>`<div style="display:grid;justify-items:center;gap:2px">${sky(ix,72)}<span style="font-size:13px;font-weight:800">${esc(t('pr_'+SAL[ix]))}</span><span style="font-size:12px">${esc(t('t_'+SAL[ix]))}</span></div>`),0,{big:true,names:all.map(ix=>t('pr_'+SAL[ix])+', '+t('t_'+SAL[ix])),onWin:()=>win(t('w_day')+' '+t('sal_note'),'sequencing'),h1:t('h_day')})}
   if(kind==='grow'){const s=0,n=4;gap=mid?ri(1,3):tiny?ri(1,3):3;q=t('q_dgrow');
    cards=[0,1,2,3].map(j=>j===gap?`<div class="ps e" style="width:84px;height:84px">?</div>`:`<div class="ps" style="width:84px;height:84px;background:none">${grow(j,78)}</div>`);
    screen(q,`<div class="pseq big">${cards.join('')}</div>`);const wr=rs([0,1,2,3].filter(x=>x!==gap)).slice(0,tiny?1:2),all=[gap,...wr];

@@ -16,7 +16,7 @@ const SS_W={en:[['cat','🐱','cat'],['dog','🐶','dog'],['sun','☀','sun'],['
 // Rhyme families (words in one family rhyme). UZ list is short and needs a native-speaker check.
 const SS_R={en:[[['cat','🐱'],['hat','🎩']],[['fox','🦊'],['box','📦']],[['bee','🐝'],['tree','🌳'],['key','🔑']],[['star','⭐'],['car','🚗'],['jar','🫙']],[['nose','👃'],['rose','🌹']],[['frog','🐸'],['log','🪵'],['dog','🐶']],[['hen','🐔'],['pen','🖊'],['ten','🔟']],[['van','🚐'],['pan','🍳'],['fan','🪭']],[['duck','🦆'],['truck','🚚']],[['boat','⛵'],['coat','🧥']],[['fish','🐟'],['dish','🍽']],[['bear','🐻'],['pear','🍐'],['chair','🪑']],[['book','📖'],['hook','🪝']],[['sock','🧦'],['clock','🕐'],['lock','🔒'],['rock','🪨']],[['train','🚆'],['rain','🌧']],[['flag','🚩'],['bag','👜']],[['bread','🍞'],['bed','🛏']],[['cake','🎂'],['lake','🏞']],[['ball','⚽'],['wall','🧱']],[['egg','🥚'],['leg','🦵']],[['honey','🍯'],['money','💰']],[['door','🚪'],['four','4️⃣']],[['tie','👔'],['pie','🥧']],[['kite','🪁'],['light','💡']]],
  ru:[[['кошка','🐱'],['ложка','🥄']],[['мишка','🐻'],['книжка','📖']],[['ёлка','🌲'],['пчёлка','🐝']],[['сок','🧃'],['носок','🧦'],['замок','🔒'],['цветок','🌸']],[['слон','🐘'],['телефон','📱']],[['звезда','⭐'],['вода','💧']],[['флаг','🚩'],['рюкзак','🎒']],[['ручка','🖊'],['тучка','☁']],[['гайка','🔩'],['майка','🎽']],[['пирог','🥧'],['сапог','👢']],[['банан','🍌'],['диван','🛋']],[['часы','⌚'],['весы','⚖']],[['конь','🐴'],['огонь','🔥']],[['жираф','🦒'],['шкаф','🗄']]],
- uz:[[['gul','🌸'],['pul','💰']],[['tuz','🧂'],['muz','🧊']],[['sher','🦁'],['yer','🌍']],[['tosh','🪨'],['osh','🍛']],[['qoʻl','✋'],['yoʻl','🛣']]]};
+ uz:[[['gul','🌸'],['pul','💰']],[['tuz','🧂'],['muz','🧊']],[['sher','🦁'],['yer','🌍']],[['tosh','🪨'],['osh','🍛']],[['qoʻl','✋'],['yoʻl','🛣']],[['oy','🌙'],['choy','🍵']],[['tuya','🐫'],['uya','🪺']],[['tish','🦷'],['qish','❄']]]};
 const ss_TX={
  steps:{en:'Syllable Steps',uz:'Boʻgʻin qadamlari',ru:'Шаги по слогам',ar:'خطوات المقاطع'},rhyme:{en:'Rhyme Time',uz:'Qofiya',ru:'Рифмы',ar:'القافية'},
  hop:{en:'Hop one stone for each part of the word.',uz:'Soʻzning har bir boʻgʻini uchun bitta toshga sakrang.',ru:'Прыгай на один камень за каждый слог.',ar:'اقفز حجرًا واحدًا لكل مقطع من الكلمة.'},
@@ -76,10 +76,11 @@ G('syllablesteps',{title:'Syllable Steps & Rhyme',subj:'Language',ages:[3,6],lan
   wi=0;allFirst=true;stepWord()}
  let W,pos,tries,stones,solved;
  function stepWord(){W=words[wi];pos=0;tries=0;solved=false;const t=tier(ctx,3);stones=t===0?3:t===1?4:5;drawSteps();
-  later(()=>say(T(ss_TX.hop),curLang()),150);later(()=>say(t===0?sylSay(W):W[0],lg),pre?2600:900)}
+  // owner fix: readers hear the word at once (inside the tap, so iPad allows it); pre-readers hear the how-to first
+  if(pre){say(T(ss_TX.hop),curLang());later(()=>say(t===0?sylSay(W):W[0],lg),2600)}else say(t===0?sylSay(W):W[0],lg)}
  function drawSteps(lit=-1){if(!alive||!ctx.el.isConnected)return;const syl=W[2].split('-');const cam=pic('🐫','cam');
   ctx.el.innerHTML=`<div class="ssw">${tabs()}
-  <p class="prompt" style="text-align:center;margin:4px 0"${langAttr()}>${esc(T(ss_TX.hop))}</p>
+  <p class="prompt" style="text-align:center;margin:4px 0"${langAttr()}>${esc(T(ss_TX.hop))} ${sayBtn(T(ss_TX.hop),curLang(),'')}</p>
   <div class="ssdots">${words.map((_,i)=>`<i class="${i<wi?'f':''}"></i>`).join('')}</div>
   <div class="sshead"><span class="big">${pic(W[1])}</span>${showWord?`<span class="wd" lang="${lg}">${esc(W[0])}</span>`:''}${sayBtn(tier(ctx,3)===0?sylSay(W):W[0],lg,T(ss_TX.listen))}</div>
   <div class="ssriver"><div class="ssbank">${pos===0&&!solved?cam:''}</div>
@@ -88,9 +89,9 @@ G('syllablesteps',{title:'Syllable Steps & Rhyme',subj:'Language',ages:[3,6],lan
   <div class="ssbtns">${solved?'':`<button class="btn" id="ssbk" ${pos?'':'disabled'}>↩ ${esc(T(ss_TX.back))}</button><button class="btn pri hopb" id="sshp" ${pos<stones?'':'disabled'}>${esc(T(ss_TX.hopB))}</button><button class="btn" id="ssdn" ${pos?'':'disabled'}>✓ ${esc(T(ss_TX.done))}</button>`}</div>
   <div class="fb" id="ssfb" style="text-align:center"></div></div>`;
   bindTabs();if(solved)return;
-  const hop=()=>{if(pos>=stones||ctx.busy)return;pos++;sfx('pop');if(tier(ctx,3)===0&&pos<=syl.length)say(syl[pos-1],lg);drawSteps()};
+  const hop=()=>{if(pos>=stones||ctx.busy)return;pos++;sfx('pop');if(tier(ctx,3)===0&&pos<=syl.length)say(syl[pos-1],lg);else say(String(pos),curLang());drawSteps()};
   $('#sshp',ctx.el).onclick=hop;$$('.ssst',ctx.el).forEach(b=>b.onclick=()=>{if(+b.dataset.st===pos)hop()});
-  $('#ssbk',ctx.el).onclick=()=>{if(pos>0){pos--;sfx('tap');drawSteps()}};
+  $('#ssbk',ctx.el).onclick=()=>{if(pos>0){pos--;sfx('tap');say(String(pos),curLang());drawSteps()}};
   $('#ssdn',ctx.el).onclick=check}
  function check(){if(ctx.busy)return;const syl=W[2].split('-');
   if(pos===syl.length){solved=true;sfx('good');if(tries)allFirst=false;drawSteps();const fb=$('#ssfb',ctx.el);const msg=`${T(ss_TX.good)} ${syl.length} ${ss_parts(syl.length,ss_TX.parts)}.`;fb.className='fb ok';fb.textContent=msg;
@@ -110,11 +111,11 @@ G('syllablesteps',{title:'Syllable Steps & Rhyme',subj:'Language',ages:[3,6],lan
    return {a,b,opts:shuffle(opts)}});
   ri=0;allFirst=true;rhymeQ()}
  let sel=-1,rtries=0;
- function rhymeQ(){sel=-1;rtries=0;drawRhyme();const q=rq[ri];if(lg===curLang())later(()=>say(T(ss_TX.rq)+' '+q.a[0]+'?',lg),150);else{later(()=>say(T(ss_TX.rq),curLang()),150);later(()=>say(q.a[0],lg),2300)}}
+ function rhymeQ(){sel=-1;rtries=0;drawRhyme();const q=rq[ri];if(lg===curLang())say(T(ss_TX.rq)+' '+q.a[0]+'?',lg);else{say(T(ss_TX.rq),curLang());later(()=>say(q.a[0],lg),2300)}}
  function drawRhyme(){if(!alive||!ctx.el.isConnected)return;const q=rq[ri];
   ctx.el.innerHTML=`<div class="ssw">${tabs()}
   <div class="ssdots">${rq.map((_,i)=>`<i class="${i<ri?'f':''}"></i>`).join('')}</div>
-  <p class="prompt" style="text-align:center;margin:4px 0"><span${langAttr()}>${esc(T(ss_TX.rq))}</span> <b lang="${lg}">${esc(q.a[0])}</b>?</p>
+  <p class="prompt" style="text-align:center;margin:4px 0"><span${langAttr()}>${esc(T(ss_TX.rq))}</span> <b lang="${lg}">${esc(q.a[0])}</b>? ${sayBtn(lg===curLang()?T(ss_TX.rq)+' '+q.a[0]+'?':T(ss_TX.rq),curLang(),'')}</p>
   <div class="sshead"><span class="big">${pic(q.a[1])}</span>${sayBtn(q.a[0],lg,T(ss_TX.listen))}</div>
   <div class="ssopts">${q.opts.map((o,i)=>`<button class="sso ${sel===i?'sel':''}" data-o="${i}" aria-pressed="${sel===i}">${pic(o[1])}${showWord?`<b lang="${lg}">${esc(o[0])}</b>`:''}</button>`).join('')}</div>
   <div class="ssbtns"><button class="btn pri" id="ssck" ${sel<0?'disabled':''}>${esc(T(ss_TX.check))}</button></div>

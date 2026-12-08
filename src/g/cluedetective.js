@@ -128,7 +128,7 @@ G('cluedetective',{title:'Clue Detective',subj:'Logic',ages:[8,18],desc:'Read th
  const t=(k,v={})=>L4(T[k]).replace(/\{(\w+)\}/g,(_,x)=>v[x]),lang=curLang(),la=langAttr();
  const p=ctx.p,age=+p.age||10;
  const SZ=[[3,1],[3,2],[4,2],[4,3],[5,3]];
- const step=Math.min(4,tier(ctx,5)+(age>=13?1:0));
+ const step=Math.min(age<=9?3:4,tier(ctx,5)+(age>=13?1:0));
  let Z=null,M=null,hist=[],tries=0,hints=0,caseNo=0,over=false;
  const and={en:' and ',uz:' va ',ru:' и ',ar:' و'}[lang]||' and ';
  const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(lang==='ar'?' و':', ')+and+a[a.length-1];

@@ -44,11 +44,11 @@ const TL_SETS={
  {id:'golden-a',title:ORD4('Muslim scientists','Musulmon olimlar','Мусульманские учёные','عُلَمَاء مُسْلِمُون'),yrs:true,items:[tlItem(751,'Papermaking begins in Samarkand',0,0,0,{c:true}),tlItem(820,'Al-Khwarizmi writes his book on algebra',0,0,0,{c:true}),tlItem(973,'Al-Biruni is born in Khwarazm'),tlItem(1015,'Ibn al-Haytham writes the Book of Optics',0,0,0,{c:true}),tlItem(1206,'Al-Jazari finishes his Book of Ingenious Devices')]}
 ],
 2:[
- {id:'seerah-makkah',title:ORD4('The Seerah: Makkah years','Sira: Makka davri','Сира: мекканский период','السِّيرَة: العَهْد المَكِّيّ'),yrs:true,items:[tlItem(570,'The Prophet ﷺ is born in Makkah',0,0,0,{c:true}),tlItem(610,'The first revelation in the Cave of Hira',0,0,0,{c:true}),tlItem(619,'The Year of Sorrow',0,0,0,{c:true}),tlItem(622,'The Hijrah to Madinah'),tlItem(624,'The Battle of Badr')]},
- {id:'seerah-madinah',title:ORD4('The Seerah: Madinah years','Sira: Madina davri','Сира: мединский период','السِّيرَة: العَهْد المَدَنِيّ'),yrs:true,items:[tlItem(625,'The Battle of Uhud'),tlItem(627,'The Battle of the Trench (Khandaq)'),tlItem(628,'The Treaty of Hudaybiyyah'),tlItem(630,'The opening of Makkah'),tlItem(632,'The Farewell Hajj')]},
+ {id:'seerah-makkah',title:ORD4('The Seerah: Makkah years','Sira: Makka davri','Сира: мекканский период','السِّيرَة: العَهْد المَكِّيّ'),yrs:true,items:[tlItem(570,'The Prophet ﷺ is born in Makkah',0,0,0,{c:true}),tlItem(610,'The first revelation in the Cave of Hira',0,0,0,{c:true}),tlItem(615,'The first Muslims migrate to Abyssinia',0,0,0,{c:true}),tlItem(619,'The Year of Sorrow',0,0,0,{c:true}),tlItem(622,'The Hijrah to Madinah')]},
+ {id:'seerah-madinah',title:ORD4('The Seerah: Madinah years','Sira: Madina davri','Сира: мединский период','السِّيرَة: العَهْد المَدَنِيّ'),yrs:true,items:[tlItem(624,'The Battle of Badr'),tlItem(625,'The Battle of Uhud'),tlItem(627,'The Battle of the Trench (Khandaq)'),tlItem(628,'The Treaty of Hudaybiyyah'),tlItem(630,'The opening of Makkah'),tlItem(632,'The Farewell Hajj')]},
  {id:'caliphs-years',title:ORD4('The rightly guided caliphs','Xalifalar','Праведные халифы','الخُلَفَاء الرَّاشِدُون'),yrs:true,items:[tlItem(632,'Abu Bakr becomes caliph'),tlItem(634,'Umar becomes caliph'),tlItem(644,'Uthman becomes caliph'),tlItem(656,'Ali becomes caliph')]},
  {id:'history-b',title:ORD4('Scholars and builders','Olimlar va meʼmorlar','Учёные и зодчие','عُلَمَاء وَبُنَاة'),yrs:true,items:ORDER_SETS.history[1]},
- {id:'history-c',title:ORD4('Mixed eras','Turli davrlar','Разные эпохи','عُصُور مُخْتَلِفَة'),yrs:true,items:ORDER_SETS.history[2]},
+ {id:'history-c',title:ORD4('Mixed eras','Turli davrlar','Разные эпохи','عُصُور مُخْتَلِفَة'),yrs:true,items:ORDER_SETS.history[2].map(x=>/Edhi/.test(x.t)?{...x,t:'Abdul Sattar Edhi opens his first free clinic in Karachi'}:x)},
  {id:'mosques-a',title:ORD4('Great mosques I','Buyuk masjidlar I','Великие мечети I','مَسَاجِد عَظِيمَة ١'),yrs:true,items:[tlItem(622,'Masjid Quba is built'),tlItem(670,'The Great Mosque of Kairouan is founded'),tlItem(691,'The Dome of the Rock is completed'),tlItem(715,'The Umayyad Mosque in Damascus is completed'),tlItem(785,'Work begins on the Great Mosque of Córdoba')]},
  {id:'mosques-b',title:ORD4('Great mosques II','Buyuk masjidlar II','Великие мечети II','مَسَاجِد عَظِيمَة ٢'),yrs:true,items:[tlItem(972,'Al-Azhar Mosque is completed in Cairo'),tlItem(1557,'The Süleymaniye Mosque is completed'),tlItem(1616,'The Sultan Ahmed Mosque is completed'),tlItem(1673,'The Badshahi Mosque is completed in Lahore'),tlItem(1986,'The Faisal Mosque is completed in Islamabad')]},
  {id:'golden-b',title:ORD4('Science of the Golden Age','Oltin davr ilmi','Наука золотого века','عِلْم العَصْر الذَّهَبِيّ'),yrs:true,items:[tlItem(795,'A paper mill opens in Baghdad',0,0,0,{c:true}),tlItem(820,'Al-Khwarizmi writes his book on algebra',0,0,0,{c:true}),tlItem(1015,'Ibn al-Haytham writes the Book of Optics',0,0,0,{c:true}),tlItem(1025,'Ibn Sina completes the Canon of Medicine',0,0,0,{c:true}),tlItem(1154,'Al-Idrisi makes his world map'),tlItem(1206,'Al-Jazari finishes his Book of Ingenious Devices')]},
@@ -63,7 +63,9 @@ const TL_SETS={
  {id:'uzbekistan',title:ORD4('Uzbekistan through time','Oʻzbekiston tarixi','Узбекистан сквозь века','أُوزْبَكِسْتَان عَبْرَ التَّارِيخ'),yrs:true,items:[tlItem(810,'Imam al-Bukhari is born in Bukhara'),tlItem(1370,'Amir Temur makes Samarkand his capital'),tlItem(1420,'Ulugh Beg’s madrasa is completed'),tlItem(1966,'An earthquake hits Tashkent; the city is rebuilt'),tlItem(1977,'The Tashkent Metro opens'),tlItem(1991,'Uzbekistan becomes independent')]},
  {id:'world',title:ORD4('World history','Jahon tarixi','Всемирная история','تَارِيخ العَالَم'),yrs:true,items:[tlItem(-2560,'The Great Pyramid of Giza is built',0,0,0,{c:true}),tlItem(622,'The Hijrah: year 1 of the Islamic calendar'),tlItem(1450,'Gutenberg’s printing press',0,0,0,{c:true}),tlItem(1903,'The first powered aeroplane flight'),tlItem(1969,'People first walk on the Moon'),tlItem(1991,'The World Wide Web goes public'),tlItem(2007,'The first iPhone goes on sale')]},
  {id:'discoveries',title:ORD4('Great discoveries','Buyuk kashfiyotlar','Великие открытия','اكْتِشَافَات عَظِيمَة'),yrs:true,items:[tlItem(1015,'Ibn al-Haytham’s Book of Optics',0,0,0,{c:true}),tlItem(1242,'Ibn al-Nafis describes blood flow through the lungs',0,0,0,{c:true}),tlItem(1687,'Newton publishes his laws of motion'),tlItem(1869,'Mendeleev’s periodic table'),tlItem(1928,'Fleming discovers penicillin'),tlItem(1953,'The double-helix structure of DNA is described'),tlItem(2003,'The Human Genome Project is completed')]},
- {id:'modern',title:ORD4('Modern times','Yangi davr','Новое время','العَصْر الحَدِيث'),yrs:true,items:[tlItem(1922,'The Ottoman sultanate ends'),tlItem(1951,'Abdul Sattar Edhi starts his foundation'),tlItem(1969,'People first walk on the Moon'),tlItem(1975,'Muhammad Ali embraces Sunni Islam'),tlItem(1986,'The Faisal Mosque is completed in Islamabad'),tlItem(1991,'Uzbekistan becomes independent')]}
+ {id:'imams',title:ORD4('Great imams and scholars','Buyuk imomlar va allomalar','Великие имамы и учёные','أَئِمَّة وَعُلَمَاء كِبَار'),yrs:true,note:ORD4('May Allah have mercy on them.','Alloh ularni rahmat qilsin.','Да помилует их Аллах.','رَحِمَهُمُ الله'),items:[tlItem(699,'Imam Abu Hanifa is born in Kufa',0,0,0,{c:true}),tlItem(711,'Imam Malik is born in Madinah',0,0,0,{c:true}),tlItem(767,'Imam al-Shafiʻi is born in Gaza'),tlItem(780,'Imam Ahmad ibn Hanbal is born in Baghdad'),tlItem(1058,'Al-Ghazali is born in Tus'),tlItem(1332,'Ibn Khaldun is born in Tunis')]},
+ {id:'explorers',title:ORD4('Explorers and mapmakers','Sayyohlar va xaritachilar','Путешественники и картографы','رَحَّالَة وَرَسَّامُو خَرَائِط'),yrs:true,items:[tlItem(1154,'Al-Idrisi makes his world map'),tlItem(1325,'Ibn Battuta sets out from Tangier'),tlItem(1405,'Admiral Zheng He’s first voyage',0,0,0,{c:true}),tlItem(1437,'Ulugh Beg’s star catalogue is finished',0,0,0,{c:true}),tlItem(1513,'Piri Reis draws his world map')]},
+ {id:'modern',title:ORD4('Modern times','Yangi davr','Новое время','العَصْر الحَدِيث'),yrs:true,items:[tlItem(1922,'The Ottoman sultanate ends'),tlItem(1951,'Abdul Sattar Edhi opens his first free clinic in Karachi'),tlItem(1969,'People first walk on the Moon'),tlItem(1975,'Muhammad Ali embraces Sunni Islam'),tlItem(1986,'The Faisal Mosque is completed in Islamabad'),tlItem(1991,'Uzbekistan becomes independent')]}
 ]};
 // Year label for reveals: 'c. 570 CE', '2560 BCE', with optional AH (approx.) for CE ≥ 622.
 const tlYear=(x,ah)=>{const y=x.y;if(y<0)return(x.c?'c. ':'')+(-y)+' BCE';let s=(x.c?'c. ':'')+y;if(ah&&y>=622)s+=` CE · ${Math.max(1,Math.round((y-622)*33/32))} AH`;return s};
@@ -76,13 +78,14 @@ const FC_N={sun:ORD4('Sun','Quyosh','Солнце','الشَّمْس'),grass:ORD
  deer:ORD4('Deer','Bugʻu','Олень','الأَيِّل'),wolf:ORD4('Wolf','Boʻri','Волк','الذِّئْب'),bee:ORD4('Bee','Ari','Пчела','النَّحْلَة'),sheep:ORD4('Sheep','Qoʻy','Овца','الخَرُوف'),hen:ORD4('Hen','Tovuq','Курица','الدَّجَاجَة'),
  giraffe:ORD4('Giraffe','Jirafa','Жираф','الزَّرَافَة'),bird:ORD4('Small bird','Kichik qush','Маленькая птица','طَائِر صَغِير'),beeeater:ORD4('Bee-eater bird','Qizilishton qush','Щурка','الوَرْوَار'),falcon:ORD4('Falcon','Lochin','Сокол','الصَّقْر'),
  duck:ORD4('Duck','Oʻrdak','Утка','البَطَّة'),smallfish:ORD4('Small fish','Mayda baliq','Мелкая рыба','سَمَكَة صَغِيرَة'),bigfish:ORD4('Big fish','Katta baliq','Крупная рыба','سَمَكَة كَبِيرَة'),bear:ORD4('Bear','Ayiq','Медведь','الدُّبّ'),
+ cow:ORD4('Cow','Sigir','Корова','البَقَرَة'),horse:ORD4('Horse','Ot','Лошадь','الحِصَان'),elephant:ORD4('Elephant','Fil','Слон','الفِيل'),camel:ORD4('Camel','Tuya','Верблюд','الجَمَل'),shrubs:ORD4('Desert shrubs','Choʻl butalari','Пустынные кустарники','شُجَيْرَات الصَّحْرَاء'),eagle:ORD4('Eagle','Burgut','Орёл','العُقَاب'),
  tadpole:ORD4('Tadpoles (young frogs)','Itbaliqlar (qurbaqa bolalari)','Головастики','الشَّرَاغِيف'),decomp:ORD4('Decomposers (bacteria and fungi)','Parchalovchilar (bakteriya va zamburugʻlar)','Редуценты (бактерии и грибы)','المُحَلِّلَات (البَكْتِيرْيَا وَالفُطْرِيَّات)')};
-const FC_P={sun:'☀️',grass:'🌾',leaves:'🌿',flowers:'🌸',corn:'🌽',seeds:'🌾',algae:'🌿',rabbit:'🐇',fox:'🦊',zebra:'🦓',lion:'🦁',deer:'🦌',wolf:'🐺',bee:'🐝',sheep:'🐑',hen:'🐔',giraffe:'🦒',bird:'🐦',beeeater:'🐦',falcon:'🦅',duck:'🦆',smallfish:'🐟',bigfish:'🐟',bear:'🐻',tadpole:'🐸',decomp:null};
+const FC_P={sun:'☀️',grass:'🌾',leaves:'🌿',flowers:'🌸',corn:'🌽',seeds:'🌾',algae:'🌿',rabbit:'🐇',fox:'🦊',zebra:'🦓',lion:'🦁',deer:'🦌',wolf:'🐺',bee:'🐝',sheep:'🐑',hen:'🐔',giraffe:'🦒',bird:'🐦',beeeater:'🐦',falcon:'🦅',duck:'🦆',smallfish:'🐟',bigfish:'🐟',bear:'🐻',tadpole:'🐸',decomp:null,cow:'🐄',horse:'🐎',elephant:'🐘',camel:'🐫',shrubs:'🌿',eagle:'🦅'};
 const FC_ROLE={source:ORD4('Energy source (not alive)','Energiya manbai (jonsiz)','Источник энергии (неживой)','مَصْدَر الطَّاقَة (غَيْر حَيّ)'),producer:ORD4('Producer','Ishlab chiqaruvchi','Продуцент','مُنْتِج'),
  herbivore:ORD4('Herbivore','Oʻtxoʻr','Травоядное','آكِل أَعْشَاب'),omnivore:ORD4('Omnivore','Hammaxoʻr','Всеядное','قَارِت'),carnivore:ORD4('Carnivore','Yirtqich','Хищник','آكِل لُحُوم'),
  top:ORD4('Top predator','Eng yuqori yirtqich','Высший хищник','مُفْتَرِس قِمَّة'),decomposer:ORD4('Decomposer','Parchalovchi','Редуцент','مُحَلِّل')};
 const fcChain=(id,hab,keys,roles)=>({id,hab,items:keys.map((k,i)=>({k,t:FC_N[k].en,p:FC_P[k],y:i+1,r:roles[i]}))});
-const FC_HAB={field:ORD4('Field','Dala','Поле','الحَقْل'),savanna:ORD4('Savanna','Savanna','Саванна','السَّافَانَا'),forest:ORD4('Forest','Oʻrmon','Лес','الغَابَة'),garden:ORD4('Garden','Bogʻ','Сад','الحَدِيقَة'),farm:ORD4('Farm','Ferma','Ферма','المَزْرَعَة'),pond:ORD4('Pond and river','Hovuz va daryo','Пруд и река','البِرْكَة وَالنَّهْر'),meadow:ORD4('Meadow','Yaylov','Луг','المَرْج')};
+const FC_HAB={field:ORD4('Field','Dala','Поле','الحَقْل'),savanna:ORD4('Savanna','Savanna','Саванна','السَّافَانَا'),forest:ORD4('Forest','Oʻrmon','Лес','الغَابَة'),garden:ORD4('Garden','Bogʻ','Сад','الحَدِيقَة'),farm:ORD4('Farm','Ferma','Ферма','المَزْرَعَة'),pond:ORD4('Pond and river','Hovuz va daryo','Пруд и река','البِرْكَة وَالنَّهْر'),meadow:ORD4('Meadow','Yaylov','Луг','المَرْج'),desert:ORD4('Desert','Choʻl','Пустыня','الصَّحْرَاء')};
 const FOOD_CHAINS={
 0:[fcChain('rabbit-fox',FC_HAB.field,['sun','grass','rabbit','fox'],['source','producer','herbivore','carnivore']),
  fcChain('zebra-lion',FC_HAB.savanna,['sun','grass','zebra','lion'],['source','producer','herbivore','carnivore']),
@@ -90,23 +93,41 @@ const FOOD_CHAINS={
  fcChain('flower-bee',FC_HAB.garden,['sun','flowers','bee'],['source','producer','herbivore']),
  fcChain('grass-sheep',FC_HAB.meadow,['sun','grass','sheep'],['source','producer','herbivore']),
  fcChain('corn-hen',FC_HAB.farm,['sun','corn','hen'],['source','producer','omnivore']),
- fcChain('leaves-giraffe',FC_HAB.savanna,['sun','leaves','giraffe'],['source','producer','herbivore'])],
+ fcChain('leaves-giraffe',FC_HAB.savanna,['sun','leaves','giraffe'],['source','producer','herbivore']),
+ fcChain('grass-cow',FC_HAB.farm,['sun','grass','cow'],['source','producer','herbivore']),
+ fcChain('grass-horse',FC_HAB.meadow,['sun','grass','horse'],['source','producer','herbivore']),
+ fcChain('grass-elephant',FC_HAB.savanna,['sun','grass','elephant'],['source','producer','herbivore']),
+ fcChain('shrubs-camel',FC_HAB.desert,['sun','shrubs','camel'],['source','producer','herbivore']),
+ fcChain('seeds-bird',FC_HAB.garden,['sun','seeds','bird'],['source','producer','herbivore']),
+ fcChain('grass-rabbit-wolf',FC_HAB.forest,['sun','grass','rabbit','wolf'],['source','producer','herbivore','carnivore'])],
 1:[fcChain('corn-hen-fox',FC_HAB.farm,['sun','corn','hen','fox'],['source','producer','omnivore','carnivore']),
  fcChain('seeds-bird-falcon',FC_HAB.field,['sun','seeds','bird','falcon'],['source','producer','herbivore','carnivore']),
  fcChain('algae-duck-fox',FC_HAB.pond,['sun','algae','duck','fox'],['source','producer','omnivore','carnivore']),
  fcChain('grass-sheep-wolf',FC_HAB.meadow,['sun','grass','sheep','wolf'],['source','producer','herbivore','carnivore']),
  fcChain('leaves-giraffe-lion',FC_HAB.savanna,['sun','leaves','giraffe','lion'],['source','producer','herbivore','carnivore']),
- fcChain('bee-falcon',FC_HAB.meadow,['sun','flowers','bee','beeeater','falcon'],['source','producer','herbivore','carnivore','top'])],
+ fcChain('bee-falcon',FC_HAB.meadow,['sun','flowers','bee','beeeater','falcon'],['source','producer','herbivore','carnivore','top']),
+ fcChain('grass-rabbit-eagle',FC_HAB.field,['sun','grass','rabbit','eagle'],['source','producer','herbivore','carnivore']),
+ fcChain('grass-zebra-lion',FC_HAB.savanna,['sun','grass','zebra','lion'],['source','producer','herbivore','carnivore']),
+ fcChain('algae-fish-eagle',FC_HAB.pond,['sun','algae','smallfish','eagle'],['source','producer','herbivore','carnivore']),
+ fcChain('seeds-hen-fox',FC_HAB.farm,['sun','seeds','hen','fox'],['source','producer','omnivore','carnivore'])],
 2:[fcChain('bee-falcon',FC_HAB.meadow,['sun','flowers','bee','beeeater','falcon'],['source','producer','herbivore','carnivore','top']),
  fcChain('fish-bear',FC_HAB.pond,['sun','algae','smallfish','bigfish','bear'],['source','producer','herbivore','carnivore','top']),
  fcChain('tadpole-bear',FC_HAB.pond,['sun','algae','tadpole','bigfish','bear'],['source','producer','herbivore','carnivore','top']),
  fcChain('fish-duck-fox',FC_HAB.pond,['sun','algae','smallfish','duck','fox'],['source','producer','herbivore','omnivore','top']),
- fcChain('rabbit-fox',FC_HAB.field,['sun','grass','rabbit','fox'],['source','producer','herbivore','top'])],
+ fcChain('rabbit-fox',FC_HAB.field,['sun','grass','rabbit','fox'],['source','producer','herbivore','top']),
+ fcChain('fish-eagle',FC_HAB.pond,['sun','algae','smallfish','bigfish','eagle'],['source','producer','herbivore','carnivore','top']),
+ fcChain('deer-wolf-t',FC_HAB.forest,['sun','grass','deer','wolf'],['source','producer','herbivore','top']),
+ fcChain('seeds-bird-falcon-t',FC_HAB.field,['sun','seeds','bird','falcon'],['source','producer','herbivore','top']),
+ fcChain('corn-hen-fox-t',FC_HAB.farm,['sun','corn','hen','fox'],['source','producer','omnivore','top'])],
 3:[fcChain('bee-falcon-d',FC_HAB.meadow,['sun','flowers','bee','beeeater','falcon','decomp'],['source','producer','herbivore','carnivore','top','decomposer']),
  fcChain('fish-bear-d',FC_HAB.pond,['sun','algae','smallfish','bigfish','bear','decomp'],['source','producer','herbivore','carnivore','top','decomposer']),
  fcChain('tadpole-bear-d',FC_HAB.pond,['sun','algae','tadpole','bigfish','bear','decomp'],['source','producer','herbivore','carnivore','top','decomposer']),
  fcChain('fish-duck-fox-d',FC_HAB.pond,['sun','algae','smallfish','duck','fox','decomp'],['source','producer','herbivore','omnivore','top','decomposer']),
- fcChain('zebra-lion-d',FC_HAB.savanna,['sun','grass','zebra','lion','decomp'],['source','producer','herbivore','top','decomposer'])]
+ fcChain('zebra-lion-d',FC_HAB.savanna,['sun','grass','zebra','lion','decomp'],['source','producer','herbivore','top','decomposer']),
+ fcChain('fish-eagle-d',FC_HAB.pond,['sun','algae','smallfish','bigfish','eagle','decomp'],['source','producer','herbivore','carnivore','top','decomposer']),
+ fcChain('deer-wolf-d',FC_HAB.forest,['sun','grass','deer','wolf','decomp'],['source','producer','herbivore','top','decomposer']),
+ fcChain('seeds-bird-falcon-d',FC_HAB.field,['sun','seeds','bird','falcon','decomp'],['source','producer','herbivore','top','decomposer']),
+ fcChain('rabbit-eagle-d',FC_HAB.field,['sun','grass','rabbit','eagle','decomp'],['source','producer','herbivore','top','decomposer'])]
 };
 // "Who eats whom" hint for a wrong pair: fcHint(a,b,lang) → "Fox eats Rabbit".
 const FC_EATS=ORD4('{b} eats {a}','{b} {a}ni yeydi','{b} ест: {a}','{b} يَأْكُل {a}');

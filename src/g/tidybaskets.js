@@ -1,27 +1,32 @@
 // ---------- Tidy-Up Baskets (Little ones, 2–5): sorting and classifying, then "which one does not belong?" ----------
 // One picture at a time: tap (or drag it to) the right basket. Wrong basket → the picture comes back, its name and the
 // right basket are said, and that basket glows (modelling, no fail screen). Sacred stickers, people and faces are never used.
-// Levels: 2 baskets (food/animals, red/yellow) → 3 baskets (food/animals/things, 3 colours) → big/small, farm/wild,
-// animals/plants/things, more colours → odd-one-out (ages 4+).
+// Ages 2–3: big/small, food/not food. Ages 4–5: colours and kinds (2 → 3 baskets), farm/wild (5) → odd-one-out (ages 4+).
+// Owner fix: every picture belongs to exactly ONE basket in each rule (no drinks in "food", no bee/rabbit puzzles, no vague "things").
+// Rules by age (spec): 2–3 big/small (the SAME-looking picture shown big or small) and food / not food; 4–5 colours and kinds; Venn is in Sort It! (5–6).
 const tidybaskets_G={
- food:{e:['🍎','🍌','🍇','🍊','🍋','🍉','🧀','🥚','🥛','🍯','🌽','🍞','🧃','🍦','🎂'],l:{en:'Food',uz:'Ovqat',ru:'Еда',ar:'طعام'},o:{en:'The others are all food.',uz:'Qolganlari hammasi ovqat.',ru:'Остальное — это еда.',ar:'البقية كلها طعام.'}},
- animal:{e:['🐱','🐶','🐇','🐴','🐑','🐄','🐔','🦆','🦁','🐒','🐘','🦒','🐻','🦊','🦌','🐟','🐦','🐝','🦔','🐸','🐤','🐫','🦓'],l:{en:'Animals',uz:'Hayvonlar',ru:'Животные',ar:'حيوانات'},o:{en:'The others are all animals.',uz:'Qolganlari hammasi hayvonlar.',ru:'Остальные — животные.',ar:'البقية كلها حيوانات.'}},
- thing:{e:['⚽','🎈','📦','🚪','✉','🍴','🎁','🪁','✏','🖼','✈','👛','🚆','☂','👑'],l:{en:'Things',uz:'Narsalar',ru:'Вещи',ar:'أشياء'},o:{en:'The others are all things we use.',uz:'Qolganlari hammasi biz ishlatadigan narsalar.',ru:'Остальное — вещи, которыми мы пользуемся.',ar:'البقية كلها أشياء نستعملها.'}},
- plant:{e:['🌳','🌸','🌹'],l:{en:'Plants',uz:'Oʻsimliklar',ru:'Растения',ar:'نباتات'},o:{en:'The others are all plants.',uz:'Qolganlari hammasi oʻsimliklar.',ru:'Остальные — растения.',ar:'البقية كلها نباتات.'}},
+ food:{e:['🍎','🍌','🍇','🍊','🍋','🍉','🧀','🥚','🍯','🌽','🍞','🍦','🎂'],l:{en:'Food',uz:'Ovqat',ru:'Еда',ar:'طعام'},o:{en:'The others are all food.',uz:'Qolganlari hammasi ovqat.',ru:'Остальное — это еда.',ar:'البقية كلها طعام.'}},
+ notfood:{e:['⚽','🎈','🪁','🪀','📦','🚪','✏','👑','☂','📖','🎁'],l:{en:'Not food',uz:'Ovqat emas',ru:'Не еда',ar:'ليس طعامًا'},x:1},
+ animal:{e:['🐱','🐶','🐇','🐴','🐑','🐄','🐔','🦆','🦁','🐒','🐘','🦒','🐻','🦊','🦌','🐟','🐦','🐸','🐫','🦓'],l:{en:'Animals',uz:'Hayvonlar',ru:'Животные',ar:'حيوانات'},o:{en:'The others are all animals.',uz:'Qolganlari hammasi hayvonlar.',ru:'Остальные — животные.',ar:'البقية كلها حيوانات.'}},
+ toy:{e:['⚽','🎈','🪁','🪀'],l:{en:'Toys',uz:'Oʻyinchoqlar',ru:'Игрушки',ar:'ألعاب'},o:{en:'The others are all toys.',uz:'Qolganlari hammasi oʻyinchoqlar.',ru:'Остальное — игрушки.',ar:'البقية كلها ألعاب.'}},
+ go:{e:['✈','🚆','🚐'],l:{en:'Things that go',uz:'Transport',ru:'Транспорт',ar:'وسائل النقل'},o:{en:'The others all take us places.',uz:'Qolganlari hammasi bizni manzilga olib boradi.',ru:'Остальное — транспорт.',ar:'البقية كلها وسائل نقل.'}},
+ plant:{e:['🌳','🌲','🌸','🌹'],l:{en:'Plants',uz:'Oʻsimliklar',ru:'Растения',ar:'نباتات'},o:{en:'The others are all plants.',uz:'Qolganlari hammasi oʻsimliklar.',ru:'Остальные — растения.',ar:'البقية كلها نباتات.'}},
  red:{e:['🍎','🎈','🚩','🌹','🧱'],c:'#D23B33',l:{en:'Red',uz:'Qizil',ru:'Красное',ar:'أحمر'}},
  yellow:{e:['🍌','🍋','🧀','🐤','⭐','🌽'],c:'#F2C230',l:{en:'Yellow',uz:'Sariq',ru:'Жёлтое',ar:'أصفر'}},
- green:{e:['🐸','🌳','👛','🎁','👗'],c:'#3E8E4F',l:{en:'Green',uz:'Yashil',ru:'Зелёное',ar:'أخضر'}},
- orange:{e:['🍊','🦊','🧃'],c:'#EE8A1F',l:{en:'Orange',uz:'Toʻq sariq',ru:'Оранжевое',ar:'برتقالي'}},
- brown:{e:['🐻','📦','🚪','🐴','🐒','🦌'],c:'#8A5A2B',l:{en:'Brown',uz:'Jigarrang',ru:'Коричневое',ar:'بني'}},
- big:{e:['🐘','🦒','🐫','🐴','🐄','🐻','🦁','🏠','🚆','✈','🌳','🦓'],sz:1,l:{en:'Big',uz:'Katta',ru:'Большое',ar:'كبير'}},
- small:{e:['🐝','🐤','🐸','🦔','🐇','🐟','🐦','🥚','✏','🍴','✉','🍋'],sz:0,l:{en:'Small',uz:'Kichik',ru:'Маленькое',ar:'صغير'}},
- farm:{e:['🐄','🐑','🐔','🦆','🐴','🐇','🐓'],l:{en:'Farm animals',uz:'Uy hayvonlari',ru:'Домашние животные',ar:'حيوانات المزرعة'},o:{en:'The others all live on a farm.',uz:'Qolganlari hammasi fermada yashaydi.',ru:'Остальные живут на ферме.',ar:'البقية كلها تعيش في المزرعة.'}},
+ green:{e:['🐸','🌳','🌲','👛','🎁','👗','🪀'],c:'#3E8E4F',l:{en:'Green',uz:'Yashil',ru:'Зелёное',ar:'أخضر'}},
+ orange:{e:['🍊','🦊'],c:'#EE8A1F',l:{en:'Orange',uz:'Toʻq sariq',ru:'Оранжевое',ar:'برتقالي'}},
+ brown:{e:['🐻','📦','🚪','🐴','🐒','🦌','🌴'],c:'#8A5A2B',l:{en:'Brown',uz:'Jigarrang',ru:'Коричневое',ar:'بني'}},
+ // big / small: the same kind of picture is shown big or small, so the answer is what the child SEES (not real-life size)
+ big:{e:['🍎','⚽','🎈','⭐','🍊','🐱','🐟','📦','🌳','🏠','🍌','🎁','🐑','🌸'],sz:1,l:{en:'Big',uz:'Katta',ru:'Большое',ar:'كبير'}},
+ small:{e:['🍎','⚽','🎈','⭐','🍊','🐱','🐟','📦','🌳','🏠','🍌','🎁','🐑','🌸'],sz:0,l:{en:'Small',uz:'Kichik',ru:'Маленькое',ar:'صغير'}},
+ farm:{e:['🐄','🐑','🐔','🦆','🐴','🐓'],l:{en:'Farm animals',uz:'Uy hayvonlari',ru:'Домашние животные',ar:'حيوانات المزرعة'},o:{en:'The others all live on a farm.',uz:'Qolganlari hammasi fermada yashaydi.',ru:'Остальные живут на ферме.',ar:'البقية كلها تعيش في المزرعة.'}},
  wild:{e:['🦁','🐘','🦒','🦓','🐺','🦊','🐻','🐒','🦌'],l:{en:'Wild animals',uz:'Yovvoyi hayvonlar',ru:'Дикие животные',ar:'حيوانات برية'},o:{en:'The others are all wild animals.',uz:'Qolganlari hammasi yovvoyi hayvonlar.',ru:'Остальные — дикие животные.',ar:'البقية كلها حيوانات برية.'}}};
-// sorting rules: [min tier, min age, groups]
-const tidybaskets_R=[[0,2,['food','animal']],[0,2,['red','yellow']],[1,2,['food','animal','thing']],[1,2,['red','yellow','green']],
- [2,3,['big','small']],[2,3,['orange','brown','green']],[2,4,['farm','wild']],[2,3,['animal','plant','thing']],[2,3,['red','yellow','brown']]];
-// odd-one-out sets: kinds only (colour/size odd-ones are too ambiguous for this age)
-const tidybaskets_ODD=[['food','animal'],['animal','food'],['food','thing'],['thing','food'],['animal','thing'],['thing','animal'],['plant','animal'],['farm','wild'],['wild','farm']];
+// sorting rules: [min tier, min age, max age, groups]
+const tidybaskets_R=[[0,2,3,['big','small']],[0,2,3,['food','notfood']],
+ [0,4,9,['food','animal']],[0,4,9,['red','yellow']],[0,4,4,['big','small']],[1,4,9,['red','yellow','green']],[1,4,9,['toy','go']],[1,4,9,['food','notfood']],
+ [2,4,9,['animal','plant','toy']],[2,4,9,['orange','brown','green']],[2,5,9,['farm','wild']],[2,4,9,['red','yellow','brown']],[2,4,9,['food','animal','go']]];
+// odd-one-out sets (ages 4+): kinds only (colour/size odd-ones are too ambiguous for this age)
+const tidybaskets_ODD=[['food','animal'],['animal','food'],['food','toy'],['toy','food'],['animal','toy'],['toy','animal'],['plant','animal'],['go','animal'],['animal','go'],['farm','wild'],['wild','farm']];
 const tidybaskets_T={
  sort:{en:'Put each picture in the right basket!',uz:'Har bir rasmni toʻgʻri savatga soling!',ru:'Положи каждую картинку в нужную корзинку!',ar:'ضع كل صورة في السلة الصحيحة!'},
  odd:{en:'Which one does not belong?',uz:'Qaysi biri ortiqcha?',ru:'Что здесь лишнее?',ar:'أيّها لا ينتمي إلى المجموعة؟'},
@@ -31,7 +36,8 @@ const tidybaskets_T={
  win:{en:'All tidy! Well done!',uz:'Hammasi joyida! Barakalla!',ru:'Всё убрано! Молодец!',ar:'كل شيء مرتّب! أحسنت!'},
  winO:{en:'Great thinking!',uz:'Zoʻr fikrladingiz!',ru:'Отлично подумал!',ar:'تفكير رائع!'},
  hear:{en:'Hear it again',uz:'Yana eshitish',ru:'Послушать ещё',ar:'استمع مرة أخرى'}};
-function tidybaskets_name(e){try{const w=mwBank().find(w=>mwKey(w.p)===e);if(w)return{en:w.en,uz:w.uz,ru:w.ru,ar:w.ar}}catch(x){}return null}
+function tidybaskets_name(e){try{const w=mwBank().find(w=>mwKey(w.p)===e);if(w)return{en:w.en,uz:w.uz,ru:w.ru,ar:w.ar}}catch(x){}
+ try{const it=sortit_ITEMS.find(i=>i[0]===e);if(it)return it[3]}catch(x){}return null}
 const tidybaskets_BASKET='<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M8 22h104l-12 52a6 6 0 0 1-6 5H26a6 6 0 0 1-6-5z" fill="#C98E4A"/><path d="M14 34h92M17 48h86M20 62h80" stroke="#9A6430" stroke-width="3"/><path d="M34 22l4 57M60 22v57M86 22l-4 57" stroke="#9A6430" stroke-width="3"/><rect x="4" y="16" width="112" height="10" rx="5" fill="#A8733A"/></svg>';
 
 G('tidybaskets',{title:'Tidy-Up Baskets',subj:'Little ones',ages:[2,5],desc:'Sort pictures into baskets — food, animals, things, colours, big and small — then find the one that does not belong.',
@@ -52,7 +58,8 @@ G('tidybaskets',{title:'Tidy-Up Baskets',subj:'Little ones',ages:[2,5],desc:'Sor
  @keyframes tdbPulse{50%{transform:scale(1.05)}}
  .tdb .lab{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px}.tdb .lab img.pic{width:40px;height:40px;object-fit:contain}
  .tdb .sw{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgb(0 0 0/.25)}
- .tdb .szb,.tdb .szs{display:inline-block;background:var(--brass);border-radius:50%}.tdb .szb{width:44px;height:44px}.tdb .szs{width:20px;height:20px}
+ .tdb .szb,.tdb .szs{display:inline-grid;place-items:center;width:44px;height:44px}.tdb .szb img.pic{width:44px!important;height:44px!important}.tdb .szs img.pic{width:18px!important;height:18px!important}
+ .tdb .cur.zsmall img.pic{width:34%;height:34%}.tdb .nofw{position:relative;display:inline-block;width:44px;height:44px}.tdb .nofw img.pic{width:44px;height:44px}.tdb .nofw .nosvg{position:absolute;inset:0;width:100%;height:100%}
  .tdb .bsk{position:relative;width:100%;max-width:150px}.tdb .bsk svg{width:100%;height:auto;display:block}
  .tdb .in{position:absolute;left:12%;right:12%;top:-2px;display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:0;pointer-events:none}.tdb .in img.pic{width:30px;height:30px;margin:-4px}
  .tdb .bk small{font-weight:800;font-size:14px}
@@ -73,21 +80,23 @@ G('tidybaskets',{title:'Tidy-Up Baskets',subj:'Little ones',ages:[2,5],desc:'Sor
   // top step alternates sorting with odd-one-out (ages 4+)
   mode=t>=3&&age>=4&&((ctx.lvl||1)%2===0)?'odd':'sort';
   if(mode==='odd'){odd=mkOdd();drawOdd();return}
-  const rules=tidybaskets_R.map((r,k)=>({r,k})).filter(({r})=>r[0]<=t&&r[1]<=age&&(t<2||r[0]>=t-1));
+  const all=tidybaskets_R.map((r,k)=>({r,k})).filter(({r})=>r[0]<=t&&r[1]<=age&&age<=r[2]),hi=all.filter(({r})=>t<2||r[0]>=t-1),rules=hi.length?hi:all.length?all:[{r:tidybaskets_R[1],k:1}];
   let pickR;do{pickR=pick(rules)}while(rules.length>1&&pickR.k===lastRule);lastRule=pickR.k;
-  bks=pickR.r[2].map(grp);const per=t===0?2:bks.length===2?3:2;
+  bks=pickR.r[3].map(grp);const per=t===0?2:bks.length===2?3:2;
   const used=new Set();items=[];
-  bks.forEach((b,bi)=>{const avail=shuffle(b.e.filter(e=>!bks.some((o,oi)=>oi!==bi&&o.e.includes(e))));
+  const isSz=bks.some(b=>b.sz!=null);
+  bks.forEach((b,bi)=>{const avail=shuffle(isSz?b.e:b.e.filter(e=>!bks.some((o,oi)=>oi!==bi&&o.e.includes(e))));
    b.show=[];avail.forEach(e=>{if(items.filter(x=>x.b===bi).length<per&&!used.has(e)){used.add(e);items.push({e,b:bi})}});
    b.show=avail.filter(e=>!used.has(e)).slice(0,b.c||b.sz!=null?0:2);b.inn=[]});
   items=shuffle(items);draw();later(()=>speak(L4(tidybaskets_T.sort)+' '+bks.map(b=>L4(b.l)).join(', ')+'.'),300);sayItem(900)}
  function sayItem(ms){later(()=>{if(items&&items[i])speak(nm(items[i].e))},ms)}
- const labH=b=>b.c?`<span class="sw" style="background:${b.c}"></span>`:b.sz!=null?`<span class="${b.sz?'szb':'szs'}"></span>`:b.show.map(e=>pic(e)).join('');
+ const labH=b=>b.c?`<span class="sw" style="background:${b.c}"></span>`:b.sz!=null?`<span class="${b.sz?'szb':'szs'}">${pic('⭐')}</span>`:b.x?`<span class="nofw">${pic('🍎')}<svg class="nosvg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#D23B33" stroke-width="4.5"/><path d="M9 31L31 9" stroke="#D23B33" stroke-width="4.5"/></svg></span>`:b.show.map(e=>pic(e)).join('');
+ const szc=it=>bks[it.b]&&bks[it.b].sz!=null?(bks[it.b].sz?' zbig':' zsmall'):'';
  function draw(){const it=items[i];
   ctx.el.innerHTML=`<div class="tdb">${pre?'':`<p class="hint" style="margin:0 0 4px"${langAttr()}>${esc(L4(tidybaskets_T.how))}</p>`}
   <div class="gtop"><p class="prompt"${langAttr()}>${esc(L4(tidybaskets_T.sort))}</p><button class="btn sm" id="tdSay" aria-label="${esc(L4(tidybaskets_T.hear))}">${SPK}</button></div>
   <div class="dots">${items.map((_,k)=>`<i class="${k<i?'f':''}"></i>`).join('')}</div>
-  <div class="cur" id="tdCur" role="button" aria-label="${esc(nm(it.e))}">${pic(it.e)}</div>
+  <div class="cur${szc(it)}" id="tdCur" role="button" aria-label="${esc(nm(it.e))}">${pic(it.e)}</div>
   <div class="bs">${bks.map((b,bi)=>`<button class="bk" data-b="${bi}" aria-label="${esc(L4(b.l))}"><span class="lab">${labH(b)}</span><span class="bsk"><span class="in">${b.inn.map(e=>pic(e)).join('')}</span>${tidybaskets_BASKET}</span><small${langAttr()}>${esc(L4(b.l))}</small></button>`).join('')}</div></div>`;
   $('#tdSay',ctx.el).onclick=()=>speak(L4(tidybaskets_T.sort)+' '+nm(it.e));
   $$('.bk',ctx.el).forEach(b=>b.onclick=()=>place(+b.dataset.b));

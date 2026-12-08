@@ -74,7 +74,7 @@ G('makenumber',{title:'Make the Number',subj:'Math',ages:[8,18],desc:'Combine th
   {n:4,ops:['+','−','×','÷'],lo:1,hi:10,tmin:10,tmax:60,all:1,t24:.5},
   {n:4,ops:['+','−','×','÷'],lo:1,hi:10,tmin:10,tmax:40,all:1,frac:1,t24:.5,needFrac:.5},
   {n:6,ops:['+','−','×','÷'],big:1}];
- const stage=()=>Math.min(5,tier(ctx,6)+(age>=14?2:age>=11?1:0));
+ const stage=()=>Math.min(age<=9?3:5,tier(ctx,6)+(age>=14?2:age>=11?1:0));
  let R=Math.random;
  const seeded=s=>{let a=s>>>0;return()=>{a=a+0x6D2B79F5|0;let q=Math.imul(a^a>>>15,1|a);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296}};
  const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
@@ -107,7 +107,7 @@ G('makenumber',{title:'Make the Number',subj:'Math',ages:[8,18],desc:'Combine th
  function draw(){if(!alive())return;const el=ctx.el;const rule=M.big?t('ruleAny'):t('ruleAll')+(M.frac?' '+t('frac'):'');
   el.innerHTML=`<div class="mn"><div class="tabs"><button class="btn sm ${mode==='play'?'on':''}" data-m="play">${esc(t('play'))}</button><button class="btn sm ${mode==='daily'?'on':''}" data-m="daily">${esc(t('daily'))}</button></div>
   <div class="tg" aria-label="target">${fmtH(P.target)}</div>
-  <div class="row" style="justify-content:center"><p class="rule"${LA}>${esc(rule)}</p>${sayBtn(rule,lang)}</div>
+  <div class="row" style="justify-content:center"><p class="rule"${LA}>${esc(rule)}</p>${sayBtn(rule,lang,L4(TB_LISTEN))}</div>
   <div class="tiles" id="mnt">${tiles.map((x,i)=>`<button class="tile ${selA===i?'on':''} ${hl.includes(i)?'hl':''} ${x.fresh?'new':''} ${solved&&eq(x.v,P.target)?'ok':''}" data-i="${i}" aria-label="${fmt(x.v)}">${fmtH(x.v)}</button>`).join('')}</div>
   <div class="ops">${['+','−','×','÷'].map(o=>`<button data-o="${o}" class="${selO===o?'on':''}" ${M.ops.includes(o)&&!solved?'':'disabled'} aria-label="${o}">${o}</button>`).join('')}</div>
   <div class="log" dir="ltr">${stepsLog.map(s=>`<div>${esc(s)}</div>`).join('')}</div>

@@ -1,4 +1,6 @@
 // Sort It! — classification for ages 2–6: two/three baskets by one rule, odd one out, then a two-circle Venn.
+// Owner fix: 2–3 food / not food and big / small only; 4–5 colours and kinds; Venn from 5. Drinks and salt are not "food" items; every
+// picture fits exactly one basket (near kinds such as fruit/food are never asked together). Tap a basket to hear its name.
 // Stickers only (closed-eye animals via pic()); no Quran/Kaaba/masjid/tasbih/rug stickers; no buzzer (wrong items slide back).
 const sortit_W=(en,uz,ru,ar)=>({en,uz,ru,ar});
 // [emoji, kind, colour or '' (= not used for colour rules), name]
@@ -13,13 +15,13 @@ const sortit_ITEMS=[
  ['🦌','animal','brown',sortit_W('deer','bugʻu','олень','أيل')],['🐫','animal','',sortit_W('camel','tuya','верблюд','جمل')],['🐟','animal','',sortit_W('fish','baliq','рыба','سمكة')],
  ['🐦','animal','',sortit_W('bird','qush','птица','عصفور')],['🐝','animal','yellow',sortit_W('bee','ari','пчела','نحلة')],['🐤','animal','yellow',sortit_W('chick','joʻja','цыплёнок','كتكوت')],['🐸','animal','green',sortit_W('frog','qurbaqa','лягушка','ضفدع')],
  ['🍞','food','',sortit_W('bread','non','лепёшка','خبز')],['🧀','food','yellow',sortit_W('cheese','pishloq','сыр','جبن')],['🥚','food','',sortit_W('egg','tuxum','яйцо','بيضة')],
- ['🍦','food','',sortit_W('ice cream','muzqaymoq','мороженое','بوظة')],['🥛','food','white',sortit_W('milk','sut','молоко','حليب')],['🎂','food','',sortit_W('cake','tort','торт','كعكة')],
- ['🌽','food','yellow',sortit_W('corn','makkajoʻxori','кукуруза','ذرة')],['🍯','food','',sortit_W('honey','asal','мёд','عسل')],['🧂','food','white',sortit_W('salt','tuz','соль','ملح')],['🍵','food','',sortit_W('tea','choy','чай','شاي')],
+ ['🍦','food','',sortit_W('ice cream','muzqaymoq','мороженое','بوظة')],['🥛','drink','white',sortit_W('milk','sut','молоко','حليب')],['🎂','food','',sortit_W('cake','tort','торт','كعكة')],
+ ['🌽','food','yellow',sortit_W('corn','makkajoʻxori','кукуруза','ذرة')],['🍯','food','',sortit_W('honey','asal','мёд','عسل')],['🍵','drink','',sortit_W('tea','choy','чай','شاي')],
  ['⚽','toy','',sortit_W('ball','toʻp','мяч','كرة')],['🪁','toy','',sortit_W('kite','varrak','воздушный змей','طائرة ورقية')],['🪀','toy','green',sortit_W('yo-yo','yo-yo','йо-йо','يويو')],['🎈','toy','red',sortit_W('balloon','shar','шарик','بالون')],
  ['🚐','go','white',sortit_W('van','furgon','фургон','حافلة صغيرة')],['🚆','go','',sortit_W('train','poyezd','поезд','قطار')],['✈','go','white',sortit_W('plane','samolyot','самолёт','طائرة')],
  ['🌳','plant','green',sortit_W('tree','daraxt','дерево','شجرة')],['🌲','plant','green',sortit_W('fir tree','archa','ёлка','شجرة صنوبر')],['🌸','plant','',sortit_W('flower','gul','цветок','زهرة')],['🌹','plant','red',sortit_W('rose','atirgul','роза','وردة')],
  ['🏠','thing','',sortit_W('house','uy','дом','بيت')],['🚪','thing','brown',sortit_W('door','eshik','дверь','باب')],['🧱','thing','red',sortit_W('brick','gʻisht','кирпич','طوبة')],
- ['📖','thing','green',sortit_W('book','kitob','книга','كتاب')],['✏','thing','yellow',sortit_W('pencil','qalam','карандаш','قلم')],['☂','thing','green',sortit_W('umbrella','soyabon','зонт','مظلة')],
+ ['📖','thing','green',sortit_W('book','kitob','книга','كتاب')],['✏','thing','yellow',sortit_W('pencil','qalam','карандаш','قلم')],['☂','thing','',sortit_W('umbrella','soyabon','зонт','مظلة')],
  ['📦','thing','brown',sortit_W('box','quti','коробка','صندوق')],['🎁','thing','green',sortit_W('gift','sovgʻa','подарок','هدية')],['✉','thing','',sortit_W('envelope','konvert','конверт','ظرف')],
  ['🍴','thing','',sortit_W('fork','vilka','вилка','شوكة')],['👛','thing','green',sortit_W('purse','hamyon','кошелёк','محفظة')],['👑','thing','yellow',sortit_W('crown','toj','корона','تاج')],
  ['🚩','thing','red',sortit_W('flag','bayroq','флажок','علم')],['🏮','thing','',sortit_W('lantern','fonus','фонарь','فانوس')],['⭐','thing','yellow',sortit_W('star','yulduz','звезда','نجمة')],['☁','thing','white',sortit_W('cloud','bulut','облако','غيمة')]];
@@ -31,12 +33,19 @@ const sortit_G={
  toy:{acc:sortit_W('toys','oʻyinchoqlarni','игрушки','الألعاب'),nom:sortit_W('toys','oʻyinchoqlar','игрушки','الألعاب'),gen:sortit_W('toys','oʻyinchoqlar','игрушек','للألعاب'),pred:sortit_W('toys','oʻyinchoq','игрушки','ألعاب')},
  go:{acc:sortit_W('things that go','transportni','транспорт','المركبات'),nom:sortit_W('things that go','transport','транспорт','المركبات'),gen:sortit_W('things that go','transport','транспорта','للمركبات'),pred:sortit_W('things that go','transport','транспорт','مركبات')},
  plant:{acc:sortit_W('plants','oʻsimliklarni','растения','النباتات'),nom:sortit_W('plants','oʻsimliklar','растения','النباتات'),gen:sortit_W('plants','oʻsimliklar','растений','للنباتات'),pred:sortit_W('plants','oʻsimlik','растения','نباتات')},
+ eat:{acc:sortit_W('food','ovqatlarni','еду','الطعام'),nom:sortit_W('food','ovqat','еда','طعام'),gen:sortit_W('food','ovqat','еды','للطعام'),pred:sortit_W('food','ovqat','еда','طعام')},
+ noteat:{acc:sortit_W('things we do not eat','yeyilmaydigan narsalarni','то, что не едят','ما لا يُؤكل'),nom:sortit_W('not food','ovqat emas','не еда','ليس طعامًا'),gen:sortit_W('things we do not eat','yeyilmaydigan narsalar','несъедобного','لما لا يُؤكل'),pred:sortit_W('not food','ovqat emas','не еда','ليس طعامًا')},
+ big:{acc:sortit_W('big ones','kattalarini','большие','الكبيرة'),nom:sortit_W('big','katta','большие','كبير'),gen:sortit_W('big ones','kattalar','больших','للكبيرة'),pred:sortit_W('big','katta','большие','كبيرة'),sz:1},
+ small:{acc:sortit_W('small ones','kichiklarini','маленькие','الصغيرة'),nom:sortit_W('small','kichik','маленькие','صغير'),gen:sortit_W('small ones','kichiklar','маленьких','للصغيرة'),pred:sortit_W('small','kichik','маленькие','صغيرة'),sz:0},
  red:{acc:sortit_W('red ones','qizillarni','красные','الحمراء'),nom:sortit_W('red','qizil','красные','حمراء'),gen:sortit_W('red things','qizillar','красных','للأشياء الحمراء'),pred:sortit_W('red','qizil','красные','حمراء'),hex:'#D8423A'},
  yellow:{acc:sortit_W('yellow ones','sariqlarni','жёлтые','الصفراء'),nom:sortit_W('yellow','sariq','жёлтые','صفراء'),gen:sortit_W('yellow things','sariqlar','жёлтых','للأشياء الصفراء'),pred:sortit_W('yellow','sariq','жёлтые','صفراء'),hex:'#F2C230'},
  green:{acc:sortit_W('green ones','yashillarni','зелёные','الخضراء'),nom:sortit_W('green','yashil','зелёные','خضراء'),gen:sortit_W('green things','yashillar','зелёных','للأشياء الخضراء'),pred:sortit_W('green','yashil','зелёные','خضراء'),hex:'#3F8A4A'},
  white:{acc:sortit_W('white ones','oqlarni','белые','البيضاء'),nom:sortit_W('white','oq','белые','بيضاء'),gen:sortit_W('white things','oqlar','белых','للأشياء البيضاء'),pred:sortit_W('white','oq','белые','بيضاء'),hex:'#FFFFFF'},
  brown:{acc:sortit_W('brown ones','jigarranglarni','коричневые','البنية'),nom:sortit_W('brown','jigarrang','коричневые','بنية'),gen:sortit_W('brown things','jigarranglar','коричневых','للأشياء البنية'),pred:sortit_W('brown','jigarrang','коричневые','بنية'),hex:'#8A5A32'}};
-const sortit_NEAR={fruit:['food','plant'],food:['fruit','plant'],plant:['fruit','food'],toy:['go'],go:['toy'],animal:[],thing:[]};
+const sortit_NEAR={fruit:['food','plant','drink'],food:['fruit','plant','drink'],plant:['fruit','food'],toy:['go','thing'],go:['toy'],animal:[],thing:['toy'],drink:['food','fruit']};
+// ages 2–3 (owner fix): only food / not food and big / small (the same picture drawn big or small)
+const sortit_NOTFOOD=['⚽','🪁','🪀','🎈','📦','📖','✏','☂','🚪','👑','🎁'];
+const sortit_SIZE=['🍎','⚽','🎈','⭐','🍊','🐱','🐟','📦','🌳','🏠','🍌','🎁','🐑','🌸'];
 
 G('sortit',{title:'Sort It!',subj:'Logic',ages:[2,6],desc:'Sort stickers into baskets, find the odd one out, then fill a two-circle Venn diagram.',
  t4:{en:'Sort It!',uz:'Saralab qoʻy!',ru:'Разложи!',ar:'صنِّف!'},
@@ -53,6 +62,8 @@ G('sortit',{title:'Sort It!',subj:'Logic',ages:[2,6],desc:'Sort stickers into ba
  .sxb{min-height:170px;border-radius:22px;border:3px dashed var(--brass);background:var(--card);padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
  .sxb.hot{background:color-mix(in srgb,var(--brass) 14%,var(--card));border-style:solid}.sxb h4{margin:0;display:flex;align-items:center;gap:6px;font-size:16px}
  .sxb h4 .pic{width:40px;height:40px}.sxsw{width:34px;height:34px;border-radius:50%;border:2px solid rgb(0 0 0/.25);display:inline-block}.sxin{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.sxin .pic{width:44px;height:44px}
+ .sxi.zs .pic{width:28px;height:28px}.sxi.zb .pic{width:74px;height:74px}.sxsz{display:inline-grid;place-items:center;width:40px;height:40px}.sxsz.zs .pic{width:16px!important;height:16px!important}
+ .sxno{position:relative;display:inline-block;width:40px;height:40px}.sxno .nosvg{position:absolute;inset:0;width:100%;height:100%}
  .sxodd{display:grid;grid-template-columns:repeat(var(--n),minmax(0,150px));gap:14px;justify-content:center;margin:10px auto}
  .sxc{aspect-ratio:1;border-radius:24px;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;box-shadow:0 4px 0 var(--line);min-width:84px}.sxc .pic{width:72%;height:72%;pointer-events:none}
  .sxc.ok{border-color:var(--ok);background:var(--okbg)}.sxc.no{animation:sxw .5s;opacity:.55}
@@ -92,12 +103,18 @@ G('sortit',{title:'Sort It!',subj:'Logic',ages:[2,6],desc:'Sort stickers into ba
   odd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="7" r="3"/><circle cx="18" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><rect x="15" y="14" width="6" height="6"/></svg>',
   venn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/></svg>'};
  // ---------- round builders ----------
- function buildSort(){const three=step>=3&&age>=4,useCol=step>=2&&R()<.5;const k=three?3:2;let groups;
+ function buildYoung(){const useSz=R()<.5,per=step<2?2:3;const items=[];
+  if(useSz){shuf(sortit_SIZE).slice(0,per*2).forEach((e,i)=>{const it=sortit_ITEMS.find(x=>x[0]===e);if(it)items.push({it,ans:i<per?'big':'small'})});return{type:'sort',groups:shuf(['big','small']),useSz:true,ex:{},items:shuf(items),placed:[]}}
+  const food=shuf(sortit_ITEMS.filter(i=>i[1]==='fruit'||i[1]==='food')),nf=shuf(sortit_ITEMS.filter(i=>sortit_NOTFOOD.includes(i[0])));
+  food.slice(0,per).forEach(it=>items.push({it,ans:'eat'}));nf.slice(0,per).forEach(it=>items.push({it,ans:'noteat'}));
+  return{type:'sort',groups:['eat','noteat'],ex:{eat:food[per],noteat:nf[per]},items:shuf(items),placed:[]}}
+ function buildSort(){if(age<=3)return buildYoung();const three=step>=3&&age>=4,useCol=step>=2&&R()<.5;const k=three?3:2;let groups;
   for(let a=0;a<50;a++){groups=shuf(useCol?COLS:KINDS).slice(0,k);if(useCol||groups.every(x=>groups.every(y=>!sortit_NEAR[x].includes(y))))break}
   const per=three?(step>=4?3:2):(step===0?2:3);
   const items=[];const ex={};groups.forEach(gk=>{const pool=shuf(useCol?byCol(gk):byKind(gk));const take=pool.slice(0,per);ex[gk]=pool[per]||null;take.forEach(it=>items.push({it,ans:gk}))});
   return{type:'sort',groups,useCol,ex,items:shuf(items),placed:[]}}
- function buildOdd(){const n=step<2&&age<=3?3:4,useCol=step>=2&&R()<.55;let same,odd,gk;
+ function buildOdd(){if(age<=3){const ks=shuf(['fruit','animal','toy']),gk=ks[0],same=shuf(byKind(gk)).slice(0,2),odd=pick(byKind(ks[1]));return{type:'odd',gk,useCol:false,cards:shuf([...same,odd]),odd}}
+  const n=step<2&&age<=4?3:4,useCol=step>=2&&R()<.55;let same,odd,gk;
   for(let a=0;a<80;a++){gk=pick(useCol?COLS:KINDS.filter(k=>byKind(k).length>=n-1));const pool=shuf(useCol?byCol(gk):byKind(gk));if(pool.length<n-1)continue;same=pool.slice(0,n-1);
    const others=sortit_ITEMS.filter(i=>useCol?(i[2]&&i[2]!==gk):(i[1]!==gk&&i[1]!=='thing'&&!sortit_NEAR[gk].includes(i[1])));
    // harder colour rounds: the odd one shares a kind with one of the others, so only colour tells it apart
@@ -126,9 +143,9 @@ G('sortit',{title:'Sort It!',subj:'Logic',ages:[2,6],desc:'Sort stickers into ba
   return c.groups.length===3?t('s3',{a:g(c.groups[0],'nom'),b:g(c.groups[1],'nom'),c:g(c.groups[2],'nom')}):t('s2',{a:g(c.groups[0],'acc'),b:g(c.groups[1],'acc')})}
  function draw(first){const c=cur,q=prompt();let body='';
   if(c.type==='odd')body=`<div class="sxodd" style="--n:${c.cards.length>3&&innerWidth<520?2:c.cards.length}">${c.cards.map((it,i)=>`<button class="sxc" data-o="${i}" aria-label="${esc(nameOf(it))}">${pic(it[0])}</button>`).join('')}</div>`;
-  else{const tray=c.items.map((x,i)=>c.placed.includes(i)?'':`<div class="sxi ${sel===i?'sel':''}" data-i="${i}" role="button" aria-label="${esc(nameOf(x.it))}">${pic(x.it[0])}</div>`).join('');
+  else{const tray=c.items.map((x,i)=>c.placed.includes(i)?'':`<div class="sxi ${sel===i?'sel':''}${c.useSz?(x.ans==='small'?' zs':' zb'):''}" data-i="${i}" role="button" aria-label="${esc(nameOf(x.it))}">${pic(x.it[0])}</div>`).join('');
    body=`<div class="sxtray" id="sxtray">${tray}</div>`;
-   if(c.type==='sort')body+=`<div class="sxbs" style="--n:${c.groups.length}">${c.groups.map(gk=>`<div class="sxb" data-b="${gk}"><h4${la}>${c.useCol?head(gk):(c.ex[gk]?pic(c.ex[gk][0]):'')}<span>${esc(g(gk,'nom'))}</span></h4><div class="sxin">${c.items.map((x,i)=>c.placed.includes(i)&&x.ans===gk?pic(x.it[0]):'').join('')}</div></div>`).join('')}</div>`;
+   if(c.type==='sort')body+=`<div class="sxbs" style="--n:${c.groups.length}">${c.groups.map(gk=>`<div class="sxb" data-b="${gk}"><h4${la}>${c.useCol?head(gk):c.useSz?`<span class="sxsz ${gk==='small'?'zs':''}">${pic('⭐')}</span>`:gk==='noteat'?`<span class="sxno">${pic('🍎')}<svg class="nosvg" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#D23B33" stroke-width="4.5"/><path d="M9 31L31 9" stroke="#D23B33" stroke-width="4.5"/></svg></span>`:(c.ex[gk]?pic(c.ex[gk][0]):'')}<span>${esc(g(gk,'nom'))}</span></h4><div class="sxin">${c.items.map((x,i)=>c.placed.includes(i)&&x.ans===gk?pic(x.it[0]):'').join('')}</div></div>`).join('')}</div>`;
    else body+=venn()}
   ctx.el.innerHTML=`<div class="sxw">${bar()}<div class="sxq"><p${la}>${esc(q)}</p>${sayBtn(q,lang,esc(t('listen')))}</div>${c.type!=='odd'&&!pre&&first?`<p class="muted small"${la}>${esc(t(c.type==='venn'?'howV':'how'))}</p>`:''}${body}<p class="fb" id="fb"${la}></p></div>`;
   bind();if(first){if(pre)speak(q);if(rnd>1){const r=ctx.el.getBoundingClientRect();if(r.bottom>innerHeight&&r.top>0)ctx.el.scrollIntoView({block:'start',behavior:'smooth'})}}}
@@ -163,7 +180,7 @@ G('sortit',{title:'Sort It!',subj:'Logic',ages:[2,6],desc:'Sort stickers into ba
     if(!moved){sel=sel===i?null:i;sfx('tap');if(sel!=null)speak(nameOf(c.items[i].it));$$('.sxi',ctx.el).forEach(s=>s.classList.toggle('sel',+s.dataset.i===sel));return}
     if(ev.type==='pointercancel'){back(el);return}place(i,targetAt(ev.clientX,ev.clientY),el)}}});
   const tapTarget=(tg)=>{if(sel==null||ctx.busy)return;const el=$(`.sxi[data-i="${sel}"]`,ctx.el);place(sel,tg,el)};
-  $$('.sxb',ctx.el).forEach(b=>b.onclick=()=>tapTarget(b.dataset.b));
+  $$('.sxb',ctx.el).forEach(b=>b.onclick=()=>{if(sel==null){speak(g(b.dataset.b,'nom'));return}tapTarget(b.dataset.b)});
   const v=$('#sxv',ctx.el);if(v)v.onclick=e=>{if(sel==null)return;tapTarget(targetAt(e.clientX,e.clientY))}}
  const onPause=()=>{if(!ctx.el.isConnected){removeEventListener('llc-pause',onPause);return}$$('.sxi.drag',ctx.el).forEach(el=>{el.onpointermove=el.onpointerup=null;back(el)})};
  addEventListener('llc-pause',onPause);

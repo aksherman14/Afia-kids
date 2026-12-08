@@ -25,10 +25,10 @@ for sub in ['fonts','icons']:
     os.makedirs(f'{D}/{sub}',exist_ok=True)
     for f in glob.glob(f'/home/claude/dist/{sub}/*'): shutil.copy(f,f'{D}/{sub}/')
 # bundled media: voice clips and artwork (kept in a long-lived cache so app updates don't re-download them)
-for sub,src in [('audio','/home/claude/voice/out'),('art','/home/claude/art/out')]:
+for sub,src in [('audio','/home/claude/voice/out'),('art','/home/claude/art/out'),('art-signs','/home/claude/art/signs')]:
     os.makedirs(f'{D}/{sub}',exist_ok=True)
     for f in glob.glob(f'{src}/*'): shutil.copy(f,f'{D}/{sub}/')
-media=[sub+'/'+os.path.basename(f) for sub in ['audio','art'] for f in sorted(glob.glob(f'{D}/{sub}/*'))]
+media=[sub+'/'+os.path.basename(f) for sub in ['audio','art','art-signs'] for f in sorted(glob.glob(f'{D}/{sub}/*'))]
 man={"name":"Little Language Club","short_name":"Little Club","description":"Ad-free learning, Quran and games for Muslim families.","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#F8F5EE","theme_color":"#F8F5EE",
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 open(f'{D}/manifest.webmanifest','w').write(json.dumps(man,indent=1))
@@ -37,7 +37,7 @@ sw=f"""// Little Language Club — offline service worker. Version {V}
 const V='llc-{V}';const PRE={json.dumps(pre)};const MEDIA={json.dumps(media)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)))}});
 self.addEventListener('message',e=>{{if(e.data==='skip')self.skipWaiting()}});
-self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('llc-')&&k!==V&&k!=='llc-quran-audio'&&k!=='llc-quran-text'&&k!=='llc-media').map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(fillMedia))}});
+self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('llc-')&&k!==V&&k!=='llc-quran-audio'&&k!=='llc-quran-text'&&k!=='llc-media').map(k=>caches.delete(k)))).then(()=>{{fillMedia().catch(()=>{{}});return self.clients.claim()}}))}});// media fill runs in the background: activation (and the first page load) must not wait for every clip
 async function fillMedia(){{const c=await caches.open('llc-media');const have=new Set((await c.keys()).map(r=>new URL(r.url).pathname.split('/').slice(-2).join('/')));for(const m of MEDIA){{if(have.has(m))continue;try{{const r=await fetch(m);if(r.ok)await c.put(m,r)}}catch(e){{}}}}}}
 self.addEventListener('fetch',e=>{{const u=new URL(e.request.url);if(e.request.method!=='GET')return;
  if(u.hostname==='cdn.islamic.network'){{e.respondWith(caches.open('llc-quran-audio').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(res=>{{if(res.ok)c.put(e.request,res.clone());return res}}))));return}}

@@ -1,5 +1,6 @@
-// ================= THEN & NOW (History, ages 2–6) — reviews/lead-history-geography.md #1 =================
-// Sort everyday objects into "Long ago" / "Today", and match an old tool to the one that does the same job today.
+// ================= THEN & NOW (History, ages 4–7) — reviews/lead-history-geography.md #1 =================
+// Owner fix: ages 4+ only. Mode 1 shows an OLD tool and the NEW tool that does the same job side by side: "Which one is from long ago?"
+// (always a fair comparison — no animals or things that are just as common today). Mode 2 matches an old tool to today's tool.
 // Objects only (drawn SVG or closed-eye stickers via pic()); no people, no faces, no instruments. The past is "how people did it then".
 const thennow_t=(en,uz,ru,ar)=>L4({en,uz,ru,ar});
 const thennow_svg=b=>`<svg viewBox="0 0 64 64" class="tnsvg" aria-hidden="true">${b}</svg>`;
@@ -30,6 +31,12 @@ const thennow_D={
  wash:'<path d="M8 34h48l-5 22H13z" fill="#9AA6B2"/><ellipse cx="32" cy="34" rx="24" ry="4" fill="#7FB8E8"/><rect x="34" y="9" width="16" height="31" rx="2" fill="#C9A66B"/><path d="M36 15h12M36 19h12M36 23h12M36 27h12" stroke="#8C6A3A" stroke-width="2"/>',
  washer:'<rect x="10" y="6" width="44" height="52" rx="5" fill="#EEF2F5" stroke="#9AA6B2" stroke-width="2"/><path d="M10 16h44" stroke="#9AA6B2" stroke-width="2"/><circle cx="18" cy="11" r="2" fill="#5B8BD0"/><circle cx="24" cy="11" r="2" fill="#9AA6B2"/><circle cx="32" cy="37" r="14" fill="#CFE8F7" stroke="#6C757D" stroke-width="3"/><path d="M22 40c6 4 14 4 20 0" stroke="#5BA7E0" stroke-width="3" fill="none"/>',
  hour:'<path d="M18 6h28M18 58h28" stroke="#8C5A2B" stroke-width="4" stroke-linecap="round"/><path d="M21 8c0 14 22 16 22 24S21 42 21 56h22c0-14-22-16-22-24S43 22 43 8z" fill="#F3E3B8" stroke="#8C7A62" stroke-width="2"/><path d="M26 52c2-6 10-6 12 0z" fill="#D9B45A"/>',
+ astro:'<circle cx="32" cy="10" r="5" fill="none" stroke="#8C6A2A" stroke-width="3"/><rect x="29" y="13" width="6" height="4" fill="#8C6A2A"/><circle cx="32" cy="38" r="22" fill="#D9A93F" stroke="#8C6A2A" stroke-width="3"/><circle cx="32" cy="38" r="15" fill="none" stroke="#8C6A2A" stroke-width="1.5"/><path d="M14 38h36M32 20v36" stroke="#8C6A2A" stroke-width="1.2"/><path d="M19 28l26 20" stroke="#5A3E14" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="38" r="2.5" fill="#5A3E14"/>',
+ mapphone:'<rect x="18" y="4" width="28" height="56" rx="6" fill="#2F3640"/><rect x="21" y="10" width="22" height="40" rx="2" fill="#CFE8C8"/><path d="M21 22h22M21 38h22M29 10v40" stroke="#fff" stroke-width="2.5"/><path d="M36 15c-4 0-6 3-6 6 0 4 6 10 6 10s6-6 6-10c0-3-2-6-6-6z" fill="#D2553F"/><circle cx="36" cy="21" r="2" fill="#fff"/><circle cx="32" cy="55" r="2.5" fill="#666"/>',
+ fire:'<path d="M18 6h28l-3 13a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5z" fill="#5A5A5A"/><rect x="16" y="4" width="32" height="5" rx="2" fill="#444"/><path d="M32 52c-10-3-11-13-5-19 0 4 3 6 5 6-2-5 1-10 6-13-1 5 5 8 5 14 0 7-4 11-11 12z" fill="#F08A24"/><path d="M32 52c-4-2-4-7-1-10 1 3 3 4 4 4 0-3 2-5 4-6 0 4 1 6 0 9-1 2-4 3-7 3z" fill="#F5C842"/><path d="M10 58l44-8M10 50l44 8" stroke="#7A4A2A" stroke-width="5" stroke-linecap="round"/>',
+ stove:'<rect x="8" y="22" width="48" height="36" rx="4" fill="#E8EEF3" stroke="#9AA6B2" stroke-width="2"/><rect x="14" y="34" width="36" height="18" rx="2" fill="#5A6573"/><path d="M18 38h28" stroke="#9AA6B2" stroke-width="2"/><circle cx="14" cy="28" r="2" fill="#5A6573"/><circle cx="21" cy="28" r="2" fill="#5A6573"/><rect x="14" y="17" width="14" height="4" rx="2" fill="#5A6573"/><rect x="36" y="17" width="14" height="4" rx="2" fill="#5A6573"/><path d="M17 15l2-4 2 4M24 15l2-4M39 15l2-4 2 4M46 15l2-4" stroke="#5BA7E0" stroke-width="2" fill="none"/>',
+ coaliron:'<path d="M8 48h48l-6-20H22C14 28 8 36 8 48z" fill="#4A4A4A"/><path d="M13 40h40" stroke="#E36A2A" stroke-width="2" stroke-dasharray="3 3"/><path d="M24 28c0-8 4-14 12-14s10 6 10 14" stroke="#7A4A2A" stroke-width="5" fill="none"/><circle cx="20" cy="35" r="2" fill="#F08A24"/><circle cx="28" cy="35" r="2" fill="#F08A24"/><circle cx="36" cy="35" r="2" fill="#F08A24"/><path d="M8 52h48" stroke="#333" stroke-width="3"/>',
+ eiron:'<path d="M6 46h50c0-12-6-22-20-22H22C14 24 6 34 6 46z" fill="#6C8FD6"/><path d="M6 46h50v5H6z" fill="#B5BDC6"/><path d="M26 24c0-6 4-10 12-10h10c4 0 6 3 6 6" stroke="#4A5563" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54 20c4 0 7 4 7 10" stroke="#333" stroke-width="2" fill="none"/><circle cx="30" cy="36" r="3" fill="#fff"/>',
  now:'<circle cx="32" cy="32" r="12" fill="#F5C842"/>'+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<path d="M${(32+17*Math.cos(a)).toFixed(1)} ${(32+17*Math.sin(a)).toFixed(1)}L${(32+25*Math.cos(a)).toFixed(1)} ${(32+25*Math.sin(a)).toFixed(1)}" stroke="#F2B233" stroke-width="4" stroke-linecap="round"/>`}).join('')};
 // pairs: [old, new, job sentence]; s = sticker emoji in ART, d = drawn key. lv = first tier it appears in.
 const thennow_P=[
@@ -37,38 +44,36 @@ const thennow_P=[
   j:['Long ago, people lit an oil lamp to see at night. Today we switch on a light bulb.','Qadimda odamlar kechasi koʻrish uchun moy chiroq yoqishgan. Bugun biz elektr lampochkani yoqamiz.','Давным-давно, чтобы видеть ночью, зажигали масляную лампу. Сегодня мы включаем лампочку.','قديمًا كان الناس يُشعلون سراج الزيت ليروا في الليل. واليوم نُشغّل المصباح الكهربائي.']},
  {lv:0,o:{d:'well',n:['Well and bucket','Quduq va chelak','Колодец и ведро','بئر ودلو']},w:{d:'tap',n:['Water tap','Suv jumragi','Водопроводный кран','صنبور الماء']},
   j:['Long ago, people pulled water up from a well in a bucket. Today water comes from a tap.','Qadimda odamlar suvni quduqdan chelakda tortib olishgan. Bugun suv jumrakdan keladi.','Давным-давно воду доставали из колодца ведром. Сегодня вода течёт из крана.','قديمًا كان الناس يرفعون الماء من البئر بالدلو. واليوم يأتي الماء من الصنبور.']},
- {lv:0,o:{s:'🐫',n:['Camel','Tuya','Верблюд','جمل']},w:{d:'car',n:['Car','Mashina','Машина','سيارة']},
-  j:['Long ago, people crossed the desert on camels. Today many people travel by car.','Qadimda odamlar choʻlni tuyada kesib oʻtishgan. Bugun koʻp odamlar mashinada yuradi.','Давным-давно пустыню пересекали на верблюдах. Сегодня многие ездят на машине.','قديمًا كان الناس يعبرون الصحراء على الجمال. واليوم يسافر كثير من الناس بالسيارة.']},
- {lv:0,o:{s:'✉',n:['Letter','Xat','Письмо','رسالة']},w:{d:'phone',n:['Phone','Telefon','Телефон','هاتف']},
-  j:['Long ago, people sent a letter and waited many days for an answer. Today we can call on a phone.','Qadimda odamlar xat yuborib, javobni koʻp kun kutishgan. Bugun telefonda qoʻngʻiroq qila olamiz.','Давным-давно отправляли письмо и много дней ждали ответа. Сегодня можно позвонить по телефону.','قديمًا كان الناس يرسلون رسالة وينتظرون الرد أيامًا كثيرة. واليوم نتصل بالهاتف.']},
- {lv:0,o:{s:'🐴',n:['Horse','Ot','Лошадь','حصان']},w:{d:'bus',n:['Bus','Avtobus','Автобус','حافلة']},
-  j:['Long ago, people rode horses to get around town. Today many people ride a bus.','Qadimda odamlar shaharda otda yurishgan. Bugun koʻp odamlar avtobusda yuradi.','Давным-давно по городу ездили на лошадях. Сегодня многие ездят на автобусе.','قديمًا كان الناس يتنقلون في المدينة على الخيل. واليوم يركب كثيرون الحافلة.']},
- {lv:0,o:{d:'scroll',n:['Scroll','Qogʻoz oʻrami','Свиток','لفافة']},w:{s:'📖',n:['Book','Kitob','Книга','كتاب']},
-  j:['Long ago, people wrote on long rolled-up scrolls. Today we read books with pages.','Qadimda odamlar uzun oʻramlarga yozishgan. Bugun sahifali kitoblarni oʻqiymiz.','Давным-давно писали на длинных свитках. Сегодня мы читаем книги со страницами.','قديمًا كان الناس يكتبون على لفائف طويلة. واليوم نقرأ كتبًا ذات صفحات.']},
- {lv:1,o:{d:'jug',n:['Clay jug','Sopol koʻza','Глиняный кувшин','جرّة فخار']},w:{d:'fridge',n:['Fridge','Muzlatgich','Холодильник','ثلاجة']},
+ {lv:0,o:{d:'jug',n:['Clay jug','Sopol koʻza','Глиняный кувшин','جرّة فخار']},w:{d:'fridge',n:['Fridge','Muzlatgich','Холодильник','ثلاجة']},
   j:['Long ago, a clay jug kept drinking water cool. Today a fridge keeps food and water cold.','Qadimda sopol koʻza ichimlik suvini salqin saqlagan. Bugun muzlatgich ovqat va suvni sovuq saqlaydi.','Давным-давно глиняный кувшин сохранял воду прохладной. Сегодня холодильник хранит еду и воду холодными.','قديمًا كانت جرّة الفخار تُبقي ماء الشرب باردًا. واليوم تحفظ الثلاجة الطعام والماء باردين.']},
  {lv:1,o:{d:'qalam',n:['Reed pen and ink','Qamish qalam va siyoh','Тростниковое перо и чернила','قلم القصب والحبر']},w:{s:'✏',n:['Pencil','Qalam','Карандаш','قلم رصاص']},
   j:['Long ago, people wrote with a reed pen dipped in ink. Today we often write with a pencil.','Qadimda odamlar siyohga botirilgan qamish qalam bilan yozishgan. Bugun koʻpincha qalam bilan yozamiz.','Давным-давно писали тростниковым пером, макая его в чернила. Сегодня мы часто пишем карандашом.','قديمًا كان الناس يكتبون بقلم القصب المغموس في الحبر. واليوم نكتب غالبًا بقلم الرصاص.']},
  {lv:1,o:{d:'sundial',n:['Sundial','Quyosh soati','Солнечные часы','المزولة']},w:{d:'clock',n:['Clock','Soat','Часы','ساعة']},
   j:['Long ago, people told the time from the sun’s shadow on a sundial. Today we look at a clock.','Qadimda odamlar vaqtni quyosh soatidagi soyadan bilishgan. Bugun soatga qaraymiz.','Давным-давно время узнавали по тени на солнечных часах. Сегодня мы смотрим на часы.','قديمًا كان الناس يعرفون الوقت من ظل الشمس على المزولة. واليوم ننظر إلى الساعة.']},
- {lv:1,o:{d:'fan',n:['Hand fan','Yelpigʻich','Веер','مروحة يدوية']},w:{d:'efan',n:['Electric fan','Elektr ventilyator','Вентилятор','مروحة كهربائية']},
+ {lv:0,o:{d:'fan',n:['Hand fan','Yelpigʻich','Веер','مروحة يدوية']},w:{d:'efan',n:['Electric fan','Elektr ventilyator','Вентилятор','مروحة كهربائية']},
   j:['Long ago, people waved a hand fan on hot days. Today an electric fan blows the air.','Qadimda odamlar issiq kunlarda yelpigʻich bilan yelpinishgan. Bugun elektr ventilyator shamol beradi.','Давным-давно в жару обмахивались веером. Сегодня дует электрический вентилятор.','قديمًا كان الناس يحرّكون المروحة اليدوية في الأيام الحارة. واليوم تدفع المروحة الكهربائية الهواء.']},
- {lv:1,o:{d:'dhow',n:['Sailing ship','Yelkanli kema','Парусник','مركب شراعي']},w:{s:'✈',n:['Aeroplane','Samolyot','Самолёт','طائرة']},
+ {lv:0,o:{d:'dhow',n:['Sailing ship','Yelkanli kema','Парусник','مركب شراعي']},w:{s:'✈',n:['Aeroplane','Samolyot','Самолёт','طائرة']},
   j:['Long ago, travellers crossed the sea in sailing ships for many weeks. Today a plane flies there in hours.','Qadimda sayohatchilar dengizni yelkanli kemada koʻp haftalab kesib oʻtishgan. Bugun samolyot u yerga bir necha soatda uchib boradi.','Давным-давно путешественники много недель плыли по морю на парусниках. Сегодня самолёт долетает за несколько часов.','قديمًا كان المسافرون يعبرون البحر بالمراكب الشراعية أسابيع كثيرة. واليوم تصل الطائرة في ساعات.']},
  {lv:2,o:{d:'abacus',n:['Abacus','Choʻt','Счёты','المِعداد']},w:{d:'calc',n:['Calculator','Kalkulyator','Калькулятор','آلة حاسبة']},
   j:['Long ago, shopkeepers counted by moving beads on an abacus. Today we can use a calculator.','Qadimda doʻkondorlar choʻt toshlarini surib sanashgan. Bugun kalkulyatordan foydalanamiz.','Давным-давно продавцы считали, передвигая костяшки на счётах. Сегодня можно считать на калькуляторе.','قديمًا كان التجار يعدّون بتحريك الخرزات على المعداد. واليوم نستخدم الآلة الحاسبة.']},
  {lv:2,o:{d:'broom',n:['Palm-leaf broom','Supurgi','Веник из листьев','مكنسة من سعف النخل']},w:{d:'vacuum',n:['Vacuum cleaner','Changyutgich','Пылесос','مكنسة كهربائية']},
   j:['Long ago, people swept with a broom made of palm leaves. Today many homes also use a vacuum cleaner.','Qadimda odamlar xurmo bargidan qilingan supurgi bilan supurishgan. Bugun koʻp uylarda changyutgich ham bor.','Давным-давно подметали веником из пальмовых листьев. Сегодня во многих домах есть и пылесос.','قديمًا كان الناس يكنسون بمكنسة من سعف النخل. واليوم في كثير من البيوت مكنسة كهربائية أيضًا.']},
- {lv:2,o:{d:'mortar',n:['Mortar and pestle','Hovoncha','Ступка и пестик','الهاون']},w:{d:'blender',n:['Blender','Blender','Блендер','خلّاط']},
+ {lv:1,o:{d:'mortar',n:['Mortar and pestle','Hovoncha','Ступка и пестик','الهاون']},w:{d:'blender',n:['Blender','Blender','Блендер','خلّاط']},
   j:['Long ago, people crushed spices in a mortar with a pestle. Today a blender can chop and mix.','Qadimda odamlar ziravorlarni hovonchada ezishgan. Bugun blender maydalaydi va aralashtiradi.','Давным-давно специи толкли в ступке пестиком. Сегодня блендер измельчает и смешивает.','قديمًا كان الناس يسحقون التوابل في الهاون. واليوم يقطّع الخلّاط ويخلط.']},
- {lv:2,o:{d:'wash',n:['Washtub and washboard','Togʻora va kir taxtasi','Корыто и стиральная доска','طست ولوح غسيل']},w:{d:'washer',n:['Washing machine','Kir yuvish mashinasi','Стиральная машина','غسّالة']},
-  j:['Long ago, people washed clothes by hand in a tub. Today a washing machine does the scrubbing.','Qadimda odamlar kiyimlarni togʻorada qoʻlda yuvishgan. Bugun kirni kir yuvish mashinasi yuvadi.','Давным-давно одежду стирали руками в корыте. Сегодня стирает стиральная машина.','قديمًا كان الناس يغسلون الثياب بأيديهم في الطست. واليوم تغسلها الغسّالة.']}];
+ {lv:0,o:{d:'wash',n:['Washtub and washboard','Togʻora va kir taxtasi','Корыто и стиральная доска','طست ولوح غسيل']},w:{d:'washer',n:['Washing machine','Kir yuvish mashinasi','Стиральная машина','غسّالة']},
+  j:['Long ago, people washed clothes by hand in a tub. Today a washing machine does the scrubbing.','Qadimda odamlar kiyimlarni togʻorada qoʻlda yuvishgan. Bugun kirni kir yuvish mashinasi yuvadi.','Давным-давно одежду стирали руками в корыте. Сегодня стирает стиральная машина.','قديمًا كان الناس يغسلون الثياب بأيديهم في الطست. واليوم تغسلها الغسّالة.']},
+ {lv:1,o:{d:'fire',n:['Wood fire','Oʻtin olovi','Костёр из дров','نار الحطب']},w:{d:'stove',n:['Stove','Gaz plita','Плита','موقد']},
+  j:['Long ago, people cooked their food over a wood fire. Today many homes cook on a stove.','Qadimda odamlar ovqatni oʻtin olovida pishirishgan. Bugun koʻp uylarda plitada pishiriladi.','Давным-давно еду готовили на костре из дров. Сегодня во многих домах готовят на плите.','قديمًا كان الناس يطبخون طعامهم على نار الحطب. واليوم تطبخ بيوت كثيرة على الموقد.']},
+ {lv:1,o:{d:'coaliron',n:['Coal iron','Choʻgʻli dazmol','Угольный утюг','مكواة الفحم']},w:{d:'eiron',n:['Electric iron','Elektr dazmol','Электрический утюг','مكواة كهربائية']},
+  j:['Long ago, people filled a heavy iron with hot coals to smooth their clothes. Today we use an electric iron.','Qadimda odamlar kiyimni tekislash uchun ogʻir dazmolga choʻgʻ solishgan. Bugun elektr dazmoldan foydalanamiz.','Давным-давно в тяжёлый утюг клали горячие угли, чтобы гладить одежду. Сегодня мы гладим электрическим утюгом.','قديمًا كان الناس يضعون الجمر في مكواة ثقيلة ليكووا ثيابهم. واليوم نستخدم المكواة الكهربائية.']},
+ {lv:2,o:{d:'astro',n:['Astrolabe','Usturlob','Астролябия','الأسطرلاب']},w:{d:'mapphone',n:['Map on a phone','Telefondagi xarita','Карта в телефоне','خريطة في الهاتف']},
+  j:['Long ago, travellers used an astrolabe and the stars to find their way. Today a map on a phone shows the way.','Qadimda sayohatchilar yoʻl topish uchun usturlob va yulduzlardan foydalanishgan. Bugun telefondagi xarita yoʻlni koʻrsatadi.','Давным-давно путешественники находили путь по звёздам с помощью астролябии. Сегодня путь показывает карта в телефоне.','قديمًا كان المسافرون يستعينون بالأسطرلاب والنجوم ليعرفوا طريقهم. واليوم تُرينا الخريطة في الهاتف الطريق.']}];
 const thennow_la=a=>thennow_t(a[0],a[1],a[2],a[3]);
 const thennow_img=x=>x.s?pic(x.s,'tnpic'):thennow_svg(thennow_D[x.d]);
-G('thennow',{title:'Then & Now',subj:'History',ages:[2,6],
- desc:'Long ago or today? Sort everyday objects and match old tools to the new ones that do the same job.',
+G('thennow',{title:'Then & Now',subj:'History',ages:[4,7],
+ desc:'Which one is from long ago? Compare an old tool with the new one that does the same job, then match old tools to today’s.',
  t4:{en:'Then & Now',uz:'Oldin va hozir',ru:'Тогда и сейчас',ar:'قديمًا واليوم'},
- d4:{en:'Long ago or today? Sort everyday objects and match old tools to the new ones that do the same job.',uz:'Qadimdami yoki bugunmi? Buyumlarni saralang va eski asboblarni shu ishni qiladigan yangilariga moslang.',ru:'Давно или сегодня? Разложи предметы и найди, что сегодня делает ту же работу, что старые вещи.',ar:'قديمًا أم اليوم؟ صنّف الأشياء وطابق الأدوات القديمة مع الجديدة التي تقوم بالعمل نفسه.'},
+ d4:{en:'Which one is from long ago? Compare an old tool with the new one that does the same job, then match old tools to today’s.',uz:'Qaysi biri qadimdan? Eski asbobni shu ishni qiladigan yangisi bilan solishtiring, keyin eski asboblarni bugungilariga moslang.',ru:'Что было давным-давно? Сравни старую вещь с новой, которая делает ту же работу, потом подбери пары.',ar:'أيّهما من قديم الزمان؟ قارن الأداة القديمة بالجديدة التي تقوم بالعمل نفسه، ثم طابق الأدوات القديمة بأدوات اليوم.'},
  run(ctx){
  css('tncss',`.tnw{max-width:720px;margin:0 auto}.tnsvg{width:100%;height:100%;display:block}.tnw .pic.tnpic,.qopts.pics .opt .tnopt .pic.tnpic,.tnq .pic.tnpic{width:100%;height:100%;object-fit:contain;display:block}.tnopt .im{display:block}
  .tncard{width:min(240px,60vw);margin:6px auto 10px;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:14px 14px 10px;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 6px 0 var(--line);position:relative;z-index:3}
@@ -78,47 +83,35 @@ G('thennow',{title:'Then & Now',subj:'History',ages:[2,6],
  .tnbin .ic{width:54px;height:54px}.tnbin.old{background:#F3E8D6}.tnbin.new{background:#E2EEF6}.tnbin.hot{border-style:solid;border-color:var(--pri);transform:scale(1.03)}.tnbin .got{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.tnbin .got i{width:34px;height:34px;display:block}
  .tnfact{min-height:3em;text-align:center;margin:10px 4px 0}.tndots{display:flex;gap:6px;justify-content:center;margin:4px 0}.tndots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.tndots i.f{background:var(--ok)}
  .tnq{width:120px;height:120px;margin:0 auto 4px}.tnopt{display:flex;flex-direction:column;align-items:center;gap:4px}.tnopt .im{width:76px;height:76px}.tnopt span{font-size:15px;font-weight:800}
+ .tnpair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}.tnpc{position:relative;border:3px solid var(--line);border-radius:24px;background:var(--card);padding:12px 8px 10px;min-height:180px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 0 var(--line);cursor:pointer}
+ .tnpc .im{width:min(140px,36vw);height:min(140px,36vw)}.tnpc b{font-size:18px}.tnpc .tntag{min-height:1.4em;font-weight:900;font-size:16px}.tnpc.old{border-color:#B07A3A;background:#F3E8D6}.tnpc.new{border-color:#5B8BD0;background:#E2EEF6}.tnpc.no{opacity:.6}.tnpc.shake{animation:tnsh .4s}.tnnext{min-height:72px;min-width:160px;font-size:20px}
  @media(max-width:420px){.tnbin{min-height:112px;font-size:17px}}`);
  const p=ctx.p,pre=isPreReader(p),lang=curLang(),age=p.age!=null?+p.age:5,T=thennow_t;
  const talk=s=>{if(pre||age<=6)say(s,lang)};// every prompt is spoken for this age group
  const tr=tier(ctx,3),pool=thennow_P.filter(x=>x.lv<=tr);
  let mode=['sort','match'].includes(p.tnMode)?p.tnMode:'sort';
- const MODES=[['sort',T('Sort','Saralash','Разложи','صنّف')],['match',T('Match','Moslash','Найди пару','طابِق')]];
+ const MODES=[['sort',T('Which is older?','Qaysi biri eski?','Что старее?','أيّهما أقدم؟')],['match',T('Match','Moslash','Найди пару','طابِق')]];
  // no-repeat queue of pairs across rounds
  const nextPairs=n=>{p.tnQ=(p.tnQ||[]).filter(i=>thennow_P[i]&&thennow_P[i].lv<=tr);if(p.tnQ.length<n)p.tnQ=p.tnQ.concat(shuffle(pool.map(x=>thennow_P.indexOf(x)).filter(i=>!p.tnQ.includes(i))));const out=p.tnQ.splice(0,n);save();return out.map(i=>thennow_P[i])};
  function shell(){ctx.el.innerHTML=`<div class="tnw"><div class="seg" role="group">${MODES.map(([k,n])=>`<button data-m="${k}" class="${k===mode?'on':''}" aria-pressed="${k===mode}">${esc(n)}</button>`).join('')}</div><div id="tnm"></div></div>`;
   $$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{if(ctx.busy)return;mode=b.dataset.m;p.tnMode=mode;save();sfx('tap');start()});return $('#tnm',ctx.el)}
  function start(){const box=shell();(mode==='match'?match:sort)(box)}
- // ---------- SORT: long ago / today ----------
+ // ---------- WHICH IS OLDER: an old tool and today's tool that do the same job, side by side ----------
  function sort(box){
-  const nP=[2,3,4][tr];const prs=nextPairs(nP);
-  const deck=shuffle(prs.flatMap(x=>[{x:x.o,old:true,pr:x},{x:x.w,old:false,pr:x}]));
-  let i=0,miss=0;const got={o:[],w:[]};
-  const q=T('Is this from long ago, or from today?','Bu qadimdanmi yoki bugundanmi?','Это из давних времён или из сегодня?','هل هذا من قديم الزمان أم من اليوم؟');
-  function draw(fact){const c=deck[i];
-   box.innerHTML=`<p class="prompt" style="text-align:center">${esc(q)} ${sayBtn(q+(c?' '+thennow_la(c.x.n):''),lang,T('Listen','Tinglash','Слушать','استمع'))}</p>
-   <p class="hint" style="text-align:center;margin-top:-6px">${esc(T('Tap a basket, or drag the picture into it.','Savatni bosing yoki rasmni unga suring.','Нажми на корзину или перетащи в неё картинку.','اضغط على السلة أو اسحب الصورة إليها.'))}</p>
-   <div class="tndots" aria-hidden="true">${deck.map((_,k)=>`<i class="${k<i?'f':''}"></i>`).join('')}</div>
-   ${c?`<div class="tncard" id="tnc" role="img" aria-label="${esc(thennow_la(c.x.n))}"><div class="im">${thennow_img(c.x)}</div><b>${esc(thennow_la(c.x.n))}</b></div>`:''}
-   <div class="tnbins"><button class="tnbin old" data-b="o"><span class="ic">${thennow_svg(thennow_D.hour)}</span>${esc(T('Long ago','Qadimda','Давным-давно','قديمًا'))}<span class="got">${got.o.map(x=>`<i>${thennow_img(x)}</i>`).join('')}</span></button>
-   <button class="tnbin new" data-b="w"><span class="ic">${thennow_svg(thennow_D.now)}</span>${esc(T('Today','Bugun','Сегодня','اليوم'))}<span class="got">${got.w.map(x=>`<i>${thennow_img(x)}</i>`).join('')}</span></button></div>
-   <p class="tnfact" id="tnf" aria-live="polite">${fact?esc(fact):''}</p>`;
-   $$('[data-b]',box).forEach(b=>b.onclick=()=>choose(b.dataset.b));
-   const card=$('#tnc',box);if(card)drag(card);
-   if(c&&!fact)setTimeout(()=>{if(box.isConnected&&deck[i]===c)talk(q+' '+thennow_la(c.x.n))},250)}
-  function drag(card){card.onpointerdown=e=>{e.preventDefault();card.setPointerCapture(e.pointerId);const x0=e.clientX,y0=e.clientY;let moved=false,hot=null;card.classList.add('drag');card.classList.remove('back');
-   const bins=$$('[data-b]',box);
-   card.onpointermove=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;card.style.transform=`translate(${dx}px,${dy}px) scale(.9)`;
-    hot=bins.find(b=>{const r=b.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom})||null;bins.forEach(b=>b.classList.toggle('hot',b===hot))};
-   card.onpointerup=card.onpointercancel=()=>{card.onpointermove=card.onpointerup=card.onpointercancel=null;card.classList.remove('drag');bins.forEach(b=>b.classList.remove('hot'));
-    if(hot){choose(hot.dataset.b);return}card.classList.add('back');card.style.transform='';if(!moved){const c=deck[i];if(c)say(thennow_la(c.x.n),lang)}}}}
-  function choose(b){const c=deck[i];if(!c||ctx.busy)return;const ok=(b==='o')===c.old;
-   if(!ok){miss++;if(!pre&&!ctx.gentle)sfx('bad');else sfx('tap');const card=$('#tnc',box);if(card){card.style.transform='';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake')}
-    const m=T('Hmm, look again!','Hmm, yana bir qarang!','Хм, посмотри ещё раз!','همم، انظر مرة أخرى!');const f=$('#tnf',box);if(f)f.textContent=m;talk(m);return}
-   sfx('good');(c.old?got.o:got.w).push(c.x);i++;const fact=thennow_la(c.pr.j);talk(fact);
-   if(i>=deck.length){draw(fact);setTimeout(()=>{if(box.isConnected)ctx.win(T('Well done! You sorted them all.','Barakalla! Hammasini saraladingiz.','Молодец! Всё разложено.','أحسنت! صنّفتها كلها.'),miss===0,start,'past and present')},pre?2600:1400);return}
-   draw(fact)}
-  draw('')}
+  const prs=nextPairs([3,4,5][tr]);let i=0,miss=0,done=false;
+  const q=T('Which one is from long ago?','Qaysi biri qadimdan qolgan?','Что из этого было давным-давно?','أيّهما من قديم الزمان؟');
+  function draw(){const pr=prs[i],sw=Math.random()<.5,two=sw?[pr.w,pr.o]:[pr.o,pr.w];done=false;
+   box.innerHTML=`<p class="prompt" style="text-align:center">${esc(q)} ${sayBtn(q,lang,T('Listen','Tinglash','Слушать','استمع'))}</p>
+   <div class="tndots" aria-hidden="true">${prs.map((_,k)=>`<i class="${k<i?'f':''}"></i>`).join('')}</div>
+   <div class="tnpair">${two.map((x,k)=>`<button class="tnpc" data-k="${k}" aria-label="${esc(thennow_la(x.n))}"><span class="im">${thennow_img(x)}</span><b>${esc(thennow_la(x.n))}</b><span class="tntag"></span></button>`).join('')}</div>
+   <p class="tnfact" id="tnf" aria-live="polite"></p><div class="row" style="justify-content:center"><button class="btn pri tnnext" id="tnn" style="visibility:hidden">${esc(T('Next','Keyingisi','Дальше','التالي'))} ›</button></div>`;
+   $$('.tnpc',box).forEach(b=>b.onclick=()=>{if(done||ctx.busy)return;const x=two[+b.dataset.k];
+    if(x!==pr.o){if(b.classList.contains('no'))return;miss++;b.classList.add('no','shake');sfx(!pre&&!ctx.gentle?'bad':'tap');
+     const m=T('Not this one — this is how we do it today. Look again!','Bu emas — bu bugungi usul. Yana qarang!','Не это — так делают сегодня. Посмотри ещё раз!','ليس هذا — هكذا نفعلها اليوم. انظر مرة أخرى!');$('#tnf',box).textContent=m;talk(m);return}
+    done=true;sfx('good');$$('.tnpc',box).forEach(c=>{const old=two[+c.dataset.k]===pr.o;c.classList.remove('no','shake');c.classList.add(old?'old':'new');$('.tntag',c).textContent=old?T('Long ago','Qadimda','Давным-давно','قديمًا'):T('Today','Bugun','Сегодня','اليوم')});
+    const fact=thennow_la(pr.j);$('#tnf',box).textContent=fact;talk(fact);const n=$('#tnn',box);n.style.visibility='visible';n.onclick=()=>{sfx('tap');i++;if(i>=prs.length){ctx.win(T('Well done! You know long ago from today.','Barakalla! Qadimni bugundan ajrata olasiz.','Молодец! Ты отличаешь старое от нового.','أحسنت! تعرف القديم من الجديد.'),miss===0,start,'past and present')}else draw()}});
+   setTimeout(()=>{if(box.isConnected&&prs[i]===pr&&!done)talk(q)},250)}
+  draw()}
  // ---------- MATCH: old tool → today's tool (standard quizRun test) ----------
  function match(box){
   const nQ=[3,4,5][tr],nO=pre?Math.min(3,2+tr):[2,3,4][tr];

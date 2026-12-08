@@ -4,7 +4,7 @@
 // Arabic grids run right-to-left. Uzbek oʻ gʻ sh ch are one square. No sacred or deen words in grids.
 const MINICROSSWORD_DEF={apple:'A round fruit that grows on a tree',cat:'A small pet that says "meow"',dog:'A pet that barks and wags its tail',house:'A building where a family lives',lemon:'A sour yellow fruit',
  egg:'A hen lays it',milk:'A white drink that comes from cows',honey:'Sweet food that bees make',salt:'White grains that make food salty',corn:'Yellow grains on a cob',juice:'A drink squeezed from fruit',cake:'A sweet baked treat for a party',
- sheep:'A farm animal with a woolly coat',cow:'A farm animal that gives us milk',hen:'A farm bird that lays eggs',chick:'A baby hen',lion:'A big wild cat with a mane',zebra:'A wild horse with black and white stripes',
+ sheep:'A farm animal with a woolly coat',cow:'A farm animal that gives us milk',hen:'A farm bird that lays eggs',chick:'A baby chicken',lion:'A big wild cat with a mane',zebra:'A wild horse with black and white stripes',
  bear:'A big furry animal that sleeps in winter',wolf:'A wild animal like a big dog that howls',fox:'A wild animal with a bushy red tail',deer:'A forest animal; the male has antlers',bee:'An insect that makes honey',frog:'A green animal that jumps and croaks',
  cloud:'White and fluffy, it floats in the sky',rose:'A flower with thorns on its stem',door:'You open it to go into a room',brick:'A block used to build walls',box:'You can put things inside it',gift:'Something you give to someone',
  fork:'You eat with it; it has prongs',purse:'A small bag for money',crown:'A king or queen wears it',flag:'A cloth with the colours of a country',ball:'A round toy you kick or throw',kite:'It flies in the wind on a string',

@@ -15,13 +15,20 @@ const TGOOD=[['🍴','بِسْمِ اللَّهِ',T4('Bismillah','Bismilloh','�
 const TDAY=[['i:sun',T4('Wake up','Uygʻonamiz','Просыпаемся','نستيقظ')],['💧',T4('Wash','Yuvinamiz','Умываемся','نغتسل')],['🍞',T4('Eat','Ovqatlanamiz','Кушаем','نأكل')],['⚽',T4('Play','Oʻynaymiz','Играем','نلعب')],['i:mat',T4('Pray','Namoz oʻqiymiz','Молимся','نصلّي')],['i:moon',T4('Sleep','Uxlaymiz','Спим','ننام')]];
 const TFOOD=[['🍎',T4('apple','olma','яблоко','تفاحة')],['🍌',T4('banana','banan','банан','موزة')],['🍇',T4('grapes','uzum','виноград','عنب')],['🌴',T4('dates','xurmo','финики','تمر')],['🍞',T4('bread','non','хлеб','خبز')],['🥛',T4('milk','sut','молоко','حليب')],['🍯',T4('honey','asal','мёд','عسل')],['🥚',T4('egg','tuxum','яйцо','بيضة')],['🍊',T4('orange','apelsin','апельсин','برتقالة')],['🍉',T4('watermelon','tarvuz','арбуз','بطيخ')]];
 const TPEEK=[['⚽',T4('ball','toʻp','мяч','كرة')],['🎁',T4('gift','sovgʻa','подарок','هدية')],['🪁',T4('kite','varrak','воздушный змей','طائرة ورقية')],['🎈',T4('balloon','shar','шарик','بالون')],['☂',T4('umbrella','soyabon','зонтик','مظلة')],['📖',T4('book','kitob','книга','كتاب')],['⭐',T4('star','yulduz','звезда','نجمة')],['🍎',T4('apple','olma','яблоко','تفاحة')]];
-const TVEH=[['🚗',T4('car','mashina','машина','سيارة')],['🚌',T4('bus','avtobus','автобус','حافلة')],['🚆',T4('train','poyezd','поезд','قطار')],['✈',T4('plane','samolyot','самолёт','طائرة')],['⛵',T4('boat','qayiq','лодка','قارب')],['🚲',T4('bicycle','velosiped','велосипед','دراجة')]];
+const TVEH=[['s:car',T4('car','mashina','машина','سيارة')],['s:bus',T4('bus','avtobus','автобус','حافلة')],['🚆',T4('train','poyezd','поезд','قطار')],['✈',T4('plane','samolyot','самолёт','طائرة')],['s:boat',T4('boat','qayiq','лодка','قارب')],['s:bicycle',T4('bicycle','velosiped','велосипед','دراجة')]];
+// object stickers that exist in art/ but are not in the ART map yet (objects only, no faces)
+const tstk=x=>String(x).startsWith('s:')?`<img class="pic" src="art/stk-${x.slice(2)}.webp" alt="" draggable="false">`:pic(x);
+// First words for ages 2–3 (same list as content/vocab.js VOCAB_FIRST, pictured ones only; people are faceless stickers)
+const TFIRST=[['👩',T4('mama','ona','мама','ماما')],['👨',T4('papa','ota','папа','بابا')],['👶',T4('baby','chaqaloq','малыш','رضيع')],['🐱',T4('cat','mushuk','кошка','قطة')],['🐶',T4('dog','it','собака','كلب')],['⚽',T4('ball','toʻp','мяч','كرة')],
+ ['🍎',T4('apple','olma','яблоко','تفاحة')],['🥛',T4('milk','sut','молоко','حليب')],['💧',T4('water','suv','вода','ماء')],['s:car',T4('car','mashina','машина','سيارة')],['🐦',T4('bird','qush','птица','عصفور')],['🐟',T4('fish','baliq','рыба','سمكة')],
+ ['✋',T4('hand','qoʻl','рука','يد')],['s:bed',T4('bed','karavot','кровать','سرير')],['☀',T4('sun','quyosh','солнце','شمس')],['🌙',T4('moon','oy','луна','قمر')],['📖',T4('book','kitob','книга','كتاب')]];
+const TPEEKY=TFIRST.filter(x=>!['👩','👨','👶'].includes(x[0]));
 // Small drawn icons (faceless sun, horns-up crescent, prayer mat) used where no sticker exists
 const TICO={sun:'<svg viewBox="0 0 64 64" width="1.15em" height="1.15em"><circle cx="32" cy="32" r="13" fill="#F2C14E"/><g stroke="#F2C14E" stroke-width="5" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g></svg>',
  moon:'<svg viewBox="0 0 64 64" width="1.15em" height="1.15em"><path d="M10 26a22 22 0 0 0 44 0a19 14 0 0 1-44 0z" fill="#F2C14E"/><path d="M47 6l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#F2C14E"/></svg>',
  mat:'<svg viewBox="0 0 64 64" width="1.15em" height="1.15em"><rect x="14" y="4" width="36" height="56" rx="3" fill="#3E9B5C"/><path d="M20 30V20a12 12 0 0 1 24 0v10z" fill="#F2C14E"/><path d="M20 40h24M20 47h24" stroke="#F2C14E" stroke-width="3"/></svg>'};
 const tic=x=>String(x).startsWith('i:')?TICO[x.slice(2)]:pic(x);
-const TCARDS=[{id:'bubbles',ic:'🎈',art:1,n:T4('Bubbles','Pufakchalar','Пузыри','فقاعات'),bg:'#BFE3F2'},{id:'colors',art:1,n:T4('Colours','Ranglar','Цвета','ألوان'),bg:'#FFF6E5'},{id:'shapes',art:1,n:T4('Shapes','Shakllar','Фигуры','أشكال'),bg:'#EAF4EC'},{id:'animals',art:1,n:T4('Animals','Hayvonlar','Животные','حيوانات'),bg:'#F4EEDC'},
+const TCARDS=[{id:'bubbles',ic:'🎈',art:1,n:T4('Bubbles','Pufakchalar','Пузыри','فقاعات'),bg:'#BFE3F2'},{id:'words',ic:'⚽',n:T4('First words','Ilk soʻzlar','Первые слова','الكلمات الأولى'),bg:'#FFF3E8'},{id:'colors',art:1,n:T4('Colours','Ranglar','Цвета','ألوان'),bg:'#FFF6E5'},{id:'shapes',art:1,n:T4('Shapes','Shakllar','Фигуры','أشكال'),bg:'#EAF4EC'},{id:'animals',art:1,n:T4('Animals','Hayvonlar','Животные','حيوانات'),bg:'#F4EEDC'},
  {id:'asounds',ic:'🐄',n:T4('Animal sounds','Hayvon ovozlari','Кто как говорит','أصوات الحيوانات'),bg:'#F3EBD8'},{id:'count',ic:'🌴',n:T4('Count 1–5','1–5 sanaymiz','Считаем 1–5','نعدّ ١–٥'),bg:'#FFF1DA'},{id:'bigsmall',ic:'🐫',n:T4('Big & small','Katta va kichik','Большой и маленький','كبير وصغير'),bg:'#E9F1F7'},
  {id:'food',ic:'🍎',n:T4('Food & fruit','Taomlar va mevalar','Еда и фрукты','طعام وفواكه'),bg:'#FDEFE6'},{id:'goodwords',ic:'🌸',n:T4('Good words','Yaxshi soʻzlar','Добрые слова','كلمات طيبة'),bg:'#EEF5EE'},{id:'myday',ic:'i:sun',n:T4('My day','Mening kunim','Мой день','يومي'),bg:'#FFF8E3'},
  {id:'body',ic:'✋',n:T4('My body','Mening tanam','Моё тело','جسمي'),bg:'#F3EEF8'},{id:'peek',ic:'🎁',n:T4('Peek-a-boo','Bekinmachoq','Ку-ку!','أين هو؟'),bg:'#EAF2E6'},{id:'sort',ic:'⚽',n:T4('Colour sort','Ranglarni ajrat','Разложи по цветам','رتّب الألوان'),bg:'#F6F1E6'},
@@ -29,7 +36,7 @@ const TCARDS=[{id:'bubbles',ic:'🎈',art:1,n:T4('Bubbles','Pufakchalar','Пуз
 const TUI={swipe:T4('Swipe to see more →','Yana koʻrish uchun suring →','Листай дальше →','اسحب لترى المزيد ←'),stars:T4('Tap to make stars','Yulduz chiqarish uchun bosing','Нажми — появятся звёзды','المس لتظهر النجوم'),
  hold:T4('Grown-ups: hold ✕ for 3 seconds','Kattalar: ✕ ni 3 soniya bosib turing','Взрослым: удерживайте ✕ 3 секунды','للكبار: اضغط مطولًا على ✕ ثلاث ثوانٍ'),grown:T4('For grown-ups','Kattalar uchun','Для взрослых','للكبار'),
  q:T4('To leave, tap the answer to','Chiqish uchun javobni bosing:','Чтобы выйти, нажмите ответ:','للخروج، اختر ناتج'),keep:T4('Keep playing','Oʻynashda davom','Играть дальше','متابعة اللعب'),
- wait:T4('Not quite. Try again in','Notoʻgʻri. Qayta urinish:','Неверно. Повтор через','ليس صحيحًا. حاول بعد'),sec:T4('s','s','с','ث')};
+ wait:T4('Not quite. Try again in','Notoʻgʻri. Qayta urinish:','Неверно. Повтор через','ليس صحيحًا. حاول بعد'),sec:T4('s','s','с','ث'),cnt:T4('Tap to add one more','Yana bittasini qoʻshish uchun bosing','Нажми — добавь ещё один','المس لتضيف واحدًا آخر')};
 css('tinycss',`.tz{position:fixed;inset:0;z-index:500;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .tz .card2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
 .tz .lbl{position:absolute;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:700;padding:4px 16px;border-radius:16px;background:rgb(255 255 255/.75);color:#313B33;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:6px}.tz .lbl .pic,.tz .lbl svg{width:34px;height:34px}
@@ -46,6 +53,8 @@ css('tinycss',`.tz{position:fixed;inset:0;z-index:500;overflow:hidden;touch-acti
 .bkt{aspect-ratio:1/1;border:0;border-radius:12px 12px 40px 40px;box-shadow:inset 0 -10px 0 rgb(0 0 0/.18);min-height:90px}
 .tball{width:min(34vw,150px);aspect-ratio:1;border-radius:50%;border:0;box-shadow:inset -12px -14px 0 rgb(0 0 0/.15),0 10px 18px rgb(0 0 0/.18);transition:transform .4s}
 .tbody{height:min(58vh,440px);touch-action:none}.tbody [data-b]{cursor:pointer}.tbody [data-b].hit *{filter:brightness(1.15)}
+.tslot{background:rgb(255 255 255/.55)!important;outline:4px dashed rgb(0 0 0/.15);outline-offset:-10px}.tslot.full{background:#fff!important;outline:0}.tslot .pic{width:70%;height:70%;animation:tcin .3s ease-out}@keyframes tcin{from{transform:scale(.2);opacity:0}}.tslot small{font-size:22px!important;color:#9C7B45!important;margin-top:-4px!important}
+.tcnum{min-height:64px;display:flex;align-items:center;gap:6px;margin-bottom:10px}.tcnum b{font-size:56px;font-weight:900;color:#9C7B45;font-family:"Cormorant Garamond",serif;margin-right:8px}.tcnum i{width:18px;height:18px;border-radius:50%;background:#9C7B45}
 .gate{position:absolute;inset:0;z-index:10;display:grid;place-items:center;background:rgb(20 24 30/.7)}.gate .winbox{max-width:340px}`);
 function tinyName(o,lang){return o[lang]||o.en}
 function openTiny(ctx){const p=ctx.p,lang=p.lang||'en';const cards=TCARDS;let i=Math.min(SES.ui.tinyI||0,cards.length-1);const r=rec(p);r.tiny=r.tiny||{};
@@ -68,13 +77,18 @@ function openTiny(ctx){const p=ctx.p,lang=p.lang||'en';const cards=TCARDS;let i=
   animals(c){grid(c,TANI,4,x=>pic(x[0]))},
   family(c){grid(c,TFAM,3,x=>pic(x[0]))},
   food(c){grid(c,TFOOD,4,x=>pic(x[0]))},
-  vehicles(c){grid(c,TVEH,3,x=>pic(x[0]),(x)=>{sfx('whoosh');word(c,tw(x[1]));setTimeout(()=>speak(x[1]),250)})},
+  words(c){const W=TFIRST;let pg=SES.ui.twords||0;const per=6,np=Math.ceil(W.length/per);const draw=()=>{const items=W.slice(pg*per,pg*per+per);grid(c,items,3,x=>tstk(x[0]));c.insertAdjacentHTML('beforeend',`<button class="tnav" id="nx" aria-label="next">›</button>`);tap([$('#nx',c)],()=>{sfx('tap');pg=(pg+1)%np;SES.ui.twords=pg;draw()})};draw()},
+  vehicles(c){grid(c,TVEH,3,x=>tstk(x[0]),(x)=>{sfx('whoosh');word(c,tw(x[1]));setTimeout(()=>speak(x[1]),250)})},
   asounds(c){grid(c,TASND,4,x=>pic(x[0]),(x)=>{word(c,tw(x[1]));say(tw(x[2]),lang)})},
   myday(c){grid(c,TDAY,3,x=>tic(x[0]))},
   goodwords(c){c.innerHTML=`<div class="big" style="--c:${innerWidth>560?5:3}">${TGOOD.map((x,k)=>`<button data-k="${k}" aria-label="${esc(tw(x[2]))}">${pic(x[0])}</button>`).join('')}</div><div class="say2 ar" dir="rtl" lang="ar" id="sy"></div><div class="say3"${AR} id="s3"></div>`;
    tap($$('[data-k]',c),b=>{hit(b);const x=TGOOD[b.dataset.k];$('#sy',c).textContent=x[1];$('#s3',c).textContent=(lang==='ar'?'':tw(x[2])+' — ')+tw(x[3]);say(x[1],'ar')})},
-  count(c){const objs=['🌴','🍎','⚽','⭐','🍊'];let o=SES.ui.tcount||0;const draw=()=>{let n=0;const ob=objs[o%objs.length];c.innerHTML=`<div class="big" style="--c:${innerWidth>440?5:3};width:min(94vw,640px)">${[0,1,2,3,4].map(k=>`<button data-k="${k}" style="border-radius:20px">${pic(ob)}</button>`).join('')}</div><div class="say2"${AR} id="sy"></div>`;
-   tap($$('[data-k]',c),b=>{if(b.classList.contains('done'))return;hit(b);b.classList.add('done');b.insertAdjacentHTML('beforeend',`<small>${n+1}</small>`);word(c,String(n+1)+' · '+tw(TNUM[n]));speak(TNUM[n]);n++;if(n===5){setTimeout(()=>{if(!c.isConnected)return;sfx('good');o++;SES.ui.tcount=o;draw()},1600)}})};draw()},
+  count(c){const objs=['🍎','🌴','⚽','⭐','🍊','🐟','🎈'];let o=SES.ui.tcount||0;const draw=()=>{let n=0;const ob=objs[o%objs.length];
+   c.innerHTML=`<div class="tcnum" id="tcn" aria-live="polite">&nbsp;</div><div class="big tslots" style="--c:${innerWidth>440?5:3};width:min(94vw,640px)">${[0,1,2,3,4].map(k=>`<button data-k="${k}" class="tslot" aria-label="${k+1}"></button>`).join('')}</div><div class="say2"${AR} id="sy"></div><div class="say3"${AR}>${esc(tw(TUI.cnt))}</div>`;
+   // tap anywhere on the row: one more picture appears in the next empty slot (left to right) and we say the new total, so 3 pictures show when it says "three"
+   tap($$('[data-k]',c),()=>{if(n>=5)return;const b=$$('.tslot:not(.full)',c)[0];if(!b)return;n++;hit(b);b.classList.add('full');b.innerHTML=`${pic(ob)}<small>${n}</small>`;sfx('pop');
+    $('#tcn',c).innerHTML=`<b>${n}</b> ${Array.from({length:n},()=>'<i></i>').join('')}`;word(c,String(n)+' · '+tw(TNUM[n-1]));speak(TNUM[n-1]);
+    if(n===5){setTimeout(()=>{if(!c.isConnected)return;sfx('good');o++;SES.ui.tcount=o;draw()},2200)}})};draw()},
   bigsmall(c){const prs=['🐫','⚽','🍎','🏠','🌳','⭐','🐑','🎈'];let k=SES.ui.tbig||0;const draw=()=>{const e=prs[k%prs.length],sw=Math.random()<.5;const B=`<button data-z="0" style="width:min(46vw,260px);font-size:min(36vw,200px)">${pic(e)}</button>`,S=`<button data-z="1" style="width:min(30vw,120px);font-size:min(14vw,70px)">${pic(e)}</button>`;
    c.innerHTML=`<div style="display:flex;align-items:flex-end;justify-content:center;gap:18px;width:96vw">${sw?S+B:B+S}</div><div class="say2"${AR} id="sy"></div><button class="tnav" id="nx" aria-label="next">›</button>`;
    $$('[data-z]',c).forEach(b=>{b.style.cssText+=';aspect-ratio:1;border:0;border-radius:28px;background:#fff;box-shadow:0 8px 0 rgb(0 0 0/.08);min-height:72px;min-width:72px;transition:transform .1s'});
@@ -88,7 +102,7 @@ function openTiny(ctx){const p=ctx.p,lang=p.lang||'en';const cards=TCARDS;let i=
    <g data-b="3"><circle cx="81" cy="246" r="11" fill="#4A3B75"/><circle cx="119" cy="246" r="11" fill="#4A3B75"/><circle cx="81" cy="246" r="22" fill="transparent"/><circle cx="119" cy="246" r="22" fill="transparent"/></g>
    <g data-b="4"><ellipse cx="78" cy="298" rx="20" ry="10" fill="#7A4A2A"/><ellipse cx="122" cy="298" rx="20" ry="10" fill="#7A4A2A"/><rect x="50" y="282" width="100" height="36" fill="transparent"/></g></svg><div class="say2"${AR} id="sy"></div>`;
    tap($$('[data-b]',c),b=>{hit(b);const x=TBODY[b.dataset.b];word(c,tw(x[1]));speak(x[1])})},
-  peek(c){const draw=()=>{const items=shuffle(TPEEK).slice(0,3);let open=0;c.innerHTML=`<div class="big" style="--c:3;width:min(92vw,560px)">${items.map((x,k)=>`<button class="door" data-k="${k}" aria-label="door"><span class="in">${pic(x[0])}</span></button>`).join('')}</div><div class="say2"${AR} id="sy"></div>`;
+  peek(c){const draw=()=>{const items=shuffle(young?TPEEKY:TPEEK).slice(0,3);let open=0;c.innerHTML=`<div class="big" style="--c:3;width:min(92vw,560px)">${items.map((x,k)=>`<button class="door" data-k="${k}" aria-label="door"><span class="in">${tstk(x[0])}</span></button>`).join('')}</div><div class="say2"${AR} id="sy"></div>`;
    tap($$('[data-k]',c),b=>{if(b.classList.contains('open'))return;b.classList.add('open');sfx('pop');const x=items[b.dataset.k];word(c,tw(x[1]));speak(x[1]);if(++open===3)setTimeout(()=>{if(c.isConnected)draw()},2200)})};draw()},
   sort(c){const C3=TCOL.slice(0,3);let last=-1;const draw=()=>{let k;do{k=rnd(0,2)}while(k===last);last=k;const ball=C3[k];c.innerHTML=`<button class="tball" id="tb" style="background:${ball[0]}" aria-label="${esc(tw(ball[1]))}"></button><div class="say2"${AR} id="sy"></div><div class="big" style="--c:3;width:min(92vw,520px)">${C3.map((x,j)=>`<button class="bkt" data-j="${j}" style="background:${x[0]}" aria-label="${esc(tw(x[1]))}"></button>`).join('')}</div>`;
    tap([$('#tb',c)],b=>{word(c,tw(ball[1]),ball[0]);speak(ball[1])});
@@ -123,14 +137,14 @@ function openTiny(ctx){const p=ctx.p,lang=p.lang||'en';const cards=TCARDS;let i=
  show();
 }
 const TRUN=T4('The screen locks while your little one plays. Swipe or use the big arrows to change cards. To leave, a grown-up holds ✕ for 3 seconds and answers a question.','Kichkintoyingiz oʻynayotganda ekran qulflanadi. Kartani almashtirish uchun suring yoki katta strelkalarni bosing. Chiqish uchun kattalar ✕ ni 3 soniya bosib turib, savolga javob beradi.','Пока малыш играет, экран заблокирован. Листайте или нажимайте большие стрелки, чтобы сменить карточку. Чтобы выйти, взрослый удерживает ✕ 3 секунды и отвечает на вопрос.','تُقفل الشاشة أثناء لعب طفلك. اسحب أو استخدم الأسهم الكبيرة لتغيير البطاقة. للخروج، يضغط أحد الكبار على ✕ ثلاث ثوانٍ ثم يجيب عن سؤال.');
-ACT.tiny={noLevel:true,kind:'game',subj:'Little ones',ages:[2,5],title:'Little Ones Play',desc:'Tap and listen: bubbles, colours, shapes, animals and their sounds, counting to 5, big & small, food, good words, my day, my body, peek-a-boo, colour sorting, vehicles, family and Alif Ba Ta. No music. Locked full screen — only a grown-up can leave.',run(ctx){
+ACT.tiny={noLevel:true,kind:'game',subj:'Little ones',ages:[2,5],title:'Little Ones Play',desc:'Tap and listen: bubbles, first words, colours, shapes, animals and their sounds, counting to 5, big & small, food, good words, my day, my body, peek-a-boo, colour sorting, vehicles, family and Alif Ba Ta. No music. Locked full screen — only a grown-up can leave.',run(ctx){
  const AR=ctx.lang==='ar'?' dir="rtl" lang="ar"':'';
  ctx.el.innerHTML=`<div style="text-align:center;padding:20px"${AR}><p class="prompt">${esc(L4({en:'Ready to play?',uz:'Oʻynashga tayyormisan?',ru:'Готов играть?',ar:'هل أنت مستعد للعب؟'}))}</p><p class="hint">${esc(L4(TRUN))}</p><button class="btn pri" id="tgo" style="min-height:72px;font-size:22px;padding:0 40px">${esc(L4({en:'Start',uz:'Boshlash',ru:'Начать',ar:'ابدأ'}))}</button>
  <p class="small muted" style="margin-top:16px">${esc(L4({en:'For a full lock on iPad, turn on Guided Access (Settings › Accessibility › Guided Access).',uz:'iPadʼda toʻliq qulf uchun Guided Accessʼni yoqing (Settings › Accessibility › Guided Access).',ru:'Для полной блокировки на iPad включите «Гид-доступ» (Настройки › Универсальный доступ).',ar:'للقفل الكامل على iPad فعّل «الوصول الموجّه» (الإعدادات › تسهيلات الاستخدام).'}))}</p></div>`;$('#tgo').onclick=()=>openTiny(ctx)}};
 
 // ================= FIRST LETTER (ages 3–7) with Islamic & everyday words =================
 // Words whose picture key is not in ART yet are skipped automatically until the sticker is added.
-const IWORDS=[['🌴',T4('dates','xurmo','финики','تمر')],['🕌',T4('masjid','masjid','мечеть','مسجد')],['📗',T4('Quran','Qurʼon','Коран','قرآن')],['🕋',T4('Kaaba','Kaʼba','Кааба','كعبة')],['🌅',T4('Ramadan','Ramazon','Рамадан','رمضان')],['🏮',T4('lantern','fonus','фонарь','فانوس')],['🐫',T4('camel','tuya','верблюд','جمل')],['💧',T4('water','suv','вода','ماء')],['📚',T4('book','kitob','книга','كتاب')],['👩',T4('mother','ona','мама','أم')],['👨',T4('father','ota','папа','أب')],['🥛',T4('milk','sut','молоко','حليب')],['🍯',T4('honey','asal','мёд','عسل')],['☀️',T4('sun','quyosh','солнце','شمس')],['⭐',T4('star','yulduz','звезда','نجمة')],['🌳',T4('tree','daraxt','дерево','شجرة')],['🏠',T4('house','uy','дом','بيت')],['🍞',T4('bread','non','хлеб','خبز')],
+const IWORDS=[['🌴',T4('dates','xurmo','финики','تمر')],['🕌',T4('masjid','masjid','мечеть','مسجد')],['📗',T4('Quran','Qurʼon','Коран','قرآن')],['🕋',T4('Kaaba','Kaʼba','Кааба','كعبة')],['🏮',T4('lantern','fonus','фонарь','فانوس')],['🐫',T4('camel','tuya','верблюд','جمل')],['💧',T4('water','suv','вода','ماء')],['📖',T4('book','kitob','книга','كتاب')],['👩',T4('mother','ona','мама','أم')],['👨',T4('father','ota','папа','أب')],['🥛',T4('milk','sut','молоко','حليب')],['🍯',T4('honey','asal','мёд','عسل')],['☀️',T4('sun','quyosh','солнце','شمس')],['⭐',T4('star','yulduz','звезда','نجمة')],['🌳',T4('tree','daraxt','дерево','شجرة')],['🏠',T4('house','uy','дом','بيت')],['🍞',T4('bread','non','хлеб','خبز')],
  ['📿',T4('tasbih','tasbeh','чётки','سبحة')],['rug',T4('prayer mat','joynamoz','коврик','سجادة')],['🦅',T4('falcon','lochin','сокол','صقر')],['🐝',T4('bee','ari','пчела','نحلة')],['🎁',T4('gift','sovgʻa','подарок','هدية')],['✋',T4('hand','qoʻl','рука','يد')],['🌹',T4('rose','atirgul','роза','وردة')],['🐟',T4('fish','baliq','рыба','سمكة')],['🦒',T4('giraffe','jirafa','жираф','زرافة')],['🐻',T4('bear','ayiq','медведь','دب')],['🦊',T4('fox','tulki','лиса','ثعلب')],['🐸',T4('frog','qurbaqa','лягушка','ضفدع')],['✉',T4('envelope','konvert','конверт','ظرف')],['☁',T4('cloud','bulut','облако','غيمة')],['🐺',T4('wolf','boʻri','волк','ذئب')],['🐦',T4('bird','qush','птица','طائر')],['🍋',T4('lemon','limon','лимон','ليمون')],['🦁',T4('lion','sher','лев','أسد')],['🍵',T4('tea','choy','чай','شاي')],['🦆',T4('duck','oʻrdak','утка','بطة')],['🧱',T4('brick','gʻisht','кирпич','طوبة')],
  ['🌙',T4('crescent','hilol','полумесяц','هلال')],['🫒',T4('olive','zaytun','оливка','زيتون')],['fig',T4('fig','anjir','инжир','تين')],['pomegranate',T4('pomegranate','anor','гранат','رمان')],['zamzam',T4('Zamzam','Zamzam','Замзам','زمزم')],['minaret',T4('minaret','minora','минарет','مئذنة')],['wudu',T4('wudu','tahorat','омовение','وضوء')]];
 const flArt=e=>!!ART[String(e).replace(/️/g,'')];
@@ -143,7 +157,7 @@ const flLike=(lang,a)=>{for(const g of FLLIKE[lang]||[]){const xs=typeof g==='st
 const FLUI={q:T4('Which letter does it start with?','Bu soʻz qaysi harf bilan boshlanadi?','С какой буквы начинается слово?','بأيّ حرف تبدأ الكلمة؟'),hear:T4('Hear it','Eshitish','Послушать','استماع'),check:T4('Check','Tekshirish','Проверить','تحقّق'),
  good:T4('Great listening!','Barakalla, yaxshi eshitding!','Молодец, хорошо слушаешь!','ممتاز!'),again:T4('Listen again and try another letter.','Yana tinglang va boshqa harfni tanlang.','Послушай ещё раз и выбери другую букву.','لنستمع مرة أخرى ونختر حرفًا آخر.'),
  hamza:T4('أ is alif with a hamza on top — it counts as ا.','أ — ustida hamzasi bor alif, u ا hisoblanadi.','أ — это алиф с хамзой сверху, это буква ا.','أ هي ألف فوقها همزة، فهي من حرف ا.')};
-ACT.firstletter={kind:'game',subj:'Little ones',ages:[3,7],title:'First Letter',desc:'Look, listen and pick the letter each word starts with — dates, masjid, tasbih, falcon and more. Gets harder as levels go up.',langs:'EN · UZ · RU · AR',run(ctx){
+ACT.firstletter={kind:'game',subj:'Little ones',ages:[4,7],title:'First Letter',desc:'Look, listen and pick the letter each word starts with — dates, masjid, tasbih, falcon and more. Gets harder as levels go up.',langs:'EN · UZ · RU · AR',run(ctx){
  const lang=FLPOOL[ctx.lang]?ctx.lang:'en',rtl=lang==='ar',AR=rtl?' dir="rtl" lang="ar"':'';const pool=FLPOOL[lang];const T=o=>o[lang]||o.en;
  const disp=o=>rtl?o:o.charAt(0).toUpperCase()+o.slice(1);
  const letterName=o=>rtl?((ABT.find(x=>x[0]===o)||[0,o])[1]):disp(o);
@@ -156,14 +170,16 @@ ACT.firstletter={kind:'game',subj:'Little ones',ages:[3,7],title:'First Letter',
   const shown=rtl?`<span class="flb">?</span>${joins?'ـ':''}${esc(rest)}`:`<span class="flb">?</span>${esc(rest)}`;
   const muted=ctx.p&&ctx.p.muted;
   ctx.el.innerHTML=`<div style="text-align:center"${AR}><div id="flp" style="font-size:84px;line-height:1.1">${pic(pe)}</div><p class="${rtl?'ar':''}"${AR} style="font-size:34px;font-weight:900;letter-spacing:${rtl?0:'.06em'};margin:6px 0">${shown}</p>
-  <button class="say" id="flh" data-w="${esc(word)}">${SPK}<span class="lbl">${esc(T(FLUI.hear))}</span></button><p class="prompt">${esc(T(FLUI.q))}</p>
+  <button class="say" id="flh" data-w="${esc(word)}">${SPK}<span class="lbl">${esc(T(FLUI.hear))}</span></button><p class="prompt">${esc(T(FLUI.q))} ${sayBtn(T(FLUI.q),lang,'')}</p>
   <div class="row"${AR} style="justify-content:center;gap:12px">${opts.map(o=>`<button class="ti fl ${rtl?'ar':''}" data-o="${esc(o)}">${esc(disp(o))}</button>`).join('')}</div>
   <button class="btn pri" id="flc" style="min-height:72px;min-width:160px;font-size:22px;margin-top:16px" disabled>${esc(T(FLUI.check))}</button><div class="fb" id="fb"${AR}></div></div>`;
   // "Hear it" stays for muted profiles as a visual button: it pulses the picture and makes no sound
   $('#flh').onclick=()=>{const f=$('#flp');f.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:400});if(!muted)say(word,lang)};
   if(!muted)setTimeout(()=>{if($('#flh'))say(word,lang)},300);
   $$('.fl',ctx.el).forEach(b=>b.onclick=()=>{if(b.disabled)return;sel=b.dataset.o;$$('.fl',ctx.el).forEach(x=>x.classList.toggle('on',x===b));$('#flc').disabled=false;if(!muted)say(letterName(sel),lang)});
-  $('#flc').onclick=()=>{if(sel==null)return;if(sel===ans){say(word,lang);const hz=rtl&&/^[أإآ]/.test(core);ctx.win(T(FLUI.good)+(hz?' '+T(FLUI.hamza):''),tries===0,round,'letter sounds')}
+  $('#flc').onclick=()=>{if(sel==null||ctx.busy)return;if(sel===ans){$$('.fl',ctx.el).forEach(x=>x.disabled=true);$('#flc').disabled=true;const fb=$('#fb');fb.className='fb ok';fb.textContent=`${disp(ans)} — ${word}`;
+   // owner fix: after the right letter, say the letter and the whole word again ("B — ball"), then celebrate
+   if(!muted)say(`${letterName(ans)} — ${word}`,lang);const hz=rtl&&/^[أإآ]/.test(core);setTimeout(()=>{if(ctx.el.isConnected)ctx.win(T(FLUI.good)+(hz?' '+T(FLUI.hamza):''),tries===0,round,'letter sounds')},muted?300:1900)}
    else{tries++;sfx('tap');const b=$$('.fl',ctx.el).find(x=>x.dataset.o===sel);if(b){b.classList.add('shake');b.classList.remove('on');b.style.opacity='.35';b.disabled=true}sel=null;$('#flc').disabled=true;$('#fb').className='fb bad';$('#fb').textContent=T(FLUI.again);if(!muted)setTimeout(()=>say(word,lang),500)}}}
  css('flcss',`.fl{min-width:72px;height:76px;border-radius:18px;border:0;font-size:34px;font-weight:900;background:linear-gradient(#FFF8EA,#EBDDC4);color:#313B33;box-shadow:0 5px 0 #C2AA7E;padding:0 12px}.fl.on{outline:4px solid #9C7B45;outline-offset:2px;transform:translateY(-2px)}
  .flb{display:inline-block;min-width:.9em;border:3px dotted #9C7B45;border-radius:10px;color:#9C7B45;margin:0 4px;line-height:1.1;padding:0 4px}`);
@@ -241,3 +257,37 @@ VIEWS.sport=(app,{id})=>{const p=P();if(!p)return go('who',{},false,true);const 
   <details style="margin-top:12px"${s.pn?' open':''}><summary class="small" style="font-weight:800;cursor:pointer"${AR}>${esc(L4(SPUI.par))}</summary>${s.pn?`<p class="small">${esc(s.pn)}</p>`:''}<p class="small muted"${AR}>${esc(L4(SPUI.typ))}</p></details></article>
   ${vis.length>1?`<div class="spnav"><button class="btn" id="spp">← ${esc(L4(pv.n))}</button><button class="btn" id="spn">${esc(L4(nx.n))} →</button></div>`:''}`;
  if($('#spp'))$('#spp').onclick=()=>go('sport',{id:pv.id},false);if($('#spn'))$('#spn').onclick=()=>go('sport',{id:nx.id},false)};
+
+// ================= OWNER FIX (sound): every tapped answer is spoken, every prompt has a speaker =================
+// 1) Safety net for rule "tap = speak": a tap on an answer option / tile / card inside an activity that did NOT call say()
+//    itself speaks the option's word, number, letter or picture name (in the option's lang, else the activity language).
+//    Mode tabs, language switches, speaker buttons and action buttons (Check, Next, Hint…) are skipped.
+// 2) Every .prompt inside an activity gets a speaker button (if it has none), and pre-readers hear each new prompt
+//    automatically when the activity itself did not speak within a moment.
+// All speech goes through say(), so recorded clips are used.
+let SAYN=0,SAYT=-1e9;{const say0=say;say=function(t,l,b){SAYN++;SAYT=performance.now();return say0(t,l,b)}}
+const OPTSKIP='.say,[data-say],[role=tab],[role=tablist],[data-md],[data-lg],[data-l],[data-m],[data-lm],[data-mm],[data-trk],[data-mode],[data-tab],[data-as],[data-f],.seg,.hud,.sstabs,.sbtabs,.tabs,.modes,.win,.winbox,.ov,.mz,.lvl,.starb,#pz,#snd,#backBtn,input,select,textarea,summary,a';
+const optLang=(el,st)=>{const le=el.closest('[lang]');let l=le&&st.contains(le)?(le.getAttribute('lang')||'').slice(0,2):'';return ['en','uz','ru','ar'].includes(l)?l:curLang()};
+function optLabel(b,st){
+ const l=optLang(b,st);let t=(b.innerText||b.textContent||'').replace(/\s+/g,' ').trim();
+ if(!t){const im=b.querySelector('img.pic');const m=im&&/stk-([\w-]+)\.webp/.exec(im.getAttribute('src')||'');const v=m&&typeof VOCAB!=='undefined'&&VOCAB.find(x=>x.img===m[1]);if(v)t=v[l]||v.en||''}
+ if(!t){const al=(b.getAttribute('aria-label')||'').trim();if(al&&al.length<=28&&!/[,:]/.test(al))t=al}
+ t=t.replace(/[^\p{L}\p{N}\p{M}\s'ʻʼ’.,:%°¢$+\-−×÷=?\/]/gu,' ').replace(/\s+/g,' ').replace(/^[\s.,:\-+]+|[\s.,:]+$/g,'').trim();
+ if(!t||!/[\p{L}\p{N}]/u.test(t)||t.length>28||t.split(' ').length>4)return null;
+ if(b.matches('.btn')&&!(/\p{N}/u.test(t)||Array.from(t).length<=2))return null;// action buttons stay quiet
+ return {t,l}}
+document.addEventListener('click',e=>{const st=document.getElementById('stage');if(!st||!e.target||!e.target.closest)return;
+ const b=e.target.closest('button,[role=button],.opt,.tile,.card[data-i]');if(!b||!st.contains(b)||b.disabled||b.closest(OPTSKIP))return;
+ if(performance.now()-SAYT<600)return;// already spoken by a pointer handler of this tap
+ const lab=optLabel(b,st);if(!lab)return;const n0=SAYN;setTimeout(()=>{if(SAYN===n0&&st.isConnected)say(lab.t,lab.l)},0)},true);
+// prompts: speaker button + auto-speech for pre-readers
+let PR_STAGE=null,PR_LAST='';
+const promptText=pe=>{const c=pe.cloneNode(true);c.querySelectorAll('.say,button,svg,img,script,style').forEach(x=>x.remove());return (c.textContent||'').replace(/\s+/g,' ').trim()};
+function promptScan(){const st=document.getElementById('stage');if(!st)return;if(st!==PR_STAGE){PR_STAGE=st;PR_LAST=''}
+ const p=P();if(!p||p.muted)return;
+ $$('.prompt',st).forEach(pe=>{if(pe.closest('.win,.ov')||pe.offsetParent===null)return;const t=promptText(pe);if(!t||t.length>400)return;const l=optLang(pe,st);
+  const near=pe.querySelector('.say')||(pe.nextElementSibling&&(pe.nextElementSibling.matches('.say')||pe.nextElementSibling.querySelector(':scope>.say')))||(pe.parentElement&&pe.parentElement.querySelector(':scope>.say'));
+  if(!near)pe.insertAdjacentHTML('beforeend',' '+sayBtn(t,l,''));
+  if(isPreReader(p)&&t!==PR_LAST){PR_LAST=t;const n0=SAYN;setTimeout(()=>{if(SAYN===n0&&pe.isConnected&&!document.hidden)say(t,l)},700)}})}
+let PR_T=null;
+try{new MutationObserver(()=>{if(PR_T)return;PR_T=setTimeout(()=>{PR_T=null;try{promptScan()}catch(e){}},60)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}

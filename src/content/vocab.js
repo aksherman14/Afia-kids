@@ -1,5 +1,6 @@
 // ---------- Word bank (content-A): grows VOCAB from 20 to ~150 words in en/uz/ru/ar ----------
 // Each word: {p, img, en, uz, ru, ar (plain, for audio ids + spelling tiles), arv (vowelled, for display), th, age}.
+// age = youngest age the word is for: 2 = first words (ages 2–3 get ONLY these), 4 = simple nouns (4–5), 5+ = harder words. Retagged at the end of this file.
 // img:null = no closed-eye sticker yet → keep it out of picture modes (filter v.img). Animals are only words that HAVE a sticker.
 // Sacred words (masjid, Quran, Kaaba, salah) are in VOCAB_SACRED, NOT in VOCAB, so they are never picked as wrong options.
 const arPlain=s=>s.replace(/[ً-ْٰ]/g,'');
@@ -56,7 +57,7 @@ VOCAB.push(
  vocW('☁️','cloud','cloud','bulut','облако','سَحَابَة','nature',4),
  vocW('🌹','rose','rose','atirgul','роза','وَرْدَة','nature',4),
  vocW('🌅','sunset','sunset','quyosh botishi','закат','غُرُوب الشَّمْس','nature',6),
- vocW('🌕',null,'moon','oy','луна','قَمَر','nature',3),
+ vocW('🌙','crescent','moon','oy','луна','قَمَر','nature',2),
  vocW('🌧️',null,'rain','yomgʻir','дождь','مَطَر','nature',4),
  vocW('❄️',null,'snow','qor','снег','ثَلْج','nature',4),
  vocW('⛰️',null,'mountain','togʻ','гора','جَبَل','nature',5),
@@ -87,7 +88,11 @@ VOCAB.push(
  vocW('🎈','balloon','balloon','shar','воздушный шар','بَالُون','home',3),
  vocW('👗','dress','dress','koʻylak','платье','فُسْتَان','home',4),
  vocW('🪑',null,'chair','stul','стул','كُرْسِيّ','home',3),
- vocW('🛏️',null,'bed','karavot','кровать','سَرِير','home',3),
+ vocW('🛏️',null,'bed','karavot','кровать','سَرِير','home',2),
+ vocW('☕',null,'cup','piyola','чашка','كُوب','home',2),
+ vocW('🧢',null,'hat','shapka','шапка','قُبَّعَة','home',2),
+ vocW('🍽️',null,'eat','yemoq','есть','يَأْكُل','home',2,{pic:false}),
+ vocW('💤',null,'sleep','uxlamoq','спать','يَنَام','home',2,{pic:false}),
  vocW('🪟',null,'window','deraza','окно','نَافِذَة','home',4),
  vocW('🔑',null,'key','kalit','ключ','مِفْتَاح','home',4),
  vocW('💡',null,'lamp','chiroq','лампа','مِصْبَاح','home',5),
@@ -111,7 +116,7 @@ VOCAB.push(
  vocW('🏫',null,'school','maktab','школа','مَدْرَسَة','school',4),
  vocW('👤',null,'teacher','oʻqituvchi','учитель','مُعَلِّم','school',6),
  vocW('📓',null,'notebook','daftar','тетрадь','دَفْتَر','school',6),
- vocW('🎒',null,'school bag','sumka','рюкзак','حَقِيبَة','school',5),
+ vocW('🎒',null,'school bag','portfel','рюкзак','حَقِيبَة','school',5),
  vocW('📏',null,'ruler','chizgʻich','линейка','مِسْطَرَة','school',6),
  vocW('✂️',null,'scissors','qaychi','ножницы','مِقَصّ','school',5),
  vocW('💻',null,'computer','kompyuter','компьютер','حَاسُوب','school',6),
@@ -124,8 +129,8 @@ VOCAB.push(
  vocW('🪙',null,'charity','sadaqa','милостыня','صَدَقَة','deen',7),
  vocW('🎉',null,'Eid','hayit','Ид','عِيد','deen',5),
  // family (people stickers are faceless; others use the faceless silhouette 👤)
- vocW('👩','mother','mother','ona','мама','أُمّ','family',3),
- vocW('👨','father','father','ota','папа','أَب','family',3),
+ vocW('👩','mother','mama','ona','мама','أُمّ','family',2),
+ vocW('👨','father','papa','ota','папа','أَب','family',2),
  vocW('👵','grandma','grandmother','buvi','бабушка','جَدَّة','family',3),
  vocW('👴','grandpa','grandfather','bobo','дедушка','جَدّ','family',3),
  vocW('👶','baby','baby','chaqaloq','малыш','رَضِيع','family',3),
@@ -154,7 +159,9 @@ VOCAB.push(
  vocW('💛',null,'sorry','kechirasiz','извините','آسِف','polite',4),
  vocW('✔️',null,'yes','ha','да','نَعَم','polite',3),
  vocW('✖️',null,'no','yoʻq','нет','لَا','polite',3),
- vocW('👋',null,'goodbye','xayr','до свидания','مَعَ السَّلَامَة','polite',4),
+ vocW('👋',null,'goodbye','xayr','до свидания','مَعَ السَّلَامَة','polite',2),
+ vocW('💬',null,'hi','salom','привет','مَرْحَبًا','polite',2,{pic:false}),
+ vocW('➕',null,'more','yana','ещё','المَزِيد','polite',2,{pic:false}),
  vocW('🌄',null,'good morning','xayrli tong','доброе утро','صَبَاحُ الخَيْر','polite',5),
  // body (no eye / nose / mouth)
  vocW('✋','hand','hand','qoʻl','рука','يَد','body',3),
@@ -181,3 +188,6 @@ const VOCAB_THEME_NAMES={home:{en:'Home',uz:'Uy',ru:'Дом',ar:'البَيْت'
 function vocabPick(o={}){return VOCAB.filter(v=>(!o.th||(Array.isArray(o.th)?o.th.includes(v.th):v.th===o.th))&&(!o.age||v.age<=o.age)&&(!o.pic||(v.img&&v.pic!==false))&&(!o.one||!/\s/.test(v[o.lang||'en'])))}
 // Display helper: vowelled Arabic when available.
 const vocabShow=(v,lang)=>lang==='ar'?(v.arv||v.ar):v[lang]||v.en;
+// Age tags (owner feedback): ages 2–3 hear only first words; everything else that was tagged ≤3 becomes a 4–5 "simple noun".
+const VOCAB_FIRST=new Set(['mama','papa','baby','cat','dog','ball','apple','milk','water','car','bird','fish','hand','foot','bed','cup','hat','sun','moon','book','as-salamu alaykum','hi','goodbye','yes','no','more','eat','sleep']);
+VOCAB.forEach(v=>{if(VOCAB_FIRST.has(v.en))v.age=2;else if((v.age||3)<4)v.age=4});

@@ -1,7 +1,7 @@
 // ---------- Cage Sums (Math, ages 7–18): KenKen-style cage puzzles 3×3 → 6×6, unique solutions, explained hints ----------
 G('cagesums',{title:'Cage Sums',subj:'Math',ages:[7,18],desc:'Fill the grid: no repeats in a row or column, and each cage makes its number.',
  t4:{en:'Cage Sums',uz:'Qafas yigʻindilari',ru:'Суммы в клетках',ar:'مجاميع الأقفاص'},
- d4:{en:'Fill the grid: no repeats in a row or column, and each cage makes its number.',uz:'Jadvalni toʻldiring: qator va ustunda takror yoʻq, har bir qafas oʻz sonini beradi.',ru:'Заполни сетку: без повторов в рядах и столбцах, каждая клетка-клетка даёт своё число.',ar:'املأ الشبكة: لا تكرار في صف أو عمود، وكل قفص يعطي رقمه.'},
+ d4:{en:'Fill the grid: no repeats in a row or column, and each cage makes its number.',uz:'Jadvalni toʻldiring: qator va ustunda takror yoʻq, har bir qafas oʻz sonini beradi.',ru:'Заполни сетку: без повторов в рядах и столбцах, каждая область даёт своё число.',ar:'املأ الشبكة: لا تكرار في صف أو عمود، وكل قفص يعطي رقمه.'},
  run(ctx){
  css('cscss',`.cs{max-width:480px;margin:0 auto;text-align:center}
  .cs .gr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border:3px solid #313B33;border-radius:10px;overflow:hidden;touch-action:manipulation;margin:8px auto;max-width:min(94vw,440px)}
@@ -14,10 +14,10 @@ G('cagesums',{title:'Cage Sums',subj:'Math',ages:[7,18],desc:'Fill the grid: no 
  .cs .tip{border:2px solid var(--brass);border-radius:14px;padding:8px 12px;margin:6px auto;background:var(--card);font-size:15px;text-align:start}
  .cs .on{background:var(--pri);color:var(--onpri)}`);
  const T={
-  ruleAdd:{en:'Use 1 to {n} once in every row and column. The numbers in each cage add up to its clue.',uz:'Har bir qator va ustunda 1 dan {n} gacha bir martadan. Qafasdagi sonlar yigʻindisi undagi songa teng.',ru:'В каждом ряду и столбце числа от 1 до {n} по разу. Сумма чисел в клетке-клетке равна подсказке.',ar:'استعمل 1 إلى {n} مرة في كل صف وعمود. مجموع أرقام كل قفص يساوي رقمه.'},
-  ruleOps:{en:'Use 1 to {n} once in every row and column. The numbers in each cage make its clue with the sign shown (+ − × ÷).',uz:'Har bir qator va ustunda 1 dan {n} gacha bir martadan. Qafasdagi sonlar koʻrsatilgan amal bilan undagi sonni beradi (+ − × ÷).',ru:'В каждом ряду и столбце числа от 1 до {n} по разу. Числа в клетке-клетке дают подсказку указанным знаком (+ − × ÷).',ar:'استعمل 1 إلى {n} مرة في كل صف وعمود. أرقام كل قفص تعطي رقمه بالعملية المبيّنة (+ − × ÷).'},
+  ruleAdd:{en:'Use 1 to {n} once in every row and column. The numbers in each cage add up to its clue.',uz:'Har bir qator va ustunda 1 dan {n} gacha bir martadan. Qafasdagi sonlar yigʻindisi undagi songa teng.',ru:'В каждом ряду и столбце числа от 1 до {n} по разу. Сумма чисел в каждой области равна подсказке.',ar:'استعمل 1 إلى {n} مرة في كل صف وعمود. مجموع أرقام كل قفص يساوي رقمه.'},
+  ruleOps:{en:'Use 1 to {n} once in every row and column. The numbers in each cage make its clue with the sign shown (+ − × ÷).',uz:'Har bir qator va ustunda 1 dan {n} gacha bir martadan. Qafasdagi sonlar koʻrsatilgan amal bilan undagi sonni beradi (+ − × ÷).',ru:'В каждом ряду и столбце числа от 1 до {n} по разу. Числа в каждой области дают подсказку указанным знаком (+ − × ÷).',ar:'استعمل 1 إلى {n} مرة في كل صف وعمود. أرقام كل قفص تعطي رقمه بالعملية المبيّنة (+ − × ÷).'},
   how:{en:'Tap a square, then a number.',uz:'Katakni, soʻng sonni bosing.',ru:'Нажми на клетку, потом на число.',ar:'اضغط مربعًا ثم رقمًا.'},
-  tipOps:{en:'− and ÷ cages have 2 squares: the bigger number minus (or divided by) the smaller one gives the clue, in either order.',uz:'− va ÷ qafaslarida 2 ta katak bor: kattasidan kichigini ayirsangiz (yoki boʻlsangiz) undagi son chiqadi, tartib muhim emas.',ru:'В клетках-клетках с − и ÷ два квадрата: большее минус (или делить на) меньшее даёт подсказку, в любом порядке.',ar:'أقفاص − و÷ فيها مربعان: الأكبر ناقص (أو مقسومًا على) الأصغر يعطي الرقم، بأي ترتيب.'},
+  tipOps:{en:'− and ÷ cages have 2 squares: the bigger number minus (or divided by) the smaller one gives the clue, in either order.',uz:'− va ÷ qafaslarida 2 ta katak bor: kattasidan kichigini ayirsangiz (yoki boʻlsangiz) undagi son chiqadi, tartib muhim emas.',ru:'В областях с − и ÷ две клетки: большее минус (или делить на) меньшее даёт подсказку, в любом порядке.',ar:'أقفاص − و÷ فيها مربعان: الأكبر ناقص (أو مقسومًا على) الأصغر يعطي الرقم، بأي ترتيب.'},
   hint:{en:'Hint',uz:'Yordam',ru:'Подсказка',ar:'تلميح'},undo:{en:'Undo',uz:'Orqaga',ru:'Отменить',ar:'تراجع'},check:{en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقّق'},
   newp:{en:'New puzzle',uz:'Yangi jumboq',ru:'Новая',ar:'لغز جديد'},notes:{en:'Notes',uz:'Qaydlar',ru:'Заметки',ar:'ملاحظات'},
   making:{en:'Making a puzzle…',uz:'Jumboq tayyorlanmoqda…',ru:'Готовлю головоломку…',ar:'أُعدّ اللغز…'},
@@ -27,14 +27,14 @@ G('cagesums',{title:'Cage Sums',subj:'Math',ages:[7,18],desc:'Fill the grid: no 
   allGood:{en:'All good so far!',uz:'Hozircha hammasi toʻgʻri!',ru:'Пока всё верно!',ar:'كل شيء صحيح حتى الآن!'},
   wrongN:{en:'{n} square(s) are not right yet — they are marked.',uz:'{n} ta katak hali notoʻgʻri — belgilandi.',ru:'Неверных клеток: {n} — они отмечены.',ar:'{n} مربعات غير صحيحة بعد — تم تعليمها.'},
   full:{en:'The grid is full, but something is not right yet. Tap Check.',uz:'Jadval toʻldi, lekin nimadir notoʻgʻri. Tekshirishni bosing.',ru:'Сетка заполнена, но что-то не так. Нажми «Проверить».',ar:'امتلأت الشبكة لكن هناك خطأ. اضغط تحقّق.'},
-  hWrong:{en:'This square is not right yet. Check its row, column and cage.',uz:'Bu katak hali notoʻgʻri. Qatori, ustuni va qafasini tekshiring.',ru:'Эта клетка пока неверна. Проверь её ряд, столбец и клетку-клетку.',ar:'هذا المربع غير صحيح بعد. راجع صفه وعموده وقفصه.'},
-  hOne:{en:'This cage has just one square, so it is {v}.',uz:'Bu qafasda bitta katak bor, demak u {v}.',ru:'В этой клетке-клетке один квадрат — значит, здесь {v}.',ar:'هذا القفص فيه مربع واحد، إذن هو {v}.'},
+  hWrong:{en:'This square is not right yet. Check its row, column and cage.',uz:'Bu katak hali notoʻgʻri. Qatori, ustuni va qafasini tekshiring.',ru:'Эта клетка пока неверна. Проверь её ряд, столбец и область.',ar:'هذا المربع غير صحيح بعد. راجع صفه وعموده وقفصه.'},
+  hOne:{en:'This cage has just one square, so it is {v}.',uz:'Bu qafasda bitta katak bor, demak u {v}.',ru:'В этой области одна клетка — значит, здесь {v}.',ar:'هذا القفص فيه مربع واحد، إذن هو {v}.'},
   hCombo:{en:'Cage {c} can only be {l}.',uz:'{c} qafasi faqat {l} boʻlishi mumkin.',ru:'Клетка-клетка {c} может быть только {l}.',ar:'القفص {c} لا يكون إلا {l}.'},
   hR:{en:'Row {r} already has {a}.',uz:'{r}-qatorda allaqachon {a} bor.',ru:'В ряду {r} уже есть {a}.',ar:'الصف {r} فيه {a}.'},
   hC:{en:'Column {c} already has {b}.',uz:'{c}-ustunda allaqachon {b} bor.',ru:'В столбце {c} уже есть {b}.',ar:'العمود {c} فيه {b}.'},
   hSo:{en:'So this square must be {v}.',uz:'Demak bu katak {v}.',ru:'Значит, здесь {v}.',ar:'إذن هذا المربع هو {v}.'},
-  hHidRow:{en:'In row {r}, {v} can only go in this square — every other square is blocked by its column or cage.',uz:'{r}-qatorda {v} faqat shu katakka tushadi — boshqalarini ustuni yoki qafasi toʻsadi.',ru:'В ряду {r} число {v} может стоять только здесь — остальные клетки закрыты столбцом или клеткой-клеткой.',ar:'في الصف {r} لا يمكن أن يكون {v} إلا هنا — المربعات الأخرى يمنعها عمودها أو قفصها.'},
-  hHidCol:{en:'In column {c}, {v} can only go in this square — every other square is blocked by its row or cage.',uz:'{c}-ustunda {v} faqat shu katakka tushadi — boshqalarini qatori yoki qafasi toʻsadi.',ru:'В столбце {c} число {v} может стоять только здесь — остальные клетки закрыты рядом или клеткой-клеткой.',ar:'في العمود {c} لا يمكن أن يكون {v} إلا هنا — المربعات الأخرى يمنعها صفها أو قفصها.'},
+  hHidRow:{en:'In row {r}, {v} can only go in this square — every other square is blocked by its column or cage.',uz:'{r}-qatorda {v} faqat shu katakka tushadi — boshqalarini ustuni yoki qafasi toʻsadi.',ru:'В ряду {r} число {v} может стоять только здесь — остальные клетки закрыты столбцом или областью.',ar:'في الصف {r} لا يمكن أن يكون {v} إلا هنا — المربعات الأخرى يمنعها عمودها أو قفصها.'},
+  hHidCol:{en:'In column {c}, {v} can only go in this square — every other square is blocked by its row or cage.',uz:'{c}-ustunda {v} faqat shu katakka tushadi — boshqalarini qatori yoki qafasi toʻsadi.',ru:'В столбце {c} число {v} может стоять только здесь — остальные клетки закрыты рядом или областью.',ar:'في العمود {c} لا يمكن أن يكون {v} إلا هنا — المربعات الأخرى يمنعها صفها أو قفصها.'},
   hFree:{en:'Here is one to help: this square is {v}.',uz:'Yordam: bu katak — {v}.',ru:'Помощь: здесь {v}.',ar:'مساعدة: هذا المربع هو {v}.'},
   none:{en:'nothing yet',uz:'hali hech narsa',ru:'пока ничего',ar:'لا شيء بعد'},or:{en:' or ',uz:' yoki ',ru:' или ',ar:' أو '},
   solved:{en:'Solved!',uz:'Yechildi!',ru:'Решено!',ar:'تم الحل!'},withH:{en:'{n} hint(s)',uz:'{n} ta yordam',ru:'подсказок: {n}',ar:'{n} تلميح'},noH:{en:'no hints',uz:'yordamsiz',ru:'без подсказок',ar:'بلا تلميحات'},
@@ -45,7 +45,7 @@ G('cagesums',{title:'Cage Sums',subj:'Math',ages:[7,18],desc:'Fill the grid: no 
  const age=p.age!=null?+p.age:(p.grade!=null?p.grade+6:9);
  const alive=()=>ctx.el.isConnected;
  const SPEC=[{n:3,ops:['+']},{n:4,ops:['+']},{n:4,ops:['+','−']},{n:5,ops:['+','−','×']},{n:5,ops:['+','−','×','÷']},{n:6,ops:['+','−','×','÷']}];
- const stage=()=>Math.min(5,tier(ctx,6)+(age>=11?1:0)+(age>=14?1:0));
+ const stage=()=>Math.min(age<=8?2:age<=10?4:5,tier(ctx,6)+(age>=11?1:0)+(age>=14?1:0));
  const R=a=>a[Math.floor(Math.random()*a.length)],sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const pop=m=>{let c=0;while(m){m&=m-1;c++}return c},low=m=>31-Math.clz32(m&-m);
  // ----- model -----
@@ -85,10 +85,10 @@ G('cagesums',{title:'Cage Sums',subj:'Math',ages:[7,18],desc:'Fill the grid: no 
  let st=null,sel=null,notesOn=false;
  function round(){ctx.busy=false;sel=null;notesOn=false;ctx.el.innerHTML=`<p class="hint" style="text-align:center"${LA}>${esc(t('making'))}</p>`;setTimeout(()=>{if(alive())build()},20)}
  function build(){const sp=SPEC[stage()];const P=generate(sp);st={...P,n:sp.n,ops:sp.ops,b:P.giv.slice(),notes:new Array(sp.n*sp.n).fill(0),hist:[],hints:0,mist:0,wr:new Set(),glow:-1};draw();autoSay(rule())}
- const rule=()=>t(st.ops.length===1?'ruleAdd':'ruleOps',{n:st.n});
+ const rule=()=>t(st.ops.length===1?'ruleAdd':'ruleOps',{n:st.n}).replace('+ − × ÷',st.ops.join(' '));
  const clueTxt=C=>C.op==='='?String(C.t):C.t+C.op;
  function draw(){const{n,M}=st,el=ctx.el;
-  el.innerHTML=`<div class="cs"><div class="row" style="justify-content:center"><p class="prompt" style="margin:0;font-size:18px"${LA}>${esc(rule())}</p>${sayBtn(rule(),lang)}<span class="pill">${n}×${n}</span></div>
+  el.innerHTML=`<div class="cs"><div class="row" style="justify-content:center"><p class="prompt" style="margin:0;font-size:18px"${LA}>${esc(rule())}</p>${sayBtn(rule(),lang,L4(TB_LISTEN))}<span class="pill">${n}×${n}</span></div>
   ${st.ops.length>2?`<div class="tip"${LA}>💡 ${esc(t('tipOps'))}</div>`:''}
   <div class="gr" id="csg" style="--n:${n}" role="grid" dir="ltr">${st.b.map((_,i)=>`<button data-i="${i}" role="gridcell"></button>`).join('')}</div>
   <div class="pad" dir="ltr">${[...Array(n)].map((_,k)=>`<button class="btn" data-v="${k+1}">${k+1}</button>`).join('')}<button class="btn" data-v="0" aria-label="erase">⌫</button></div>
@@ -142,7 +142,7 @@ G('cagesums',{title:'Cage Sums',subj:'Math',ages:[7,18],desc:'Fill the grid: no 
   for(let cc=0;cc<n;cc++)for(let v=1;v<=n;v++){if(colm[cc]&(1<<v))continue;const at=[...Array(n)].map((_,k)=>k*n+cc).filter(i=>!b[i]&&c[i]&(1<<v));if(at.length===1&&sol[at[0]]===v)return show(at[0],t('hHidCol',{c:cc+1,v}))}
   // 4) the most constrained square, revealed
   let best=-1,bc=99;for(let i=0;i<n*n;i++)if(!b[i]&&pop(c[i])<bc){bc=pop(c[i]);best=i}if(best<0)return;show(best,t('hFree',{v:sol[best]}))}
- function show(i,msg){sel=i;st.glow=i;sfx('pop');refresh();const f=$('#fb',ctx.el);f.className='fb ok';f.innerHTML=`${esc(msg)} ${sayBtn(msg,lang)}`}
+ function show(i,msg){sel=i;st.glow=i;sfx('pop');refresh();const f=$('#fb',ctx.el);f.className='fb ok';f.innerHTML=`${esc(msg)} ${sayBtn(msg,lang,L4(TB_LISTEN))}`}
  function won(){sel=null;st.glow=-1;refresh();const first=!st.hints&&!st.mist;
   try{logQ(p,{act:ctx.id,q:'Cage Sums '+st.n+'×'+st.n+' ('+st.ops.join('')+')',given:`${st.hints} hint(s), ${st.mist} failed check(s)`,correct:'solved',ok:true,first})}catch(e){}
   ctx.win(`${t('solved')} ${st.n}×${st.n} · ${st.hints?t('withH',{n:st.hints}):t('noH')}`,first,round,'arithmetic')}
