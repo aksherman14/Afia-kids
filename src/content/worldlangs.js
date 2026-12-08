@@ -382,7 +382,7 @@ const WL_P={
 en:'Hello|Assalamu alaikum|Wa alaikum assalam|Thank you|You\'re welcome|Please|Sorry|Yes|No|Goodbye|Good morning|How are you?|I\'m fine, thank you|What is your name?|My name is Ali|See you tomorrow|I love my mom',
 ar:'مرحبا|السلام عليكم|وعليكم السلام|شكرا|عفوا|من فضلك|آسف|نعم|لا|مع السلامة|صباح الخير|كيف حالك؟|أنا بخير، الحمد لله|ما اسمك؟|اسمي علي|أراك غدا|أحب أمي',
 uz:'Salom|Assalomu alaykum|Va alaykum assalom|Rahmat|Arzimaydi|Iltimos|Kechirasiz|Ha|Yoʻq|Xayr|Xayrli tong|Qalaysiz?|Yaxshi, rahmat|Ismingiz nima?|Mening ismim Ali|Ertaga koʻrishamiz|Men onamni yaxshi koʻraman',
-ru:'Привет|Ассаламу алейкум|Ва алейкум ассалам|Спасибо|Не за что|Пожалуйста|Извините|Да|Нет|До свидания|Доброе утро|Как дела?|Хорошо, спасибо|Как тебя зовут?|Меня зовут Али|До завтра|Я люблю маму',
+ru:'Привет|Ассаляму алейкум|Ва алейкум ассалам|Спасибо|Не за что|Пожалуйста|Извините|Да|Нет|До свидания|Доброе утро|Как дела?|Хорошо, спасибо|Как тебя зовут?|Меня зовут Али|До завтра|Я люблю маму',
 es:'Hola|Assalamu alaikum|Wa alaikum assalam|Gracias|De nada|Por favor|Lo siento|Sí|No|Adiós|Buenos días|¿Cómo estás?|Estoy bien, gracias|¿Cómo te llamas?|Me llamo Ali|Hasta mañana|Quiero a mi mamá',
 fr:'Salut|Assalamou alaykoum|Wa alaykoum assalam|Merci|De rien|S\'il te plaît|Pardon|Oui|Non|Au revoir|Bonjour|Comment ça va ?|Ça va bien, merci|Comment tu t\'appelles ?|Je m\'appelle Ali|À demain|J\'aime ma maman',
 tr:'Merhaba|Selamün aleyküm|Aleyküm selam|Teşekkür ederim|Rica ederim|Lütfen|Özür dilerim|Evet|Hayır|Hoşça kal|Günaydın|Nasılsın?|İyiyim, teşekkürler|Adın ne?|Benim adım Ali|Yarın görüşürüz|Annemi seviyorum',

@@ -68,7 +68,7 @@ G('phrasebuilder',{title:'Phrase Builder',subj:'World languages',ages:[8,15],lan
  .pbbank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}.pbrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:6px 0}`);
  const p=ctx.p,T=L4,home=curLang();
  const LG=['uz','ru','ar','en'],LN={en:'EN',uz:'UZ',ru:'RU',ar:'AR'},VI={en:2,uz:3,ru:4,ar:5};
- let lg=LG.includes(p.pbLang)?p.pbLang:(home==='en'?'uz':'en');
+ let lg=ctx.tgt&&LG.includes(ctx.tgt)?ctx.tgt:LG.includes(p.pbLang)?p.pbLang:(home==='en'?'uz':'en');
  const TH={greet:{en:'Greetings',uz:'Salomlashish',ru:'Приветствия',ar:'التحية'},adab:{en:'Good manners',uz:'Odob',ru:'Вежливость',ar:'الآداب'},ask:{en:'Asking',uz:'Soʻrash',ru:'Вопросы',ar:'السؤال'},shop:{en:'At the market',uz:'Bozorda',ru:'На рынке',ar:'في السوق'},family:{en:'Family & school',uz:'Oila va maktab',ru:'Семья и школа',ar:'العائلة والمدرسة'}};
  const TX={how:{en:'Tap the words in the right order. Tap a word in the line to send it back. Gold words are already in place.',uz:'Soʻzlarni toʻgʻri tartibda bosing. Qaytarish uchun chiziqdagi soʻzni bosing. Oltin rangli soʻzlar oʻz joyida turibdi.',ru:'Нажимай на слова в правильном порядке. Нажми на слово в строке, чтобы вернуть его. Золотые слова уже на месте.',ar:'اضغط على الكلمات بالترتيب الصحيح. اضغط على كلمة في السطر لإرجاعها. الكلمات الذهبية في مكانها.'},
   listen:{en:'Listen, then build the phrase.',uz:'Tinglang, keyin iborani tuzing.',ru:'Послушай и собери фразу.',ar:'استمع ثم ركّب العبارة.'},

@@ -121,7 +121,7 @@ G('sentencebuilder',{title:'Sentence Builder',subj:'Language',ages:[6,14],langs:
  .sbpre .sbt{min-height:72px;min-width:72px;font-size:28px}`);
  const p=ctx.p,age=+p.age||(ctx.grade+6),pre=isPreReader(p),T=o=>L4(o);
  const LG=['en','uz','ru','ar'],LN={en:'EN',uz:'UZ',ru:'RU',ar:'AR'};
- let lg=LG.includes(p.sbLang)?p.sbLang:LG.includes(ctx.lang)?ctx.lang:'en';
+ let lg=ctx.fixed?(LG.includes(ctx.lang)?ctx.lang:'en'):LG.includes(p.sbLang)?p.sbLang:LG.includes(ctx.lang)?ctx.lang:'en';
  const maxT=age<=7?3:4,step=()=>Math.min(maxT,tier(ctx,5));
  const TX={how:{en:'Tap or drag the words into the line to make a sentence for the picture. Tap a word in the line to send it back.',uz:'Rasmga mos gap tuzish uchun soʻzlarni bosing yoki chiziqqa suring. Qaytarish uchun chiziqdagi soʻzni bosing.',ru:'Нажимай или перетаскивай слова в строку, чтобы получилось предложение к картинке. Нажми на слово в строке, чтобы вернуть его.',ar:'اضغط على الكلمات أو اسحبها إلى السطر لتصنع جملة عن الصورة. اضغط على كلمة في السطر لإرجاعها.'},
   decoy:{en:'One word does not belong. Leave it out.',uz:'Bitta soʻz ortiqcha. Uni ishlatma.',ru:'Одно слово лишнее. Не используй его.',ar:'كلمة واحدة زائدة. اتركها.'},
@@ -184,7 +184,9 @@ G('sentencebuilder',{title:'Sentence Builder',subj:'Language',ages:[6,14],langs:
   line.slice(pos).forEach(ti=>tiles[ti].used=false);line=line.slice(0,pos);if(pos>=R.words.length)return render();
   const t=tiles.find(x=>!x.used&&x.w===R.words[pos]);if(t){t.used=true;line.push(t.i)}sfx('tap');msg='';render()}
  function check(){if(done||!line.length)return;const got=line.map(ti=>tiles[ti].w);
-  const ok=got.length===R.words.length&&got.every((w,i)=>w===R.words[i]);
+  // Russian word order is free: with the subject first, any order of the other words is a correct sentence (short sentences only)
+  const same=(a,b)=>{const x=a.map(bare).sort().join('|'),y=b.map(bare).sort().join('|');return x===y};
+  const ok=got.length===R.words.length&&(got.every((w,i)=>w===R.words[i])||(lg==='ru'&&R.words.length<=5&&same(got,R.words)&&bare(got[0])===bare(R.words[0])));
   if(ok){done=true;marks=got.map(()=>true);render();sfx('good');try{logQ(p,{act:ctx.id,q:R.text,given:got.join(' '),correct:R.text,ok:true,first:tries===0&&!hinted,tries})}catch(e){}
    try{say(R.text,lg)}catch(e){}setTimeout(()=>ctx.win(T(TX.win),tries===0&&!hinted,round,'sentences'),900);return}
   tries++;sfx('bad');marks=got.map((w,i)=>w===R.words[i]);

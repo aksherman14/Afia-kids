@@ -59,8 +59,10 @@ G('languages',{title:'Language Explorer',subj:'World languages',ages:[2,18],lang
  const age=p.age!=null?+p.age:(p.grade!=null?+p.grade+6:8);
  const band=pre?0:age<=9?1:2;
  const ui=curLang();
- const LG=WL_LANGS.map(x=>x.id);
- let lg=LG.includes(p.wlLang)?p.wlLang:null;
+ const MORE=WL_LANGS.map(x=>x.id).filter(x=>!['ar','en','uz','ru'].includes(x));
+ const LG=ctx.room==='more'?MORE:ctx.tgt?[ctx.tgt]:WL_LANGS.map(x=>x.id);
+ const lock=!!ctx.tgt&&LG.length===1;
+ let lg=lock?ctx.tgt:LG.includes(p.wlLang)?p.wlLang:null;
  const TX={choose:{en:'Choose a language',uz:'Tilni tanlang',ru:'Выбери язык',ar:'اختر لغة'},
   change:{en:'Languages',uz:'Tillar',ru:'Языки',ar:'اللغات'},menu:{en:'Menu',uz:'Menyu',ru:'Меню',ar:'القائمة'},
   tap:{en:'Listen & tap',uz:'Tingla va bos',ru:'Слушай и нажимай',ar:'استمع واضغط'},
@@ -135,7 +137,7 @@ G('languages',{title:'Language Explorer',subj:'World languages',ages:[2,18],lang
  const winMsg=k=>T(TX[k]||TX.win);
  // ---------- language picker ----------
  function picker(){clear();el.innerHTML=`<div class="wlw"><h2 style="margin:4px 0">${esc(T(TX.choose))}</h2>
-  <div class="wllg">${WL_LANGS.map(L=>`<button data-l="${L.id}" class="${L.id===lg?'on':''}"><b${D(L.id)}>${esc(L.self)}</b><small>${esc(L.en)}${ui!=='en'?' · '+esc(T(WL_SELF4[L.id])):''}</small></button>`).join('')}</div></div>`;
+  <div class="wllg">${WL_LANGS.filter(L=>LG.includes(L.id)).map(L=>`<button data-l="${L.id}" class="${L.id===lg?'on':''}"><b${D(L.id)}>${esc(L.self)}</b><small>${esc(L.en)}${ui!=='en'?' · '+esc(T(WL_SELF4[L.id])):''}</small></button>`).join('')}</div></div>`;
   autoSay(T(TX.choose));
   $$('[data-l]',el).forEach(b=>b.onclick=()=>{sfx('tap');lg=b.dataset.l;p.wlLang=lg;save();$$('[data-l]',el).forEach(x=>x.classList.toggle('on',x===b));speak(LI(lg).self,lg);later(menu,pre?1300:500)})}
  // ---------- menu ----------
@@ -144,9 +146,9 @@ G('languages',{title:'Language Explorer',subj:'World languages',ages:[2,18],lang
   if(band===1)return['abc','tap','match','trace','hello','review','count'];
   return['read','hear','build',...(cyrLat?['spell']:[]),'review','abc','trace','match']}
  function menu(){clear();stopSpeak();const nd=dueKeys().length;
-  el.innerHTML=`<div class="wlw"><div class="wlh"><button class="wlb" data-chg>‹ ${esc(T(TX.change))}</button><b${D(lg)} style="font-size:26px">${esc(LI(lg).self)}</b><span></span></div>
+  el.innerHTML=`<div class="wlw"><div class="wlh">${lock?'<span></span>':`<button class="wlb" data-chg>‹ ${esc(T(TX.change))}</button>`}<b${D(lg)} style="font-size:26px">${esc(LI(lg).self)}</b><span></span></div>
   <div class="wlm ${pre?'pre':''}">${modes().map(m=>`<button data-m="${m}">${ico(m)}<span>${esc(T(m==='abc'&&lg==='zh'?TX.abczh:TX[m]))}</span>${m==='review'&&nd?`<span class="due">${nd} ${esc(T(TX.due))}</span>`:''}</button>`).join('')}</div></div>`;
-  $('[data-chg]',el).onclick=()=>{sfx('tap');picker()};
+  if($('[data-chg]',el))$('[data-chg]',el).onclick=()=>{sfx('tap');picker()};
   $$('[data-m]',el).forEach(b=>b.onclick=()=>{sfx('tap');const m=b.dataset.m;if(pre)autoSay(T(TX[m]));later(()=>MODES[m](),pre?600:0)})}
  // ---------- 1. Listen & tap (all ages; no fail screen) ----------
  function mTap(){clear();const t=tier(ctx,5),n=band===0?[2,3,3,4,4][t]:[3,4,4,5,6][t],len=band===0?4:5;

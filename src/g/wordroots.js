@@ -64,9 +64,9 @@ const wr_f=(o,v)=>L4(o).replace(/\{(\w)\}/g,(_,k)=>v[k]);
 const wr_COL={p:'#3E7CC9',r:'#9C7B45',s:'#3F7346',e:'#7A6E8C'};
 
 G('wordroots',{title:'Word Roots Lab',subj:'Language',ages:[9,18],langs:'EN · RU · UZ · AR',
- desc:'Build words from prefixes, roots and suffixes; split Russian words by parts; stack Uzbek suffixes; explore Arabic root families.',
+ desc:'Build words from their parts: prefixes, roots and suffixes, or root families.',
  t4:{en:'Word Roots Lab',uz:'Soʻz oʻzaklari laboratoriyasi',ru:'Лаборатория корней',ar:'مختبر جذور الكلمات'},
- d4:{en:'Build words from prefixes, roots and suffixes; split Russian words by parts; stack Uzbek suffixes; explore Arabic root families.',uz:'Old qoʻshimcha, oʻzak va qoʻshimchalardan soʻz yasang; rus soʻzlarini tarkibiga ajrating; oʻzbek qoʻshimchalarini qoʻshing; arab oʻzaklari oilalarini oʻrganing.',ru:'Собирай слова из приставок, корней и суффиксов, разбирай русские слова по составу, нанизывай узбекские суффиксы и изучай семьи арабских корней.',ar:'ركّب الكلمات من السوابق والجذور واللواحق، وحلّل الكلمات الروسية، ورتّب اللواحق الأوزبكية، واستكشف عائلات الجذور العربية.'},
+ d4:{en:'Build words from their parts: prefixes, roots and suffixes, or root families.',uz:'Soʻzlarni qismlaridan yasang: old qoʻshimcha, oʻzak va qoʻshimchalar yoki oʻzak oilalari.',ru:'Собирай слова из частей: приставок, корней и суффиксов или семей корней.',ar:'ركّب الكلمات من أجزائها: السوابق والجذور واللواحق، أو عائلات الجذور.'},
  run(ctx){
  css('wrcss',`.wrw{max-width:780px;margin:0 auto}.wrbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.wrbar button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px}.wrbar button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}.wrbar.m button.on{background:var(--brass);border-color:var(--brass);color:#fff}
  .wrclue{font-size:20px;font-weight:800;text-align:center;margin:4px 0 8px}.wrslots,.wrtiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
@@ -78,7 +78,7 @@ G('wordroots',{title:'Word Roots Lab',subj:'Language',ages:[9,18],langs:'EN · R
  .wrnote{font-size:13px;color:var(--mut);text-align:center;margin:6px 0}
  @media(max-width:420px){.wrsl{min-width:64px;font-size:20px}.wrti{min-width:54px;font-size:19px}.wrword{font-size:26px}}`);
  const p=ctx.p,T=o=>L4(o);const TRKS=['en','ru','uz','ar'];
- let trk=TRKS.includes(p.wrTrack)?p.wrTrack:TRKS.includes(ctx.lang)?ctx.lang:'en';
+ let trk=ctx.fixed?(TRKS.includes(ctx.lang)?ctx.lang:'en'):TRKS.includes(p.wrTrack)?p.wrTrack:TRKS.includes(ctx.lang)?ctx.lang:'en';
  const MODES={en:['build','meaning'],ru:['build','root','fam'],uz:['build','meaning'],ar:curLang()==='ar'?['fam','pat']:['fam','pat','meaning']};
  let mode=(p.wrMode&&p.wrMode[trk]&&MODES[trk].includes(p.wrMode[trk]))?p.wrMode[trk]:MODES[trk][0];
  let alive=true;const tms=new Set();const later=(f,ms)=>{const t=setTimeout(()=>{tms.delete(t);if(alive&&ctx.el.isConnected)f()},ms);tms.add(t)};

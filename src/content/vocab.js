@@ -121,7 +121,7 @@ VOCAB.push(
  vocW('✂️',null,'scissors','qaychi','ножницы','مِقَصّ','school',5),
  vocW('💻',null,'computer','kompyuter','компьютер','حَاسُوب','school',6),
  // masjid & deen (non-sacred everyday words)
- vocW('🏮','lantern','lantern','fonar','фонарь','فَانُوس','deen',4),
+ vocW('🏮','lantern','lantern','fonus','фонарь','فَانُوس','deen',4),
  vocW('🟫',null,'prayer mat','joynamoz','молитвенный коврик','سَجَّادَة','deen',5),
  vocW('📿',null,'prayer beads','tasbeh','чётки','مِسْبَحَة','deen',6),
  vocW('🤲',null,'dua','duo','дуа','دُعَاء','deen',5),
@@ -153,7 +153,7 @@ VOCAB.push(
   ['six','olti','шесть','سِتَّة'],['seven','yetti','семь','سَبْعَة'],['eight','sakkiz','восемь','ثَمَانِيَة'],['nine','toʻqqiz','девять','تِسْعَة'],['ten','oʻn','десять','عَشَرَة']]
   .map((w,i)=>vocW(['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'][i],null,w[0],w[1],w[2],w[3],'numbers',i<5?3:4,{n:i+1})),
  // polite words
- vocW('🤝',null,'as-salamu alaykum','assalomu alaykum','ассаляму алейкум','السَّلَامُ عَلَيْكُم','polite',3,{note:'The Muslim greeting, the same in all four languages: "peace be upon you".'}),
+ vocW('🤝',null,'as-salamu alaykum','assalomu alaykum','ассаляму алейкум','السَّلَامُ عَلَيْكُمْ','polite',3,{note:'The Muslim greeting, the same in all four languages: "peace be upon you".'}),
  vocW('🙏',null,'thank you','rahmat','спасибо','شُكْرًا','polite',3),
  vocW('🫴',null,'please','iltimos','пожалуйста','مِنْ فَضْلِك','polite',3),
  vocW('💛',null,'sorry','kechirasiz','извините','آسِف','polite',4),

@@ -107,7 +107,7 @@ VIEWS.learn=app=>{if(!guard(app))return;const k=pickKid();
  ${k?`<button class="lnk" data-go="liked">${AIC.heart}Liked Stories</button>`:''}`;bindGo(app)};
 VIEWS.learnsub=(app,{k})=>{if(!guard(app))return;
  const L=k==='fam'?['Family Activities',[['quran','Family Quran','Surahs, reviews and Quran approval','p-quran'],['cal','Today’s Mission','Up to five activities a day','p-mission'],['heart','Duas & adhkar','Listen and say them together','duas']]]
-  :['Reading & Languages',[['book','Reading','Short passages and questions','cat','Reading'],['pencil','Words & spelling','Letters, words, four languages','cat','Language'],['layers','World languages','English, Uzbek, Russian, Arabic','cat','World languages']]];
+  :['Reading & Languages',[['book','Reading','Short passages and questions','cat','Reading'],['pencil','Words & spelling','Letters and words in the child’s own language','cat','Language'],['layers','Language rooms','Arabic, English, Uzbek, Russian, ASL — one room per language','rooms']]];
  app.innerHTML=`<h1 class="ttl">${L[0]}</h1><div class="lrows">${L[1].map(([ic,t,d,v,s])=>lrow(ic,t,d,`data-go="${v}"${s?` data-prm='${JSON.stringify({s})}'`:''}`)).join('')}</div>`;bindGo(app)};
 VIEWS.guides=app=>{if(!guard(app))return;
  const G=[['Start with Kids Mode','Pick a child on the Parent Hub and tap “Open Kids Mode”. The app switches to that child’s own play screen. Tap “Lock” or “Parent” and enter your PIN to come back.'],
@@ -172,7 +172,7 @@ VIEWS.pman=(app,{pid,pin})=>{if(!guard(app))return;const k=byId(pid);if(!k)retur
  app.innerHTML=`<h1 class="ttl">Manage profile</h1><div class="phead"><span class="avt lg">${initial(k)}</span><h2>${nm}</h2></div>
  <button class="btn offb ${off?'on':''}" id="toff"><span class="bi">${AIC.lock}</span>${off?`Turn ${nm}’s screen back on`:`Turn off ${nm}’s screen now`}</button>
  <div class="lrows">${R('pencil','Edit profile','p-profiles','pf')}${R('layers','Learning level','p-profiles','pf',esc(gradeName(k.grade)))}${R('cal','Daily mission','p-mission')}
- ${R('clock','Screen time','p-limits','',L.cap?`${L.cap} min a day`:'No daily limit')}${lrow('quran','Quran surahs',k.qSet||nq?`${nq} approved`:'Al-Fatihah + last 10',`data-go="psurahs" data-prm='${JSON.stringify({pid:k.id})}'`)}
+ ${R('clock','Screen time','p-limits','',L.cap?`${L.cap} min a day`:'No daily limit')}${R('layers','Languages to learn','p-rooms','',(roomsOf(k).map(r=>roomOf(r).n.en).join(', '))||'None')}${lrow('quran','Quran surahs',k.qSet||nq?`${nq} approved`:'Al-Fatihah + last 10',`data-go="psurahs" data-prm='${JSON.stringify({pid:k.id})}'`)}
  ${lrow('lock','Child PIN',k.kpin?'Set · tap to reset':k.kpinNone?'No PIN':'Not set yet','id="kpinr"')}
  <label class="lrow" style="cursor:pointer"><span class="li">${AIC.voice}</span><span class="lt"><b>Game voice</b></span><input type="checkbox" id="gv" ${k.muted?'':'checked'} aria-label="Game voice"></label></div>
  <h2 class="sub2">More for ${nm}</h2><div class="lrows">${R('check','Approvals','p-profiles','ap','What they can open')}${R('salah','Salah reminders','p-salah')}${R('gift','Toy goals','p-goals')}${lrow('chart','Report','',`data-go="rep" data-prm='${JSON.stringify({pid:k.id})}'`)}</div>`;

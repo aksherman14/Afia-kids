@@ -81,9 +81,9 @@ const LOANWORD_FACTS=[
  {en:'A good detective only says what is proven. Some word stories are not certain, so they are left out of this game.',uz:'Yaxshi tergovchi faqat isbotlangan narsani aytadi. Baʼzi soʻzlarning tarixi aniq emas, shuning uchun ular bu oʻyinga kiritilmagan.',ru:'Хороший детектив говорит только то, что доказано. История некоторых слов не точна, поэтому их нет в этой игре.',ar:'المحقق الجيد لا يقول إلا ما ثبت. بعض قصص الكلمات غير مؤكدة، لذلك لم تُدرج في هذه اللعبة.'}
 ];
 G('loanword',{title:'Loanword Detective',subj:'World languages',ages:[10,18],langs:'EN · UZ · RU · AR',
- desc:'Find the Arabic words hiding inside Uzbek, Russian and English.',
+ desc:'Find the Arabic words hiding inside your own language.',
  t4:{en:'Loanword Detective',uz:'Soʻz tergovchisi',ru:'Детектив слов',ar:'محقق الكلمات'},
- d4:{en:'Find the Arabic words hiding inside Uzbek, Russian and English.',uz:'Oʻzbek, rus va ingliz tillarida yashiringan arabcha soʻzlarni toping.',ru:'Найди арабские слова, которые прячутся в узбекском, русском и английском.',ar:'اكتشف الكلمات العربية المختبئة في الأوزبكية والروسية والإنجليزية.'},
+ d4:{en:'Find the Arabic words hiding inside your own language.',uz:'Oʻz tilingizda yashiringan arabcha soʻzlarni toping.',ru:'Найди арабские слова, которые прячутся в твоём языке.',ar:'اكتشف الكلمات العربية المختبئة في لغتك.'},
  run(ctx){
  css('lwcss',`.lww{max-width:720px;margin:0 auto}.lwfact{padding:16px;border-radius:20px;background:linear-gradient(#FFF8EA,#F3E7CF);border:1px solid #E2D0AA;margin:10px 0}
  .lwfact h3{margin:0 0 6px}.lwcard{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px auto 10px;padding:14px 18px;border-radius:20px;background:var(--soft);border:2px dashed var(--line);max-width:360px}

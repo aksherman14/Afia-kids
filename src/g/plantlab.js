@@ -116,7 +116,9 @@ G('plantlab',{title:'Plant Lab',subj:'Science',desc:'Run fair tests to find what
     if(!fair)msg+=' '+tl4('Next time, change only one thing per test for a fair test.','Keyingi safar adolatli sinov uchun har safar faqat bitta narsani oʻzgartiring.','В следующий раз меняй одно условие за опыт — это честный опыт.','في المرة القادمة غيّر شيئًا واحدًا في كل تجربة لتكون التجربة عادلة.');
     if(wins%3===1)msg+=' '+la4(PL_SCI);
     const after=()=>{if(ctx.L===0&&wins%2===0)parts_(box,start);else start()};
-    if(pre)say(msg,lang);ctx.win(msg,first,after,'experiments')}}
+    if(pre)say(msg,lang);
+    // an unfair test (more than one change at once) still shows the healthy plant, but earns no star or level step
+    ctx.win(msg,first,after,'experiments',fair?{}:{star:false,level:false})}}
   draw(null);if(pre)say(prompt,lang)}
  // ---------- PLANT PARTS quick-check (after some wins, ages 6–8) ----------
  function parts_(box,done){const PT=[tl4('Roots','Ildiz','Корни','الجذور'),tl4('Stem','Poya','Стебель','الساق'),tl4('Leaves','Barglar','Листья','الأوراق'),tl4('Flower','Gul','Цветок','الزهرة')];

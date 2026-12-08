@@ -17,7 +17,10 @@ css('qz-css',`.opt.sel{border-color:var(--brass);background:color-mix(in srgb,va
 .whbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.whbar .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}`);
 
 // ---------- UI strings (en/uz/ru/ar) ----------
-const QT={read:{en:'Read it to me',uz:'Menga oʻqib ber',ru:'Прочитай мне',ar:'اقرأ لي'},submit:{en:'Submit',uz:'Javob berish',ru:'Ответить',ar:'إرسال'},
+const QT={fixed:{en:'You fixed it! It will come back soon.',uz:'Tuzatding! U tez orada yana keladi.',ru:'Исправил! Этот вопрос скоро вернётся.',ar:'أصلحتَها! سيعود هذا السؤال قريبًا.'},
+ back:{en:'Let’s try this one again.',uz:'Buni yana bir bor sinab koʻramiz.',ru:'Попробуем этот ещё раз.',ar:'لنجرّب هذا مرة أخرى.'},
+ first1:{en:'Right first time!',uz:'Birinchi urinishda toʻgʻri!',ru:'Верно с первого раза!',ar:'صحيح من أول مرة!'},
+ read:{en:'Read it to me',uz:'Menga oʻqib ber',ru:'Прочитай мне',ar:'اقرأ لي'},submit:{en:'Submit',uz:'Javob berish',ru:'Ответить',ar:'إرسال'},
  next:{en:'Next question',uz:'Keyingi savol',ru:'Следующий вопрос',ar:'السؤال التالي'},res:{en:'See results',uz:'Natijalar',ru:'Результаты',ar:'النتائج'},
  qof:{en:'Question {i} of {n}',uz:'{i}/{n}-savol',ru:'Вопрос {i} из {n}',ar:'السؤال {i} من {n}'},ok:{en:'Correct!',uz:'Toʻgʻri!',ru:'Верно!',ar:'صحيح!'},
  star:{en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'},seen:{en:'(you passed this one before — no new star)',uz:'(buni avval topgansiz — yangi yulduz yoʻq)',ru:'(это уже было — без новой звезды)',ar:'(أجبت عنه من قبل — لا نجمة جديدة)'},
@@ -68,7 +71,9 @@ function freshPass(p,it){if(it.gen)return true;p.qpass=p.qpass||{};const k=qKey(
  const ks=Object.keys(p.qpass);if(ks.length>1500){ks.sort((a,b)=>p.qpass[a]-p.qpass[b]).slice(0,ks.length-1500).forEach(k2=>delete p.qpass[k2])}return true}
 function rvStore(it){const x={q:it.q,o:it.o,r:it.r,lang:it.lang,olang:it.olang,skill:it.skill,subj:it.subj};['ex','os','oh','pt','id'].forEach(k=>{if(it[k]!=null)x[k]=it[k]});if(it.pre&&it.pre.length<700&&!it.pt)x.pre=it.pre;return x}
 function reviewAdd(p,it,from){if(!it||!it.o)return;p.review=p.review||[];const k=qKey(it);const cur=p.review.find(x=>x.k===k);const due=dayNo(p)+RV_INT[0];
- if(cur){cur.box=0;cur.due=due;return}p.review.push({k,box:0,due,from,it:rvStore(it)});if(p.review.length>80)p.review.splice(0,p.review.length-80)}
+ if(cur){cur.box=0;cur.due=due;return}p.review.push({k,box:0,due,from,it:rvStore(it)});if(p.review.length>120){const drop=[...p.review].sort((a,b)=>b.box-a.box||a.due-b.due).slice(0,p.review.length-120);p.review=p.review.filter(x=>!drop.includes(x))}}
+// shuffle a stored multiple-choice item's options (keeps o/oh/os aligned and moves r)
+function rvShuffle(it){if(!it.o||it.o.length<2)return it;const ix=shuffle(it.o.map((_,i)=>i));const m=a=>Array.isArray(a)&&a.length===it.o.length?ix.map(i=>a[i]):a;const r=ix.indexOf(it.r==null?0:it.r);return{...it,o:m(it.o),oh:m(it.oh),os:m(it.os),r}}
 function reviewMark(p,k,ok){const x=(p.review||[]).find(y=>y.k===k);if(!x)return;if(!ok){x.box=0;x.due=dayNo(p)+RV_INT[0];return}x.box++;if(x.box>=RV_INT.length)p.review=p.review.filter(y=>y!==x);else x.due=dayNo(p)+RV_INT[x.box]}
 const reviewDue=p=>(p.review||[]).filter(x=>x.due<=dayNo(p));
 function passageByTitle(t){const banks=[typeof READING_QUIZ!=='undefined'?READING_QUIZ:null,typeof READING_PRACTICE!=='undefined'?READING_PRACTICE:null,READING].filter(Boolean);for(const b of banks)for(const L in b)for(const P of b[L])if(P.t===t)return P;return null}
@@ -115,7 +120,7 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
    :`<div class="qsub"><button class="btn pri" id="qsub" disabled>${qt('submit')}</button></div>`}`;
   if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const fresh=ok&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh};if(fresh)st.stars++;
     sfx(ok?'good':'bad');logQ(p,{act:ctx.id,q:txtOf(it.q)||it.q,given:it.o[pk],correct:it.o[it.r],ok,first:true,quiz:true});
-    logTask(p,ctx.id,{first:ok,graded:true,star:fresh,skill:it.skill||skill});
+    logTask(p,ctx.id,{first:ok,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});
     if(st.mode==='review')reviewMark(p,it.rk||qKey(it),ok);else if(!ok)reviewAdd(p,it,ctx.id);save();draw();
     if(!ok&&pre)say(speakable(qt('ans')+' '+optSpoken(it,it.r),curLang()),curLang())}});
    if(pre)setTimeout(()=>say(speakable(it.say||it.q,it.lang||'en'),it.lang||'en'),250)}
@@ -284,15 +289,29 @@ function mathQuizItems(ctx,mixed){const g=ctx.grade,lv=mathLvl(ctx);return Array
 // ---------- Leveled practice (retry allowed; ctx.win on each right answer) ----------
 // make() returns {q, o|opts(html), r|right, ans?, pre|html, say, lang|sayLang, olang, os, about, skill, hint, model, pics}
 function practice(ctx,make,{inputType='num'}={}){
- let it,tries,wrong,bad;const pre=isPreReader(ctx.p);
+ // Stars and level steps come only from first-try correct answers. A wrong pick is not removed until the answer
+ // is shown: the answer appears after 1 miss on 2–3 options, 2 misses on 4+ options, 3 tries on typed answers.
+ // A missed item comes back 3–5 questions later and (if multiple choice) goes into Daily Review.
+ let it,tries,wrong,bad,shown,cur,count=0;const pre=isPreReader(ctx.p);const again=[];
  const norm=q=>{const x={...q};if(x.opts&&!x.o){x.oh=x.opts;x.o=x.opts.map(h=>txtOf(h)||'·');x.r=x.right}if(x.html&&!x.pre)x.pre=x.html;if(!x.lang)x.lang=x.sayLang||'en';return x};
  const ansText=()=>it.o?txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r]:String(it.ans);
- const done=()=>logQ(ctx.p,{act:ctx.id,q:(it.about?it.about+' — ':'')+(txtOf(it.q)||it.q),given:wrong.length?wrong.join(' · ')+' → '+ansText():ansText(),correct:ansText(),ok:true,first:tries===0,tries:tries+1});
- function next(){tries=0;wrong=[];bad=[];it=norm(make());draw()}
+ const lim=()=>it.o?(it.o.length<=3?1:2):3;
+ const done=ok=>logQ(ctx.p,{act:ctx.id,q:(it.about?it.about+' — ':'')+(txtOf(it.q)||it.q),given:wrong.length?wrong.join(' · ')+(ok?' → '+ansText():''):ansText(),correct:ansText(),ok,first:tries===0,tries:tries+1});
+ const comeBack=()=>{again.push({it:cur,at:count+3+Math.floor(Math.random()*3)});if(it.o)reviewAdd(ctx.p,it,ctx.id)};
+ function next(){count++;tries=0;wrong=[];bad=[];shown=false;const i=again.findIndex(x=>x.at<=count);let back=false;if(i>=0){cur=again.splice(i,1)[0].it;back=true}else cur=make();it=norm(cur);draw();if(back){const fb=$('#fb',ctx.el);if(fb){fb.className='fb';fb.textContent=qt('back')}}}
+ function reveal(){shown=true;done(false);comeBack();logTask(ctx.p,ctx.id,{ok:false,first:false,star:false,skill:it.skill});
+  if(it.o){$$('.qopts .opt',ctx.el).forEach((b,i)=>{b.disabled=true;if(+b.dataset.i===it.r)b.classList.add('ok')})}else{const k=$('#kin',ctx.el);if(k)k.disabled=true}
+  const fb=$('#fb',ctx.el);fb.className='fb bad';fb.textContent=qt('ans')+' '+ansText()+(it.hint?' — '+it.hint:'');
+  if(it.model&&modelHTML(it.model))$('#mdl',ctx.el).innerHTML=modelHTML(it.model);
+  if(pre||it.o)say(speakable(qt('ans')+' '+ansText(),curLang()),curLang());
+  const sub=$('#qsub',ctx.el);if(sub){sub.disabled=false;sub.textContent=qt('next');sub.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();next()}}const sh=$('#shw',ctx.el);if(sh)sh.hidden=true}
  function draw(re){ctx.el.innerHTML=`${qHTML(it,{big:pre||it.big,locked:bad})}<div class="fb" id="fb"></div><div id="mdl"></div><div class="qsub"><button class="btn pri" id="qsub" ${it.o?'disabled':''}>${it.o?qt('submit'):qt('check')}</button>${it.model&&modelHTML(it.model)?`<button class="btn" id="shw" hidden>${qt('show')}</button>`:''}</div>`;
-  bindQ(ctx.el,it,{onSubmit:(pk,ok)=>{if(ok){sfx('good');if(it.o){const b=$(`.qopts .opt[data-i="${pk}"]`,ctx.el);b&&b.classList.add('ok')}done();ctx.win(qt('ok'),tries===0,next,it.skill);return}
-   tries++;sfx('bad');wrong.push(it.o?txtOf(it.oh?it.oh[pk]:it.o[pk])||it.o[pk]:String(pk).trim());if(it.o){bad.push(pk);const keep=$('#mdl',ctx.el).innerHTML;draw(1);$('#mdl',ctx.el).innerHTML=keep}else{$('#kin',ctx.el).select()}
-   const fb=$('#fb',ctx.el);fb.className='fb bad';fb.textContent=qt('again')+(tries>=2&&it.hint?' '+qt('hint')+' '+it.hint:'');if(pre)say(qt('again'),curLang());
+  bindQ(ctx.el,it,{onSubmit:(pk,ok)=>{if(shown)return;if(ok){sfx('good');if(it.o){const b=$(`.qopts .opt[data-i="${pk}"]`,ctx.el);b&&b.classList.add('ok')}done(true);
+     if(tries===0)ctx.win(qt('first1'),true,next,it.skill);else{comeBack();ctx.win(qt('fixed'),false,next,it.skill,{star:false,level:false})}return}
+   tries++;sfx('bad');wrong.push(it.o?txtOf(it.oh?it.oh[pk]:it.o[pk])||it.o[pk]:String(pk).trim());
+   if(tries>=lim()){if(it.o){bad.push(pk);const keep=$('#mdl',ctx.el).innerHTML;draw(1);$('#mdl',ctx.el).innerHTML=keep}reveal();return}
+   if(it.o){bad.push(pk);const keep=$('#mdl',ctx.el).innerHTML;draw(1);$('#mdl',ctx.el).innerHTML=keep}else{$('#kin',ctx.el).select()}
+   const fb=$('#fb',ctx.el);fb.className='fb bad';fb.textContent=qt('again')+(it.hint?' '+qt('hint')+' '+it.hint:'');if(pre)say(qt('again'),curLang());
    const sh=$('#shw',ctx.el);if(sh){sh.hidden=false;sh.onclick=()=>{$('#mdl',ctx.el).innerHTML=modelHTML(it.model);sh.hidden=true}}}});
   if(pre&&!re)setTimeout(()=>say(speakable(it.say||it.q,it.lang||'en'),it.lang||'en'),250)}
  next();
@@ -326,10 +345,10 @@ const themeName=t=>typeof VOCAB_THEME_NAMES!=='undefined'&&VOCAB_THEME_NAMES[t]?
 const WH_DEFS=[['ancestor','A person in your family who lived long before you',2],['benefit','Something that helps you or does you good',2],['habitat','The natural home of an animal or plant',2],['volunteer','A person who offers to do work without being paid',2],['transparent','Clear enough to see through',2],['fragile','Easily broken or damaged',2],['estimate','To make a careful guess about an amount',2],['evidence','Facts or signs that show something is true',2],['opinion','What someone thinks or believes, not a proven fact',2],['summary','A short version that gives the main points',2],['ingredient','One of the foods mixed together to make a dish',2],['vertical','Going straight up and down',2],['horizontal','Going flat from side to side',2],['century','A period of one hundred years',2],['decade','A period of ten years',2],['continent','One of the seven very large areas of land on Earth',2],['glacier','A huge, slow-moving river of ice',2],['erosion','The slow wearing away of land by water, wind or ice',2],['harbor','A sheltered place on a coast where ships can stay safely',2],['nutrient','A substance in food that living things need to grow and stay healthy',2],['oxygen','A gas in the air that people and animals need to breathe',2],['persuade','To get someone to agree by giving good reasons',2],['humble','Not proud; not thinking you are better than others',2],['loyal','Staying faithful to a friend, family or promise',2],['courage','Being brave when something is hard or frightening',2],['curious','Wanting to know or learn about something',2],['reliable','Able to be trusted to do what is expected',2],['manuscript','A book or document written by hand',2],['translate','To change words from one language into another',2],['merchant','A person who buys and sells goods',2],['irrigate','To bring water to crops through channels or pipes',2],['minaret','A tall, slender tower of a masjid',2],['astronomer','A scientist who studies stars and planets',2],['navigate','To find and follow the way to a place',2],
  ['ambiguous','Having more than one possible meaning',3],['meticulous','Showing great care with every small detail',3],['benevolent','Kind and wishing to do good for others',3],['resilient','Able to recover quickly from difficulties',3],['diligent','Working hard and steadily at a task',3],['integrity','Being honest and doing what is right even when no one is watching',3],['empathy','Understanding and sharing how someone else feels',3],['hypothesis','An idea that can be tested to see whether it is true',3],['variable','A factor that can change in an experiment',3],['bias','Unfairly favouring one side or view over another',3],['credible','Able to be believed; trustworthy',3],['concise','Saying a lot in few, clear words',3],['inference','A conclusion reached from evidence and reasoning',3],['contradict','To say the opposite of something',3],['scarcity','A situation in which there is not enough of something',3],['sustainable','Able to continue for a long time without using up resources',3],['catalyst','Something that speeds up a change without being used up',3],['precipitation','Rain, snow, sleet or hail that falls from clouds',3],['photosynthesis','The process plants use to make food from sunlight, water and carbon dioxide',3],['democracy','A system in which people choose their leaders by voting',3],['economy','The way a country produces, buys and sells goods and services',3],['infrastructure','Roads, water pipes, power lines and other basic systems a place needs',3],['innovation','A new idea, method or invention',3],['chronological','Arranged in the order in which things happened',3],['anonymous','Written or done by someone whose name is not known',3],['plausible','Seeming reasonable or likely to be true',3],['eloquent','Speaking or writing clearly and powerfully',3],['perseverance','Continuing to try even when something is difficult',3],['consensus','General agreement among a group',3],['endowment','Money or property given to keep supporting a cause',3],['equator','An imaginary line around the middle of the Earth',3]];
 ACT.wordhunt={kind:'lesson',title:'Word Hunt',subj:'Language',langs:'EN · UZ · RU · AR',desc:'Match words, pictures and meanings — pick a theme, or Bridge two languages.',run(ctx){
- const ui=SES.ui.wh=SES.ui.wh||{th:'all',m:'w',tl:null};const lg=ctx.lang||'en';const others=Object.keys(LANGS).filter(l=>l!==lg);if(!ui.tl||ui.tl===lg)ui.tl=others[0];
+ const ui=SES.ui.wh=SES.ui.wh||{th:'all',m:'w',tl:null};const lg=ctx.lang||'en';const own=ctx.p.lang||'en';const bridgeOK=!!ctx.room&&lg!==own;const others=bridgeOK?[own]:Object.keys(LANGS).filter(l=>l!==lg);if(bridgeOK)ui.tl=own;else if(!ui.tl||ui.tl===lg)ui.tl=others[0];if(ctx.fixed&&!bridgeOK)ui.m='w';
  const ageMax=Math.max(4,(ctx.p.age||8)+1);const themes=[...new Set(VPICK({age:ageMax}).map(vTheme))].filter(t=>VPICK({th:t,age:ageMax}).filter(v=>v[lg]).length>=4);
  const host=ctx.el;host.innerHTML=`<div class="whbar">${['all',...themes].map(t=>`<button class="chip ${ui.th===t?'on':''}" data-th="${t}">${t==='all'?qt('all'):esc(themeName(t))}</button>`).join('')}</div>
- <div class="row" style="margin-bottom:10px"><div class="seg" id="whm"><button data-m="w" class="${ui.m==='w'?'on':''}">${qt('words')}</button><button data-m="b" class="${ui.m==='b'?'on':''}">${qt('bridge')}</button></div>${ui.m==='b'?`<div class="seg" id="whl">${others.map(l=>`<button data-l="${l}" class="${ui.tl===l?'on':''}">${esc(LANGS[l])}</button>`).join('')}</div>`:''}</div><div id="whb" style="position:relative"></div>`;
+ <div class="row" style="margin-bottom:10px">${ctx.fixed&&!bridgeOK?'':`<div class="seg" id="whm"><button data-m="w" class="${ui.m==='w'?'on':''}">${qt('words')}</button><button data-m="b" class="${ui.m==='b'?'on':''}">${qt('bridge')}</button></div>`}${ui.m==='b'&&!ctx.fixed?`<div class="seg" id="whl">${others.map(l=>`<button data-l="${l}" class="${ui.tl===l?'on':''}">${esc(LANGS[l])}</button>`).join('')}</div>`:''}</div><div id="whb" style="position:relative"></div>`;
  $$('[data-th]',host).forEach(b=>b.onclick=()=>{ui.th=b.dataset.th;ACT.wordhunt.run(ctx)});$$('#whm button',host).forEach(b=>b.onclick=()=>{ui.m=b.dataset.m;ACT.wordhunt.run(ctx)});$$('#whl button',host).forEach(b=>b.onclick=()=>{ui.tl=b.dataset.l;ACT.wordhunt.run(ctx)});
  if(ui.th!=='all'&&!themes.includes(ui.th))ui.th='all';const all=VPICK({th:ui.th==='all'?null:ui.th,age:ageMax}).filter(v=>v[lg]);const last=[];
  const nOpt=()=>ctx.lvl<=5?3:ctx.lvl<=10?4:6;
@@ -369,11 +388,11 @@ ACT.quizscience={kind:'quiz',title:'Science Quiz',subj:'Science',desc:'Eight que
 ACT.quizquran={kind:'quiz',title:'Quran Questions',subj:'Quran',desc:'Questions about the Quran — its surahs, history and words.',run(ctx){const b=()=>fromBank(QURANQ[ctx.L],'Quran knowledge');quizRun(ctx,{items:b(),again:b,key:ctx.runKey,skill:'Quran knowledge'})}};
 
 // ================= WORLD LANGUAGES (4 levels by age; recorded clips; stickers) =================
-ACT.quizlang={kind:'quiz',title:'World Languages Quiz',subj:'World languages',langs:'EN · UZ · RU · AR',desc:'How do you say it in Uzbek, Russian, Arabic or English? Hear every word.',run(ctx){
- const lg=ctx.lang||'en',age=ctx.p.age||8;const lv=age<=7?0:age<=10?1:age<=13?2:3;const others=Object.keys(LANGS).filter(l=>l!==lg);
+ACT.quizlang={kind:'quiz',title:'Language Quiz',subj:'World languages',langs:'EN · UZ · RU · AR',desc:'How do you say it? Hear every word and pick the right one.',run(ctx){
+ const lg=ctx.lang||'en',age=ctx.p.age||8;const lv=age<=7?0:age<=10?1:age<=13?2:3;const others=ctx.tgt&&ctx.tgt!==lg?[ctx.tgt]:Object.keys(LANGS).filter(l=>l!==lg);
  const build=()=>{const allw=VPICK({age:Math.max(5,age+1)}),pics=VPICK({pic:true,age:Math.max(5,age+1)});const base=lv<=1?(pics.length>=8?pics:allw):allw;
   return drawN(base,8).map(v=>{const tl=pick(others);const same=base.filter(x=>x!==v&&x[tl]&&x[tl]!==v[tl]&&(lv<2||vTheme(x)===vTheme(v)));const pool=same.length>=3?same:base.filter(x=>x!==v&&x[tl]&&x[tl]!==v[tl]);
-   const o=shuffle([v,...shuffle(pool).slice(0,lv===0?2:3)]);const ex=`${v.en} · ${v.uz} · ${v.ru} · ${vshow(v,'ar')}`;
+   const o=shuffle([v,...shuffle(pool).slice(0,lv===0?2:3)]);const ex=ctx.tgt?`${vshow(v,lg)} · ${vshow(v,tl)}`:`${v.en} · ${v.uz} · ${v.ru} · ${vshow(v,'ar')}`;
    if(lv===0)return{q:qt('pickPic'),lang:curLang(),pre:`<div class="qtools">${sayBtn(v[tl],tl,qt('hear')+' · '+LANGS[tl])}</div><p class="${tl==='ar'?'ar':''}" style="font-size:30px;font-weight:800;text-align:center;margin:4px 0"${isAr(tl)}>${esc(vshow(v,tl))}</p>`,say:v[tl],o:o.map(x=>vshow(x,lg)),oh:o.map(x=>hasArt(x)?vpic(x):esc(vshow(x,lg))),os:o.map(x=>x[tl]),olang:tl,pics:true,r:o.indexOf(v),ex,skill:'translation',big:true};
    if(lv===3)return{q:qt('mean',{w:vshow(v,tl)}),lang:curLang(),say:qt('mean',{w:''}),pre:`<div class="qtools">${sayBtn(v[tl],tl,qt('hear')+' · '+LANGS[tl])}</div>`,o:o.map(x=>vshow(x,lg)),os:o.map(x=>x[lg]),olang:lg,r:o.indexOf(v),ex,skill:'translation'};
    return{q:qt('sayIn',{w:vshow(v,lg),L:LNAME[lg]?LNAME[lg][tl]:LANGS[tl]}),lang:lg,pre:lv===1&&hasArt(v)?`<div style="font-size:72px;text-align:center">${vpic(v)}</div>`:'',o:o.map(x=>vshow(x,tl)),os:o.map(x=>x[tl]),olang:tl,r:o.indexOf(v),ex,skill:'translation'}})};
@@ -384,7 +403,7 @@ ACT.review={kind:'quiz',title:'Daily Review',subj:'Reading',noLevel:true,desc:'Q
  const p=ctx.p;const due=reviewDue(p);
  if(!due.length){ctx.el.innerHTML=`<div style="text-align:center">${STAR}<p class="prompt">${qt('none')}</p></div>`;return}
  ctx.el.innerHTML=`<p class="prompt">${qt('nrev',{n:due.length})}</p>${qSay(qt('nrev',{n:due.length}),curLang())}<div class="qsub"><button class="btn pri" id="rvs">${qt('start')}</button></div>`;
- $('#rvs',ctx.el).onclick=()=>{const items=shuffle(due).slice(0,8).map(x=>{const it={...x.it,rk:x.k};if(it.pt&&!it.pre){const P=passageByTitle(it.pt);if(P)it.pre=passageCard(P)}if(it.o&&it.r==null)it.r=0;return it});
+ $('#rvs',ctx.el).onclick=()=>{const items=shuffle(due).slice(0,8).map(x=>{const it=rvShuffle({...x.it,rk:x.k});it.subj=it.subj||(ACT[x.from]||{}).subj;if(it.pt&&!it.pre){const P=passageByTitle(it.pt);if(P)it.pre=passageCard(P)}if(it.o&&it.r==null)it.r=0;return it});
   quizRun(ctx,{items,mode:'review',skill:'review',onDone:()=>ACT.review.run(ctx)})}}};
 
 // ================= STORY CHECK (needs STORYQ from content/storyq.js) =================

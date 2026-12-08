@@ -72,17 +72,17 @@ css('gaterunnercss',`.grx{display:grid;gap:8px;margin-top:10px}.grx .smr{display
 .grx .gc{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:6px 14px;font:inherit;font-weight:700;min-height:48px;cursor:pointer}.grx .gc.on{border-color:var(--pri);background:var(--pri);color:var(--onpri)}
 .grx .fact{border:2px dashed var(--brass,#9C7B45);border-radius:16px;padding:12px 14px;background:var(--card)}.grx .fact b{display:block;margin-bottom:4px}.grx .fact p{margin:0;line-height:1.5}
 .pre .grx .gc{min-height:76px;min-width:76px}`);
-AG('gaterunner',{title:'Caravan Gate Runner',desc:'Lead the caravan along the Silk Road: steer into the gate with the right answer. Math facts for your grade, or words in 4 languages.',
+AG('gaterunner',{title:'Caravan Gate Runner',desc:'Lead the caravan along the Silk Road: steer into the gate with the right answer. Math facts for your grade, or words.',
  t4:{uz:'Karvon darvozalari',ru:'Караван и ворота',ar:'بوابات القافلة'},
- d4:{uz:'Karvonni Ipak yoʻli boʻylab boshqaring: toʻgʻri javobli darvozaga kiring. Sinfingizga mos misollar yoki 4 tildagi soʻzlar.',ru:'Веди караван по Шёлковому пути: въезжай в ворота с верным ответом. Примеры для твоего класса или слова на 4 языках.',ar:'قُد القافلة على طريق الحرير وادخل البوابة ذات الجواب الصحيح. مسائل حسب صفك أو كلمات بأربع لغات.'},
+ d4:{uz:'Karvonni Ipak yoʻli boʻylab boshqaring: toʻgʻri javobli darvozaga kiring. Sinfingizga mos misollar yoki soʻzlar.',ru:'Веди караван по Шёлковому пути: въезжай в ворота с верным ответом. Примеры для твоего класса или слова.',ar:'قُد القافلة على طريق الحرير وادخل البوابة ذات الجواب الصحيح. مسائل حسب صفك أو كلمات.'},
  ages:[6,14],run(ctx){
  const p=ctx.p,st=(p.grset=p.grset||{}),W=420,H=560,LANE=W/3,HY=410,N=12,gentle=!!ctx.gentle;
- st.mode=st.mode||'math';st.wl=st.wl||curLang();
+ st.mode=st.mode||'math';st.wl=st.wl||curLang();if(ctx.fixed)st.wl=ctx.lang;
  const goal=gentle?8:9;
  const A=arena(ctx,{W,H,mw:480,goal,unit:gaterunner_t('gates'),hint:L4h(GATERUNNER_T.how)});const g=A.g; {const MW=480,ar=$('.arena',ctx.el),fh=()=>{if(ar)ar.style.setProperty('--mw',Math.round(Math.max(300,Math.min(MW,(innerHeight-250)*W/H)))+'px')};fh();addEventListener('resize',function rz(){if(!ctx.el.isConnected||!ar.isConnected){removeEventListener('resize',rz);return}fh()})}
  const ex=$('#extra',ctx.el);
  const chips=()=>{ex.innerHTML=`<div class="grx"><div class="smr"><button class="say" id="grsay">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(gaterunner_t('read'))}</span></button>${['math','words'].map(m=>`<button class="gc ${st.mode===m?'on':''}" data-m="${m}">${esc(gaterunner_t(m))}</button>`).join('')}</div>
-  ${st.mode==='words'?`<div class="smr"><span class="small muted">${esc(gaterunner_t('lang'))}</span>${Object.keys(LANGS).map(l=>`<button class="gc ${st.wl===l?'on':''}" data-l="${l}"${l==='ar'?' lang="ar"':''}>${esc(LANGS[l])}</button>`).join('')}</div>`:''}<div id="grfact"></div></div>`;
+  ${st.mode==='words'&&!ctx.fixed?`<div class="smr"><span class="small muted">${esc(gaterunner_t('lang'))}</span>${Object.keys(LANGS).map(l=>`<button class="gc ${st.wl===l?'on':''}" data-l="${l}"${l==='ar'?' lang="ar"':''}>${esc(LANGS[l])}</button>`).join('')}</div>`:''}<div id="grfact"></div></div>`;
   $$('[data-m]',ex).forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();chips();if(A.running)nextQ(true)});
   $$('[data-l]',ex).forEach(b=>b.onclick=()=>{st.wl=b.dataset.l;save();chips();if(A.running)nextQ(true)});
   $('#grsay',ex).onclick=()=>{if(S.q)say(S.q.sp,S.q.sl)}};

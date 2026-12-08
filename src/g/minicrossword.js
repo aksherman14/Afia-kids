@@ -58,7 +58,7 @@ G('minicrossword',{title:'Mini Crossword',subj:'Language',ages:[7,18],langs:'EN 
  .mckb{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0}.mck{min-width:40px;min-height:48px;padding:0 8px;border-radius:10px;border:0;background:linear-gradient(#FFF8EA,#EBDDC4);box-shadow:0 3px 0 #C2AA7E;font-weight:900;font-size:19px;text-transform:uppercase;color:#313B33}
  .mck.wide{min-width:64px;font-size:14px}.mcrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}`);
  const p=ctx.p,age=+p.age||(ctx.grade+6),T=o=>L4(o),st=tier(ctx,4);
- const LG=['en','uz','ru','ar'];let lg=LG.includes(p.mcLang)?p.mcLang:LG.includes(ctx.lang)?ctx.lang:'en';
+ const LG=['en','uz','ru','ar'];let lg=ctx.fixed?(LG.includes(ctx.lang)?ctx.lang:'en'):LG.includes(p.mcLang)?p.mcLang:LG.includes(ctx.lang)?ctx.lang:'en';
  const textClues=()=>st>=2||age>=12;
  const want=()=>[3,4,5,6][st];
  const word=(v,l)=>l==='ar'?v.ar:v[l];

@@ -23,7 +23,7 @@ G('listentap',{title:'Listen & Tap',subj:'World languages',ages:[2,6],langs:'EN 
  @keyframes ltsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}`);
  const p=ctx.p,pre=isPreReader(p),T=L4,age=+p.age||5;
  const LG=['en','uz','ru','ar'];
- let lg=LG.includes(p.ltLang)?p.ltLang:LG.includes(ctx.lang)?ctx.lang:'en';
+ let lg=ctx.tgt&&LG.includes(ctx.tgt)?ctx.tgt:LG.includes(p.ltLang)?p.ltLang:LG.includes(ctx.lang)?ctx.lang:'en';
  const TX={how:{en:'Listen to the word, then tap its picture.',uz:'Soʻzni tingla, keyin uning rasmini bos.',ru:'Послушай слово и нажми на его картинку.',ar:'استمع إلى الكلمة ثم اضغط على صورتها.'},
   again:{en:'Hear it again',uz:'Yana tinglash',ru:'Послушать ещё',ar:'استمع مرة أخرى'},
   win:{en:'Great listening!',uz:'Zoʻr tingladingiz!',ru:'Ты отлично слушаешь!',ar:'استماع رائع!'}};

@@ -1,0 +1,201 @@
+{
+ "tts": [
+  {
+   "lang": "uz",
+   "text": "he",
+   "kind": "word",
+   "id": "4dd6085d5"
+  },
+  {
+   "lang": "uz",
+   "text": "re",
+   "kind": "word",
+   "id": "69e53efb5"
+  },
+  {
+   "lang": "uz",
+   "text": "gʻa",
+   "kind": "word",
+   "id": "2d4060fb6"
+  },
+  {
+   "lang": "en",
+   "text": "You fixed it! It will come back soon.",
+   "kind": "question",
+   "id": "a7f34bd428"
+  },
+  {
+   "lang": "uz",
+   "text": "Tuzatding! U tez orada yana keladi.",
+   "kind": "question",
+   "id": "6cd18d4d26"
+  },
+  {
+   "lang": "ru",
+   "text": "Исправил! Этот вопрос скоро вернётся.",
+   "kind": "question",
+   "id": "8f5af76d28"
+  },
+  {
+   "lang": "ar",
+   "text": "أصلحتَها! سيعود هذا السؤال قريبًا.",
+   "kind": "question",
+   "id": "9fdbce3f25"
+  },
+  {
+   "lang": "en",
+   "text": "Right first time!",
+   "kind": "question",
+   "id": "ad1a9e3e14"
+  },
+  {
+   "lang": "uz",
+   "text": "Birinchi urinishda toʻgʻri!",
+   "kind": "question",
+   "id": "b1fa150b1e"
+  },
+  {
+   "lang": "ru",
+   "text": "Верно с первого раза!",
+   "kind": "question",
+   "id": "e95e7ea018"
+  },
+  {
+   "lang": "ar",
+   "text": "صحيح من أول مرة!",
+   "kind": "question",
+   "id": "1e281adb13"
+  },
+  {
+   "lang": "en",
+   "text": "Let’s try this one again.",
+   "kind": "question",
+   "id": "30d4290c1c"
+  },
+  {
+   "lang": "uz",
+   "text": "Buni yana bir bor sinab koʻramiz.",
+   "kind": "question",
+   "id": "b470819e24"
+  },
+  {
+   "lang": "ru",
+   "text": "Попробуем этот ещё раз.",
+   "kind": "question",
+   "id": "d145ddda1a"
+  },
+  {
+   "lang": "ar",
+   "text": "لنجرّب هذا مرة أخرى.",
+   "kind": "question",
+   "id": "63ce1e2017"
+  }
+ ],
+ "record_by_person": [
+  {
+   "lang": "en",
+   "key": "buh",
+   "id": "12c32d256",
+   "say": "/b/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "kuh",
+   "id": "feb58b366",
+   "say": "/k/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "tuh",
+   "id": "8c71b4076",
+   "say": "/t/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "duh",
+   "id": "9c7998f76",
+   "say": "/d/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "guh",
+   "id": "52189ea26",
+   "say": "/g/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "puh",
+   "id": "cfd4ae436",
+   "say": "/p/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "juh",
+   "id": "99a8654d6",
+   "say": "/dʒ/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "wuh",
+   "id": "ff95ebf26",
+   "say": "/w/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "yuh",
+   "id": "a911f2fc6",
+   "say": "/j/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "kwuh",
+   "id": "767ff1617",
+   "say": "/kw/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "huh",
+   "id": "693dc75b6",
+   "say": "/h/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "hah",
+   "id": "516f3e5f6",
+   "say": "/h/",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "ah",
+   "id": "74be98e35",
+   "say": "/æ/ (short a, as in apple)",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "aah",
+   "id": "4d1b62806",
+   "say": "/æ/ (short a)",
+   "note": "clipped sound, no vowel after it"
+  },
+  {
+   "lang": "en",
+   "key": "aw",
+   "id": "71be942a5",
+   "say": "/ɑ/ (short o, as in hot)",
+   "note": "clipped sound, no vowel after it"
+  }
+ ]
+}

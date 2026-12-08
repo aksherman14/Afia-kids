@@ -57,6 +57,7 @@ G('wordgarden',{title:'Word Garden',subj:'World languages',ages:[6,18],langs:'EN
   back:{en:'Back to the garden',uz:'Bogʻga qaytish',ru:'Назад в сад',ar:'العودة إلى الحديقة'},lang:{en:'Language',uz:'Til',ru:'Язык',ar:'اللغة'}};
  const fmt=(o,v)=>T(o).replace(/\{(\w)\}/g,(_,k)=>v[k]??'');
  const W=p.wgarden=p.wgarden||{};
+ if(ctx.tgt&&LG.includes(ctx.tgt))W.lang=ctx.tgt;
  if(!LG.includes(W.lang))W.lang=null;
  const G0=()=>{const l=W.lang;W.L=W.L||{};const g=W.L[l]=W.L[l]||{c:{},day:0,nw:0};g.c=g.c||{};return g};
  const today=()=>dayNo(p);

@@ -81,15 +81,19 @@ Object.values(ALPHA).forEach(a=>a.items=a.l.split('|').map(s=>{const m=s.match(/
 const NONJOIN='ادذرزو';const ZWJ='‍';const TATW='ـ';
 function arForms(c){return NONJOIN.includes(c)?[['Alone',c],['End',ZWJ+c]]:[['Alone',c],['Start',c+ZWJ],['Middle',ZWJ+c+ZWJ],['End',ZWJ+c]]}
 // letter names and letter sounds (texts double as recorded-clip keys; device voice is the fallback)
-const LR_NAME={uz:{A:'a',B:'be',D:'de',E:'e',F:'ef',G:'ge',H:'ha',I:'i',J:'je',K:'ka',L:'el',M:'em',N:'en',O:'o',P:'pe',Q:'qa',R:'er',S:'es',T:'te',U:'u',V:'ve',X:'xa',Y:'ye',Z:'ze','Oʻ':'oʻ','Gʻ':'gʻe',Sh:'she',Ch:'che',Ng:'nge'},
+const LR_NAME={uz:{A:'a',B:'be',D:'de',E:'e',F:'ef',G:'ge',H:'he',I:'i',J:'je',K:'ka',L:'el',M:'em',N:'en',O:'o',P:'pe',Q:'qa',R:'re',S:'es',T:'te',U:'u',V:'ve',X:'xa',Y:'ye',Z:'ze','Oʻ':'oʻ','Gʻ':'gʻa',Sh:'she',Ch:'che',Ng:'ng'},
  ru:{А:'а',Б:'бэ',В:'вэ',Г:'гэ',Д:'дэ',Е:'е',Ё:'ё',Ж:'жэ',З:'зэ',И:'и',Й:'и краткое',К:'ка',Л:'эль',М:'эм',Н:'эн',О:'о',П:'пэ',Р:'эр',С:'эс',Т:'тэ',У:'у',Ф:'эф',Х:'ха',Ц:'цэ',Ч:'че',Ш:'ша',Щ:'ща',Ъ:'твёрдый знак',Ы:'ы',Ь:'мягкий знак',Э:'э',Ю:'ю',Я:'я'},
  ar:'أَلِف بَاء تَاء ثَاء جِيم حَاء خَاء دَال ذَال رَاء زَاي سِين شِين صَاد ضَاد طَاء ظَاء عَيْن غَيْن فَاء قَاف كَاف لَام مِيم نُون هَاء وَاو يَاء'.split(' ')};
-const LR_SND={en:{A:'ah',B:'buh',C:'kuh',D:'duh',E:'eh',F:'fff',G:'guh',H:'hah',I:'ih',J:'juh',K:'kuh',L:'lll',M:'mmm',N:'nnn',O:'oh',P:'puh',Q:'kwuh',R:'rrr',S:'sss',T:'tuh',U:'uh',V:'vvv',W:'wuh',X:'ks',Y:'yuh',Z:'zzz'},
+const LR_SND={en:{A:'ah',B:'buh',C:'kuh',D:'duh',E:'eh',F:'fff',G:'guh',H:'hah',I:'ih',J:'juh',K:'kuh',L:'lll',M:'mmm',N:'nnn',O:'aw',P:'puh',Q:'kwuh',R:'rrr',S:'sss',T:'tuh',U:'uh',V:'vvv',W:'wuh',X:'ks',Y:'yuh',Z:'zzz'},
  uz:{A:'a',B:'b',D:'d',E:'e',F:'fff',G:'g',H:'hhh',I:'i',J:'j',K:'k',L:'lll',M:'mmm',N:'nnn',O:'o',P:'p',Q:'q',R:'rrr',S:'sss',T:'t',U:'u',V:'vvv',X:'xxx',Y:'y',Z:'zzz','Oʻ':'oʻ','Gʻ':'gʻ',Sh:'shhh',Ch:'ch',Ng:'ng'},
  ru:{А:'а',Б:'б',В:'ввв',Г:'г',Д:'д',Е:'е',Ё:'ё',Ж:'жжж',З:'ззз',И:'и',Й:'й',К:'к',Л:'ллл',М:'ммм',Н:'ннн',О:'о',П:'п',Р:'ррр',С:'ссс',Т:'т',У:'у',Ф:'ффф',Х:'ххх',Ц:'ц',Ч:'ч',Ш:'шшш',Щ:'щщщ',Ъ:'твёрдый знак',Ы:'ы',Ь:'мягкий знак',Э:'э',Ю:'ю',Я:'я'}};
-// teaching order: synthetic-phonics order (EN), frequent-letters-first (RU, Zhukova; UZ, Alifbe), hijaʼi order (AR)
-const LR_PHON={en:'S A T I P N C K E H R M D G O U L F B J Z W V Y X Q',ru:'А О У Ы И Э М Н Л Р С Ш В З Ж П Т К Б Д Г Х Й Е Ё Ю Я Ч Щ Ц Ф Ь Ъ',uz:'O A N L M I U E S T R K B D Y Q Z Sh Ch Oʻ Gʻ H X P F G J V Ng'};
-const LR_VOW={ru:['А','О','У','Ы','И'],uz:['A','O','U','I','E']};
+// teaching order: synthetic-phonics order (EN), school primer order (RU: Goretsky Азбука; UZ: frequent letters first), hijaʼi order (AR)
+const LR_PHON={en:'S A T I P N C K E H R M D G O U L F B J Z W V Y X Q',ru:'А О И Ы У Н С К Т Л Р В Е П М З Б Д Я Г Ч Ь Ш Ж Ё Й Х Ю Ц Э Щ Ф Ъ',uz:'O A N L M I U E S T R K B D Y Q Z Sh Ch Oʻ Gʻ H X P F G J V Ng'};
+const LR_VOW={ru:['А','О','У','Ы','И'],uz:['A','O','U','I','E','Oʻ']};
+// letters that are never the consonant of a CV syllable (RU: soft-series vowels, Э, Й, signs; UZ: Ng never starts a syllable)
+const LR_NOTC={ru:['Э','Е','Ё','Ю','Я','Й','Ь','Ъ'],uz:['Ng']};
+// Russian spelling rule: no ы after ж ш ч щ ц к г х (жи-ши, ки-ги-хи)
+const okSylRU=(c,v)=>!(v==='Ы'&&'ЖШЧЩЦКГХ'.includes(c));
 const lName=(lang,ch)=>lang==='en'?ch:lang==='ar'?LR_NAME.ar[ALPHA.ar.items.findIndex(x=>x.ch===ch)]||ch:(LR_NAME[lang][ch]||ch.toLowerCase());
 const lSnd=(lang,ch)=>lang==='ar'?(ch==='ا'?'أَ':ch+'َ'):(LR_SND[lang][ch]||ch.toLowerCase());
 const lOrder=lang=>{const A=ALPHA[lang].items;if(!LR_PHON[lang])return A;const o=LR_PHON[lang].split(' ').map(c=>A.find(x=>x.ch===c)).filter(Boolean);return o.concat(A.filter(x=>!o.includes(x)))};
@@ -112,9 +116,11 @@ const LL_T={trace:{en:'Trace',uz:'Chizish',ru:'Обводка',ar:'التتبّ�
  alone:{en:'Alone',uz:'Alohida',ru:'Отдельно',ar:'منفصل'},start:{en:'Start',uz:'Boshi',ru:'Начало',ar:'أول'},mid:{en:'Middle',uz:'Oʻrtasi',ru:'Середина',ar:'وسط'},end:{en:'End',uz:'Oxiri',ru:'Конец',ar:'آخر'},
  forms2:{en:'How it looks in a word:',uz:'Soʻz ichida qanday koʻrinadi:',ru:'Как выглядит в слове:',ar:'شكله داخل الكلمة:'}};
 const HARAKA=[['َ','fatha','a'],['ِ','kasra','i'],['ُ','damma','u']];
-ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace letters, hear their names and sounds, and play phonics games in English, Uzbek, Russian and Arabic.',langs:'EN · UZ · RU · AR',run(ctx){
+ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace letters, hear their names and sounds, and play phonics games.',langs:'EN · UZ · RU · AR',run(ctx){
  const p=ctx.p;p.letters=p.letters||{};const age=ageOf(p),little=age<5,pre=isPreReader(p);
  let lang=SES.ui.letLang||(ALPHA[p.lang]?p.lang:'en'),idx=null;if(little&&!SES.ui.letLang)lang=ALPHA[p.lang]?p.lang:'en';
+ // one alphabet per place: the app language in the main sections, the room's language inside a language room
+ if(ctx.fixed)lang=ALPHA[ctx.lang]?ctx.lang:'en';
  let mode=SES.ui.letMode||'trace';
  css('lcss',`.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}.lg{aspect-ratio:1;border-radius:16px;border:0;background:linear-gradient(#FFFBF2,#EFE4CE);color:#313B33;box-shadow:0 4px 0 #CDBB97;font-size:28px;font-weight:800;position:relative}.lg.ok::after{content:"✓";position:absolute;top:4px;right:7px;font-size:13px;color:#3F7346}
  .lhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.lbig{font-size:84px;font-weight:800;line-height:1;min-width:90px;text-align:center}.lforms{display:flex;gap:8px;flex-wrap:wrap}.lforms span,.lforms button{background:var(--soft);border:0;border-radius:12px;padding:6px 10px;text-align:center;font-size:12px;font-weight:700;color:var(--ink)}.lforms button.on{box-shadow:0 0 0 3px var(--brass)}.lforms b{display:block;font-size:34px;font-family:Amiri,serif}
@@ -127,7 +133,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
  const modes=()=>[['trace',L4(LL_T.trace)],['hunt',L4(LL_T.hunt)],...(lang!=='ar'&&!little&&age>=4?[['cas',L4(LL_T.cas)]]:[]),...(lang!=='ar'&&age>=5?[['miss',L4(LL_T.miss)]]:[]),...(lang==='ar'&&age>=5?[['forms',L4(LL_T.forms)],['hara',L4(LL_T.hara)]]:[])];
  const poolN=n=>Math.max(little?4:6,Math.ceil(n*(tier(ctx,5)+1)/5));
  function top(){const ms=modes();if(!ms.some(m=>m[0]===mode))mode='trace';
-  const langSeg=little?`<button class="btn sm" id="loth">${esc(L4(LL_T.other))}</button>`:`<div class="seg" style="margin-bottom:8px">${Object.entries(ALPHA).map(([k,v])=>`<button data-lg="${k}" class="${k===lang?'on':''} lzz" ${k==='ar'?'lang="ar"':''}>${v.n}</button>`).join('')}</div>`;
+  const langSeg=ctx.fixed?'':little?`<button class="btn sm" id="loth">${esc(L4(LL_T.other))}</button>`:`<div class="seg" style="margin-bottom:8px">${Object.entries(ALPHA).map(([k,v])=>`<button data-lg="${k}" class="${k===lang?'on':''} lzz" ${k==='ar'?'lang="ar"':''}>${v.n}</button>`).join('')}</div>`;
   return `<div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">${langSeg}${little?`<b>${esc(ALPHA[lang].n)}</b>`:''}</div><div class="lmodes">${lSeg(ms,mode,'lm')}</div><div id="lbody"></div>`}
  function bindTop(){$$('[data-lg]',ctx.el).forEach(b=>b.onclick=()=>{lang=SES.ui.letLang=b.dataset.lg;show()});
   if($('#loth',ctx.el))$('#loth',ctx.el).onclick=()=>{const ks=Object.keys(ALPHA);lang=SES.ui.letLang=ks[(ks.indexOf(lang)+1)%ks.length];show()};
@@ -179,12 +185,12 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
     celebrate(ctx.el);fbk('ok',L4(LL_T.nice)+(starNow?' '+L4(LL_T.star):''));setTimeout(()=>{if(el.isConnected)say(it.word,lang)},1800)}
    else fbk('bad',L4(cov<=.62?LL_T.more:LL_T.stay))}}
  // ---- Sound Hunt: hear a sound (or a syllable for RU/UZ), tap the letter ----
- function hunt(sc){const ord=lOrder(lang),pool=ord.slice(0,poolN(ord.length)),ar=lang==='ar',nOpt=little?3:4,syl=(lang==='ru'||lang==='uz')&&tier(ctx,5)>=2&&!little;let last=null;
+ function hunt(sc){const ord=lOrder(lang).filter(x=>!(lang==='ru'&&/[ЬЪ]/.test(x.ch))),pool=ord.slice(0,poolN(ord.length)),ar=lang==='ar',nOpt=little?3:4,syl=(lang==='ru'||lang==='uz')&&tier(ctx,5)>=2&&!little;let last=null;
   const disp=ch=>ar||little?ch:(lLow(lang,ch)!==ch?ch+' '+lLow(lang,ch):ch);
   lSeries(sc,{n:little?5:8,skill:'letters:sounds',auto:true,winMsg:L4(LR_T.good),make(i){
-   if(syl&&i%2){const V=LR_VOW[lang],cons=pool.filter(x=>!V.includes(x.ch)&&LR_SND[lang][x.ch]&&!/знак/.test(LR_SND[lang][x.ch])&&x.ch!=='Ng');const c=pick(cons.length?cons:pool).ch,v=pick(V);
+   if(syl&&i%2){const V=LR_VOW[lang],cons=pool.filter(x=>!V.includes(x.ch)&&!(LR_NOTC[lang]||[]).includes(x.ch)&&LR_SND[lang][x.ch]);const C0=cons.length?cons:ALPHA[lang].items.filter(x=>!V.includes(x.ch)&&!(LR_NOTC[lang]||[]).includes(x.ch));const ok=(c,v)=>lang!=='ru'||okSylRU(c,v);let c,v,g0=0;do{c=pick(C0).ch;v=pick(V)}while(!ok(c,v)&&g0++<50);
     const mk=(c,v)=>({t:c+lLow(lang,v),s:lLow(lang,c)+lLow(lang,v)});const ans=mk(c,v);const set=[ans];
-    shuffle(V.filter(x=>x!==v)).forEach(x=>{if(set.length<3)set.push(mk(c,x))});shuffle(cons.filter(x=>x.ch!==c)).forEach(x=>{if(set.length<nOpt)set.push(mk(x.ch,v))});
+    shuffle(V.filter(x=>x!==v&&ok(c,x))).forEach(x=>{if(set.length<3)set.push(mk(c,x))});shuffle(C0.filter(x=>x.ch!==c&&ok(x.ch,v))).forEach(x=>{if(set.length<nOpt)set.push(mk(x.ch,v))});
     const opts=shuffle(set);return{prompt:esc(L4(LL_T.qs)),ps:[ans.s,lang],psl:L4(LR_T.sound),opts:opts.map(o=>({h:`<span class="lzz">${esc(o.t)}</span>`,s:[o.s,lang]})),r:opts.indexOf(ans),big:true}}
    let t;do{t=pick(pool)}while(t===last&&pool.length>1);last=t;const others=shuffle((pool.length>=nOpt?pool:ord).filter(x=>x!==t)).slice(0,nOpt-1);const opts=shuffle([t,...others]);
    return{prompt:esc(L4(LL_T.qh)),ps:[lSnd(lang,t.ch),lang],psl:L4(LR_T.sound),opts:opts.map(o=>({h:`<span class="${ar?'arw':'lzz'}">${esc(disp(o.ch))}</span>`,s:[lSnd(lang,o.ch),lang],rtl:ar})),r:opts.indexOf(t),big:true}}})}
@@ -212,14 +218,14 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
    return{prompt:esc(L4(LL_T.qm)),ps:[it.word,lang],psl:L4(LL_T.word),top:`<div class="lpic">${pic(it.pic)}</div><div class="mword lzz">${w}</div>`,opts:opts.map(o=>({h:`<span class="lzz">${esc(cs(o))}</span>`,s:[lSnd(lang,o),lang]})),r:opts.indexOf(ans),big:true}}})}
  // ---- Arabic letter forms: find the letter inside real words ----
  function formsFind(sc){const bank=[...ALPHA.ar.items.map(x=>x.word),...AR_EXTRA],ord=ALPHA.ar.items.filter(x=>x.ch!=='ا').slice(0,Math.max(10,Math.ceil(27*(tier(ctx,3)+1)/3)));
-  lSeries(sc,{n:6,skill:'letters:arabic forms',auto:true,make(){let t,yes,no;for(let k=0;k<40;k++){t=pick(ord).ch;yes=bank.filter(w=>arBare(w).includes(t));no=bank.filter(w=>!arBare(w).includes(t));if(yes.length&&no.length>=3)break}
+  lSeries(sc,{n:6,skill:'letters:arabic forms',auto:true,make(){let t,yes,no;for(let k=0;k<40;k++){t=pick(ord).ch;yes=bank.filter(w=>arBare(w).includes(t));no=bank.filter(w=>!arBare(w).includes(t)&&!((t==='ت'||t==='ه')&&arBare(w).includes('ة')));if(yes.length&&no.length>=3)break}
    const ans=pick(yes),opts=shuffle([ans,...shuffle(no).slice(0,3)]);
    const fm=NONJOIN.includes(t)?[['alone',t],['end',TATW+t]]:[['alone',t],['start',t+TATW],['mid',TATW+t+TATW],['end',TATW+t]];
    return{prompt:esc(L4(LL_T.qf)),ps:[lName('ar',t),'ar'],psl:L4(LL_T.name),top:`<div class="lforms ar" dir="rtl" lang="ar" style="justify-content:center;margin-bottom:12px">${fm.map(([k,g])=>`<span><b>${g}</b>${esc(L4(LL_T[k]))}</span>`).join('')}</div>`,opts:opts.map(w=>({h:`<span class="arw">${esc(w)}</span>`,s:[w,'ar'],rtl:true})),r:opts.indexOf(ans)}}})}
  // ---- Harakat lab: بَ بِ بُ ----
  function harakat(sc){const L=ALPHA.ar.items.map(x=>x.ch==='ا'?'أ':x.ch),pool=L.slice(0,Math.max(8,Math.ceil(28*(tier(ctx,3)+1)/3))),mix=tier(ctx,3)>=1;
-  lSeries(sc,{n:8,skill:'letters:harakat',auto:true,make(){const t=pick(pool),h=pick(HARAKA),ans=t+h[0];let set=HARAKA.map(x=>t+x[0]);
-   if(mix){const u=pick(pool.filter(x=>x!==t));set=[ans,...shuffle(HARAKA.filter(x=>x!==h)).slice(0,1).map(x=>t+x[0]),u+h[0],u+pick(HARAKA)[0]];set=[...new Set(set)]}
+  lSeries(sc,{n:8,skill:'letters:harakat',auto:true,make(){const hz=(c,x)=>(c==='أ'&&x[0]==='ِ'?'إ':c)+x[0];const t=pick(pool),h=pick(HARAKA),ans=hz(t,h);let set=HARAKA.map(x=>hz(t,x));
+   if(mix){const u=pick(pool.filter(x=>x!==t));set=[ans,...shuffle(HARAKA.filter(x=>x!==h)).slice(0,1).map(x=>hz(t,x)),hz(u,h),hz(u,pick(HARAKA))];set=[...new Set(set)]}
    const opts=shuffle(set);
    return{prompt:esc(L4(LL_T.qs)),ps:[ans,'ar'],psl:L4(LR_T.sound),opts:opts.map(o=>{const hk=HARAKA.find(x=>o.endsWith(x[0]));return{h:`<span class="hb" dir="rtl" lang="ar">${o}</span><small>${hk[1]} (${hk[2]})</small>`,s:[o,'ar']}}),r:opts.indexOf(ans),big:true}}})}
  show();

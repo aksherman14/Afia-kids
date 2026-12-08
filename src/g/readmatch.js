@@ -94,7 +94,7 @@ G('readmatch',{title:'Read & Match',desc:'Read the sentence, then tap the pictur
    good:{en:'Yes! That matches.',uz:'Ha! Bu mos keladi.',ru:'Да! Подходит.',ar:'نعم! هذه مطابقة.'},
    read:{en:'Reading in:',uz:'Oʻqish tili:',ru:'Язык чтения:',ar:'لغة القراءة:'}};
   const LN={en:'English',uz:'Oʻzbekcha',ru:'Русский',ar:'العربية'};
-  let lang=p.rmLang&&LN[p.rmLang]?p.rmLang:(LN[curLang()]?curLang():'en');
+  let lang=ctx.fixed?(LN[ctx.lang]?ctx.lang:'en'):p.rmLang&&LN[p.rmLang]?p.rmLang:(LN[curLang()]?curLang():'en');
   const N=pre?4:5;let items,i,first,tries,sel;
   const tierNow=()=>Math.min(2,tier(ctx,3)+((+ctx.grade||0)>=2?1:0));
   function start(){const t=tierNow();items=[];const seen=new Set();let g=0;while(items.length<N&&g++<80){const it=rmItem(t,ctx.lvl);const k=rmKey(it.s);if(!seen.has(k)){seen.add(k);items.push(it)}}i=0;first=0;draw(true)}

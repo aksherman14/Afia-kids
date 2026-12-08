@@ -25,14 +25,14 @@ AG('lettercatch',{title:'Letter Catch',desc:'Drag the basket to catch falling le
  ages:[3,7],run(ctx){
  const p=ctx.p,st=(p.lcset=p.lcset||{}),W=420,H=560,BY=488,young=(p.age||6)<=4;
  // v2 (owner fix): letters are the default from age 4; Dates is the default only for age ≤3 (still a choice for everyone)
- if(st.v!==2){st.mode=(p.age||6)<=3?'dates':'letters';st.v=2}if(!st.lang||!LETTERCATCH_ABC[st.lang])st.lang=curLang();
+ if(st.v!==2){st.mode=(p.age||6)<=3?'dates':'letters';st.v=2}if(!st.lang||!LETTERCATCH_ABC[st.lang])st.lang=curLang();if(ctx.fixed&&LETTERCATCH_ABC[ctx.lang])st.lang=ctx.lang;
  const T=()=>tier(ctx,5);
  const nWords=()=>[2,3,3,4,4][T()],nDates=()=>[5,6,8,9,10][T()];
  const goal=st.mode==='dates'?nDates():nWords();
  const A=arena(ctx,{W,H,mw:480,goal,unit:st.mode==='dates'?lettercatch_t('datesU'):lettercatch_t('words'),hint:L4h(st.mode==='dates'?LETTERCATCH_T.howD:LETTERCATCH_T.how)});const g=A.g; {const MW=480,ar=$('.arena',ctx.el),fh=()=>{if(ar)ar.style.setProperty('--mw',Math.round(Math.max(300,Math.min(MW,(innerHeight-250)*W/H)))+'px')};fh();addEventListener('resize',function rz(){if(!ctx.el.isConnected||!ar.isConnected){removeEventListener('resize',rz);return}fh()})}
  const ex=$('#extra',ctx.el);
  const chips=()=>{ex.innerHTML=`<div class="lcx"><div class="smr">${st.mode==='dates'?`<button class="say" id="lcsayd">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(lettercatch_t('hear'))}</span></button>`:''}${st.mode==='letters'?`<button class="say" id="lcsay">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(lettercatch_t('hear'))}</span></button>`:''}${['letters','dates'].map(m=>`<button class="gc ${st.mode===m?'on':''}" data-m="${m}">${esc(lettercatch_t(m))}</button>`).join('')}</div>
-  ${st.mode==='letters'?`<div class="smr"><span class="small muted">${esc(lettercatch_t('lang'))}</span>${Object.keys(LANGS).map(l=>`<button class="gc ${st.lang===l?'on':''}" data-l="${l}"${l==='ar'?' lang="ar"':''}>${esc(LANGS[l])}</button>`).join('')}</div>`:''}</div>`;
+  ${st.mode==='letters'&&!ctx.fixed?`<div class="smr"><span class="small muted">${esc(lettercatch_t('lang'))}</span>${Object.keys(LANGS).map(l=>`<button class="gc ${st.lang===l?'on':''}" data-l="${l}"${l==='ar'?' lang="ar"':''}>${esc(LANGS[l])}</button>`).join('')}</div>`:''}</div>`;
   // mode change rebuilds the game (goal and unit differ); language change starts a new word
   $$('[data-m]',ex).forEach(b=>b.onclick=()=>{if(st.mode===b.dataset.m)return;st.mode=b.dataset.m;save();ACT.lettercatch.run(ctx)});
   $$('[data-l]',ex).forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;save();chips();newWord();if(!A.running)drawOnly()});

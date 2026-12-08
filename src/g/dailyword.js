@@ -26,7 +26,7 @@ G('dailyword',{title:'Daily Word',subj:'Language',ages:[9,18],langs:'EN · UZ ·
  .dwk.wide{flex:1.6 1 0;max-width:74px;font-size:13px}.dwk.g{background:#3F7346;color:#fff}.dwk.y{background:#C9A86A;color:#fff}.dwk.x{background:#8a8f86;color:#fff;opacity:.75}
  .dwinfo{text-align:center;margin:6px 0}.dwinfo .pic{width:84px;height:84px;object-fit:contain}.dwrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}`);
  const p=ctx.p,T=o=>L4(o),st=tier(ctx,3);
- const LGS=['en','uz','ru'];let lg=LGS.includes(p.dwLang)?p.dwLang:LGS.includes(ctx.lang)?ctx.lang:'en';
+ const LGS=['en','uz','ru'];let lg=ctx.fixed?(LGS.includes(ctx.lang)?ctx.lang:'en'):LGS.includes(p.dwLang)?p.dwLang:LGS.includes(ctx.lang)?ctx.lang:'en';
  const list=l=>{const a=[...new Set(DAILYWORD_W[l].map(w=>w.toLowerCase()))].filter(w=>dailyword_tok(w,l).length===5&&!/ng|ʼ/.test(l==='uz'?w:''));return a};
  // the same daily word for everyone: days since 2026-01-01, stepped through a fixed shuffle of the list
  const today=dayKey(p);const dayN=Math.floor((Date.parse(today+'T00:00:00Z')-Date.parse('2026-01-01T00:00:00Z'))/864e5);

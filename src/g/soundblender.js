@@ -25,7 +25,7 @@ const SB_UZ=[['lo-la','🌷'],['no-n','🍞'],['no-k','🍐'],['su-t','🥛'],['
 // AR voweled everyday words in reading chunks: 1 = short vowels only · 2 = with sukun · 3 = with long vowels. Native-speaker check pending.
 const SB_AR=[['جَ-مَ-لٌ','🐫',1],['أَ-سَ-دٌ','🦁',1],['سَ-مَ-كٌ','🐟',1],['قَ-لَ-مٌ','✏',1],['عَ-سَ-لٌ','🍯',1],['عِ-نَ-بٌ','🍇',1],['عَ-لَ-مٌ','🚩',1],['يَ-دٌ','✋',1],['كُ-رَ-ةٌ','⚽',1],['بَ-قَ-رَ-ةٌ','🐄',1],['شَ-جَ-رَ-ةٌ','🌳',1],
  ['شَمْ-سٌ','☀',2],['كَلْ-بٌ','🐶',2],['تَمْ-رٌ','🌴',2],['خُبْ-زٌ','🍞',2],['بَيْ-تٌ','🏠',2],['نَجْ-مَ-ةٌ','⭐',2],['وَرْ-دَ-ةٌ','🌹',2],['أَرْ-نَ-بٌ','🐇',2],['مِلْ-حٌ','🧂',2],['أَنْ-فٌ','👃',2],['جُبْ-نٌ','🧀',2],['زَهْ-رَ-ةٌ','🌸',2],['نَحْ-لَ-ةٌ','🐝',2],['قِرْ-دٌ','🐒',2],['بَيْ-ضَ-ةٌ','🥚',2],['ثَعْ-لَ-بٌ','🦊',2],
- ['كِ-تَا-بٌ','📖',3],['بَا-بٌ','🚪',3],['فِي-لٌ','🐘',3],['قِ-طَا-رٌ','🚆',3],['حِ-صَا-نٌ','🐴',3],['مَوْ-زٌ','🍌',3],['دِي-كٌ','🐓',3],['زَ-رَا-فَ-ةٌ','🦒',3],['سَ-حَا-بَ-ةٌ','☁',3],['بُرْ-تُ-قَا-لٌ','🍊',3],['مِفْ-تَا-حٌ','🔑',3],['شَا-يٌ','🍵',3],['حَ-لِي-بٌ','🥛',3]];
+ ['كِ-تَا-بٌ','📖',3],['بَا-بٌ','🚪',3],['فِي-لٌ','🐘',3],['قِ-طَا-رٌ','🚆',3],['حِ-صَا-نٌ','🐴',3],['مَوْ-زٌ','🍌',2],['دِي-كٌ','🐓',3],['زَ-رَا-فَ-ةٌ','🦒',3],['سَ-حَا-بَ-ةٌ','☁',3],['بُرْ-تُ-قَا-لٌ','🍊',3],['مِفْ-تَا-حٌ','🔑',3],['شَا-يٌ','🍵',3],['حَ-لِي-بٌ','🥛',3]];
 const SB_ARL=[['ب','b'],['م','m'],['ن','n'],['ل','l'],['ر','r'],['د','d'],['ت','t'],['س','s'],['ك','k'],['ف','f'],['ج','j'],['ق','q'],['ي','y'],['و','w'],['ه','h'],['ز','z'],['ش','sh'],['ح','ḥ'],['خ','kh'],['ع','ʿ'],['غ','gh'],['ص','ṣ'],['ض','ḍ'],['ط','ṭ'],['ظ','ẓ'],['ث','th'],['ذ','dh']];
 const SB_HAR=[['َ','a'],['ِ','i'],['ُ','u']];
 const SB_RUC='млнрсшвзжкптбдгхфчц'.split(''),SB_RUV='аоуыи'.split('');
@@ -38,7 +38,7 @@ const sb_TX={
  slide:{en:'Now slide along the line to blend the sounds.',uz:'Endi chiziq boʻylab suring va tovushlarni qoʻshing.',ru:'Теперь проведи по линии и слей звуки вместе.',ar:'الآن مرّر على الخط لتدمج الأصوات.'},
  pick:{en:'Which picture is it?',uz:'Qaysi rasm?',ru:'Какая это картинка?',ar:'أيّ صورة هي؟'},
  pickS:{en:'Which one did you make?',uz:'Qaysi birini yasadingiz?',ru:'Какой слог получился?',ar:'أيّها صنعت؟'},
- blend:{en:'Blend',uz:'Qoʻshish',ru:'Слить',ar:'ادمج'},hear:{en:'Hear the word',uz:'Soʻzni tinglash',ru:'Послушать слово',ar:'استمع إلى الكلمة'},
+ blend:{en:'Blend',uz:'Qoʻshish',ru:'Слить',ar:'ادمج'},hear:{en:'Hear the sounds again',uz:'Tovushlarni yana tinglash',ru:'Послушать звуки ещё раз',ar:'استمع إلى الأصوات مرة أخرى'},
  again:{en:'Not that one. Listen and try again.',uz:'Bu emas. Tinglab, yana urinib koʻring.',ru:'Не то. Послушай и попробуй ещё.',ar:'ليست هذه. استمع وحاول مرة أخرى.'},
  was:{en:'It was this one.',uz:'Mana shu edi.',ru:'Вот правильный ответ.',ar:'كانت هذه.'},
  win:{en:'You blended them all!',uz:'Hammasini qoʻshdingiz!',ru:'Ты всё прочитал!',ar:'دمجتها كلها!'},
@@ -72,7 +72,7 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
  @media(max-width:420px){.sbt{min-width:54px;height:64px;font-size:28px;padding:0 10px}.sbo{width:96px;height:96px}.sbo img.pic{width:72px;height:72px}.sbword{font-size:36px}}`);
  const p=ctx.p,pre=isPreReader(p),T=sb_t;
  const TRK=['en','ru','uz','ar'];
- let trk=TRK.includes(p.sbTrack)?p.sbTrack:TRK.includes(ctx.lang)?ctx.lang:'en';
+ let trk=ctx.fixed?(TRK.includes(ctx.lang)?ctx.lang:'en'):TRK.includes(p.sbTrack)?p.sbTrack:TRK.includes(ctx.lang)?ctx.lang:'en';
  let items=[],ix=0,allFirst=true,timer=null,alive=true;
  const ac=new AbortController();
  const stopAuto=()=>{if(timer){clearInterval(timer);timer=null}};
@@ -83,7 +83,7 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
  // ---- item builders ----
  function enItem(t){const g=sb_grp(ctx.lvl);const newest=SB_EN.filter(w=>w[3]===g),open=SB_EN.filter(w=>w[3]<=g);
   const w=Math.random()<.55&&newest.length?draw1('en'+g,newest,x=>x[0]):draw1('enall',open,x=>x[0]);const segs=w[2].split(' ');
-  return {lang:'en',segs,snd:segs.map(s=>SB_PH[s]||s),word:w[0],sayW:w[0],ans:w[1],opts:shuffle([w[1],...uniqPics(SB_EN.map(x=>x[1]),w[1],1+Math.min(2,t))]),kind:'pic'}}
+  return {lang:'en',segs,snd:segs.map(s=>SB_PH[s]||s),word:w[0],sayW:w[0],ans:w[1],opts:shuffle([w[1],...uniqPics(SB_EN.map(x=>x[1]),w[1],3)]),kind:'pic'}}
  function cvItem(lg,t){const lv=ctx.lvl||1;let c,v,segs,syl,opts;
   if(lg==='ar'){const L=SB_ARL.slice(0,Math.min(SB_ARL.length,4+lv*3));const l=draw1('arl'+L.length,L,x=>x[0]);const h=pick(SB_HAR);syl=l[0]+h[0];
    return {lang:'ar',segs:[l[0],'◌'+h[0]],snd:[l[0]+'ْ',syl],word:syl,sayW:syl,ans:syl,opts:shuffle(SB_HAR.map(x=>l[0]+x[0])),kind:'txt',tl:Object.fromEntries(SB_HAR.map(x=>[l[0]+x[0],l[1]+x[1]]))}}
@@ -97,7 +97,7 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
   const maxLv=t<=1?1:t===2?2:3;let pool=src.filter(w=>lvOf(w)<=maxLv);if(pool.length<6)pool=src.filter(w=>lvOf(w)<=2);
   const newest=pool.filter(w=>lvOf(w)===maxLv);const w=Math.random()<.5&&newest.length?draw1(lg+'n'+maxLv,newest,x=>x[0]):draw1(lg+'a'+maxLv,pool,x=>x[0]);
   const segs=w[0].split('-'),word=segs.join('');
-  return {lang:lg,segs,snd:segs.map(s=>lg==='ru'&&s.length===1?sb_ruC(s):s),word,sayW:word,ans:w[1],opts:shuffle([w[1],...uniqPics(src.map(x=>x[1]),w[1],1+Math.min(2,t))]),kind:'pic'}}
+  return {lang:lg,segs,snd:segs.map(s=>lg==='ru'&&s.length===1?sb_ruC(s):s),word,sayW:word,ans:w[1],opts:shuffle([w[1],...uniqPics(src.map(x=>x[1]),w[1],3)]),kind:'pic'}}
  function mkItems(){const t=tier(ctx,4),n=t<=1?3:4;
   return Array.from({length:n},(_,i)=>{if(trk==='en')return enItem(t);
    // t0: consonant+vowel slider only; t1: mostly words with one slider warm-up; t2–3: words
@@ -118,7 +118,7 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
   <div class="sbslide"${rtl?' dir="rtl"':''}><input type="range" min="0" max="1000" value="${blended?1000:0}" id="sbr" aria-label="${esc(T(sb_TX.blend))}" ${ph===1?'':'disabled'}${rtl?' dir="rtl"':''}><button class="btn sm" id="sbb" ${ph===1?'':'disabled'}>${esc(T(sb_TX.blend))}</button></div>
   <div class="sbword ${rtl?'ar':''}"${la}>${blended?esc(it.word):''}</div>
   ${ph===2?`<div class="sbopts">${it.opts.map((o,i)=>`<button class="sbo ${it.kind==='txt'?'txt':''} ${it.kind==='txt'&&rtl?'ar':''}" data-o="${i}"${it.kind==='txt'?la:''} aria-label="${i+1}">${it.kind==='pic'?pic(o):esc(o)}</button>`).join('')}</div>
-   <div class="row" style="justify-content:center">${sayBtn(it.sayW,it.lang,T(sb_TX.hear))}</div>`:''}
+   <div class="row" style="justify-content:center"><button class="btn" id="sbrep"${langAttr()}>${esc(T(sb_TX.hear))}</button></div>`:''}
   <div class="fb" id="sbfb"></div>${ix===0&&ph===0&&!pre?`<p class="hint" style="text-align:center"${langAttr()}>${esc(T(sb_TX.how))}</p>`:''}</div>`;
   bind()}
  const sayTile=i=>{say(it.snd[i],it.lang)};
@@ -131,18 +131,21 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
    const onv=()=>{const v=+r.value;const k=Math.min(n-1,Math.floor(v/1000*n));if(k!==said){said=k;sayTile(k)}$$('.sbt',el).forEach((t,j)=>t.classList.toggle('lit',j===k));if(v>=970)finish()};
    r.addEventListener('input',onv);r.addEventListener('change',()=>{if(!blended&&+r.value<970){r.value=0;said=-1;$$('.sbt',el).forEach(t=>t.classList.remove('lit'))}})}
   if(bb&&ph===1)bb.onclick=()=>{stopAuto();let v=0;const n=it.segs.length;said=-1;timer=setInterval(()=>{if(!alive||!r.isConnected)return stopAuto();v=Math.min(1000,v+Math.ceil(1000/n/3));r.value=v;r.dispatchEvent(new Event('input'));if(v>=1000)stopAuto()},260)};
+  const rp=$('#sbrep',el);if(rp)rp.onclick=replaySegs;
   $$('.sbo',el).forEach(b=>b.onclick=()=>choose(+b.dataset.o,b))}
  function finish(){if(blended)return;blended=true;stopAuto();ph=2;lit=-1;sfx('whoosh');
-  setTimeout(()=>{if(!alive)return;say(it.sayW,it.lang);draw();setTimeout(()=>{if(alive&&ph===2)say(T(it.kind==='pic'?sb_TX.pick:sb_TX.pickS),curLang())},1300)},350)}
+  setTimeout(()=>{if(!alive)return;draw();say(T(it.kind==='pic'?sb_TX.pick:sb_TX.pickS),curLang())},350)}
+ // replay the separate sounds (not the blended word) so the child still has to blend
+ function replaySegs(){let k=0;const go=()=>{if(!alive||k>=it.snd.length)return;say(it.snd[k],it.lang);k++;setTimeout(go,750)};go()}
  // name of a picture / syllable option in the track's language (spoken on tap)
  const optName=o=>{if(it.kind!=='pic')return o;const src=it.lang==='en'?SB_EN:it.lang==='ru'?SB_RU:it.lang==='uz'?SB_UZ:SB_AR;const w=src.find(x=>x[1]===o);return w?w[0].split('-').join(''):''};
- function choose(i,b){if(ctx.busy||b.classList.contains('no'))return;const o=it.opts[i],ok=o===it.ans,fb=$('#sbfb',ctx.el);{const nm=optName(o);if(nm)say(nm,it.lang)}
+ function choose(i,b){if(ctx.busy||b.classList.contains('no'))return;const o=it.opts[i],ok=o===it.ans,fb=$('#sbfb',ctx.el);if(ok)say(it.sayW,it.lang);
   if(ok){sfx('good');b.classList.add('ok');$$('.sbo',ctx.el).forEach(x=>x.disabled=true);if(it.tl)fb.innerHTML=`<span class="ok">${esc(it.word)} = ${esc(it.tl[it.word])}</span>`;
    if(tries)allFirst=false;
    setTimeout(()=>{if(!alive)return;ix++;if(ix<items.length)return start();ctx.win(T(sb_TX.win),allFirst,round,sb_skill(trk))},900);return}
   tries++;allFirst=false;b.classList.add('no');if(!pre&&!ctx.gentle)sfx('bad');fb.className='fb bad';
   if(!pre&&tries>=2){const k=it.opts.indexOf(it.ans);const rb=$(`.sbo[data-o="${k}"]`,ctx.el);rb&&rb.classList.add('ok');fb.textContent=T(sb_TX.was);say(it.sayW,it.lang);$$('.sbo',ctx.el).forEach(x=>x.disabled=true);
    setTimeout(()=>{if(!alive)return;ix++;if(ix<items.length)return start();ctx.win(T(sb_TX.win),false,round,sb_skill(trk))},1800);return}
-  fb.textContent=T(sb_TX.again);setTimeout(()=>say(it.sayW,it.lang),600)}
+  fb.textContent=T(sb_TX.again);setTimeout(replaySegs,600)}
  round();
 }});

@@ -77,10 +77,10 @@ const conversationcorner_S=[
    ['The kitchen is closed.','Oshxona yopiq.','Кухня закрыта.','المطبخ مغلق.'],['I like winter.','Men qishni yaxshi koʻraman.','Я люблю зиму.','أحب الشتاء.'],
    ['Honouring a guest is part of good Muslim manners.','Mehmonni hurmat qilish — musulmon odobining bir qismi.','Уважение к гостю — часть мусульманского этикета.','إكرام الضيف من آداب المسلم.']],
   [['You bring the tea. Your aunt thanks you.','Choy olib keldingiz. Xolangiz rahmat aytadi.','Ты приносишь чай. Тётя благодарит тебя.','أحضرت الشاي. خالتك تشكرك.'],
-   ['JazakAllahu khayran!','Jazakallohu xoyran!','Джазакаллаху хайран!','جزاك الله خيرًا!'],
+   ['JazakAllahu khayran!','Jazakallohu xayran!','Джазакаллаху хайран!','جزاك الله خيرًا!'],
    ['Wa iyyakum! You are welcome.','Va iyyakum! Arzimaydi.','Ва ийякум! Не за что.','وإياكِ!'],
    ['Why?','Nega?','Почему?','لماذا؟'],['It’s cold.','Sovuq.','Холодно.','الجو بارد.'],
-   ['When someone says “JazakAllahu khayran”, we can answer “Wa iyyakum” (and to you).','Kimdir «Jazakallohu xoyran» desa, «Va iyyakum» (sizga ham) deb javob berish mumkin.','На «Джазакаллаху хайран» можно ответить «Ва ийякум» (и вам тоже).','إذا قيل لك «جزاك الله خيرًا» فيمكنك أن تقول «وإياك».']],
+   ['When someone says “JazakAllahu khayran”, we can answer “Wa iyyakum” (and to you).','Kimdir «Jazakallohu xayran» desa, «Va iyyakum» (sizga ham) deb javob berish mumkin.','На «Джазакаллаху хайран» можно ответить «Ва ийякум» (и вам тоже).','إذا قيل لك «جزاك الله خيرًا» فيمكنك أن تقول «وإياك».']],
   [['Your aunt is leaving.','Xolangiz ketmoqda.','Тётя уходит.','خالتك تغادر.'],
    ['I must go now. Assalamu alaykum!','Endi ketishim kerak. Assalomu alaykum!','Мне пора. Ассаляму алейкум!','يجب أن أذهب الآن. السلام عليكم!'],
    ['Wa alaykum assalam! Please come again.','Va alaykum assalom! Yana keling.','Ва алейкум ассалям! Приходите ещё.','وعليكم السلام! زورينا مرة أخرى.'],
@@ -135,7 +135,7 @@ const conversationcorner_S=[
    ['Offering to help is good manners, especially for a guest.','Yordam taklif qilish — yaxshi odob, ayniqsa mehmon uchun.','Предложить помощь — хорошие манеры, особенно для гостя.','عرض المساعدة من حسن الأدب، خاصة للضيف.']],
   [['It is time to go home.','Uyga ketish vaqti boʻldi.','Пора идти домой.','حان وقت العودة إلى البيت.'],
    ['Thank you for coming!','Kelganing uchun rahmat!','Спасибо, что пришёл!','شكرًا لزيارتك!'],
-   ['Thank you for having me. JazakAllahu khayran!','Meni chaqirganingiz uchun rahmat. Jazakallohu xoyran!','Спасибо, что пригласили. Джазакаллаху хайран!','شكرًا لاستضافتي. جزاكِ الله خيرًا!'],
+   ['Thank you for having me. JazakAllahu khayran!','Meni chaqirganingiz uchun rahmat. Jazakallohu xayran!','Спасибо, что пригласили. Джазакаллаху хайран!','شكرًا لاستضافتي. جزاكِ الله خيرًا!'],
    ['Where is my bag? Give it!','Sumkam qani? Bering!','Где моя сумка? Дайте!','أين حقيبتي؟ أعطيني إياها!'],['I am coming in.','Kiryapman.','Я вхожу.','أنا داخل.'],
    ['We thank the host and make a good dua for them.','Uy egasiga rahmat aytamiz va unga yaxshi duo qilamiz.','Мы благодарим хозяев и делаем за них хорошее дуа.','نشكر المضيف وندعو له بالخير.']]]},
  {id:'masjid',lv:2,who:'grandpa',bg:'masjid',t:['At the masjid','Masjidda','В мечети','في المسجد'],turns:[
@@ -156,7 +156,7 @@ const conversationcorner_S=[
    ['We make wudu before salah, and we ask politely when we need help.','Namozdan oldin tahorat olamiz va yordam kerak boʻlsa, odob bilan soʻraymiz.','Перед намазом совершаем омовение, а если нужна помощь — вежливо спрашиваем.','نتوضأ قبل الصلاة، ونسأل بأدب إذا احتجنا إلى مساعدة.']],
   [['The man shows you where to put your shoes.','Kishi oyoq kiyimni qayerga qoʻyishni koʻrsatadi.','Мужчина показывает, куда поставить обувь.','الرجل يريك أين تضع حذاءك.'],
    ['You can put your shoes on this shelf.','Oyoq kiyimingni shu tokchaga qoʻysang boʻladi.','Обувь можно поставить на эту полку.','يمكنك أن تضع حذاءك على هذا الرف.'],
-   ['Thank you! JazakAllahu khayran.','Rahmat! Jazakallohu xoyran.','Спасибо! Джазакаллаху хайран.','شكرًا! جزاك الله خيرًا.'],
+   ['Thank you! JazakAllahu khayran.','Rahmat! Jazakallohu xayran.','Спасибо! Джазакаллаху хайран.','شكرًا! جزاك الله خيرًا.'],
    ['I’ll leave them in the doorway.','Eshik oldida qoldiraman.','Оставлю её в проходе.','سأتركه عند الباب.'],['Where is the sea?','Dengiz qayerda?','Где море?','أين البحر؟'],
    ['We keep the masjid tidy and thank people who help us.','Masjidni tartibli saqlaymiz va yordam berganlarga rahmat aytamiz.','Мы поддерживаем порядок в мечети и благодарим тех, кто нам помогает.','نحافظ على نظام المسجد ونشكر من يساعدنا.']],
   [['You are leaving the masjid.','Masjiddan chiqyapsiz.','Ты уходишь из мечети.','تغادر المسجد.'],
@@ -213,7 +213,7 @@ const conversationcorner_S=[
    ['Repeating the advice helps us remember it correctly.','Maslahatni takrorlash uni toʻgʻri eslab qolishga yordam beradi.','Повторив совет, легче правильно его запомнить.','تكرار النصيحة يساعدنا على تذكّرها بشكل صحيح.']],
   [['The visit is over.','Qabul tugadi.','Приём окончен.','انتهت الزيارة.'],
    ['Get well soon!','Tezroq tuzalib ket!','Скорее поправляйся!','شفاك الله!'],
-   ['Thank you, doctor! JazakAllahu khayran.','Rahmat, doktor! Jazakallohu xoyran.','Спасибо, доктор! Джазакаллаху хайран.','شكرًا يا دكتورة! جزاكِ الله خيرًا.'],
+   ['Thank you, doctor! JazakAllahu khayran.','Rahmat, doktor! Jazakallohu xayran.','Спасибо, доктор! Джазакаллаху хайран.','شكرًا يا دكتورة! جزاكِ الله خيرًا.'],
    ['You talk too much.','Siz juda koʻp gapirasiz.','Вы слишком много говорите.','أنتِ تتكلمين كثيرًا.'],['I am at the shop.','Men doʻkondaman.','Я в магазине.','أنا في المتجر.'],
    ['We thank people who help us and make dua for them.','Bizga yordam berganlarga rahmat aytamiz va ularga duo qilamiz.','Мы благодарим тех, кто нам помог, и делаем за них дуа.','نشكر من يساعدنا وندعو له.']]]}];
 const conversationcorner_LI={en:0,uz:1,ru:2,ar:3};
@@ -232,9 +232,9 @@ const conversationcorner_BG={
  library:'<rect x="0" y="0" width="240" height="120" fill="#F3EBDD"/>'+[0,1,2].map(r=>`<rect x="110" y="${34+r*36}" width="130" height="4" fill="#8C5A2B"/>`+[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${114+i*12}" y="${12+r*36+(i%3)*2}" width="9" height="${22-(i%3)*2}" fill="${['#D2553F','#5B8BD0','#6FA67A','#F2B233','#8C6FA8'][(i+r)%5]}"/>`).join('')).join(''),
  doctor:'<rect x="0" y="0" width="240" height="120" fill="#EAF4F4"/><rect x="150" y="20" width="70" height="50" rx="6" fill="#fff" stroke="#9FBFC0" stroke-width="3"/><path d="M168 30v16a14 14 0 0 0 28 0V30" stroke="#3B6E8C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M182 60v4" stroke="#3B6E8C" stroke-width="4"/><circle cx="182" cy="66" r="5" fill="#3B6E8C"/><rect x="0" y="96" width="240" height="24" fill="#D7E6E6"/>'};
 G('conversationcorner',{title:'Conversation Corner',subj:'World languages',ages:[10,18],
- desc:'Everyday scenes in Uzbek, Russian, Arabic or English: pick the polite, fitting reply — at the shop, at school, with guests and on the phone.',
+ desc:'Everyday scenes: pick the polite, fitting reply — at the shop, at school, with guests and on the phone.',
  t4:{en:'Conversation Corner',uz:'Suhbat burchagi',ru:'Уголок разговора',ar:'ركن المحادثة'},
- d4:{en:'Everyday scenes in Uzbek, Russian, Arabic or English: pick the polite, fitting reply — at the shop, at school, with guests and on the phone.',uz:'Oʻzbek, rus, arab yoki ingliz tilidagi kundalik vaziyatlar: doʻkonda, maktabda, mehmon bilan va telefonda odobli, mos javobni tanlang.',ru:'Повседневные сценки на узбекском, русском, арабском или английском: выбери вежливый и подходящий ответ — в магазине, в школе, с гостями и по телефону.',ar:'مواقف يومية بالأوزبكية أو الروسية أو العربية أو الإنجليزية: اختر الردّ المهذب المناسب — في المتجر والمدرسة ومع الضيوف وعلى الهاتف.'},
+ d4:{en:'Everyday scenes: pick the polite, fitting reply — at the shop, at school, with guests and on the phone.',uz:'Kundalik vaziyatlar: doʻkonda, maktabda, mehmon bilan va telefonda odobli, mos javobni tanlang.',ru:'Повседневные сценки: выбери вежливый и подходящий ответ — в магазине, в школе, с гостями и по телефону.',ar:'مواقف يومية: اختر الردّ المهذّب المناسب — في المتجر وفي المدرسة ومع الضيوف وعلى الهاتف.'},
  run(ctx){
   const T=o=>L4(o),p=ctx.p,el=ctx.el,ui=curLang(),ui4=conversationcorner_LI[ui]??0;
   css('cccss',`.cc-w{max-width:760px;margin:0 auto}.cc-langs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin:0 0 10px}.cc-langs button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:800}.cc-langs button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
@@ -246,7 +246,7 @@ G('conversationcorner',{title:'Conversation Corner',subj:'World languages',ages:
   .cc-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:10px 0}.cc-card{border:2px solid var(--line);border-radius:16px;padding:10px;background:var(--card);text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:64px}
   .cc-card b{display:block;font-size:17px}.cc-card small{opacity:.75}.cc-card.done{border-color:var(--ok)}.cc-card:disabled{opacity:.45;cursor:default}`);
   const LN={en:'English',uz:'Oʻzbekcha',ru:'Русский',ar:'العربية'};
-  let tl=p.ccLang&&LN[p.ccLang]?p.ccLang:(ui==='en'?'ar':'en');
+  let tl=ctx.tgt&&LN[ctx.tgt]?ctx.tgt:p.ccLang&&LN[p.ccLang]?p.ccLang:(ui==='en'?'ar':'en');
   p.ccDone=p.ccDone||{};
   const tierNow=()=>Math.min(2,tier(ctx,3)+((+ctx.grade||0)>=10&&ctx.lvl>3?1:0));
   const U=a=>a[ui4]||a[0],X=a=>a[conversationcorner_LI[tl]];

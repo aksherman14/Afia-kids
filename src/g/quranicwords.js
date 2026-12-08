@@ -80,7 +80,7 @@ G('quranicwords',{title:'Quranic Words',subj:'World languages',ages:[8,18],
   .qopts .opt .qw-oa{font-size:28px;line-height:1.4;display:block}.qopts .opt small{display:block;font-style:italic;opacity:.8}
   .qw-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}.qw-bar .btn{min-height:52px;min-width:170px;font-size:18px}.qw-garden{font-weight:800;color:var(--ok)}`);
   const ML={en:'English',uz:'Oʻzbekcha',ru:'Русский'};
-  let ml=p.qwML&&ML[p.qwML]?p.qwML:(ML[ui]?ui:'en');
+  let ml=ctx.fixed?(ML[ui]?ui:'en'):p.qwML&&ML[p.qwML]?p.qwML:(ML[ui]?ui:'en');
   p.qw=p.qw||{b:{}};const B=p.qw.b;
   const tierNow=()=>Math.min(2,tier(ctx,3)+((+ctx.grade||0)>=9&&ctx.lvl>3?1:0));
   const mean=w=>w[ml]||w.en,arS=w=>`<span class="qw-oa" dir="rtl" lang="ar">${esc(w.ar)}</span>`;
@@ -137,6 +137,6 @@ G('quranicwords',{title:'Quranic Words',subj:'World languages',ages:[8,18],
   function finish(res){if(!el.isConnected)return;const missed=new Set(((res&&res.missed)||[]).map(x=>x.wid)),right=(res&&res.right)||0,n=items.length;
    items.forEach(it=>{if(!it.wid||it.wid.startsWith('root:'))return;B[it.wid]=missed.has(it.wid)?0:Math.min(5,(B[it.wid]||0)+1)});save();
    const ns=right>=n?3:right>=n-2?2:1;
-   if(right>=Math.ceil(n*.6))ctx.win(T({en:`${right} of ${n} right. These words now grow in your word garden.`,uz:`${n} tadan ${right} tasi toʻgʻri. Bu soʻzlar endi soʻz bogʻingizda oʻsadi.`,ru:`Верно ${right} из ${n}. Эти слова теперь растут в твоём саду слов.`,ar:`${right} من ${n} صحيحة. هذه الكلمات تنمو الآن في حديقة كلماتك.`}),right===n,learn,'Quranic vocabulary',{stars:ns});
+   if(right>=Math.ceil(n*.6))ctx.win(T({en:`${right} of ${n} right. Any word you missed comes back in Daily Review.`,uz:`${n} tadan ${right} tasi toʻgʻri. Xato qilingan soʻzlar «Kunlik takror»da qaytadi.`,ru:`Верно ${right} из ${n}. Слова с ошибками вернутся в «Ежедневном повторении».`,ar:`${right} من ${n} صحيحة. الكلمات التي أخطأت فيها ستعود في المراجعة اليومية.`}),right===n,learn,'Quranic vocabulary',{stars:ns});
    else ctx.lose(T({en:`${right} of ${n} right. Look at the word cards again, listen to each word, then try once more.`,uz:`${n} tadan ${right} tasi toʻgʻri. Soʻz kartalariga yana qarang, har bir soʻzni tinglang va yana urinib koʻring.`,ru:`Верно ${right} из ${n}. Посмотри ещё раз на карточки, послушай каждое слово и попробуй снова.`,ar:`${right} من ${n} صحيحة. انظر إلى البطاقات مرة أخرى، واستمع إلى كل كلمة، ثم حاول مجددًا.`}),learn)}
   learn()}});

@@ -56,7 +56,7 @@ G('syllablesteps',{title:'Syllable Steps & Rhyme',subj:'Language',ages:[3,6],lan
  @media(max-width:420px){.ssbank{width:52px;height:80px}.ssbank img.pic{width:42px;height:42px}.ssst{height:70px}.ssst img.pic{width:46px;height:46px}.sso{width:104px;min-height:116px}.sso img.pic{width:72px;height:72px}}`);
  const p=ctx.p,pre=isPreReader(p),T=o=>L4(o);
  let mode=p.ssMode==='rhyme'?'rhyme':'steps';
- let lg=['en','ru','uz'].includes(p.ssLang)?p.ssLang:['ru','uz'].includes(ctx.lang)?ctx.lang:'en';
+ let lg=ctx.fixed?(['en','ru','uz'].includes(ctx.lang)?ctx.lang:'en'):['en','ru','uz'].includes(p.ssLang)?p.ssLang:['ru','uz'].includes(ctx.lang)?ctx.lang:'en';
  let alive=true;const tms=new Set();
  const keep=new Set();
  const later=(f,ms,k)=>{const t=setTimeout(()=>{tms.delete(t);keep.delete(t);if(alive&&ctx.el.isConnected)f()},ms);(k?keep:tms).add(t);return t};
@@ -105,7 +105,8 @@ G('syllablesteps',{title:'Syllable Steps & Rhyme',subj:'Language',ages:[3,6],lan
  let rq=[],ri=0;
  function rhymeRound(){const fams=SS_R[lg];const t=tier(ctx,3);const nOpt=t===0?2:t===1?3:4;
   const fs=mwDraw(p.id+':ssr:'+lg,fams.map((f,i)=>({i,f})),4,x=>x.i);
-  rq=fs.map(({i,f})=>{const [a,b]=shuffle(f);const end=w=>w[0].slice(-2);
+  rq=fs.map(({i,f})=>{const [a,b]=shuffle(f);// rhyme by sound, not spelling: compare the last vowel and what follows it (English spelling-alike endings normalised)
+   const V=/[aeiouyаеёиоуыэюяʻ]+[^aeiouyаеёиоуыэюяʻ]*$/i,N={en:[[/(ear|are|air|ere|eir)$/,'air'],[/(ay|ai|ei|ey)$/,'ay'],[/(ee|ea|ie)$/,'ee'],[/(oe|ow|oa|o)$/,'oh'],[/(ue|oo|ew|ou)$/,'oo'],[/(igh|ie|y|uy|ye)$/,'eye']]};const end=w=>{let s=w[0].toLowerCase();for(const[re,k]of(N[lg]||[]))if(re.test(s))return k;const m=s.match(V);return m?m[0]:s.slice(-2)};
    const others=shuffle(fams.filter((_,j)=>j!==i).flat().concat(SS_W[lg].filter(w=>!w[2].includes('-')).map(w=>[w[0],w[1]]))).filter(w=>end(w)!==end(a)&&!f.some(x=>x[1]===w[1]));
    const opts=[b];for(const w of others){if(opts.length>=nOpt)break;if(!opts.some(o=>o[1]===w[1]||o[0]===w[0])&&w[1]!==a[1])opts.push(w)}
    return {a,b,opts:shuffle(opts)}});

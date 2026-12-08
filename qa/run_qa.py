@@ -376,7 +376,7 @@ def t_demo(browser, base):
     tags = pg.eval_on_selector_all('.catt .tag', 'e=>e.map(x=>x.textContent)')
     check('Demo', 'Play home shows preview note', note)
     ok = check('Demo', 'Preview: exactly 1 item per category', tags and all(t.startswith('1 ') for t in tags), tags)
-    cats = pg.eval_on_selector_all('.catt', 'e=>e.map(x=>x.dataset.cat)')
+    cats = pg.eval_on_selector_all('.catt[data-cat]', 'e=>e.map(x=>x.dataset.cat)')
     counts = []
     for c in cats:
         a.q(f"go('cat',{{s:{json.dumps(c)}}})")

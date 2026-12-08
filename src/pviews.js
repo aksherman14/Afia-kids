@@ -192,6 +192,16 @@ VIEWS['p-profiles']=(app,prm={})=>{if(!guard(app))return;pvMigrate();
  draw();if(prm.add)addChildSheet(()=>{ui.tab='ap';draw()})};
 // ---------- Screen time ----------
 const TZS=['America/New_York','America/Chicago','America/Denver','America/Los_Angeles','Europe/London','Europe/Istanbul','Europe/Moscow','Asia/Tashkent','Asia/Riyadh','Asia/Dubai'];
+// Languages to learn: one room per language; only the rooms switched on here appear for this child
+VIEWS['p-rooms']=app=>{if(!guard(app))return;
+ const draw=()=>{const kp=kidPicker(app,draw);const k=kp.k;if(!k){app.innerHTML='<div class="empty">Add a child first.</div>';return}
+  const on=roomsOf(k),nm=esc(shortName(k)),own=k.lang||'en',ownN=(roomOf(own)||{n:{en:'English'}}).n.en;
+  app.innerHTML=`<h1 class="ttl">Languages to learn</h1>${kp.h}
+  <p class="muted">${nm} learns everything in <b>${esc(ownN)}</b> (the app language). Each extra language has its own room under <b>Languages</b> and appears nowhere else. Turn on only the rooms your family wants.</p>
+  <div class="lrows">${ROOMS.filter(R=>R.id!==own).map(R=>{const n=roomItems({...k,role:'child'},R.id).length;return `<label class="lrow" style="cursor:pointer"><span class="li" style="font-weight:900;font-size:${R.b.length>2?13:16}px"${R.id==='ar'?' lang="ar"':''}>${esc(R.b)}</span><span class="lt"><b>${esc(R.n.en)}</b><small>${esc(R.d.en)} · ${n} for ${nm}’s age</small></span><input type="checkbox" data-room="${R.id}" ${on.includes(R.id)?'checked':''} aria-label="${esc(R.n.en)} room"></label>`}).join('')}</div>
+  <p class="small muted">To change the app language itself, use Edit profile.</p>`;
+  kp.bind();$$('[data-room]',app).forEach(c=>c.onchange=()=>{const cur=roomsOf(k);k.rooms=c.checked?[...new Set([...cur,c.dataset.room])]:cur.filter(x=>x!==c.dataset.room);save();toast(`${(roomOf(c.dataset.room)||{n:{en:''}}).n.en} room ${c.checked?'on':'off'} for ${shortName(k)}`)})};
+ draw()};
 VIEWS['p-limits']=app=>{if(!guard(app))return;
  const ui=SES.ui.lim=SES.ui.lim||{set:'wd'};
  const draw=()=>{const y=scrollY;const kp=kidPicker(app,draw);const k=kp.k;if(!k){app.innerHTML='<div class="empty">Add a child first.</div>';return}
