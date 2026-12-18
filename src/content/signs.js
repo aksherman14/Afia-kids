@@ -1,5 +1,6 @@
 // American Sign Language (ASL) content for g/signs.js ("Sign Language", World languages, ages 2–18).
-// IMAGES (art-signs/, unmodified files, renamed only — see art-signs/CREDITS.txt):
+// IMAGES (art-signs/*.webp): Afia Kids' own drawings (Dec 2026), one right hand with a teal cuff, redrawn handshape by handshape
+// from the earlier public-domain references below and checked against the descriptions in this file. Earlier references:
 //  a.svg…z.svg = Wikimedia Commons "File:Sign language A.svg" … "Z.svg" (category ASL letters), by Paul Sherman / wpclipart.com,
 //   Public domain (PD-author). Bytes checked against the Commons SHA-1 list (github lanixiligan/sema docs/ATTRIBUTION.md)
 //   and a second SHA-256 list (github mmongan/openchartxr asl/sources.json).
@@ -10,10 +11,7 @@
 // Descriptions follow standard ASL citation forms (e.g. Lifeprint / ASL University). Right-handers sign with the right hand,
 // left-handers with the left ("your main hand").
 const SIGN_ART='art-signs/';
-const SIGN_CREDIT={en:'Hand pictures: public domain, from Wikimedia Commons (ASL letters by Paul Sherman / wpclipart.com; number photos by Danielle-Claude Belanger).',
- uz:'Qoʻl rasmlari: jamoat mulki, Wikimedia Commons (ASL harflari — Paul Sherman / wpclipart.com; raqam suratlari — Danielle-Claude Belanger).',
- ru:'Рисунки рук: общественное достояние, Wikimedia Commons (буквы ASL — Paul Sherman / wpclipart.com; фото чисел — Danielle-Claude Belanger).',
- ar:'صور الأيدي: ملكية عامة، من ويكيميديا كومنز (حروف لغة الإشارة الأمريكية: Paul Sherman / wpclipart.com؛ صور الأرقام: Danielle-Claude Belanger).'};
+const SIGN_CREDIT={en:'Hand pictures drawn for Afia Kids.',uz:'Qoʻl rasmlari Afia Kids uchun chizilgan.',ru:'Рисунки рук сделаны для Afia Kids.',ar:'رُسمت صور الأيدي لـ Afia Kids.'};
 // A–Z: d = how to make the handshape (spoken + shown). m = letter uses movement.
 const SIGN_LETTERS=[
  ['A','Make a fist. Your thumb rests on the side of your pointer finger.'],
@@ -42,7 +40,7 @@ const SIGN_LETTERS=[
  ['X','Make a fist and bend your pointer finger like a hook.'],
  ['Y','Hold your thumb and little finger out. Close the other fingers.'],
  ['Z','Draw a Z in the air with your pointer finger.',1]
-].map(([l,d,m])=>({l,d,m:!!m,img:SIGN_ART+l.toLowerCase()+'.svg'}));
+].map(([l,d,m])=>({l,d,m:!!m,img:SIGN_ART+l.toLowerCase()+'.webp'}));
 // numbers 1–10 (6–9: the thumb touches one finger; 10 moves)
 const SIGN_NUMS=[
  [1,'one','Hold up your pointer finger.'],
@@ -55,7 +53,7 @@ const SIGN_NUMS=[
  [8,'eight','Touch your thumb to your middle finger. The other fingers stay up.'],
  [9,'nine','Touch your thumb to your pointer finger. The other fingers stay up.'],
  [10,'ten','Make a fist with your thumb pointing up, and shake it gently side to side.']
-].map(([n,w,d])=>({n,w,d,img:n<10?SIGN_ART+'n'+n+'.jpg':null}));
+].map(([n,w,d])=>({n,w,d,img:n<10?SIGN_ART+'n'+n+'.webp':null}));
 const SIGN_NUM_TIP='When you count from one to five, turn your palm toward yourself.';
 // ages 2–5: everyday "baby signs". e = picture (ART sticker or neutral object emoji). s = "do it with me" step.
 const SIGN_BABY=[
