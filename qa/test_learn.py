@@ -70,6 +70,11 @@ with sync_playwright() as pw:
         ok = q("(()=>{const b=document.querySelector('.howto [data-go]');if(!b)return false;const r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()")
         check(f'{g}: How to play stays on screen with its button visible', ok)
         if pg.query_selector('.howto [data-go]'): pg.click('.howto [data-go]')
+    q("delete P().howto.snake;save()"); go('snake'); pg.wait_for_timeout(600)
+    t = pg.inner_text('.howto') if pg.query_selector('.howto') else ''
+    check('How to play uses the game’s own instructions, not its description', t and q("GAME_HOW.snake.en.slice(0,25)") in t, t[:200])
+    check('every game has How to play text in 4 languages', q("Object.entries(ACT).filter(([id,a])=>a.kind==='game'&&a.subj!=='Quran'&&!a.noHow).every(([id])=>GAME_HOW[id]&&['en','uz','ru','ar'].every(l=>GAME_HOW[id][l]))"))
+    if pg.query_selector('.howto [data-go]'): pg.click('.howto [data-go]')
     go('careers')
     check('careers explorer has no game how-to', not pg.query_selector('.howto'))
     # ---- gradual word length ----
