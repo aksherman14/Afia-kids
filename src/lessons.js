@@ -18,7 +18,7 @@ css('qz-css',`.opt.sel{border-color:var(--brass);background:color-mix(in srgb,va
 
 // ---------- UI strings (en/uz/ru/ar) ----------
 const QT={fixed:{en:'You fixed it! It will come back soon.',uz:'Tuzatding! U tez orada yana keladi.',ru:'Исправил! Этот вопрос скоро вернётся.',ar:'أصلحتَها! سيعود هذا السؤال قريبًا.'},
- back:{en:'Let’s try this one again.',uz:'Buni yana bir bor sinab koʻramiz.',ru:'Попробуем этот ещё раз.',ar:'لنجرّب هذا مرة أخرى.'},
+ again:{en:'Let’s try this one again.',uz:'Buni yana bir bor sinab koʻramiz.',ru:'Попробуем этот ещё раз.',ar:'لنجرّب هذا مرة أخرى.'},
  first1:{en:'Right first time!',uz:'Birinchi urinishda toʻgʻri!',ru:'Верно с первого раза!',ar:'صحيح من أول مرة!'},
  read:{en:'Read it to me',uz:'Menga oʻqib ber',ru:'Прочитай мне',ar:'اقرأ لي'},submit:{en:'Submit',uz:'Javob berish',ru:'Ответить',ar:'إرسال'},
  next:{en:'Next question',uz:'Keyingi savol',ru:'Следующий вопрос',ar:'السؤال التالي'},res:{en:'See results',uz:'Natijalar',ru:'Результаты',ar:'النتائج'},
@@ -335,7 +335,7 @@ function practice(ctx,make,{inputType='num'}={}){
  const lim=()=>it.o?(it.o.length<=3?1:2):3;
  const done=ok=>logQ(ctx.p,{act:ctx.id,q:(it.about?it.about+' — ':'')+(txtOf(it.q)||it.q),given:wrong.length?wrong.join(' · ')+(ok?' → '+ansText():''):ansText(),correct:ansText(),ok,first:tries===0,tries:tries+1});
  const comeBack=()=>{again.push({it:cur,at:count+3+Math.floor(Math.random()*3)});if(it.o)reviewAdd(ctx.p,it,ctx.id)};
- function next(){count++;tries=0;wrong=[];bad=[];shown=false;const i=again.findIndex(x=>x.at<=count);let back=false;if(i>=0){cur=again.splice(i,1)[0].it;back=true}else cur=make();it=norm(cur);draw();if(back){const fb=$('#fb',ctx.el);if(fb){fb.className='fb';fb.textContent=qt('back')}}}
+ function next(){count++;tries=0;wrong=[];bad=[];shown=false;const i=again.findIndex(x=>x.at<=count);let back=false;if(i>=0){cur=again.splice(i,1)[0].it;back=true}else cur=make();it=norm(cur);draw();if(back){const fb=$('#fb',ctx.el);if(fb){fb.className='fb';fb.textContent=qt('again')}}}
  function reveal(){shown=true;done(false);comeBack();logTask(ctx.p,ctx.id,{ok:false,first:false,star:false,skill:it.skill});
   if(it.o){$$('.qopts .opt',ctx.el).forEach((b,i)=>{b.disabled=true;if(+b.dataset.i===it.r)b.classList.add('ok')})}else{const k=$('#kin',ctx.el);if(k)k.disabled=true}
   const fb=$('#fb',ctx.el);fb.className='fb bad';fb.textContent=qt('ans')+' '+ansText()+(it.hint?' — '+it.hint:'');
@@ -354,7 +354,7 @@ function practice(ctx,make,{inputType='num'}={}){
  // learn first: a worked example (generated items) or the first new items as teaching cards, which are then asked first
  {let first=[];try{for(let k=0;k<3;k++)first.push(norm(make()))}catch(e){}const gen=first.some(x=>x.gen||x.ans!=null&&!x.o);
   const cards=gen?learnPlan(ctx,first.slice(0,1).map(x=>({...x,gen:true}))):learnPlan(ctx,first);
-  if(!gen&&cards.length)shuffle(first.slice()).forEach((x,k)=>again.push({it:x,at:k+4+Math.min(2,k)}));// taught items come back a few questions later, not straight awayelse if(!gen)first.forEach((x,k)=>again.push({it:x,at:k+1}));
+  if(!gen&&cards.length)shuffle(first.slice()).forEach((x,k)=>again.push({it:x,at:k+4+Math.min(2,k)}));/* taught items come back a few questions later, not straight away */else if(!gen)first.forEach((x,k)=>again.push({it:x,at:k+1}));
   if(cards.length){learnCards(ctx,cards,()=>next());return}}
  next();
 }
