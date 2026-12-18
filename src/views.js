@@ -164,7 +164,7 @@ VIEWS.story=(app,{id})=>{
   fin.onclick=()=>{if(got){toast(V4('You already got a star for this level.','Bu daraja uchun yulduzcha olgansiz.','За этот уровень звезда уже есть.','حصلت على نجمة لهذا المستوى من قبل.'));return}
    if(!seen){toast(V4('Read all the way to the end first.','Avval oxirigacha oʻqing.','Сначала дочитай до конца.','اقرأ حتى النهاية أولًا.'));endm.scrollIntoView({behavior:'smooth',block:'end'});return}
    const minS=Math.min(20,words(txt)/SLV[lv].wpm*60*.25);if((Date.now()-t0)/1000<minS){toast(V4('Take your time — read it all first.','Shoshilmang — avval hammasini oʻqing.','Не спеши — сначала прочитай всё.','على مهلك، اقرأها كلها أولًا.'));return}
-   p.storyRead=p.storyRead||{};(p.storyRead[s.id]=p.storyRead[s.id]||[]).push(lv);
+   p.storyRead=p.storyRead||{};(p.storyRead[s.id]=p.storyRead[s.id]||[]).push(lv);try{hwHook(p,'story',s.id)}catch(e){}
    const r=rec(p);r.storyDone=r.storyDone||[];if(!r.storyDone.includes(s.id)){r.storyDone.push(s.id);r.stories++}
    award(p,1);missionMark(p,'stories');save();sfx('win');toast(V4('+1 star for reading!','Oʻqiganingiz uchun +1 yulduzcha!','+1 звезда за чтение!','+1 نجمة للقراءة!'));draw()};
  };

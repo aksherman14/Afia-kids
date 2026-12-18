@@ -6,6 +6,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 const uid=()=>Math.random().toString(36).slice(2,9);
+// school profile (see school.js): kept apart from the family under its own key
+const SCH_KEY='afia-school-v1';let SCH=null;try{SCH=JSON.parse(localStorage.getItem(SCH_KEY)||'null')}catch(e){SCH=null}
 function toast(m,lang){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');if(lang&&lang!=='en'){t.lang=lang;if(lang==='ar')t.dir='rtl'}t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 const STAR='<svg class="burst" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
@@ -223,7 +225,7 @@ function timesUp(msg,opt={}){
  if($('.timesup:not(.pinask)'))return;
  const p=P();const kind=p?(blockKind(p,(ACTIVE&&ACTIVE.kind)||'play')||blockKind(p,'quran')||'cap'):'cap';
  const running=!!ACTIVE||(CUR&&CUR.v==='act')||!!$('.tz');
- const resume=opt.resume||(running&&CUR&&!['play','cat','who','rooms','room'].includes(CUR.v)?{v:CUR.v,params:{...(CUR.params||{}),y:0}}:null);
+ const resume=opt.resume||(running&&CUR&&!['play','cat','who','rooms','room','hw'].includes(CUR.v)?{v:CUR.v,params:{...(CUR.params||{}),y:0}}:null);
  ACTIVE=null;haltActivity(true);try{dispatchEvent(new Event('timesup'))}catch(e){}
  const d=document.createElement('div');d.className='timesup';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','Time to rest');
  const grant=kind==='hours'?nextHalfHours(p).map(t=>`<button type="button" class="btn sm" data-until="${t}">Allow until ${t}</button>`).join(''):`<button type="button" class="btn sm" data-add="15">+15 min</button><button type="button" class="btn sm" data-add="30">+30 min</button><button type="button" class="btn sm" data-add="all">Rest of today</button>`;
@@ -309,6 +311,7 @@ function missionStep(p,id){const r=rec(p);if(!p.mission||!p.mission.on||!mPlan(p
 const NOGRADE=['Action','Little ones','Quran'];
 function logTask(p,id,{ok=true,first=false,graded,star=true,skill=null,level=true,key=null,subj=null,pk=null}={}){
  const a=ACT[id]||{};const r=rec(p);if(graded===undefined)graded=!NOGRADE.includes(a.subj)&&!a.noGrade;
+ if(ok&&p.role==='child')try{hwHook(p,'act',id,pk||id)}catch(e){}
  if(a.subj!=='Quran')r.tasks++;
  if(graded){r.graded++;if(first&&ok)r.first++;const s=subj||a.subj||'Other';r.subj[s]=r.subj[s]||{c:0,a:0};r.subj[s].a++;if(first&&ok)r.subj[s].c++;
   if(skill){r.skills[skill]=r.skills[skill]||{c:0,a:0};r.skills[skill].a++;if(first&&ok)r.skills[skill].c++}}
@@ -389,6 +392,8 @@ function render(){
  document.body.classList.toggle('par',!!SES.parent||!!(p&&p.role==='parent'));document.body.classList.toggle('pre',isPreReader(p));
  updTop();applyTheme();
  const fn=VIEWS[v];app.innerHTML='';$$('.uov').forEach(x=>x.remove());fn(app,CUR.params||{});
+ // school / teacher entry on the profile chooser and the first-run setup
+ if((v==='who'||(v==='setup'&&!S))&&!SES.parent){const d=document.createElement('p');d.style.cssText='text-align:center;margin:28px 0 8px';d.innerHTML=`<button class="btn sm" id="schgo">🏫 ${SCH?'School profile: '+esc(SCH.name):'I’m a school or teacher'}</button>`;app.appendChild(d);$('#schgo').onclick=()=>go(SCH?'school':'school-setup',{})}
  const y=CUR.params&&CUR.params.y||0;scrollTo(0,y);if(y)requestAnimationFrame(()=>scrollTo(0,y));
  if(v!=='who'&&v!=='setup')armHist();
 }
@@ -538,7 +543,7 @@ VIEWS.play=app=>{
  const cats=SUBJ_ORDER.map(s=>[s,pool.filter(([,a])=>a.subj===s)]).filter(([,x])=>x.length);
  const rms=roomsOf(v).filter(r=>roomItems(v,r).length);
  const hi=L4({en:'Salaam, '+p.name+'!',uz:'Salom, '+p.name+'!',ru:'Салам, '+p.name+'!',ar:'السلام عليكم يا '+p.name+'!'}),pickT=L4({en:'Pick a category to start.',uz:'Boshlash uchun boʻlimni tanlang.',ru:'Выбери раздел.',ar:'اختر قسمًا للبدء.'});
- app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>
+ app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>${kid?hwCard(p):''}
  ${p.role==='parent'?`<div class="row" style="margin:4px 0 6px"><span class="small muted">Showing what this person sees:</span></div><div class="seg" style="margin-bottom:6px">${kids().length?`<button data-as="kids" class="${ui.as==='kids'?'on':''}">My children’s ages</button>`:''}<button data-as="" class="${!ui.as?'on':''}">Everything</button>${kids().map(k=>`<button data-as="${k.id}" class="${ui.as===k.id?'on':''}">${esc(k.name)} (${k.age})</button>`).join('')}</div>${SES.parent?'<p class="small muted">Tap ☆ on any activity to add it for a child or yourself.</p>':''}`:`<p class="muted" style="margin:-4px 0 10px"${langAttr()}>${esc(pickT)}</p>`}
  ${demoLim()?DEMO_NOTE():''}${mission}
  ${why?`<div class="card note-block" style="margin:10px 0"${langAttr()}>${esc(why)}</div>`:''}
@@ -550,7 +555,7 @@ VIEWS.play=app=>{
  $$('.contb',app).forEach(b=>b.onclick=()=>openAct(b.dataset.id));
  $$('[data-as]',app).forEach(b=>b.onclick=()=>{ui.as=b.dataset.as||null;VIEWS.play(app)});
  $$('[data-cat]',app).forEach(b=>b.onclick=()=>go('cat',{s:b.dataset.cat}));
- $$('[data-rooms]',app).forEach(b=>b.onclick=()=>go('rooms',{}));
+ $$('[data-rooms]',app).forEach(b=>b.onclick=()=>go('rooms',{}));if($('#hwgo',app))$('#hwgo',app).onclick=()=>go('hw',{});
  if($('#stl'))bindCards($('#stl'),()=>VIEWS.play(app));
  if(kid&&SES.ui.greeted!==p.id){SES.ui.greeted=p.id;autoSay(pickT)}// no spoken name greeting (names can't be pre-recorded)
 };
