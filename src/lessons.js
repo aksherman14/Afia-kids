@@ -138,7 +138,7 @@ function learnCards(ctx,cards,onDone,{skip=true}={}){const el=ctx.el,pre=isPreRe
 // which items still need teaching: new facts (bank items never seen) — generated items (math) get one worked example per level instead
 function learnPlan(ctx,items,fresh){const p=ctx.p,L=learnSeen(p);if(!items||!items.length||LEARN_NO.has(ctx.id)||(GUESS_FIRST.has(ctx.id)&&(+p.age||0)>=7&&!isPreReader(p)&&!(items||[]).some(x=>x.gen||x.ans!=null&&!x.o))||(typeof localStorage!=='undefined'&&(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})()))return[];
  if(items.some(x=>x.gen||x.ans!=null&&!x.o)){const k='ex:'+ctx.id+':'+(ctx.lvl||1);if(L[k])return[];const ex=(fresh&&fresh[0])||items[0];L[k]=1;save();return [itemCard(ex,true)]}
- const nw=items.filter(it=>!L[qKey(it)]).slice(0,6);return nw.map(it=>itemCard(it,false))}
+ const nw=items.filter(it=>!L[qKey(it)]).slice(0,isPreReader(p)?3:6);/* little ones: at most 3 cards */return nw.map(it=>itemCard(it,false))}
 
 // ---------- quizRun: the standard test ----------
 // opts: {items, title, skill, onDone(res), again()->items, key (resume), mode:'quiz'|'practice'|'review', stars:true,

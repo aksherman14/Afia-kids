@@ -632,7 +632,7 @@ VIEWS.act=(app,{id,room})=>{
  const refresh=()=>{const lv=$('.lvl',app);if(lv)lv.innerHTML=lvlH(prog(p,pk));ctx.lvl=prog(p,pk).lvl};
  const box=(inner)=>{const d=document.createElement('div');d.className='win';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.innerHTML=`<div class="winbox">${inner}</div>`;el.appendChild(d);return d};
  css('fixlang','.fixlang .cc-langs,.fixlang .ltl,.fixlang .pbl,.fixlang .rm-langs,.fixlang .sbl,.fixlang .sbtabs,.fixlang .sstabs .lg,.fixlang .qw-langs,.fixlang .wrbar:not(.m),.fixlang .dwtop [data-l],.fixlang .mctop [data-l],.fixlang .wgl:has([data-l]){display:none!important}');
- const wl=a.subj==='World languages',lng=room&&!wl&&['en','uz','ru','ar'].includes(room)?room:p.lang;el.classList.add('fixlang');
+ const wl=a.subj==='World languages',lng=room&&!wl&&['en','uz','ru','ar'].includes(room)?room:p.lang;el.classList.add('fixlang');try{el.dir=lng==='ar'?'rtl':'ltr';el.lang=lng}catch(e){}// stage follows the content language, not the app language
  const ctx={p,id,el,room,tgt:room&&['en','uz','ru','ar'].includes(room)?room:null,fixed:true,L:bandOf(p.grade),band5:band5Of(p.grade),grade:p.grade,lvl:g.lvl,lang:lng,muted:p.muted,gentle:isGentle(p),pre:isPreReader(p),teen:isTeen(p),busy:false,
   say:(t,l)=>autoSay(t,l),
   task(first,skill,opt={}){const got=logTask(p,id,{first,skill,pk,...opt});refresh();return got},
