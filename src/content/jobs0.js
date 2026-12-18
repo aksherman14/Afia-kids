@@ -1,0 +1,75 @@
+// ---------- "Who do I want to be?" — careers explorer content ----------
+// Each job has text at three reading levels: y = ages 6–8 (short, simple words), m = ages 9–12, o = ages 13+ (plus path + subjects).
+// Titles, the 6–8 line and tool names exist in EN/UZ/RU/AR; the 9–12 and 13+ texts are English for now.
+// UZ/RU/AR lines need a native-speaker check. Emojis are objects only (no faces), per the app's art rules.
+// Jobs that clash with the app's values (music, acting, alcohol, gambling and similar) are left out on purpose.
+const JOB_CATS=[
+ ['health','🩺','Health','Sogʻliq','Здоровье','الصحة'],
+ ['science','🔬','Science & space','Fan va koinot','Наука и космос','العلوم والفضاء'],
+ ['tech','💻','Technology','Texnologiya','Технологии','التقنية'],
+ ['build','🏗️','Building & making','Qurish va yasash','Строить и создавать','البناء والصنع'],
+ ['nature','🌿','Nature & animals','Tabiat va hayvonlar','Природа и животные','الطبيعة والحيوانات'],
+ ['art','🎨','Art & design','San’at va dizayn','Искусство и дизайн','الفن والتصميم'],
+ ['media','🎙️','Media & stories','Media va hikoyalar','Медиа и истории','الإعلام والقصص'],
+ ['biz','📈','Business & money','Biznes va pul','Бизнес и деньги','الأعمال والمال'],
+ ['food','🍳','Food','Taom','Еда','الطعام'],
+ ['faith','🕌','Faith & community','Iymon va jamiyat','Вера и общество','الإيمان والمجتمع'],
+ ['safety','🛟','Safety & law','Xavfsizlik va qonun','Безопасность и закон','السلامة والقانون'],
+ ['travel','✈️','Transport & travel','Transport va sayohat','Транспорт и путешествия','النقل والسفر'],
+ ['sport','🥇','Sports','Sport','Спорт','الرياضة']];
+// shared tool dictionary: key -> [emoji, en, uz, ru, ar]
+const JOB_TOOLS={
+ steth:['🩺','Stethoscope','Stetoskop','Стетоскоп','سماعة الطبيب'],thermo:['🌡️','Thermometer','Termometr','Термометр','ميزان الحرارة'],xray:['🩻','X-ray','Rentgen','Рентген','الأشعة السينية'],
+ syringe:['💉','Syringe','Shprits','Шприц','حقنة'],pills:['💊','Medicine','Dori','Лекарство','الدواء'],bandage:['🩹','Bandage','Bint','Бинт','ضمادة'],mask:['🧼','Soap & hand wash','Sovun','Мыло','صابون'],
+ gloves:['🧤','Gloves','Qoʻlqop','Перчатки','قفازات'],chart:['📋','Clipboard','Planshet-papka','Планшет с бумагами','لوح الكتابة'],mirror:['🪞','Little mirror','Kichik koʻzgu','Зеркальце','مرآة صغيرة'],
+ drill:['🛠️','Dental drill','Tish parmasi','Бормашина','مثقاب الأسنان'],toothbrush:['🪥','Toothbrush','Tish choʻtkasi','Зубная щётка','فرشاة الأسنان'],scalpel:['🔪','Scalpel','Skalpel','Скальпель','مِشرط'],
+ scale:['⚖️','Scale','Tarozi','Весы','ميزان'],ambulance:['🚑','Ambulance','Tez yordam mashinasi','Скорая помощь','سيارة إسعاف'],radio:['📻','Radio','Ratsiya','Рация','جهاز لاسلكي'],
+ glasses:['👓','Glasses','Koʻzoynak','Очки','نظارة'],eyechart:['🔤','Eye chart','Koʻrish jadvali','Таблица для зрения','لوحة فحص النظر'],ball:['⚽','Ball','Toʻp','Мяч','كرة'],band:['🎗️','Exercise band','Rezina lenta','Резинка для упражнений','شريط التمارين'],
+ notebook:['📓','Notebook','Daftar','Тетрадь','دفتر'],microscope:['🔬','Microscope','Mikroskop','Микроскоп','مجهر'],telescope:['🔭','Telescope','Teleskop','Телескоп','مقراب'],
+ testtube:['🧪','Test tube','Probirka','Пробирка','أنبوب اختبار'],flask:['⚗️','Flask','Kolba','Колба','دورق'],goggles:['🥽','Safety goggles','Himoya koʻzoynagi','Защитные очки','نظارات واقية'],
+ rocket:['🚀','Rocket','Raketa','Ракета','صاروخ'],suit:['🪐','Space station','Kosmik stansiya','Космическая станция','محطة فضائية'],satellite:['🛰️','Satellite','Sunʼiy yoʻldosh','Спутник','قمر صناعي'],
+ hammer:['🔨','Hammer','Bolgʻa','Молоток','مطرقة'],brush:['🖌️','Brush','Moʻyqalam','Кисть','فرشاة'],shovel:['🪏','Shovel','Belkurak','Лопата','مجرفة'],compass:['🧭','Compass','Kompas','Компас','بوصلة'],
+ map:['🗺️','Map','Xarita','Карта','خريطة'],rock:['🪨','Rock samples','Tosh namunalari','Образцы камней','عيّنات صخور'],magnifier:['🔍','Magnifying glass','Lupa','Лупа','عدسة مكبّرة'],
+ bone:['🦴','Fossils','Qazilmalar','Окаменелости','أحافير'],boat:['🚤','Boat','Qayiq','Лодка','قارب'],diving:['🤿','Diving gear','Shoʻngʻish jihozi','Снаряжение для дайвинга','معدات الغوص'],shell:['🫙','Sample jar','Namuna idishi','Банка для образцов','وعاء العينات'],
+ cloud:['🌦️','Weather map','Ob-havo xaritasi','Карта погоды','خريطة الطقس'],balloon:['🎈','Weather balloon','Meteozond','Метеозонд','بالون الطقس'],
+ laptop:['💻','Laptop','Noutbuk','Ноутбук','حاسوب محمول'],phone:['📱','Phone','Telefon','Телефон','هاتف'],code:['⌨️','Code','Kod','Код','الشيفرة'],cloudsrv:['☁️','Cloud servers','Bulut serverlari','Облачные серверы','خوادم سحابية'],
+ controller:['🎮','Game controller','Oʻyin pulti','Геймпад','يد التحكم'],pencil:['✏️','Pencil','Qalam','Карандаш','قلم رصاص'],tablet:['📲','Drawing tablet','Chizish plansheti','Графический планшет','لوح رسم'],
+ chip:['💾','Data','Maʼlumotlar','Данные','البيانات'],graph:['📊','Charts','Diagrammalar','Графики','رسوم بيانية'],lock:['🔐','Lock & keys','Qulf va kalitlar','Замки и ключи','أقفال ومفاتيح'],shield:['🛡️','Firewall','Himoya devori','Защита (файрвол)','جدار الحماية'],
+ gear:['⚙️','Gears','Tishli gʻildiraklar','Шестерёнки','تروس'],arm:['🦾','Robot arm','Robot qoʻl','Рука робота','ذراع آلية'],battery:['🔋','Battery','Batareya','Батарея','بطارية'],sensor:['📡','Sensors','Sensorlar','Датчики','مستشعرات'],
+ drone:['🛸','Drone','Dron','Дрон','طائرة مسيّرة'],printer:['🖨️','3D printer','3D printer','3D-принтер','طابعة ثلاثية الأبعاد'],cable:['🔌','Cables','Kabellar','Кабели','كابلات'],router:['📶','Router','Router','Роутер','موجّه الشبكة'],
+ ruler:['📐','Ruler & set square','Chizgʻich','Линейка и угольник','مسطرة وزاوية'],blueprint:['📘','Blueprints','Chizmalar','Чертежи','مخططات'],helmet:['⛑️','Hard hat','Kaska','Каска','خوذة'],crane:['🏗️','Crane','Kran','Подъёмный кран','رافعة'],
+ bricks:['🧱','Bricks','Gʻishtlar','Кирпичи','طوب'],wrench:['🔧','Wrench','Kalit','Гаечный ключ','مفتاح ربط'],screwdriver:['🪛','Screwdriver','Otvyortka','Отвёртка','مفك'],saw:['🪚','Saw','Arra','Пила','منشار'],
+ bulb:['💡','Light bulb','Lampochka','Лампочка','مصباح'],pipe:['🚰','Pipes','Quvurlar','Трубы','أنابيب'],plunger:['🪠','Plunger','Vantuz','Вантуз','مضخة التسليك'],tape:['📏','Tape measure','Ruletka','Рулетка','شريط القياس'],
+ fire:['🔥','Welding torch','Payvandlash moslamasi','Сварочная горелка','شعلة اللحام'],car:['🚗','Car','Mashina','Машина','سيارة'],tire:['🛞','Tires','Shinalar','Шины','إطارات'],sun:['☀️','Solar panels','Quyosh panellari','Солнечные панели','ألواح شمسية'],wind:['🌬️','Wind turbine','Shamol turbinasi','Ветряк','توربين الرياح'],
+ plug:['🔌','Charger','Quvvatlagich','Зарядка','شاحن'],sofa:['🛋️','Furniture','Mebel','Мебель','أثاث'],palette:['🎨','Color samples','Rang namunalari','Образцы цвета','عينات ألوان'],
+ tractor:['🚜','Tractor','Traktor','Трактор','جرار'],seed:['🌱','Seeds','Urugʻlar','Семена','بذور'],water:['💧','Water','Suv','Вода','ماء'],bucket:['🪣','Bucket','Chelak','Ведро','دلو'],paw:['🥣','Animal care','Hayvonlarni parvarish','Уход за животными','رعاية الحيوانات'],
+ honey:['🍯','Honey jars','Asal bankalari','Банки с мёдом','برطمانات العسل'],veil:['🥽','Bee veil','Asalari niqobi','Сетка пчеловода','قناع النحّال'],tree:['🌳','Trees','Daraxtlar','Деревья','أشجار'],binoc:['🔭','Binoculars','Durbin','Бинокль','منظار'],
+ shears:['✂️','Scissors','Qaychi','Ножницы','مقص'],flower:['🌷','Flowers','Gullar','Цветы','زهور'],recycle:['♻️','Recycling','Qayta ishlash','Переработка','إعادة التدوير'],
+ camera:['📷','Camera','Fotoapparat','Фотоаппарат','كاميرا'],video:['🎥','Video camera','Videokamera','Видеокамера','كاميرا فيديو'],mic:['🎙️','Microphone','Mikrofon','Микрофон','ميكروفون'],light:['💡','Lights','Chiroqlar','Свет','إضاءة'],
+ ink:['🖋️','Pen & ink','Qalam va siyoh','Перо и чернила','قلم وحبر'],paper:['📜','Paper','Qogʻoz','Бумага','ورق'],clay:['🏺','Clay','Loy','Глина','طين'],wheel:['🛞','Potter’s wheel','Kulolchilik charxi','Гончарный круг','دولاب الفخّار'],
+ thread:['🧵','Thread','Ip','Нитки','خيط'],sew:['🪡','Needle','Igna','Игла','إبرة'],gem:['💎','Gems','Qimmatbaho toshlar','Драгоценные камни','أحجار كريمة'],book:['📚','Books','Kitoblar','Книги','كتب'],
+ news:['📰','Newspaper','Gazeta','Газета','جريدة'],headphones:['🎧','Headphones','Quloqchin','Наушники','سماعات'],screen:['🖥️','Computer screen','Kompyuter ekrani','Монитор','شاشة الحاسوب'],
+ calendar:['📅','Calendar','Taqvim','Календарь','تقويم'],idea:['💡','Ideas','Gʻoyalar','Идеи','أفكار'],money:['💵','Money','Pul','Деньги','المال'],calc:['🧮','Calculator','Kalkulyator','Калькулятор','آلة حاسبة'],
+ cart:['🛒','Shop','Doʻkon','Магазин','متجر'],box:['📦','Boxes','Qutilar','Коробки','صناديق'],truck:['🚚','Truck','Yuk mashinasi','Грузовик','شاحنة'],key:['🔑','Keys','Kalitlar','Ключи','مفاتيح'],house:['🏠','Houses','Uylar','Дома','بيوت'],
+ handshake:['🤝','Handshake','Qoʻl berib koʻrishish','Рукопожатие','مصافحة'],pan:['🍳','Pan','Tova','Сковорода','مقلاة'],knife:['🔪','Knife','Pichoq','Нож','سكين'],oven:['♨️','Oven','Pech','Печь','فرن'],
+ flour:['🌾','Flour','Un','Мука','دقيق'],whisk:['🥄','Spoon & whisk','Qoshiq va koʻpirtirgich','Ложка и венчик','ملعقة ومخفقة'],label:['🏷️','Labels','Yorliqlar','Этикетки','ملصقات'],
+ quran:['📖','Mushaf','Mushaf','Мусхаф','المصحف'],minbar:['🕌','Masjid','Masjid','Мечеть','المسجد'],board:['🖊️','Whiteboard marker','Doska markeri','Маркер для доски','قلم السبّورة'],apple:['🍎','Lesson plans','Dars rejalari','Планы уроков','خطط الدروس'],
+ heart:['❤️','Kindness','Mehribonlik','Доброта','اللطف'],pin:['📌','Notes','Qaydlar','Заметки','ملاحظات'],law:['⚖️','Law books','Qonun kitoblari','Сборники законов','كتب القانون'],gavel:['🔨','Gavel','Sudya bolgʻachasi','Молоток судьи','مطرقة القاضي'],
+ siren:['🚨','Siren','Sirena','Сирена','صفارة الإنذار'],badge:['📛','Badge','Nishon','Значок','شارة'],hose:['🧯','Fire extinguisher','Oʻt oʻchirgich','Огнетушитель','طفاية حريق'],firetruck:['🚒','Fire truck','Oʻt oʻchirish mashinasi','Пожарная машина','سيارة إطفاء'],
+ buoy:['🛟','Life ring','Qutqaruv chambari','Спасательный круг','طوق النجاة'],whistle:['📣','Whistle','Hushtak','Свисток','صفّارة'],flag:['🏳️','Flags','Bayroqlar','Флаги','أعلام'],globe:['🌍','Globe','Globus','Глобус','الكرة الأرضية'],
+ plane:['✈️','Airplane','Samolyot','Самолёт','طائرة'],train:['🚆','Train','Poyezd','Поезд','قطار'],ship:['🚢','Ship','Kema','Корабль','سفينة'],tower:['🗼','Control tower','Dispetcher minorasi','Диспетчерская вышка','برج المراقبة'],
+ bus:['🚌','Bus','Avtobus','Автобус','حافلة'],luggage:['🧳','Suitcase','Chamadon','Чемодан','حقيبة سفر'],ticket:['🎫','Tickets','Chiptalar','Билеты','تذاكر'],
+ medal:['🥇','Medal','Medal','Медаль','ميدالية'],timer:['⏱️','Stopwatch','Sekundomer','Секундомер','ساعة توقيت'],belt:['🥋','Uniform & belt','Kiyim va kamar','Кимоно и пояс','البدلة والحزام'],shoes:['👟','Sports shoes','Sport poyabzali','Кроссовки','حذاء رياضي'],
+ dumbbell:['💪','Weights','Gantellar','Гантели','أثقال'],card:['🟨','Cards','Kartochkalar','Карточки','بطاقات'],
+ comb:['💈','Comb & clippers','Taroq va mashinka','Расчёска и машинка','مشط وماكينة حلاقة'],mail:['📬','Mailbox','Pochta qutisi','Почтовый ящик','صندوق البريد'],envelope:['✉️','Letters','Xatlar','Письма','رسائل'],
+ broom:['🧹','Broom','Supurgi','Метла','مكنسة'],spray:['🧴','Cleaning spray','Tozalash spreyi','Чистящий спрей','بخاخ التنظيف'],party:['🎉','Decorations','Bezaklar','Украшения','زينة'],
+ target:['🎯','Goals','Maqsadlar','Цели','أهداف'],chat:['💬','Messages','Xabarlar','Сообщения','رسائل'],ring:['💍','Jewelry tools','Zargarlik asboblari','Ювелирные инструменты','أدوات الصياغة'],
+ dict:['📙','Dictionary','Lugʻat','Словарь','قاموس'],earth:['🌎','Earth samples','Yer namunalari','Образцы почвы','عيّنات من الأرض'],leaf:['🍃','Plant samples','Oʻsimlik namunalari','Образцы растений','عيّنات نباتية'],
+ film:['🎞️','Editing timeline','Montaj lentasi','Монтажная дорожка','خط المونتاج'],rec:['🔴','Live button','Jonli efir tugmasi','Кнопка эфира','زر البث المباشر'],
+ ladder:['🪜','Ladder','Narvon','Лестница','سلّم'],hardhat:['🦺','Safety vest','Xavfsizlik jileti','Сигнальный жилет','سترة السلامة'],clipboard:['📝','Checklist','Tekshiruv roʻyxati','Чек-лист','قائمة التحقق'],
+ hand:['🤲','Helping hands','Yordam qoʻllari','Руки помощи','أيدٍ تساعد'],tent:['⛺','Tents','Chodirlar','Палатки','خيام'],food:['🥫','Food boxes','Oziq-ovqat qutilari','Продуктовые наборы','سلال غذائية'],
+ house2:['🏛️','City hall','Hokimiyat','Мэрия','مبنى البلدية'],vote:['🗳️','Ballot box','Saylov qutisi','Урна для голосования','صندوق الاقتراع']};
+// JB(id, emoji, category, [title en,uz,ru,ar], [ages 6–8 line en,uz,ru,ar], ages 9–12, ages 13+, path, school subjects, tools, related Afia activities, flags)
+// flags: n = a newer job that did not exist (or was rare) 20 years ago; g = online job that needs a grown-up's help and age rules
+const JOBS=[];
+const JB=(id,e,c,t,y,m,o,p,s,tl,a,f)=>JOBS.push({id,e,c,t,y,m,o,p,s,tl:tl.split(' '),a:a?a.split(' '):[],f:f||''});
