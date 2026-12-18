@@ -92,7 +92,7 @@ G('wordgarden',{title:'Word Garden',subj:'World languages',ages:[6,18],langs:'EN
   const size=[8,10,10,12][t],newMax=[3,4,5,6][t];if(doneToday>=size)return[];
   const due=Object.keys(g.c).filter(k=>byKey(k)&&g.c[k].d<=td).sort((a,b)=>g.c[a].d-g.c[b].d||g.c[a].b-g.c[b].b).slice(0,size-doneToday).map(k=>({k,isNew:false}));
   const room=Math.min(size-doneToday-due.length,newMax-nwToday);
-  const fresh=room>0?words().filter(v=>!g.c[v.en]).sort((a,b)=>a.age-b.age).slice(0,room).map(v=>({k:v.en,isNew:true})):[];
+  const fresh=room>0?words().filter(v=>!g.c[v.en]).sort((a,b)=>a.age-b.age||wlen(a[W.lang],W.lang)-wlen(b[W.lang],W.lang)).slice(0,room).map(v=>({k:v.en,isNew:true})):[];
   return [...due,...fresh]}
  let S=null;
  function start(practice){const g=G0();

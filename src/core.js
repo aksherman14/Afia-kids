@@ -152,6 +152,16 @@ const L4=o=>o?(o[curLang()]||o.en||''):'';
 const langAttr=(l=curLang())=>l&&l!=='en'?` lang="${l}"${l==='ar'?' dir="rtl"':''}`:'';
 const L4h=o=>{const l=curLang(),t=o?(o[l]?l:'en'):'en';return `<span${langAttr(t)}>${esc(o?(o[t]||''):'')}</span>`};
 const tier=(ctx,n)=>{const lv=Math.max(1,Math.min(30,(ctx&&ctx.lvl)||1));return Math.max(0,Math.min(n-1,Math.floor((lv-1)*n/30)))};
+// ---------- gradual word difficulty ----------
+// wlen: letters a child has to read/spell (Uzbek digraphs count once, Arabic vowel marks and spaces/hyphens don't count)
+function wlen(w,lang){w=String(w||'').replace(/[\u064B-\u0652\u0670\s\-ʼ’']/g,'');if(lang==='uz'){let n=0;for(let i=0;i<w.length;){const d=UZ_DIGRAPHS.find(x=>w.toLowerCase().startsWith(x,i));i+=d?d.length:1;n++}return n}return Array.from(w).length}
+// lenTarget: level 1..levels walks the word length from lo up to hi, one letter at a time (3 → 4 → 5 → 6 …)
+function lenTarget(lv,lo,hi,levels=30){lv=Math.max(1,Math.min(levels,lv||1));if(hi<=lo)return lo;return lo+Math.min(hi-lo,Math.floor((lv-1)*(hi-lo+1)/levels))}
+// lenGate: keep only the words that fit this level's length. Widens to shorter words (never far longer) when too few fit.
+// o: {lang, levels (default 30), lo, hi, need (default 3), lv (default ctx.lvl)}
+function lenGate(arr,ctx,wf=x=>x,o={}){if(!Array.isArray(arr)||arr.length<2)return arr;const lang=o.lang||'en',ls=arr.map(x=>wlen(wf(x),lang)),srt=ls.slice().sort((a,b)=>a-b);
+ const lo=Math.max(o.lo||(lang==='ar'?2:3),srt[0]),hi=Math.min(o.hi||12,srt[Math.min(srt.length-1,Math.floor(srt.length*.95))]);const tgt=lenTarget(o.lv||(ctx&&ctx.lvl)||1,lo,hi,o.levels||30),need=Math.min(o.need||3,arr.length);
+ for(let d=0;d<=12;d++){const r=arr.filter((x,i)=>ls[i]<=tgt+(d>=2?1:0)&&ls[i]>=tgt-d);if(r.length>=need)return r}return arr}
 const isPreReader=p=>!!p&&p.role!=='parent'&&((p.age!=null&&p.age<=5)||(p.grade!=null&&p.grade<=0));
 const isTeen=p=>!!p&&(p.role==='parent'||(+p.age||0)>=12);// wording: "My Goals" instead of "Toy Goals"
 const isGentle=p=>!!p&&p.role!=='parent'&&(+p.age||0)<8&&p.gentle!==false;// under-8 Gentle mode (no instant fail, slower)
@@ -622,4 +632,8 @@ VIEWS.act=(app,{id,room})=>{
   play(skill){const r=rec(p);r.acts[id]=(r.acts[id]||0)+1;r.plays=(r.plays||0)+1;save()},
   runKey:p.id+':'+pk};
  try{a.run(ctx)}catch(err){el.innerHTML='<p class="fb bad">Something went wrong loading this activity.</p>';console.error(err)}
+ // games: show how it works the first time only (a.how if the game has one, else its description); "?" in the header reopens it
+ if(a.kind==='game'&&a.subj!=='Quran'&&!a.noHow){const how=()=>{const t=a.how?L4(typeof a.how==='string'?{en:a.how}:a.how):aD(id,a);const d=box(`<p class="wt"${langAttr()}>${esc(L4({en:'How to play',uz:'Qanday oʻynaladi',ru:'Как играть',ar:'طريقة اللعب'}))}</p><p${langAttr()} style="font-size:18px;line-height:1.5">${esc(t)}</p>${p.muted?'':sayBtn(t,curLang(),L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}<button class="btn pri" data-go style="margin-top:10px"${langAttr()}>${esc(L4({en:'Let’s play!',uz:'Oʻynaymiz!',ru:'Играем!',ar:'لنلعب!'}))}</button>`);d.classList.add('howto');setTimeout(()=>{try{dispatchEvent(new Event('llc-pause'))}catch(e){}},60);$('[data-go]',d).onclick=()=>{d.remove();p.howto=p.howto||{};p.howto[id]=1;save()};$('[data-go]',d).focus();if(isPreReader(p))autoSay(t)};
+  const hb=document.createElement('button');hb.className='starb inl';hb.id='hhow';hb.setAttribute('aria-label','How to play');hb.textContent='?';hb.style.cssText='font-weight:900;font-size:18px';const h1=$('.ahead h1',app);if(h1)h1.appendChild(hb);hb.onclick=how;
+  if(!(p.howto&&p.howto[id])&&!SES.parent&&!(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})())how()}
 };

@@ -5,7 +5,7 @@
 const UIMG={};function uimg(n){let i=UIMG[n];if(!i){i=UIMG[n]=new Image();i.src='art/'+n+'.webp'}return i.complete&&i.naturalWidth?i:null}
 // Hero sprites: faceless set only. art/ib-<pose>-v2.webp is tried first. The old ib-*.webp had faces and are retired;
 // set UIB_FACELESS=true once the faceless set has been regenerated under the old names, to load those as a second choice.
-const UIB_FACELESS=false;
+const UIB_FACELESS=false;// the old face-showing ib-*.webp files were deleted (Dec 2026); only the faceless -v2 set ships
 const UPOSE_FB={run2:'run',fall:'jump',glide:'jump',climb:'stand',cheer:'stand'};
 function heroImg(pose){const one=n=>uimg('ib-'+n+'-v2')||(UIB_FACELESS?uimg('ib-'+n):null);return one(pose)||(UPOSE_FB[pose]?one(UPOSE_FB[pose]):null)}
 const UANIMAL=/[\u{1F400}-\u{1F43F}\u{1F54A}\u{1F980}-\u{1F9AE}\u{1FAB0}-\u{1FABF}]/u;
@@ -53,7 +53,11 @@ const UFACTS=[['An oasis is a green place in the desert where water comes up fro
  ['The Grand Bazaar in Istanbul is one of the oldest and largest covered markets in the world.','Tashkent’s Chorsu Bazaar sits under a huge blue dome.','Spices like cinnamon and saffron travelled along the Silk Road through busy bazaars.'],
  ['The Citadel of Aleppo is one of the oldest and largest castles in the world.','The Ark of Bukhara was a fortress-city with its own palaces and mosque.','Forts were often built on hills so guards could see far away.'],
  ['The Burj Khalifa in Dubai has been the world’s tallest building since 2010.','The Museum of Islamic Art in Doha was designed by I. M. Pei, inspired by old Islamic buildings.','Modern towers use special glass that reflects the hot desert sun.']];
-function levelWord(L,lang){const R=mulberry(L*131+7),wi=UW.indexOf(worldOf(L));const en=UWORDS[wi][Math.floor(R()*UWORDS[wi].length)];const v=VOCAB.find(x=>x.en===en);const w=v[lang]||v.en;
+// The word grows with the level: 3 letters in level 1, then 4, 5, 6 … up to 9 by level 99 (Arabic: 2 → 6). World-theme words are used when they fit.
+function levelWord(L,lang){const R=mulberry(L*131+7),wi=UW.indexOf(worldOf(L));
+ const okV=v=>{const w=v[lang]||v.en;return w&&!/[\s\-]/.test(w)&&(!UANIMAL.test(String(v.p))||(typeof ART!=='undefined'&&ART[String(v.p).replace(/️/g,'')]))};
+ const fit=lenGate(VOCAB.filter(okV),null,v=>v[lang]||v.en,{lang,lv:L,levels:99,hi:lang==='ar'?6:9,need:4});const th=fit.filter(v=>UWORDS[wi].includes(v.en));const P=th.length>=3?th:fit;
+ const v=P[Math.floor(R()*P.length)];const w=v[lang]||v.en;
  const t=[];if(lang==='uz'){for(let i=0;i<w.length;){const d=UZ_DIGRAPHS.find(x=>w.startsWith(x,i));if(d){t.push(d);i+=d.length}else{t.push(w[i]);i++}}}else t.push(...Array.from(w));return{v,word:w,toks:t,lang,fact:UFACTS[wi][L%3]}}
 const TS=30,ROWS=11;
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}

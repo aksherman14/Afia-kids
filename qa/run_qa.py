@@ -113,6 +113,7 @@ class App:
         self.name, self.base = name, base
         self.ctx = browser.new_context(viewport={'width': vp[0], 'height': vp[1]}, service_workers='allow' if sw else 'block')
         self.ctx.add_init_script(INIT)
+        self.ctx.add_init_script("try{localStorage.setItem('llcTestNoLearn','1')}catch(e){}")  # learn-first cards and first-play how-to are tested in qa/test_learn.py
         if test_full:
             self.ctx.add_init_script("try{localStorage.setItem('llcTestFull','1')}catch(e){}")
         self.errs = []

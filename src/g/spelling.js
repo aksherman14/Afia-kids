@@ -77,6 +77,8 @@ G('spelling',{title:'Spelling',subj:'Language',desc:'Build the word from letter 
  const chooseMissed=(lg,cands)=>{const m=miss();const ks=cands.filter(w=>m[lg+'|'+w]>0);return ks.length&&Math.random()<.3?pick(ks):null};
  const drawOne=(key,arr)=>mwDraw(p.id+':sp:'+key,arr.map(w=>({en:w})),1)[0].en;
  const drawFrom=(key,arr,f)=>{const id=drawOne(key,arr.map(f));return arr.find(x=>f(x)===id)};
+ // gradual difficulty: words get one letter longer as the level rises (3 → 4 → 5 …)
+ const gW=(arr,lg)=>lenGate(arr,ctx,x=>typeof x==='string'?x:Array.isArray(x)?x[0]:(x[lg]||x.en),{lang:lg});
  const lstFor=lg=>{const a=SP_LST[lg]||SP_LST.en;const t=age<=7?0:age<=9?1:2;return a.slice(0,t+1).flat()};
  const modeBar=()=>avail.length>1?`<div class="smodes" role="tablist">${avail.map(m=>`<button data-m="${m.id}" class="${m.id===mode?'on':''}" role="tab" aria-selected="${m.id===mode}">${esc(T(m.n))}</button>`).join('')}</div>`:'';
  const bindModes=()=>$$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;p.spMode=mode;save();sfx('tap');round()});
@@ -146,22 +148,22 @@ G('spelling',{title:'Spelling',subj:'Language',desc:'Build the word from letter 
  function round(){if(!ctx.el.isConnected)return;const st=stage();let lg=lg0;
   if(mode==='ladder')return ladder();
   if(mode==='list')return listMode();
-  if(mode==='arw'){const it=drawFrom('arw',SP_ARW,x=>x[0]);const t=toks(it[0],'en');
+  if(mode==='arw'){const it=drawFrom('arw',gW(SP_ARW,'en'),x=>x[0]);const t=toks(it[0],'en');
    return spell({word:it[0],lg:'en',submit:st>=2,speak:true,extra:extras(t,'en',2+tier(ctx,3),st>=2),model:st===0?it[0]:'',flash:st===1?it[0]:'',skill:'spelling',
     clue:`<p class="prompt">${esc(T({en:'Spell the English word',uz:'Inglizcha soʻzni yoz',ru:'Напиши английское слово',ar:'اكتب الكلمة الإنجليزية'}))}</p><div class="sclue"><span class="ar" dir="rtl" lang="ar" style="font-size:30px">${it[1]}</span> <span class="muted">(${esc(it[2])})</span></div><p class="hint" style="text-align:center">${esc(T({en:'This word came into English through Arabic.',uz:'Bu soʻz ingliz tiliga arab tili orqali kirgan.',ru:'Это слово пришло в английский через арабский.',ar:'دخلت هذه الكلمة الإنجليزية عن طريق العربية.'}))}</p>`})}
   if(mode==='tricky'){const packs=SP_TRICK[lg]||SP_TRICK.en;if(!SP_TRICK[lg])lg='en';const pk=pick(packs);const w=chooseMissed(lg,pk[1])||drawOne('tr'+lg,pk[1]);const t=toks(w,lg);
    return spell({word:w,lg,submit:true,speak:true,extra:extras(t,lg,2+tier(ctx,3),true,pk[2]),flash:st===0?w:'',skill:'spelling patterns',clue:`<p class="prompt">${esc(T(pk[0]))}</p><div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`})}
-  if(mode==='missing'){const pool=picPool(lg).filter(w=>toks(w[lg],lg).length>=3);const mw0=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw0&&pool.find(x=>x[lg]===mw0))||drawFrom('mi'+lg,pool,v=>v.en);
+  if(mode==='missing'){const pool=picPool(lg).filter(w=>toks(w[lg],lg).length>=3);const mw0=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw0&&pool.find(x=>x[lg]===mw0))||drawFrom('mi'+lg,gW(pool,lg),v=>v.en);
    const w=W[lg],t=toks(w,lg);const gaps=Math.min(t.length-1,st<=1?1:st===2?2:3);const gi=shuffle(t.map((_,i)=>i)).slice(0,gaps);const fixed=new Set(t.map((_,i)=>i).filter(i=>!gi.includes(i)));
    return spell({word:w,lg,fixed,submit:true,extra:extras(gi.map(i=>t[i]),lg,2*gaps,true),skill:'spelling',clue:`<p class="prompt">${esc(T({en:'Which letter is missing?',uz:'Qaysi harf tushib qolgan?',ru:'Какой буквы не хватает?',ar:'ما الحرف الناقص؟'}))}</p><div class="spic">${pic(W.p)}</div>`})}
-  if(mode==='listen'){let w,src=L>=1&&Math.random()<.6?lstFor(lg):null;if(src)w=chooseMissed(lg,src)||drawOne('ls'+lg,src);else{const pool=picPool(lg);const W=drawFrom('lp'+lg,pool,v=>v.en);w=W[lg]}
+  if(mode==='listen'){let w,src=L>=1&&Math.random()<.6?lstFor(lg):null;if(src)w=chooseMissed(lg,src)||drawOne('ls'+lg,gW(src,lg));else{const pool=picPool(lg);const W=drawFrom('lp'+lg,gW(pool,lg),v=>v.en);w=W[lg]}
    const t=toks(w,lg);return spell({word:w,lg,submit:true,speak:true,extra:extras(t,lg,2+tier(ctx,3),st>=1),skill:'listening and spelling',clue:`<p class="prompt">${esc(T({en:'Listen, then spell the word',uz:'Tingla, soʻng soʻzni yoz',ru:'Послушай и напиши слово',ar:'استمع ثم اكتب الكلمة'}))}</p><div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`})}
   // build (default): level ladder 1–5 copy + 1 extra · 6–10 flash 2 s · 11–20 look-alike tiles · 21–30 listen only. Grade 6+: definitions and school lists in every language.
   const defs=lg==='en'?(typeof DEFS!=='undefined'?DEFS.map(d=>[d[0],String(d[1]).replace('travellers','travelers')]):[]):(SP_DEF[lg]||[]);
-  if(L>=2&&defs.length&&Math.random()<.6){const d=((m=>m&&defs.find(x=>x[0]===m))(chooseMissed(lg,defs.map(x=>x[0])))||drawFrom('df'+lg,defs,x=>x[0]));const t=toks(d[0],lg);
+  if(L>=2&&defs.length&&Math.random()<.6){const d=((m=>m&&defs.find(x=>x[0]===m))(chooseMissed(lg,defs.map(x=>x[0])))||drawFrom('df'+lg,gW(defs,lg),x=>x[0]));const t=toks(d[0],lg);
    return spell({word:d[0],lg,def:d[1],flash:st===0?d[0]:'',extra:extras(t,lg,L===2?2+tier(ctx,2):3+tier(ctx,2),st>=2),skill:'spelling',clue:`<p class="prompt" ${lg==='ar'?'dir="rtl" lang="ar" class="ar"':''}>${esc(d[1])}</p>`})}
-  if(L>=2){const src=lstFor(lg);const w=chooseMissed(lg,src)||drawOne('bl'+lg,src);const t=toks(w,lg);return spell({word:w,lg,speak:true,submit:true,flash:st<=1?w:'',extra:extras(t,lg,3,st>=2),skill:'spelling',clue:`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`})}
-  const pool=picPool(lg);const mw=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw&&pool.find(x=>x[lg]===mw))||drawFrom('b'+lg,pool,v=>v.en);const w=W[lg],t=toks(w,lg);
+  if(L>=2){const src=lstFor(lg);const w=chooseMissed(lg,src)||drawOne('bl'+lg,gW(src,lg));const t=toks(w,lg);return spell({word:w,lg,speak:true,submit:true,flash:st<=1?w:'',extra:extras(t,lg,3,st>=2),skill:'spelling',clue:`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`})}
+  const pool=picPool(lg);const mw=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw&&pool.find(x=>x[lg]===mw))||drawFrom('b'+lg,gW(pool,lg),v=>v.en);const w=W[lg],t=toks(w,lg);
   const nx=st===0?1:st===1?(L===0?1:2):L===0?2:3;
   spell({word:w,lg,model:st===0?w:'',flash:st===1?w:'',speak:st===3,extra:extras(t,lg,nx,st>=2),skill:'spelling',
    clue:st===3?`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`:`<div class="spic">${pic(W.p)}</div>${lg!=='en'&&L>=1&&st<3?`<p class="hint" style="text-align:center">English: ${esc(W.en)}</p>`:''}`})}

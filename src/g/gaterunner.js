@@ -64,7 +64,7 @@ function gaterunner_math(L,t){const R=gaterunner_R,F=gaterunner_f;let q,ans,ex=[
  const{o,r}=gaterunner_opts(ans,ex,neg);return{q,o,r,fr,ans:gaterunner_f(ans)}}
 const GATERUNNER_UZD=['sh','ch','oʻ','gʻ','ng'];
 const gaterunner_toks=(w,l)=>{const t=[];if(l==='uz'){for(let i=0;i<w.length;){const d=GATERUNNER_UZD.find(x=>w.startsWith(x,i));if(d){t.push(d);i+=d.length}else{t.push(w[i]);i++}}}else t.push(...Array.from(w));return t};
-function gaterunner_words(t,lang,age){const pool=VOCAB.filter(v=>v.img&&v[lang]&&!/\s/.test(v[lang])&&(v.age||3)<=Math.max(5,age+1));const v=pick(pool);
+function gaterunner_words(t,lang,age,lv){const pool=VOCAB.filter(v=>v.img&&v[lang]&&!/\s/.test(v[lang])&&(v.age||3)<=Math.max(5,age+1));const v=pick(lenGate(pool,{lvl:lv},x=>x[lang],{lang,hi:lang==='ar'?6:8}));
  if(t===0){const f=gaterunner_toks(v[lang],lang)[0];const others=[...new Set(pool.map(x=>gaterunner_toks(x[lang],lang)[0]))].filter(x=>x!==f).sort(()=>Math.random()-.5).slice(0,2);const o=[f,...others].sort(()=>Math.random()-.5);return{img:v.img,kind:'first',o,r:o.indexOf(f),ans:v[lang],word:v[lang]}}
  let others=pool.filter(x=>x!==v&&x[lang]!==v[lang]);if(t>=2){const near=others.filter(x=>x.th===v.th||Math.abs(x[lang].length-v[lang].length)<=1||gaterunner_toks(x[lang],lang)[0]===gaterunner_toks(v[lang],lang)[0]);if(near.length>=2)others=near}
  others=others.sort(()=>Math.random()-.5).slice(0,2).map(x=>x[lang]);const o=[v[lang],...others].sort(()=>Math.random()-.5);return{img:v.img,kind:'which',o,r:o.indexOf(v[lang]),ans:v[lang],word:v[lang]}}
@@ -91,7 +91,7 @@ AG('gaterunner',{title:'Caravan Gate Runner',desc:'Lead the caravan along the Si
  const leg=()=>Math.min(4,Math.floor((ctx.lvl-1)/6));
  const speed=()=>{const T=tier(ctx,5);let v=[80,92,105,118,132][T]+(ctx.lvl-1)%6*2;if(st.mode==='math'&&ctx.L>=2)v*=.9;if(gentle)v*=.85;return v};
  function nextQ(now){const T=tier(ctx,3),l=curLang();let q;
-  if(st.mode==='words'){const w=gaterunner_words(T,st.wl,p.age||8);q={...w,sl:st.wl,sp:w.word,disp:L4(GATERUNNER_T[w.kind==='first'?'first':'which']),full:(w.kind==='first'?w.o[w.r]+' · ':'')+w.word}}
+  if(st.mode==='words'){const w=gaterunner_words(T,st.wl,p.age||8,ctx.lvl);q={...w,sl:st.wl,sp:w.word,disp:L4(GATERUNNER_T[w.kind==='first'?'first':'which']),full:(w.kind==='first'?w.o[w.r]+' · ':'')+w.word}}
   else{const m=gaterunner_math(Math.min(3,ctx.L||0),T);let disp=m.q;if(m.fr&&m.fr.simp)disp=L4(GATERUNNER_T.simp).replace('{f}',m.fr.simp);else if(m.fr)disp=L4(GATERUNNER_T.of).replace('{p}',m.fr.p).replace('{n}',m.fr.n)+' = ?';else if(!/=/.test(disp))disp+=' = ?';
    q={...m,disp,sl:l,sp:gaterunner_spoken(disp,l),full:disp.includes('?')?disp.replace('?',m.ans):disp+' = '+m.ans}}
   S.q=q;S.gy=now?-60:-90;S.wait=0;if(ctx.pre)autoSay(q.sp,q.sl)}

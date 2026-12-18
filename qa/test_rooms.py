@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     k7 = next(k for k in kids if k['age'] == 7); k9 = next(k for k in kids if k['age'] == 9); k12 = next(k for k in kids if k['age'] == 12)
     for k in (k7, k9, k12): q(f"byId('{k['id']}').lang='en';delete byId('{k['id']}').rooms;save()")
     def kid(k, view='play', params='{}'):
-        q(f"lockParent();SES.pid='{k['id']}';SES.parent=false;go('{view}',{params},false,true)"); pg.wait_for_timeout(500)
+        q(f"lockParent();SES.pid='{k['id']}';SES.parent=false;byId('{k['id']}').howto=Object.fromEntries(Object.keys(ACT).map(i=>[i,1]));go('{view}',{params},false,true)"); pg.wait_for_timeout(500)
     # ---------- 1. main sections: no World languages category, a Languages tile with Arabic only (default) ----------
     kid(k9)
     cats = pg.eval_on_selector_all('.catt', 'e=>e.map(x=>(x.dataset.cat||(x.dataset.rooms?"ROOMS":""))+"|"+x.querySelector("small").textContent)')
@@ -81,6 +81,11 @@ with sync_playwright() as pw:
     check('main Letters: no Arabic shown', not re.search('[؀-ۿ]', pg.inner_text('#stage')))
     # ---------- 5. Practice: first-try credit, answer shown after misses, item comes back ----------
     kid(k9, 'act', "{id:'wordhunt'}")
+    pg.wait_for_timeout(500)
+    check('Practice: teaching cards come before the first question', bool(pg.query_selector('.lrn .lcard')))
+    for _ in range(8):
+        if not pg.query_selector('.lrn #lnx'): break
+        pg.click('.lrn #lnx'); pg.wait_for_timeout(250)
     for _ in range(3):
         pg.wait_for_timeout(300)
         if pg.query_selector('#stage .qopts .opt'): break

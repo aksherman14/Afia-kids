@@ -33,6 +33,8 @@ const jobTier=p=>{const a=+(p&&p.age)||8;return a<=8?0:a<=12?1:2};
 const jobTitle=(j,l)=>j.t[(JOB_LI[l]||1)-1]||j.t[0];
 const jobLine=(j,l)=>j.y[(JOB_LI[l]||1)-1]||j.y[0];
 const jobCat=(c,l)=>{const x=JOB_CATS.find(k=>k[0]===c);return x?x[1+(JOB_LI[l]||1)]:c};
+// job pictures: art/job-<id>.webp (faceless object/workplace scenes); the emoji shows if a picture is missing
+const jobPic=(j,big)=>`<span class="jpic${big?' big':''}" aria-hidden="true"><img src="art/job-${j.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${j.e}';this.remove()"></span>`;
 const jobTool=(k,l)=>{const t=JOB_TOOLS[k];return t?[t[0],t[JOB_LI[l]||1]]:['🧰',k]};
 // interest quiz: each answer adds weight to categories
 const JOB_Q=[
@@ -63,7 +65,7 @@ const JOB_Q=[
   ['🏟️',{en:'Stadium',uz:'Stadion',ru:'Стадион',ar:'ملعب'},['sport']]]}
 ];
 G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB_T.title.ar},desc:JOB_T.desc.en,d4:{uz:JOB_T.desc.uz,ru:JOB_T.desc.ru,ar:JOB_T.desc.ar},
- subj:'Reading',kind:'game',ages:[6,99],noLevel:true,noGrade:true,
+ subj:'Reading',kind:'game',ages:[6,99],noLevel:true,noGrade:true,noHow:true,
  run(ctx){
   const p=ctx.p,el=ctx.el,l=['en','uz','ru','ar'].includes(ctx.lang)?ctx.lang:'en',T=k=>JOB_T[k][l]||JOB_T[k].en,la=l!=='en'?` lang="${l}"${l==='ar'?' dir="rtl"':''}`:'';
   const tier=jobTier(p);p.dreams=Array.isArray(p.dreams)?p.dreams:[];
@@ -71,14 +73,14 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   css('careers',`.jb-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.jb-top input{flex:1;min-width:160px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#ddd);font:inherit}
 .jb-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.jb-chips button{flex:0 0 auto;border:1px solid var(--line,#ddd);background:var(--card,#fff);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}.jb-chips button.on{background:var(--ink,#2b2b2b);color:#fff;border-color:transparent}
 .jb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.jb-card{position:relative;text-align:start;border:1px solid var(--line,#e3e0d8);background:var(--card,#fff);border-radius:16px;padding:12px;cursor:pointer;font:inherit;min-height:120px;display:flex;flex-direction:column;gap:4px}
-.jb-card .e{font-size:34px;line-height:1}.jb-card b{font-size:15px}.jb-card small{color:var(--muted,#6b6b6b);font-size:12.5px;line-height:1.3}.jb-card .h{position:absolute;top:8px;inset-inline-end:10px;font-size:18px;color:#c0392b}.jb-new{display:inline-block;font-size:11px;font-weight:700;background:#FDEBC8;color:#7a4b00;border-radius:6px;padding:1px 6px;width:max-content}
+.jb-card .e{font-size:34px;line-height:1}.jpic{display:block;font-size:40px;line-height:1}.jpic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#FBF6EC}.jpic.big{width:180px;max-width:46vw;font-size:64px}.jpic.big img{border-radius:20px}.jb-card b{font-size:15px}.jb-card small{color:var(--muted,#6b6b6b);font-size:12.5px;line-height:1.3}.jb-card .h{position:absolute;top:8px;inset-inline-end:10px;font-size:18px;color:#c0392b}.jb-new{display:inline-block;font-size:11px;font-weight:700;background:#FDEBC8;color:#7a4b00;border-radius:6px;padding:1px 6px;width:max-content}
 .jb-hero{display:flex;gap:14px;align-items:center;margin:4px 0 10px}.jb-hero .e{font-size:64px;line-height:1}.jb-hero h2{margin:0;font-size:24px}.jb-p{font-size:${tier===0?20:17}px;line-height:1.55;margin:8px 0}
 .jb-tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.jb-tools span{display:flex;align-items:center;gap:6px;background:var(--soft,#f4f1ea);border-radius:12px;padding:8px 12px;font-size:15px}.jb-tools span i{font-style:normal;font-size:22px}
 .jb-box{background:var(--soft,#f4f1ea);border-radius:14px;padding:10px 14px;margin:8px 0}.jb-box h3{margin:0 0 4px;font-size:15px}.jb-warn{border-inline-start:4px solid #e0a400}
 .jb-acts{display:flex;flex-wrap:wrap;gap:8px}.jb-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.jb-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}.jb-q button{font:inherit;font-size:16px;padding:16px 12px;border-radius:16px;border:1px solid var(--line,#ddd);background:var(--card,#fff);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}.jb-q button i{font-style:normal;font-size:34px}`);
   const isD=id=>p.dreams.includes(id);
   const toggle=id=>{if(isD(id))p.dreams=p.dreams.filter(x=>x!==id);else{p.dreams.push(id);ctx.play('careers');toast(T('wanted'),l)}save()};
-  const card=j=>`<button class="jb-card" data-j="${j.id}"><span class="e" aria-hidden="true">${j.e}</span><b${la}>${esc(jobTitle(j,l))}</b>${j.f.includes('n')?`<span class="jb-new"${la}>${esc(T('newj'))}</span>`:''}<small${la}>${esc(jobCat(j.c,l))}</small>${isD(j.id)?'<span class="h" aria-label="in my dreams">♥</span>':''}</button>`;
+  const card=j=>`<button class="jb-card" data-j="${j.id}">${jobPic(j)}<b${la}>${esc(jobTitle(j,l))}</b>${j.f.includes('n')?`<span class="jb-new"${la}>${esc(T('newj'))}</span>`:''}<small${la}>${esc(jobCat(j.c,l))}</small>${isD(j.id)?'<span class="h" aria-label="in my dreams">♥</span>':''}</button>`;
   const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u0652ʻʼ'’]/g,'');
   const list=()=>{st.v='list';
    const q=norm(st.q||'');let js=JOBS.filter(j=>(!st.c||(st.c==='dreams'?isD(j.id):j.c===st.c))&&(!q||norm(j.t.join(' ')+' '+j.y[JOB_LI[l]-1]).includes(q)));
@@ -93,7 +95,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
    const line=jobLine(j,l),long=l==='en'&&tier>=1?(tier===1?j.m:j.o):'';const speak=long||line;
    const acts=j.a.filter(a=>ACT[a]&&(p.role==='parent'||(allowed(p,a)&&fitsAge(p,ACT[a]))));
    el.innerHTML=`<div class="jb-row" style="margin-top:0"><button class="btn" id="jbback"${la}>← ${esc(T('back'))}</button></div>
-   <div class="jb-hero"><span class="e" aria-hidden="true">${j.e}</span><div><h2${la}>${esc(jobTitle(j,l))}</h2><small class="muted"${la}>${JOB_CATS.find(c=>c[0]===j.c)[1]} ${esc(jobCat(j.c,l))}</small></div></div>
+   <div class="jb-hero">${jobPic(j,true)}<div><h2${la}>${esc(jobTitle(j,l))}</h2><small class="muted"${la}>${JOB_CATS.find(c=>c[0]===j.c)[1]} ${esc(jobCat(j.c,l))}</small></div></div>
    <p class="jb-p"${la}>${esc(line)}</p>${long?`<p class="jb-p">${esc(long)}</p>`:''}
    ${p.muted?'':`<button class="say" id="jbsay">${SPK}<span class="lbl"${la}>${esc(T('listen'))}</span></button>`}
    <h3${la}>${esc(T('tools'))}</h3><div class="jb-tools">${j.tl.map(k=>{const[e,n]=jobTool(k,l);return `<span${la}><i aria-hidden="true">${e}</i>${esc(n)}</span>`}).join('')}</div>

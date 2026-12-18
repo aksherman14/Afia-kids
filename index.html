@@ -4304,6 +4304,16 @@ const L4=o=>o?(o[curLang()]||o.en||''):'';
 const langAttr=(l=curLang())=>l&&l!=='en'?` lang="${l}"${l==='ar'?' dir="rtl"':''}`:'';
 const L4h=o=>{const l=curLang(),t=o?(o[l]?l:'en'):'en';return `<span${langAttr(t)}>${esc(o?(o[t]||''):'')}</span>`};
 const tier=(ctx,n)=>{const lv=Math.max(1,Math.min(30,(ctx&&ctx.lvl)||1));return Math.max(0,Math.min(n-1,Math.floor((lv-1)*n/30)))};
+// ---------- gradual word difficulty ----------
+// wlen: letters a child has to read/spell (Uzbek digraphs count once, Arabic vowel marks and spaces/hyphens don't count)
+function wlen(w,lang){w=String(w||'').replace(/[\u064B-\u0652\u0670\s\-ʼ’']/g,'');if(lang==='uz'){let n=0;for(let i=0;i<w.length;){const d=UZ_DIGRAPHS.find(x=>w.toLowerCase().startsWith(x,i));i+=d?d.length:1;n++}return n}return Array.from(w).length}
+// lenTarget: level 1..levels walks the word length from lo up to hi, one letter at a time (3 → 4 → 5 → 6 …)
+function lenTarget(lv,lo,hi,levels=30){lv=Math.max(1,Math.min(levels,lv||1));if(hi<=lo)return lo;return lo+Math.min(hi-lo,Math.floor((lv-1)*(hi-lo+1)/levels))}
+// lenGate: keep only the words that fit this level's length. Widens to shorter words (never far longer) when too few fit.
+// o: {lang, levels (default 30), lo, hi, need (default 3), lv (default ctx.lvl)}
+function lenGate(arr,ctx,wf=x=>x,o={}){if(!Array.isArray(arr)||arr.length<2)return arr;const lang=o.lang||'en',ls=arr.map(x=>wlen(wf(x),lang)),srt=ls.slice().sort((a,b)=>a-b);
+ const lo=Math.max(o.lo||(lang==='ar'?2:3),srt[0]),hi=Math.min(o.hi||12,srt[Math.min(srt.length-1,Math.floor(srt.length*.95))]);const tgt=lenTarget(o.lv||(ctx&&ctx.lvl)||1,lo,hi,o.levels||30),need=Math.min(o.need||3,arr.length);
+ for(let d=0;d<=12;d++){const r=arr.filter((x,i)=>ls[i]<=tgt+(d>=2?1:0)&&ls[i]>=tgt-d);if(r.length>=need)return r}return arr}
 const isPreReader=p=>!!p&&p.role!=='parent'&&((p.age!=null&&p.age<=5)||(p.grade!=null&&p.grade<=0));
 const isTeen=p=>!!p&&(p.role==='parent'||(+p.age||0)>=12);// wording: "My Goals" instead of "Toy Goals"
 const isGentle=p=>!!p&&p.role!=='parent'&&(+p.age||0)<8&&p.gentle!==false;// under-8 Gentle mode (no instant fail, slower)
@@ -4774,6 +4784,10 @@ VIEWS.act=(app,{id,room})=>{
   play(skill){const r=rec(p);r.acts[id]=(r.acts[id]||0)+1;r.plays=(r.plays||0)+1;save()},
   runKey:p.id+':'+pk};
  try{a.run(ctx)}catch(err){el.innerHTML='<p class="fb bad">Something went wrong loading this activity.</p>';console.error(err)}
+ // games: show how it works the first time only (a.how if the game has one, else its description); "?" in the header reopens it
+ if(a.kind==='game'&&a.subj!=='Quran'&&!a.noHow){const how=()=>{const t=a.how?L4(typeof a.how==='string'?{en:a.how}:a.how):aD(id,a);const d=box(`<p class="wt"${langAttr()}>${esc(L4({en:'How to play',uz:'Qanday oʻynaladi',ru:'Как играть',ar:'طريقة اللعب'}))}</p><p${langAttr()} style="font-size:18px;line-height:1.5">${esc(t)}</p>${p.muted?'':sayBtn(t,curLang(),L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}<button class="btn pri" data-go style="margin-top:10px"${langAttr()}>${esc(L4({en:'Let’s play!',uz:'Oʻynaymiz!',ru:'Играем!',ar:'لنلعب!'}))}</button>`);d.classList.add('howto');setTimeout(()=>{try{dispatchEvent(new Event('llc-pause'))}catch(e){}},60);$('[data-go]',d).onclick=()=>{d.remove();p.howto=p.howto||{};p.howto[id]=1;save()};$('[data-go]',d).focus();if(isPreReader(p))autoSay(t)};
+  const hb=document.createElement('button');hb.className='starb inl';hb.id='hhow';hb.setAttribute('aria-label','How to play');hb.textContent='?';hb.style.cssText='font-weight:900;font-size:18px';const h1=$('.ahead h1',app);if(h1)h1.appendChild(hb);hb.onclick=how;
+  if(!(p.howto&&p.howto[id])&&!SES.parent&&!(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})())how()}
 };
 // ================= GAMES =================
 const G=(id,o)=>ACT[id]={kind:'game',...o};
@@ -5496,6 +5510,8 @@ G('spelling',{title:'Spelling',subj:'Language',desc:'Build the word from letter 
  const chooseMissed=(lg,cands)=>{const m=miss();const ks=cands.filter(w=>m[lg+'|'+w]>0);return ks.length&&Math.random()<.3?pick(ks):null};
  const drawOne=(key,arr)=>mwDraw(p.id+':sp:'+key,arr.map(w=>({en:w})),1)[0].en;
  const drawFrom=(key,arr,f)=>{const id=drawOne(key,arr.map(f));return arr.find(x=>f(x)===id)};
+ // gradual difficulty: words get one letter longer as the level rises (3 → 4 → 5 …)
+ const gW=(arr,lg)=>lenGate(arr,ctx,x=>typeof x==='string'?x:Array.isArray(x)?x[0]:(x[lg]||x.en),{lang:lg});
  const lstFor=lg=>{const a=SP_LST[lg]||SP_LST.en;const t=age<=7?0:age<=9?1:2;return a.slice(0,t+1).flat()};
  const modeBar=()=>avail.length>1?`<div class="smodes" role="tablist">${avail.map(m=>`<button data-m="${m.id}" class="${m.id===mode?'on':''}" role="tab" aria-selected="${m.id===mode}">${esc(T(m.n))}</button>`).join('')}</div>`:'';
  const bindModes=()=>$$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;p.spMode=mode;save();sfx('tap');round()});
@@ -5565,22 +5581,22 @@ G('spelling',{title:'Spelling',subj:'Language',desc:'Build the word from letter 
  function round(){if(!ctx.el.isConnected)return;const st=stage();let lg=lg0;
   if(mode==='ladder')return ladder();
   if(mode==='list')return listMode();
-  if(mode==='arw'){const it=drawFrom('arw',SP_ARW,x=>x[0]);const t=toks(it[0],'en');
+  if(mode==='arw'){const it=drawFrom('arw',gW(SP_ARW,'en'),x=>x[0]);const t=toks(it[0],'en');
    return spell({word:it[0],lg:'en',submit:st>=2,speak:true,extra:extras(t,'en',2+tier(ctx,3),st>=2),model:st===0?it[0]:'',flash:st===1?it[0]:'',skill:'spelling',
     clue:`<p class="prompt">${esc(T({en:'Spell the English word',uz:'Inglizcha soʻzni yoz',ru:'Напиши английское слово',ar:'اكتب الكلمة الإنجليزية'}))}</p><div class="sclue"><span class="ar" dir="rtl" lang="ar" style="font-size:30px">${it[1]}</span> <span class="muted">(${esc(it[2])})</span></div><p class="hint" style="text-align:center">${esc(T({en:'This word came into English through Arabic.',uz:'Bu soʻz ingliz tiliga arab tili orqali kirgan.',ru:'Это слово пришло в английский через арабский.',ar:'دخلت هذه الكلمة الإنجليزية عن طريق العربية.'}))}</p>`})}
   if(mode==='tricky'){const packs=SP_TRICK[lg]||SP_TRICK.en;if(!SP_TRICK[lg])lg='en';const pk=pick(packs);const w=chooseMissed(lg,pk[1])||drawOne('tr'+lg,pk[1]);const t=toks(w,lg);
    return spell({word:w,lg,submit:true,speak:true,extra:extras(t,lg,2+tier(ctx,3),true,pk[2]),flash:st===0?w:'',skill:'spelling patterns',clue:`<p class="prompt">${esc(T(pk[0]))}</p><div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`})}
-  if(mode==='missing'){const pool=picPool(lg).filter(w=>toks(w[lg],lg).length>=3);const mw0=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw0&&pool.find(x=>x[lg]===mw0))||drawFrom('mi'+lg,pool,v=>v.en);
+  if(mode==='missing'){const pool=picPool(lg).filter(w=>toks(w[lg],lg).length>=3);const mw0=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw0&&pool.find(x=>x[lg]===mw0))||drawFrom('mi'+lg,gW(pool,lg),v=>v.en);
    const w=W[lg],t=toks(w,lg);const gaps=Math.min(t.length-1,st<=1?1:st===2?2:3);const gi=shuffle(t.map((_,i)=>i)).slice(0,gaps);const fixed=new Set(t.map((_,i)=>i).filter(i=>!gi.includes(i)));
    return spell({word:w,lg,fixed,submit:true,extra:extras(gi.map(i=>t[i]),lg,2*gaps,true),skill:'spelling',clue:`<p class="prompt">${esc(T({en:'Which letter is missing?',uz:'Qaysi harf tushib qolgan?',ru:'Какой буквы не хватает?',ar:'ما الحرف الناقص؟'}))}</p><div class="spic">${pic(W.p)}</div>`})}
-  if(mode==='listen'){let w,src=L>=1&&Math.random()<.6?lstFor(lg):null;if(src)w=chooseMissed(lg,src)||drawOne('ls'+lg,src);else{const pool=picPool(lg);const W=drawFrom('lp'+lg,pool,v=>v.en);w=W[lg]}
+  if(mode==='listen'){let w,src=L>=1&&Math.random()<.6?lstFor(lg):null;if(src)w=chooseMissed(lg,src)||drawOne('ls'+lg,gW(src,lg));else{const pool=picPool(lg);const W=drawFrom('lp'+lg,gW(pool,lg),v=>v.en);w=W[lg]}
    const t=toks(w,lg);return spell({word:w,lg,submit:true,speak:true,extra:extras(t,lg,2+tier(ctx,3),st>=1),skill:'listening and spelling',clue:`<p class="prompt">${esc(T({en:'Listen, then spell the word',uz:'Tingla, soʻng soʻzni yoz',ru:'Послушай и напиши слово',ar:'استمع ثم اكتب الكلمة'}))}</p><div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`})}
   // build (default): level ladder 1–5 copy + 1 extra · 6–10 flash 2 s · 11–20 look-alike tiles · 21–30 listen only. Grade 6+: definitions and school lists in every language.
   const defs=lg==='en'?(typeof DEFS!=='undefined'?DEFS.map(d=>[d[0],String(d[1]).replace('travellers','travelers')]):[]):(SP_DEF[lg]||[]);
-  if(L>=2&&defs.length&&Math.random()<.6){const d=((m=>m&&defs.find(x=>x[0]===m))(chooseMissed(lg,defs.map(x=>x[0])))||drawFrom('df'+lg,defs,x=>x[0]));const t=toks(d[0],lg);
+  if(L>=2&&defs.length&&Math.random()<.6){const d=((m=>m&&defs.find(x=>x[0]===m))(chooseMissed(lg,defs.map(x=>x[0])))||drawFrom('df'+lg,gW(defs,lg),x=>x[0]));const t=toks(d[0],lg);
    return spell({word:d[0],lg,def:d[1],flash:st===0?d[0]:'',extra:extras(t,lg,L===2?2+tier(ctx,2):3+tier(ctx,2),st>=2),skill:'spelling',clue:`<p class="prompt" ${lg==='ar'?'dir="rtl" lang="ar" class="ar"':''}>${esc(d[1])}</p>`})}
-  if(L>=2){const src=lstFor(lg);const w=chooseMissed(lg,src)||drawOne('bl'+lg,src);const t=toks(w,lg);return spell({word:w,lg,speak:true,submit:true,flash:st<=1?w:'',extra:extras(t,lg,3,st>=2),skill:'spelling',clue:`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`})}
-  const pool=picPool(lg);const mw=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw&&pool.find(x=>x[lg]===mw))||drawFrom('b'+lg,pool,v=>v.en);const w=W[lg],t=toks(w,lg);
+  if(L>=2){const src=lstFor(lg);const w=chooseMissed(lg,src)||drawOne('bl'+lg,gW(src,lg));const t=toks(w,lg);return spell({word:w,lg,speak:true,submit:true,flash:st<=1?w:'',extra:extras(t,lg,3,st>=2),skill:'spelling',clue:`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`})}
+  const pool=picPool(lg);const mw=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw&&pool.find(x=>x[lg]===mw))||drawFrom('b'+lg,gW(pool,lg),v=>v.en);const w=W[lg],t=toks(w,lg);
   const nx=st===0?1:st===1?(L===0?1:2):L===0?2:3;
   spell({word:w,lg,model:st===0?w:'',flash:st===1?w:'',speak:st===3,extra:extras(t,lg,nx,st>=2),skill:'spelling',
    clue:st===3?`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`:`<div class="spic">${pic(W.p)}</div>${lg!=='en'&&L>=1&&st<3?`<p class="hint" style="text-align:center">English: ${esc(W.en)}</p>`:''}`})}
@@ -9267,7 +9283,7 @@ function gaterunner_math(L,t){const R=gaterunner_R,F=gaterunner_f;let q,ans,ex=[
  const{o,r}=gaterunner_opts(ans,ex,neg);return{q,o,r,fr,ans:gaterunner_f(ans)}}
 const GATERUNNER_UZD=['sh','ch','oʻ','gʻ','ng'];
 const gaterunner_toks=(w,l)=>{const t=[];if(l==='uz'){for(let i=0;i<w.length;){const d=GATERUNNER_UZD.find(x=>w.startsWith(x,i));if(d){t.push(d);i+=d.length}else{t.push(w[i]);i++}}}else t.push(...Array.from(w));return t};
-function gaterunner_words(t,lang,age){const pool=VOCAB.filter(v=>v.img&&v[lang]&&!/\s/.test(v[lang])&&(v.age||3)<=Math.max(5,age+1));const v=pick(pool);
+function gaterunner_words(t,lang,age,lv){const pool=VOCAB.filter(v=>v.img&&v[lang]&&!/\s/.test(v[lang])&&(v.age||3)<=Math.max(5,age+1));const v=pick(lenGate(pool,{lvl:lv},x=>x[lang],{lang,hi:lang==='ar'?6:8}));
  if(t===0){const f=gaterunner_toks(v[lang],lang)[0];const others=[...new Set(pool.map(x=>gaterunner_toks(x[lang],lang)[0]))].filter(x=>x!==f).sort(()=>Math.random()-.5).slice(0,2);const o=[f,...others].sort(()=>Math.random()-.5);return{img:v.img,kind:'first',o,r:o.indexOf(f),ans:v[lang],word:v[lang]}}
  let others=pool.filter(x=>x!==v&&x[lang]!==v[lang]);if(t>=2){const near=others.filter(x=>x.th===v.th||Math.abs(x[lang].length-v[lang].length)<=1||gaterunner_toks(x[lang],lang)[0]===gaterunner_toks(v[lang],lang)[0]);if(near.length>=2)others=near}
  others=others.sort(()=>Math.random()-.5).slice(0,2).map(x=>x[lang]);const o=[v[lang],...others].sort(()=>Math.random()-.5);return{img:v.img,kind:'which',o,r:o.indexOf(v[lang]),ans:v[lang],word:v[lang]}}
@@ -9294,7 +9310,7 @@ AG('gaterunner',{title:'Caravan Gate Runner',desc:'Lead the caravan along the Si
  const leg=()=>Math.min(4,Math.floor((ctx.lvl-1)/6));
  const speed=()=>{const T=tier(ctx,5);let v=[80,92,105,118,132][T]+(ctx.lvl-1)%6*2;if(st.mode==='math'&&ctx.L>=2)v*=.9;if(gentle)v*=.85;return v};
  function nextQ(now){const T=tier(ctx,3),l=curLang();let q;
-  if(st.mode==='words'){const w=gaterunner_words(T,st.wl,p.age||8);q={...w,sl:st.wl,sp:w.word,disp:L4(GATERUNNER_T[w.kind==='first'?'first':'which']),full:(w.kind==='first'?w.o[w.r]+' · ':'')+w.word}}
+  if(st.mode==='words'){const w=gaterunner_words(T,st.wl,p.age||8,ctx.lvl);q={...w,sl:st.wl,sp:w.word,disp:L4(GATERUNNER_T[w.kind==='first'?'first':'which']),full:(w.kind==='first'?w.o[w.r]+' · ':'')+w.word}}
   else{const m=gaterunner_math(Math.min(3,ctx.L||0),T);let disp=m.q;if(m.fr&&m.fr.simp)disp=L4(GATERUNNER_T.simp).replace('{f}',m.fr.simp);else if(m.fr)disp=L4(GATERUNNER_T.of).replace('{p}',m.fr.p).replace('{n}',m.fr.n)+' = ?';else if(!/=/.test(disp))disp+=' = ?';
    q={...m,disp,sl:l,sp:gaterunner_spoken(disp,l),full:disp.includes('?')?disp.replace('?',m.ans):disp+' = '+m.ans}}
   S.q=q;S.gy=now?-60:-90;S.wait=0;if(ctx.pre)autoSay(q.sp,q.sl)}
@@ -9388,7 +9404,7 @@ AG('lettercatch',{title:'Letter Catch',desc:'Drag the basket to catch falling le
  // gentle in-game ramp: a little faster after every finished word (or every 2 dates), capped at +35%
  const faster=k=>{R.boost=Math.min(1.35,R.boost+k)};
  function pickWord(){const l=st.lang,mx=[3,4,5,5,6][T()],mn=T()>=3?3:2;let pool=VOCAB.filter(v=>v.img&&v[l]&&!/[\s-]/.test(v[l])&&(v.age||3)<=Math.max(4,(p.age||5)+1));
-  const ok=pool.filter(v=>{const n=lettercatch_toks(v[l],l).length;return n>=mn&&n<=mx});if(ok.length)pool=ok;
+  const ok=pool.filter(v=>{const n=lettercatch_toks(v[l],l).length;return n>=mn&&n<=Math.max(mx,9)});if(ok.length)pool=ok;pool=lenGate(pool,ctx,v=>v[l],{lang:l,hi:l==='ar'?6:8});// one letter longer as levels rise
   const fresh=pool.filter(v=>!R.used[v[l]]);const v=pick(fresh.length?fresh:pool);R.used[v[l]]=1;
   return{v,l,w:v[l],toks:lettercatch_toks(v[l],l),img:v.img,show:l==='ar'?(v.arv||v.ar):v[l]}}
  function newWord(){R.word=pickWord();R.got=0;R.tiles=R.tiles.filter(t=>t.bounce);R.spawn=.4;if(A.running)setTimeout(()=>{if(ctx.el.isConnected&&R.word)say(R.word.w,R.word.l)},250)}
@@ -17974,7 +17990,7 @@ G('wordgarden',{title:'Word Garden',subj:'World languages',ages:[6,18],langs:'EN
   const size=[8,10,10,12][t],newMax=[3,4,5,6][t];if(doneToday>=size)return[];
   const due=Object.keys(g.c).filter(k=>byKey(k)&&g.c[k].d<=td).sort((a,b)=>g.c[a].d-g.c[b].d||g.c[a].b-g.c[b].b).slice(0,size-doneToday).map(k=>({k,isNew:false}));
   const room=Math.min(size-doneToday-due.length,newMax-nwToday);
-  const fresh=room>0?words().filter(v=>!g.c[v.en]).sort((a,b)=>a.age-b.age).slice(0,room).map(v=>({k:v.en,isNew:true})):[];
+  const fresh=room>0?words().filter(v=>!g.c[v.en]).sort((a,b)=>a.age-b.age||wlen(a[W.lang],W.lang)-wlen(b[W.lang],W.lang)).slice(0,room).map(v=>({k:v.en,isNew:true})):[];
   return [...due,...fresh]}
  let S=null;
  function start(practice){const g=G0();
@@ -19397,7 +19413,7 @@ G('signs',{title:'Sign Language',subj:'World languages',ages:[2,18],langs:'ASL',
 const UIMG={};function uimg(n){let i=UIMG[n];if(!i){i=UIMG[n]=new Image();i.src='art/'+n+'.webp'}return i.complete&&i.naturalWidth?i:null}
 // Hero sprites: faceless set only. art/ib-<pose>-v2.webp is tried first. The old ib-*.webp had faces and are retired;
 // set UIB_FACELESS=true once the faceless set has been regenerated under the old names, to load those as a second choice.
-const UIB_FACELESS=false;
+const UIB_FACELESS=false;// the old face-showing ib-*.webp files were deleted (Dec 2026); only the faceless -v2 set ships
 const UPOSE_FB={run2:'run',fall:'jump',glide:'jump',climb:'stand',cheer:'stand'};
 function heroImg(pose){const one=n=>uimg('ib-'+n+'-v2')||(UIB_FACELESS?uimg('ib-'+n):null);return one(pose)||(UPOSE_FB[pose]?one(UPOSE_FB[pose]):null)}
 const UANIMAL=/[\u{1F400}-\u{1F43F}\u{1F54A}\u{1F980}-\u{1F9AE}\u{1FAB0}-\u{1FABF}]/u;
@@ -19445,7 +19461,11 @@ const UFACTS=[['An oasis is a green place in the desert where water comes up fro
  ['The Grand Bazaar in Istanbul is one of the oldest and largest covered markets in the world.','Tashkent’s Chorsu Bazaar sits under a huge blue dome.','Spices like cinnamon and saffron travelled along the Silk Road through busy bazaars.'],
  ['The Citadel of Aleppo is one of the oldest and largest castles in the world.','The Ark of Bukhara was a fortress-city with its own palaces and mosque.','Forts were often built on hills so guards could see far away.'],
  ['The Burj Khalifa in Dubai has been the world’s tallest building since 2010.','The Museum of Islamic Art in Doha was designed by I. M. Pei, inspired by old Islamic buildings.','Modern towers use special glass that reflects the hot desert sun.']];
-function levelWord(L,lang){const R=mulberry(L*131+7),wi=UW.indexOf(worldOf(L));const en=UWORDS[wi][Math.floor(R()*UWORDS[wi].length)];const v=VOCAB.find(x=>x.en===en);const w=v[lang]||v.en;
+// The word grows with the level: 3 letters in level 1, then 4, 5, 6 … up to 9 by level 99 (Arabic: 2 → 6). World-theme words are used when they fit.
+function levelWord(L,lang){const R=mulberry(L*131+7),wi=UW.indexOf(worldOf(L));
+ const okV=v=>{const w=v[lang]||v.en;return w&&!/[\s\-]/.test(w)&&(!UANIMAL.test(String(v.p))||(typeof ART!=='undefined'&&ART[String(v.p).replace(/️/g,'')]))};
+ const fit=lenGate(VOCAB.filter(okV),null,v=>v[lang]||v.en,{lang,lv:L,levels:99,hi:lang==='ar'?6:9,need:4});const th=fit.filter(v=>UWORDS[wi].includes(v.en));const P=th.length>=3?th:fit;
+ const v=P[Math.floor(R()*P.length)];const w=v[lang]||v.en;
  const t=[];if(lang==='uz'){for(let i=0;i<w.length;){const d=UZ_DIGRAPHS.find(x=>w.startsWith(x,i));if(d){t.push(d);i+=d.length}else{t.push(w[i]);i++}}}else t.push(...Array.from(w));return{v,word:w,toks:t,lang,fact:UFACTS[wi][L%3]}}
 const TS=30,ROWS=11;
 function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -21047,6 +21067,34 @@ function modelHTML(m){if(!m)return'';const R=(n,f)=>Array.from({length:n},(_,i)=
  if(m.k==='frac2')return `<div class="mbar">${R(m.d1,i=>`<i class="${i<m.n1?'on':''}"></i>`)}</div><div class="mbar">${R(m.d2,i=>`<i class="${i<m.n2?'on':''}"></i>`)}</div>`;
  return''}
 
+// ---------- Learn first: teaching cards before any test ----------
+// learnCards(ctx,cards,onDone): one card at a time (picture/visual, text, Listen), Back/Next, then "Start".
+// card = {h: visual html, t: main text, a: answer/fact line, x: explanation, say, lang}
+const LRNT={learn:{en:'Learn first',uz:'Avval oʻrganamiz',ru:'Сначала учимся',ar:'تعلّم أولًا'},ex:{en:'Worked example',uz:'Yechilgan misol',ru:'Разобранный пример',ar:'مثال محلول'},
+ ans:{en:'Answer:',uz:'Javob:',ru:'Ответ:',ar:'الإجابة:'},next:{en:'Next',uz:'Keyingi',ru:'Далее',ar:'التالي'},back:{en:'Back',uz:'Orqaga',ru:'Назад',ar:'رجوع'},
+ go:{en:'I’m ready — start!',uz:'Tayyorman — boshlaymiz!',ru:'Я готов — начинаем!',ar:'أنا مستعد — لنبدأ!'},skip:{en:'I know these — skip',uz:'Bilaman — oʻtkazib yuborish',ru:'Я это знаю — пропустить',ar:'أعرف هذا — تخطَّ'},
+ your:{en:'Now you try!',uz:'Endi sen sinab koʻr!',ru:'Теперь попробуй сам!',ar:'الآن جرّب أنت!'},review:{en:'Review first',uz:'Avval takrorlash',ru:'Сначала повторить',ar:'راجع أولًا'}};
+const lt=k=>L4(LRNT[k]);
+function learnSeen(p){return p.learn=p.learn&&typeof p.learn==='object'?p.learn:{}}
+function itemCard(it,worked){const ans=it.o?((it.oh?txtOf(it.oh[it.r]):'')||String(it.o[it.r]).replace(/^·$/,'')):String(it.ans);const lang=it.lang||'en';
+ const vis=(it.pre||'')+(it.o&&it.oh&&it.pics?`<div class="opts qopts pics" style="pointer-events:none"><button class="opt ok" disabled>${it.oh[it.r]}</button></div>`:'')+(worked&&it.model&&typeof modelHTML==='function'?modelHTML(it.model):'');
+ return {h:vis,t:it.q,a:ans,x:it.ex||it.hint||'',say:speakable((it.say||it.q)+'. '+ans+(it.ex?'. '+it.ex:''),lang),lang,ol:it.olang||lang,worked}}
+function learnCards(ctx,cards,onDone,{skip=true}={}){const el=ctx.el,pre=isPreReader(ctx.p);let i=0;if(!cards||!cards.length){onDone();return}
+ css('learncss','.lrn{max-width:620px;margin:0 auto;text-align:center}.lrn .lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lrn .lhd b{font-size:15px;color:var(--brass,#9a7b2f);text-transform:uppercase;letter-spacing:.06em}.lrn .lcard{background:var(--card,#fff);border:2px solid var(--line,#e3e0d8);border-radius:22px;padding:18px 16px;box-shadow:0 4px 0 var(--line,#e3e0d8)}.lrn .lq{font-size:20px;font-weight:800;margin:8px 0}.lrn .la{display:inline-block;font-size:22px;font-weight:900;background:var(--okbg,#E3F1E4);border-radius:14px;padding:8px 16px;margin:6px 0}.lrn .lx{font-size:16px;line-height:1.5;margin:8px 0 0;color:var(--ink)}.lrn .ldots{display:flex;gap:6px;justify-content:center;margin:10px 0}.lrn .ldots i{width:10px;height:10px;border-radius:50%;background:var(--line,#ddd)}.lrn .ldots i.on{background:var(--brass,#c9a24a)}.lrn .lbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}');
+ function draw(){const c=cards[i],last=i===cards.length-1,LA=c.lang&&c.lang!=='en'?` lang="${c.lang}"${c.lang==='ar'?' dir="rtl"':''}`:'';const OA=c.ol&&c.ol!=='en'?` lang="${c.ol}"${c.ol==='ar'?' dir="rtl"':''}`:'';
+  el.innerHTML=`<div class="lrn"><div class="lhd"><b${langAttr()}>${esc(c.worked?lt('ex'):lt('learn'))}</b><span class="pill">${i+1} / ${cards.length}</span></div>
+  <div class="lcard">${c.h||''}${c.t?`<p class="lq ${c.lang==='ar'?'ar':''}"${LA}>${esc(c.t)}</p>`:''}${c.a?`<div><span class="la ${c.ol==='ar'?'ar':''}"${OA}>${c.worked?esc(lt('ans'))+' ':''}${esc(c.a)}</span></div>`:''}${c.x?`<p class="lx">${esc(c.x)}</p>`:''}
+  ${ctx.p.muted?'':`<div style="margin-top:8px">${sayBtn(c.say||c.t||'',c.lang||'en',L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}</div>`}</div>
+  <div class="ldots">${cards.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
+  <div class="lbtns">${i>0?`<button class="btn" id="lbk"${langAttr()}>← ${esc(lt('back'))}</button>`:''}<button class="btn pri" id="lnx"${langAttr()}>${esc(last?lt('go'):lt('next')+' →')}</button>${skip&&!last&&!c.worked?`<button class="btn" id="lsk"${langAttr()}>${esc(lt('skip'))}</button>`:''}</div>${last&&c.worked?`<p class="muted small"${langAttr()}>${esc(lt('your'))}</p>`:''}</div>`;
+  const nx=$('#lnx',el);nx.onclick=()=>{sfx('tap');if(last)onDone();else{i++;draw()}};if($('#lbk',el))$('#lbk',el).onclick=()=>{i--;draw()};if($('#lsk',el))$('#lsk',el).onclick=()=>onDone();
+  if(pre||i===0)setTimeout(()=>{if(el.isConnected&&$('#lnx',el))say(speakable(c.say||c.t||'',c.lang||'en'),c.lang||'en')},250);nx.focus()}
+ draw()}
+// which items still need teaching: new facts (bank items never seen) — generated items (math) get one worked example per level instead
+function learnPlan(ctx,items,fresh){const p=ctx.p,L=learnSeen(p);if(!items||!items.length||(typeof localStorage!=='undefined'&&(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})()))return[];
+ if(items.some(x=>x.gen||x.ans!=null&&!x.o)){const k='ex:'+ctx.id+':'+(ctx.lvl||1);if(L[k])return[];const ex=(fresh&&fresh[0])||items[0];L[k]=1;save();return [itemCard(ex,true)]}
+ const nw=items.filter(it=>!L[qKey(it)]).slice(0,6);nw.forEach(it=>L[qKey(it)]=1);if(nw.length)save();return nw.map(it=>itemCard(it,false))}
+
 // ---------- quizRun: the standard test ----------
 // opts: {items, title, skill, onDone(res), again()->items, key (resume), mode:'quiz'|'practice'|'review', stars:true,
 //        single:true → one question: Submit → feedback → Continue calls onDone({ok,star,pick}); no results screen (Ibrahim's wisdom lamp)}
@@ -21055,6 +21103,7 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
  const p=ctx.p,el=ctx.el,pre=isPreReader(p);
  let st=key&&RUNS[key];if(!st||!st.items||st.fin){st={items:items||[],i:0,ans:[],mode,practice:null,stars:0};if(key)RUNS[key]=st}
  const N=()=>st.items.length;
+ if(!single&&mode==='quiz'&&!st.lrn&&st.i===0&&!st.ans.length){st.lrn=true;const extra=again&&st.items.some(x=>x.gen||x.ans!=null&&!x.o)?(()=>{try{return again()}catch(e){return null}})():null;const cards=learnPlan(ctx,st.items,extra);if(cards.length){learnCards(ctx,cards,()=>draw());return}}
  function head(){if(single)return title?`<b>${esc(title)}</b>`:'';return `<div class="row" style="justify-content:space-between;align-items:center">${title?`<b>${esc(title)}</b>`:''}<span class="pill">${qt('qof',{i:st.i+1,n:N()})}</span><span class="qdots" aria-hidden="true">${st.items.map((_,i)=>`<i class="${i<st.i||(i===st.i&&st.ans[i])?'f':''}"></i>`).join('')}</span></div>`}
  function draw(){if(st.practice)return drawPractice();if(st.i>=N())return results();
   const it=st.items[st.i],a=st.ans[st.i];
@@ -21257,6 +21306,11 @@ function practice(ctx,make,{inputType='num'}={}){
    const fb=$('#fb',ctx.el);fb.className='fb bad';fb.textContent=qt('again')+(it.hint?' '+qt('hint')+' '+it.hint:'');if(pre)say(qt('again'),curLang());
    const sh=$('#shw',ctx.el);if(sh){sh.hidden=false;sh.onclick=()=>{$('#mdl',ctx.el).innerHTML=modelHTML(it.model);sh.hidden=true}}}});
   if(pre&&!re)setTimeout(()=>say(speakable(it.say||it.q,it.lang||'en'),it.lang||'en'),250)}
+ // learn first: a worked example (generated items) or the first new items as teaching cards, which are then asked first
+ {let first=[];try{for(let k=0;k<3;k++)first.push(norm(make()))}catch(e){}const gen=first.some(x=>x.gen||x.ans!=null&&!x.o);
+  const cards=gen?learnPlan(ctx,first.slice(0,1).map(x=>({...x,gen:true}))):learnPlan(ctx,first);
+  if(!gen)first.forEach((x,k)=>again.push({it:x,at:k+1}));
+  if(cards.length){learnCards(ctx,cards,()=>next());return}}
  next();
 }
 
@@ -21295,7 +21349,7 @@ ACT.wordhunt={kind:'lesson',title:'Word Hunt',subj:'Language',langs:'EN · UZ ·
  $$('[data-th]',host).forEach(b=>b.onclick=()=>{ui.th=b.dataset.th;ACT.wordhunt.run(ctx)});$$('#whm button',host).forEach(b=>b.onclick=()=>{ui.m=b.dataset.m;ACT.wordhunt.run(ctx)});$$('#whl button',host).forEach(b=>b.onclick=()=>{ui.tl=b.dataset.l;ACT.wordhunt.run(ctx)});
  if(ui.th!=='all'&&!themes.includes(ui.th))ui.th='all';const all=VPICK({th:ui.th==='all'?null:ui.th,age:ageMax}).filter(v=>v[lg]);const last=[];
  const nOpt=()=>ctx.lvl<=5?3:ctx.lvl<=10?4:6;
- const choose=(pool,n)=>{let cand=pool.filter(v=>!last.includes(v));if(!cand.length)cand=pool;const t=pick(cand);last.push(t);if(last.length>5)last.shift();
+ const choose=(pool,n)=>{let cand=pool.filter(v=>!last.includes(v));if(!cand.length)cand=pool;const t=pick(lenGate(cand,ctx,v=>v[lg]||v.en,{lang:lg}));last.push(t);if(last.length>5)last.shift();
   let pp=pool.filter(v=>v!==t);if(ctx.lvl>=8&&ui.th==='all'){const same=pp.filter(v=>vTheme(v)===vTheme(t));if(same.length>=n-1)pp=same}return{t,opts:shuffle([t,...shuffle(pp).slice(0,n-1)])}};
  const sub={...ctx,el:$('#whb',host)};sub.win=(m,f,n,s)=>ctx.win(m,f,n,s);
  practice(sub,()=>{const L=ctx.L,pre=isPreReader(ctx.p);
@@ -22916,6 +22970,8 @@ const jobTier=p=>{const a=+(p&&p.age)||8;return a<=8?0:a<=12?1:2};
 const jobTitle=(j,l)=>j.t[(JOB_LI[l]||1)-1]||j.t[0];
 const jobLine=(j,l)=>j.y[(JOB_LI[l]||1)-1]||j.y[0];
 const jobCat=(c,l)=>{const x=JOB_CATS.find(k=>k[0]===c);return x?x[1+(JOB_LI[l]||1)]:c};
+// job pictures: art/job-<id>.webp (faceless object/workplace scenes); the emoji shows if a picture is missing
+const jobPic=(j,big)=>`<span class="jpic${big?' big':''}" aria-hidden="true"><img src="art/job-${j.id}.webp" alt="" loading="lazy" decoding="async" onerror="this.parentNode.textContent='${j.e}';this.remove()"></span>`;
 const jobTool=(k,l)=>{const t=JOB_TOOLS[k];return t?[t[0],t[JOB_LI[l]||1]]:['🧰',k]};
 // interest quiz: each answer adds weight to categories
 const JOB_Q=[
@@ -22946,7 +23002,7 @@ const JOB_Q=[
   ['🏟️',{en:'Stadium',uz:'Stadion',ru:'Стадион',ar:'ملعب'},['sport']]]}
 ];
 G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB_T.title.ar},desc:JOB_T.desc.en,d4:{uz:JOB_T.desc.uz,ru:JOB_T.desc.ru,ar:JOB_T.desc.ar},
- subj:'Reading',kind:'game',ages:[6,99],noLevel:true,noGrade:true,
+ subj:'Reading',kind:'game',ages:[6,99],noLevel:true,noGrade:true,noHow:true,
  run(ctx){
   const p=ctx.p,el=ctx.el,l=['en','uz','ru','ar'].includes(ctx.lang)?ctx.lang:'en',T=k=>JOB_T[k][l]||JOB_T[k].en,la=l!=='en'?` lang="${l}"${l==='ar'?' dir="rtl"':''}`:'';
   const tier=jobTier(p);p.dreams=Array.isArray(p.dreams)?p.dreams:[];
@@ -22954,14 +23010,14 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   css('careers',`.jb-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.jb-top input{flex:1;min-width:160px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#ddd);font:inherit}
 .jb-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.jb-chips button{flex:0 0 auto;border:1px solid var(--line,#ddd);background:var(--card,#fff);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}.jb-chips button.on{background:var(--ink,#2b2b2b);color:#fff;border-color:transparent}
 .jb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.jb-card{position:relative;text-align:start;border:1px solid var(--line,#e3e0d8);background:var(--card,#fff);border-radius:16px;padding:12px;cursor:pointer;font:inherit;min-height:120px;display:flex;flex-direction:column;gap:4px}
-.jb-card .e{font-size:34px;line-height:1}.jb-card b{font-size:15px}.jb-card small{color:var(--muted,#6b6b6b);font-size:12.5px;line-height:1.3}.jb-card .h{position:absolute;top:8px;inset-inline-end:10px;font-size:18px;color:#c0392b}.jb-new{display:inline-block;font-size:11px;font-weight:700;background:#FDEBC8;color:#7a4b00;border-radius:6px;padding:1px 6px;width:max-content}
+.jb-card .e{font-size:34px;line-height:1}.jpic{display:block;font-size:40px;line-height:1}.jpic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#FBF6EC}.jpic.big{width:180px;max-width:46vw;font-size:64px}.jpic.big img{border-radius:20px}.jb-card b{font-size:15px}.jb-card small{color:var(--muted,#6b6b6b);font-size:12.5px;line-height:1.3}.jb-card .h{position:absolute;top:8px;inset-inline-end:10px;font-size:18px;color:#c0392b}.jb-new{display:inline-block;font-size:11px;font-weight:700;background:#FDEBC8;color:#7a4b00;border-radius:6px;padding:1px 6px;width:max-content}
 .jb-hero{display:flex;gap:14px;align-items:center;margin:4px 0 10px}.jb-hero .e{font-size:64px;line-height:1}.jb-hero h2{margin:0;font-size:24px}.jb-p{font-size:${tier===0?20:17}px;line-height:1.55;margin:8px 0}
 .jb-tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.jb-tools span{display:flex;align-items:center;gap:6px;background:var(--soft,#f4f1ea);border-radius:12px;padding:8px 12px;font-size:15px}.jb-tools span i{font-style:normal;font-size:22px}
 .jb-box{background:var(--soft,#f4f1ea);border-radius:14px;padding:10px 14px;margin:8px 0}.jb-box h3{margin:0 0 4px;font-size:15px}.jb-warn{border-inline-start:4px solid #e0a400}
 .jb-acts{display:flex;flex-wrap:wrap;gap:8px}.jb-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.jb-q{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}.jb-q button{font:inherit;font-size:16px;padding:16px 12px;border-radius:16px;border:1px solid var(--line,#ddd);background:var(--card,#fff);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}.jb-q button i{font-style:normal;font-size:34px}`);
   const isD=id=>p.dreams.includes(id);
   const toggle=id=>{if(isD(id))p.dreams=p.dreams.filter(x=>x!==id);else{p.dreams.push(id);ctx.play('careers');toast(T('wanted'),l)}save()};
-  const card=j=>`<button class="jb-card" data-j="${j.id}"><span class="e" aria-hidden="true">${j.e}</span><b${la}>${esc(jobTitle(j,l))}</b>${j.f.includes('n')?`<span class="jb-new"${la}>${esc(T('newj'))}</span>`:''}<small${la}>${esc(jobCat(j.c,l))}</small>${isD(j.id)?'<span class="h" aria-label="in my dreams">♥</span>':''}</button>`;
+  const card=j=>`<button class="jb-card" data-j="${j.id}">${jobPic(j)}<b${la}>${esc(jobTitle(j,l))}</b>${j.f.includes('n')?`<span class="jb-new"${la}>${esc(T('newj'))}</span>`:''}<small${la}>${esc(jobCat(j.c,l))}</small>${isD(j.id)?'<span class="h" aria-label="in my dreams">♥</span>':''}</button>`;
   const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u0652ʻʼ'’]/g,'');
   const list=()=>{st.v='list';
    const q=norm(st.q||'');let js=JOBS.filter(j=>(!st.c||(st.c==='dreams'?isD(j.id):j.c===st.c))&&(!q||norm(j.t.join(' ')+' '+j.y[JOB_LI[l]-1]).includes(q)));
@@ -22976,7 +23032,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
    const line=jobLine(j,l),long=l==='en'&&tier>=1?(tier===1?j.m:j.o):'';const speak=long||line;
    const acts=j.a.filter(a=>ACT[a]&&(p.role==='parent'||(allowed(p,a)&&fitsAge(p,ACT[a]))));
    el.innerHTML=`<div class="jb-row" style="margin-top:0"><button class="btn" id="jbback"${la}>← ${esc(T('back'))}</button></div>
-   <div class="jb-hero"><span class="e" aria-hidden="true">${j.e}</span><div><h2${la}>${esc(jobTitle(j,l))}</h2><small class="muted"${la}>${JOB_CATS.find(c=>c[0]===j.c)[1]} ${esc(jobCat(j.c,l))}</small></div></div>
+   <div class="jb-hero">${jobPic(j,true)}<div><h2${la}>${esc(jobTitle(j,l))}</h2><small class="muted"${la}>${JOB_CATS.find(c=>c[0]===j.c)[1]} ${esc(jobCat(j.c,l))}</small></div></div>
    <p class="jb-p"${la}>${esc(line)}</p>${long?`<p class="jb-p">${esc(long)}</p>`:''}
    ${p.muted?'':`<button class="say" id="jbsay">${SPK}<span class="lbl"${la}>${esc(T('listen'))}</span></button>`}
    <h3${la}>${esc(T('tools'))}</h3><div class="jb-tools">${j.tl.map(k=>{const[e,n]=jobTool(k,l);return `<span${la}><i aria-hidden="true">${e}</i>${esc(n)}</span>`}).join('')}</div>
@@ -23006,7 +23062,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   if(st.v&&st.v!=='list'&&st.v!=='quiz')show(st.v);else list();
  }});
 ICO.careers='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg>';
-}</script><script>window.APPV="20261218-091500";
+}</script><script>window.APPV="20261218-150000";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

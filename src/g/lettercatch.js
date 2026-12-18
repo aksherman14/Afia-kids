@@ -44,7 +44,7 @@ AG('lettercatch',{title:'Letter Catch',desc:'Drag the basket to catch falling le
  // gentle in-game ramp: a little faster after every finished word (or every 2 dates), capped at +35%
  const faster=k=>{R.boost=Math.min(1.35,R.boost+k)};
  function pickWord(){const l=st.lang,mx=[3,4,5,5,6][T()],mn=T()>=3?3:2;let pool=VOCAB.filter(v=>v.img&&v[l]&&!/[\s-]/.test(v[l])&&(v.age||3)<=Math.max(4,(p.age||5)+1));
-  const ok=pool.filter(v=>{const n=lettercatch_toks(v[l],l).length;return n>=mn&&n<=mx});if(ok.length)pool=ok;
+  const ok=pool.filter(v=>{const n=lettercatch_toks(v[l],l).length;return n>=mn&&n<=Math.max(mx,9)});if(ok.length)pool=ok;pool=lenGate(pool,ctx,v=>v[l],{lang:l,hi:l==='ar'?6:8});// one letter longer as levels rise
   const fresh=pool.filter(v=>!R.used[v[l]]);const v=pick(fresh.length?fresh:pool);R.used[v[l]]=1;
   return{v,l,w:v[l],toks:lettercatch_toks(v[l],l),img:v.img,show:l==='ar'?(v.arv||v.ar):v[l]}}
  function newWord(){R.word=pickWord();R.got=0;R.tiles=R.tiles.filter(t=>t.bounce);R.spawn=.4;if(A.running)setTimeout(()=>{if(ctx.el.isConnected&&R.word)say(R.word.w,R.word.l)},250)}
