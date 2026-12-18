@@ -185,8 +185,11 @@ G('sentencebuilder',{title:'Sentence Builder',subj:'Language',ages:[6,14],langs:
   const t=tiles.find(x=>!x.used&&x.w===R.words[pos]);if(t){t.used=true;line.push(t.i)}sfx('tap');msg='';render()}
  function check(){if(done||!line.length)return;const got=line.map(ti=>tiles[ti].w);
   // Russian word order is free: with the subject first, any order of the other words is a correct sentence (short sentences only)
+  // a preposition must stay right before its own word: «на кровати», never «на спит»
+  const RUP=new Set(['в','во','на','с','со','к','ко','у','о','об','от','до','из','за','по','под','над','для','без','про','при','через']);
+  const prepOk=(g,w)=>w.every((x,i)=>!RUP.has(bare(x).toLowerCase())||g.some((y,j)=>bare(y)===bare(x)&&g[j+1]!=null&&bare(g[j+1])===bare(w[i+1]||'')));
   const same=(a,b)=>{const x=a.map(bare).sort().join('|'),y=b.map(bare).sort().join('|');return x===y};
-  const ok=got.length===R.words.length&&(got.every((w,i)=>w===R.words[i])||(lg==='ru'&&R.words.length<=5&&same(got,R.words)&&bare(got[0])===bare(R.words[0])));
+  const ok=got.length===R.words.length&&(got.every((w,i)=>w===R.words[i])||(lg==='ru'&&R.words.length<=5&&same(got,R.words)&&bare(got[0])===bare(R.words[0])&&prepOk(got,R.words)));
   if(ok){done=true;marks=got.map(()=>true);render();sfx('good');try{logQ(p,{act:ctx.id,q:R.text,given:got.join(' '),correct:R.text,ok:true,first:tries===0&&!hinted,tries})}catch(e){}
    try{say(R.text,lg)}catch(e){}setTimeout(()=>ctx.win(T(TX.win),tries===0&&!hinted,round,'sentences'),900);return}
   tries++;sfx('bad');marks=got.map((w,i)=>w===R.words[i]);

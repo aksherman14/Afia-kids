@@ -112,15 +112,20 @@ const LRNT={learn:{en:'Learn first',uz:'Avval oʻrganamiz',ru:'Сначала у
  go:{en:'I’m ready — start!',uz:'Tayyorman — boshlaymiz!',ru:'Я готов — начинаем!',ar:'أنا مستعد — لنبدأ!'},skip:{en:'I know these — skip',uz:'Bilaman — oʻtkazib yuborish',ru:'Я это знаю — пропустить',ar:'أعرف هذا — تخطَّ'},
  your:{en:'Now you try!',uz:'Endi sen sinab koʻr!',ru:'Теперь попробуй сам!',ar:'الآن جرّب أنت!'},review:{en:'Review first',uz:'Avval takrorlash',ru:'Сначала повторить',ar:'راجع أولًا'}};
 const lt=k=>L4(LRNT[k]);
+// items shown on a learn card this session: answering them right away earns no star / first-try / level step, and they go to Daily Review for real spaced recall
+const PREVIEWED=new Set();const wasPreviewed=it=>PREVIEWED.has(qKey(it));
 function learnSeen(p){return p.learn=p.learn&&typeof p.learn==='object'?p.learn:{}}
 // Reading-comprehension, detective and case activities must NOT preview their answers: they teach a strategy in their own flow instead.
 const LEARN_NO=new Set(['quizreading','readpractice','storycheck','speedladder','historydetective','loanword','surahdetective','whoami','conversationcorner','datadetective','quranicwords','thennow','wordroots','evidencehunter','cluedetective','gapreader']);
+// Guess first (pretesting): for meaningful science facts, children 7+ answer first and then see the answer and why; misses go to Daily Review.
+// Little ones, letters, language word pairs and Islamic content keep learn-first.
+const GUESS_FIRST=new Set(['quizscience','plantlab','bodybuilder','foodchain','watercycle','sinkfloat']);
 function itemCard(it,worked){const ans=it.o?((it.oh?txtOf(it.oh[it.r]):'')||String(it.o[it.r]).replace(/^·$/,'')):String(it.ans);const lang=it.lang||'en';
  const vis=(it.pre||'')+(it.o&&it.oh&&it.pics?`<div class="opts qopts pics" style="pointer-events:none"><button class="opt ok" disabled>${it.oh[it.r]}</button></div>`:'')+(worked&&it.model&&typeof modelHTML==='function'?modelHTML(it.model):'');
  return {k:worked?null:qKey(it),h:vis,t:it.q,a:ans,x:it.ex||it.hint||'',say:speakable((it.say||it.q)+'. '+ans+(it.ex?'. '+it.ex:''),lang),lang,ol:it.olang||lang,worked}}
 function learnCards(ctx,cards,onDone,{skip=true}={}){const el=ctx.el,pre=isPreReader(ctx.p);let i=0;if(!cards||!cards.length){onDone();return}
  css('learncss','.lrn{max-width:620px;margin:0 auto;text-align:center}.lrn .lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lrn .lhd b{font-size:15px;color:#6f5617;text-transform:uppercase;letter-spacing:.06em}.lrn .lcard{background:var(--card,#fff);border:2px solid var(--line,#e3e0d8);border-radius:22px;padding:18px 16px;box-shadow:0 4px 0 var(--line,#e3e0d8)}.lrn .lq{font-size:20px;font-weight:800;margin:8px 0}.lrn .la{display:inline-block;font-size:22px;font-weight:900;background:var(--okbg,#E3F1E4);border-radius:14px;padding:8px 16px;margin:6px 0}.lrn .lx{font-size:16px;line-height:1.5;margin:8px 0 0;color:var(--ink)}.lrn .ldots{display:flex;gap:6px;justify-content:center;margin:10px 0}.lrn .ldots i{width:10px;height:10px;border-radius:50%;background:var(--line,#ddd)}.lrn .ldots i.on{background:var(--brass,#c9a24a)}.lrn .lbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}');
- function draw(){const c=cards[i],last=i===cards.length-1;if(c.k){learnSeen(ctx.p)[c.k]=1;save()}const _u=0,LA=c.lang&&c.lang!=='en'?` lang="${c.lang}"${c.lang==='ar'?' dir="rtl"':''}`:'';const OA=c.ol&&c.ol!=='en'?` lang="${c.ol}"${c.ol==='ar'?' dir="rtl"':''}`:'';
+ function draw(){const c=cards[i],last=i===cards.length-1;if(c.k){learnSeen(ctx.p)[c.k]=1;PREVIEWED.add(c.k);save()}const _u=0,LA=c.lang&&c.lang!=='en'?` lang="${c.lang}"${c.lang==='ar'?' dir="rtl"':''}`:(curLang()!=='en'?' lang="en" dir="ltr"':'');const OA=c.ol&&c.ol!=='en'?` lang="${c.ol}"${c.ol==='ar'?' dir="rtl"':''}`:'';
   const rt=curLang()==='ar',na=rt?'←':'→',ba=rt?'→':'←';
   el.innerHTML=`<div class="lrn" dir="${rt?'rtl':'ltr'}"><div class="lhd"><b${langAttr()}>${esc(c.worked?lt('ex'):lt('learn'))}</b><span class="pill">${i+1} / ${cards.length}</span></div>
   <div class="lcard">${c.h||''}${c.t?`<p class="lq ${c.lang==='ar'?'ar':''}"${LA}>${esc(c.t)}</p>`:''}${c.a?`<div><span class="la ${c.ol==='ar'?'ar':''}"${OA}>${c.worked?esc(lt('ans'))+' ':''}${esc(c.a)}</span></div>`:''}${c.x?`<p class="lx">${esc(c.x)}</p>`:''}
@@ -131,7 +136,7 @@ function learnCards(ctx,cards,onDone,{skip=true}={}){const el=ctx.el,pre=isPreRe
   if(pre||i===0)setTimeout(()=>{if(el.isConnected&&$('#lrnx',el))say(speakable(c.say||c.t||'',c.lang||'en'),c.lang||'en')},250);nx.focus()}
  draw()}
 // which items still need teaching: new facts (bank items never seen) — generated items (math) get one worked example per level instead
-function learnPlan(ctx,items,fresh){const p=ctx.p,L=learnSeen(p);if(!items||!items.length||LEARN_NO.has(ctx.id)||(typeof localStorage!=='undefined'&&(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})()))return[];
+function learnPlan(ctx,items,fresh){const p=ctx.p,L=learnSeen(p);if(!items||!items.length||LEARN_NO.has(ctx.id)||(GUESS_FIRST.has(ctx.id)&&(+p.age||0)>=7&&!isPreReader(p)&&!(items||[]).some(x=>x.gen||x.ans!=null&&!x.o))||(typeof localStorage!=='undefined'&&(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})()))return[];
  if(items.some(x=>x.gen||x.ans!=null&&!x.o)){const k='ex:'+ctx.id+':'+(ctx.lvl||1);if(L[k])return[];const ex=(fresh&&fresh[0])||items[0];L[k]=1;save();return [itemCard(ex,true)]}
  const nw=items.filter(it=>!L[qKey(it)]).slice(0,6);return nw.map(it=>itemCard(it,false))}
 
@@ -143,17 +148,17 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
  const p=ctx.p,el=ctx.el,pre=isPreReader(p);
  let st=key&&RUNS[key];if(!st||!st.items||st.fin){st={items:items||[],i:0,ans:[],mode,practice:null,stars:0};if(key)RUNS[key]=st}
  const N=()=>st.items.length;
- if(!single&&mode==='quiz'&&!st.lrn&&st.i===0&&!st.ans.length){st.lrn=true;const extra=again&&st.items.some(x=>x.gen||x.ans!=null&&!x.o)?(()=>{try{return again()}catch(e){return null}})():null;const cards=learnPlan(ctx,st.items,extra);if(cards.length){if(!cards[0].worked)st.items=shuffle(st.items.slice());learnCards(ctx,cards,()=>draw());return}}
+ if(!single&&mode==='quiz'&&!st.lrn&&st.i===0&&!st.ans.length){st.lrn=true;const extra=again&&st.items.some(x=>x.gen||x.ans!=null&&!x.o)?(()=>{try{return again()}catch(e){return null}})():null;const cards=learnPlan(ctx,st.items,extra);if(cards.length){if(!cards[0].worked){const ks=new Set(cards.map(c=>c.k));const a=shuffle(st.items.filter(x=>!ks.has(qKey(x)))),b=shuffle(st.items.filter(x=>ks.has(qKey(x))));st.items=[...a,...b]}learnCards(ctx,cards,()=>draw());return}}
  function head(){if(single)return title?`<b>${esc(title)}</b>`:'';return `<div class="row" style="justify-content:space-between;align-items:center">${title?`<b>${esc(title)}</b>`:''}<span class="pill">${qt('qof',{i:st.i+1,n:N()})}</span><span class="qdots" aria-hidden="true">${st.items.map((_,i)=>`<i class="${i<st.i||(i===st.i&&st.ans[i])?'f':''}"></i>`).join('')}</span></div>`}
  function draw(){if(st.practice)return drawPractice();if(st.i>=N())return results();
   const it=st.items[st.i],a=st.ans[st.i];
   el.innerHTML=`${head()}${qHTML(it,{graded:a,big:pre||it.big})}
   ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?qt('ok')+(a.star?' '+qt('star'):(st.mode==='quiz'&&!it.gen&&stars?' '+qt('seen'):'')):qt('ans')+' '+esc(txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r])}</div>${it.ex?`<p class="hint">${esc(it.ex)}</p>${qSay(it.ex,it.lang||'en')}`:''}<div class="qsub"><button class="btn pri" id="nx">${single?qt('done'):st.i+1<N()?qt('next'):qt('res')}</button></div>`
    :`<div class="qsub"><button class="btn pri" id="qsub" disabled>${qt('submit')}</button></div>`}`;
-  if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const fresh=ok&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh};if(fresh)st.stars++;
+  if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const pv=st.mode!=='review'&&wasPreviewed(it);const fresh=ok&&!pv&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh};if(fresh)st.stars++;
     sfx(ok?'good':'bad');logQ(p,{act:ctx.id,q:txtOf(it.q)||it.q,given:it.o[pk],correct:it.o[it.r],ok,first:true,quiz:true});
-    logTask(p,ctx.id,{first:ok,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});
-    if(st.mode==='review')reviewMark(p,it.rk||qKey(it),ok);else if(!ok)reviewAdd(p,it,ctx.id);save();draw();
+    logTask(p,ctx.id,{first:ok&&!pv,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});
+    if(st.mode==='review')reviewMark(p,it.rk||qKey(it),ok);else if(!ok||pv)reviewAdd(p,it,ctx.id);save();draw();
     if(!ok&&pre)say(speakable(qt('ans')+' '+optSpoken(it,it.r),curLang()),curLang())}});
    if(pre)setTimeout(()=>say(speakable(it.say||it.q,it.lang||'en'),it.lang||'en'),250)}
   else $('#nx').onclick=()=>{if(single){onDone&&onDone({...a});return}st.i++;draw()}}
@@ -339,7 +344,7 @@ function practice(ctx,make,{inputType='num'}={}){
   const sub=$('#qsub',ctx.el);if(sub){sub.disabled=false;sub.textContent=qt('next');sub.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();next()}}const sh=$('#shw',ctx.el);if(sh)sh.hidden=true}
  function draw(re){ctx.el.innerHTML=`${qHTML(it,{big:pre||it.big,locked:bad})}<div class="fb" id="fb"></div><div id="mdl"></div><div class="qsub"><button class="btn pri" id="qsub" ${it.o?'disabled':''}>${it.o?qt('submit'):qt('check')}</button>${it.model&&modelHTML(it.model)?`<button class="btn" id="shw" hidden>${qt('show')}</button>`:''}</div>`;
   bindQ(ctx.el,it,{onSubmit:(pk,ok)=>{if(shown)return;if(ok){sfx('good');if(it.o){const b=$(`.qopts .opt[data-i="${pk}"]`,ctx.el);b&&b.classList.add('ok')}done(true);
-     if(tries===0)ctx.win(qt('first1'),true,next,it.skill);else{comeBack();ctx.win(qt('fixed'),false,next,it.skill,{star:false,level:false})}return}
+     if(tries===0&&wasPreviewed(it)){if(it.o)reviewAdd(ctx.p,it,ctx.id);ctx.win(qt('ok'),false,next,it.skill,{star:false,level:false})}else if(tries===0)ctx.win(qt('first1'),true,next,it.skill);else{comeBack();ctx.win(qt('fixed'),false,next,it.skill,{star:false,level:false})}return}
    tries++;sfx('bad');wrong.push(it.o?txtOf(it.oh?it.oh[pk]:it.o[pk])||it.o[pk]:String(pk).trim());
    if(tries>=lim()){if(it.o){bad.push(pk);const keep=$('#mdl',ctx.el).innerHTML;draw(1);$('#mdl',ctx.el).innerHTML=keep}reveal();return}
    if(it.o){bad.push(pk);const keep=$('#mdl',ctx.el).innerHTML;draw(1);$('#mdl',ctx.el).innerHTML=keep}else{$('#kin',ctx.el).select()}
@@ -349,7 +354,7 @@ function practice(ctx,make,{inputType='num'}={}){
  // learn first: a worked example (generated items) or the first new items as teaching cards, which are then asked first
  {let first=[];try{for(let k=0;k<3;k++)first.push(norm(make()))}catch(e){}const gen=first.some(x=>x.gen||x.ans!=null&&!x.o);
   const cards=gen?learnPlan(ctx,first.slice(0,1).map(x=>({...x,gen:true}))):learnPlan(ctx,first);
-  if(!gen&&cards.length)shuffle(first.slice()).forEach((x,k)=>again.push({it:x,at:k+1}));else if(!gen)first.forEach((x,k)=>again.push({it:x,at:k+1}));
+  if(!gen&&cards.length)shuffle(first.slice()).forEach((x,k)=>again.push({it:x,at:k+4+Math.min(2,k)}));// taught items come back a few questions later, not straight awayelse if(!gen)first.forEach((x,k)=>again.push({it:x,at:k+1}));
   if(cards.length){learnCards(ctx,cards,()=>next());return}}
  next();
 }
@@ -365,7 +370,7 @@ ACT.mathpractice={kind:'lesson',title:'Math Practice',subj:'Math',langs:'EN',des
  $$('#mseg button',host).forEach(b=>b.onclick=()=>{ui.m=b.dataset.m;ACT.mathpractice.run(ctx)});
  const body=$('#mbody',host);
  if(ui.m==='q'){const sub={...ctx,el:body,id:'quizmath',runKey:ctx.p.id+':quizmath',lvl:mathLvl(ctx)};quizRun(sub,{items:mathQuizItems(sub),again:()=>mathQuizItems(sub),key:sub.runKey,skill:'math'});return}
- const sub={...ctx,el:body};sub.win=(m,f,n,s)=>ctx.win(m,f,n,s);let i=0;practice(sub,()=>mathItem(ctx,i++,ui.m==='x'))}};
+ const sub={...ctx,el:body};sub.win=(m,f,n,s,o)=>ctx.win(m,f,n,s,o);let i=0;practice(sub,()=>mathItem(ctx,i++,ui.m==='x'))}};
 // kept so saved progress, missions and approvals that use 'quizmath' keep working; hidden from listings (views owner)
 ACT.quizmath={kind:'quiz',hidden:true,title:'Math Quiz',subj:'Math',desc:'Eight questions from your grade. First answers count.',run(ctx){quizRun(ctx,{items:mathQuizItems(ctx),again:()=>mathQuizItems(ctx),key:ctx.runKey,skill:'math'})}};
 
@@ -391,7 +396,7 @@ ACT.wordhunt={kind:'lesson',title:'Word Hunt',subj:'Language',langs:'EN · UZ ·
  const nOpt=()=>ctx.lvl<=5?3:ctx.lvl<=10?4:6;
  const choose=(pool,n)=>{let cand=pool.filter(v=>!last.includes(v));if(!cand.length)cand=pool;const t=pick(lenGate(cand,ctx,v=>v[lg]||v.en,{lang:lg}));last.push(t);if(last.length>5)last.shift();
   let pp=pool.filter(v=>v!==t);if(ctx.lvl>=8&&ui.th==='all'){const same=pp.filter(v=>vTheme(v)===vTheme(t));if(same.length>=n-1)pp=same}return{t,opts:shuffle([t,...shuffle(pp).slice(0,n-1)])}};
- const sub={...ctx,el:$('#whb',host)};sub.win=(m,f,n,s)=>ctx.win(m,f,n,s);
+ const sub={...ctx,el:$('#whb',host)};sub.win=(m,f,n,s,o)=>ctx.win(m,f,n,s,o);
  practice(sub,()=>{const L=ctx.L,pre=isPreReader(ctx.p);
   if(ui.m==='b'){const tl=ui.tl,pool=all.filter(v=>v[tl]);if(pool.length<3)return{q:'—',o:['OK'],r:0};const{t,opts}=choose(pool,Math.min(nOpt(),pool.length));
    return{q:qt('sayIn',{w:vshow(t,lg),L:LNAME[lg]?LNAME[lg][tl]:LANGS[tl]}),lang:lg,pre:hasArt(t)?`<div style="font-size:84px;text-align:center">${vpic(t)}</div>`:'',o:opts.map(o=>vshow(o,tl)),olang:tl,os:opts.map(o=>o[tl]),r:opts.indexOf(t),about:t.en,skill:'bridge vocabulary'}}
@@ -421,7 +426,8 @@ ACT.quizreading={kind:'quiz',title:'Reading Quiz',subj:'Reading',desc:'Read the 
 
 // ================= SCIENCE / QURAN =================
 const sciBand=ctx=>ctx.grade>=11&&SCIENCE[4]&&SCIENCE[4].length?4:ctx.L;
-ACT.quizscience={kind:'quiz',title:'Science Quiz',subj:'Science',desc:'Eight questions matched to your grade band.',run(ctx){const b=()=>fromBank(SCIENCE[sciBand(ctx)],'science');quizRun(ctx,{items:b(),again:b,key:ctx.runKey,skill:'science'})}};
+ACT.quizscience={kind:'quiz',enOnly:true,// question bank is English only for now
+title:'Science Quiz',subj:'Science',desc:'Eight questions matched to your grade band.',run(ctx){const b=()=>fromBank(SCIENCE[sciBand(ctx)],'science');quizRun(ctx,{items:b(),again:b,key:ctx.runKey,skill:'science'})}};
 ACT.quizquran={kind:'quiz',title:'Quran Questions',subj:'Quran',desc:'Questions about the Quran — its surahs, history and words.',run(ctx){const b=()=>fromBank(QURANQ[ctx.L],'Quran knowledge');quizRun(ctx,{items:b(),again:b,key:ctx.runKey,skill:'Quran knowledge'})}};
 
 // ================= WORLD LANGUAGES (4 levels by age; recorded clips; stickers) =================

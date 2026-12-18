@@ -100,8 +100,10 @@ body.inact #backLbl{position:static;width:auto;height:auto;clip:auto}body.inact 
 .starb{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brass);display:grid;place-items:center;padding:0}
 .starb svg{width:24px;height:24px}.starb.on{background:var(--brass);color:#fff;border-color:var(--brass)}
 .starb.inl{position:static;display:inline-grid;vertical-align:middle;margin-left:6px;width:42px;height:42px}
+#starPill{flex-shrink:0}#starN{white-space:nowrap}.catt b{overflow-wrap:anywhere;hyphens:auto}
+html.kidrtl .ahead,html.kidrtl .cjump,html.kidrtl .sec,html.kidrtl .grid{direction:rtl}html.kidrtl .back svg,html.kidrtl .exit svg{transform:scaleX(-1)}
 .win.howto{position:fixed;inset:0;z-index:1050;background:rgb(0 0 0/.35)}
-#hhow.starb.inl{width:56px;height:56px;font-size:22px}@media(max-width:430px){.brand i{display:none}.top{grid-template-columns:auto 1fr auto}#whoBtn{min-width:72px;max-width:42vw}}
+#hhow.starb.inl{width:56px;height:56px;font-size:22px}@media(max-width:430px){.brand i{display:none}.top{grid-template-columns:auto 1fr auto}#whoBtn{min-width:0;max-width:30vw}}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
 .catt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:150px;padding:16px;border-radius:var(--afia-radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--tint) 0%,var(--card) 85%);box-shadow:var(--sh)}
 :root[data-theme=dark] .catt{background:var(--card)}
@@ -140,7 +142,7 @@ label{font-weight:700;font-size:14px;display:block;margin:10px 0 4px}
 .sec{margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .sec h2{margin:0}
 .empty{padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:20px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:1100;background:var(--pri);color:var(--onpri);padding:12px 20px;border-radius:20px;font-weight:700;max-width:90vw;box-shadow:var(--sh);animation:tin .25s}
+.toast{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:96px;z-index:1100;background:var(--pri);color:var(--onpri);padding:12px 20px;border-radius:20px;font-weight:700;max-width:90vw;box-shadow:var(--sh);animation:tin .25s}
 @keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
 @keyframes popIn{from{opacity:0;transform:scale(.96)}}
 body.inact .toast{bottom:24px}

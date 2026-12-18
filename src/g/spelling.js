@@ -10,7 +10,6 @@ const SP_LST={en:[['play','jump','rain','snow','kind','share','happy','green','s
  ar:[['مطر','جبل','بحر','نهر'],['مدرسة','معلم','مفتاح','طاولة','كرسي','حديقة'],['نافذة','سيارة','سماء','صحراء','مستشفى']]};
 const SP_TRICK={en:[[{en:'Silent letters: written but not said',uz:'Oʻqilmaydigan harflar',ru:'Немые буквы: пишутся, но не слышны',ar:'حروف تُكتب ولا تُنطق'},['knight','write','lamb','island','honest','knife','thumb','listen'],'kwbgh'],
   [{en:'-tion says "shun"',uz:'-tion "shun" deb oʻqiladi',ru:'-tion читается как «шн»',ar:'‎-tion تُنطق «شن»'},['station','nation','action','mention','motion','lotion'],'shc'],
-  [{en:'i before e, except after c',uz:'c dan keyin ei, boshqa joyda ie',ru:'ie, но после c — ei',ar:'ie إلا بعد c فتصبح ei'},['believe','receive','field','ceiling','piece','chief'],'ie'],
   [{en:'Double letters',uz:'Qoʻsh harflar',ru:'Двойные буквы',ar:'حروف مضاعفة'},['rabbit','necessary','letter','happy','address','carrot'],'bcrspt']],
  ru:[[{en:'Silent consonants',uz:'Talaffuz qilinmaydigan undoshlar',ru:'Непроизносимые согласные',ar:'حروف ساكنة لا تُنطق'},['солнце','праздник','чувство','сердце','лестница','здравствуйте'],'длтв'],
   [{en:'Unstressed o and a',uz:'Urgʻusiz o va a',ru:'Безударные о и а',ar:'حرفا o وa غير المشددين'},['сорока','ворона','капуста','морковь','карандаш','собака'],'оа']],

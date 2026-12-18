@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     q(f"lockParent();SES.pid='{kid}';SES.parent=false;byId('{kid}').apInit=false;byId('{kid}').lang='en';byId('{kid}').learn={{}};byId('{kid}').howto={{}};save()")
     go = lambda a: (q(f"Object.keys(RUNS).forEach(k=>delete RUNS[k]);go('act',{{id:'{a}'}},false,true)"), pg.wait_for_timeout(800))
     # ---- quiz: teaching cards first, then the same facts are tested ----
-    go('quizscience')
+    q("P().age=6;save()");go('quizscience')
     check('quiz opens on Learn first cards', bool(pg.query_selector('.lrn .lcard')))
     n = q("document.querySelectorAll('.lrn .ldots i').length")
     check('at most 6 cards', 1 <= n <= 6, n)
@@ -35,9 +35,7 @@ with sync_playwright() as pw:
     go('quizscience')
     check('the same quiz again: no cards for facts already learned', not pg.query_selector('.lrn .lcard') or q("document.querySelectorAll('.lrn .ldots i').length") <= n, learned)
     go('quizscience')
-    if pg.query_selector('.lrn #lsk'):
-        pg.click('.lrn #lsk'); pg.wait_for_timeout(200)
-    check('"I know these — skip" goes straight to the questions', bool(pg.query_selector('#stage .qopts .opt')) or not pg.query_selector('.lrn'))
+    check('no "skip" button for children under 8', not pg.query_selector('.lrn #lsk'))
     # ---- comprehension and detective activities never preview their answers ----
     for a in ['quizreading','readpractice','historydetective','speedladder','loanword','storycheck']:
         if not q(f"!!ACT['{a}']"): continue
@@ -48,6 +46,21 @@ with sync_playwright() as pw:
     if pg.query_selector('.lrn #lsk'):
         pg.click('.lrn #lsk'); pg.wait_for_timeout(200)
         check('skip on card 1 marks only that card learned', q("Object.keys(P().learn).length") == 1, q("Object.keys(P().learn).length"))
+    q("P().age=9;save()"); go('quizscience')
+    check('science quiz for 7+: guess first, no answer cards', not pg.query_selector('.lrn .lcard'))
+    # previewed items: no star for answering what was just shown; they go to Daily Review
+    q("P().age=6;P().learn={};P().review=[];save()"); go('quizscience')
+    for _ in range(8):
+        if not pg.query_selector('.lrn #lrnx'): break
+        pg.click('.lrn #lrnx'); pg.wait_for_timeout(150)
+    s0 = q("P().stars||0")
+    for _ in range(8):
+        if not pg.query_selector('#stage .qopts .opt'): break
+        r = q("(()=>{const st=RUNS[Object.keys(RUNS).find(k=>k.includes('quizscience'))]||Object.values(RUNS).pop();const it=st.items[st.i];return it.r})()")
+        pg.click(f'#stage .qopts .opt[data-i="{r}"]'); pg.wait_for_timeout(120); pg.click('#qsub'); pg.wait_for_timeout(150)
+        if pg.query_selector('#nx'): pg.click('#nx'); pg.wait_for_timeout(150)
+    check('previewed answers go to Daily Review', q("(P().review||[]).length") >= 1, q("(P().review||[]).length"))
+    q("P().age=9;save()")
     # ---- math: one worked example per level ----
     go('mathpractice')
     check('math starts with a worked example', 'worked example' in pg.inner_text('#stage').lower() and 'Answer:' in pg.inner_text('#stage'))

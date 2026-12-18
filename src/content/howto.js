@@ -559,3 +559,10 @@ const GAME_HOW={
 "ar": "اضغط «ابدأ» ثم المس الصور لتسمع وتلعب. اسحب أو اضغط الأسهم الكبيرة لترى بطاقات أخرى. للخروج، يضغط شخص كبير مطوّلًا على ✕."
 }
 };
+
+// Simpler how-to for little ones (pre-readers): their version of these games has fewer buttons.
+const GAME_HOW_PRE={
+ camel:{en:'Tap the arrows to walk the camel to the water. Go around the rocks!',uz:'Tuyani suvga olib borish uchun strelkalarni bosing. Toshlarni aylanib oʻting!',ru:'Нажимай на стрелки, чтобы довести верблюда до воды. Обходи камни!',ar:'اضغط على الأسهم ليمشي الجمل إلى الماء. ابتعد عن الصخور!'},
+ coinjars:{en:'Look at the jars. Count the coins, then tap the jar that has more.',uz:'Koʻzalarga qarang. Tangalarni sanang, keyin koʻproq tangali koʻzani bosing.',ru:'Посмотри на баночки. Посчитай монетки и нажми на баночку, где их больше.',ar:'انظر إلى الجرار. عُدَّ النقود، ثم اضغط على الجرة التي فيها أكثر.'},
+ shapebuilder:{en:'Drag the shapes into the picture until it is full.',uz:'Shakllarni rasmga surib qoʻying, toʻlguncha davom eting.',ru:'Перетаскивай фигуры в картинку, пока она не заполнится.',ar:'اسحب الأشكال إلى الصورة حتى تمتلئ.'}
+};

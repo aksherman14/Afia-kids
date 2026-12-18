@@ -94,7 +94,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   };
   const show=id=>{const j=JOBS.find(x=>x.id===id);if(!j)return list();st.v=id;
    const line=jobLine(j,l),long=l==='en'&&tier>=1?(tier===1?j.m:j.o):'';const speak=long||line;
-   const acts=j.a.filter(a=>ACT[a]&&(p.role==='parent'||(allowed(p,a)&&fitsAge(p,ACT[a]))));
+   const acts=j.a.filter(a=>ACT[a]&&(p.role==='parent'||(allowed(p,a)&&fitsAge(p,ACT[a])&&mainOK(p,ACT[a]))));
    el.innerHTML=`<div class="jb-row" style="margin-top:0"><button class="btn" id="jbback"${la}>${AL} ${esc(T('back'))}</button></div>
    <div class="jb-hero">${jobPic(j,true)}<div><h2${la}>${esc(jobTitle(j,l))}</h2><small class="muted"${la}>${JOB_CATS.find(c=>c[0]===j.c)[1]} ${esc(jobCat(j.c,l))}</small></div></div>
    <p class="jb-p"${la}>${esc(line)}</p>${long?`<p class="jb-p">${esc(long)}</p>`:''}
