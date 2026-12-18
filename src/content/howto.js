@@ -213,7 +213,7 @@ const GAME_HOW={
 "feedcamel": {
 "en": "Tap or drag dates into the bowl; each one is counted. Tap a date in the bowl to take it back, then tap Give.",
 "uz": "Xurmolarni kosaga bosing yoki suring, har biri sanaladi. Qaytarib olish uchun kosadagi xurmoni bosing. Keyin tuyaga toʻgʻri sonni berish uchun «Berish»ni bosing.",
-"ru": "Нажимай или перетаскивай финики в миску — каждый считается. Нажми финик в миске, чтобы забрать его. Потом нажми «Дать», чтобы накормить верблюда нужным числом.",
+"ru": "Нажимай или перетаскивай финики в миску — каждый считается. Нажми финик в миске, чтобы забрать его. Потом нажми «Отдать», чтобы накормить верблюда нужным числом.",
 "ar": "المس التمرات أو اسحبها إلى الوعاء، وتُعدّ كل واحدة. المس تمرة في الوعاء لتعيدها. ثم اضغط «أعطِ» لتطعم الجمل العدد الصحيح."
 },
 "beepaths": {
@@ -247,10 +247,10 @@ const GAME_HOW={
 "ar": "اختر نمطًا. اسحب القطع إلى داخل الشكل؛ المس القطعة لتديرها، وزر «اقلب» يقلبها. املأ الشكل كله لتفوز."
 },
 "speedladder": {
-"en": "Read the passage silently at your normal speed, then tap “I finished reading”. Listen, read it again, and answer 3 questions without looking back.",
-"uz": "Matnni ichingizda odatiy tezlikda oʻqing, keyin «Oʻqib boʻldim»ni bosing. Tinglang, yana oʻqing va orqaga qaramasdan 3 ta savolga javob bering.",
-"ru": "Прочитай текст про себя в обычном темпе и нажми «Я дочитал». Послушай, прочитай ещё раз и ответь на 3 вопроса, не заглядывая в текст.",
-"ar": "اقرأ النص بصمت بسرعتك المعتادة، ثم اضغط «انتهيت من القراءة». استمع، واقرأه مرة أخرى، ثم أجب عن ٣ أسئلة دون الرجوع إليه."
+"en": "Tap Start reading and read the passage silently at your normal speed. Then tap “I finished reading”. Listen, read it again, and answer 3 questions without looking back.",
+"uz": "«Oʻqishni boshlash»ni bosing va matnni ichingizda odatiy tezlikda oʻqing. Soʻng «Oʻqib boʻldim»ni bosing. Tinglang, yana oʻqing va orqaga qaramasdan 3 ta savolga javob bering.",
+"ru": "Нажми «Начать чтение» и прочитай текст про себя в обычном темпе. Потом нажми «Я дочитал(а)». Послушай, прочитай ещё раз и ответь на 3 вопроса, не заглядывая в текст.",
+"ar": "اضغط «ابدأ القراءة» واقرأ النص بصمت بسرعتك المعتادة، ثم اضغط «انتهيت من القراءة». استمع، واقرأه مرة أخرى، ثم أجب عن 3 أسئلة دون الرجوع إليه."
 },
 "watercycle": {
 "en": "Make it rain! Slide the Sun to warm the sea, then slide the wind to push the cloud over the farm. Then put the water cycle cards in order.",
@@ -261,14 +261,14 @@ const GAME_HOW={
 "balanceequation": {
 "en": "Tap a formula, then a coefficient tile (or use ▲ ▼), so both sides have the same atoms. Tap Check balance. Never change the small numbers inside a formula.",
 "uz": "Formulani bosing, keyin koeffitsiyent plitkasini bosing (yoki ▲ ▼), toki ikki tomonda atomlar bir xil boʻlsin. «Tenglikni tekshirish»ni bosing. Formuladagi kichik raqamlarni oʻzgartirmang.",
-"ru": "Нажми на формулу, потом на плитку-коэффициент (или ▲ ▼), чтобы атомов с обеих сторон было поровну. Нажми «Проверить баланс». Не меняй маленькие индексы внутри формулы.",
-"ar": "المس صيغة ثم بلاطة معامل (أو استخدم ▲ ▼) حتى تتساوى الذرات في الطرفين. اضغط «تحقّق من التوازن». لا تغيّر الأرقام الصغيرة داخل الصيغة أبدًا."
+"ru": "Нажми на формулу, потом на плитку-коэффициент (или ▲ ▼), чтобы атомов с обеих сторон было поровну. Нажми «Проверить». Не меняй маленькие индексы внутри формулы.",
+"ar": "المس صيغة ثم بلاطة معامل (أو استخدم ▲ ▼) حتى تتساوى الذرات في الطرفين. اضغط «تحقّق من الموازنة». لا تغيّر الأرقام الصغيرة داخل الصيغة أبدًا."
 },
 "loanword": {
-"en": "Read the case and look at the word. Decide where it came from: tap an answer to hear it, then press Check.",
-"uz": "Ishni oʻqing va soʻzga qarang. U qayerdan kelganini aniqlang: eshitish uchun javobni bosing, keyin «Tekshirish»ni bosing.",
-"ru": "Прочитай дело и посмотри на слово. Реши, откуда оно пришло: нажми ответ, чтобы услышать его, потом нажми «Проверить».",
-"ar": "اقرأ القضية وانظر إلى الكلمة. قرّر من أين جاءت: المس إجابة لتسمعها، ثم اضغط «تحقّق»."
+"en": "Tap Open a new case. Read the case and look at the word. Decide where it came from: tap an answer to hear it, then press Submit.",
+"uz": "«Yangi tergovni boshlash»ni bosing. Topshiriqni oʻqing va soʻzga qarang. U qayerdan kelganini aniqlang: eshitish uchun javobni bosing, keyin «Javob berish»ni bosing.",
+"ru": "Нажми «Открыть новое дело». Прочитай задание и посмотри на слово. Реши, откуда оно пришло: нажми ответ, чтобы услышать его, потом нажми «Ответить».",
+"ar": "اضغط «افتح قضية جديدة». اقرأ القضية وانظر إلى الكلمة. قرّر من أين جاءت: المس إجابة لتسمعها، ثم اضغط «إرسال»."
 },
 "languages": {
 "en": "Choose a language, then pick an activity. Tap to listen, then tap the right picture, word or letter.",
@@ -361,7 +361,7 @@ const GAME_HOW={
 "ar": "اختر «ماذا بعد» أو «خطوات الوضوء». المس الصور بالترتيب لتملأ المربعات، أو اسحبها. المس مربعًا لتُرجع الصورة."
 },
 "lanternswitch": {
-"en": "Pick a mode. Tap a lantern to switch it and its neighbours on or off. Light every lantern to win, in as few taps as you can.",
+"en": "Pick a mode. Tap a lantern to switch it and its neighbors on or off. Light every lantern to win, in as few taps as you can.",
 "uz": "Rejimni tanlang. Fonusni bosing: u va qoʻshnilari yonadi yoki oʻchadi. Yutish uchun hamma fonuslarni iloji boricha kam bosishda yoqing.",
 "ru": "Выбери режим. Нажми на фонарь, чтобы включить или выключить его и соседей. Зажги все фонари за как можно меньше нажатий.",
 "ar": "اختر نمطًا. المس فانوسًا لتضيئه أو تطفئه مع جيرانه. أضئ كل الفوانيس لتفوز، بأقل عدد من اللمسات."
@@ -447,7 +447,7 @@ const GAME_HOW={
 "merge": {
 "en": "Pick fruits, numbers or letters, then press Start. Move your finger to aim and lift it to drop. Two of the same join into a bigger one — keep them below the line!",
 "uz": "Mevalar, sonlar yoki harflarni tanla, soʻng «Boshlash»ni bos. Barmogʻingni surib moʻljal ol, qoʻyib yuborib tashla. Ikkita bir xil narsa qoʻshilib, kattarogʻiga aylanadi — ularni chiziqdan pastda saqla!",
-"ru": "Выбери фрукты, числа или буквы и нажми «Начать». Веди пальцем, чтобы прицелиться, отпусти, чтобы бросить. Два одинаковых сливаются в больший — не поднимайся выше линии!",
+"ru": "Выбери фрукты, числа или буквы и нажми «Начать». Веди пальцем, чтобы прицелиться, отпусти, чтобы бросить. Два одинаковых сливаются в больший — не дай им подняться выше линии!",
 "ar": "اختر الفواكه أو الأرقام أو الحروف ثم اضغط «ابدأ». حرّك إصبعك للتصويب وارفعه للإسقاط. يندمج الشيئان المتشابهان في شيء أكبر — أبقِها تحت الخط!"
 },
 "orbitlab": {
@@ -460,7 +460,7 @@ const GAME_HOW={
 "en": "Crack the secret message with the cipher wheel. Find each secret letter on the inner ring, read the letter above it, type the message and press Submit. Drag the wheel or tap the arrows to turn it.",
 "uz": "Shifr gʻildiragi bilan maxfiy xabarni oching. Har bir maxfiy harfni ichki halqadan toping, ustidagi harfni oʻqing, xabarni yozing va «Javob berish»ni bosing. Gʻildirakni suring yoki strelkalarni bosib aylantiring.",
 "ru": "Разгадай тайное сообщение с помощью шифровального колеса. Найди каждую тайную букву на внутреннем кольце, прочитай букву над ней, напиши сообщение и нажми «Ответить». Крути колесо пальцем или стрелками.",
-"ar": "افكّ الرسالة السرية بعجلة التشفير. ابحث عن كل حرف سري في الحلقة الداخلية، واقرأ الحرف الذي فوقه، ثم اكتب الرسالة واضغط «إرسال». اسحب العجلة أو اضغط الأسهم لتدويرها."
+"ar": "فُكَّ الرسالة السرية بعجلة التشفير. ابحث عن كل حرف سري في الحلقة الداخلية، واقرأ الحرف الذي فوقه، ثم اكتب الرسالة واضغط «إرسال». اسحب العجلة أو اضغط الأسهم لتدويرها."
 },
 "treasuremap": {
 "en": "Listen to each task and tap the right square on the map. Squares are named letter first, then number, like B3. Follow the compass steps to dig up the treasure!",
@@ -494,21 +494,21 @@ const GAME_HOW={
 },
 "coinjars": {
 "en": "Tap a coin, then tap a jar — or drag the coin. Fill the Spend, Save and Give jars as asked. Tap a coin in a jar to take it out.",
-"uz": "Tangaga bos, keyin bankaga bos yoki tangani sudra. «Sarflash», «Jamgʻarish» va «Berish» bankalarini aytilganidek toʻldir. Tangani chiqarish uchun bankadagi tangaga bos.",
-"ru": "Нажми на монету, потом на банку — или перетащи монету. Наполни банки «Тратить», «Копить» и «Отдать», как просят. Нажми на монету в банке, чтобы достать её.",
+"uz": "Tangani bosing, keyin bankani bosing yoki tangani suring. «Sarflash», «Jamgʻarish» va «Ehson» bankalarini aytilganidek toʻldiring. Tangani chiqarish uchun bankadagi tangani bosing.",
+"ru": "Нажми на монету, потом на банку — или перетащи монету. Наполни банки «Тратить», «Копить» и «Дарить», как просят. Нажми на монету в банке, чтобы достать её.",
 "ar": "اضغط على قطعة نقود ثم على جرة، أو اسحبها. املأ جرار الإنفاق والادخار والعطاء كما يُطلب منك. اضغط على قطعة في الجرة لإخراجها."
 },
 "sortit": {
 "en": "Drag each picture to the right basket, or tap the picture and then the basket. Pick a mode at the top to find the odd one out too.",
 "uz": "Har bir rasmni toʻgʻri savatga sur yoki avval rasmni, keyin savatni bos. Ortiqchasini topish uchun tepadan rejim tanla.",
-"ru": "Перетащи каждую картинку в нужную корзину или нажми на картинку, а потом на корзину. Вверху можно выбрать режим «Найди лишнее».",
+"ru": "Перетащи каждую картинку в нужную корзину или нажми на картинку, а потом на корзину. Вверху можно выбрать режим «Что лишнее».",
 "ar": "اسحب كل صورة إلى السلة الصحيحة، أو اضغط على الصورة ثم على السلة. اختر وضعًا من الأعلى لتبحث أيضًا عن الشيء المختلف."
 },
 "makenumber": {
 "en": "Tap a number, then a sign, then another number to join them. Keep going until you make the target, using every tile once. Stuck? Try Undo or Hint.",
 "uz": "Ularni birlashtirish uchun sonni, keyin belgini, keyin boshqa sonni bos. Har bir kartani bir marta ishlatib, maqsadli sonni hosil qilguncha davom et. Qiynalsang, «Orqaga» yoki «Yordam»ni bos.",
 "ru": "Нажми число, потом знак, потом другое число, чтобы их соединить. Продолжай, пока не получишь нужное число, используя каждую карточку один раз. Застрял? Нажми «Отменить» или «Подсказка».",
-"ar": "اضغط على رقم ثم على إشارة ثم على رقم آخر لتجمعهما. واصل حتى تصل إلى العدد المطلوب مستخدمًا كل بطاقة مرة واحدة. احترت؟ جرّب «تراجع» أو «تلميح»."
+"ar": "اضغط على رقم ثم على إشارة ثم على رقم آخر لتربط بينهما. واصل حتى تصل إلى العدد المطلوب مستخدمًا كل بطاقة مرة واحدة. احترت؟ جرّب «تراجع» أو «تلميح»."
 },
 "datadetective": {
 "en": "Pick a chart type at the top. Read the chart or table and answer each question. For bar charts, first tap or drag each bar to match the table, then press Check my chart.",
@@ -518,14 +518,14 @@ const GAME_HOW={
 },
 "gapreader": {
 "en": "Tap a gap, then tap the word that fits. Read the whole sentence before you choose. Fill every gap, then press Submit.",
-"uz": "Boʻsh joyni bos, keyin unga mos soʻzni bos. Tanlashdan oldin butun gapni oʻqi. Hamma boʻsh joylarni toʻldirib, «Javob berish»ni bos.",
-"ru": "Нажми на пропуск, потом на подходящее слово. Прочитай всё предложение, прежде чем выбрать. Заполни все пропуски и нажми «Ответить».",
+"uz": "Boʻsh joyni bosing, keyin unga mos soʻzni bosing. Tanlashdan oldin butun gapni oʻqing. Hamma boʻsh joylarni toʻldirib, «Topshirish»ni bosing.",
+"ru": "Нажми на пропуск, потом на подходящее слово. Прочитай всё предложение, прежде чем выбрать. Заполни все пропуски и нажми «Отправить».",
 "ar": "اضغط على الفراغ ثم على الكلمة المناسبة. اقرأ الجملة كلها قبل أن تختار. املأ كل الفراغات ثم اضغط «إرسال»."
 },
 "moonwatch": {
 "en": "Put the moons in order through the month, starting with the new crescent. Tap a card to place it; tap it again to take it back. Then answer the questions.",
-"uz": "Oylarni oy davomidagi tartibda qoʻy, yangi hilol bilan boshla. Kartani joylash uchun bos, qaytarish uchun yana bos. Keyin savollarga javob ber.",
-"ru": "Разложи луны по порядку в течение месяца, начиная с нового полумесяца. Нажми на карточку, чтобы поставить её, нажми ещё раз, чтобы убрать. Потом ответь на вопросы.",
+"uz": "Oy koʻrinishlarini bir oy davomidagi tartibda qoʻying, yangi hilol bilan boshlang. Kartani joylash uchun bosing, qaytarish uchun yana bosing. Keyin savollarga javob bering.",
+"ru": "Разложи фазы Луны по порядку за месяц, начиная с молодого месяца. Нажми на карточку, чтобы поставить её, нажми ещё раз, чтобы убрать. Потом ответь на вопросы.",
 "ar": "رتّب أشكال القمر خلال الشهر بدءًا بالهلال الجديد. اضغط على البطاقة لتضعها، واضغط عليها مرة أخرى لإرجاعها. ثم أجب عن الأسئلة."
 },
 "pendulumlab": {
@@ -554,7 +554,7 @@ const GAME_HOW={
 },
 "tiny": {
 "en": "Press Start, then tap the pictures to hear and play. Swipe or tap the big arrows for more cards. To leave, a grown-up holds ✕.",
-"uz": "«Boshlash»ni bos, keyin eshitish va oʻynash uchun rasmlarni bos. Yana kartalar uchun suring yoki katta strelkalarni bos. Chiqish uchun kattalar ✕ ni bosib turadi.",
+"uz": "«Boshlash»ni bosing, keyin eshitish va oʻynash uchun rasmlarni bosing. Yana kartalar uchun suring yoki katta strelkalarni bosing. Chiqish uchun kattalar ✕ ni bosib turadi.",
 "ru": "Нажми «Начать», потом нажимай на картинки, чтобы слушать и играть. Листай или нажимай большие стрелки, чтобы увидеть другие карточки. Чтобы выйти, взрослый удерживает ✕.",
 "ar": "اضغط «ابدأ» ثم المس الصور لتسمع وتلعب. اسحب أو اضغط الأسهم الكبيرة لترى بطاقات أخرى. للخروج، يضغط شخص كبير مطوّلًا على ✕."
 }

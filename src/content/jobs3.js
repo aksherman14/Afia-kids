@@ -17,7 +17,7 @@ JB('ecommerce','📦','biz',['Online seller','Onlayn sotuvchi','Онлайн-п�
 JB('accountant','🧮','biz',['Accountant','Buxgalter','Бухгалтер','محاسب'],
  ['Accountants keep track of money so it is counted correctly.','Buxgalterlar pulni toʻgʻri hisoblab boradi.','Бухгалтеры правильно считают деньги.','يتابع المحاسب المال ويحسبه بدقة.'],
  'Accountants count money in and money out, make sure bills are paid and help families and businesses plan. They also help calculate zakat!',
- 'Accountants prepare financial records, taxes and audits and advise on budgets and decisions. CPAs are in demand everywhere. Software automates the routine, so judgement and honesty are the real value.',
+ 'Accountants prepare financial records, taxes and audits and advise on budgets and decisions. CPAs are in demand everywhere. Software automates the routine, so judgment and honesty are the real value.',
  'College (accounting) → either 150 credit hours, or a bachelor’s degree + 2 years’ work experience (most states now allow this) → CPA exam → license.','Math, economics, business','calc money graph laptop','coinjars makenumber','');
 JB('banker','🏦','biz',['Islamic finance expert','Islomiy moliya mutaxassisi','Специалист исламских финансов','خبير التمويل الإسلامي'],
  ['Islamic finance experts help people save and use money the halal way.','Ular odamlarga pulni halol yoʻl bilan saqlash va ishlatishda yordam beradi.','Они помогают людям копить и тратить деньги по правилам ислама — без процентов (рибы).','يساعد الناس على ادّخار المال واستخدامه بالحلال.'],
@@ -37,7 +37,7 @@ JB('realestate','🔑','biz',['Real estate agent','Koʻchmas mulk agenti','Ри�
 JB('economist','📈','biz',['Economist','Iqtisodchi','Экономист','خبير اقتصادي'],
  ['Economists study how people earn, spend and share money.','Ular odamlar qanday pul topishi va sarflashini oʻrganadi.','Экономисты изучают, как люди зарабатывают и тратят.','يدرس الاقتصادي كيف يكسب الناس المال وينفقونه.'],
  'Why do prices go up? How can a country help more people find jobs? Economists use data to answer big money questions. Ibn Khaldun wrote about economics over 600 years ago!',
- 'Economists analyze data on prices, jobs, trade and policy for governments, banks, companies and charities. Heavy statistics and modelling; clear writing turns analysis into decisions.',
+ 'Economists analyze data on prices, jobs, trade and policy for governments, banks, companies and charities. Heavy statistics and modeling; clear writing turns analysis into decisions.',
  'College (economics, lots of math) → master’s or PhD for research and policy roles.','Math, statistics, history, economics','graph calc laptop news','datadetective market','');
 JB('logistics','🚚','biz',['Logistics manager','Logistika menejeri','Логист','مدير لوجستيات'],
  ['Logistics managers make sure things get to the right place on time.','Ular narsalar oʻz vaqtida yetib borishini taʼminlaydi.','Логисты следят, чтобы грузы приходили вовремя.','يتأكد مدير اللوجستيات من وصول البضائع في الوقت المناسب.'],
@@ -68,7 +68,7 @@ JB('imam','🕌','faith',['Imam','Imom','Имам','إمام'],
  ['An imam leads the prayer and teaches about Islam at the masjid.','Imom masjidda namozni boshqaradi va Islomni oʻrgatadi.','Имам ведёт молитву и учит исламу в мечети.','يؤمّ الإمام الصلاة ويعلّم الإسلام في المسجد.'],
  'An imam leads salah, gives the Friday khutbah, answers questions and visits people who are sick or sad. Imams know the Quran well and care for the whole community.',
  'Imams lead prayers and sermons, teach classes, counsel families, perform nikah and funerals, and represent the community to neighbors and schools. In the West they are also youth mentors and interfaith partners.',
- 'Hifz and Arabic → Islamic seminary or university (e.g., alimiyyah, 4–7 years) → serve a masjid; counselling training helps.','Quran, Arabic, Islamic studies, English, psychology','quran minbar book mic','quizquran surahdetective','');
+ 'Hifz and Arabic → Islamic seminary or university (e.g., alimiyyah, 4–7 years) → serve a masjid; counseling training helps.','Quran, Arabic, Islamic studies, English, psychology','quran minbar book mic','quizquran surahdetective','');
 JB('qurant','📖','faith',['Quran teacher','Qurʼon oʻqituvchisi','Учитель Корана','معلّم القرآن'],
  ['Quran teachers help children read and memorize the Quran.','Ular bolalarga Qurʼon oʻqishni va yodlashni oʻrgatadi.','Они учат детей читать и заучивать Коран.','يعلّم معلّم القرآن الأطفال القراءة والحفظ.'],
  'The Prophet ﷺ said the best of you are those who learn the Quran and teach it. Quran teachers listen patiently, fix tajweed and cheer every new surah memorized.',
@@ -87,7 +87,7 @@ JB('teacher','🍎','faith',['Teacher','Oʻqituvchi','Учитель','معلّ�
 JB('socialworker','🤲','faith',['Social worker','Ijtimoiy xodim','Социальный работник','أخصائي اجتماعي'],
  ['Social workers help families who are going through hard times.','Ular qiyin damlarda oilalarga yordam beradi.','Соцработники помогают семьям в трудное время.','يساعد الأخصائي الاجتماعي العائلات في الأوقات الصعبة.'],
  'Social workers help kids stay safe, find homes, food and doctors for families, and connect people with help. They are kind problem-solvers.',
- 'Social workers support people facing poverty, illness, abuse or crisis: case management, counselling and advocacy, in schools, hospitals and community agencies. It is emotionally demanding and deeply meaningful.',
+ 'Social workers support people facing poverty, illness, abuse or crisis: case management, counseling and advocacy, in schools, hospitals and community agencies. It is emotionally demanding and deeply meaningful.',
  'College (social work, BSW) → master’s (MSW) → license (LCSW) for clinical work.','English, psychology, sociology','hand heart chat calendar','','');
 JB('aidworker','⛺','faith',['Humanitarian aid worker','Insonparvarlik yordami xodimi','Сотрудник гуманитарной помощи','عامل إغاثة إنسانية'],
  ['Aid workers bring food, water and tents to people after disasters.','Ular ofatdan keyin odamlarga ovqat, suv va chodir olib boradi.','Они привозят еду, воду и палатки после бедствий.','يوصل عامل الإغاثة الطعام والماء والخيام بعد الكوارث.'],
@@ -217,5 +217,5 @@ JB('cleaner','🧹','biz',['Cleaner / custodian','Farrosh','Уборщик','ع�
 JB('eventplanner','🎉','biz',['Event planner','Tadbir tashkilotchisi','Организатор мероприятий','منظّم فعاليات'],
  ['Event planners organize weddings, Eid parties and big events.','Ular toʻylar, hayit bayramlari va katta tadbirlarni tashkil qiladi.','Они устраивают свадьбы, праздники и большие события.','ينظّم منظّم الفعاليات الأعراس وحفلات العيد والمناسبات.'],
  'Event planners pick the place, the food and the decorations, and make sure everything happens on time. An Eid festival for a thousand people needs a great planner!',
- 'Event planners manage budgets, venues, vendors, schedules, safety and guests for weddings, conferences and community festivals. Organisation, calm problem-solving and negotiation are key.',
+ 'Event planners manage budgets, venues, vendors, schedules, safety and guests for weddings, conferences and community festivals. Organization, calm problem-solving and negotiation are key.',
  'Hospitality or business study, or start by volunteering at community events → assistant planner → own business.','Math, business, English','party calendar money handshake clipboard','packtrip','');

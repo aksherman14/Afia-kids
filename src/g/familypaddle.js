@@ -3,7 +3,7 @@
 // Fair play by age: younger players get a bigger paddle and a slower ball coming at them. First to 7, no stakes:
 // two-player games give no stars (ctx.play); beating the computer only moves the level on (no star).
 const FPD={
- mode:{two:{en:'Two players',uz:'Ikki oʻyinchi',ru:'Два игрока',ar:'لاعبان'},cpu:{en:'Me vs computer',uz:'Men va kompyuter',ru:'Я против компьютера',ar:'أنا ضد الحاسوب'}},
+ mode:{two:{en:'Two players',uz:'Ikki oʻyinchi',ru:'Два игрока',ar:'لاعبان'},cpu:{en:'Me vs computer',uz:'Men kompyuterga qarshi',ru:'Я против компьютера',ar:'أنا ضد الحاسوب'}},
  hint2:{en:'One device, two players. Each player slides a paddle on their own half. Paddle size and ball speed are set by age, so the game is fair for everyone. First to 7!',uz:'Bitta qurilma, ikki oʻyinchi. Har kim oʻz yarmida raketkasini suradi. Raketka kattaligi va toʻp tezligi yoshga qarab sozlanadi — hamma uchun adolatli. 7 ochkogacha!',ru:'Одно устройство, два игрока. Каждый двигает ракетку на своей половине. Размер ракетки и скорость мяча зависят от возраста — всё честно. До 7 очков!',ar:'جهاز واحد ولاعبان. يحرّك كل لاعب مضربه في نصفه. حجم المضرب وسرعة الكرة حسب العمر، فاللعب عادل للجميع. أول من يصل إلى 7!'},
  hint1:{en:'Slide your paddle along the bottom. The computer plays gently. First to 7!',uz:'Raketkangizni pastda suring. Kompyuter yumshoq oʻynaydi. 7 ochkogacha!',ru:'Двигай ракетку внизу. Компьютер играет мягко. До 7 очков!',ar:'حرّك مضربك في الأسفل. الحاسوب يلعب بلطف. أول من يصل إلى 7!'},
  top:{en:'Top player',uz:'Yuqoridagi oʻyinchi',ru:'Игрок сверху',ar:'اللاعب في الأعلى'},bottom:{en:'Bottom player',uz:'Pastdagi oʻyinchi',ru:'Игрок снизу',ar:'اللاعب في الأسفل'},

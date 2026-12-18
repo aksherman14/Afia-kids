@@ -43,7 +43,7 @@ JB('psychologist','💬','health',['Psychologist','Psixolog','Психолог',
  ['Psychologists help people with their feelings and worries.','Psixologlar odamlarga his-tuygʻulari va xavotirlarida yordam beradi.','Психологи помогают людям с чувствами и тревогами.','يساعد الأخصائي النفسي الناس في مشاعرهم وهمومهم.'],
  'Psychologists are expert listeners. They help kids and grown-ups who feel sad, scared or stressed find ways to feel better. They also study how our brains learn, remember and make choices.',
  'Psychologists study the mind and behavior. Clinical psychologists help people cope with anxiety, sadness or trauma; school psychologists support students; researchers run experiments on memory, learning and habits. Kindness, privacy and patience matter a lot.',
- 'College (psychology) → doctorate (PhD or PsyD, 5–7 years) → supervised hours → national exam (EPPP) → state license. A master’s degree leads to counselor or school-psychologist roles.','Biology, psychology, English, statistics','chat notebook heart chart','whatnext','');
+ 'College (psychology) → doctorate (PhD or PsyD, 5–7 years) → supervised hours → national exam (EPPP) → state license. A master’s degree leads to counselor roles; school psychologists usually need a specialist degree (EdS, about 3 years).','Biology, psychology, English, statistics','chat notebook heart chart','whatnext','');
 JB('vet','💉','nature',['Veterinarian','Veterinar','Ветеринар','طبيب بيطري'],
  ['Vets are doctors for animals, from kittens to camels.','Veterinarlar mushukchalardan tuyalargacha hayvonlarni davolaydi.','Ветеринары лечат животных — от котят до верблюдов.','الطبيب البيطري يعالج الحيوانات من القطط إلى الجمال.'],
  'Animals cannot say where it hurts, so vets must be great detectives. They give puppies their shots, fix a horse’s hoof and help farm animals have babies. Being kind to animals is part of our faith.',
@@ -122,7 +122,7 @@ JB('appdev','📱','tech',['App developer','Ilova yaratuvchi','Разработ�
 JB('gamedesign','🎮','tech',['Game designer','Oʻyin dizayneri','Геймдизайнер','مصمّم ألعاب'],
  ['Game designers invent the rules and worlds of video games.','Ular video oʻyinlarning qoidalari va olamlarini oʻylab topadi.','Геймдизайнеры придумывают правила и миры игр.','يخترع مصمّم الألعاب قواعد الألعاب وعوالمها.'],
  'Game designers decide what makes a game fun: the levels, the challenges and the rewards. They draw maps, test with players and change things again and again until it feels just right.',
- 'Game designers plan mechanics, levels, story and balance; programrs and artists bring the design to life. A big part is play-testing and listening to feedback. Good designers also think about fair, healthy play that respects players’ time.',
+ 'Game designers plan mechanics, levels, story and balance; programmers and artists bring the design to life. A big part is play-testing and listening to feedback. Good designers also think about fair, healthy play that respects players’ time.',
  'Make small games (even on paper) → game design or computer science degree, or a portfolio → studio jobs.','Math, art, computer science, writing','controller pencil laptop idea','garage algorithmbazaar','');
 JB('ai','🦾','tech',['AI engineer','Sunʼiy intellekt muhandisi','Инженер ИИ','مهندس ذكاء اصطناعي'],
  ['AI engineers teach computers to learn and help people.','Ular kompyuterlarga oʻrganishni va odamlarga yordam berishni oʻrgatadi.','Они учат компьютеры учиться и помогать людям.','يعلّم مهندس الذكاء الاصطناعي الحواسيب كيف تتعلّم.'],
