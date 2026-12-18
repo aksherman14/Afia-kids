@@ -165,7 +165,7 @@ ACT.firstletter={kind:'game',subj:'Little ones',ages:[4,7],title:'First Letter',
  // English letters that can spell the same first sound: never offer them as wrong answers
  const SAME={c:'ckq',k:'ckq',q:'ckq',g:'gj',j:'gj'};const sameAs=(a,w)=>lang==='en'&&SAME[a]&&(a!=='g'||/^g[eiy]/i.test(w))?[...SAME[a]]:[a];
  let deck=[],last=null,tries,sel=null;
- const words=()=>{const ws=IWORDS.filter(w=>flArt(w[0]));const t=tier(ctx,3);if(t===1)return ws;const srt=[...ws].sort((a,b)=>Array.from(T(a[1])).length-Array.from(T(b[1])).length),k=Math.ceil(srt.length*.6);return t===0?srt.slice(0,k):srt.slice(srt.length-k)};
+ const words=()=>{const ws=IWORDS.filter(w=>flArt(w[0]));return lenGate(ws,ctx,w=>T(w[1]),{lang,need:4})};// word length grows with the level
  const next=()=>{if(!deck.length){deck=shuffle(words());if(deck.length>1&&deck[0]===last)deck.push(deck.shift())}return last=deck.shift()};
  function round(){tries=0;sel=null;const[pe,w]=next();const word=T(w),core=rtl?stripAl(word):word,ans=firstTok(word,lang);const t=tier(ctx,3);const n=Math.min(6,[3,4,5][t]+(ctx.L>0?1:0));
   const same=sameAs(ans,word);const set=new Set([ans]);if(t>0)shuffle(flLike(lang,ans)).slice(0,t).forEach(x=>pool.includes(x)&&!same.includes(x)&&set.add(x));let g1=0;while(set.size<n&&g1++<200){const x=pick(pool);if(!same.includes(x))set.add(x)}const opts=shuffle([...set]);

@@ -29,8 +29,8 @@ with sync_playwright() as pw:
     check('at most 6 cards', 1 <= n <= 6, n)
     learned = q("Object.keys(P().learn).length")
     for _ in range(8):
-        if not pg.query_selector('.lrn #lnx'): break
-        pg.click('.lrn #lnx'); pg.wait_for_timeout(200)
+        if not pg.query_selector('.lrn #lrnx'): break
+        pg.click('.lrn #lrnx'); pg.wait_for_timeout(200)
     check('"I’m ready" starts the quiz', bool(pg.query_selector('#stage .qopts .opt')))
     go('quizscience')
     check('the same quiz again: no cards for facts already learned', not pg.query_selector('.lrn .lcard') or q("document.querySelectorAll('.lrn .ldots i').length") <= n, learned)
@@ -38,10 +38,20 @@ with sync_playwright() as pw:
     if pg.query_selector('.lrn #lsk'):
         pg.click('.lrn #lsk'); pg.wait_for_timeout(200)
     check('"I know these — skip" goes straight to the questions', bool(pg.query_selector('#stage .qopts .opt')) or not pg.query_selector('.lrn'))
+    # ---- comprehension and detective activities never preview their answers ----
+    for a in ['quizreading','readpractice','historydetective','speedladder','loanword','storycheck']:
+        if not q(f"!!ACT['{a}']"): continue
+        go(a); pg.wait_for_timeout(300)
+        check(f'{a}: no answer preview cards', not pg.query_selector('.lrn .lcard'))
+    # skipping marks only the cards actually shown
+    q("P().learn={};save()"); go('quizscience')
+    if pg.query_selector('.lrn #lsk'):
+        pg.click('.lrn #lsk'); pg.wait_for_timeout(200)
+        check('skip on card 1 marks only that card learned', q("Object.keys(P().learn).length") == 1, q("Object.keys(P().learn).length"))
     # ---- math: one worked example per level ----
     go('mathpractice')
     check('math starts with a worked example', 'worked example' in pg.inner_text('#stage').lower() and 'Answer:' in pg.inner_text('#stage'))
-    pg.click('.lrn #lnx'); pg.wait_for_timeout(300)
+    pg.click('.lrn #lrnx'); pg.wait_for_timeout(300)
     check('then the child tries a question', bool(pg.query_selector('#stage #qsub')))
     go('mathpractice')
     check('no second example on the same level', not pg.query_selector('.lrn'))
@@ -55,6 +65,11 @@ with sync_playwright() as pw:
     check('second play: no How to play', not pg.query_selector('.howto'))
     pg.click('#hhow'); pg.wait_for_timeout(200)
     check('"?" opens How to play again', bool(pg.query_selector('.howto')))
+    for g in ['sudoku','umar','hanoi']:
+        q(f"delete P().howto['{g}'];save()"); go(g); pg.wait_for_timeout(900)
+        ok = q("(()=>{const b=document.querySelector('.howto [data-go]');if(!b)return false;const r=b.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()")
+        check(f'{g}: How to play stays on screen with its button visible', ok)
+        if pg.query_selector('.howto [data-go]'): pg.click('.howto [data-go]')
     go('careers')
     check('careers explorer has no game how-to', not pg.query_selector('.howto'))
     # ---- gradual word length ----

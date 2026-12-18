@@ -84,8 +84,8 @@ with sync_playwright() as pw:
     pg.wait_for_timeout(500)
     check('Practice: teaching cards come before the first question', bool(pg.query_selector('.lrn .lcard')))
     for _ in range(8):
-        if not pg.query_selector('.lrn #lnx'): break
-        pg.click('.lrn #lnx'); pg.wait_for_timeout(250)
+        if not pg.query_selector('.lrn #lrnx'): break
+        pg.click('.lrn #lrnx'); pg.wait_for_timeout(250)
     for _ in range(3):
         pg.wait_for_timeout(300)
         if pg.query_selector('#stage .qopts .opt'): break

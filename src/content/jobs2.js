@@ -3,22 +3,22 @@ JB('architect','📐','build',['Architect','Meʼmor','Архитектор','م�
  ['Architects draw plans for houses, schools and masjids.','Meʼmorlar uylar, maktablar va masjidlar loyihasini chizadi.','Архитекторы рисуют проекты домов, школ и мечетей.','يرسم المهندس المعماري مخططات البيوت والمدارس والمساجد.'],
  'Architects imagine a building before it exists. They draw plans and make models so the building is beautiful, strong and comfortable. Think of the blue domes of Samarkand: an architect designed them!',
  'Architects design buildings and spaces, balancing beauty, safety, cost, sunlight and how people will use them. They use CAD and 3D software, follow building codes and work with engineers and clients. Islamic architecture is famous for geometry, courtyards and light.',
- 'College (5-year architecture degree, or 4 + master’s) → paid internship (about 3 years) → licence exam.','Math, art, physics, history','ruler blueprint pencil laptop','shapebuilder girihbreaker patterns','');
+ 'College (5-year architecture degree, or 4 + master’s) → paid internship (about 3 years) → license exam.','Math, art, physics, history','ruler blueprint pencil laptop','shapebuilder girihbreaker patterns','');
 JB('civileng','🌉','build',['Civil engineer','Qurilish muhandisi','Инженер-строитель','مهندس مدني'],
  ['Civil engineers build bridges, roads and tunnels.','Ular koʻprik, yoʻl va tunnellar quradi.','Они строят мосты, дороги и тоннели.','يبني المهندس المدني الجسور والطرق والأنفاق.'],
  'Civil engineers make sure a bridge will not fall down, a road will not crack and clean water reaches every home. They use math to keep cities safe and working.',
  'Civil engineers design and oversee infrastructure: bridges, roads, water systems, dams and airports. They calculate loads, choose materials, plan for floods and earthquakes and manage huge budgets and teams.',
- 'College (civil engineering) → Engineer-in-Training exam → 4 years’ experience → Professional Engineer (PE) licence.','Math, physics, geography','helmet ruler blueprint crane tape','islandbridges balance stack','');
+ 'College (civil engineering) → Fundamentals of Engineering (FE) exam → about 4 years’ experience → PE exam → Professional Engineer (PE) license.','Math, physics, geography','helmet ruler blueprint crane tape','islandbridges balance stack','');
 JB('electrician','💡','build',['Electrician','Elektrik','Электрик','كهربائي'],
  ['Electricians bring electricity safely to lights and plugs.','Elektriklar chiroq va rozetkalarga tokni xavfsiz yetkazadi.','Электрики безопасно проводят ток к лампам и розеткам.','يوصل الكهربائي الكهرباء بأمان إلى المصابيح والمقابس.'],
  'Electricians run wires inside walls, fix broken lights and keep homes safe from shocks and fires. Never touch wires yourself: that is a job for a trained electrician!',
  'Electricians install and repair wiring, panels, lighting and equipment in homes, offices and factories, and increasingly solar systems and EV chargers. It is a skilled trade with strong pay, and you earn while you learn in an apprenticeship.',
- 'High school → paid apprenticeship (about 4 years) → journeyman licence → master electrician.','Math, physics, technical drawing','bulb cable screwdriver gloves ladder','circuit lanternswitch','');
+ 'High school → paid apprenticeship (about 4 years) → journeyman license → master electrician.','Math, physics, technical drawing','bulb cable screwdriver gloves ladder','circuit lanternswitch','');
 JB('plumber','🚰','build',['Plumber','Santexnik','Сантехник','سبّاك'],
- ['Plumbers fix pipes, sinks and water heaters.','Santexniklar quvurlar va jo‘mraklarni tuzatadi.','Сантехники чинят трубы, краны и бойлеры.','يصلح السبّاك الأنابيب والمغاسل وسخّانات الماء.'],
+ ['Plumbers fix pipes, sinks and water heaters.','Santexniklar quvurlar va joʻmraklarni tuzatadi.','Сантехники чинят трубы, краны и бойлеры.','يصلح السبّاك الأنابيب والمغاسل وسخّانات الماء.'],
  'Clean water for wudu and drinking, and dirty water safely away: plumbers make it all happen. They fix leaks before they flood the house.',
  'Plumbers install and repair water supply, drainage, gas lines and heating systems. They read building plans, follow safety codes and solve problems on the spot. Skilled plumbers are always in demand and many run their own businesses.',
- 'High school → apprenticeship (4–5 years) → licence.','Math, physics, chemistry basics','pipe wrench plunger tape','watercycle garage','');
+ 'High school → apprenticeship (4–5 years) → license.','Math, physics, chemistry basics','pipe wrench plunger tape','watercycle garage','');
 JB('carpenter','🪚','build',['Carpenter','Duradgor','Плотник','نجّار'],
  ['Carpenters build things from wood, like tables and doors.','Duradgorlar yogʻochdan stol va eshik yasaydi.','Плотники делают из дерева столы и двери.','يصنع النجّار من الخشب طاولات وأبوابًا.'],
  'Carpenters measure twice and cut once! They build house frames, cupboards and beautiful carved doors. The minbars of old masjids show amazing carpentry with no nails at all.',
@@ -38,22 +38,22 @@ JB('construction','🏗️','build',['Construction worker','Quruvchi','Стро�
  ['Construction workers build houses and tall buildings.','Quruvchilar uylar va baland binolarni quradi.','Строители возводят дома и высокие здания.','يبني عامل البناء البيوت والمباني العالية.'],
  'From the first hole in the ground to the last brick, construction workers build our world. They drive big machines, pour concrete and work as one team.',
  'Construction workers prepare sites, operate equipment, lay bricks, pour concrete and frame structures. Many grow into site supervisors or project managers. Safety training (OSHA) is a must.',
- 'High school → on-the-job training or apprenticeship → safety certificates → specialise.','Math, PE, technical drawing','helmet bricks crane hardhat shovel','stack shapebuilder','');
+ 'High school → on-the-job training or apprenticeship → safety certificates → specialize.','Math, PE, technical drawing','helmet bricks crane hardhat shovel','stack shapebuilder','');
 JB('mecheng','⚙️','build',['Mechanical engineer','Mexanika muhandisi','Инженер-механик','مهندس ميكانيكي'],
  ['Mechanical engineers invent machines, engines and gadgets.','Ular mashina, dvigatel va qurilmalar ixtiro qiladi.','Они придумывают машины, двигатели и приборы.','يخترع المهندس الميكانيكي الآلات والمحركات.'],
  'From bicycles to airplanes, anything that moves was designed by a mechanical engineer. They sketch ideas, build models and test them until they work.',
  'Mechanical engineers design and test machines: engines, robots, medical devices, heating systems. They use physics, CAD, simulations and 3D printing. It is one of the broadest engineering fields.',
- 'College (mechanical engineering) → internships → optional PE licence.','Math, physics, technology','gear wrench printer laptop blueprint','pendulumlab balance','');
-JB('aerospace','🛩️','build',['Aerospace engineer','Aerokosmik muhandis','Авиаинженер','مهندس طيران وفضاء'],
+ 'College (mechanical engineering) → internships → optional PE license.','Math, physics, technology','gear wrench printer laptop blueprint','pendulumlab balance','');
+JB('aerospace','🛩️','build',['Aerospace engineer','Aerokosmik muhandis','Авиакосмический инженер','مهندس طيران وفضاء'],
  ['Aerospace engineers design airplanes and rockets.','Ular samolyot va raketalar loyihalaydi.','Они проектируют самолёты и ракеты.','يصمّم مهندس الطيران الطائرات والصواريخ.'],
- 'How does a heavy plane stay in the sky? Aerospace engineers know! They design wings, engines and rockets, and test them in wind tunnels. Abbas ibn Firnas tried to fly over 1,000 years ago!',
+ 'How does a heavy plane stay in the sky? Aerospace engineers know! They design wings, engines and rockets, and test them in wind tunnels. Abbas ibn Firnas is said to have tried to fly over 1,000 years ago!',
  'Aerospace engineers design aircraft, spacecraft, satellites and drones, working on aerodynamics, propulsion, materials and control systems. Testing and safety reviews are extremely strict.',
  'College (aerospace or mechanical engineering) → internships with airlines, NASA or space companies.','Math, physics, computer science','rocket plane laptop ruler','orbitlab pendulumlab','');
 JB('electeng','🔋','build',['Electrical engineer','Elektr muhandisi','Инженер-электрик','مهندس كهربائي'],
  ['Electrical engineers design things that use electricity.','Ular elektr bilan ishlaydigan narsalarni loyihalaydi.','Они проектируют то, что работает от электричества.','يصمّم المهندس الكهربائي أشياء تعمل بالكهرباء.'],
  'Phones, power stations and electric cars all need electrical engineers. They design circuits, chips and the power grid that lights up your city.',
  'Electrical engineers design circuits, electronics, power systems, chips and communication devices. It includes renewable energy grids, EV batteries and robotics. Strong math and lab skills matter.',
- 'College (electrical engineering) → internships → PE licence for power work.','Math, physics, computer science','battery bulb cable laptop','circuit lanternswitch binarylanterns','');
+ 'College (electrical engineering) → internships → PE license for power work.','Math, physics, computer science','battery bulb cable laptop','circuit lanternswitch binarylanterns','');
 JB('interior','🛋️','build',['Interior designer','Interyer dizayneri','Дизайнер интерьера','مصمّم داخلي'],
  ['Interior designers make rooms cozy and beautiful.','Ular xonalarni shinam va chiroyli qiladi.','Они делают комнаты уютными и красивыми.','يجعل المصمّم الداخلي الغرف مريحة وجميلة.'],
  'Interior designers choose colors, furniture, lights and rugs so a room feels just right, whether it is a bedroom, a classroom or a prayer room.',
@@ -65,7 +65,7 @@ JB('solar','☀️','build',['Solar panel installer','Quyosh paneli oʻrnatuvchi
  'Solar photovoltaic installers mount panels, wire inverters and batteries and connect systems to the grid. It is one of the fastest-growing jobs, needs comfort with heights and careful electrical safety.',
  'Short training course or community college → NABCEP certification; electricians can add solar skills.','Physics, math','sun cable ladder helmet battery','circuit','n');
 JB('windtech','🌬️','build',['Wind turbine technician','Shamol turbinasi texnigi','Техник ветряных турбин','فنّي توربينات الرياح'],
- ['Wind technicians climb giant windmills to keep them spinning.','Ular ulkan shamol tegirmonlariga chiqib, ularni ishlatadi.','Они забираются на огромные ветряки и чинят их.','يتسلّق الفنّي طواحين الهواء العملاقة ليبقيها تدور.'],
+ ['Wind technicians climb giant windmills to keep them spinning.','Ular ulkan shamol turbinalariga chiqib, ularni soz holda saqlaydi.','Они забираются на огромные ветряки и чинят их.','يتسلّق الفنّي طواحين الهواء العملاقة ليبقيها تدور.'],
  'Wind turbines are taller than a 20-floor building! Technicians climb up with safety ropes, check the blades and gears and keep clean power flowing.',
  'Wind turbine technicians inspect, maintain and repair turbines, onshore and offshore. It needs head-for-heights fitness, mechanical and electrical skills and strict safety training; demand is growing fast.',
  'Community college or technical school (1–2 years) → safety certificates (GWO).','Physics, math, technology','wind wrench helmet ladder','pendulumlab','n');
@@ -76,7 +76,7 @@ JB('evtech','🔌','build',['Electric car technician','Elektromobil texnigi','Т
  'Auto technician training → EV/high-voltage certification.','Physics, electronics, math','plug battery laptop gloves car','circuit garage','n');
 JB('farmer','🚜','nature',['Farmer','Fermer','Фермер','مزارع'],
  ['Farmers grow the food we eat and care for farm animals.','Fermerlar biz yeydigan ovqatni yetishtiradi.','Фермеры выращивают еду и ухаживают за животными.','يزرع المزارع طعامنا ويعتني بحيوانات المزرعة.'],
- 'Farmers wake up early to plant seeds, water crops and feed sheep and cows. Without farmers we would have no bread, rice, fruit or vegetables. The Prophet ﷺ said planting a tree is a charity!',
+ 'Farmers wake up early to plant seeds, water crops and feed sheep and cows. Without farmers we would have no bread, rice, fruit or vegetables. The Prophet ﷺ said that when people or animals eat from a tree you planted, it counts as charity!',
  'Modern farming is a business and a science: soil testing, weather data, GPS tractors, drones and irrigation planning. Farmers manage money, workers and animal welfare, and many choose organic or regenerative methods.',
  'Grow up helping on a farm or study agriculture (2–4 years) → start small or manage a farm.','Biology, chemistry, math, business','tractor seed water bucket','gardenplots plantlab feedcamel','');
 JB('zookeeper','🪣','nature',['Zookeeper','Hayvonot bogʻi xodimi','Смотритель зоопарка','حارس حديقة الحيوانات'],
@@ -97,7 +97,7 @@ JB('beekeeper','🍯','nature',['Beekeeper','Asalarichi','Пчеловод','ن�
 JB('gardener','🌷','nature',['Gardener / landscaper','Bogʻbon','Садовник / ландшафтный дизайнер','بستاني'],
  ['Gardeners grow flowers, trees and beautiful gardens.','Bogʻbonlar gullar, daraxtlar va chiroyli bogʻlar oʻstiradi.','Садовники выращивают цветы, деревья и сады.','يزرع البستاني الزهور والأشجار والحدائق الجميلة.'],
  'Gardeners plan where each plant grows best, dig, plant, water and trim. The famous Islamic gardens, like those in Spain, have fountains and paths that remind people of Jannah.',
- 'Landscapers and garden designers plan and maintain outdoor spaces, choosing plants for climate and water use. Landscape architects design parks and public spaces and need a licence.',
+ 'Landscapers and garden designers plan and maintain outdoor spaces, choosing plants for climate and water use. Landscape architects design parks and public spaces and need a license.',
  'On-the-job learning or horticulture courses; landscape architecture is a college degree.','Biology, art, math','shears seed water flower shovel','gardenplots plantlab','');
 JB('wildphoto','📷','nature',['Wildlife photographer','Yovvoyi tabiat fotografi','Фотограф дикой природы','مصوّر الحياة البرية'],
  ['Wildlife photographers take pictures of animals in nature.','Ular tabiatdagi hayvonlarni suratga oladi.','Они фотографируют животных в природе.','يلتقط مصوّر الحياة البرية صور الحيوانات في الطبيعة.'],
@@ -112,13 +112,13 @@ JB('artist','🖌️','art',['Artist / illustrator','Rassom','Художник /
 JB('calligrapher','🖋️','art',['Calligrapher','Xattot','Каллиграф','خطّاط'],
  ['Calligraphers write letters so beautifully they become art.','Xattotlar harflarni chiroyli yozib, sanʼat asariga aylantiradi.','Каллиграфы пишут буквы так красиво, что это искусство.','يكتب الخطّاط الحروف بجمال حتى تصبح فنًّا.'],
  'Islamic calligraphers use reed pens (qalam) and special ink to write words in flowing shapes. You can see their art on masjid walls, books and even coins.',
- 'Calligraphers master scripts such as Naskh, Thuluth or Diwani through years of practice with a teacher, often earning an ijazah (licence). Work includes art commissions, book design, logos and teaching.',
+ 'Calligraphers master scripts such as Naskh, Thuluth or Diwani through years of practice with a teacher, often earning an ijazah (license). Work includes art commissions, book design, logos and teaching.',
  'Study with a master calligrapher (years) → ijazah → commissions and teaching.','Art, Arabic, history','ink paper brush ruler','letters girihbreaker','');
 JB('animator','🎞️','art',['Animator','Animator','Аниматор (мультипликатор)','رسّام رسوم متحركة'],
  ['Animators make drawings move in cartoons and games.','Animatorlar rasmlarni multfilm va oʻyinlarda harakatlantiradi.','Аниматоры оживляют рисунки в мультфильмах и играх.','يحرّك رسّام الرسوم المتحركة الرسوم في الأفلام والألعاب.'],
  'To make a character walk, animators draw or pose it many times, each a tiny bit different. Played fast, the pictures come alive!',
  'Animators create 2D or 3D motion for films, games, ads and education using software like Blender or Toon Boom. It takes patience, drawing skill and an eye for timing; teams are large and deadlines tight.',
- 'Animation school or a strong demo reel → studio or freelance work.','Art, computer graphics, physics (motion)','tablet laptop pencil film','patternturtle picturegrid','n');
+ 'Animation school or a strong demo reel → studio or freelance work.','Art, computer graphics, physics (motion)','tablet laptop pencil film','patternturtle picturegrid','');
 JB('fashion','🧵','art',['Fashion designer','Moda dizayneri','Модельер','مصمّم أزياء'],
  ['Fashion designers create new clothes and styles.','Ular yangi kiyim va uslublar yaratadi.','Модельеры придумывают новую одежду.','يصمّم مصمّم الأزياء ملابس وأنماطًا جديدة.'],
  'Fashion designers sketch clothes, choose fabrics and colors and make samples. Modest fashion designers create beautiful clothes that follow Islamic values.',
@@ -132,7 +132,7 @@ JB('graphic','🎨','art',['Graphic designer','Grafik dizayner','Графиче�
 JB('photographer','📸','art',['Photographer','Fotograf','Фотограф','مصوّر'],
  ['Photographers take pictures of people, places and events.','Fotograflar odamlar va voqealarni suratga oladi.','Фотографы снимают людей, места и события.','يلتقط المصوّر صور الناس والأماكن والمناسبات.'],
  'Photographers know how light, angles and timing make a great picture. They photograph products, weddings, news and nature.',
- 'Photographers specialise in areas such as products, events, journalism or real estate. Editing software, lighting and business skills (pricing, contracts, marketing) are as important as the camera.',
+ 'Photographers specialize in areas such as products, events, journalism or real estate. Editing software, lighting and business skills (pricing, contracts, marketing) are as important as the camera.',
  'Practice + portfolio; photography courses help → freelance or studio.','Art, physics (light), business','camera light laptop','mirrors','');
 JB('potter','🏺','art',['Potter','Kulol','Гончар','خزّاف'],
  ['Potters make bowls and vases from clay.','Kulollar loydan kosa va koʻzalar yasaydi.','Гончары делают из глины миски и вазы.','يصنع الخزّاف الأوعية والمزهريات من الطين.'],
@@ -163,42 +163,42 @@ JB('youtuber','🎥','media',['YouTuber / video creator','YouTuber / video bloge
  ['Video creators make videos to teach or show fun things online.','Ular internetda oʻrgatuvchi yoki qiziqarli videolar yaratadi.','Видеоблогеры снимают видео, чтобы учить и радовать.','يصنع صانع المحتوى فيديوهات تعلّم أو تمتع الناس.'],
  'Video creators plan an idea, film it, edit it and share it online. The best ones teach something useful, like science experiments or cooking. Being online is for grown-ups first: YouTube asks you to be 13+, and kids need their parents’ help.',
  'Creators research topics, write scripts, film, edit, design thumbnails and study analytics. Income comes from ads, sponsors and products, but most channels earn little, so treat it as a business. Protect your privacy, be honest about sponsorships and keep good intentions: what you post stays online.',
- 'Practise filming and editing offline → start a channel at 13+ with parent help → build skills (writing, editing, business).','English, art, computer skills, business','video mic light laptop film','sentencebuilder','ng');
+ 'Practice filming and editing offline → start a channel at 13+ with parent help → build skills (writing, editing, business).','English, art, computer skills, business','video mic light laptop film','sentencebuilder','ng');
 JB('influencer','📱','media',['Social media creator (influencer)','Ijtimoiy tarmoq bloggeri','Блогер в соцсетях','مؤثّر على وسائل التواصل'],
- ['Influencers share ideas and tips online with many followers.','Ular internetda koʻp kuzatuvchilar bilan gʻoya va maslahatlar ulashadi.','Блогеры делятся идеями и советами с подписчиками.','يشارك المؤثّر أفكارًا ونصائح مع متابعين كثيرين.'],
+ ['Influencers share good ideas and tips online. You must be 13+ and have a parent’s help.','Blogerlar internetda foydali gʻoya va maslahatlar ulashadi. Buning uchun 13 yoshdan katta boʻlish va ota-ona yordami kerak.','Блогеры делятся полезными идеями в интернете. Для этого нужно 13+ и помощь родителей.','يشارك المؤثّر أفكارًا مفيدة على الإنترنت. يجب أن يكون عمرك 13+ وبمساعدة والديك.'],
  'Influencers post photos and short videos about cooking, sports, faith or crafts. Many people listen to them, so they must be honest and kind. Social media is for age 13 and up, with a parent’s help.',
  'Creators build an audience around a topic and partner with brands. It means consistent content, community management, honest ad disclosure (required by law), and handling negative comments. Influence is an amanah (trust): recommend only what you truly believe is good.',
  'Learn photography, writing and marketing → start at 13+ with parent supervision → treat it as a small business.','English, art, business, psychology','phone camera chat graph light','sentencebuilder','ng');
 JB('streamer','🔴','media',['Game streamer','Oʻyin striyeri','Стример игр','مذيع ألعاب مباشر'],
- ['Streamers play video games live while people watch and chat.','Striyerlar video oʻyinlarni jonli efirda oʻynaydi.','Стримеры играют в игры в прямом эфире.','يلعب المذيع ألعاب الفيديو بثًا مباشرًا ويتحدث مع المشاهدين.'],
+ ['Streamers play games live online. It is for older kids and grown-ups, with a parent’s OK.','Strimerlar oʻyinlarni jonli efirda oʻynaydi. Bu katta bolalar va kattalar uchun, ota-ona ruxsati bilan.','Стримеры играют в игры в прямом эфире. Это для ребят постарше и взрослых — с разрешения родителей.','يلعب المذيع ألعابًا بثًّا مباشرًا. هذا للأكبر سنًّا وبإذن الوالدين.'],
  'Streamers play games, explain their moves and talk with viewers in real time. It looks like fun, but good streamers plan schedules, keep chat friendly and take breaks. Live streaming needs a grown-up’s OK and age rules (usually 13+).',
  'Streamers broadcast on platforms such as Twitch or YouTube, earning from subscriptions, ads and sponsors. It needs equipment, consistency, moderation tools and healthy limits on screen time and sleep. Few earn a living, so pair it with other skills like editing or game design.',
  'Learn games, speaking and editing → stream at 13+ with parent rules → build a community.','English, computer skills, business','controller mic headphones rec screen','','ng');
 JB('podcaster','🎙️','media',['Podcaster','Podkast boshlovchisi','Подкастер','صانع بودكاست'],
- ['Podcasters make talk shows people can listen to anytime.','Ular istalgan vaqtda tinglash mumkin boʻlgan suhbatlar yozadi.','Подкастеры записывают передачи, которые можно слушать.','يصنع صانع البودكاست برامج حوارية يُستمع إليها في أي وقت.'],
+ ['Podcasters make talk shows people can listen to anytime.','Ular istalgan vaqtda tinglash mumkin boʻlgan suhbatlarni yozib oladi.','Подкастеры записывают передачи, которые можно слушать.','يصنع صانع البودكاست برامج حوارية يُستمع إليها في أي وقت.'],
  'Podcasters pick a topic, invite guests, ask good questions and record their voices. Some podcasts teach history or stories of the Prophets!',
  'Podcasters plan episodes, interview guests, record and edit audio and grow listeners. Good research, clear speaking and editing skills matter; income comes from sponsors and listener support.',
- 'Practise recording and interviewing → start a show (with parent help if under 18).','English, speaking, computer skills','mic headphones laptop notebook','','n');
+ 'Practice recording and interviewing offline → share episodes only with a parent’s permission and account → protect your privacy (no full name, school or address on air).','English, speaking, computer skills','mic headphones laptop notebook','','ng');
 JB('editor','🎞️','media',['Video editor','Video montajchi','Видеомонтажёр','محرّر فيديو'],
  ['Video editors cut and join video clips to tell a great story.','Ular videolarni kesib, ajoyib hikoya yaratadi.','Они монтируют видео в интересную историю.','يقصّ محرّر الفيديو المقاطع ويجمعها ليروي قصة رائعة.'],
  'Video editors choose the best moments, add titles and make everything flow. A good edit can make a simple video exciting.',
  'Editors work on films, ads, news and online content with tools like Premiere or DaVinci Resolve. Pacing, sound and color are part of the craft; many creators hire editors.',
- 'Edit your own videos → courses or film school → assistant editor → editor.','Art, computer skills, English','film laptop headphones screen','timeline','n');
+ 'Edit your own videos → courses or film school → assistant editor → editor.','Art, computer skills, English','film laptop headphones screen','timeline','');
 JB('translator','🔤','media',['Translator / interpreter','Tarjimon','Переводчик','مترجم'],
- ['Translators help people who speak different languages understand each other.','Tarjimonlar turli tillarda gapiradigan odamlarga yordam beradi.','Переводчики помогают людям понимать друг друга.','يساعد المترجم الناس الذين يتكلمون لغات مختلفة على التفاهم.'],
+ ['Translators help people who speak different languages understand each other.','Tarjimonlar turli tillarda gapiradigan odamlarga bir-birini tushunishga yordam beradi.','Переводчики помогают людям понимать друг друга.','يساعد المترجم الناس الذين يتكلمون لغات مختلفة على التفاهم.'],
  'Translators change words from one language to another, like English to Arabic, without losing the meaning. Interpreters do it out loud, right away!',
  'Translators work on written texts (legal, medical, books, apps); interpreters speak in hospitals, courts and conferences. Knowing two languages well is the start; culture and specialist vocabulary make you excellent.',
  'Become strong in 2+ languages → translation courses or degree → certification (e.g., ATA, court or medical).','Languages, English, writing','dict book laptop headphones','languages listentap phrasebuilder','');
 JB('librarian','📚','media',['Librarian','Kutubxonachi','Библиотекарь','أمين مكتبة'],
  ['Librarians help you find the perfect book.','Kutubxonachilar sizga eng yaxshi kitobni topishga yordam beradi.','Библиотекари помогают найти нужную книгу.','يساعدك أمين المكتبة على إيجاد الكتاب المناسب.'],
- 'Librarians organise thousands of books so anyone can find them. They run story time and help with research. The House of Wisdom in Baghdad was one of history’s greatest libraries!',
+ 'Librarians organize thousands of books so anyone can find them. They run story time and help with research. The House of Wisdom in Baghdad was one of history’s greatest libraries!',
  'Librarians manage collections, teach research and digital skills, run community programs and protect access to information. School, public, university and law libraries all need them.',
  'College → Master of Library Science (MLS).','English, history, computer skills','book calendar laptop magnifier','readmatch storycheck','');
 JB('socialmgr','💬','media',['Social media manager','SMM menejer','SMM-менеджер','مدير وسائل التواصل'],
  ['Social media managers post news for shops and groups online.','Ular doʻkonlar va tashkilotlar uchun internetda xabar joylaydi.','Они ведут страницы магазинов и организаций.','ينشر مدير وسائل التواصل أخبار المتاجر والمؤسسات.'],
  'Shops, masjids and charities share news online. Social media managers plan posts, answer messages kindly and see what people like most.',
  'Social media managers plan content calendars, write posts, design simple graphics, answer the community and read analytics. Clear writing and good judgement about privacy and tone are essential.',
- 'Marketing or communications study, or a portfolio managing real accounts → agency or in-house roles.','English, art, business','phone calendar graph chat','datadetective','n');
+ 'Marketing or communications study, or a portfolio managing real accounts → agency or in-house roles.','English, art, business','phone calendar graph chat','datadetective','ng');
 JB('comic','✏️','media',['Comic artist','Komiks rassomi','Автор комиксов','رسّام قصص مصوّرة'],
  ['Comic artists tell stories with pictures and speech bubbles.','Ular rasm va gap pufakchalari bilan hikoya qiladi.','Они рассказывают истории в картинках.','يروي رسّام القصص المصوّرة الحكايات بالصور والفقاعات.'],
  'Comic artists write a story, plan it in boxes called panels and draw the action. Some make webcomics that people read on their phones.',

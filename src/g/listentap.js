@@ -35,7 +35,7 @@ G('listentap',{title:'Listen & Tap',subj:'World languages',ages:[2,6],langs:'EN 
  // one picture per sticker (no two words share a picture on screen)
  // ages 2–3: first words only (vocab age 2); 4–5: simple nouns (age ≤4, a few ≤5 at the top steps); 6+: harder words step by step
  function pool(){const st=tier(ctx,5),maxAge=age<=3?2:age===4?4:age===5?(st>=3?5:4):Math.min(7,4+st);const seen=new Set();
-  return vocabPick({pic:true,age:maxAge}).filter(v=>{if(seen.has(v.img))return false;seen.add(v.img);return !!word(v)})}
+  const P=vocabPick({pic:true,age:maxAge}).filter(v=>{if(seen.has(v.img))return false;seen.add(v.img);return !!word(v)});return lenGate(P,ctx,v=>word(v),{lang:lg,need:10})}// longer words as levels rise
  // non-repeating draw per language
  function draw(P,n){p.ltDeck=p.ltDeck||{};let d=(p.ltDeck[lg]||[]).filter(k=>P.some(v=>v.en===k));
   const out=[];let guard=0;while(out.length<n&&guard++<200){if(!d.length)d=shuffle(P.map(v=>v.en)).filter(k=>!out.includes(k));const k=d.shift();if(k&&!out.includes(k))out.push(k)}

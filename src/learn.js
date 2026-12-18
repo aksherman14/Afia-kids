@@ -209,7 +209,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
     if(moved){b.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY);b.style.pointerEvents='';const tt=t&&t.closest('.cmt:not(.done)');if(tt&&e.type==='pointerup')tryPut(b,tt);else b.style.transform=''}
     else{$$('.cml',el).forEach(x=>x.classList.remove('sel'));sel=b;b.classList.add('sel');say(lSnd(lang,set[+b.dataset.k].ch),lang)}}})}
  // ---- Missing letter (picture + word with a gap) ----
- function missing(sc){const words=ALPHA[lang].items.filter(x=>!x.note&&!/[\s-]/.test(x.word)),ord=lOrder(lang),known=new Set(ord.slice(0,poolN(ord.length)).map(x=>x.ch));const anyPos=tier(ctx,3)>=1;let last=null;
+ function missing(sc){const words=lenGate(ALPHA[lang].items.filter(x=>!x.note&&!/[\s-]/.test(x.word)),ctx,x=>x.word,{lang,need:5}),ord=lOrder(lang),known=new Set(ord.slice(0,poolN(ord.length)).map(x=>x.ch));const anyPos=tier(ctx,3)>=1;let last=null;
   lSeries(sc,{n:6,skill:'letters:missing',auto:true,make(){let it,parts,cand;
    for(let k=0;k<30;k++){it=pick(words);if(it===last)continue;parts=lSplit(lang,it.word);cand=parts.map((x,i)=>i).filter(i=>parts[i].ch&&(anyPos||i===0));if(cand.length&&(k>20||known.has(parts[0].ch)))break}
    last=it;const pos=anyPos?pick(cand):0,ans=parts[pos].ch,cs=x=>pos===0?x:lLow(lang,x);

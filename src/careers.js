@@ -68,6 +68,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
  subj:'Reading',kind:'game',ages:[6,99],noLevel:true,noGrade:true,noHow:true,
  run(ctx){
   const p=ctx.p,el=ctx.el,l=['en','uz','ru','ar'].includes(ctx.lang)?ctx.lang:'en',T=k=>JOB_T[k][l]||JOB_T[k].en,la=l!=='en'?` lang="${l}"${l==='ar'?' dir="rtl"':''}`:'';
+  const rtl=l==='ar';el.setAttribute('dir',rtl?'rtl':'ltr');const AL=rtl?'→':'←',AR=rtl?'←':'→';
   const tier=jobTier(p);p.dreams=Array.isArray(p.dreams)?p.dreams:[];
   const st=RUNS['jobs:'+p.id]=RUNS['jobs:'+p.id]||{c:'',q:'',v:'list'};
   css('careers',`.jb-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.jb-top input{flex:1;min-width:160px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#ddd);font:inherit}
@@ -94,7 +95,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   const show=id=>{const j=JOBS.find(x=>x.id===id);if(!j)return list();st.v=id;
    const line=jobLine(j,l),long=l==='en'&&tier>=1?(tier===1?j.m:j.o):'';const speak=long||line;
    const acts=j.a.filter(a=>ACT[a]&&(p.role==='parent'||(allowed(p,a)&&fitsAge(p,ACT[a]))));
-   el.innerHTML=`<div class="jb-row" style="margin-top:0"><button class="btn" id="jbback"${la}>← ${esc(T('back'))}</button></div>
+   el.innerHTML=`<div class="jb-row" style="margin-top:0"><button class="btn" id="jbback"${la}>${AL} ${esc(T('back'))}</button></div>
    <div class="jb-hero">${jobPic(j,true)}<div><h2${la}>${esc(jobTitle(j,l))}</h2><small class="muted"${la}>${JOB_CATS.find(c=>c[0]===j.c)[1]} ${esc(jobCat(j.c,l))}</small></div></div>
    <p class="jb-p"${la}>${esc(line)}</p>${long?`<p class="jb-p">${esc(long)}</p>`:''}
    ${p.muted?'':`<button class="say" id="jbsay">${SPK}<span class="lbl"${la}>${esc(T('listen'))}</span></button>`}
@@ -102,7 +103,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
    ${j.f.includes('g')?`<div class="jb-box jb-warn"${la}>⚠️ ${esc(T('grown'))}</div>`:''}
    ${l==='en'&&tier===2?`<div class="jb-box"><h3>${esc(T('path'))}</h3>${esc(j.p)}</div><div class="jb-box"><h3>${esc(T('subj'))}</h3>${esc(j.s)}</div>`:''}
    ${acts.length?`<h3${la}>${esc(T('try'))}</h3><div class="jb-acts">${acts.map(a=>`<button class="btn" data-a="${a}"><span${langAttr()}>${esc(aT(a))}</span></button>`).join('')}</div>`:''}
-   <div class="jb-row"><button class="btn ${isD(j.id)?'':'pri'}" id="jbheart"${la}>${isD(j.id)?esc(T('wanted')):'♡ '+esc(T('want'))}</button><button class="btn" id="jbnext"${la}>${esc(T('next'))} →</button></div>`;
+   <div class="jb-row"><button class="btn ${isD(j.id)?'':'pri'}" id="jbheart"${la}>${isD(j.id)?esc(T('wanted')):'♡ '+esc(T('want'))}</button><button class="btn" id="jbnext"${la}>${esc(T('next'))} ${AR}</button></div>`;
    ctx.play('careers');
    $('#jbback',el).onclick=list;$('#jbheart',el).onclick=()=>{toggle(j.id);show(j.id)};
    const pool=JOBS.filter(x=>!st.c||(st.c==='dreams'?isD(x.id):x.c===st.c));const i=pool.findIndex(x=>x.id===j.id);
@@ -110,7 +111,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
    if($('#jbsay',el))$('#jbsay',el).onclick=e=>say(speak,l,e.currentTarget);
    $$('[data-a]',el).forEach(b=>b.onclick=()=>openAct(b.dataset.a));
    if(ctx.pre||tier===0)ctx.say(line,l);
-   el.scrollIntoView&&el.scrollIntoView({block:'start'});
+   try{scrollTo({top:0})}catch(e){scrollTo(0,0)}const bk=$('#jbback',el);if(bk)bk.focus({preventScroll:true});
   };
   const quiz=(n,w)=>{st.v='quiz';
    if(n>=JOB_Q.length){const top=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);

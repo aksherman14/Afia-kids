@@ -108,6 +108,8 @@ body.inact #backLbl{position:static;width:auto;height:auto;clip:auto}body.inact 
 .starb{position:absolute;top:10px;right:10px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brass);display:grid;place-items:center;padding:0}
 .starb svg{width:24px;height:24px}.starb.on{background:var(--brass);color:#fff;border-color:var(--brass)}
 .starb.inl{position:static;display:inline-grid;vertical-align:middle;margin-left:6px;width:42px;height:42px}
+.win.howto{position:fixed;inset:0;z-index:1050;background:rgb(0 0 0/.35)}
+#hhow.starb.inl{width:56px;height:56px;font-size:22px}@media(max-width:430px){.brand i{display:none}.top{grid-template-columns:auto 1fr auto}#whoBtn{min-width:72px;max-width:42vw}}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
 .catt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:150px;padding:16px;border-radius:var(--afia-radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--tint) 0%,var(--card) 85%);box-shadow:var(--sh)}
 :root[data-theme=dark] .catt{background:var(--card)}
@@ -373,7 +375,7 @@ const JOB_CATS=[
  ['tech','💻','Technology','Texnologiya','Технологии','التقنية'],
  ['build','🏗️','Building & making','Qurish va yasash','Строить и создавать','البناء والصنع'],
  ['nature','🌿','Nature & animals','Tabiat va hayvonlar','Природа и животные','الطبيعة والحيوانات'],
- ['art','🎨','Art & design','San’at va dizayn','Искусство и дизайн','الفن والتصميم'],
+ ['art','🎨','Art & design','Sanʼat va dizayn','Искусство и дизайн','الفن والتصميم'],
  ['media','🎙️','Media & stories','Media va hikoyalar','Медиа и истории','الإعلام والقصص'],
  ['biz','📈','Business & money','Biznes va pul','Бизнес и деньги','الأعمال والمال'],
  ['food','🍳','Food','Taom','Еда','الطعام'],
@@ -402,7 +404,7 @@ const JOB_TOOLS={
  gear:['⚙️','Gears','Tishli gʻildiraklar','Шестерёнки','تروس'],arm:['🦾','Robot arm','Robot qoʻl','Рука робота','ذراع آلية'],battery:['🔋','Battery','Batareya','Батарея','بطارية'],sensor:['📡','Sensors','Sensorlar','Датчики','مستشعرات'],
  drone:['🛸','Drone','Dron','Дрон','طائرة مسيّرة'],printer:['🖨️','3D printer','3D printer','3D-принтер','طابعة ثلاثية الأبعاد'],cable:['🔌','Cables','Kabellar','Кабели','كابلات'],router:['📶','Router','Router','Роутер','موجّه الشبكة'],
  ruler:['📐','Ruler & set square','Chizgʻich','Линейка и угольник','مسطرة وزاوية'],blueprint:['📘','Blueprints','Chizmalar','Чертежи','مخططات'],helmet:['⛑️','Hard hat','Kaska','Каска','خوذة'],crane:['🏗️','Crane','Kran','Подъёмный кран','رافعة'],
- bricks:['🧱','Bricks','Gʻishtlar','Кирпичи','طوب'],wrench:['🔧','Wrench','Kalit','Гаечный ключ','مفتاح ربط'],screwdriver:['🪛','Screwdriver','Otvyortka','Отвёртка','مفك'],saw:['🪚','Saw','Arra','Пила','منشار'],
+ bricks:['🧱','Bricks','Gʻishtlar','Кирпичи','طوب'],wrench:['🔧','Wrench','Gayka kaliti','Гаечный ключ','مفتاح ربط'],screwdriver:['🪛','Screwdriver','Otvyortka','Отвёртка','مفك'],saw:['🪚','Saw','Arra','Пила','منشار'],
  bulb:['💡','Light bulb','Lampochka','Лампочка','مصباح'],pipe:['🚰','Pipes','Quvurlar','Трубы','أنابيب'],plunger:['🪠','Plunger','Vantuz','Вантуз','مضخة التسليك'],tape:['📏','Tape measure','Ruletka','Рулетка','شريط القياس'],
  fire:['🔥','Welding torch','Payvandlash moslamasi','Сварочная горелка','شعلة اللحام'],car:['🚗','Car','Mashina','Машина','سيارة'],tire:['🛞','Tires','Shinalar','Шины','إطارات'],sun:['☀️','Solar panels','Quyosh panellari','Солнечные панели','ألواح شمسية'],wind:['🌬️','Wind turbine','Shamol turbinasi','Ветряк','توربين الرياح'],
  plug:['🔌','Charger','Quvvatlagich','Зарядка','شاحن'],sofa:['🛋️','Furniture','Mebel','Мебель','أثاث'],palette:['🎨','Color samples','Rang namunalari','Образцы цвета','عينات ألوان'],
@@ -440,19 +442,19 @@ const JB=(id,e,c,t,y,m,o,p,s,tl,a,f)=>JOBS.push({id,e,c,t,y,m,o,p,s,tl:tl.split(
 // "Who do I want to be?" jobs, part 1: health, science & space, technology
 JB('doctor','🩺','health',['Doctor','Shifokor','Врач','طبيب'],
  ['Doctors find out why people feel sick and help them get well again.','Shifokorlar odamlar nega kasal boʻlganini aniqlab, ularni davolaydi.','Врачи узнают, почему человеку плохо, и помогают ему выздороветь.','يكتشف الطبيب سبب المرض ويساعد الناس على الشفاء.'],
- 'Doctors are body detectives. They listen to your heart, ask clues about how you feel, order tests and solve the mystery of what is wrong. Then they choose the best medicine or treatment. Some doctors care for babies, some for hearts, some for bones!',
+ 'Doctors are body detectives. They listen to your heart, ask questions about how you feel, order tests and solve the mystery of what is wrong. Then they choose the best medicine or treatment. Some doctors care for babies, some for hearts, some for bones!',
  'Doctors diagnose and treat illness and injury. A family doctor sees all kinds of patients; specialists focus on one area such as children (pediatrics), the heart (cardiology) or the skin (dermatology). The work mixes science, careful listening and quick decisions, and it never stops changing as medicine discovers new treatments.',
- 'College (pre-med) → medical school (4 years) → residency training (3–7 years) → licence.','Biology, chemistry, math, English','steth thermo pills chart xray','bodybuilder quizscience','');
+ 'College (pre-med) → medical school (4 years) → residency training (3–7 years) → license.','Biology, chemistry, math, English','steth thermo pills chart xray','bodybuilder quizscience','');
 JB('nurse','💉','health',['Nurse','Hamshira','Медсестра / медбрат','ممرض'],
  ['Nurses take care of sick people, give medicine and make them feel safe.','Hamshiralar bemorlarga gʻamxoʻrlik qiladi, dori beradi va ularni tinchlantiradi.','Медсёстры ухаживают за больными, дают лекарства и успокаивают.','يعتني الممرض بالمرضى ويعطيهم الدواء ويشعرهم بالأمان.'],
  'Nurses are the heroes you see most in a hospital. They check your temperature and blood pressure, give shots and medicine, clean wounds and explain what is happening. Doctors depend on nurses to notice when a patient gets better or worse.',
- 'Registered nurses run patient care day and night: they monitor vital signs, give medicines and IVs, spot warning signs early and teach patients and families. Nurses can specialise in emergency, children, surgery or intensive care, and nurse practitioners can diagnose and prescribe.',
- 'Nursing degree (2–4 years) → nursing licence exam (NCLEX) → optional master’s to become a nurse practitioner.','Biology, chemistry, health, psychology','thermo syringe bandage pills chart','bodybuilder','');
+ 'Registered nurses run patient care day and night: they monitor vital signs, give medicines and IVs, spot warning signs early and teach patients and families. Nurses can specialize in emergency, children, surgery or intensive care, and nurse practitioners can diagnose and prescribe.',
+ 'Nursing degree (2–4 years) → nursing license exam (NCLEX) → optional master’s to become a nurse practitioner.','Biology, chemistry, health, psychology','thermo syringe bandage pills chart','bodybuilder','');
 JB('dentist','🦷','health',['Dentist','Tish shifokori','Стоматолог','طبيب أسنان'],
  ['Dentists keep your teeth clean, strong and shiny.','Tish shifokori tishlaringizni toza va mustahkam saqlaydi.','Стоматолог следит, чтобы зубы были чистыми и крепкими.','يحافظ طبيب الأسنان على أسنانك نظيفة وقوية.'],
  'Dentists use a tiny mirror to look at every tooth, find holes called cavities and fix them. They teach kids how to brush, and some even straighten teeth with braces. Remember: the Prophet ﷺ loved the miswak for clean teeth!',
  'Dentists prevent and treat problems of the teeth, gums and mouth: fillings, cleanings, root canals, crowns and X-rays. Orthodontists straighten teeth; oral surgeons operate on the jaw. It needs steady hands, an eye for detail and a calm manner with nervous patients.',
- 'College → dental school (4 years) → licence; specialties take 2–3 more years.','Biology, chemistry, art (fine hand skills)','mirror drill toothbrush xray gloves','bodybuilder','');
+ 'College → dental school (4 years) → license; specialties take 2–3 more years.','Biology, chemistry, art (fine hand skills)','mirror drill toothbrush xray gloves','bodybuilder','');
 JB('surgeon','🔪','health',['Surgeon','Jarroh','Хирург','جرّاح'],
  ['Surgeons fix problems inside the body with very careful hands.','Jarrohlar tana ichidagi muammolarni juda ehtiyotkor qoʻllar bilan tuzatadi.','Хирурги очень аккуратно лечат то, что внутри тела.','يصلح الجرّاح مشاكل داخل الجسم بيدين دقيقتين جدًا.'],
  'Surgeons are doctors who operate. While the patient sleeps safely, the surgeon and a whole team fix a broken bone, take out a bad appendix or even repair a heart. Some surgeons use robot arms to make tiny, super-precise cuts.',
@@ -462,8 +464,8 @@ JB('pharmacist','💊','health',['Pharmacist','Farmatsevt','Фармацевт',
  ['Pharmacists know all about medicines and give you the right one.','Farmatsevtlar dorilar haqida hamma narsani biladi va toʻgʻrisini beradi.','Фармацевт знает всё о лекарствах и даёт нужное.','يعرف الصيدلي كل شيء عن الأدوية ويعطيك الدواء المناسب.'],
  'Pharmacists are medicine experts. They read the doctor’s note, prepare the medicine and explain how much to take and when. They also check that two medicines will not fight each other inside your body.',
  'Pharmacists dispense prescriptions, check doses and drug interactions, and advise patients on side effects. They work in community pharmacies, hospitals and drug research. Some help design halal-friendly versions of medicines, for example capsules without pork gelatin.',
- 'College → Doctor of Pharmacy (PharmD, 4 years) → licence exam.','Chemistry, biology, math','pills scale testtube chart label','buildatom','');
-JB('paramedic','🚑','health',['Paramedic','Tez yordam shifokori','Фельдшер скорой помощи','مسعف'],
+ 'College → Doctor of Pharmacy (PharmD, 4 years) → license exam.','Chemistry, biology, math','pills scale testtube chart label','buildatom','');
+JB('paramedic','🚑','health',['Paramedic','Tez yordam feldsheri','Фельдшер скорой помощи','مسعف'],
  ['Paramedics race in an ambulance to help people in an emergency.','Ular tez yordam mashinasida shoshilinch yordamga yetib boradi.','Они мчатся на скорой, чтобы спасать людей.','يسرع المسعف بسيارة الإسعاف لمساعدة الناس في الطوارئ.'],
  'When someone calls 911, paramedics are often first on the scene. They stay calm, check breathing and heartbeat, stop bleeding and keep the patient safe on the way to the hospital. Every day is different!',
  'Paramedics give advanced emergency care outside the hospital: heart monitoring, medicines, airway support and trauma care, often in tough places. They must think fast, stay calm under pressure and work as a team with firefighters and police.',
@@ -472,7 +474,7 @@ JB('therapist','🎗️','health',['Physical therapist','Fizioterapevt','Физ�
  ['Physical therapists help people move and walk again after they get hurt.','Ular jarohatdan keyin odamlarga yana harakat qilishga yordam beradi.','Они помогают людям снова двигаться после травмы.','يساعد أخصائي العلاج الطبيعي الناس على الحركة من جديد بعد الإصابة.'],
  'If an athlete hurts a knee or a grandpa has a stiff back, a physical therapist makes a plan of special exercises. Step by step, muscles get stronger and moving stops hurting. It is like being a coach for healing!',
  'Physical therapists diagnose movement problems and treat them with exercise, stretching, balance training and hands-on therapy. They work in clinics, hospitals, schools and sports teams, and they need strong knowledge of anatomy plus real patience.',
- 'College → Doctor of Physical Therapy (3 years) → licence.','Biology, anatomy, PE, physics','band ball chart timer','bodybuilder','');
+ 'College → Doctor of Physical Therapy (3 years) → license.','Biology, anatomy, PE, physics','band ball chart timer','bodybuilder','');
 JB('optometrist','👓','health',['Eye doctor','Koʻz shifokori','Окулист','طبيب عيون'],
  ['Eye doctors check how well you see and help you see clearly.','Koʻz shifokori qanchalik yaxshi koʻrishingizni tekshiradi.','Окулист проверяет зрение и помогает видеть чётко.','يفحص طبيب العيون نظرك ويساعدك على الرؤية بوضوح.'],
  'Eye doctors ask you to read tiny letters on a chart, shine a light in your eyes and find out if you need glasses. They protect one of your most amazing gifts from Allah: your eyesight.',
@@ -481,21 +483,21 @@ JB('optometrist','👓','health',['Eye doctor','Koʻz shifokori','Окулист
 JB('psychologist','💬','health',['Psychologist','Psixolog','Психолог','أخصائي نفسي'],
  ['Psychologists help people with their feelings and worries.','Psixologlar odamlarga his-tuygʻulari va xavotirlarida yordam beradi.','Психологи помогают людям с чувствами и тревогами.','يساعد الأخصائي النفسي الناس في مشاعرهم وهمومهم.'],
  'Psychologists are expert listeners. They help kids and grown-ups who feel sad, scared or stressed find ways to feel better. They also study how our brains learn, remember and make choices.',
- 'Psychologists study the mind and behaviour. Clinical psychologists help people cope with anxiety, sadness or trauma; school psychologists support students; researchers run experiments on memory, learning and habits. Kindness, privacy and patience matter a lot.',
- 'College (psychology) → master’s or doctorate (PhD/PsyD) → supervised practice → licence.','Biology, psychology, English, statistics','chat notebook heart chart','whatnext','');
+ 'Psychologists study the mind and behavior. Clinical psychologists help people cope with anxiety, sadness or trauma; school psychologists support students; researchers run experiments on memory, learning and habits. Kindness, privacy and patience matter a lot.',
+ 'College (psychology) → doctorate (PhD or PsyD, 5–7 years) → supervised hours → national exam (EPPP) → state license. A master’s degree leads to counselor or school-psychologist roles.','Biology, psychology, English, statistics','chat notebook heart chart','whatnext','');
 JB('vet','💉','nature',['Veterinarian','Veterinar','Ветеринар','طبيب بيطري'],
  ['Vets are doctors for animals, from kittens to camels.','Veterinarlar mushukchalardan tuyalargacha hayvonlarni davolaydi.','Ветеринары лечат животных — от котят до верблюдов.','الطبيب البيطري يعالج الحيوانات من القطط إلى الجمال.'],
  'Animals cannot say where it hurts, so vets must be great detectives. They give puppies their shots, fix a horse’s hoof and help farm animals have babies. Being kind to animals is part of our faith.',
  'Veterinarians diagnose and treat animals: pets, farm animals, horses and zoo animals. They perform surgery, give vaccines and protect people too, because some animal diseases can spread to humans. Many vets also advise farmers on healthy, humane care.',
- 'College → Doctor of Veterinary Medicine (4 years) → licence.','Biology, chemistry, math','steth syringe paw bandage scale','foodchain feedcamel','');
+ 'College → Doctor of Veterinary Medicine (4 years) → license.','Biology, chemistry, math','steth syringe paw bandage scale','foodchain feedcamel','');
 JB('astronaut','🚀','science',['Astronaut','Kosmonavt','Космонавт','رائد فضاء'],
  ['Astronauts fly into space and see Earth from far away.','Kosmonavtlar koinotga uchib, Yerni uzoqdan koʻradi.','Космонавты летают в космос и видят Землю издалека.','يطير رائد الفضاء إلى الفضاء ويرى الأرض من بعيد.'],
  'Astronauts float in the space station, do science experiments and fix things on spacewalks. They train for years: swimming, flying jets and learning to live without gravity. Muslim astronauts have even prayed in orbit!',
  'Astronauts are scientists, engineers or pilots selected by space agencies. On the International Space Station they run experiments on plants, materials and the human body in microgravity. Selection is extremely competitive: strong science, fitness, teamwork and calm under stress.',
- 'Degree in science, engineering or medicine → years of experience or flying jets → apply to NASA/space agency → about 2 years of training.','Physics, math, biology, engineering, languages','rocket suit satellite laptop goggles','orbitlab moonwatch','');
+ 'Master’s degree in a STEM field (or a medical degree or test-pilot school) → 2+ years’ work experience or 1,000 hours flying jets → apply to NASA (US citizens) → about 2 years of training.','Physics, math, biology, engineering, languages','rocket suit satellite laptop goggles','orbitlab moonwatch','');
 JB('astronomer','🔭','science',['Astronomer','Astronom','Астроном','عالم فلك'],
  ['Astronomers study stars, planets and the Moon.','Astronomlar yulduzlar, sayyoralar va Oyni oʻrganadi.','Астрономы изучают звёзды, планеты и Луну.','يدرس عالم الفلك النجوم والكواكب والقمر.'],
- 'Astronomers use giant telescopes to discover new planets and faraway galaxies. Long ago, Muslim astronomers like Al-Battani measured the year almost perfectly and named many stars we still use today.',
+ 'Astronomers use giant telescopes to discover new planets and faraway galaxies. Long ago, the Muslim astronomer Al-Battani measured the length of the year almost perfectly, and many star names we still use, like Altair and Aldebaran, come from Arabic.',
  'Astronomers use telescopes on Earth and in space, plus computer models, to study planets, stars, black holes and the history of the universe. Much of the work is coding and data analysis. Moon-sighting and prayer-time calculations use the same science.',
  'College (physics/astronomy) → PhD → research jobs at universities or observatories.','Physics, math, computer science','telescope laptop graph notebook','moonwatch orbitlab','');
 JB('chemist','🧪','science',['Chemist','Kimyogar','Химик','كيميائي'],
@@ -514,9 +516,9 @@ JB('geologist','🪨','science',['Geologist','Geolog','Геолог','جيولو
  'Geologists study Earth’s materials and processes: earthquakes, volcanoes, groundwater, minerals and climate history. They map land, drill samples and use satellite data. Jobs are in energy, mining, environmental protection and hazard planning.',
  'College (geology/earth science) → field camp and internships → master’s often helpful.','Earth science, chemistry, math, geography','rock hammer magnifier map compass','treasuremap worldmap','');
 JB('meteorologist','🌦️','science',['Weather scientist','Meteorolog','Метеоролог','خبير أرصاد جوية'],
- ['Weather scientists tell us if it will be sunny, rainy or snowy.','Meteorologlar quyoshli, yomgʻirli yoki qorli boʻlishini aytadi.','Метеорологи говорят, будет солнце, дождь или снег.','يخبرنا خبير الأرصاد إن كان الجو مشمسًا أو ممطرًا.'],
+ ['Weather scientists tell us if it will be sunny, rainy or snowy.','Meteorologlar ob-havo quyoshli, yomgʻirli yoki qorli boʻlishini aytadi.','Метеорологи говорят, будет солнце, дождь или снег.','يخبرنا خبير الأرصاد إن كان الجو مشمسًا أو ممطرًا.'],
  'Meteorologists watch clouds, wind and temperature with satellites and weather balloons. They warn people when storms or hurricanes are coming so everyone can stay safe.',
- 'Meteorologists analyse atmospheric data and computer models to forecast weather and track storms, droughts and climate trends. Some appear on TV; many work for airlines, farms, the military or the National Weather Service.',
+ 'Meteorologists analyze atmospheric data and computer models to forecast weather and track storms, droughts and climate trends. Some appear on TV; many work for airlines, farms, the military or the National Weather Service.',
  'College (meteorology/atmospheric science, lots of math and physics).','Math, physics, earth science, coding','cloud balloon satellite laptop thermo','watercycle datadetective','');
 JB('archaeologist','🏺','science',['Archaeologist','Arxeolog','Археолог','عالم آثار'],
  ['Archaeologists dig up very old things to learn how people lived long ago.','Arxeologlar qadimgi buyumlarni qazib, oʻtmishni oʻrganadi.','Археологи раскапывают древние вещи и узнают о прошлом.','ينقّب عالم الآثار عن أشياء قديمة ليعرف كيف عاش الناس.'],
@@ -524,12 +526,12 @@ JB('archaeologist','🏺','science',['Archaeologist','Arxeolog','Археоло�
  'Archaeologists excavate and study objects, buildings and remains to understand past societies. Modern archaeology uses drones, ground-penetrating radar and DNA analysis, and a lot of careful recording and lab work.',
  'College (archaeology/anthropology/history) → field schools → master’s or PhD.','History, geography, chemistry, languages','shovel brush magnifier map notebook','historydetective timeline thennow','');
 JB('paleontologist','🦴','science',['Fossil hunter (paleontologist)','Paleontolog','Палеонтолог','عالم أحافير'],
- ['Paleontologists dig up dinosaur bones and other fossils.','Paleontologlar dinozavr suyaklari va qazilmalarni topadi.','Палеонтологи откапывают кости динозавров.','يبحث عالم الأحافير عن عظام الديناصورات.'],
+ ['Fossil hunters dig up dinosaur bones and other fossils.','Paleontologlar dinozavr suyaklari va qazilmalarni topadi.','Палеонтологи откапывают кости динозавров.','يبحث عالم الأحافير عن عظام الديناصورات.'],
  'Fossils are clues left in rock by plants and animals from long, long ago. Paleontologists carefully free them from stone and put giant skeletons back together, piece by piece.',
  'Paleontologists study fossils to understand ancient life, extinctions and past climates. Fieldwork can be in deserts or cliffs; lab work uses CT scans and 3D models. Most jobs are at universities and museums.',
  'College (geology or biology) → PhD for research jobs.','Biology, earth science, chemistry','bone brush shovel magnifier','timeline','');
 JB('botanist','🌱','science',['Plant scientist (botanist)','Botanik','Ботаник','عالم نبات'],
- ['Botanists study plants and how they grow.','Botaniklar oʻsimliklar va ularning oʻsishini oʻrganadi.','Ботаники изучают растения и то, как они растут.','يدرس عالم النبات النباتات وكيف تنمو.'],
+ ['Plant scientists study plants and how they grow.','Botaniklar oʻsimliklar va ularning oʻsishini oʻrganadi.','Ботаники изучают растения и то, как они растут.','يدرس عالم النبات النباتات وكيف تنمو.'],
  'Botanists find out why plants need sun and water, discover medicines inside leaves and grow stronger crops so more people have food.',
  'Plant scientists study plant biology, genetics and ecology: breeding drought-tolerant crops, protecting endangered species or discovering plant-based medicines. They work in labs, greenhouses, farms and botanical gardens.',
  'College (biology/plant science/agriculture) → master’s or PhD for research.','Biology, chemistry, statistics','leaf seed microscope water notebook','plantlab gardenplots','');
@@ -556,13 +558,13 @@ JB('softeng','💻','tech',['Software engineer','Dasturchi','Программи�
 JB('appdev','📱','tech',['App developer','Ilova yaratuvchi','Разработчик приложений','مطوّر تطبيقات'],
  ['App developers make the apps on phones and tablets.','Ular telefon va planshetlar uchun ilovalar yaratadi.','Они создают приложения для телефонов и планшетов.','يصنع مطوّر التطبيقات تطبيقات الهواتف والأجهزة اللوحية.'],
  'App developers turn ideas into buttons, screens and games you can tap. They test on many phones so the app works for everyone, even people who cannot see well.',
- 'Mobile developers build iOS and Android apps with tools like Swift, Kotlin or React Native. They care about speed, battery use, privacy and accessibility. Many teens publish their first app before college.',
+ 'Mobile developers build iOS and Android apps with tools like Swift, Kotlin or React Native. They care about speed, battery use, privacy and accessibility. Many teens build their first app before college; app stores require developers to be 18+, so younger builders publish through a parent’s account.',
  'Self-study or college (computer science) → publish small apps → developer jobs or your own company.','Computer science, math, design','phone laptop code tablet','algorithmbazaar patternturtle','n');
 JB('gamedesign','🎮','tech',['Game designer','Oʻyin dizayneri','Геймдизайнер','مصمّم ألعاب'],
  ['Game designers invent the rules and worlds of video games.','Ular video oʻyinlarning qoidalari va olamlarini oʻylab topadi.','Геймдизайнеры придумывают правила и миры игр.','يخترع مصمّم الألعاب قواعد الألعاب وعوالمها.'],
  'Game designers decide what makes a game fun: the levels, the challenges and the rewards. They draw maps, test with players and change things again and again until it feels just right.',
- 'Game designers plan mechanics, levels, story and balance; programmers and artists bring the design to life. A big part is play-testing and listening to feedback. Good designers also think about fair, healthy play that respects players’ time.',
- 'Make small games (even on paper) → game design or computer science degree, or a portfolio → studio jobs.','Math, art, computer science, writing','controller pencil laptop idea','garage algorithmbazaar','n');
+ 'Game designers plan mechanics, levels, story and balance; programrs and artists bring the design to life. A big part is play-testing and listening to feedback. Good designers also think about fair, healthy play that respects players’ time.',
+ 'Make small games (even on paper) → game design or computer science degree, or a portfolio → studio jobs.','Math, art, computer science, writing','controller pencil laptop idea','garage algorithmbazaar','');
 JB('ai','🦾','tech',['AI engineer','Sunʼiy intellekt muhandisi','Инженер ИИ','مهندس ذكاء اصطناعي'],
  ['AI engineers teach computers to learn and help people.','Ular kompyuterlarga oʻrganishni va odamlarga yordam berishni oʻrgatadi.','Они учат компьютеры учиться и помогать людям.','يعلّم مهندس الذكاء الاصطناعي الحواسيب كيف تتعلّم.'],
  'Artificial intelligence (AI) helps cars see the road, doctors read X-rays and phones understand voices. AI engineers feed computers lots of examples so they can find patterns, then check that the AI is fair and safe.',
@@ -571,23 +573,23 @@ JB('ai','🦾','tech',['AI engineer','Sunʼiy intellekt muhandisi','Инжене
 JB('datasci','📊','tech',['Data scientist','Maʼlumotlar tahlilchisi','Специалист по данным','عالم بيانات'],
  ['Data scientists find secrets hiding in numbers.','Ular raqamlarda yashiringan sirlarni topadi.','Они находят секреты, спрятанные в числах.','يكتشف عالم البيانات الأسرار المخبأة في الأرقام.'],
  'How many people will come to the masjid on Eid? Which snack sells best? Data scientists collect numbers, draw charts and find answers that help people make smart choices.',
- 'Data scientists clean, analyse and visualise data to answer questions and predict trends: in hospitals, sports teams, shops and governments. Tools include Python, SQL and statistics; explaining results clearly is just as important as the math.',
+ 'Data scientists clean, analyze and visualize data to answer questions and predict trends: in hospitals, sports teams, shops and governments. Tools include Python, SQL and statistics; explaining results clearly is just as important as the math.',
  'College (statistics, math, computer science) → projects/portfolio → analyst or data scientist roles.','Math, statistics, computer science','graph chip laptop calc','datadetective estimationjar','n');
 JB('cyber','🔐','tech',['Cybersecurity expert','Kiberxavfsizlik mutaxassisi','Специалист по кибербезопасности','خبير أمن سيبراني'],
  ['Cybersecurity experts protect computers from bad hackers.','Ular kompyuterlarni yomon xakerlardan himoya qiladi.','Они защищают компьютеры от злых хакеров.','يحمي خبير الأمن السيبراني الحواسيب من المخترقين.'],
  'Cybersecurity experts are digital guards. They build strong locks for passwords and data, find weak spots before bad guys do and chase away viruses.',
- 'Security specialists protect systems and data from attacks: monitoring networks, testing defences (ethical hacking), responding to incidents and teaching people not to fall for scams. Demand is huge and honesty is essential.',
+ 'Security specialists protect systems and data from attacks: monitoring networks, testing defenses (ethical hacking), responding to incidents and teaching people not to fall for scams. Demand is huge and honesty is essential.',
  'IT or computer science study → certifications (e.g., Security+) → security analyst roles.','Computer science, math, English','lock shield laptop code router','codebreaker binarylanterns','n');
 JB('robotics','⚙️','tech',['Robotics engineer','Robototexnika muhandisi','Инженер-робототехник','مهندس روبوتات'],
  ['Robotics engineers build robots that move and help.','Ular harakat qiladigan va yordam beradigan robotlar yasaydi.','Они строят роботов, которые двигаются и помогают.','يصنع مهندس الروبوتات آلات تتحرك وتساعد.'],
  'Robots can build cars, explore Mars and help doctors. Robotics engineers design the metal body, the motors and the “brain” code that tells the robot what to do.',
  'Robotics combines mechanical engineering, electronics and programming: sensors, motors, control systems and AI. Robots work in factories, warehouses, hospitals, farms and space. Al-Jazari designed water-powered automatic machines 800 years ago!',
- 'Robotics clubs → college (mechanical, electrical or computer engineering) → robotics jobs.','Physics, math, computer science','arm gear battery sensor code','patternturtle circuit','n');
+ 'Robotics clubs → college (mechanical, electrical or computer engineering) → robotics jobs.','Physics, math, computer science','arm gear battery sensor code','patternturtle circuit','');
 JB('webdesign','🌐','tech',['Web designer','Veb-dizayner','Веб-дизайнер','مصمّم مواقع'],
  ['Web designers make websites that look nice and are easy to use.','Ular chiroyli va qulay veb-saytlar yaratadi.','Веб-дизайнеры делают красивые и удобные сайты.','يصمّم مصمّم المواقع مواقع جميلة وسهلة الاستخدام.'],
  'Web designers choose colors, pictures and buttons for websites, like a shop window on the internet. They make sure it works on phones and computers.',
- 'Web designers plan layouts, typography and colour and often code with HTML and CSS. They test with real users and make sites accessible to people using screen readers. Freelancing is common.',
- 'Online courses or a design degree → portfolio of real websites → freelance or agency jobs.','Art, computer science, English','laptop palette screen code','picturegrid patterns','n');
+ 'Web designers plan layouts, typography and color and often code with HTML and CSS. They test with real users and make sites accessible to people using screen readers. Freelancing is common.',
+ 'Online courses or a design degree → portfolio of real websites → freelance or agency jobs.','Art, computer science, English','laptop palette screen code','picturegrid patterns','');
 JB('uxdesign','✏️','tech',['UX designer','UX dizayner','UX-дизайнер','مصمّم تجربة المستخدم'],
  ['UX designers make apps easy and happy to use.','Ular ilovalarni qulay va yoqimli qiladi.','Они делают приложения удобными.','يجعل مصمّم تجربة المستخدم التطبيقات سهلة وممتعة.'],
  'Have you ever got lost in an app? UX designers fix that! They watch how people use apps, draw sketches and make every step simple.',
@@ -597,38 +599,38 @@ JB('itsupport','🔌','tech',['IT support specialist','IT mutaxassisi','IT-сп�
  ['IT specialists fix computers when they stop working.','Ular buzilgan kompyuterlarni tuzatadi.','Они чинят компьютеры, когда те ломаются.','يصلح أخصائي الدعم التقني الحواسيب عندما تتعطل.'],
  'When the printer jams or the Wi-Fi stops, IT support saves the day! They set up computers, fix problems and patiently help people learn new tech.',
  'IT support specialists install and maintain hardware and software, solve user problems, manage accounts and keep systems backed up and secure. It is a common first step into networking, cloud or security careers.',
- 'Certifications (e.g., CompTIA A+) or a 2-year degree → help-desk jobs → specialise.','Computer science, English','screwdriver cable laptop router','binarylanterns','');
+ 'Certifications (e.g., CompTIA A+) or a 2-year degree → help-desk jobs → specialize.','Computer science, English','screwdriver cable laptop router','binarylanterns','');
 JB('dronepilot','🛸','tech',['Drone pilot','Dron uchuvchisi','Пилот дрона','مشغّل طائرة مسيّرة'],
  ['Drone pilots fly small flying robots to take pictures and help.','Dron uchuvchilari kichik uchar robotlarni boshqaradi.','Пилоты дронов управляют летающими роботами.','يقود مشغّل الطائرة المسيّرة آلات طائرة صغيرة.'],
  'Drones film sports, check farm crops, deliver medicine and help find lost hikers. Drone pilots plan safe flights and control the drone from the ground.',
  'Commercial drone pilots do aerial photography, mapping, inspections of bridges and power lines, agriculture and search-and-rescue. In the US they need an FAA Part 107 certificate (age 16+) and must follow airspace rules.',
- 'Practice with small drones → FAA Part 107 exam (16+) → specialise (mapping, film, inspection).','Math, physics, geography','drone camera map battery','treasuremap','n');
+ 'Practice with small drones → FAA Part 107 exam (16+) → specialize (mapping, film, inspection).','Math, physics, geography','drone camera map battery','treasuremap','n');
 JB('network','📶','tech',['Network engineer','Tarmoq muhandisi','Сетевой инженер','مهندس شبكات'],
- ['Network engineers connect computers so the internet works.','Ular kompyuterlarni bogʻlab, internetni ishlatadi.','Они соединяют компьютеры, чтобы работал интернет.','يصل مهندس الشبكات الحواسيب ببعضها ليعمل الإنترنت.'],
+ ['Network engineers connect computers so the internet works.','Ular internet ishlashi uchun kompyuterlarni bir-biriga ulaydi.','Они соединяют компьютеры, чтобы работал интернет.','يصل مهندس الشبكات الحواسيب ببعضها ليعمل الإنترنت.'],
  'When you send a message, it travels through cables and Wi-Fi in a flash. Network engineers build those roads for data and keep them fast and safe.',
- 'Network engineers design and run the networks that link offices, data centres and the internet: routers, switches, firewalls and cloud connections. It pays well and certifications such as CCNA open doors.',
+ 'Network engineers design and run the networks that link offices, data centers and the internet: routers, switches, firewalls and cloud connections. It pays well and certifications such as CCNA open doors.',
  'IT basics → certifications (CCNA) or a degree → network administrator → engineer.','Computer science, math, physics','router cable cloudsrv shield','binarylanterns islandbridges','');
 // "Who do I want to be?" jobs, part 2: building & making, nature & animals, art & design, media & stories
 JB('architect','📐','build',['Architect','Meʼmor','Архитектор','مهندس معماري'],
  ['Architects draw plans for houses, schools and masjids.','Meʼmorlar uylar, maktablar va masjidlar loyihasini chizadi.','Архитекторы рисуют проекты домов, школ и мечетей.','يرسم المهندس المعماري مخططات البيوت والمدارس والمساجد.'],
  'Architects imagine a building before it exists. They draw plans and make models so the building is beautiful, strong and comfortable. Think of the blue domes of Samarkand: an architect designed them!',
  'Architects design buildings and spaces, balancing beauty, safety, cost, sunlight and how people will use them. They use CAD and 3D software, follow building codes and work with engineers and clients. Islamic architecture is famous for geometry, courtyards and light.',
- 'College (5-year architecture degree, or 4 + master’s) → paid internship (about 3 years) → licence exam.','Math, art, physics, history','ruler blueprint pencil laptop','shapebuilder girihbreaker patterns','');
+ 'College (5-year architecture degree, or 4 + master’s) → paid internship (about 3 years) → license exam.','Math, art, physics, history','ruler blueprint pencil laptop','shapebuilder girihbreaker patterns','');
 JB('civileng','🌉','build',['Civil engineer','Qurilish muhandisi','Инженер-строитель','مهندس مدني'],
  ['Civil engineers build bridges, roads and tunnels.','Ular koʻprik, yoʻl va tunnellar quradi.','Они строят мосты, дороги и тоннели.','يبني المهندس المدني الجسور والطرق والأنفاق.'],
  'Civil engineers make sure a bridge will not fall down, a road will not crack and clean water reaches every home. They use math to keep cities safe and working.',
  'Civil engineers design and oversee infrastructure: bridges, roads, water systems, dams and airports. They calculate loads, choose materials, plan for floods and earthquakes and manage huge budgets and teams.',
- 'College (civil engineering) → Engineer-in-Training exam → 4 years’ experience → Professional Engineer (PE) licence.','Math, physics, geography','helmet ruler blueprint crane tape','islandbridges balance stack','');
+ 'College (civil engineering) → Fundamentals of Engineering (FE) exam → about 4 years’ experience → PE exam → Professional Engineer (PE) license.','Math, physics, geography','helmet ruler blueprint crane tape','islandbridges balance stack','');
 JB('electrician','💡','build',['Electrician','Elektrik','Электрик','كهربائي'],
  ['Electricians bring electricity safely to lights and plugs.','Elektriklar chiroq va rozetkalarga tokni xavfsiz yetkazadi.','Электрики безопасно проводят ток к лампам и розеткам.','يوصل الكهربائي الكهرباء بأمان إلى المصابيح والمقابس.'],
  'Electricians run wires inside walls, fix broken lights and keep homes safe from shocks and fires. Never touch wires yourself: that is a job for a trained electrician!',
  'Electricians install and repair wiring, panels, lighting and equipment in homes, offices and factories, and increasingly solar systems and EV chargers. It is a skilled trade with strong pay, and you earn while you learn in an apprenticeship.',
- 'High school → paid apprenticeship (about 4 years) → journeyman licence → master electrician.','Math, physics, technical drawing','bulb cable screwdriver gloves ladder','circuit lanternswitch','');
+ 'High school → paid apprenticeship (about 4 years) → journeyman license → master electrician.','Math, physics, technical drawing','bulb cable screwdriver gloves ladder','circuit lanternswitch','');
 JB('plumber','🚰','build',['Plumber','Santexnik','Сантехник','سبّاك'],
- ['Plumbers fix pipes, sinks and water heaters.','Santexniklar quvurlar va jo‘mraklarni tuzatadi.','Сантехники чинят трубы, краны и бойлеры.','يصلح السبّاك الأنابيب والمغاسل وسخّانات الماء.'],
+ ['Plumbers fix pipes, sinks and water heaters.','Santexniklar quvurlar va joʻmraklarni tuzatadi.','Сантехники чинят трубы, краны и бойлеры.','يصلح السبّاك الأنابيب والمغاسل وسخّانات الماء.'],
  'Clean water for wudu and drinking, and dirty water safely away: plumbers make it all happen. They fix leaks before they flood the house.',
  'Plumbers install and repair water supply, drainage, gas lines and heating systems. They read building plans, follow safety codes and solve problems on the spot. Skilled plumbers are always in demand and many run their own businesses.',
- 'High school → apprenticeship (4–5 years) → licence.','Math, physics, chemistry basics','pipe wrench plunger tape','watercycle garage','');
+ 'High school → apprenticeship (4–5 years) → license.','Math, physics, chemistry basics','pipe wrench plunger tape','watercycle garage','');
 JB('carpenter','🪚','build',['Carpenter','Duradgor','Плотник','نجّار'],
  ['Carpenters build things from wood, like tables and doors.','Duradgorlar yogʻochdan stol va eshik yasaydi.','Плотники делают из дерева столы и двери.','يصنع النجّار من الخشب طاولات وأبوابًا.'],
  'Carpenters measure twice and cut once! They build house frames, cupboards and beautiful carved doors. The minbars of old masjids show amazing carpentry with no nails at all.',
@@ -648,22 +650,22 @@ JB('construction','🏗️','build',['Construction worker','Quruvchi','Стро�
  ['Construction workers build houses and tall buildings.','Quruvchilar uylar va baland binolarni quradi.','Строители возводят дома и высокие здания.','يبني عامل البناء البيوت والمباني العالية.'],
  'From the first hole in the ground to the last brick, construction workers build our world. They drive big machines, pour concrete and work as one team.',
  'Construction workers prepare sites, operate equipment, lay bricks, pour concrete and frame structures. Many grow into site supervisors or project managers. Safety training (OSHA) is a must.',
- 'High school → on-the-job training or apprenticeship → safety certificates → specialise.','Math, PE, technical drawing','helmet bricks crane hardhat shovel','stack shapebuilder','');
+ 'High school → on-the-job training or apprenticeship → safety certificates → specialize.','Math, PE, technical drawing','helmet bricks crane hardhat shovel','stack shapebuilder','');
 JB('mecheng','⚙️','build',['Mechanical engineer','Mexanika muhandisi','Инженер-механик','مهندس ميكانيكي'],
  ['Mechanical engineers invent machines, engines and gadgets.','Ular mashina, dvigatel va qurilmalar ixtiro qiladi.','Они придумывают машины, двигатели и приборы.','يخترع المهندس الميكانيكي الآلات والمحركات.'],
  'From bicycles to airplanes, anything that moves was designed by a mechanical engineer. They sketch ideas, build models and test them until they work.',
  'Mechanical engineers design and test machines: engines, robots, medical devices, heating systems. They use physics, CAD, simulations and 3D printing. It is one of the broadest engineering fields.',
- 'College (mechanical engineering) → internships → optional PE licence.','Math, physics, technology','gear wrench printer laptop blueprint','pendulumlab balance','');
-JB('aerospace','🛩️','build',['Aerospace engineer','Aerokosmik muhandis','Авиаинженер','مهندس طيران وفضاء'],
+ 'College (mechanical engineering) → internships → optional PE license.','Math, physics, technology','gear wrench printer laptop blueprint','pendulumlab balance','');
+JB('aerospace','🛩️','build',['Aerospace engineer','Aerokosmik muhandis','Авиакосмический инженер','مهندس طيران وفضاء'],
  ['Aerospace engineers design airplanes and rockets.','Ular samolyot va raketalar loyihalaydi.','Они проектируют самолёты и ракеты.','يصمّم مهندس الطيران الطائرات والصواريخ.'],
- 'How does a heavy plane stay in the sky? Aerospace engineers know! They design wings, engines and rockets, and test them in wind tunnels. Abbas ibn Firnas tried to fly over 1,000 years ago!',
+ 'How does a heavy plane stay in the sky? Aerospace engineers know! They design wings, engines and rockets, and test them in wind tunnels. Abbas ibn Firnas is said to have tried to fly over 1,000 years ago!',
  'Aerospace engineers design aircraft, spacecraft, satellites and drones, working on aerodynamics, propulsion, materials and control systems. Testing and safety reviews are extremely strict.',
  'College (aerospace or mechanical engineering) → internships with airlines, NASA or space companies.','Math, physics, computer science','rocket plane laptop ruler','orbitlab pendulumlab','');
 JB('electeng','🔋','build',['Electrical engineer','Elektr muhandisi','Инженер-электрик','مهندس كهربائي'],
  ['Electrical engineers design things that use electricity.','Ular elektr bilan ishlaydigan narsalarni loyihalaydi.','Они проектируют то, что работает от электричества.','يصمّم المهندس الكهربائي أشياء تعمل بالكهرباء.'],
  'Phones, power stations and electric cars all need electrical engineers. They design circuits, chips and the power grid that lights up your city.',
  'Electrical engineers design circuits, electronics, power systems, chips and communication devices. It includes renewable energy grids, EV batteries and robotics. Strong math and lab skills matter.',
- 'College (electrical engineering) → internships → PE licence for power work.','Math, physics, computer science','battery bulb cable laptop','circuit lanternswitch binarylanterns','');
+ 'College (electrical engineering) → internships → PE license for power work.','Math, physics, computer science','battery bulb cable laptop','circuit lanternswitch binarylanterns','');
 JB('interior','🛋️','build',['Interior designer','Interyer dizayneri','Дизайнер интерьера','مصمّم داخلي'],
  ['Interior designers make rooms cozy and beautiful.','Ular xonalarni shinam va chiroyli qiladi.','Они делают комнаты уютными и красивыми.','يجعل المصمّم الداخلي الغرف مريحة وجميلة.'],
  'Interior designers choose colors, furniture, lights and rugs so a room feels just right, whether it is a bedroom, a classroom or a prayer room.',
@@ -675,7 +677,7 @@ JB('solar','☀️','build',['Solar panel installer','Quyosh paneli oʻrnatuvchi
  'Solar photovoltaic installers mount panels, wire inverters and batteries and connect systems to the grid. It is one of the fastest-growing jobs, needs comfort with heights and careful electrical safety.',
  'Short training course or community college → NABCEP certification; electricians can add solar skills.','Physics, math','sun cable ladder helmet battery','circuit','n');
 JB('windtech','🌬️','build',['Wind turbine technician','Shamol turbinasi texnigi','Техник ветряных турбин','فنّي توربينات الرياح'],
- ['Wind technicians climb giant windmills to keep them spinning.','Ular ulkan shamol tegirmonlariga chiqib, ularni ishlatadi.','Они забираются на огромные ветряки и чинят их.','يتسلّق الفنّي طواحين الهواء العملاقة ليبقيها تدور.'],
+ ['Wind technicians climb giant windmills to keep them spinning.','Ular ulkan shamol turbinalariga chiqib, ularni soz holda saqlaydi.','Они забираются на огромные ветряки и чинят их.','يتسلّق الفنّي طواحين الهواء العملاقة ليبقيها تدور.'],
  'Wind turbines are taller than a 20-floor building! Technicians climb up with safety ropes, check the blades and gears and keep clean power flowing.',
  'Wind turbine technicians inspect, maintain and repair turbines, onshore and offshore. It needs head-for-heights fitness, mechanical and electrical skills and strict safety training; demand is growing fast.',
  'Community college or technical school (1–2 years) → safety certificates (GWO).','Physics, math, technology','wind wrench helmet ladder','pendulumlab','n');
@@ -686,7 +688,7 @@ JB('evtech','🔌','build',['Electric car technician','Elektromobil texnigi','Т
  'Auto technician training → EV/high-voltage certification.','Physics, electronics, math','plug battery laptop gloves car','circuit garage','n');
 JB('farmer','🚜','nature',['Farmer','Fermer','Фермер','مزارع'],
  ['Farmers grow the food we eat and care for farm animals.','Fermerlar biz yeydigan ovqatni yetishtiradi.','Фермеры выращивают еду и ухаживают за животными.','يزرع المزارع طعامنا ويعتني بحيوانات المزرعة.'],
- 'Farmers wake up early to plant seeds, water crops and feed sheep and cows. Without farmers we would have no bread, rice, fruit or vegetables. The Prophet ﷺ said planting a tree is a charity!',
+ 'Farmers wake up early to plant seeds, water crops and feed sheep and cows. Without farmers we would have no bread, rice, fruit or vegetables. The Prophet ﷺ said that when people or animals eat from a tree you planted, it counts as charity!',
  'Modern farming is a business and a science: soil testing, weather data, GPS tractors, drones and irrigation planning. Farmers manage money, workers and animal welfare, and many choose organic or regenerative methods.',
  'Grow up helping on a farm or study agriculture (2–4 years) → start small or manage a farm.','Biology, chemistry, math, business','tractor seed water bucket','gardenplots plantlab feedcamel','');
 JB('zookeeper','🪣','nature',['Zookeeper','Hayvonot bogʻi xodimi','Смотритель зоопарка','حارس حديقة الحيوانات'],
@@ -707,7 +709,7 @@ JB('beekeeper','🍯','nature',['Beekeeper','Asalarichi','Пчеловод','ن�
 JB('gardener','🌷','nature',['Gardener / landscaper','Bogʻbon','Садовник / ландшафтный дизайнер','بستاني'],
  ['Gardeners grow flowers, trees and beautiful gardens.','Bogʻbonlar gullar, daraxtlar va chiroyli bogʻlar oʻstiradi.','Садовники выращивают цветы, деревья и сады.','يزرع البستاني الزهور والأشجار والحدائق الجميلة.'],
  'Gardeners plan where each plant grows best, dig, plant, water and trim. The famous Islamic gardens, like those in Spain, have fountains and paths that remind people of Jannah.',
- 'Landscapers and garden designers plan and maintain outdoor spaces, choosing plants for climate and water use. Landscape architects design parks and public spaces and need a licence.',
+ 'Landscapers and garden designers plan and maintain outdoor spaces, choosing plants for climate and water use. Landscape architects design parks and public spaces and need a license.',
  'On-the-job learning or horticulture courses; landscape architecture is a college degree.','Biology, art, math','shears seed water flower shovel','gardenplots plantlab','');
 JB('wildphoto','📷','nature',['Wildlife photographer','Yovvoyi tabiat fotografi','Фотограф дикой природы','مصوّر الحياة البرية'],
  ['Wildlife photographers take pictures of animals in nature.','Ular tabiatdagi hayvonlarni suratga oladi.','Они фотографируют животных в природе.','يلتقط مصوّر الحياة البرية صور الحيوانات في الطبيعة.'],
@@ -722,13 +724,13 @@ JB('artist','🖌️','art',['Artist / illustrator','Rassom','Художник /
 JB('calligrapher','🖋️','art',['Calligrapher','Xattot','Каллиграф','خطّاط'],
  ['Calligraphers write letters so beautifully they become art.','Xattotlar harflarni chiroyli yozib, sanʼat asariga aylantiradi.','Каллиграфы пишут буквы так красиво, что это искусство.','يكتب الخطّاط الحروف بجمال حتى تصبح فنًّا.'],
  'Islamic calligraphers use reed pens (qalam) and special ink to write words in flowing shapes. You can see their art on masjid walls, books and even coins.',
- 'Calligraphers master scripts such as Naskh, Thuluth or Diwani through years of practice with a teacher, often earning an ijazah (licence). Work includes art commissions, book design, logos and teaching.',
+ 'Calligraphers master scripts such as Naskh, Thuluth or Diwani through years of practice with a teacher, often earning an ijazah (license). Work includes art commissions, book design, logos and teaching.',
  'Study with a master calligrapher (years) → ijazah → commissions and teaching.','Art, Arabic, history','ink paper brush ruler','letters girihbreaker','');
 JB('animator','🎞️','art',['Animator','Animator','Аниматор (мультипликатор)','رسّام رسوم متحركة'],
  ['Animators make drawings move in cartoons and games.','Animatorlar rasmlarni multfilm va oʻyinlarda harakatlantiradi.','Аниматоры оживляют рисунки в мультфильмах и играх.','يحرّك رسّام الرسوم المتحركة الرسوم في الأفلام والألعاب.'],
  'To make a character walk, animators draw or pose it many times, each a tiny bit different. Played fast, the pictures come alive!',
  'Animators create 2D or 3D motion for films, games, ads and education using software like Blender or Toon Boom. It takes patience, drawing skill and an eye for timing; teams are large and deadlines tight.',
- 'Animation school or a strong demo reel → studio or freelance work.','Art, computer graphics, physics (motion)','tablet laptop pencil film','patternturtle picturegrid','n');
+ 'Animation school or a strong demo reel → studio or freelance work.','Art, computer graphics, physics (motion)','tablet laptop pencil film','patternturtle picturegrid','');
 JB('fashion','🧵','art',['Fashion designer','Moda dizayneri','Модельер','مصمّم أزياء'],
  ['Fashion designers create new clothes and styles.','Ular yangi kiyim va uslublar yaratadi.','Модельеры придумывают новую одежду.','يصمّم مصمّم الأزياء ملابس وأنماطًا جديدة.'],
  'Fashion designers sketch clothes, choose fabrics and colors and make samples. Modest fashion designers create beautiful clothes that follow Islamic values.',
@@ -742,7 +744,7 @@ JB('graphic','🎨','art',['Graphic designer','Grafik dizayner','Графиче�
 JB('photographer','📸','art',['Photographer','Fotograf','Фотограф','مصوّر'],
  ['Photographers take pictures of people, places and events.','Fotograflar odamlar va voqealarni suratga oladi.','Фотографы снимают людей, места и события.','يلتقط المصوّر صور الناس والأماكن والمناسبات.'],
  'Photographers know how light, angles and timing make a great picture. They photograph products, weddings, news and nature.',
- 'Photographers specialise in areas such as products, events, journalism or real estate. Editing software, lighting and business skills (pricing, contracts, marketing) are as important as the camera.',
+ 'Photographers specialize in areas such as products, events, journalism or real estate. Editing software, lighting and business skills (pricing, contracts, marketing) are as important as the camera.',
  'Practice + portfolio; photography courses help → freelance or studio.','Art, physics (light), business','camera light laptop','mirrors','');
 JB('potter','🏺','art',['Potter','Kulol','Гончар','خزّاف'],
  ['Potters make bowls and vases from clay.','Kulollar loydan kosa va koʻzalar yasaydi.','Гончары делают из глины миски и вазы.','يصنع الخزّاف الأوعية والمزهريات من الطين.'],
@@ -773,42 +775,42 @@ JB('youtuber','🎥','media',['YouTuber / video creator','YouTuber / video bloge
  ['Video creators make videos to teach or show fun things online.','Ular internetda oʻrgatuvchi yoki qiziqarli videolar yaratadi.','Видеоблогеры снимают видео, чтобы учить и радовать.','يصنع صانع المحتوى فيديوهات تعلّم أو تمتع الناس.'],
  'Video creators plan an idea, film it, edit it and share it online. The best ones teach something useful, like science experiments or cooking. Being online is for grown-ups first: YouTube asks you to be 13+, and kids need their parents’ help.',
  'Creators research topics, write scripts, film, edit, design thumbnails and study analytics. Income comes from ads, sponsors and products, but most channels earn little, so treat it as a business. Protect your privacy, be honest about sponsorships and keep good intentions: what you post stays online.',
- 'Practise filming and editing offline → start a channel at 13+ with parent help → build skills (writing, editing, business).','English, art, computer skills, business','video mic light laptop film','sentencebuilder','ng');
+ 'Practice filming and editing offline → start a channel at 13+ with parent help → build skills (writing, editing, business).','English, art, computer skills, business','video mic light laptop film','sentencebuilder','ng');
 JB('influencer','📱','media',['Social media creator (influencer)','Ijtimoiy tarmoq bloggeri','Блогер в соцсетях','مؤثّر على وسائل التواصل'],
- ['Influencers share ideas and tips online with many followers.','Ular internetda koʻp kuzatuvchilar bilan gʻoya va maslahatlar ulashadi.','Блогеры делятся идеями и советами с подписчиками.','يشارك المؤثّر أفكارًا ونصائح مع متابعين كثيرين.'],
+ ['Influencers share good ideas and tips online. You must be 13+ and have a parent’s help.','Blogerlar internetda foydali gʻoya va maslahatlar ulashadi. Buning uchun 13 yoshdan katta boʻlish va ota-ona yordami kerak.','Блогеры делятся полезными идеями в интернете. Для этого нужно 13+ и помощь родителей.','يشارك المؤثّر أفكارًا مفيدة على الإنترنت. يجب أن يكون عمرك 13+ وبمساعدة والديك.'],
  'Influencers post photos and short videos about cooking, sports, faith or crafts. Many people listen to them, so they must be honest and kind. Social media is for age 13 and up, with a parent’s help.',
  'Creators build an audience around a topic and partner with brands. It means consistent content, community management, honest ad disclosure (required by law), and handling negative comments. Influence is an amanah (trust): recommend only what you truly believe is good.',
  'Learn photography, writing and marketing → start at 13+ with parent supervision → treat it as a small business.','English, art, business, psychology','phone camera chat graph light','sentencebuilder','ng');
 JB('streamer','🔴','media',['Game streamer','Oʻyin striyeri','Стример игр','مذيع ألعاب مباشر'],
- ['Streamers play video games live while people watch and chat.','Striyerlar video oʻyinlarni jonli efirda oʻynaydi.','Стримеры играют в игры в прямом эфире.','يلعب المذيع ألعاب الفيديو بثًا مباشرًا ويتحدث مع المشاهدين.'],
+ ['Streamers play games live online. It is for older kids and grown-ups, with a parent’s OK.','Strimerlar oʻyinlarni jonli efirda oʻynaydi. Bu katta bolalar va kattalar uchun, ota-ona ruxsati bilan.','Стримеры играют в игры в прямом эфире. Это для ребят постарше и взрослых — с разрешения родителей.','يلعب المذيع ألعابًا بثًّا مباشرًا. هذا للأكبر سنًّا وبإذن الوالدين.'],
  'Streamers play games, explain their moves and talk with viewers in real time. It looks like fun, but good streamers plan schedules, keep chat friendly and take breaks. Live streaming needs a grown-up’s OK and age rules (usually 13+).',
  'Streamers broadcast on platforms such as Twitch or YouTube, earning from subscriptions, ads and sponsors. It needs equipment, consistency, moderation tools and healthy limits on screen time and sleep. Few earn a living, so pair it with other skills like editing or game design.',
  'Learn games, speaking and editing → stream at 13+ with parent rules → build a community.','English, computer skills, business','controller mic headphones rec screen','','ng');
 JB('podcaster','🎙️','media',['Podcaster','Podkast boshlovchisi','Подкастер','صانع بودكاست'],
- ['Podcasters make talk shows people can listen to anytime.','Ular istalgan vaqtda tinglash mumkin boʻlgan suhbatlar yozadi.','Подкастеры записывают передачи, которые можно слушать.','يصنع صانع البودكاست برامج حوارية يُستمع إليها في أي وقت.'],
+ ['Podcasters make talk shows people can listen to anytime.','Ular istalgan vaqtda tinglash mumkin boʻlgan suhbatlarni yozib oladi.','Подкастеры записывают передачи, которые можно слушать.','يصنع صانع البودكاست برامج حوارية يُستمع إليها في أي وقت.'],
  'Podcasters pick a topic, invite guests, ask good questions and record their voices. Some podcasts teach history or stories of the Prophets!',
  'Podcasters plan episodes, interview guests, record and edit audio and grow listeners. Good research, clear speaking and editing skills matter; income comes from sponsors and listener support.',
- 'Practise recording and interviewing → start a show (with parent help if under 18).','English, speaking, computer skills','mic headphones laptop notebook','','n');
+ 'Practice recording and interviewing offline → share episodes only with a parent’s permission and account → protect your privacy (no full name, school or address on air).','English, speaking, computer skills','mic headphones laptop notebook','','ng');
 JB('editor','🎞️','media',['Video editor','Video montajchi','Видеомонтажёр','محرّر فيديو'],
  ['Video editors cut and join video clips to tell a great story.','Ular videolarni kesib, ajoyib hikoya yaratadi.','Они монтируют видео в интересную историю.','يقصّ محرّر الفيديو المقاطع ويجمعها ليروي قصة رائعة.'],
  'Video editors choose the best moments, add titles and make everything flow. A good edit can make a simple video exciting.',
  'Editors work on films, ads, news and online content with tools like Premiere or DaVinci Resolve. Pacing, sound and color are part of the craft; many creators hire editors.',
- 'Edit your own videos → courses or film school → assistant editor → editor.','Art, computer skills, English','film laptop headphones screen','timeline','n');
+ 'Edit your own videos → courses or film school → assistant editor → editor.','Art, computer skills, English','film laptop headphones screen','timeline','');
 JB('translator','🔤','media',['Translator / interpreter','Tarjimon','Переводчик','مترجم'],
- ['Translators help people who speak different languages understand each other.','Tarjimonlar turli tillarda gapiradigan odamlarga yordam beradi.','Переводчики помогают людям понимать друг друга.','يساعد المترجم الناس الذين يتكلمون لغات مختلفة على التفاهم.'],
+ ['Translators help people who speak different languages understand each other.','Tarjimonlar turli tillarda gapiradigan odamlarga bir-birini tushunishga yordam beradi.','Переводчики помогают людям понимать друг друга.','يساعد المترجم الناس الذين يتكلمون لغات مختلفة على التفاهم.'],
  'Translators change words from one language to another, like English to Arabic, without losing the meaning. Interpreters do it out loud, right away!',
  'Translators work on written texts (legal, medical, books, apps); interpreters speak in hospitals, courts and conferences. Knowing two languages well is the start; culture and specialist vocabulary make you excellent.',
  'Become strong in 2+ languages → translation courses or degree → certification (e.g., ATA, court or medical).','Languages, English, writing','dict book laptop headphones','languages listentap phrasebuilder','');
 JB('librarian','📚','media',['Librarian','Kutubxonachi','Библиотекарь','أمين مكتبة'],
  ['Librarians help you find the perfect book.','Kutubxonachilar sizga eng yaxshi kitobni topishga yordam beradi.','Библиотекари помогают найти нужную книгу.','يساعدك أمين المكتبة على إيجاد الكتاب المناسب.'],
- 'Librarians organise thousands of books so anyone can find them. They run story time and help with research. The House of Wisdom in Baghdad was one of history’s greatest libraries!',
+ 'Librarians organize thousands of books so anyone can find them. They run story time and help with research. The House of Wisdom in Baghdad was one of history’s greatest libraries!',
  'Librarians manage collections, teach research and digital skills, run community programs and protect access to information. School, public, university and law libraries all need them.',
  'College → Master of Library Science (MLS).','English, history, computer skills','book calendar laptop magnifier','readmatch storycheck','');
 JB('socialmgr','💬','media',['Social media manager','SMM menejer','SMM-менеджер','مدير وسائل التواصل'],
  ['Social media managers post news for shops and groups online.','Ular doʻkonlar va tashkilotlar uchun internetda xabar joylaydi.','Они ведут страницы магазинов и организаций.','ينشر مدير وسائل التواصل أخبار المتاجر والمؤسسات.'],
  'Shops, masjids and charities share news online. Social media managers plan posts, answer messages kindly and see what people like most.',
  'Social media managers plan content calendars, write posts, design simple graphics, answer the community and read analytics. Clear writing and good judgement about privacy and tone are essential.',
- 'Marketing or communications study, or a portfolio managing real accounts → agency or in-house roles.','English, art, business','phone calendar graph chat','datadetective','n');
+ 'Marketing or communications study, or a portfolio managing real accounts → agency or in-house roles.','English, art, business','phone calendar graph chat','datadetective','ng');
 JB('comic','✏️','media',['Comic artist','Komiks rassomi','Автор комиксов','رسّام قصص مصوّرة'],
  ['Comic artists tell stories with pictures and speech bubbles.','Ular rasm va gap pufakchalari bilan hikoya qiladi.','Они рассказывают истории в картинках.','يروي رسّام القصص المصوّرة الحكايات بالصور والفقاعات.'],
  'Comic artists write a story, plan it in boxes called panels and draw the action. Some make webcomics that people read on their phones.',
@@ -834,9 +836,9 @@ JB('accountant','🧮','biz',['Accountant','Buxgalter','Бухгалтер','م�
  ['Accountants keep track of money so it is counted correctly.','Buxgalterlar pulni toʻgʻri hisoblab boradi.','Бухгалтеры правильно считают деньги.','يتابع المحاسب المال ويحسبه بدقة.'],
  'Accountants count money in and money out, make sure bills are paid and help families and businesses plan. They also help calculate zakat!',
  'Accountants prepare financial records, taxes and audits and advise on budgets and decisions. CPAs are in demand everywhere. Software automates the routine, so judgement and honesty are the real value.',
- 'College (accounting) → 150 credit hours → CPA exam and licence.','Math, economics, business','calc money graph laptop','coinjars makenumber','');
+ 'College (accounting) → either 150 credit hours, or a bachelor’s degree + 2 years’ work experience (most states now allow this) → CPA exam → license.','Math, economics, business','calc money graph laptop','coinjars makenumber','');
 JB('banker','🏦','biz',['Islamic finance expert','Islomiy moliya mutaxassisi','Специалист исламских финансов','خبير التمويل الإسلامي'],
- ['They help people save and use money in a halal way.','Ular odamlarga pulni halol yoʻl bilan saqlash va ishlatishda yordam beradi.','Они помогают обращаться с деньгами халяльно.','يساعد الناس على ادّخار المال واستخدامه بالحلال.'],
+ ['Islamic finance experts help people save and use money the halal way.','Ular odamlarga pulni halol yoʻl bilan saqlash va ishlatishda yordam beradi.','Они помогают людям копить и тратить деньги по правилам ислама — без процентов (рибы).','يساعد الناس على ادّخار المال واستخدامه بالحلال.'],
  'Islamic finance experts help people buy homes and start businesses without interest (riba). They use fair partnership and trade deals instead.',
  'Islamic finance professionals structure Shariah-compliant products (murabaha, ijara, musharaka), work with scholars on compliance and manage risk. It combines finance, law and fiqh, and is growing worldwide.',
  'Finance/economics degree → Islamic finance certificate (e.g., CIFE, AAOIFI) → bank or fintech roles.','Math, economics, Islamic studies','money calc handshake graph','coinjars market','');
@@ -848,12 +850,12 @@ JB('marketing','🎯','biz',['Marketing manager','Marketing menejeri','Марк�
 JB('realestate','🔑','biz',['Real estate agent','Koʻchmas mulk agenti','Риелтор','وكيل عقارات'],
  ['Real estate agents help families find a home.','Ular oilalarga uy topishga yordam beradi.','Риелторы помогают семьям найти дом.','يساعد وكيل العقارات العائلات على إيجاد بيت.'],
  'Real estate agents show houses, explain prices and help families buy or rent a home near school and the masjid.',
- 'Agents list and market properties, negotiate prices and guide buyers through inspections and contracts. Pay is mostly commission, so income varies. A state licence is required.',
+ 'Agents list and market properties, negotiate prices and guide buyers through inspections and contracts. Pay is mostly commission, so income varies. A state license is required.',
  'Pre-licensing course → state exam → work under a broker.','Math, English, business','key house handshake phone','market','');
 JB('economist','📈','biz',['Economist','Iqtisodchi','Экономист','خبير اقتصادي'],
  ['Economists study how people earn, spend and share money.','Ular odamlar qanday pul topishi va sarflashini oʻrganadi.','Экономисты изучают, как люди зарабатывают и тратят.','يدرس الاقتصادي كيف يكسب الناس المال وينفقونه.'],
  'Why do prices go up? How can a country help more people find jobs? Economists use data to answer big money questions. Ibn Khaldun wrote about economics over 600 years ago!',
- 'Economists analyse data on prices, jobs, trade and policy for governments, banks, companies and charities. Heavy statistics and modelling; clear writing turns analysis into decisions.',
+ 'Economists analyze data on prices, jobs, trade and policy for governments, banks, companies and charities. Heavy statistics and modelling; clear writing turns analysis into decisions.',
  'College (economics, lots of math) → master’s or PhD for research and policy roles.','Math, statistics, history, economics','graph calc laptop news','datadetective market','');
 JB('logistics','🚚','biz',['Logistics manager','Logistika menejeri','Логист','مدير لوجستيات'],
  ['Logistics managers make sure things get to the right place on time.','Ular narsalar oʻz vaqtida yetib borishini taʼminlaydi.','Логисты следят, чтобы грузы приходили вовремя.','يتأكد مدير اللوجستيات من وصول البضائع في الوقت المناسب.'],
@@ -878,18 +880,18 @@ JB('foodsci','🧫','food',['Food scientist','Oziq-ovqat olimi','Техноло�
 JB('halalinspector','🏷️','food',['Halal food inspector','Halol nazoratchi','Инспектор халяль','مفتّش الحلال'],
  ['Halal inspectors check that food is halal and clean.','Ular ovqat halol va toza ekanini tekshiradi.','Они проверяют, что еда халяльная и чистая.','يتأكد مفتّش الحلال من أن الطعام حلال ونظيف.'],
  'Halal inspectors visit farms and food factories, read every ingredient and make sure nothing haram is inside. Then families can shop with peace of mind.',
- 'Halal auditors check slaughter, ingredients (such as gelatin or alcohol-based flavourings), equipment and supply chains, then certify products. It combines food science, fiqh and careful documentation.',
+ 'Halal auditors check slaughter, ingredients (such as gelatin or alcohol-based flavorings), equipment and supply chains, then certify products. It combines food science, fiqh and careful documentation.',
  'Food science or Islamic studies + training with a halal certifier.','Chemistry, biology, Islamic studies','label clipboard magnifier testtube','sortit','');
 JB('imam','🕌','faith',['Imam','Imom','Имам','إمام'],
  ['An imam leads the prayer and teaches about Islam at the masjid.','Imom masjidda namozni boshqaradi va Islomni oʻrgatadi.','Имам ведёт молитву и учит исламу в мечети.','يؤمّ الإمام الصلاة ويعلّم الإسلام في المسجد.'],
  'An imam leads salah, gives the Friday khutbah, answers questions and visits people who are sick or sad. Imams know the Quran well and care for the whole community.',
- 'Imams lead prayers and sermons, teach classes, counsel families, perform nikah and funerals, and represent the community to neighbours and schools. In the West they are also youth mentors and interfaith partners.',
+ 'Imams lead prayers and sermons, teach classes, counsel families, perform nikah and funerals, and represent the community to neighbors and schools. In the West they are also youth mentors and interfaith partners.',
  'Hifz and Arabic → Islamic seminary or university (e.g., alimiyyah, 4–7 years) → serve a masjid; counselling training helps.','Quran, Arabic, Islamic studies, English, psychology','quran minbar book mic','quizquran surahdetective','');
 JB('qurant','📖','faith',['Quran teacher','Qurʼon oʻqituvchisi','Учитель Корана','معلّم القرآن'],
- ['Quran teachers help children read and memorise the Quran.','Ular bolalarga Qurʼon oʻqishni va yodlashni oʻrgatadi.','Они учат детей читать и заучивать Коран.','يعلّم معلّم القرآن الأطفال القراءة والحفظ.'],
- 'The Prophet ﷺ said the best of you are those who learn the Quran and teach it. Quran teachers listen patiently, fix tajweed and cheer every new surah memorised.',
- 'Quran teachers teach reading with tajweed and memorisation, often holding an ijazah with a chain back to the Prophet ﷺ. They teach in masjids, schools and online; patience and kindness matter most.',
- 'Learn tajweed and memorise → earn ijazah from a qualified teacher → teach.','Quran, Arabic, teaching','quran book calendar heart','quranicwords','');
+ ['Quran teachers help children read and memorize the Quran.','Ular bolalarga Qurʼon oʻqishni va yodlashni oʻrgatadi.','Они учат детей читать и заучивать Коран.','يعلّم معلّم القرآن الأطفال القراءة والحفظ.'],
+ 'The Prophet ﷺ said the best of you are those who learn the Quran and teach it. Quran teachers listen patiently, fix tajweed and cheer every new surah memorized.',
+ 'Quran teachers teach reading with tajweed and memorization, often holding an ijazah with a chain back to the Prophet ﷺ. They teach in masjids, schools and online; patience and kindness matter most.',
+ 'Learn tajweed and memorize → earn ijazah from a qualified teacher → teach.','Quran, Arabic, teaching','quran book calendar heart','quranicwords','');
 JB('scholar','📜','faith',['Islamic scholar','Islom olimi','Исламский учёный','عالم شرعي'],
  ['Islamic scholars study the Quran and Sunnah deeply and answer questions.','Ular Qurʼon va Sunnatni chuqur oʻrganib, savollarga javob beradi.','Они глубоко изучают Коран и Сунну.','يدرس العالم الشرعي القرآن والسنة بعمق ويجيب عن الأسئلة.'],
  'Scholars spend many years learning Arabic, Quran, hadith and fiqh so they can help Muslims understand their deen. Imam al-Bukhari, from Bukhara, collected thousands of hadith!',
@@ -899,12 +901,12 @@ JB('teacher','🍎','faith',['Teacher','Oʻqituvchi','Учитель','معلّ�
  ['Teachers help children learn to read, count and discover the world.','Oʻqituvchilar bolalarga oʻqish va sanashni oʻrgatadi.','Учителя учат детей читать, считать и открывать мир.','يعلّم المعلّم الأطفال القراءة والحساب واكتشاف العالم.'],
  'Teachers plan fun lessons, explain things in many ways and believe in every student. A good teacher can change someone’s whole life.',
  'Teachers plan lessons, assess learning, support students with different needs and work with families. Subject specialists teach math, science or languages in middle and high school. Shortages make teaching a secure career.',
- 'College (education or a subject) → student teaching → state teaching licence.','Your favourite subject, English, psychology','board apple book calendar','review','');
+ 'College (education or a subject) → student teaching → state teaching license.','Your favorite subject, English, psychology','board apple book calendar','review','');
 JB('socialworker','🤲','faith',['Social worker','Ijtimoiy xodim','Социальный работник','أخصائي اجتماعي'],
  ['Social workers help families who are going through hard times.','Ular qiyin damlarda oilalarga yordam beradi.','Соцработники помогают семьям в трудное время.','يساعد الأخصائي الاجتماعي العائلات في الأوقات الصعبة.'],
  'Social workers help kids stay safe, find homes, food and doctors for families, and connect people with help. They are kind problem-solvers.',
  'Social workers support people facing poverty, illness, abuse or crisis: case management, counselling and advocacy, in schools, hospitals and community agencies. It is emotionally demanding and deeply meaningful.',
- 'College (social work, BSW) → master’s (MSW) → licence (LCSW) for clinical work.','English, psychology, sociology','hand heart chat calendar','','');
+ 'College (social work, BSW) → master’s (MSW) → license (LCSW) for clinical work.','English, psychology, sociology','hand heart chat calendar','','');
 JB('aidworker','⛺','faith',['Humanitarian aid worker','Insonparvarlik yordami xodimi','Сотрудник гуманитарной помощи','عامل إغاثة إنسانية'],
  ['Aid workers bring food, water and tents to people after disasters.','Ular ofatdan keyin odamlarga ovqat, suv va chodir olib boradi.','Они привозят еду, воду и палатки после бедствий.','يوصل عامل الإغاثة الطعام والماء والخيام بعد الكوارث.'],
  'When an earthquake or war happens, aid workers travel there to help. They hand out food, build safe camps and set up clinics. Helping others is sadaqah!',
@@ -914,14 +916,14 @@ JB('police','🚓','safety',['Police officer','Politsiya xodimi','Полицей
  ['Police officers keep people safe and help when there is trouble.','Politsiya odamlarni xavfsiz saqlaydi va yordam beradi.','Полицейские охраняют людей и помогают в беде.','يحمي الشرطي الناس ويساعدهم عند المشاكل.'],
  'Police officers help lost children, keep traffic safe and stop people who break the law. Good officers are fair, brave and respectful to everyone.',
  'Officers patrol, respond to emergencies, investigate crimes and work with communities. Fairness, de-escalation and respect for rights are central. Detectives, cyber-crime and K-9 units are possible specialties.',
- 'High school + police academy (about 6 months); many departments prefer some college.','English, PE, law, psychology','badge radio siren car','cluedetective','');
-JB('firefighter','🚒','safety',['Firefighter','Oʻt oʻchiruvchi','Пожарный','رجل إطفاء'],
- ['Firefighters put out fires and rescue people.','Oʻt oʻchiruvchilar yongʻinni oʻchiradi va odamlarni qutqaradi.','Пожарные тушат пожары и спасают людей.','يطفئ رجل الإطفاء الحرائق وينقذ الناس.'],
+ 'High school (most departments hire at 21+) → police academy (about 6 months) → field training; many departments prefer some college.','English, PE, law, psychology','badge radio siren car','cluedetective','');
+JB('firefighter','🚒','safety',['Firefighter','Oʻt oʻchiruvchi','Пожарный','إطفائي'],
+ ['Firefighters put out fires and rescue people.','Oʻt oʻchiruvchilar yongʻinni oʻchiradi va odamlarni qutqaradi.','Пожарные тушат пожары и спасают людей.','يطفئ الإطفائي الحرائق وينقذ الناس.'],
  'Firefighters rush to fires in big red trucks, spray water and carry people to safety. They also teach kids how to stay safe at home.',
  'Firefighters fight fires, respond to medical calls and car crashes, rescue people and inspect buildings. Most are also EMTs. It needs fitness, teamwork and courage.',
- 'EMT certificate → fire academy → physical and written tests.','PE, biology, chemistry','firetruck hose helmet ladder radio','','');
-JB('lawyer','⚖️','safety',['Lawyer','Advokat','Юрист','محامٍ'],
- ['Lawyers help people understand rules and defend them fairly.','Advokatlar odamlarni qonun boʻyicha himoya qiladi.','Юристы помогают понимать законы и защищают людей.','يساعد المحامي الناس على فهم القوانين ويدافع عنهم.'],
+ 'EMT certificate (18+) → written test and physical ability test (CPAT) → fire academy (3–6 months).','PE, biology, chemistry','firetruck hose helmet ladder radio','','');
+JB('lawyer','⚖️','safety',['Lawyer','Yurist','Юрист','محامٍ'],
+ ['Lawyers help people understand rules and defend them fairly.','Yuristlar odamlarga qonunlarni tushunishga yordam beradi va ularni himoya qiladi.','Юристы помогают понимать законы и защищают людей.','يساعد المحامي الناس على فهم القوانين ويدافع عنهم.'],
  'Lawyers read laws carefully and speak up for their clients in court. Justice (adl) is a big value in Islam: lawyers help make sure everyone is treated fairly.',
  'Lawyers advise clients, write contracts, negotiate and argue cases in court across areas like immigration, family, business and civil rights. Reading, writing and reasoning are the job.',
  'College (any major) → law school (3 years) → bar exam.','English, history, debate, government','law gavel book laptop','evidencehunter cluedetective','');
@@ -947,10 +949,10 @@ JB('cityleader','🏛️','safety',['Mayor / city leader','Hokim','Мэр','عم
  'Community service → college (public policy, law, economics) → local boards → elections.','Government, history, economics, speaking','house2 vote chat calendar','','');
 JB('pilot','✈️','travel',['Airline pilot','Uchuvchi','Пилот','طيّار'],
  ['Pilots fly big airplanes full of people around the world.','Uchuvchilar odamlar bilan toʻla samolyotlarni boshqaradi.','Пилоты водят большие самолёты по всему миру.','يقود الطيّار طائرات كبيرة مليئة بالناس حول العالم.'],
- 'Pilots check the weather, study maps and fly giant planes across oceans, maybe taking families to Makkah for Umrah! They practise in simulators that feel like real flying.',
+ 'Pilots check the weather, study maps and fly giant planes across oceans, maybe taking families to Makkah for Umrah! They practice in simulators that feel like real flying.',
  'Airline pilots plan flights, operate aircraft systems and make safety decisions with the co-pilot and air traffic control. The path needs flight hours, strict medical checks and lots of study.',
- 'Private pilot licence (17+) → instrument and commercial licences → 1,500 flight hours → airline transport pilot.','Math, physics, geography, English','plane map compass radio','orbitlab treasuremap','');
-JB('flightattend','🧳','travel',['Flight attendant','Styuardessa / styuard','Бортпроводник','مضيف طيران'],
+ 'Student pilot (16+) → private pilot certificate (17+) → instrument rating and commercial certificate → 1,500 flight hours → airline transport pilot (age 23; 21 with a restricted ATP).','Math, physics, geography, English','plane map compass radio','orbitlab treasuremap','');
+JB('flightattend','🧳','travel',['Flight attendant','Styuardessa / styuard','Бортпроводник','مضيف / مضيفة طيران'],
  ['Flight attendants keep passengers safe and comfy on planes.','Ular samolyotdagi yoʻlovchilarni xavfsiz va qulay saqlaydi.','Бортпроводники заботятся о пассажирах в самолёте.','يحافظ مضيف الطيران على سلامة الركاب وراحتهم.'],
  'Flight attendants show safety rules, serve food and help anyone who feels scared. They are trained to handle emergencies calmly.',
  'Flight attendants are safety professionals first: evacuations, first aid and security, plus customer service. Languages are a plus; schedules are irregular but travel is a perk.',
@@ -963,13 +965,13 @@ JB('traindriver','🚆','travel',['Train driver','Mashinist','Машинист �
 JB('trucker','🚛','travel',['Truck driver','Yuk mashinasi haydovchisi','Дальнобойщик','سائق شاحنة'],
  ['Truck drivers carry food and goods to shops all over the country.','Ular oziq-ovqat va tovarlarni butun mamlakat boʻylab tashiydi.','Дальнобойщики возят товары по всей стране.','ينقل سائق الشاحنة الطعام والبضائع إلى المتاجر.'],
  'Almost everything in a store came on a truck! Truck drivers drive long roads, check their load and deliver on time.',
- 'Truck drivers haul freight locally or long-distance, plan routes, follow hours-of-service rules and inspect vehicles. A commercial driver’s licence (CDL) is required; interstate driving needs age 21+.',
- 'CDL training (weeks) → licence exam → company or owner-operator.','Math, geography','truck map box radio','packtrip','');
+ 'Truck drivers haul freight locally or long-distance, plan routes, follow hours-of-service rules and inspect vehicles. A commercial driver’s license (CDL) is required; interstate driving needs age 21+.',
+ 'CDL training (weeks) → license exam → company or owner-operator.','Math, geography','truck map box radio','packtrip','');
 JB('captain','🚢','travel',['Ship captain','Kema kapitani','Капитан корабля','قبطان سفينة'],
  ['Ship captains steer big ships across the sea.','Kapitanlar katta kemalarni dengizda boshqaradi.','Капитаны ведут большие корабли по морю.','يقود القبطان السفن الكبيرة عبر البحار.'],
  'Captains read the stars, maps and weather, lead the crew and keep the ship safe. Ibn Majid, a famous Arab navigator, wrote books about sailing oceans!',
  'Ship officers navigate, manage crew and cargo and follow maritime law. The path goes through maritime academies and years as a deck officer.',
- 'Maritime academy (4 years) or working up as a deck hand → officer licences → captain.','Math, physics, geography','ship compass map radio','treasuremap ibnbattuta','');
+ 'Maritime academy (4 years) or working up as a deck hand → officer licenses → captain.','Math, physics, geography','ship compass map radio','treasuremap ibnbattuta','');
 JB('atc','🗼','travel',['Air traffic controller','Aviadispetcher','Авиадиспетчер','مراقب جوي'],
  ['Air traffic controllers tell planes when and where to fly safely.','Ular samolyotlarga qachon va qayerga uchishni aytadi.','Авиадиспетчеры говорят самолётам, когда и куда лететь.','يوجّه المراقب الجوي الطائرات لتطير بأمان.'],
  'From a tall tower, controllers watch radar screens and talk to pilots so planes never bump into each other. It is like a giant game of careful chess!',
@@ -979,7 +981,7 @@ JB('tourguide','🎫','travel',['Tour guide','Gid','Гид','مرشد سياحي
  ['Tour guides show visitors around cities and tell their stories.','Gidlar sayyohlarga shaharni koʻrsatib, tarixini aytadi.','Гиды показывают гостям город и рассказывают истории.','يعرّف المرشد السياحي الزوار بالمدن ويحكي قصصها.'],
  'Tour guides know the history of every street and building. In Bukhara or Istanbul they bring the past alive with amazing stories.',
  'Guides lead tours, plan routes, handle groups and teach history and culture, often in several languages. Hajj and Umrah group guides need deep knowledge of the rites and logistics.',
- 'Study history and languages → guide licence where required → specialise.','History, geography, languages','map ticket flag mic','ibnbattuta worldmap timeline','');
+ 'Study history and languages → guide license where required → specialize.','History, geography, languages','map ticket flag mic','ibnbattuta worldmap timeline','');
 JB('busdriver','🚌','travel',['Bus driver','Avtobus haydovchisi','Водитель автобуса','سائق حافلة'],
  ['Bus drivers take kids to school and people to work.','Avtobus haydovchilari bolalarni maktabga olib boradi.','Водители автобусов возят детей в школу и людей на работу.','يوصل سائق الحافلة الأطفال إلى المدرسة والناس إلى العمل.'],
  'School bus drivers carry lots of precious passengers! They drive carefully, follow the route and greet everyone each morning.',
@@ -987,13 +989,13 @@ JB('busdriver','🚌','travel',['Bus driver','Avtobus haydovchisi','Водите
  'CDL training with passenger endorsement → employer training.','Geography, math','bus map timer radio','','');
 JB('athlete','⚽','sport',['Professional athlete','Professional sportchi','Профессиональный спортсмен','رياضي محترف'],
  ['Athletes train hard to play sports at the very top level.','Sportchilar eng yuqori darajada oʻynash uchun qattiq mashq qiladi.','Спортсмены много тренируются, чтобы стать лучшими.','يتدرّب الرياضي بجد ليلعب في أعلى مستوى.'],
- 'Athletes practise almost every day, eat healthy food and never give up. Only a few become pros, but sport teaches teamwork and patience for life.',
+ 'Athletes practice almost every day, eat healthy food and never give up. Only a few become pros, but sport teaches teamwork and patience for life.',
  'Pro athletes train, compete, study opponents and manage injuries, nutrition and media. Careers are short and very competitive, so education and a backup plan matter.',
  'Clubs and school teams → college or academy teams → professional contracts.','PE, biology, nutrition','ball shoes medal timer','archery snake','');
 JB('coach','📣','sport',['Coach','Murabbiy','Тренер','مدرّب'],
  ['Coaches teach players skills and cheer their team on.','Murabbiylar oʻyinchilarga mahorat oʻrgatadi.','Тренеры учат игроков и поддерживают команду.','يعلّم المدرّب اللاعبين المهارات ويشجّع الفريق.'],
  'Coaches plan practice, teach moves, study games and help players believe in themselves. A great coach cares about good character, not only winning.',
- 'Coaches design training plans, analyse performance (often with video and data), manage teams and mentor athletes. Many start as volunteers and assistant coaches.',
+ 'Coaches design training plans, analyze performance (often with video and data), manage teams and mentor athletes. Many start as volunteers and assistant coaches.',
  'Play and volunteer → coaching certificates → assistant → head coach; a PE or sports science degree helps.','PE, biology, psychology','whistle timer ball notebook','','');
 JB('martial','🥋','sport',['Martial arts instructor','Yakkakurash murabbiyi','Тренер по единоборствам','مدرّب فنون قتالية'],
  ['Martial arts teachers train students in taekwondo, karate and more.','Ular taekvondo, karate va boshqa kurashlarni oʻrgatadi.','Они учат тхэквондо, каратэ и другим единоборствам.','يدرّب المعلّم الطلاب على التايكوندو والكاراتيه وغيرها.'],
@@ -1002,12 +1004,12 @@ JB('martial','🥋','sport',['Martial arts instructor','Yakkakurash murabbiyi','
  'Years of training → black belt → instructor certification → teach or open a dojang/dojo.','PE, biology, business','belt medal timer shoes','','');
 JB('trainer','💪','sport',['Fitness trainer','Fitnes murabbiyi','Фитнес-тренер','مدرّب لياقة'],
  ['Fitness trainers help people get strong and healthy.','Ular odamlarga kuchli va sogʻlom boʻlishga yordam beradi.','Фитнес-тренеры помогают людям стать сильными.','يساعد مدرّب اللياقة الناس ليصبحوا أقوياء وأصحاء.'],
- 'A strong believer is loved by Allah! Fitness trainers make exercise plans, show safe ways to lift and stretch and cheer you on.',
+ 'The Prophet ﷺ said the strong believer is better and more loved by Allah than the weak believer, and there is good in both. Fitness trainers make exercise plans, show safe ways to lift and stretch and cheer you on.',
  'Personal trainers assess fitness, design programs and coach technique and habits. Certification (NASM, ACE) is standard; kinesiology degrees open doors to sports teams and clinics.',
- 'Certification (18+) → work in gyms → specialise.','PE, biology, nutrition','dumbbell timer shoes chart','bodybuilder','');
+ 'Certification (18+) → work in gyms → specialize.','PE, biology, nutrition','dumbbell timer shoes chart','bodybuilder','');
 JB('esports','🎮','sport',['Esports player','Kibersportchi','Киберспортсмен','لاعب رياضات إلكترونية'],
  ['Esports players compete in video game tournaments.','Kibersportchilar video oʻyin turnirlarida bellashadi.','Киберспортсмены соревнуются в турнирах по играм.','يتنافس لاعب الرياضات الإلكترونية في بطولات ألعاب الفيديو.'],
- 'Esports players practise teamwork and fast thinking in video games and play in big tournaments. Even pros need sleep, exercise, school and screen-time limits!',
+ 'Esports players practice teamwork and fast thinking in video games and play in big tournaments. Even pros need sleep, exercise, school and screen-time limits!',
  'Pro players train set hours, study strategy and compete for teams and prizes; careers are short and very competitive. Related careers (coach, analyst, event manager, game designer) last longer. Age rules and parental consent apply to most competitions.',
  'School esports clubs → amateur leagues (with age rules) → team trials; keep studying.','Math, English, computer skills','controller headphones screen medal','','ng');
 JB('referee','🟨','sport',['Referee','Hakam','Судья в спорте','حكم'],
@@ -1017,21 +1019,21 @@ JB('referee','🟨','sport',['Referee','Hakam','Судья в спорте','ح�
  'Referee course (teens can start) → move up through leagues.','PE, rules of the sport','whistle card timer','','');
 JB('barber','💈','biz',['Barber','Sartarosh','Парикмахер (барбер)','حلّاق'],
  ['Barbers cut hair and make people look neat.','Sartaroshlar soch olib, odamlarni ozoda qiladi.','Барберы стригут волосы и делают людей опрятными.','يقصّ الحلّاق الشعر ويجعل الناس مرتّبين.'],
- 'Barbers use clippers, combs and scissors to give clean haircuts. The barbershop is also a friendly place where neighbours chat.',
- 'Barbers cut and style hair and beards, keep tools sanitised and build loyal customers. Many own their shops; a state licence is required.',
- 'Barber school (about 1 year) → state licence → own chair or shop.','Art, business, chemistry basics','comb shears mirror','','');
+ 'Barbers use clippers, combs and scissors to give clean haircuts. The barbershop is also a friendly place where neighbors chat.',
+ 'Barbers cut and style hair, trim and shape beards, keep tools sanitized and build loyal customers. Many own their shops; a state license is required.',
+ 'Barber school (about 1 year) → state license → own chair or shop.','Art, business, chemistry basics','comb shears mirror','','');
 JB('mailcarrier','📬','travel',['Mail carrier','Pochtachi','Почтальон','ساعي البريد'],
- ['Mail carriers bring letters and packages to every home.','Pochtachilar har bir uyga xat va jo‘natmalar olib boradi.','Почтальоны приносят письма и посылки.','يوصل ساعي البريد الرسائل والطرود إلى كل بيت.'],
+ ['Mail carriers bring letters and packages to every home.','Pochtachilar har bir uyga xat va joʻnatmalar olib boradi.','Почтальоны приносят письма и посылки.','يوصل ساعي البريد الرسائل والطرود إلى كل بيت.'],
  'Rain or shine, mail carriers walk or drive their route and deliver letters, birthday cards and packages to the right door.',
  'Mail carriers sort and deliver mail on set routes, scan packages and serve customers. The US Postal Service hires through an exam and offers steady benefits.',
  'High school → postal exam → training.','Geography, English','mail envelope box map','packtrip treasuremap','');
 JB('cleaner','🧹','biz',['Cleaner / custodian','Farrosh','Уборщик','عامل نظافة'],
  ['Cleaners keep schools, hospitals and masjids clean and fresh.','Ular maktab, shifoxona va masjidlarni toza saqlaydi.','Уборщики поддерживают чистоту в школах и больницах.','ينظّف عامل النظافة المدارس والمستشفيات والمساجد.'],
- 'Cleanliness is half of faith! Custodians mop floors, take out trash and fix small things so everyone has a clean, safe place to learn and pray.',
+ 'The Prophet ﷺ said that purity is half of faith! Custodians mop floors, take out trash and fix small things so everyone has a clean, safe place to learn and pray.',
  'Custodians and cleaning technicians maintain buildings, handle supplies and safety chemicals and do minor repairs. Hospital cleaners help stop infections. Many build cleaning businesses of their own.',
  'On-the-job training; supervisors and business owners grow from there.','Chemistry basics, business','broom spray bucket gloves','tidybaskets sortit','');
 JB('eventplanner','🎉','biz',['Event planner','Tadbir tashkilotchisi','Организатор мероприятий','منظّم فعاليات'],
- ['Event planners organise weddings, Eid parties and big events.','Ular toʻylar, hayit bayramlari va katta tadbirlarni tashkil qiladi.','Они устраивают свадьбы, праздники и большие события.','ينظّم منظّم الفعاليات الأعراس وحفلات العيد والمناسبات.'],
+ ['Event planners organize weddings, Eid parties and big events.','Ular toʻylar, hayit bayramlari va katta tadbirlarni tashkil qiladi.','Они устраивают свадьбы, праздники и большие события.','ينظّم منظّم الفعاليات الأعراس وحفلات العيد والمناسبات.'],
  'Event planners pick the place, the food and the decorations, and make sure everything happens on time. An Eid festival for a thousand people needs a great planner!',
  'Event planners manage budgets, venues, vendors, schedules, safety and guests for weddings, conferences and community festivals. Organisation, calm problem-solving and negotiation are key.',
  'Hospitality or business study, or start by volunteering at community events → assistant planner → own business.','Math, business, English','party calendar money handshake clipboard','packtrip','');
@@ -4278,7 +4280,7 @@ const BEST=/natural|neural|premium|enhanced|siri|google|samantha|ava|allison|zoe
 function deviceSay(text,lang,btn){
  if(!('speechSynthesis'in window)){toast('Read-aloud isn’t available on this device');setBtn(btn,false);SPEAKING=null;return}
  const vs=VOICES.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(lang));
- if(!vs.length&&lang!=='en'){toast('No '+(LANGS[lang]||{es:'Spanish',fr:'French',tr:'Turkish',ur:'Urdu',zh:'Chinese',hi:'Hindi'}[lang]||lang)+' voice on this device');setBtn(btn,false);SPEAKING=null;return}
+ if(!vs.length&&lang!=='en'){SES.noVoice=SES.noVoice||{};if(!SES.noVoice[lang]){SES.noVoice[lang]=1;const nm=LANGS[lang]||{es:'Spanish',fr:'French',tr:'Turkish',ur:'Urdu',zh:'Chinese',hi:'Hindi'}[lang]||lang;toast(L4({en:'No '+nm+' voice on this device — read it with a grown-up.',uz:'Bu qurilmada '+nm+' ovozi yoʻq — kattalar bilan oʻqing.',ru:'На этом устройстве нет голоса: '+nm+'. Прочитайте вместе со взрослым.',ar:'لا يوجد صوت '+nm+' على هذا الجهاز — اقرأه مع شخص كبير.'}),curLang());const t=[...document.querySelectorAll('.toast')].pop();if(t){t.style.top='calc(env(safe-area-inset-top) + 70px)';t.style.bottom='auto';t.style.height='auto'}}setBtn(btn,false);SPEAKING=null;return}
  const pref=S&&S.voice&&S.voice[lang];const best=(pref&&vs.find(v=>v.name===pref))||vs.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>BEST.test(v.name))||vs.find(v=>v.localService)||vs[0];
  try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=(S&&S.rate&&+S.rate[lang])||.92;u.pitch=1.02;if(i===parts.length-1)u.onend=()=>{if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()};speechSynthesis.speak(u)})}catch(e){}
 }
@@ -4551,6 +4553,7 @@ function render(){
  if(TOPS.includes(v))try{history.replaceState(history.state,'','#'+v)}catch(e){}
  document.body.classList.toggle('par',!!SES.parent||!!(p&&p.role==='parent'));document.body.classList.toggle('pre',isPreReader(p));
  updTop();applyTheme();
+ try{const NT={play:{en:'Play',uz:'Oʻyin',ru:'Игры',ar:'العب'},stories:{en:'Read',uz:'Oʻqish',ru:'Чтение',ar:'اقرأ'},quran:{en:'Quran',uz:'Qurʼon',ru:'Коран',ar:'القرآن'},goals:{en:'Goals',uz:'Maqsadlar',ru:'Цели',ar:'الأهداف'},parent:{en:'Parent',uz:'Ota-ona',ru:'Родители',ar:'الوالدان'}};$$('#navK button').forEach(b=>{const k=NT[b.dataset.tab];if(!k)return;const t=[...b.childNodes].filter(n=>n.nodeType===3).pop()||[...b.querySelectorAll('*')].map(()=>null)[0];if(t&&t.nodeType===3)t.textContent=L4(k)})}catch(e){}
  const fn=VIEWS[v];app.innerHTML='';$$('.uov').forEach(x=>x.remove());fn(app,CUR.params||{});
  // school / teacher entry on the profile chooser and the first-run setup
  if((v==='who'||(v==='setup'&&!S))&&!SES.parent){const d=document.createElement('p');d.style.cssText='text-align:center;margin:28px 0 8px';d.innerHTML=`<button class="btn sm" id="schgo">🏫 ${SCH?'School profile: '+esc(SCH.name):'I’m a school or teacher'}</button>`;app.appendChild(d);$('#schgo').onclick=()=>go(SCH?'school':'school-setup',{})}
@@ -4635,6 +4638,23 @@ const aT=(id,a=ACT[id])=>a?(a.t4?L4({en:a.title,...a.t4}):ACT_T4[id]?L4({en:a.ti
 const aD=(id,a=ACT[id])=>a?(a.d4?L4({en:a.desc,...a.d4}):ACT_T4[id]?L4({en:a.desc,...ACT_T4[id].d}):a.desc):'';
 // ---------- Play home: categories first ----------
 const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–4','#F6E3D6'],Action:['Action','Fast games for quick fingers','#E9DCC3'],Math:['Math','Numbers, fractions and equations','#E3E7D6'],Logic:['Puzzles & logic','Think it through','#E6DED3'],Language:['Words & spelling','Letters, words and spelling','#E8E1CC'],Reading:['Reading','Short passages and questions','#E1E6DF'],Science:['Science','Experiments, circuits, nature','#DCE6E0'],History:['History','Islamic history in order','#EADFD0'],Money:['Money','Earn, spend, save, give','#E4E3CF'],Coding:['Coding','Think like a programmer','#DFE2E6'],Geography:['Geography','Maps of the Muslim world','#DDE6DA'],'World languages':['World languages','English, Uzbek, Russian, Arabic','#E5DFE3']};
+// kid-facing category names and lines in the app language (CAT_INFO stays English for parent screens)
+const CAT_T4={'Little ones':[{uz:'Kichkintoylar',ru:'Малыши',ar:'الصغار'},{uz:'Bosing, tinglang va oʻynang — 2–4 yosh',ru:'Нажимай, слушай и играй — 2–4 года',ar:'المس واستمع والعب — من 2 إلى 4 سنوات'}],
+ Action:[{uz:'Harakat',ru:'Действие',ar:'حركة'},{uz:'Chaqqon barmoqlar uchun tez oʻyinlar',ru:'Быстрые игры для ловких пальцев',ar:'ألعاب سريعة للأصابع الماهرة'}],
+ Math:[{uz:'Matematika',ru:'Математика',ar:'الرياضيات'},{uz:'Sonlar, kasrlar va tenglamalar',ru:'Числа, дроби и уравнения',ar:'الأعداد والكسور والمعادلات'}],
+ Logic:[{uz:'Boshqotirma va mantiq',ru:'Головоломки и логика',ar:'الألغاز والمنطق'},{uz:'Oʻylab koʻr',ru:'Подумай хорошенько',ar:'فكّر جيدًا'}],
+ Language:[{uz:'Soʻzlar va imlo',ru:'Слова и правописание',ar:'الكلمات والإملاء'},{uz:'Harflar, soʻzlar va imlo',ru:'Буквы, слова и правописание',ar:'الحروف والكلمات والإملاء'}],
+ Reading:[{uz:'Oʻqish',ru:'Чтение',ar:'القراءة'},{uz:'Qisqa matnlar va savollar',ru:'Короткие тексты и вопросы',ar:'نصوص قصيرة وأسئلة'}],
+ Science:[{uz:'Tabiiy fanlar',ru:'Наука',ar:'العلوم'},{uz:'Tajribalar, zanjirlar, tabiat',ru:'Опыты, цепи, природа',ar:'تجارب ودوائر وطبيعة'}],
+ History:[{uz:'Tarix',ru:'История',ar:'التاريخ'},{uz:'Islom tarixi tartib bilan',ru:'История ислама по порядку',ar:'التاريخ الإسلامي بالترتيب'}],
+ Money:[{uz:'Pul',ru:'Деньги',ar:'المال'},{uz:'Topish, sarflash, jamgʻarish, ulashish',ru:'Зарабатывай, трать, копи, делись',ar:'اكسب وأنفق وادّخر وتصدّق'}],
+ Coding:[{uz:'Dasturlash',ru:'Программирование',ar:'البرمجة'},{uz:'Dasturchi kabi oʻyla',ru:'Думай как программист',ar:'فكّر كمبرمج'}],
+ Geography:[{uz:'Geografiya',ru:'География',ar:'الجغرافيا'},{uz:'Musulmon olami xaritalari',ru:'Карты мусульманского мира',ar:'خرائط العالم الإسلامي'}],
+ 'World languages':[{uz:'Dunyo tillari',ru:'Языки мира',ar:'لغات العالم'},{uz:'Ingliz, oʻzbek, rus, arab',ru:'Английский, узбекский, русский, арабский',ar:'الإنجليزية والأوزبكية والروسية والعربية'}]};
+const catN=s=>CAT_INFO[s]?L4({en:CAT_INFO[s][0],...(CAT_T4[s]||[{}])[0]}):s,catD=s=>CAT_INFO[s]?L4({en:CAT_INFO[s][1],...(CAT_T4[s]||[{},{}])[1]}):'';
+const nAct=n=>n+' '+L4(n===1?{en:'activity',uz:'mashgʻulot',ru:'занятие',ar:'نشاط'}:{en:'activities',uz:'mashgʻulot',ru:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'занятия':n%10===1&&n%100!==11?'занятие':'занятий',ar:'نشاطًا'});
+const lvlWord=()=>L4({en:'Level',uz:'Daraja',ru:'Уровень',ar:'المستوى'});
+
 
 // ================= LANGUAGE ROOMS =================
 // Main sections teach in the child's app language only (p.lang). Every other language lives in its own room,
@@ -4679,7 +4699,7 @@ const STAR_O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const STAR_F='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
 const isStarred=id=>S.profiles.some(p=>(p.starred||[]).includes(id));
 function card(id,a){const v=viewer(),g=progR(v,id),kid=!SES.parent&&P()&&P().role!=='parent';const st=SES.parent?`<button class="starb ${isStarred(id)?'on':''}" data-star="${id}" aria-label="Add ${esc(a.title)} for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:'';
- return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span><span class="tag">${a.kind==='game'?'Game':a.kind==='quiz'?'Quiz':'Practice'}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv">Level ${g.lvl}</span>`:''}</span></button>${st}</div>`}
+ return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span><span class="tag">${a.kind==='game'?'Game':a.kind==='quiz'?'Quiz':'Practice'}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv"${langAttr()}>${esc(lvlWord())} ${g.lvl}</span>`:''}</span></button>${st}</div>`}
 function bindCards(root,refresh){$$('.act .go',root).forEach(b=>b.onclick=()=>openAct(b.dataset.id));$$('[data-star]',root).forEach(b=>b.onclick=e=>{e.stopPropagation();starSheet(b.dataset.star,refresh)})}
 // star sheet: choose who this activity is for
 function starSheet(id,after){const a=ACT[id];const d=document.createElement('div');d.className='sheet';
@@ -4709,8 +4729,8 @@ VIEWS.play=app=>{
  ${why?`<div class="card note-block" style="margin:10px 0"${langAttr()}>${esc(why)}</div>`:''}
  ${cont.length?`<div class="sec"><h2${langAttr()}>${esc(L4({en:'Continue',uz:'Davom etish',ru:'Продолжить',ar:'تابع'}))}</h2></div><div class="cont">${cont.map(id=>{const a=ACT[id];return `<button class="contb" data-id="${id}" ${why?'disabled':''}><span class="mot">${actIcon(id,a)}</span><span><b${langAttr()}>${esc(aT(id,a))}</b>${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(p)?`<small>Level ${progR(p,id).lvl}</small>`:''}</span></button>`}).join('')}</div>`:''}
  ${starred.length?`<div class="sec"><h2>${p.role==='parent'&&(!ui.as||ui.as==='kids')?'My starred':'⭐ Picked for '+(v.role==='parent'?'me':esc(v.name))}</h2></div><div class="grid" id="stl">${starred.map(id=>card(id,ACT[id])).join('')}</div>`:''}
- <div class="sec"><h2>Categories</h2></div>
- <div class="cats ${why&&kid?'blocked':''}">${cats.map(([s,x])=>`<button class="catt" data-cat="${s}" style="--tint:${CAT_INFO[s][2]}">${CIMG[s]?`<img class="cim" src="art/cat-${CIMG[s]}.webp" alt="">`:`<span class="mot">${MOT[s]||MOT.Logic}</span>`}<b>${CAT_INFO[s][0]}</b><small>${CAT_INFO[s][1]}</small><span class="tag">${x.length} ${x.length===1?'activity':'activities'}</span></button>`).join('')||'<div class="empty">Nothing is turned on yet. Ask a parent.</div>'}${rms.length?`<button class="catt" data-rooms="1" style="--tint:${CAT_INFO['World languages'][2]}"><img class="cim" src="art/cat-${CIMG['World languages']}.webp" alt=""><b${langAttr()}>${esc(L4({en:'Languages',uz:'Tillar',ru:'Языки',ar:'اللغات'}))}</b><small${langAttr()}>${esc(rms.map(r=>L4(roomOf(r).n)).join(' · '))}</small><span class="tag">${rms.length} ${rms.length===1?'room':'rooms'}</span></button>`:''}${poolIds.includes('careers')?`<button class="catt" data-careers="1" style="--tint:#F3E4C9"><span class="mot" style="font-size:30px;display:grid;place-items:center" aria-hidden="true">🧭</span><b${langAttr()}>${esc(aT('careers'))}</b><small${langAttr()}>${esc(aD('careers'))}</small><span class="tag">${JOBS.length} jobs</span></button>`:''}</div>`;
+ <div class="sec"><h2${langAttr()}>${esc(L4({en:'Categories',uz:'Boʻlimlar',ru:'Разделы',ar:'الأقسام'}))}</h2></div>
+ <div class="cats ${why&&kid?'blocked':''}">${cats.map(([s,x])=>`<button class="catt" data-cat="${s}" style="--tint:${CAT_INFO[s][2]}">${CIMG[s]?`<img class="cim" src="art/cat-${CIMG[s]}.webp" alt="">`:`<span class="mot">${MOT[s]||MOT.Logic}</span>`}<b${langAttr()}>${esc(catN(s))}</b><small${langAttr()}>${esc(catD(s))}</small><span class="tag"${langAttr()}>${esc(nAct(x.length))}</span></button>`).join('')||'<div class="empty">Nothing is turned on yet. Ask a parent.</div>'}${rms.length?`<button class="catt" data-rooms="1" style="--tint:${CAT_INFO['World languages'][2]}"><img class="cim" src="art/cat-${CIMG['World languages']}.webp" alt=""><b${langAttr()}>${esc(L4({en:'Languages',uz:'Tillar',ru:'Языки',ar:'اللغات'}))}</b><small${langAttr()}>${esc(rms.map(r=>L4(roomOf(r).n)).join(' · '))}</small><span class="tag"${langAttr()}>${rms.length} ${esc(L4(rms.length===1?{en:'room',uz:'xona',ru:'комната',ar:'غرفة'}:{en:'rooms',uz:'xona',ru:rms.length<5?'комнаты':'комнат',ar:'غرف'}))}</span></button>`:''}${poolIds.includes('careers')?`<button class="catt" data-careers="1" style="--tint:#F3E4C9"><img class="cim" src="art/cat-careers.webp" alt=""><b${langAttr()}>${esc(aT('careers'))}</b><small${langAttr()}>${esc(aD('careers'))}</small><span class="tag"${langAttr()}>${JOBS.length} ${esc(L4({en:'jobs',uz:'kasb',ru:'профессий',ar:'مهنة'}))}</span></button>`:''}</div>`;
  $$('[data-go]',app).forEach(b=>b.onclick=()=>{const id=b.dataset.go;if(typeof PSEUDO!=='undefined'&&PSEUDO[id]){const w=id==='quran'?blockReason(p,'quran'):null;if(w){timesUp(w);return}go(id,{})}else openAct(id)});
  $$('.contb',app).forEach(b=>b.onclick=()=>openAct(b.dataset.id));
  $$('[data-as]',app).forEach(b=>b.onclick=()=>{ui.as=b.dataset.as||null;VIEWS.play(app)});
@@ -4722,19 +4742,19 @@ VIEWS.play=app=>{
 
 VIEWS.rooms=app=>{const p=P();if(!p)return go('who',{},false,true);const v=viewer();const rms=roomsOf(v).filter(r=>roomItems(v,r).length);
  app.innerHTML=`<h1${langAttr()}>${esc(L4({en:'Languages',uz:'Tillar',ru:'Языки',ar:'اللغات'}))}</h1><p class="muted"${langAttr()}>${esc(L4({en:'Each language has its own room. A parent chooses which rooms appear.',uz:'Har bir tilning oʻz xonasi bor. Qaysi xonalar koʻrinishini ota-ona tanlaydi.',ru:'У каждого языка своя комната. Какие комнаты видны, выбирают родители.',ar:'لكل لغة غرفتها الخاصة. يختار الوالدان الغرف التي تظهر.'}))}</p>
- <div class="cats">${rms.map(r=>{const R=roomOf(r),n=roomItems(v,r).length;return `<button class="catt" data-room="${r}" style="--tint:#E5DFE3"><span class="mot" style="font-size:${R.b.length>2?18:24}px;font-weight:900;display:grid;place-items:center"${r==='ar'?' lang="ar"':''}>${esc(R.b)}</span><b${langAttr()}>${esc(L4(R.n))}</b><small${langAttr()}>${esc(L4(R.d))}</small><span class="tag">${n} ${n===1?'activity':'activities'}</span></button>`}).join('')||`<div class="empty"${langAttr()}>${esc(L4({en:'No language rooms are turned on. Ask a parent.',uz:'Til xonalari yoqilmagan. Ota-onangizdan soʻrang.',ru:'Языковые комнаты не включены. Попроси родителей.',ar:'لم تُفعَّل غرف اللغات. اطلب من والديك.'}))}</div>`}</div>`;
+ <div class="cats">${rms.map(r=>{const R=roomOf(r),n=roomItems(v,r).length;return `<button class="catt" data-room="${r}" style="--tint:#E5DFE3"><span class="mot" style="font-size:${R.b.length>2?18:24}px;font-weight:900;display:grid;place-items:center"${r==='ar'?' lang="ar"':''}>${esc(R.b)}</span><b${langAttr()}>${esc(L4(R.n))}</b><small${langAttr()}>${esc(L4(R.d))}</small><span class="tag"${langAttr()}>${esc(nAct(n))}</span></button>`}).join('')||`<div class="empty"${langAttr()}>${esc(L4({en:'No language rooms are turned on. Ask a parent.',uz:'Til xonalari yoqilmagan. Ota-onangizdan soʻrang.',ru:'Языковые комнаты не включены. Попроси родителей.',ar:'لم تُفعَّل غرف اللغات. اطلب من والديك.'}))}</div>`}</div>`;
  $$('[data-room]',app).forEach(b=>b.onclick=()=>go('room',{r:b.dataset.room}))};
 VIEWS.room=(app,{r})=>{const p=P();if(!p)return go('who',{},false,true);const v=viewer();const R=roomOf(r);if(!R||!roomsOf(v).includes(r))return go('rooms',{},false,true);
  const items=roomItems(v,r);
  app.innerHTML=`<h1${langAttr()}>${esc(L4(R.n))}</h1><p class="muted"${langAttr()}>${esc(L4(R.d))}</p><div class="grid${items.length>=10?' many':''}">${items.map(([id,a])=>roomCard(v,id,a,r)).join('')||'<div class="empty">Nothing here for this age yet.</div>'}</div>`;
  $$('.act .go',app).forEach(b=>b.onclick=()=>openAct(b.dataset.id,{room:r}))};
 function roomCard(v,id,a,r){const g=progR(v,id+'@'+r),kid=!SES.parent&&P()&&P().role!=='parent';
- return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv">Level ${g.lvl}</span>`:''}</span></button></div>`}
+ return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv"${langAttr()}>${esc(lvlWord())} ${g.lvl}</span>`:''}</span></button></div>`}
 VIEWS.cat=(app,{s})=>{
  const p=P();if(!p)return go('who',{},false,true);const v=viewer();const ui=SES.ui.play||{};
  const items=visibleFor(v).filter(([,a])=>a.subj===s);
  const groups=[[L4({en:'Games',uz:'Oʻyinlar',ru:'Игры',ar:'ألعاب'}),items.filter(([,a])=>a.kind!=='lesson'&&a.kind!=='quiz')],[L4({en:'Practice',uz:'Mashq',ru:'Тренировка',ar:'تدريب'}),items.filter(([,a])=>a.kind==='lesson')],[L4({en:'Quizzes',uz:'Testlar',ru:'Тесты',ar:'اختبارات'}),items.filter(([,a])=>a.kind==='quiz')]].filter(([,x])=>x.length);
- app.innerHTML=`<h1>${CAT_INFO[s]?CAT_INFO[s][0]:esc(s)}</h1><p class="muted">${CAT_INFO[s]?CAT_INFO[s][1]:''}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>${demoLim()?DEMO_NOTE():''}
+ app.innerHTML=`<h1${langAttr()}>${esc(catN(s))}</h1><p class="muted"${langAttr()}>${esc(catD(s))}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>${demoLim()?DEMO_NOTE():''}
  ${items.length>=10&&groups.length>1?`<nav class="cjump" aria-label="Jump to">${groups.map(([t,x],i)=>`<a href="#cg${i}" data-cj="cg${i}"${langAttr()}>${esc(t)} (${x.length})</a>`).join('')}</nav>`:''}
  ${groups.map(([t,x],i)=>`${groups.length>1?`<div class="sec" id="cg${i}"><h2${langAttr()}>${esc(t)}</h2></div>`:''}<div class="grid${items.length>=10?' many':''}">${x.map(([id,a])=>card(id,a)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
  bindCards(app,()=>VIEWS.cat(app,{s}));
@@ -4756,7 +4776,7 @@ VIEWS.act=(app,{id,room})=>{
  ACTIVE={kind:a.subj==='Quran'?'quran':'play'};noteRecent(p,id);
  document.body.classList.add('inact','gaming');
  const g=prog(p,pk);const showLvl=a.kind!=='quiz'&&!a.noLevel&&!isPreReader(p);
- const lvlH=gg=>`Level ${gg.lvl}/30&nbsp;${[0,1,2,3,4,5].map(i=>`<i class="${i<gg.n?'f':''}"></i>`).join('')}`;
+ const lvlH=gg=>`${esc(lvlWord())} ${gg.lvl}/30&nbsp;${[0,1,2,3,4,5].map(i=>`<i class="${i<gg.n?'f':''}"></i>`).join('')}`;
  app.innerHTML=`<div class="ahead"><div><h1${langAttr()}>${esc(aT(id,a))}${SES.parent&&a.subj!=='Quran'?` <button class="starb inl ${isStarred(id)?'on':''}" id="hst" aria-label="Add for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:''}</h1><p class="muted small" style="margin:0"${langAttr()}>${esc(aD(id,a))}${SES.parent?' · '+ageLabel(a):''}${room?` · <b${langAttr()}>${esc(L4(roomOf(room).n))}</b>`:''}</p></div>
  ${showLvl?`<div class="lvl" title="Six wins unlock the next level">${lvlH(g)}</div>`:''}</div><div class="stage" id="stage"></div>`;
  const el=$('#stage');if($('#hst'))$('#hst').onclick=()=>starSheet(id,()=>{const b=$('#hst');if(b){b.classList.toggle('on',isStarred(id));b.innerHTML=isStarred(id)?STAR_F:STAR_O}});
@@ -4783,7 +4803,7 @@ VIEWS.act=(app,{id,room})=>{
   runKey:p.id+':'+pk};
  try{a.run(ctx)}catch(err){el.innerHTML='<p class="fb bad">Something went wrong loading this activity.</p>';console.error(err)}
  // games: show how it works the first time only (a.how if the game has one, else its description); "?" in the header reopens it
- if(a.kind==='game'&&a.subj!=='Quran'&&!a.noHow){const how=()=>{const t=a.how?L4(typeof a.how==='string'?{en:a.how}:a.how):aD(id,a);const d=box(`<p class="wt"${langAttr()}>${esc(L4({en:'How to play',uz:'Qanday oʻynaladi',ru:'Как играть',ar:'طريقة اللعب'}))}</p><p${langAttr()} style="font-size:18px;line-height:1.5">${esc(t)}</p>${p.muted?'':sayBtn(t,curLang(),L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}<button class="btn pri" data-go style="margin-top:10px"${langAttr()}>${esc(L4({en:'Let’s play!',uz:'Oʻynaymiz!',ru:'Играем!',ar:'لنلعب!'}))}</button>`);d.classList.add('howto');setTimeout(()=>{try{dispatchEvent(new Event('llc-pause'))}catch(e){}},60);$('[data-go]',d).onclick=()=>{d.remove();p.howto=p.howto||{};p.howto[id]=1;save()};$('[data-go]',d).focus();if(isPreReader(p))autoSay(t)};
+ if(a.kind==='game'&&a.subj!=='Quran'&&!a.noHow){const how=()=>{const t=a.how?L4(typeof a.how==='string'?{en:a.how}:a.how):aD(id,a);$$('.howto').forEach(x=>x.remove());const d=document.createElement('div');d.className='win howto uov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML=`<div class="winbox"><p class="wt"${langAttr()}>${esc(L4({en:'How to play',uz:'Qanday oʻynaladi',ru:'Как играть',ar:'طريقة اللعب'}))}</p><p${langAttr()} style="font-size:18px;line-height:1.5">${esc(t)}</p>${p.muted?'':sayBtn(t,curLang(),L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}<button class="btn pri" data-go style="margin-top:10px"${langAttr()}>${esc(L4({en:'Let’s play!',uz:'Oʻynaymiz!',ru:'Играем!',ar:'لنلعب!'}))}</button></div>`;document.body.appendChild(d);setTimeout(()=>{try{dispatchEvent(new Event('llc-pause'))}catch(e){}},60);$('[data-go]',d).onclick=()=>{d.remove();p.howto=p.howto||{};p.howto[id]=1;save()};$('[data-go]',d).focus();if(isPreReader(p))autoSay(t)};
   const hb=document.createElement('button');hb.className='starb inl';hb.id='hhow';hb.setAttribute('aria-label','How to play');hb.textContent='?';hb.style.cssText='font-weight:900;font-size:18px';const h1=$('.ahead h1',app);if(h1)h1.appendChild(hb);hb.onclick=how;
   if(!(p.howto&&p.howto[id])&&!SES.parent&&!(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})())how()}
 };
@@ -17857,7 +17877,7 @@ G('listentap',{title:'Listen & Tap',subj:'World languages',ages:[2,6],langs:'EN 
  // one picture per sticker (no two words share a picture on screen)
  // ages 2–3: first words only (vocab age 2); 4–5: simple nouns (age ≤4, a few ≤5 at the top steps); 6+: harder words step by step
  function pool(){const st=tier(ctx,5),maxAge=age<=3?2:age===4?4:age===5?(st>=3?5:4):Math.min(7,4+st);const seen=new Set();
-  return vocabPick({pic:true,age:maxAge}).filter(v=>{if(seen.has(v.img))return false;seen.add(v.img);return !!word(v)})}
+  const P=vocabPick({pic:true,age:maxAge}).filter(v=>{if(seen.has(v.img))return false;seen.add(v.img);return !!word(v)});return lenGate(P,ctx,v=>word(v),{lang:lg,need:10})}// longer words as levels rise
  // non-repeating draw per language
  function draw(P,n){p.ltDeck=p.ltDeck||{};let d=(p.ltDeck[lg]||[]).filter(k=>P.some(v=>v.en===k));
   const out=[];let guard=0;while(out.length<n&&guard++<200){if(!d.length)d=shuffle(P.map(v=>v.en)).filter(k=>!out.includes(k));const k=d.shift();if(k&&!out.includes(k))out.push(k)}
@@ -20047,7 +20067,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
     if(moved){b.style.pointerEvents='none';const t=document.elementFromPoint(e.clientX,e.clientY);b.style.pointerEvents='';const tt=t&&t.closest('.cmt:not(.done)');if(tt&&e.type==='pointerup')tryPut(b,tt);else b.style.transform=''}
     else{$$('.cml',el).forEach(x=>x.classList.remove('sel'));sel=b;b.classList.add('sel');say(lSnd(lang,set[+b.dataset.k].ch),lang)}}})}
  // ---- Missing letter (picture + word with a gap) ----
- function missing(sc){const words=ALPHA[lang].items.filter(x=>!x.note&&!/[\s-]/.test(x.word)),ord=lOrder(lang),known=new Set(ord.slice(0,poolN(ord.length)).map(x=>x.ch));const anyPos=tier(ctx,3)>=1;let last=null;
+ function missing(sc){const words=lenGate(ALPHA[lang].items.filter(x=>!x.note&&!/[\s-]/.test(x.word)),ctx,x=>x.word,{lang,need:5}),ord=lOrder(lang),known=new Set(ord.slice(0,poolN(ord.length)).map(x=>x.ch));const anyPos=tier(ctx,3)>=1;let last=null;
   lSeries(sc,{n:6,skill:'letters:missing',auto:true,make(){let it,parts,cand;
    for(let k=0;k<30;k++){it=pick(words);if(it===last)continue;parts=lSplit(lang,it.word);cand=parts.map((x,i)=>i).filter(i=>parts[i].ch&&(anyPos||i===0));if(cand.length&&(k>20||known.has(parts[0].ch)))break}
    last=it;const pos=anyPos?pick(cand):0,ans=parts[pos].ch,cs=x=>pos===0?x:lLow(lang,x);
@@ -20537,7 +20557,7 @@ ACT.firstletter={kind:'game',subj:'Little ones',ages:[4,7],title:'First Letter',
  // English letters that can spell the same first sound: never offer them as wrong answers
  const SAME={c:'ckq',k:'ckq',q:'ckq',g:'gj',j:'gj'};const sameAs=(a,w)=>lang==='en'&&SAME[a]&&(a!=='g'||/^g[eiy]/i.test(w))?[...SAME[a]]:[a];
  let deck=[],last=null,tries,sel=null;
- const words=()=>{const ws=IWORDS.filter(w=>flArt(w[0]));const t=tier(ctx,3);if(t===1)return ws;const srt=[...ws].sort((a,b)=>Array.from(T(a[1])).length-Array.from(T(b[1])).length),k=Math.ceil(srt.length*.6);return t===0?srt.slice(0,k):srt.slice(srt.length-k)};
+ const words=()=>{const ws=IWORDS.filter(w=>flArt(w[0]));return lenGate(ws,ctx,w=>T(w[1]),{lang,need:4})};// word length grows with the level
  const next=()=>{if(!deck.length){deck=shuffle(words());if(deck.length>1&&deck[0]===last)deck.push(deck.shift())}return last=deck.shift()};
  function round(){tries=0;sel=null;const[pe,w]=next();const word=T(w),core=rtl?stripAl(word):word,ans=firstTok(word,lang);const t=tier(ctx,3);const n=Math.min(6,[3,4,5][t]+(ctx.L>0?1:0));
   const same=sameAs(ans,word);const set=new Set([ans]);if(t>0)shuffle(flLike(lang,ans)).slice(0,t).forEach(x=>pool.includes(x)&&!same.includes(x)&&set.add(x));let g1=0;while(set.size<n&&g1++<200){const x=pick(pool);if(!same.includes(x))set.add(x)}const opts=shuffle([...set]);
@@ -21074,24 +21094,27 @@ const LRNT={learn:{en:'Learn first',uz:'Avval oʻrganamiz',ru:'Сначала у
  your:{en:'Now you try!',uz:'Endi sen sinab koʻr!',ru:'Теперь попробуй сам!',ar:'الآن جرّب أنت!'},review:{en:'Review first',uz:'Avval takrorlash',ru:'Сначала повторить',ar:'راجع أولًا'}};
 const lt=k=>L4(LRNT[k]);
 function learnSeen(p){return p.learn=p.learn&&typeof p.learn==='object'?p.learn:{}}
+// Reading-comprehension, detective and case activities must NOT preview their answers: they teach a strategy in their own flow instead.
+const LEARN_NO=new Set(['quizreading','readpractice','storycheck','speedladder','historydetective','loanword','surahdetective','whoami','conversationcorner','datadetective','quranicwords','thennow','wordroots','evidencehunter','cluedetective','gapreader']);
 function itemCard(it,worked){const ans=it.o?((it.oh?txtOf(it.oh[it.r]):'')||String(it.o[it.r]).replace(/^·$/,'')):String(it.ans);const lang=it.lang||'en';
  const vis=(it.pre||'')+(it.o&&it.oh&&it.pics?`<div class="opts qopts pics" style="pointer-events:none"><button class="opt ok" disabled>${it.oh[it.r]}</button></div>`:'')+(worked&&it.model&&typeof modelHTML==='function'?modelHTML(it.model):'');
- return {h:vis,t:it.q,a:ans,x:it.ex||it.hint||'',say:speakable((it.say||it.q)+'. '+ans+(it.ex?'. '+it.ex:''),lang),lang,ol:it.olang||lang,worked}}
+ return {k:worked?null:qKey(it),h:vis,t:it.q,a:ans,x:it.ex||it.hint||'',say:speakable((it.say||it.q)+'. '+ans+(it.ex?'. '+it.ex:''),lang),lang,ol:it.olang||lang,worked}}
 function learnCards(ctx,cards,onDone,{skip=true}={}){const el=ctx.el,pre=isPreReader(ctx.p);let i=0;if(!cards||!cards.length){onDone();return}
- css('learncss','.lrn{max-width:620px;margin:0 auto;text-align:center}.lrn .lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lrn .lhd b{font-size:15px;color:var(--brass,#9a7b2f);text-transform:uppercase;letter-spacing:.06em}.lrn .lcard{background:var(--card,#fff);border:2px solid var(--line,#e3e0d8);border-radius:22px;padding:18px 16px;box-shadow:0 4px 0 var(--line,#e3e0d8)}.lrn .lq{font-size:20px;font-weight:800;margin:8px 0}.lrn .la{display:inline-block;font-size:22px;font-weight:900;background:var(--okbg,#E3F1E4);border-radius:14px;padding:8px 16px;margin:6px 0}.lrn .lx{font-size:16px;line-height:1.5;margin:8px 0 0;color:var(--ink)}.lrn .ldots{display:flex;gap:6px;justify-content:center;margin:10px 0}.lrn .ldots i{width:10px;height:10px;border-radius:50%;background:var(--line,#ddd)}.lrn .ldots i.on{background:var(--brass,#c9a24a)}.lrn .lbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}');
- function draw(){const c=cards[i],last=i===cards.length-1,LA=c.lang&&c.lang!=='en'?` lang="${c.lang}"${c.lang==='ar'?' dir="rtl"':''}`:'';const OA=c.ol&&c.ol!=='en'?` lang="${c.ol}"${c.ol==='ar'?' dir="rtl"':''}`:'';
-  el.innerHTML=`<div class="lrn"><div class="lhd"><b${langAttr()}>${esc(c.worked?lt('ex'):lt('learn'))}</b><span class="pill">${i+1} / ${cards.length}</span></div>
+ css('learncss','.lrn{max-width:620px;margin:0 auto;text-align:center}.lrn .lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lrn .lhd b{font-size:15px;color:#6f5617;text-transform:uppercase;letter-spacing:.06em}.lrn .lcard{background:var(--card,#fff);border:2px solid var(--line,#e3e0d8);border-radius:22px;padding:18px 16px;box-shadow:0 4px 0 var(--line,#e3e0d8)}.lrn .lq{font-size:20px;font-weight:800;margin:8px 0}.lrn .la{display:inline-block;font-size:22px;font-weight:900;background:var(--okbg,#E3F1E4);border-radius:14px;padding:8px 16px;margin:6px 0}.lrn .lx{font-size:16px;line-height:1.5;margin:8px 0 0;color:var(--ink)}.lrn .ldots{display:flex;gap:6px;justify-content:center;margin:10px 0}.lrn .ldots i{width:10px;height:10px;border-radius:50%;background:var(--line,#ddd)}.lrn .ldots i.on{background:var(--brass,#c9a24a)}.lrn .lbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}');
+ function draw(){const c=cards[i],last=i===cards.length-1;if(c.k){learnSeen(ctx.p)[c.k]=1;save()}const _u=0,LA=c.lang&&c.lang!=='en'?` lang="${c.lang}"${c.lang==='ar'?' dir="rtl"':''}`:'';const OA=c.ol&&c.ol!=='en'?` lang="${c.ol}"${c.ol==='ar'?' dir="rtl"':''}`:'';
+  const rt=curLang()==='ar',na=rt?'←':'→',ba=rt?'→':'←';
+  el.innerHTML=`<div class="lrn" dir="${rt?'rtl':'ltr'}"><div class="lhd"><b${langAttr()}>${esc(c.worked?lt('ex'):lt('learn'))}</b><span class="pill">${i+1} / ${cards.length}</span></div>
   <div class="lcard">${c.h||''}${c.t?`<p class="lq ${c.lang==='ar'?'ar':''}"${LA}>${esc(c.t)}</p>`:''}${c.a?`<div><span class="la ${c.ol==='ar'?'ar':''}"${OA}>${c.worked?esc(lt('ans'))+' ':''}${esc(c.a)}</span></div>`:''}${c.x?`<p class="lx">${esc(c.x)}</p>`:''}
   ${ctx.p.muted?'':`<div style="margin-top:8px">${sayBtn(c.say||c.t||'',c.lang||'en',L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}</div>`}</div>
   <div class="ldots">${cards.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
-  <div class="lbtns">${i>0?`<button class="btn" id="lbk"${langAttr()}>← ${esc(lt('back'))}</button>`:''}<button class="btn pri" id="lnx"${langAttr()}>${esc(last?lt('go'):lt('next')+' →')}</button>${skip&&!last&&!c.worked?`<button class="btn" id="lsk"${langAttr()}>${esc(lt('skip'))}</button>`:''}</div>${last&&c.worked?`<p class="muted small"${langAttr()}>${esc(lt('your'))}</p>`:''}</div>`;
-  const nx=$('#lnx',el);nx.onclick=()=>{sfx('tap');if(last)onDone();else{i++;draw()}};if($('#lbk',el))$('#lbk',el).onclick=()=>{i--;draw()};if($('#lsk',el))$('#lsk',el).onclick=()=>onDone();
-  if(pre||i===0)setTimeout(()=>{if(el.isConnected&&$('#lnx',el))say(speakable(c.say||c.t||'',c.lang||'en'),c.lang||'en')},250);nx.focus()}
+  <div class="lbtns">${i>0?`<button class="btn" id="lbk"${langAttr()}>${ba} ${esc(lt('back'))}</button>`:''}<button class="btn pri" id="lrnx"${langAttr()}>${esc(last?lt('go'):lt('next')+' '+na)}</button>${skip&&!last&&!c.worked&&!pre&&(+ctx.p.age||9)>=8?`<button class="btn" id="lsk"${langAttr()}>${esc(lt('skip'))}</button>`:''}</div>${last&&c.worked?`<p class="muted small"${langAttr()}>${esc(lt('your'))}</p>`:''}</div>`;
+  const nx=$('#lrnx',el);nx.onclick=()=>{sfx('tap');if(last)onDone();else{i++;draw()}};if($('#lbk',el))$('#lbk',el).onclick=()=>{i--;draw()};if($('#lsk',el))$('#lsk',el).onclick=()=>onDone();
+  if(pre||i===0)setTimeout(()=>{if(el.isConnected&&$('#lrnx',el))say(speakable(c.say||c.t||'',c.lang||'en'),c.lang||'en')},250);nx.focus()}
  draw()}
 // which items still need teaching: new facts (bank items never seen) — generated items (math) get one worked example per level instead
-function learnPlan(ctx,items,fresh){const p=ctx.p,L=learnSeen(p);if(!items||!items.length||(typeof localStorage!=='undefined'&&(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})()))return[];
+function learnPlan(ctx,items,fresh){const p=ctx.p,L=learnSeen(p);if(!items||!items.length||LEARN_NO.has(ctx.id)||(typeof localStorage!=='undefined'&&(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})()))return[];
  if(items.some(x=>x.gen||x.ans!=null&&!x.o)){const k='ex:'+ctx.id+':'+(ctx.lvl||1);if(L[k])return[];const ex=(fresh&&fresh[0])||items[0];L[k]=1;save();return [itemCard(ex,true)]}
- const nw=items.filter(it=>!L[qKey(it)]).slice(0,6);nw.forEach(it=>L[qKey(it)]=1);if(nw.length)save();return nw.map(it=>itemCard(it,false))}
+ const nw=items.filter(it=>!L[qKey(it)]).slice(0,6);return nw.map(it=>itemCard(it,false))}
 
 // ---------- quizRun: the standard test ----------
 // opts: {items, title, skill, onDone(res), again()->items, key (resume), mode:'quiz'|'practice'|'review', stars:true,
@@ -21101,7 +21124,7 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
  const p=ctx.p,el=ctx.el,pre=isPreReader(p);
  let st=key&&RUNS[key];if(!st||!st.items||st.fin){st={items:items||[],i:0,ans:[],mode,practice:null,stars:0};if(key)RUNS[key]=st}
  const N=()=>st.items.length;
- if(!single&&mode==='quiz'&&!st.lrn&&st.i===0&&!st.ans.length){st.lrn=true;const extra=again&&st.items.some(x=>x.gen||x.ans!=null&&!x.o)?(()=>{try{return again()}catch(e){return null}})():null;const cards=learnPlan(ctx,st.items,extra);if(cards.length){learnCards(ctx,cards,()=>draw());return}}
+ if(!single&&mode==='quiz'&&!st.lrn&&st.i===0&&!st.ans.length){st.lrn=true;const extra=again&&st.items.some(x=>x.gen||x.ans!=null&&!x.o)?(()=>{try{return again()}catch(e){return null}})():null;const cards=learnPlan(ctx,st.items,extra);if(cards.length){if(!cards[0].worked)st.items=shuffle(st.items.slice());learnCards(ctx,cards,()=>draw());return}}
  function head(){if(single)return title?`<b>${esc(title)}</b>`:'';return `<div class="row" style="justify-content:space-between;align-items:center">${title?`<b>${esc(title)}</b>`:''}<span class="pill">${qt('qof',{i:st.i+1,n:N()})}</span><span class="qdots" aria-hidden="true">${st.items.map((_,i)=>`<i class="${i<st.i||(i===st.i&&st.ans[i])?'f':''}"></i>`).join('')}</span></div>`}
  function draw(){if(st.practice)return drawPractice();if(st.i>=N())return results();
   const it=st.items[st.i],a=st.ans[st.i];
@@ -21307,7 +21330,7 @@ function practice(ctx,make,{inputType='num'}={}){
  // learn first: a worked example (generated items) or the first new items as teaching cards, which are then asked first
  {let first=[];try{for(let k=0;k<3;k++)first.push(norm(make()))}catch(e){}const gen=first.some(x=>x.gen||x.ans!=null&&!x.o);
   const cards=gen?learnPlan(ctx,first.slice(0,1).map(x=>({...x,gen:true}))):learnPlan(ctx,first);
-  if(!gen)first.forEach((x,k)=>again.push({it:x,at:k+1}));
+  if(!gen&&cards.length)shuffle(first.slice()).forEach((x,k)=>again.push({it:x,at:k+1}));else if(!gen)first.forEach((x,k)=>again.push({it:x,at:k+1}));
   if(cards.length){learnCards(ctx,cards,()=>next());return}}
  next();
 }
@@ -23003,6 +23026,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
  subj:'Reading',kind:'game',ages:[6,99],noLevel:true,noGrade:true,noHow:true,
  run(ctx){
   const p=ctx.p,el=ctx.el,l=['en','uz','ru','ar'].includes(ctx.lang)?ctx.lang:'en',T=k=>JOB_T[k][l]||JOB_T[k].en,la=l!=='en'?` lang="${l}"${l==='ar'?' dir="rtl"':''}`:'';
+  const rtl=l==='ar';el.setAttribute('dir',rtl?'rtl':'ltr');const AL=rtl?'→':'←',AR=rtl?'←':'→';
   const tier=jobTier(p);p.dreams=Array.isArray(p.dreams)?p.dreams:[];
   const st=RUNS['jobs:'+p.id]=RUNS['jobs:'+p.id]||{c:'',q:'',v:'list'};
   css('careers',`.jb-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.jb-top input{flex:1;min-width:160px;padding:10px 12px;border-radius:12px;border:1px solid var(--line,#ddd);font:inherit}
@@ -23029,7 +23053,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   const show=id=>{const j=JOBS.find(x=>x.id===id);if(!j)return list();st.v=id;
    const line=jobLine(j,l),long=l==='en'&&tier>=1?(tier===1?j.m:j.o):'';const speak=long||line;
    const acts=j.a.filter(a=>ACT[a]&&(p.role==='parent'||(allowed(p,a)&&fitsAge(p,ACT[a]))));
-   el.innerHTML=`<div class="jb-row" style="margin-top:0"><button class="btn" id="jbback"${la}>← ${esc(T('back'))}</button></div>
+   el.innerHTML=`<div class="jb-row" style="margin-top:0"><button class="btn" id="jbback"${la}>${AL} ${esc(T('back'))}</button></div>
    <div class="jb-hero">${jobPic(j,true)}<div><h2${la}>${esc(jobTitle(j,l))}</h2><small class="muted"${la}>${JOB_CATS.find(c=>c[0]===j.c)[1]} ${esc(jobCat(j.c,l))}</small></div></div>
    <p class="jb-p"${la}>${esc(line)}</p>${long?`<p class="jb-p">${esc(long)}</p>`:''}
    ${p.muted?'':`<button class="say" id="jbsay">${SPK}<span class="lbl"${la}>${esc(T('listen'))}</span></button>`}
@@ -23037,7 +23061,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
    ${j.f.includes('g')?`<div class="jb-box jb-warn"${la}>⚠️ ${esc(T('grown'))}</div>`:''}
    ${l==='en'&&tier===2?`<div class="jb-box"><h3>${esc(T('path'))}</h3>${esc(j.p)}</div><div class="jb-box"><h3>${esc(T('subj'))}</h3>${esc(j.s)}</div>`:''}
    ${acts.length?`<h3${la}>${esc(T('try'))}</h3><div class="jb-acts">${acts.map(a=>`<button class="btn" data-a="${a}"><span${langAttr()}>${esc(aT(a))}</span></button>`).join('')}</div>`:''}
-   <div class="jb-row"><button class="btn ${isD(j.id)?'':'pri'}" id="jbheart"${la}>${isD(j.id)?esc(T('wanted')):'♡ '+esc(T('want'))}</button><button class="btn" id="jbnext"${la}>${esc(T('next'))} →</button></div>`;
+   <div class="jb-row"><button class="btn ${isD(j.id)?'':'pri'}" id="jbheart"${la}>${isD(j.id)?esc(T('wanted')):'♡ '+esc(T('want'))}</button><button class="btn" id="jbnext"${la}>${esc(T('next'))} ${AR}</button></div>`;
    ctx.play('careers');
    $('#jbback',el).onclick=list;$('#jbheart',el).onclick=()=>{toggle(j.id);show(j.id)};
    const pool=JOBS.filter(x=>!st.c||(st.c==='dreams'?isD(x.id):x.c===st.c));const i=pool.findIndex(x=>x.id===j.id);
@@ -23045,7 +23069,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
    if($('#jbsay',el))$('#jbsay',el).onclick=e=>say(speak,l,e.currentTarget);
    $$('[data-a]',el).forEach(b=>b.onclick=()=>openAct(b.dataset.a));
    if(ctx.pre||tier===0)ctx.say(line,l);
-   el.scrollIntoView&&el.scrollIntoView({block:'start'});
+   try{scrollTo({top:0})}catch(e){scrollTo(0,0)}const bk=$('#jbback',el);if(bk)bk.focus({preventScroll:true});
   };
   const quiz=(n,w)=>{st.v='quiz';
    if(n>=JOB_Q.length){const top=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
@@ -23060,7 +23084,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   if(st.v&&st.v!=='list'&&st.v!=='quiz')show(st.v);else list();
  }});
 ICO.careers='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg>';
-}</script><script>window.APPV="20261218-170000";
+}</script><script>window.APPV="20261218-192500";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

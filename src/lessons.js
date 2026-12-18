@@ -113,24 +113,27 @@ const LRNT={learn:{en:'Learn first',uz:'Avval oʻrganamiz',ru:'Сначала у
  your:{en:'Now you try!',uz:'Endi sen sinab koʻr!',ru:'Теперь попробуй сам!',ar:'الآن جرّب أنت!'},review:{en:'Review first',uz:'Avval takrorlash',ru:'Сначала повторить',ar:'راجع أولًا'}};
 const lt=k=>L4(LRNT[k]);
 function learnSeen(p){return p.learn=p.learn&&typeof p.learn==='object'?p.learn:{}}
+// Reading-comprehension, detective and case activities must NOT preview their answers: they teach a strategy in their own flow instead.
+const LEARN_NO=new Set(['quizreading','readpractice','storycheck','speedladder','historydetective','loanword','surahdetective','whoami','conversationcorner','datadetective','quranicwords','thennow','wordroots','evidencehunter','cluedetective','gapreader']);
 function itemCard(it,worked){const ans=it.o?((it.oh?txtOf(it.oh[it.r]):'')||String(it.o[it.r]).replace(/^·$/,'')):String(it.ans);const lang=it.lang||'en';
  const vis=(it.pre||'')+(it.o&&it.oh&&it.pics?`<div class="opts qopts pics" style="pointer-events:none"><button class="opt ok" disabled>${it.oh[it.r]}</button></div>`:'')+(worked&&it.model&&typeof modelHTML==='function'?modelHTML(it.model):'');
- return {h:vis,t:it.q,a:ans,x:it.ex||it.hint||'',say:speakable((it.say||it.q)+'. '+ans+(it.ex?'. '+it.ex:''),lang),lang,ol:it.olang||lang,worked}}
+ return {k:worked?null:qKey(it),h:vis,t:it.q,a:ans,x:it.ex||it.hint||'',say:speakable((it.say||it.q)+'. '+ans+(it.ex?'. '+it.ex:''),lang),lang,ol:it.olang||lang,worked}}
 function learnCards(ctx,cards,onDone,{skip=true}={}){const el=ctx.el,pre=isPreReader(ctx.p);let i=0;if(!cards||!cards.length){onDone();return}
- css('learncss','.lrn{max-width:620px;margin:0 auto;text-align:center}.lrn .lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lrn .lhd b{font-size:15px;color:var(--brass,#9a7b2f);text-transform:uppercase;letter-spacing:.06em}.lrn .lcard{background:var(--card,#fff);border:2px solid var(--line,#e3e0d8);border-radius:22px;padding:18px 16px;box-shadow:0 4px 0 var(--line,#e3e0d8)}.lrn .lq{font-size:20px;font-weight:800;margin:8px 0}.lrn .la{display:inline-block;font-size:22px;font-weight:900;background:var(--okbg,#E3F1E4);border-radius:14px;padding:8px 16px;margin:6px 0}.lrn .lx{font-size:16px;line-height:1.5;margin:8px 0 0;color:var(--ink)}.lrn .ldots{display:flex;gap:6px;justify-content:center;margin:10px 0}.lrn .ldots i{width:10px;height:10px;border-radius:50%;background:var(--line,#ddd)}.lrn .ldots i.on{background:var(--brass,#c9a24a)}.lrn .lbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}');
- function draw(){const c=cards[i],last=i===cards.length-1,LA=c.lang&&c.lang!=='en'?` lang="${c.lang}"${c.lang==='ar'?' dir="rtl"':''}`:'';const OA=c.ol&&c.ol!=='en'?` lang="${c.ol}"${c.ol==='ar'?' dir="rtl"':''}`:'';
-  el.innerHTML=`<div class="lrn"><div class="lhd"><b${langAttr()}>${esc(c.worked?lt('ex'):lt('learn'))}</b><span class="pill">${i+1} / ${cards.length}</span></div>
+ css('learncss','.lrn{max-width:620px;margin:0 auto;text-align:center}.lrn .lhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lrn .lhd b{font-size:15px;color:#6f5617;text-transform:uppercase;letter-spacing:.06em}.lrn .lcard{background:var(--card,#fff);border:2px solid var(--line,#e3e0d8);border-radius:22px;padding:18px 16px;box-shadow:0 4px 0 var(--line,#e3e0d8)}.lrn .lq{font-size:20px;font-weight:800;margin:8px 0}.lrn .la{display:inline-block;font-size:22px;font-weight:900;background:var(--okbg,#E3F1E4);border-radius:14px;padding:8px 16px;margin:6px 0}.lrn .lx{font-size:16px;line-height:1.5;margin:8px 0 0;color:var(--ink)}.lrn .ldots{display:flex;gap:6px;justify-content:center;margin:10px 0}.lrn .ldots i{width:10px;height:10px;border-radius:50%;background:var(--line,#ddd)}.lrn .ldots i.on{background:var(--brass,#c9a24a)}.lrn .lbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}');
+ function draw(){const c=cards[i],last=i===cards.length-1;if(c.k){learnSeen(ctx.p)[c.k]=1;save()}const _u=0,LA=c.lang&&c.lang!=='en'?` lang="${c.lang}"${c.lang==='ar'?' dir="rtl"':''}`:'';const OA=c.ol&&c.ol!=='en'?` lang="${c.ol}"${c.ol==='ar'?' dir="rtl"':''}`:'';
+  const rt=curLang()==='ar',na=rt?'←':'→',ba=rt?'→':'←';
+  el.innerHTML=`<div class="lrn" dir="${rt?'rtl':'ltr'}"><div class="lhd"><b${langAttr()}>${esc(c.worked?lt('ex'):lt('learn'))}</b><span class="pill">${i+1} / ${cards.length}</span></div>
   <div class="lcard">${c.h||''}${c.t?`<p class="lq ${c.lang==='ar'?'ar':''}"${LA}>${esc(c.t)}</p>`:''}${c.a?`<div><span class="la ${c.ol==='ar'?'ar':''}"${OA}>${c.worked?esc(lt('ans'))+' ':''}${esc(c.a)}</span></div>`:''}${c.x?`<p class="lx">${esc(c.x)}</p>`:''}
   ${ctx.p.muted?'':`<div style="margin-top:8px">${sayBtn(c.say||c.t||'',c.lang||'en',L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}</div>`}</div>
   <div class="ldots">${cards.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>
-  <div class="lbtns">${i>0?`<button class="btn" id="lbk"${langAttr()}>← ${esc(lt('back'))}</button>`:''}<button class="btn pri" id="lnx"${langAttr()}>${esc(last?lt('go'):lt('next')+' →')}</button>${skip&&!last&&!c.worked?`<button class="btn" id="lsk"${langAttr()}>${esc(lt('skip'))}</button>`:''}</div>${last&&c.worked?`<p class="muted small"${langAttr()}>${esc(lt('your'))}</p>`:''}</div>`;
-  const nx=$('#lnx',el);nx.onclick=()=>{sfx('tap');if(last)onDone();else{i++;draw()}};if($('#lbk',el))$('#lbk',el).onclick=()=>{i--;draw()};if($('#lsk',el))$('#lsk',el).onclick=()=>onDone();
-  if(pre||i===0)setTimeout(()=>{if(el.isConnected&&$('#lnx',el))say(speakable(c.say||c.t||'',c.lang||'en'),c.lang||'en')},250);nx.focus()}
+  <div class="lbtns">${i>0?`<button class="btn" id="lbk"${langAttr()}>${ba} ${esc(lt('back'))}</button>`:''}<button class="btn pri" id="lrnx"${langAttr()}>${esc(last?lt('go'):lt('next')+' '+na)}</button>${skip&&!last&&!c.worked&&!pre&&(+ctx.p.age||9)>=8?`<button class="btn" id="lsk"${langAttr()}>${esc(lt('skip'))}</button>`:''}</div>${last&&c.worked?`<p class="muted small"${langAttr()}>${esc(lt('your'))}</p>`:''}</div>`;
+  const nx=$('#lrnx',el);nx.onclick=()=>{sfx('tap');if(last)onDone();else{i++;draw()}};if($('#lbk',el))$('#lbk',el).onclick=()=>{i--;draw()};if($('#lsk',el))$('#lsk',el).onclick=()=>onDone();
+  if(pre||i===0)setTimeout(()=>{if(el.isConnected&&$('#lrnx',el))say(speakable(c.say||c.t||'',c.lang||'en'),c.lang||'en')},250);nx.focus()}
  draw()}
 // which items still need teaching: new facts (bank items never seen) — generated items (math) get one worked example per level instead
-function learnPlan(ctx,items,fresh){const p=ctx.p,L=learnSeen(p);if(!items||!items.length||(typeof localStorage!=='undefined'&&(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})()))return[];
+function learnPlan(ctx,items,fresh){const p=ctx.p,L=learnSeen(p);if(!items||!items.length||LEARN_NO.has(ctx.id)||(typeof localStorage!=='undefined'&&(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})()))return[];
  if(items.some(x=>x.gen||x.ans!=null&&!x.o)){const k='ex:'+ctx.id+':'+(ctx.lvl||1);if(L[k])return[];const ex=(fresh&&fresh[0])||items[0];L[k]=1;save();return [itemCard(ex,true)]}
- const nw=items.filter(it=>!L[qKey(it)]).slice(0,6);nw.forEach(it=>L[qKey(it)]=1);if(nw.length)save();return nw.map(it=>itemCard(it,false))}
+ const nw=items.filter(it=>!L[qKey(it)]).slice(0,6);return nw.map(it=>itemCard(it,false))}
 
 // ---------- quizRun: the standard test ----------
 // opts: {items, title, skill, onDone(res), again()->items, key (resume), mode:'quiz'|'practice'|'review', stars:true,
@@ -140,7 +143,7 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
  const p=ctx.p,el=ctx.el,pre=isPreReader(p);
  let st=key&&RUNS[key];if(!st||!st.items||st.fin){st={items:items||[],i:0,ans:[],mode,practice:null,stars:0};if(key)RUNS[key]=st}
  const N=()=>st.items.length;
- if(!single&&mode==='quiz'&&!st.lrn&&st.i===0&&!st.ans.length){st.lrn=true;const extra=again&&st.items.some(x=>x.gen||x.ans!=null&&!x.o)?(()=>{try{return again()}catch(e){return null}})():null;const cards=learnPlan(ctx,st.items,extra);if(cards.length){learnCards(ctx,cards,()=>draw());return}}
+ if(!single&&mode==='quiz'&&!st.lrn&&st.i===0&&!st.ans.length){st.lrn=true;const extra=again&&st.items.some(x=>x.gen||x.ans!=null&&!x.o)?(()=>{try{return again()}catch(e){return null}})():null;const cards=learnPlan(ctx,st.items,extra);if(cards.length){if(!cards[0].worked)st.items=shuffle(st.items.slice());learnCards(ctx,cards,()=>draw());return}}
  function head(){if(single)return title?`<b>${esc(title)}</b>`:'';return `<div class="row" style="justify-content:space-between;align-items:center">${title?`<b>${esc(title)}</b>`:''}<span class="pill">${qt('qof',{i:st.i+1,n:N()})}</span><span class="qdots" aria-hidden="true">${st.items.map((_,i)=>`<i class="${i<st.i||(i===st.i&&st.ans[i])?'f':''}"></i>`).join('')}</span></div>`}
  function draw(){if(st.practice)return drawPractice();if(st.i>=N())return results();
   const it=st.items[st.i],a=st.ans[st.i];
@@ -346,7 +349,7 @@ function practice(ctx,make,{inputType='num'}={}){
  // learn first: a worked example (generated items) or the first new items as teaching cards, which are then asked first
  {let first=[];try{for(let k=0;k<3;k++)first.push(norm(make()))}catch(e){}const gen=first.some(x=>x.gen||x.ans!=null&&!x.o);
   const cards=gen?learnPlan(ctx,first.slice(0,1).map(x=>({...x,gen:true}))):learnPlan(ctx,first);
-  if(!gen)first.forEach((x,k)=>again.push({it:x,at:k+1}));
+  if(!gen&&cards.length)shuffle(first.slice()).forEach((x,k)=>again.push({it:x,at:k+1}));else if(!gen)first.forEach((x,k)=>again.push({it:x,at:k+1}));
   if(cards.length){learnCards(ctx,cards,()=>next());return}}
  next();
 }
