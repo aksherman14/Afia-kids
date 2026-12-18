@@ -1212,6 +1212,17 @@ def t_quran(browser, base, family):
     a.close()
 
 
+def t_quran_reader():
+    """Quran control bar + Quran Settings (qa/test_quran_reader.py, run on this build)."""
+    r = subprocess.run([sys.executable, str(QA / 'test_quran_reader.py'), str(ROOT / 'index.html')], capture_output=True, text=True, timeout=400)
+    n = 0
+    for line in r.stdout.splitlines():
+        if line.startswith(('PASS ', 'FAIL ')):
+            n += 1
+            check('Quran reader', line[5:].split('  — ')[0], line.startswith('PASS'), line)
+    check('Quran reader', 'test_quran_reader.py ran', n > 0 and r.returncode in (0, 1), (r.stderr or r.stdout)[-300:])
+
+
 # ================================================================ 8. STATIC COMPLIANCE
 def t_static():
     h = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -1380,6 +1391,7 @@ def main():
         section('Kids: rules', t_kid_rules, browser, base, family)
         section('Stories', t_stories, browser, base, family)
         section('Quran', t_quran, browser, base, family)
+        section('Quran reader', t_quran_reader)
         section('Compliance (static)', t_static)
         section('Responsive', t_responsive, browser, base, family)
         browser.close()
