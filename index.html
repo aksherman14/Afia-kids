@@ -51,7 +51,7 @@ body[data-kid] .top{background:color-mix(in srgb,var(--bg) 92%,transparent)}body
 .btn .bi{display:inline-flex;width:18px;height:18px;margin-right:7px;vertical-align:-3px}.btn .bi svg{width:18px;height:18px}
 a{color:var(--brasst,#7A5E2F);text-decoration-thickness:1px;text-underline-offset:2px}
 .grid{align-items:stretch}
-img.pic{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;display:inline-block}
+img.emo{width:1.15em;height:1.15em;object-fit:contain;vertical-align:-.2em;display:inline-block}img.pic{width:1.15em;height:1.15em;object-fit:contain;vertical-align:middle;display:inline-block}
 .act .cov{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin:-4px 0 10px;display:block;background:var(--line)}
 .cvb{width:100%;max-height:320px;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin:4px 0 16px;display:block;background:var(--line)}
 .pinc{max-width:440px;margin:30px auto;text-align:center}.pinc h2{margin-bottom:6px}
@@ -4854,7 +4854,25 @@ function deviceSay(text,lang,btn){
  const pref=S&&S.voice&&S.voice[lang];const best=(pref&&vs.find(v=>v.name===pref))||vs.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>BEST.test(v.name))||vs.find(v=>v.localService)||vs[0];
  try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=(S&&S.rate&&+S.rate[lang])||.92;u.pitch=1.02;if(i===parts.length-1)u.onend=()=>{if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()};speechSynthesis.speak(u)})}catch(e){}
 }
-async function say(text,lang='en',btn=null){
+// ---------- Uzbek 2027 alphabet (law of 21 Oct 2026, in force 22 Apr 2027): Oʻ→Ö, Gʻ→Ğ, Sh→Ş, Ch→Ç ----------
+// Content stays in 1995 spelling (audio clips are keyed on it); the screen shows the new letters unless a parent picks the old spelling.
+const UZ27=[[/O[ʻ‘'`]/g,'Ö'],[/o[ʻ‘'`]/g,'ö'],[/G[ʻ‘'`]/g,'Ğ'],[/g[ʻ‘'`]/g,'ğ'],[/S[hH]/g,'Ş'],[/sh/g,'ş'],[/C[hH]/g,'Ç'],[/ch/g,'ç']];
+const UZ27_OLD={'Ö':'Oʻ','ö':'oʻ','Ğ':'Gʻ','ğ':'gʻ','Ş':'Sh','ş':'sh','Ç':'Ch','ç':'ch'};
+const uzNew=()=>{const p=P();return !(p&&p.uzOld)};
+function uz27(s){s=String(s??'');for(const [r,t] of UZ27)s=s.replace(r,t);return s}
+function uzBack(s){return String(s??'').replace(/[ÖöĞğŞşÇç]/g,c=>UZ27_OLD[c])}
+const uzOldOf=ch=>({'Oʻ':'Oʻ','Gʻ':'Gʻ','Sh':'Sh','Ch':'Ch'})[ch]||null;// letters that changed in 2027
+function uzFix(root){if(!uzNew()||SES.parent)return;try{const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const e=n.parentElement;if(!e||!n.nodeValue||!/[ʻ‘'`hH]/.test(n.nodeValue))return 2;if(e.closest('script,style,textarea,input,[data-uzkeep]'))return 2;const l=e.closest('[lang]');return l&&l.getAttribute('lang')==='uz'?1:2}});const a=[];while(w.nextNode())a.push(w.currentNode);for(const n of a){const v=uz27(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}catch(e){}}
+// canvas text (tracing guides, game words) follows the same rule
+(function(){try{const P2=CanvasRenderingContext2D.prototype;const isUz=c=>{try{if(!uzNew()||SES.parent)return false;const e=c&&c.closest?c.closest('[lang]'):null;return (e?e.getAttribute('lang'):document.documentElement.lang)==='uz'}catch(e){return false}};for(const fn of ['fillText','strokeText','measureText']){const o=P2[fn];P2[fn]=function(t,...r){if(typeof t==='string'&&/[ʻ‘'`hH]/.test(t)&&isUz(this.canvas))t=uz27(t);return o.call(this,t,...r)}}}catch(e){}})();
+// ---------- no open eyes, no faces: animal and people emoji always show our closed-eye / faceless art ----------
+const EMO_LIVE=new Set(['cat','dog','rabbit','horse','sheep','cow','hen','rooster','duck','lion','monkey','zebra','elephant','giraffe','bear','wolf','fox','deer','camel','fish','bird','bee','hedgehog','turkey','falcon','frog','chick','mother','father','grandma','grandpa','baby','family']);
+const EMO_RE=new RegExp('('+Object.keys(ART).filter(k=>EMO_LIVE.has(ART[k])).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\uFE0F?','gu');
+function emoFix(root){try{const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){EMO_RE.lastIndex=0;if(!n.nodeValue||!EMO_RE.test(n.nodeValue))return 2;const e=n.parentElement;return !e||e.closest('script,style,textarea,input,select,option,title,[data-emokeep]')?2:1}});const a=[];while(w.nextNode())a.push(w.currentNode);for(const n of a){const f=document.createDocumentFragment();let last=0;const v=n.nodeValue;EMO_RE.lastIndex=0;let m;while((m=EMO_RE.exec(v))){if(m.index>last)f.appendChild(document.createTextNode(v.slice(last,m.index)));const im=document.createElement('img');im.className='emo';im.alt='';im.draggable=false;im.src='art/stk-'+ART[m[1]]+'.webp';f.appendChild(im);last=m.index+m[0].length}if(last<v.length)f.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(f,n)}}catch(e){}}
+const EMO_IMG={};function emoImg(k){const n=ART[k];if(!n||!EMO_LIVE.has(n))return null;if(!EMO_IMG[n]){const i=new Image();i.src='art/stk-'+n+'.webp';EMO_IMG[n]=i}return EMO_IMG[n]}
+(function(){try{const P2=CanvasRenderingContext2D.prototype,o=P2.fillText;P2.fillText=function(t,x,y,...r){if(typeof t==='string'&&t.length<=4){const im=emoImg(t.replace(/\uFE0F/g,'').trim());if(im){if(im.complete&&im.naturalWidth){const px=parseFloat((this.font.match(/(\d+(?:\.\d+)?)px/)||[])[1]||16)*1.15;const al=this.textAlign,bl=this.textBaseline;const dx=al==='center'?-px/2:(al==='right'||al==='end')?-px:0;const dy=bl==='middle'?-px/2:(bl==='top'||bl==='hanging')?0:-px*.85;this.drawImage(im,x+dx,y+dy,px,px)}return}}return o.call(this,t,x,y,...r)}}catch(e){}})();
+let _uzObs=null;function uzWatch(){if(_uzObs||typeof MutationObserver==='undefined')return;let q=false;_uzObs=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;emoFix(document.body);uzFix(document.body)})});_uzObs.observe(document.body,{childList:true,subtree:true,characterData:true})}
+async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  const p=P();if(p&&p.muted)return;
  if(SPEAKING&&SPEAKING.btn===btn&&btn){stopSpeak();return}
  stopSpeak();SPEAKING={btn};setBtn(btn,true);
@@ -5113,7 +5131,7 @@ function updTop(){
   const qb=$('#nav [data-tab=quran]');qb.hidden=p.role!=='parent'&&!p.quranOK;}
 }
 function render(){
- const app=$('#app');try{const ar=curLang()==='ar';document.documentElement.classList.toggle('kidrtl',ar);app.dir=ar?'rtl':'ltr';app.lang=curLang()}catch(e){}ACTIVE=null;stopSpeak();stopMedia();document.body.classList.remove('gaming','inact');
+ const app=$('#app');try{const ar=curLang()==='ar';document.documentElement.classList.toggle('kidrtl',ar);app.dir=ar?'rtl':'ltr';app.lang=curLang();document.documentElement.lang=curLang();uzWatch()}catch(e){}ACTIVE=null;stopSpeak();stopMedia();document.body.classList.remove('gaming','inact');
  $$('.tz,.sheet').forEach(x=>x.remove());if(document.body.classList.contains('ufsb')){document.body.classList.remove('ufsb');try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
  const v=CUR.v;
  if(v==='setup'&&!SYNC_OK){app.innerHTML=`<div class="card" style="max-width:420px;margin:40px auto;text-align:center"><p style="font-weight:800">Looking for your family…</p><p class="small muted">Checking your private Claude storage. This takes a few seconds.</p></div>`;$('#backBtn').hidden=true;updTop();whenSynced().then(()=>{if(CUR&&CUR.v==='setup')render()});return}
@@ -5354,7 +5372,7 @@ VIEWS.act=(app,{id,room})=>{
  const refresh=()=>{const lv=$('.lvl',app);if(lv)lv.innerHTML=lvlH(prog(p,pk));ctx.lvl=prog(p,pk).lvl};
  const box=(inner)=>{const d=document.createElement('div');d.className='win';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.innerHTML=`<div class="winbox">${inner}</div>`;el.appendChild(d);return d};
  css('fixlang','.fixlang .cc-langs,.fixlang .ltl,.fixlang .pbl,.fixlang .rm-langs,.fixlang .sbl,.fixlang .sbtabs,.fixlang .sstabs .lg,.fixlang .qw-langs,.fixlang .wrbar:not(.m),.fixlang .dwtop [data-l],.fixlang .mctop [data-l],.fixlang .wgl:has([data-l]){display:none!important}');
- const wl=a.subj==='World languages',lng=room&&!wl&&['en','uz','ru','ar'].includes(room)?room:p.lang;el.classList.add('fixlang');try{el.dir=lng==='ar'?'rtl':'ltr';el.lang=lng}catch(e){}// stage follows the content language, not the app language
+ const wl=a.subj==='World languages',lng=room&&!wl&&['en','uz','ru','ar'].includes(room)?room:p.lang;el.classList.add('fixlang');try{const AL=actLangs(a);const cl=AL&&!AL.includes(lng)&&!wl?AL[0]:lng;el.dir=cl==='ar'?'rtl':'ltr';el.lang=cl}catch(e){}// stage follows the content language, not the app language
  const ctx={p,id,el,room,tgt:room&&['en','uz','ru','ar'].includes(room)?room:null,fixed:true,L:bandOf(p.grade),band5:band5Of(p.grade),grade:p.grade,lvl:g.lvl,lang:lng,muted:p.muted,gentle:isGentle(p),pre:isPreReader(p),teen:isTeen(p),busy:false,
   say:(t,l)=>autoSay(t,l),
   task(first,skill,opt={}){const got=logTask(p,id,{first,skill,pk,...opt});refresh();return got},
@@ -20527,6 +20545,8 @@ const LR_NOTC={ru:['Э','Е','Ё','Ю','Я','Й','Ь','Ъ'],uz:['Ng']};
 const okSylRU=(c,v)=>!(v==='Ы'&&'ЖШЧЩЦКГХ'.includes(c));
 const lName=(lang,ch)=>lang==='en'?ch:lang==='ar'?LR_NAME.ar[ALPHA.ar.items.findIndex(x=>x.ch===ch)]||ch:(LR_NAME[lang][ch]||ch.toLowerCase());
 const lSnd=(lang,ch)=>lang==='ar'?(ch==='ا'?'أَ':ch+'َ'):(LR_SND[lang][ch]||ch.toLowerCase());
+const uzAlt=(lang,ch)=>{if(lang!=='uz'||!uzOldOf(ch))return'';const other=uzNew()?ch:uz27(ch);return `<small class="uzalt" data-uzkeep title="${uzNew()?'1995':'2027'}">${esc(other)}</small>`};
+const uzNote=lang=>lang!=='uz'?'':`<div class="uznote" data-uzkeep lang="uz"><b>Yangi alifbo · 2027</b> <span>Oʻ → Ö</span><span>Gʻ → Ğ</span><span>Sh → Ş</span><span>Ch → Ç</span><small>${uzNew()?'Eski yozuv kichik harf bilan yonida koʻrsatiladi.':'Yangi harflar kichik qilib yonida koʻrsatiladi.'}</small></div>`;
 const lOrder=lang=>{const A=ALPHA[lang].items;if(!LR_PHON[lang])return A;const o=LR_PHON[lang].split(' ').map(c=>A.find(x=>x.ch===c)).filter(Boolean);return o.concat(A.filter(x=>!o.includes(x)))};
 const lLow=(lang,ch)=>lang==='ar'?ch:ch.toLowerCase();
 const lSplit=(lang,w)=>{const toks=ALPHA[lang].items.map(x=>x.ch).sort((a,b)=>b.length-a.length),out=[];let i=0;while(i<w.length){const t=toks.find(t=>w.substr(i,t.length).toLowerCase()===t.toLowerCase());if(t){out.push({s:w.substr(i,t.length),ch:t});i+=t.length}else{out.push({s:w[i],ch:null});i++}}return out};
@@ -20554,6 +20574,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
  if(ctx.fixed)lang=ALPHA[ctx.lang]?ctx.lang:'en';
  let mode=SES.ui.letMode||'trace';
  css('lcss',`.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}.lg{aspect-ratio:1;border-radius:16px;border:0;background:linear-gradient(#FFFBF2,#EFE4CE);color:#313B33;box-shadow:0 4px 0 #CDBB97;font-size:28px;font-weight:800;position:relative}.lg.ok::after{content:"✓";position:absolute;top:4px;right:7px;font-size:13px;color:#3F7346}
+ .lg .uzalt{display:block;font-size:13px;font-weight:700;opacity:.55;line-height:1;margin-top:2px}.uzbig{font-size:16px;font-weight:700;opacity:.6;margin-top:6px}.uznote{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:#FFF6DF;border:1px solid #EAD9A8;border-radius:14px;padding:8px 12px;margin:0 0 10px;font-size:16px}.uznote small{flex-basis:100%;opacity:.7}
  .lhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.lbig{font-size:84px;font-weight:800;line-height:1;min-width:90px;text-align:center}.lforms{display:flex;gap:8px;flex-wrap:wrap}.lforms span,.lforms button{background:var(--soft);border:0;border-radius:12px;padding:6px 10px;text-align:center;font-size:12px;font-weight:700;color:var(--ink)}.lforms button.on{box-shadow:0 0 0 3px var(--brass)}.lforms b{display:block;font-size:34px;font-family:Amiri,serif}
  .trace{position:relative;width:min(100%,460px);aspect-ratio:1;margin:12px auto;border-radius:20px;background:var(--card);border:2px dashed var(--line);touch-action:none}.trace canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:20px}
  .lmodes{margin-bottom:8px}.lzz{font-family:"Nunito Sans","Noto Sans",Arial,sans-serif}
@@ -20576,14 +20597,14 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
  // ---- Trace ----
  function grid(el){const A=ALPHA[lang],done=p.letters[lang]||[];
   const tapQ=L4({en:'Tap a letter to hear it and trace it.',uz:'Harfni bosing: uni eshiting va chizing.',ru:'Нажми на букву, чтобы услышать её и обвести.',ar:'اضغط على حرف لتسمعه وتتتبّعه.'});
-  el.innerHTML=`<p class="prompt" style="margin-top:0">${esc(tapQ)}</p><p class="small muted" style="margin:-4px 0 8px">${A.items.length} ${esc(L4(LL_T.letters))} · ${done.length} ${esc(L4(LL_T.traced))}</p><div class="lgrid ${lang==='ar'?'ar':''}" ${lang==='ar'?'dir="rtl" lang="ar"':''}>${A.items.map((it,i)=>`<button class="lg ${done.includes(it.ch)?'ok':''} ${lang==='ar'?'ar':'lzz'}" data-i="${i}">${esc(it.ch)}</button>`).join('')}</div>${ACT.firstletter&&lang!=='ar'?`<p style="margin-top:12px"><button class="btn sm" id="lfl">${esc(L4(LL_T.fl))}</button></p>`:''}`;
+  el.innerHTML=`<p class="prompt" style="margin-top:0">${esc(tapQ)}</p><p class="small muted" style="margin:-4px 0 8px">${A.items.length} ${esc(L4(LL_T.letters))} · ${done.length} ${esc(L4(LL_T.traced))}</p>${uzNote(lang)}<div class="lgrid ${lang==='ar'?'ar':''}" ${lang==='ar'?'dir="rtl" lang="ar"':`dir="ltr" lang="${lang}"`}>${A.items.map((it,i)=>`<button class="lg ${done.includes(it.ch)?'ok':''} ${lang==='ar'?'ar':'lzz'}" data-i="${i}">${esc(it.ch)}${uzAlt(lang,it.ch)}</button>`).join('')}</div>${ACT.firstletter&&lang!=='ar'?`<p style="margin-top:12px"><button class="btn sm" id="lfl">${esc(L4(LL_T.fl))}</button></p>`:''}`;
   say(tapQ,curLang());$$('.lg',el).forEach(b=>b.onclick=()=>{idx=+b.dataset.i;letter(el)});/*letter() speaks the tapped letter*/if($('#lfl',el))$('#lfl',el).onclick=()=>openAct('firstletter')}
  function letter(el){const A=ALPHA[lang],it=A.items[idx],ar=lang==='ar';const up=it.ch,low=ar?null:lLow(lang,it.ch);const nm=lName(lang,it.ch),sd=lSnd(lang,it.ch);
   // what to trace: uppercase only for little ones; A / a choice for others; Arabic: alone / start / middle / end
   const fs=ar?(NONJOIN.includes(up)?[['alone',up],['end',TATW+up]]:[['alone',up],['start',up+TATW],['mid',TATW+up+TATW],['end',TATW+up]]):[['up',up],...(low!==up&&!little?[['low',low]]:[])];
   let fk=ar?(SES.ui.letForm||'alone'):(SES.ui.letCase||'up');if(!fs.some(f=>f[0]===fk)||little)fk=fs[0][0];const glyph=fs.find(f=>f[0]===fk)[1];
   el.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn sm" id="lb">${esc(L4(LL_T.all))}</button><div class="row"><button class="btn sm" id="lp" ${idx?'':'disabled'}>‹</button><span class="small muted">${idx+1} / ${A.items.length}</span><button class="btn sm" id="ln" ${idx<A.items.length-1?'':'disabled'}>›</button></div></div>
-  <div class="lhead"><div class="lbig ${ar?'ar':'lzz'}" ${ar?'lang="ar"':''}>${esc(up)}${low&&low!==up&&!little?`<span style="font-size:.6em;opacity:.7"> ${esc(low)}</span>`:''}</div><div><div style="font-size:56px;line-height:1">${pic(it.pic)}</div><b class="${ar?'ar':''}" ${ar?'lang="ar"':''} style="font-size:26px">${esc(it.word)}</b>${it.note?`<p class="small muted" style="margin:0">${esc(it.note)}</p>`:''}
+  <div class="lhead" lang="${lang}" dir="${ar?'rtl':'ltr'}"><div class="lbig ${ar?'ar':'lzz'}" ${ar?'lang="ar"':''}>${esc(up)}${low&&low!==up&&!little?`<span style="font-size:.6em;opacity:.7"> ${esc(low)}</span>`:''}${uzOldOf(it.ch)?`<div class="uzbig" data-uzkeep>${uzNew()?'eski: ':'2027: '}${esc(uzNew()?it.ch:uz27(it.ch))}</div>`:''}</div><div><div style="font-size:56px;line-height:1">${pic(it.pic)}</div><b class="${ar?'ar':''}" ${ar?'lang="ar"':''} style="font-size:26px">${esc(it.word)}</b>${it.note?`<p class="small muted" style="margin:0">${esc(it.note)}</p>`:''}
   <div class="row" style="margin-top:6px">${sayBtn(nm,lang,L4(LL_T.name))}${sayBtn(sd,lang,L4(LL_T.snd))}${sayBtn(it.word,lang,L4(LL_T.word))}</div></div></div>
   ${fs.length>1?`${ar?`<p class="small muted" style="margin:12px 0 4px">${esc(L4(LL_T.forms2))}</p>`:''}<div class="lforms ${ar?'ar':''}" style="margin-top:10px">${fs.map(([k,g])=>`<button data-f="${k}" class="${k===fk?'on':''}"><b class="${ar?'':'lzz'}" ${ar?'lang="ar"':''}>${esc(g)}</b>${ar?esc(L4(LL_T[k])):(k==='up'?'ABC':'abc')}</button>`).join('')}</div>`:''}
   <p class="prompt" style="text-align:center;margin:14px 0 0">${esc(L4(LL_T.tr))} ${sayBtn(L4(LL_T.tr),curLang(),'')}</p><div class="trace" id="tr"><canvas id="tg"></canvas><canvas id="td"></canvas></div>
@@ -22457,6 +22478,7 @@ VIEWS['p-profiles']=(app,prm={})=>{if(!guard(app))return;pvMigrate();
    body=`<div class="card"><div class="two"><div><label for="nm">Name</label><input id="nm" type="text" value="${esc(k.name)}" maxlength="30"></div><div><label for="ag">Age</label><input id="ag" type="number" inputmode="numeric" min="${lo}" max="${hi}" value="${k.age}"></div>
    <div><label for="gr">Grade <small class="muted" id="sug"></small></label><select id="gr">${[...Array(14).keys()].map(g=>`<option value="${g}" ${g===k.grade?'selected':''}>${gradeName(g)}</option>`).join('')}</select></div>
    <div><label for="lg">Language</label><select id="lg">${Object.entries(LANGS).map(([c,n])=>`<option value="${c}" ${c===k.lang?'selected':''} ${c==='ar'?'lang="ar"':''}>${n}</option>`).join('')}</select></div>
+   <div><label for="uzs">Uzbek letters</label><select id="uzs"><option value="2027" ${k.uzOld?'':'selected'}>New alphabet 2027 (Ö Ğ Ş Ç)</option><option value="1995" ${k.uzOld?'selected':''}>Old spelling 1995 (Oʻ Gʻ Sh Ch)</option></select></div>
    <div><label for="slv">Story reading level</label><select id="slv"><option value="">Match grade</option>${Object.entries(SLV).map(([c,v])=>`<option value="${c}" ${k.storyLevel===c?'selected':''}>${v.n} (${v.a})</option>`).join('')}</select></div>
    ${child?`<div style="grid-column:1/-1"><label>Colors for ${nm}’s screens</label><div class="row" id="thm">${Object.entries(KID_THEMES).map(([c,[n,a2,b2]])=>`<label class="sw"><input type="radio" name="thm" value="${c}" ${(k.theme||'afia')===c?'checked':''}><span style="background:linear-gradient(135deg,${b2} 50%,${a2} 50%)"></span>${n}</label>`).join('')}</div><p class="small muted" style="margin:4px 0 0">Only changes what ${nm} sees. Parent pages keep the Afia colors.</p></div>`:''}</div>
    ${child?`<div class="tog"><span><b>Ibrahim’s Journey: hearts refill instantly</b><br><small class="muted">Off: lost hearts come back slowly over time. On: ${nm} always starts with full hearts.</small></span><input type="checkbox" id="uin" ${k.umar&&k.umar.instant?'checked':''}></div>`:''}
@@ -22491,7 +22513,7 @@ VIEWS['p-profiles']=(app,prm={})=>{if(!guard(app))return;pvMigrate();
    const upd=()=>{const sg=suggestGrade(+$('#ag').value||0);$('#sug').textContent=`(suggested: ${gradeName(sg)})`};upd();const m=$('#pfm');
    $('#nm').onchange=e=>{const v=e.target.value.trim();if(!v){m.textContent='The name can’t be blank.';e.target.value=k.name;return}m.textContent='';k.name=v;saved(app);$$(`[data-pk="${k.id}"]`,app).forEach(b=>b.firstChild.textContent=child?v:'Me ('+v+')')};
    $('#ag').oninput=upd;$('#ag').onchange=e=>{const v=+e.target.value,lo=+e.target.min,hi=+e.target.max;if(!(Number.isInteger(v)&&v>=lo&&v<=hi)){m.textContent=`Age must be a whole number from ${lo} to ${hi}.`;return}m.textContent='';k.age=v;saved(app)};
-   $('#gr').onchange=e=>{k.grade=+e.target.value;saved(app)};$('#lg').onchange=e=>{k.lang=e.target.value;saved(app)};$('#slv').onchange=e=>{k.storyLevel=e.target.value||null;saved(app)};
+   $('#gr').onchange=e=>{k.grade=+e.target.value;saved(app)};$('#lg').onchange=e=>{k.lang=e.target.value;saved(app)};if($('#uzs'))$('#uzs').onchange=e=>{k.uzOld=e.target.value==='1995';saved(app)};$('#slv').onchange=e=>{k.storyLevel=e.target.value||null;saved(app)};
    $$('input[name=thm]',app).forEach(r=>r.onchange=()=>{k.theme=r.value;saved(app)});
    if($('#uin'))$('#uin').onchange=e=>{k.umar=k.umar||{best:{},unlocked:1};k.umar.instant=e.target.checked;saved(app)};
    if($('#del'))$('#del').onclick=()=>pvSheet(`Remove ${shortName(k)}?`,`<p class="muted" style="margin:0">This deletes ${nm}’s stars, approvals, toy goal and Quran tracking. Make a backup first if you might want them later.</p>`,[['Save a backup first',()=>{saveBackupFile();return false}],['Remove',()=>{const i=S.profiles.indexOf(k);S.profiles.splice(i,1);ui.rm={p:k,i,at:Date.now()};SES.ui.pk=null;save();draw()},true]]);
@@ -23663,7 +23685,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   if(st.v&&st.v!=='list'&&st.v!=='quiz')show(st.v);else list();
  }});
 ICO.careers='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg>';
-}</script><script>window.APPV="20261218-230000";
+}</script><script>window.APPV="20261219-093000";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

@@ -132,7 +132,25 @@ function deviceSay(text,lang,btn){
  const pref=S&&S.voice&&S.voice[lang];const best=(pref&&vs.find(v=>v.name===pref))||vs.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>BEST.test(v.name))||vs.find(v=>v.localService)||vs[0];
  try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=(S&&S.rate&&+S.rate[lang])||.92;u.pitch=1.02;if(i===parts.length-1)u.onend=()=>{if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()};speechSynthesis.speak(u)})}catch(e){}
 }
-async function say(text,lang='en',btn=null){
+// ---------- Uzbek 2027 alphabet (law of 21 Oct 2026, in force 22 Apr 2027): Oʻ→Ö, Gʻ→Ğ, Sh→Ş, Ch→Ç ----------
+// Content stays in 1995 spelling (audio clips are keyed on it); the screen shows the new letters unless a parent picks the old spelling.
+const UZ27=[[/O[ʻ‘'`]/g,'Ö'],[/o[ʻ‘'`]/g,'ö'],[/G[ʻ‘'`]/g,'Ğ'],[/g[ʻ‘'`]/g,'ğ'],[/S[hH]/g,'Ş'],[/sh/g,'ş'],[/C[hH]/g,'Ç'],[/ch/g,'ç']];
+const UZ27_OLD={'Ö':'Oʻ','ö':'oʻ','Ğ':'Gʻ','ğ':'gʻ','Ş':'Sh','ş':'sh','Ç':'Ch','ç':'ch'};
+const uzNew=()=>{const p=P();return !(p&&p.uzOld)};
+function uz27(s){s=String(s??'');for(const [r,t] of UZ27)s=s.replace(r,t);return s}
+function uzBack(s){return String(s??'').replace(/[ÖöĞğŞşÇç]/g,c=>UZ27_OLD[c])}
+const uzOldOf=ch=>({'Oʻ':'Oʻ','Gʻ':'Gʻ','Sh':'Sh','Ch':'Ch'})[ch]||null;// letters that changed in 2027
+function uzFix(root){if(!uzNew()||SES.parent)return;try{const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const e=n.parentElement;if(!e||!n.nodeValue||!/[ʻ‘'`hH]/.test(n.nodeValue))return 2;if(e.closest('script,style,textarea,input,[data-uzkeep]'))return 2;const l=e.closest('[lang]');return l&&l.getAttribute('lang')==='uz'?1:2}});const a=[];while(w.nextNode())a.push(w.currentNode);for(const n of a){const v=uz27(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}catch(e){}}
+// canvas text (tracing guides, game words) follows the same rule
+(function(){try{const P2=CanvasRenderingContext2D.prototype;const isUz=c=>{try{if(!uzNew()||SES.parent)return false;const e=c&&c.closest?c.closest('[lang]'):null;return (e?e.getAttribute('lang'):document.documentElement.lang)==='uz'}catch(e){return false}};for(const fn of ['fillText','strokeText','measureText']){const o=P2[fn];P2[fn]=function(t,...r){if(typeof t==='string'&&/[ʻ‘'`hH]/.test(t)&&isUz(this.canvas))t=uz27(t);return o.call(this,t,...r)}}}catch(e){}})();
+// ---------- no open eyes, no faces: animal and people emoji always show our closed-eye / faceless art ----------
+const EMO_LIVE=new Set(['cat','dog','rabbit','horse','sheep','cow','hen','rooster','duck','lion','monkey','zebra','elephant','giraffe','bear','wolf','fox','deer','camel','fish','bird','bee','hedgehog','turkey','falcon','frog','chick','mother','father','grandma','grandpa','baby','family']);
+const EMO_RE=new RegExp('('+Object.keys(ART).filter(k=>EMO_LIVE.has(ART[k])).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\uFE0F?','gu');
+function emoFix(root){try{const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){EMO_RE.lastIndex=0;if(!n.nodeValue||!EMO_RE.test(n.nodeValue))return 2;const e=n.parentElement;return !e||e.closest('script,style,textarea,input,select,option,title,[data-emokeep]')?2:1}});const a=[];while(w.nextNode())a.push(w.currentNode);for(const n of a){const f=document.createDocumentFragment();let last=0;const v=n.nodeValue;EMO_RE.lastIndex=0;let m;while((m=EMO_RE.exec(v))){if(m.index>last)f.appendChild(document.createTextNode(v.slice(last,m.index)));const im=document.createElement('img');im.className='emo';im.alt='';im.draggable=false;im.src='art/stk-'+ART[m[1]]+'.webp';f.appendChild(im);last=m.index+m[0].length}if(last<v.length)f.appendChild(document.createTextNode(v.slice(last)));n.parentNode.replaceChild(f,n)}}catch(e){}}
+const EMO_IMG={};function emoImg(k){const n=ART[k];if(!n||!EMO_LIVE.has(n))return null;if(!EMO_IMG[n]){const i=new Image();i.src='art/stk-'+n+'.webp';EMO_IMG[n]=i}return EMO_IMG[n]}
+(function(){try{const P2=CanvasRenderingContext2D.prototype,o=P2.fillText;P2.fillText=function(t,x,y,...r){if(typeof t==='string'&&t.length<=4){const im=emoImg(t.replace(/\uFE0F/g,'').trim());if(im){if(im.complete&&im.naturalWidth){const px=parseFloat((this.font.match(/(\d+(?:\.\d+)?)px/)||[])[1]||16)*1.15;const al=this.textAlign,bl=this.textBaseline;const dx=al==='center'?-px/2:(al==='right'||al==='end')?-px:0;const dy=bl==='middle'?-px/2:(bl==='top'||bl==='hanging')?0:-px*.85;this.drawImage(im,x+dx,y+dy,px,px)}return}}return o.call(this,t,x,y,...r)}}catch(e){}})();
+let _uzObs=null;function uzWatch(){if(_uzObs||typeof MutationObserver==='undefined')return;let q=false;_uzObs=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;emoFix(document.body);uzFix(document.body)})});_uzObs.observe(document.body,{childList:true,subtree:true,characterData:true})}
+async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  const p=P();if(p&&p.muted)return;
  if(SPEAKING&&SPEAKING.btn===btn&&btn){stopSpeak();return}
  stopSpeak();SPEAKING={btn};setBtn(btn,true);
@@ -391,7 +409,7 @@ function updTop(){
   const qb=$('#nav [data-tab=quran]');qb.hidden=p.role!=='parent'&&!p.quranOK;}
 }
 function render(){
- const app=$('#app');try{const ar=curLang()==='ar';document.documentElement.classList.toggle('kidrtl',ar);app.dir=ar?'rtl':'ltr';app.lang=curLang()}catch(e){}ACTIVE=null;stopSpeak();stopMedia();document.body.classList.remove('gaming','inact');
+ const app=$('#app');try{const ar=curLang()==='ar';document.documentElement.classList.toggle('kidrtl',ar);app.dir=ar?'rtl':'ltr';app.lang=curLang();document.documentElement.lang=curLang();uzWatch()}catch(e){}ACTIVE=null;stopSpeak();stopMedia();document.body.classList.remove('gaming','inact');
  $$('.tz,.sheet').forEach(x=>x.remove());if(document.body.classList.contains('ufsb')){document.body.classList.remove('ufsb');try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}}
  const v=CUR.v;
  if(v==='setup'&&!SYNC_OK){app.innerHTML=`<div class="card" style="max-width:420px;margin:40px auto;text-align:center"><p style="font-weight:800">Looking for your family…</p><p class="small muted">Checking your private Claude storage. This takes a few seconds.</p></div>`;$('#backBtn').hidden=true;updTop();whenSynced().then(()=>{if(CUR&&CUR.v==='setup')render()});return}
@@ -632,7 +650,7 @@ VIEWS.act=(app,{id,room})=>{
  const refresh=()=>{const lv=$('.lvl',app);if(lv)lv.innerHTML=lvlH(prog(p,pk));ctx.lvl=prog(p,pk).lvl};
  const box=(inner)=>{const d=document.createElement('div');d.className='win';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.innerHTML=`<div class="winbox">${inner}</div>`;el.appendChild(d);return d};
  css('fixlang','.fixlang .cc-langs,.fixlang .ltl,.fixlang .pbl,.fixlang .rm-langs,.fixlang .sbl,.fixlang .sbtabs,.fixlang .sstabs .lg,.fixlang .qw-langs,.fixlang .wrbar:not(.m),.fixlang .dwtop [data-l],.fixlang .mctop [data-l],.fixlang .wgl:has([data-l]){display:none!important}');
- const wl=a.subj==='World languages',lng=room&&!wl&&['en','uz','ru','ar'].includes(room)?room:p.lang;el.classList.add('fixlang');try{el.dir=lng==='ar'?'rtl':'ltr';el.lang=lng}catch(e){}// stage follows the content language, not the app language
+ const wl=a.subj==='World languages',lng=room&&!wl&&['en','uz','ru','ar'].includes(room)?room:p.lang;el.classList.add('fixlang');try{const AL=actLangs(a);const cl=AL&&!AL.includes(lng)&&!wl?AL[0]:lng;el.dir=cl==='ar'?'rtl':'ltr';el.lang=cl}catch(e){}// stage follows the content language, not the app language
  const ctx={p,id,el,room,tgt:room&&['en','uz','ru','ar'].includes(room)?room:null,fixed:true,L:bandOf(p.grade),band5:band5Of(p.grade),grade:p.grade,lvl:g.lvl,lang:lng,muted:p.muted,gentle:isGentle(p),pre:isPreReader(p),teen:isTeen(p),busy:false,
   say:(t,l)=>autoSay(t,l),
   task(first,skill,opt={}){const got=logTask(p,id,{first,skill,pk,...opt});refresh();return got},
