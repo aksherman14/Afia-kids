@@ -89,7 +89,7 @@ with sync_playwright() as pw:
     for _ in range(3):
         pg.wait_for_timeout(300)
         if pg.query_selector('#stage .qopts .opt'): break
-    st0 = q("({stars:P().stars,lvl:JSON.stringify(P().prog.wordhunt||{})})")
+    st0 = q("({stars:P().stars,lvl:JSON.stringify((({lvl,n})=>({lvl,n}))(P().prog.wordhunt||{lvl:1,n:0}))})")
     opts = pg.query_selector_all('#stage .qopts .opt')
     r = q("(()=>{const o=[...document.querySelectorAll('#stage .qopts .opt')];return o.length})()")
     # pick wrong options until the answer is revealed
@@ -111,7 +111,7 @@ with sync_playwright() as pw:
         fb = pg.inner_text('#fb') if pg.query_selector('#fb') else ''
         if 'answer is' in fb.lower(): revealed = True; break
         if pg.query_selector('.win'): break
-    st1 = q("({stars:P().stars,lvl:JSON.stringify(P().prog.wordhunt||{})})")
+    st1 = q("({stars:P().stars,lvl:JSON.stringify((({lvl,n})=>({lvl,n}))(P().prog.wordhunt||{lvl:1,n:0}))})")
     if revealed:
         check('Practice: answer revealed after the allowed misses (no endless guessing)', clicked <= 2, clicked)
         check('Practice: no star or level step for a revealed answer', st1 == st0, (st0, st1))

@@ -70,6 +70,8 @@ const qKey=it=>it.id||clipId('q',String(it.q)+'|'+(it.o?it.o[it.r]:it.ans));
 function freshPass(p,it){if(it.gen)return true;p.qpass=p.qpass||{};const k=qKey(it);if(p.qpass[k]!=null)return false;p.qpass[k]=dayNo(p);
  const ks=Object.keys(p.qpass);if(ks.length>1500){ks.sort((a,b)=>p.qpass[a]-p.qpass[b]).slice(0,ks.length-1500).forEach(k2=>delete p.qpass[k2])}return true}
 function rvStore(it){const x={q:it.q,o:it.o,r:it.r,lang:it.lang,olang:it.olang,skill:it.skill,subj:it.subj};['ex','os','oh','pt','id'].forEach(k=>{if(it[k]!=null)x[k]=it[k]});if(it.pre&&it.pre.length<700&&!it.pt)x.pre=it.pre;return x}
+// what the child got right first try also comes back later (spaced retrieval), starting at the 3-day box; a miss always resets to box 0
+function reviewLearned(p,it,from){if(!it||!it.o)return;p.review=p.review||[];const k=qKey(it);if(p.review.find(x=>x.k===k))return;p.review.push({k,box:1,due:dayNo(p)+RV_INT[1],from,it:rvStore(it)});if(p.review.length>120){const drop=[...p.review].sort((a,b)=>b.box-a.box||a.due-b.due).slice(0,p.review.length-120);p.review=p.review.filter(x=>!drop.includes(x))}}
 function reviewAdd(p,it,from){if(!it||!it.o)return;p.review=p.review||[];const k=qKey(it);const cur=p.review.find(x=>x.k===k);const due=dayNo(p)+RV_INT[0];
  if(cur){cur.box=0;cur.due=due;return}p.review.push({k,box:0,due,from,it:rvStore(it)});if(p.review.length>120){const drop=[...p.review].sort((a,b)=>b.box-a.box||a.due-b.due).slice(0,p.review.length-120);p.review=p.review.filter(x=>!drop.includes(x))}}
 // shuffle a stored multiple-choice item's options (keeps o/oh/os aligned and moves r)
@@ -158,7 +160,7 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
   if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const pv=st.mode!=='review'&&wasPreviewed(it);const fresh=ok&&!pv&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh};if(fresh)st.stars++;
     sfx(ok?'good':'bad');logQ(p,{act:ctx.id,q:txtOf(it.q)||it.q,given:it.o[pk],correct:it.o[it.r],ok,first:true,quiz:true});
     logTask(p,ctx.id,{first:ok&&!pv,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});
-    if(st.mode==='review')reviewMark(p,it.rk||qKey(it),ok);else if(!ok||pv)reviewAdd(p,it,ctx.id);save();draw();
+    if(st.mode==='review')reviewMark(p,it.rk||qKey(it),ok);else if(!ok||pv)reviewAdd(p,it,ctx.id);else reviewLearned(p,it,ctx.id);save();draw();
     if(!ok&&pre)say(speakable(qt('ans')+' '+optSpoken(it,it.r),curLang()),curLang())}});
    if(pre)setTimeout(()=>say(speakable(it.say||it.q,it.lang||'en'),it.lang||'en'),250)}
   else $('#nx').onclick=()=>{if(single){onDone&&onDone({...a});return}st.i++;draw()}}
@@ -344,7 +346,7 @@ function practice(ctx,make,{inputType='num'}={}){
   const sub=$('#qsub',ctx.el);if(sub){sub.disabled=false;sub.textContent=qt('next');sub.onclick=e=>{e.preventDefault();e.stopImmediatePropagation();next()}}const sh=$('#shw',ctx.el);if(sh)sh.hidden=true}
  function draw(re){ctx.el.innerHTML=`${qHTML(it,{big:pre||it.big,locked:bad})}<div class="fb" id="fb"></div><div id="mdl"></div><div class="qsub"><button class="btn pri" id="qsub" ${it.o?'disabled':''}>${it.o?qt('submit'):qt('check')}</button>${it.model&&modelHTML(it.model)?`<button class="btn" id="shw" hidden>${qt('show')}</button>`:''}</div>`;
   bindQ(ctx.el,it,{onSubmit:(pk,ok)=>{if(shown)return;if(ok){sfx('good');if(it.o){const b=$(`.qopts .opt[data-i="${pk}"]`,ctx.el);b&&b.classList.add('ok')}done(true);
-     if(tries===0&&wasPreviewed(it)){if(it.o)reviewAdd(ctx.p,it,ctx.id);ctx.win(qt('ok'),false,next,it.skill,{star:false,level:false})}else if(tries===0)ctx.win(qt('first1'),true,next,it.skill);else{comeBack();ctx.win(qt('fixed'),false,next,it.skill,{star:false,level:false})}return}
+     if(tries===0&&wasPreviewed(it)){if(it.o)reviewAdd(ctx.p,it,ctx.id);ctx.win(qt('ok'),false,next,it.skill,{star:false,level:false})}else if(tries===0){reviewLearned(ctx.p,it,ctx.id);ctx.win(qt('first1'),true,next,it.skill)}else{comeBack();ctx.win(qt('fixed'),false,next,it.skill,{star:false,level:false})}return}
    tries++;sfx('bad');wrong.push(it.o?txtOf(it.oh?it.oh[pk]:it.o[pk])||it.o[pk]:String(pk).trim());
    if(tries>=lim()){if(it.o){bad.push(pk);const keep=$('#mdl',ctx.el).innerHTML;draw(1);$('#mdl',ctx.el).innerHTML=keep}reveal();return}
    if(it.o){bad.push(pk);const keep=$('#mdl',ctx.el).innerHTML;draw(1);$('#mdl',ctx.el).innerHTML=keep}else{$('#kin',ctx.el).select()}

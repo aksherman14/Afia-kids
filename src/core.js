@@ -347,8 +347,11 @@ function logTask(p,id,{ok=true,first=false,graded,star=true,skill=null,level=tru
  r.acts[id]=(r.acts[id]||0)+1;
  const got=star&&ok?award(p,1,id,key):0;
  if(ok)missionStep(p,id);
+ if(level&&!a.noLevel&&a.kind!=='quiz'&&graded!==false){const g0=prog(p,pk||id);g0.r=(g0.r||[]).concat(ok&&first?1:0).slice(-10)}// last 10 results: 1 = right first try
  if(ok&&level&&!a.noLevel&&a.kind!=='quiz'){const g=prog(p,pk||id);g.n+=half?.5:1;// a win after retries is half a step
-if(g.n>=6&&g.lvl<30){g.lvl++;g.n=0;toast(L4({en:'Level '+g.lvl+' unlocked!',uz:g.lvl+'-daraja ochildi!',ru:'Открыт уровень '+g.lvl+'!',ar:'فُتح المستوى '+g.lvl+'!'}),curLang())}}
+const R10=g.r||[],acc=R10.length?R10.reduce((s,x)=>s+x,0)/R10.length:1;// level up only after 6 wins AND about 80% right first try lately (Bloom's mastery rule)
+if(g.lvl<30&&((g.n>=6&&(R10.length<5||acc>=.8))||g.n>=12)){g.r=[];// 12 steady wins also move on, so no child is ever stuck
+g.lvl++;g.n=0;toast(L4({en:'Level '+g.lvl+' unlocked!',uz:g.lvl+'-daraja ochildi!',ru:'Открыт уровень '+g.lvl+'!',ar:'فُتح المستوى '+g.lvl+'!'}),curLang())}}
  save();return got;
 }
 // recent activities per profile (Continue row)
@@ -369,9 +372,17 @@ function go(v,params={},push=true,reset=false){
  if(reset)HIST.length=0;else if(push&&CUR){CUR.params={...(CUR.params||{}),y:scrollY};HIST.push(CUR);if(HIST.length>20)HIST.shift()}
  CUR={v,params};render();
 }
+// ---------- navigation: every screen says where Back goes, and shows the path (Play › Math › Game) ----------
+const NAVN={play:{en:'Play',uz:'Oʻyin',ru:'Игры',ar:'العب'},stories:{en:'Read',uz:'Oʻqish',ru:'Чтение',ar:'اقرأ'},quran:{en:'Quran',uz:'Qurʼon',ru:'Коран',ar:'القرآن'},goals:{en:'Goals',uz:'Maqsadlar',ru:'Цели',ar:'الأهداف'},rooms:{en:'Languages',uz:'Tillar',ru:'Языки',ar:'اللغات'},who:{en:'Who’s learning',uz:'Kim oʻqiydi',ru:'Кто учится',ar:'من يتعلم'}};
+function viewName(e){if(!e)return '';try{const v=e.v,q=e.params||{};if(v==='cat')return catN(q.s);if(v==='room'){const R=roomOf(q.r);return R?L4(R.n):''}if(v==='act'&&ACT[q.id])return aT(q.id);return NAVN[v]?L4(NAVN[v]):''}catch(x){return ''}}
+function backTarget(){if(HIST.length)return HIST[HIST.length-1];if(!CUR)return null;if(CUR.v==='act'||CUR.v==='cat'||CUR.v==='rooms'||CUR.v==='room')return {v:'play'};return null}
+// the path to this screen, each step tappable
+function crumbs(steps){const p=P();if(!p||SES.parent)return '';return `<nav class="crumbs" aria-label="${esc(L4({en:'You are here',uz:'Siz shu yerdasiz',ru:'Вы здесь',ar:'أنت هنا'}))}"${langAttr()}>${steps.map((s,i)=>i<steps.length-1?`<button class="cr" data-crumb="${i}">${esc(s[0])}</button><span class="crs" aria-hidden="true">›</span>`:`<span class="cr now" aria-current="page">${esc(s[0])}</span>`).join('')}</nav>`}
+function bindCrumbs(root,steps){$$('[data-crumb]',root).forEach(b=>b.onclick=()=>{const st=steps.slice(0,+b.dataset.crumb+1);HIST.length=0;st.slice(0,-1).forEach(s=>HIST.push({v:s[1],params:s[2]||{}}));const last=st[st.length-1];CUR={v:last[1],params:last[2]||{}};render()})}
 function back(){
  if($('.tz')||$('.timesup:not(.pinask)'))return; // gated full-screen play / time's up: Back does nothing
  if(HIST.length){CUR=HIST.pop();render();return}
+ if(!SES.parent&&P()&&CUR&&['act','cat','room','rooms'].includes(CUR.v)){go('play',{},false,true);return}
  if(!CUR||CUR.v==='who')return;
  if(SES.parent&&CUR.v!=='hub'&&CUR.v!=='pin'){go('hub',{},false,true);return}
  if(['pin','pinreset','pinnew'].includes(CUR.v)&&P()){go('play',{},false,true);return}// cancel PIN: keep the child signed in
@@ -415,7 +426,7 @@ function render(){
  if(v==='setup'&&!SYNC_OK){app.innerHTML=`<div class="card" style="max-width:420px;margin:40px auto;text-align:center"><p style="font-weight:800">Looking for your family…</p><p class="small muted">Checking your private Claude storage. This takes a few seconds.</p></div>`;$('#backBtn').hidden=true;updTop();whenSynced().then(()=>{if(CUR&&CUR.v==='setup')render()});return}
  const p=P();
  $('#backBtn').hidden=v==='who'||v==='hub'||(HIST.length===0&&!(SES.parent&&v!=='pin')&&(TOPS.includes(v)||(v==='setup'&&!S)));
- $('#backLbl').textContent=v==='act'?L4({en:'Exit',uz:'Chiqish',ru:'Выход',ar:'خروج'}):L4({en:'Back',uz:'Orqaga',ru:'Назад',ar:'رجوع'});
+ {const bt=!SES.parent&&p?viewName(backTarget()):'';$('#backLbl').textContent=bt||(v==='act'?L4({en:'Exit',uz:'Chiqish',ru:'Выход',ar:'خروج'}):L4({en:'Back',uz:'Orqaga',ru:'Назад',ar:'رجوع'}));document.body.classList.toggle('kidnav',!!bt);$('#backBtn').setAttribute('aria-label',(L4({en:'Back to',uz:'Qaytish:',ru:'Назад:',ar:'رجوع إلى'}))+' '+(bt||''))}
  const nt=navTab(v);$$('#nav button').forEach(b=>{const on=b.dataset.tab===nt;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  if(TOPS.includes(v))try{history.replaceState(history.state,'','#'+v)}catch(e){}
  document.body.classList.toggle('par',!!SES.parent||!!(p&&p.role==='parent'));document.body.classList.toggle('pre',isPreReader(p));
@@ -607,26 +618,29 @@ VIEWS.play=app=>{
  if(kid&&SES.ui.greeted!==p.id){SES.ui.greeted=p.id;autoSay(pickT)}// no spoken name greeting (names can't be pre-recorded)
 };
 
-VIEWS.rooms=app=>{const p=P();if(!p)return go('who',{},false,true);const v=viewer();const rms=roomsOf(v).filter(r=>roomItems(v,r).length);
- app.innerHTML=`<h1${langAttr()}>${esc(L4({en:'Languages',uz:'Tillar',ru:'Языки',ar:'اللغات'}))}</h1><p class="muted"${langAttr()}>${esc(L4({en:'Each language has its own room. A parent chooses which rooms appear.',uz:'Har bir tilning oʻz xonasi bor. Qaysi xonalar koʻrinishini ota-ona tanlaydi.',ru:'У каждого языка своя комната. Какие комнаты видны, выбирают родители.',ar:'لكل لغة غرفتها الخاصة. يختار الوالدان الغرف التي تظهر.'}))}</p>
+VIEWS.rooms=app=>{const p=P();if(!p)return go('who',{},false,true);const v=viewer();const rms=roomsOf(v).filter(r=>roomItems(v,r).length);const CR=[[L4(NAVN.play),'play'],[L4(NAVN.rooms),'rooms']];
+ app.innerHTML=`${crumbs(CR)}<h1${langAttr()}>${esc(L4({en:'Languages',uz:'Tillar',ru:'Языки',ar:'اللغات'}))}</h1><p class="muted"${langAttr()}>${esc(L4({en:'Each language has its own room. A parent chooses which rooms appear.',uz:'Har bir tilning oʻz xonasi bor. Qaysi xonalar koʻrinishini ota-ona tanlaydi.',ru:'У каждого языка своя комната. Какие комнаты видны, выбирают родители.',ar:'لكل لغة غرفتها الخاصة. يختار الوالدان الغرف التي تظهر.'}))}</p>
  <div class="cats">${rms.map(r=>{const R=roomOf(r),n=roomItems(v,r).length;return `<button class="catt" data-room="${r}" style="--tint:#E5DFE3"><span class="mot" style="font-size:${R.b.length>2?18:24}px;font-weight:900;display:grid;place-items:center"${r==='ar'?' lang="ar"':''}>${esc(R.b)}</span><b${langAttr()}>${esc(L4(R.n))}</b><small${langAttr()}>${esc(L4(R.d))}</small><span class="tag"${langAttr()}>${esc(nAct(n))}</span></button>`}).join('')||`<div class="empty"${langAttr()}>${esc(L4({en:'No language rooms are turned on. Ask a parent.',uz:'Til xonalari yoqilmagan. Ota-onangizdan soʻrang.',ru:'Языковые комнаты не включены. Попроси родителей.',ar:'لم تُفعَّل غرف اللغات. اطلب من والديك.'}))}</div>`}</div>`;
- $$('[data-room]',app).forEach(b=>b.onclick=()=>go('room',{r:b.dataset.room}))};
+ $$('[data-room]',app).forEach(b=>b.onclick=()=>go('room',{r:b.dataset.room}));bindCrumbs(app,CR)};
 VIEWS.room=(app,{r})=>{const p=P();if(!p)return go('who',{},false,true);const v=viewer();const R=roomOf(r);if(!R||!roomsOf(v).includes(r))return go('rooms',{},false,true);
- const items=roomItems(v,r);
- app.innerHTML=`<h1${langAttr()}>${esc(L4(R.n))}</h1><p class="muted"${langAttr()}>${esc(L4(R.d))}</p><div class="grid${items.length>=10?' many':''}">${items.map(([id,a])=>roomCard(v,id,a,r)).join('')||'<div class="empty">Nothing here for this age yet.</div>'}</div>`;
- $$('.act .go',app).forEach(b=>b.onclick=()=>openAct(b.dataset.id,{room:r}))};
+ const items=roomItems(v,r);const CR=[[L4(NAVN.play),'play'],[L4(NAVN.rooms),'rooms'],[L4(R.n),'room',{r}]];
+ app.innerHTML=`${crumbs(CR)}<h1${langAttr()}>${esc(L4(R.n))}</h1><p class="muted"${langAttr()}>${esc(L4(R.d))}</p><div class="grid${items.length>=10?' many':''}${SES.parent?'':' kidc'}">${items.map(([id,a])=>roomCard(v,id,a,r)).join('')||'<div class="empty">Nothing here for this age yet.</div>'}</div>`;
+ $$('.act .go',app).forEach(b=>b.onclick=()=>openAct(b.dataset.id,{room:r}));bindCrumbs(app,CR)};
 function roomCard(v,id,a,r){const g=progR(v,id+'@'+r),kid=!SES.parent&&P()&&P().role!=='parent';
  return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv"${langAttr()}>${esc(lvlWord())} ${g.lvl}</span>`:''}</span></button></div>`}
 VIEWS.cat=(app,{s})=>{
  const p=P();if(!p)return go('who',{},false,true);const v=viewer();const ui=SES.ui.play||{};
  const items=visibleFor(v).filter(([,a])=>a.subj===s);
  const groups=[[L4({en:'Games',uz:'Oʻyinlar',ru:'Игры',ar:'ألعاب'}),items.filter(([,a])=>a.kind!=='lesson'&&a.kind!=='quiz')],[L4({en:'Practice',uz:'Mashq',ru:'Тренировка',ar:'تدريب'}),items.filter(([,a])=>a.kind==='lesson')],[L4({en:'Quizzes',uz:'Testlar',ru:'Тесты',ar:'اختبارات'}),items.filter(([,a])=>a.kind==='quiz')]].filter(([,x])=>x.length);
- app.innerHTML=`<h1${langAttr()}>${esc(catN(s))}</h1><p class="muted"${langAttr()}>${esc(catD(s))}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>${demoLim()?DEMO_NOTE():''}
+ const kidC=!SES.parent;const CR=[[L4(NAVN.play),'play'],[catN(s),'cat',{s}]];
+ app.innerHTML=`${crumbs(CR)}<h1${langAttr()}>${esc(catN(s))}</h1><p class="muted"${langAttr()}>${esc(catD(s))}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>${demoLim()?DEMO_NOTE():''}
  ${items.length>=10&&groups.length>1?`<nav class="cjump" aria-label="Jump to">${groups.map(([t,x],i)=>`<a href="#cg${i}" data-cj="cg${i}"${langAttr()}>${esc(t)} (${x.length})</a>`).join('')}</nav>`:''}
- ${groups.map(([t,x],i)=>`${groups.length>1?`<div class="sec" id="cg${i}"><h2${langAttr()}>${esc(t)}</h2></div>`:''}<div class="grid${items.length>=10?' many':''}">${x.map(([id,a])=>card(id,a)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
- bindCards(app,()=>VIEWS.cat(app,{s}));
+ ${groups.map(([t,x],i)=>`${groups.length>1?`<div class="sec" id="cg${i}"><h2${langAttr()}>${esc(t)}</h2></div>`:''}<div class="grid${items.length>=10?' many':''}${kidC?' kidc':''}">${x.map(([id,a])=>card(id,a)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
+ bindCards(app,()=>VIEWS.cat(app,{s}));bindCrumbs(app,CR);
  $$('[data-cj]',app).forEach(b=>b.onclick=e=>{e.preventDefault();const t=$('#'+b.dataset.cj,app);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 };
+// the next activity in the same list (category or language room), for the "next game" button
+function sibNext(id,room){try{const v=viewer();const L=room?roomItems(v,room):visibleFor(v).filter(([,a])=>a.subj===ACT[id].subj);const ids=L.map(([i])=>i);const k=ids.indexOf(id);return ids.length>1&&k>=0?ids[(k+1)%ids.length]:null}catch(e){return null}}
 function openAct(id,extra={}){const p=P();if(!p||!ACT[id])return;const why=blockReason(p,ACT[id].subj==='Quran'?'quran':'play');if(why){timesUp(why,{resume:{v:'act',params:{...extra,id}}});return}go('act',{...extra,id})}
 
 // ---------- activity runner ----------
@@ -644,9 +658,10 @@ VIEWS.act=(app,{id,room})=>{
  document.body.classList.add('inact','gaming');
  const g=prog(p,pk);const showLvl=a.kind!=='quiz'&&!a.noLevel&&!isPreReader(p);
  const lvlH=gg=>`${esc(lvlWord())} ${gg.lvl}/30&nbsp;${[0,1,2,3,4,5].map(i=>`<i class="${i<gg.n?'f':''}"></i>`).join('')}`;
- app.innerHTML=`<div class="ahead"><div><h1${langAttr()}>${esc(aT(id,a))}${SES.parent&&a.subj!=='Quran'?` <button class="starb inl ${isStarred(id)?'on':''}" id="hst" aria-label="Add for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:''}</h1><p class="muted small" style="margin:0"${langAttr()}>${esc(aD(id,a))}${SES.parent?' · '+ageLabel(a):''}${room?` · <b${langAttr()}>${esc(L4(roomOf(room).n))}</b>`:''}</p></div>
+ const ACR=(()=>{const st=[[L4(NAVN.play),'play']];if(a.subj==='Quran')return [[L4(NAVN.quran),'quran'],[aT(id,a),'act',{id}]];if(room&&roomOf(room)){st.push([L4(NAVN.rooms),'rooms'],[L4(roomOf(room).n),'room',{r:room}])}else if(CAT_INFO[a.subj])st.push([catN(a.subj),'cat',{s:a.subj}]);st.push([aT(id,a),'act',{id,...(room?{room}:{})}]);return st})();
+ app.innerHTML=`${crumbs(ACR)}<div class="ahead"><div><h1${langAttr()}>${esc(aT(id,a))}${SES.parent&&a.subj!=='Quran'?` <button class="starb inl ${isStarred(id)?'on':''}" id="hst" aria-label="Add for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:''}</h1><p class="muted small" style="margin:0"${langAttr()}>${esc(aD(id,a))}${SES.parent?' · '+ageLabel(a):''}${room?` · <b${langAttr()}>${esc(L4(roomOf(room).n))}</b>`:''}</p></div>
  ${showLvl?`<div class="lvl" title="Six wins unlock the next level">${lvlH(g)}</div>`:''}</div><div class="stage" id="stage"></div>`;
- const el=$('#stage');if($('#hst'))$('#hst').onclick=()=>starSheet(id,()=>{const b=$('#hst');if(b){b.classList.toggle('on',isStarred(id));b.innerHTML=isStarred(id)?STAR_F:STAR_O}});
+ const el=$('#stage');bindCrumbs(app,ACR);if($('#hst'))$('#hst').onclick=()=>starSheet(id,()=>{const b=$('#hst');if(b){b.classList.toggle('on',isStarred(id));b.innerHTML=isStarred(id)?STAR_F:STAR_O}});
  const refresh=()=>{const lv=$('.lvl',app);if(lv)lv.innerHTML=lvlH(prog(p,pk));ctx.lvl=prog(p,pk).lvl};
  const box=(inner)=>{const d=document.createElement('div');d.className='win';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.innerHTML=`<div class="winbox">${inner}</div>`;el.appendChild(d);return d};
  css('fixlang','.fixlang .cc-langs,.fixlang .ltl,.fixlang .pbl,.fixlang .rm-langs,.fixlang .sbl,.fixlang .sbtabs,.fixlang .sstabs .lg,.fixlang .qw-langs,.fixlang .wrbar:not(.m),.fixlang .dwtop [data-l],.fixlang .mctop [data-l],.fixlang .wgl:has([data-l]){display:none!important}');
@@ -658,8 +673,8 @@ VIEWS.act=(app,{id,room})=>{
    const nm=p.mission&&p.mission.on&&mPlan(p).includes(id)?nextMissionStep(p,id):null;const capped=!got&&opt.star!==false;
    const sub=got?L4h({en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'})+(first?' · '+L4h({en:'first try!',uz:'birinchi urinishda!',ru:'с первой попытки!',ar:'من أول محاولة!'}):'')
     :capped?L4h({en:'You’ve earned today’s stars here. Keep practising!',uz:'Bugungi yulduzlarni oldingiz. Mashq qilishda davom eting!',ru:'Звёзды здесь на сегодня собраны. Продолжай тренироваться!',ar:'حصلت على نجوم اليوم هنا. واصل التدريب!'}):first?L4h({en:'First try!',uz:'Birinchi urinishda!',ru:'С первой попытки!',ar:'من أول محاولة!'}):'';
-   const d=box(`${got?STAR:''}${ns?`<p class="wstars" role="img" aria-label="${ns} of 3 stars">${[1,2,3].map(i=>`<span class="${i<=ns?'on':''}">${i<=ns?STAR_F:STAR_O}</span>`).join('')}</p>`:''}<p class="wt"${langAttr()}>${esc(msg)}</p><p class="muted">${sub}</p><button class="btn pri" data-n>${L4h({en:'Next round',uz:'Keyingi raund',ru:'Следующий раунд',ar:'الجولة التالية'})}</button>${nm?`<button class="btn" data-m style="margin-top:8px">${L4h({en:'Next mission step →',uz:'Keyingi vazifa →',ru:'Следующий шаг миссии →',ar:'خطوة المهمة التالية ←'})}: ${esc(actTitle(nm))}</button>`:''}`);
-   $('[data-n]',d).onclick=()=>{d.remove();ctx.busy=false;next&&next()};
+   const d=box(`${got?STAR:''}${ns?`<p class="wstars" role="img" aria-label="${ns} of 3 stars">${[1,2,3].map(i=>`<span class="${i<=ns?'on':''}">${i<=ns?STAR_F:STAR_O}</span>`).join('')}</p>`:''}<p class="wt"${langAttr()}>${esc(msg)}</p><p class="muted">${sub}</p><button class="btn pri" data-n>${L4h({en:'Next round',uz:'Keyingi raund',ru:'Следующий раунд',ar:'الجولة التالية'})}</button>${nm?`<button class="btn" data-m style="margin-top:8px">${L4h({en:'Next mission step →',uz:'Keyingi vazifa →',ru:'Следующий шаг миссии →',ar:'خطوة المهمة التالية ←'})}: ${esc(actTitle(nm))}</button>`:''}${(()=>{const sib=sibNext(id,room);const up=ACR[ACR.length-2];return !SES.parent&&up?`<div class="wnav"><button class="btn sm" data-up>‹ ${esc(up[0])}</button>${sib?`<button class="btn sm" data-sib="${sib}"${langAttr()}>${esc(aT(sib))} ›</button>`:''}</div>`:''})()}`);
+   $('[data-n]',d).onclick=()=>{d.remove();ctx.busy=false;next&&next()};if($('[data-up]',d))$('[data-up]',d).onclick=()=>{d.remove();ctx.busy=false;back()};if($('[data-sib]',d))$('[data-sib]',d).onclick=()=>{const s=$('[data-sib]',d).dataset.sib;d.remove();ctx.busy=false;openAct(s,room?{room}:{});const t=HIST[HIST.length-1];if(t&&t.v==='act'&&t.params&&t.params.id===id)HIST.pop();};
    if(nm)$('[data-m]',d).onclick=()=>{d.remove();ctx.busy=false;if(typeof PSEUDO!=='undefined'&&PSEUDO[nm])go(nm,{});else openAct(nm)};
    $('[data-n]',d).focus()},
   lose(msg,next){if(ctx.busy)return;ctx.busy=true;logTask(p,id,{ok:false,first:false,star:false,pk});refresh();if(!ctx.pre&&!ctx.gentle)sfx('bad');

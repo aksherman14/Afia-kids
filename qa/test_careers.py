@@ -84,7 +84,7 @@ with sync_playwright() as pw:
     # ---- language separation ----
     q(f"byId('{kid}').lang='uz';save();go('act',{{id:'careers'}},false,true)"); pg.wait_for_timeout(400)
     t = pg.inner_text('#stage')
-    check('Uzbek child sees Uzbek title, line and tools', 'Shifokor' in t or q("JOBS.find(j=>j.id==='doctor').t[1]") in t, t[:200])
+    check('Uzbek child sees Uzbek title, line and tools', 'Şifokor' in t or q("uz27(JOBS.find(j=>j.id==='doctor').t[1])") in t, t[:200])
     check('Uzbek child sees no English long text', q("JOBS.find(j=>j.id==='doctor').o.slice(0,30)") not in t and 'Tools they use' not in t)
     q(f"byId('{kid}').lang='ar';save();go('act',{{id:'careers'}},false,true)"); pg.wait_for_timeout(400)
     check('Arabic view is right-to-left', pg.eval_on_selector('.jb-hero h2', 'e=>e.getAttribute("dir")') == 'rtl')
