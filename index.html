@@ -20033,6 +20033,1348 @@ G('signs',{title:'Sign Language',subj:'World languages',ages:[2,18],langs:'ASL',
  SIGN_LETTERS.forEach(L=>{const i=new Image();i.src=L.img});
  menu();
  }});
+// ================= KIT14: shared teaching engine for the 14 research games (round 4) =================
+// From "Best kids educational games for Afia Kids" + Teaching Methods PDF numbers:
+//  #52/#49 worked example → half-done → alone (K14.phase) · #51/#54 three-step fading hints (K14.hints)
+//  #104 "why that's tempting" feedback · #13 gentle retry, no red X · #1/#2 Daily Review (K14.review)
+//  #58 "Why?" for 1 in 4 right answers at 7+ (K14.why) · #107 stars only for a first mastered level (K14.firstStar)
+// Everything is stored on the device in the child's profile; nothing leaves the phone.
+const K14={
+ T:{
+  watch:{en:'Watch me first',uz:'Avval meni kuzating',ru:'Сначала посмотри, как я',ar:'شاهدني أولًا'},
+  wedo:{en:'Now we do it together',uz:'Endi birga qilamiz',ru:'Теперь делаем вместе',ar:'الآن نفعلها معًا'},
+  you:{en:'Your turn!',uz:'Endi sizning navbatingiz!',ru:'Теперь ты!',ar:'دورك الآن!'},
+  almost:{en:'Almost! Let’s look again.',uz:'Deyarli! Keling, yana qaraymiz.',ru:'Почти! Давай посмотрим ещё раз.',ar:'قريب! لننظر مرة أخرى.'},
+  hint:{en:'Hint',uz:'Yordam',ru:'Подсказка',ar:'تلميح'},
+  check:{en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقّق'},
+  next:{en:'Next',uz:'Keyingisi',ru:'Дальше',ar:'التالي'},
+  done:{en:'Done',uz:'Tayyor',ru:'Готово',ar:'تم'},
+  why:{en:'Why is that right?',uz:'Nega bu toʻgʻri?',ru:'Почему это верно?',ar:'لماذا هذا صحيح؟'},
+  whyOk:{en:'Yes, that is the reason.',uz:'Ha, sababi shu.',ru:'Да, причина именно в этом.',ar:'نعم، هذا هو السبب.'},
+  whyNo:{en:'Good thinking. The reason is:',uz:'Yaxshi oʻyladingiz. Sababi:',ru:'Хорошая мысль. Причина такая:',ar:'تفكير جيد. السبب هو:'},
+  ok:{en:'OK',uz:'Mayli',ru:'Хорошо',ar:'حسنًا'},
+  showme:{en:'Show me',uz:'Koʻrsating',ru:'Покажи мне',ar:'أرني'},
+  step:{en:'{i} of {n}',uz:'{i} / {n}',ru:'{i} из {n}',ar:'{i} من {n}'},
+  grown:{en:'For a grown-up',uz:'Kattalar uchun',ru:'Для взрослого',ar:'لشخص كبير'},
+ },
+ t(T,k,o={}){let s=L4(T[k]||K14.T[k]||{en:k});for(const x in o)s=s.split('{'+x+'}').join(o[x]);return s},
+ R:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+ pick:a=>a[Math.floor(Math.random()*a.length)],
+ css(){css('k14css',`.k14{max-width:600px;margin:0 auto;text-align:center}
+  .k14 .phase{display:inline-block;margin:2px auto 6px;padding:4px 12px;border-radius:999px;background:var(--soft);font-weight:800;font-size:14px;color:var(--ink)}
+  .k14 .phase.w{background:#E3E7D6}.k14 .phase.y{background:#F2E6CC}
+  .k14 .dots{display:flex;gap:6px;justify-content:center;margin:4px 0}.k14 .dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}.k14 .dots i.f{background:var(--brass)}.k14 .dots i.c{background:var(--pri)}
+  .k14 .ch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+  .k14 .ch button{min-width:76px;min-height:76px;border-radius:18px;border:3px solid var(--line);background:var(--card);font-size:28px;font-weight:900;color:var(--ink);padding:6px 10px;touch-action:manipulation}
+  .k14 .ch button.on{border-color:var(--pri);background:var(--soft);box-shadow:0 0 0 3px var(--brass)}.k14 .ch button:disabled{opacity:.35}
+  .k14 .ch button .pic{width:64px;height:64px;object-fit:contain;pointer-events:none}
+  .k14 .ch.txt button{font-size:19px;min-width:120px}
+  .k14 .k14bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+  .k14 .hintb{background:#FFF6E0;border:2px dashed var(--brass);border-radius:14px;padding:8px 12px;margin:8px auto;max-width:520px;font-weight:700}
+  .k14 .big{font-size:34px;font-weight:900}
+  .k14 .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;margin:8px auto;max-width:560px}
+  .k14 .grown{background:#EEF2E6;border:2px solid #9DB38A;border-radius:16px;padding:10px 12px;margin:10px auto;max-width:540px;text-align:start}
+  .k14 .grown b{display:block;font-size:13px;color:#4F6B3A;text-transform:uppercase;letter-spacing:.04em}
+  .k14 .whyq{display:grid;gap:8px;max-width:520px;margin:8px auto}.k14 .whyq button{min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;padding:8px 12px;text-align:start}
+  .k14 .whyq button.ok{border-color:var(--ok);background:var(--okbg)}`)},
+ // worked example → half-done → alone. key = one skill; seen counts live on the profile (device only)
+ phase(p,key){p.k14=p.k14||{};const s=p.k14.ph=p.k14.ph||{};const n=s[key]||0;return n<1?'watch':n<2?'wedo':'you'},
+ phaseDone(p,key){p.k14=p.k14||{};const s=p.k14.ph=p.k14.ph||{};s[key]=(s[key]||0)+1;save()},
+ phaseTag(ph){return `<span class="phase ${ph==='watch'?'w':ph==='wedo'?'':'y'}"${langAttr()}>${esc(L4(K14.T[ph]))}</span>`},
+ // fading hints: hint 1 points, hint 2 gives half, hint 3 models it
+ hints(list){let i=0;return{next(){const h=list[Math.min(i,list.length-1)];i++;return typeof h==='function'?h():h},used:()=>i,reset(){i=0}}},
+ // Daily Review: right first try → spaced review from the 3-day box; a miss → review tomorrow (#1, #2)
+ review(p,id,q,opts,r,ok,ex,skill){try{const it={id:'k14:'+id+':'+opts[r],q,o:opts,r,lang:curLang(),skill:skill||id,subj:ACT[id]&&ACT[id].subj,ex};if(ok)reviewLearned(p,it,id);else reviewAdd(p,it,id);save()}catch(e){}},
+ // stars only the first time a level is mastered (#107)
+ firstStar(p,key,lvl){p.k14=p.k14||{};const f=p.k14.fs=p.k14.fs||{};const k=key+':'+lvl;if(f[k])return false;f[k]=1;save();return true},
+ // ages 7+: for about 1 in 4 right answers, pick 1 of 3 reasons. No stars for it.
+ whyDue(p){const a=+p.age||0;return a>=7&&Math.random()<.25},
+ why(el,reasons,right,onDone){// reasons: [text…], right: index
+  const box=document.createElement('div');box.className='card';box.innerHTML=`<p class="prompt"${langAttr()}>${esc(L4(K14.T.why))}</p><div class="whyq">${reasons.map((r,i)=>`<button data-w="${i}"${langAttr()}>${esc(r)}</button>`).join('')}</div><div class="fb" aria-live="polite"${langAttr()}></div>`;
+  el.appendChild(box);box.scrollIntoView({block:'nearest',behavior:'smooth'});
+  $$('[data-w]',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.w;$$('[data-w]',box).forEach(x=>x.disabled=true);$(`[data-w="${right}"]`,box).classList.add('ok');
+   const f=$('.fb',box);f.className='fb ok';f.textContent=i===right?L4(K14.T.whyOk):L4(K14.T.whyNo)+' '+reasons[right];autoSay(f.textContent);
+   const n=document.createElement('button');n.className='btn pri';n.textContent=L4(K14.T.next);n.onclick=()=>{box.remove();onDone&&onDone()};box.appendChild(n)})},
+ grown(text){return `<div class="grown"${langAttr()}><b>${esc(L4(K14.T.grown))}</b>${esc(text)}</div>`},
+ dots(n,i){return `<div class="dots">${[...Array(n)].map((_,j)=>`<i class="${j<i?'f':j===i?'c':''}"></i>`).join('')}</div>`},
+ // timers that stop when the child leaves the screen or the app pauses
+ life(ctx){const alive=()=>ctx.el.isConnected;let ts=[];const ac=new AbortController();
+  addEventListener('llc-pause',()=>{if(!alive()){ac.abort();return}ts.forEach(clearTimeout);ts=[]},{signal:ac.signal});
+  return{alive,later(f,ms){const h=setTimeout(()=>{if(alive())f()},ms);ts.push(h);return h},stop(){ts.forEach(clearTimeout);ts=[]}}},
+ fb(el,m,bad){const f=$('#fb',el);if(f){f.className='fb '+(bad?'bad':'ok');f.textContent=m}if(m)autoSay(m)},
+ age(p){return p.age!=null?+p.age:(p.grade!=null?p.grade+6:6)},
+ // a word list in the child's language with closed-eye stickers / safe object pictures only
+ words(lang,maxAge,filter){const L=['en','uz','ru','ar'].includes(lang)?lang:'en';return VOCAB.filter(v=>v[L]&&hasArt(v)&&(v.age||3)<=maxAge&&(!filter||filter(v))).map(v=>({w:L==='ar'?(v.arv||v.ar):v[L],plain:v[L],p:v.p,img:v.img,en:v.en}))},
+ img(v){return v.img?`<img class="pic" src="art/stk-${v.img}.webp" alt="" draggable="false">`:pic(v.p)},
+};
+// ---------- 1. Sound Garden (Little ones, 2–5) — research concept #1 (P1) ----------
+// A closed-eye animal says a first sound → the child taps the picture that starts with it → (from 4, when a parent
+// switches letters on) traces the letter while the app says the sound: groove → dotted → freehand, back to groove after 2 misses
+// → a seed sprouts in the child's own garden. Under 4: sound games only, with a co-play card for the grown-up.
+// Methods: #23 #26 sounds before names · #30 #31 tracing ladder, say-while-trace · #13 gentle · #40 co-play · #82
+function sgSound(w,lang){const s=String(w).toLowerCase();
+ if(lang==='en'){const d=s.slice(0,2);if(['sh','ch','th'].includes(d))return{k:d,say:SB_PH[d]};return{k:s[0],say:SB_PH[s[0]]||s[0]}}
+ if(lang==='uz'){const d=s.slice(0,2);if(['sh','ch','oʻ','gʻ','ng'].includes(d))return{k:d,say:d};return{k:s[0],say:'mnlrsvzfxshj'.includes(s[0])?s[0]+s[0]+s[0]:s[0]}}
+ if(lang==='ru'){const c=s[0];return{k:c,say:'млнрсшвзжфх'.includes(c)?c+c+c:c}}
+ if(lang==='ar'){let c=s.replace(/[ً-ْٰ]/g,'')[0];if('أإآ'.includes(c))c='ا';return{k:c,say:c==='ا'?'أَ':c+'َ'}}
+ return{k:s[0],say:s[0]}}
+G('soundgarden',{title:'Sound Garden',subj:'Little ones',ages:[2,5],
+ desc:'Hear a sound, tap the picture that starts with it, and grow your garden.',
+ t4:{en:'Sound Garden',uz:'Tovushlar bogʻi',ru:'Сад звуков',ar:'حديقة الأصوات'},
+ d4:{en:'Hear a sound, tap the picture that starts with it, and grow your garden.',uz:'Tovushni eshiting, shu tovush bilan boshlanadigan rasmni bosing va bogʻingizni oʻstiring.',ru:'Послушай звук, нажми на картинку, которая с него начинается, и вырасти свой сад.',ar:'استمع إلى الصوت، واضغط الصورة التي تبدأ به، ونمِّ حديقتك.'},
+ how:{en:'Listen to the sound. Tap the picture that starts with that sound. Older children then trace the letter with a finger. Each right answer plants a flower.',uz:'Tovushni tinglang. Shu tovush bilan boshlanadigan rasmni bosing. Kattaroq bolalar keyin harfni barmoq bilan chizadi. Har bir toʻgʻri javob bitta gul ekadi.',ru:'Послушай звук. Нажми на картинку, которая начинается с этого звука. Дети постарше потом обводят букву пальцем. Каждый верный ответ сажает цветок.',ar:'استمع إلى الصوت. اضغط الصورة التي تبدأ بهذا الصوت. الأطفال الأكبر يتتبعون الحرف بإصبعهم بعد ذلك. كل إجابة صحيحة تزرع زهرة.'},
+ run(ctx){K14.css();
+ css('sgcss',`.sg .host{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}.sg .host img{width:72px;height:72px}
+  .sg .snd{font-size:40px;font-weight:900;min-width:120px;min-height:76px;border-radius:20px}
+  .sg .garden{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-height:40px;margin:8px auto;padding:6px;border-radius:14px;background:#EAF0DA;max-width:520px}
+  .sg .garden img{width:34px;height:34px}.sg .garden img.new{animation:sgup .6s ease-out}
+  @keyframes sgup{from{transform:scale(0) translateY(20px)}}
+  .sg canvas{touch-action:none;background:#FFFDF6;border:3px solid var(--line);border-radius:18px;width:min(86vw,320px);height:min(86vw,320px)}
+  .sg .lvlt{font-weight:800;color:var(--mut);font-size:14px}`);
+ const T={
+  which:{en:'Which one starts with this sound?',uz:'Qaysi biri shu tovush bilan boshlanadi?',ru:'Что начинается с этого звука?',ar:'أيّها يبدأ بهذا الصوت؟'},
+  again:{en:'Hear it again',uz:'Yana eshitish',ru:'Послушать ещё',ar:'اسمع مرة أخرى'},
+  yes:{en:'Yes! {w} starts with that sound.',uz:'Ha! {w} shu tovush bilan boshlanadi.',ru:'Да! «{w}» начинается с этого звука.',ar:'نعم! {w} تبدأ بهذا الصوت.'},
+  no:{en:'Listen: {w}. It starts with a different sound. Let’s look again.',uz:'Tinglang: {w}. U boshqa tovush bilan boshlanadi. Yana qaraymiz.',ru:'Послушай: «{w}». Это слово начинается с другого звука. Посмотрим ещё раз.',ar:'استمع: {w}. تبدأ بصوت آخر. لننظر مرة أخرى.'},
+  trace:{en:'Trace the letter. Say the sound as you go.',uz:'Harfni chizing. Chizayotganda tovushni ayting.',ru:'Обведи букву. Произноси звук, пока ведёшь.',ar:'تتبّع الحرف. قل الصوت وأنت ترسم.'},
+  groove:{en:'Follow the wide path',uz:'Keng yoʻl boʻylab yuring',ru:'Веди по широкой дорожке',ar:'اتبع الطريق العريض'},
+  dotted:{en:'Follow the dots',uz:'Nuqtalar boʻylab yuring',ru:'Веди по точкам',ar:'اتبع النقاط'},
+  free:{en:'Now write it from memory',uz:'Endi yoddan yozing',ru:'Теперь напиши по памяти',ar:'الآن اكتبه من الذاكرة'},
+  clear:{en:'Clear',uz:'Tozalash',ru:'Стереть',ar:'امسح'},
+  more:{en:'A bit more of the letter. Try again.',uz:'Harfning yana bir qismini chizing. Yana urining.',ru:'Нужно обвести ещё немного буквы. Попробуй снова.',ar:'ارسم جزءًا أكبر من الحرف. حاول مرة أخرى.'},
+  back:{en:'Let’s use the wide path again.',uz:'Keling, yana keng yoʻldan foydalanamiz.',ru:'Давай снова по широкой дорожке.',ar:'لنستخدم الطريق العريض مرة أخرى.'},
+  sprout:{en:'A new flower grows in your garden!',uz:'Bogʻingizda yangi gul oʻsdi!',ru:'В твоём саду вырос новый цветок!',ar:'نمت زهرة جديدة في حديقتك!'},
+  coplay:{en:'Say the sound together, slowly. Point at each picture and say its name. Which one starts the same way?',uz:'Tovushni birga, sekin ayting. Har bir rasmni koʻrsatib, nomini ayting. Qaysi biri xuddi shunday boshlanadi?',ru:'Произнесите звук вместе, медленно. Показывайте на каждую картинку и называйте её. Какая начинается так же?',ar:'قولوا الصوت معًا ببطء. أشيروا إلى كل صورة وقولوا اسمها. أيّها يبدأ بالطريقة نفسها؟'},
+  letters:{en:'Letters: {s}',uz:'Harflar: {s}',ru:'Буквы: {s}',ar:'الحروف: {s}'},on:{en:'on',uz:'yoqilgan',ru:'вкл.',ar:'مفعّلة'},off:{en:'off',uz:'oʻchirilgan',ru:'выкл.',ar:'متوقفة'},
+  pinT:{en:'Turn letter tracing on or off',uz:'Harf chizishni yoqish yoki oʻchirish',ru:'Включить или выключить обводку букв',ar:'تشغيل تتبع الحروف أو إيقافه'},
+  win:{en:'Your garden is growing!',uz:'Bogʻingiz oʻsyapti!',ru:'Твой сад растёт!',ar:'حديقتك تنمو!'},
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx);
+ const lang=['en','uz','ru','ar'].includes(ctx.lang)?ctx.lang:'en',LA=langAttr(lang);
+ p.k14=p.k14||{};const st=p.k14.sg=p.k14.sg||{garden:0,letters:false,ladder:{}};
+ const lettersOn=()=>age>=4&&st.letters;
+ const HOSTS=['camel','rabbit','duck','hen','cat','sheep'];const host=HOSTS[(p.id||'').length%HOSTS.length];
+ const pool=K14.words(lang,age<=3?3:age,v=>v.th!=='deen');
+ let items=[],ix=0,miss=0,it=null;
+ function round(){LF.stop();ctx.busy=false;const tr=tier(ctx,3),n=tr===0?2:3,used=new Set();items=[];
+  for(let k=0;k<40&&items.length<3;k++){const tg=K14.pick(pool);const s=sgSound(tg.plain,lang);if(used.has(s.k))continue;
+   const others=shuffle(pool.filter(v=>sgSound(v.plain,lang).k!==s.k&&v.plain!==tg.plain));const opts=[tg];const ks=new Set([s.k]);
+   for(const o of others){if(opts.length>=n)break;const ok=sgSound(o.plain,lang).k;if(!ks.has(ok)){ks.add(ok);opts.push(o)}}
+   if(opts.length<n)continue;used.add(s.k);items.push({tg,s,opts:shuffle(opts),bad:new Set()})}
+  ix=0;miss=0;start()}
+ function start(){it=items[ix];draw();LF.later(()=>say(it.s.say,lang),350)}
+ function garden(newOne){const n=st.garden%40,base=st.garden-n;return `<div class="garden" aria-label="${st.garden}">${[...Array(n)].map((_,i)=>`<img src="art/stk-${(base/40+i)%5===4?'tree':'flower'}.webp" alt="" class="${newOne&&i===n-1?'new':''}">`).join('')}</div>`}
+ function draw(newOne){const el=ctx.el;
+  el.innerHTML=`<div class="k14 sg">${K14.dots(items.length,ix)}
+  <div class="host"><img src="art/stk-${host}.webp" alt=""><button class="btn pri snd" id="sgs" aria-label="${esc(t('again'))}"${LA}>${SPK} ${esc(lang==='ar'?it.s.k:it.s.k)}</button></div>
+  <p class="prompt"${LA}>${esc(t('which'))}</p>
+  <div class="ch" id="sgch">${it.opts.map((o,i)=>`<button data-i="${i}" ${it.bad.has(i)?'disabled':''} aria-label="${esc(o.w)}">${K14.img(o)}</button>`).join('')}</div>
+  <div class="fb" id="fb" aria-live="polite"${LA}></div>
+  ${age<4?K14.grown(t('coplay')):''}
+  ${garden(newOne)}
+  ${age>=4?`<p class="lvlt"><button class="btn sm" id="sglet"${LA}>${esc(t('letters',{s:t(st.letters?'on':'off')}))}</button></p>`:''}</div>`;
+  $('#sgs').onclick=()=>say(it.s.say,lang);
+  $$('#sgch button',el).forEach(b=>b.onclick=()=>pickIt(+b.dataset.i));
+  if($('#sglet'))$('#sglet').onclick=async()=>{if(await askPin(t('pinT'))){st.letters=!st.letters;save();draw()}}}
+ function pickIt(i){const o=it.opts[i];
+  if(o===it.tg){sfx('good');$$('#sgch button',ctx.el).forEach(b=>b.disabled=true);K14.fb(ctx.el,t('yes',{w:o.w}));say(o.plain,lang);
+   K14.review(p,ctx.id,t('which')+' ('+it.s.k+')',it.opts.map(x=>x.w),it.opts.indexOf(it.tg),!it.bad.size,null,'first sounds');
+   LF.later(()=>lettersOn()?traceStep():grow(),1300);return}
+  miss++;it.bad.add(i);sfx('tap');say(o.plain,lang);K14.fb(ctx.el,t('no',{w:o.w}),1);
+  $(`#sgch [data-i="${i}"]`,ctx.el).disabled=true;LF.later(()=>say(it.s.say,lang),1600)}
+ function grow(){st.garden++;save();draw(true);K14.fb(ctx.el,t('sprout'));$$('#sgch button',ctx.el).forEach(b=>b.disabled=true);
+  LF.later(()=>{ix++;if(ix<items.length)start();else ctx.win(t('win'),miss===0,round,'first sounds')},1300)}
+ // ---------- tracing ladder ----------
+ function letterOf(){const k=it.s.k;if(lang==='ar')return k;return k.length>1&&!['sh','ch','th','ng'].includes(k)?k:k}
+ function traceStep(){const L=letterOf(),lad=st.ladder[L]=st.ladder[L]||{s:0,m:0};const mode=['groove','dotted','free'][Math.min(2,lad.s)];
+  const el=ctx.el;el.innerHTML=`<div class="k14 sg"><p class="prompt"${LA}>${esc(t('trace'))}</p><span class="phase"${LA}>${esc(t(mode))}</span>
+  <div><canvas id="sgc" width="320" height="320" aria-label="${esc(L)}"></canvas></div>
+  <div class="k14bar"><button class="btn sm" id="sgclr"${LA}>${esc(t('clear'))}</button><button class="btn sm" id="sgsay"${LA}>${SPK} ${esc(L)}</button><button class="btn pri" id="sgok"${LA}>✓ ${esc(K14.t({},'done'))}</button></div>
+  <div class="fb" id="fb" aria-live="polite"${LA}></div>${garden()}</div>`;
+  const c=$('#sgc',el),g=c.getContext('2d'),W=320;const font=`900 ${L.length>1?150:230}px ${lang==='ar'?'Amiri,serif':'Nunito Sans,Arial,sans-serif'}`;
+  // the letter's own pixels are the target
+  const m=document.createElement('canvas');m.width=m.height=W;const mg=m.getContext('2d');mg.font=font;mg.textAlign='center';mg.textBaseline='middle';mg.fillText(L,W/2,W/2+(lang==='ar'?-10:8));
+  const md=mg.getImageData(0,0,W,W).data,tgt=[];for(let y=0;y<W;y+=8)for(let x=0;x<W;x+=8)if(md[(y*W+x)*4+3]>120)tgt.push([x,y]);
+  let pts=[],strokes=0,showModel=mode==='free';
+  function paint(){g.clearRect(0,0,W,W);g.font=font;g.textAlign='center';g.textBaseline='middle';const y=W/2+(lang==='ar'?-10:8);
+   if(mode==='groove'){g.fillStyle='#E9DFCB';g.fillText(L,W/2,y);g.lineWidth=2;g.strokeStyle='#B08A3E';g.strokeText(L,W/2,y)}
+   if(mode==='dotted'){g.setLineDash([3,9]);g.lineWidth=3;g.strokeStyle='#9C7B45';g.strokeText(L,W/2,y);g.setLineDash([])}
+   if(showModel){g.fillStyle='rgba(176,138,62,.35)';g.fillText(L,W/2,y)}
+   g.lineCap='round';g.lineJoin='round';g.lineWidth=18;g.strokeStyle='#2E3B2A';let last=null;for(const q of pts){if(q===null){last=null;continue}if(last){g.beginPath();g.moveTo(last[0],last[1]);g.lineTo(q[0],q[1]);g.stroke()}last=q}}
+  paint();if(showModel)LF.later(()=>{showModel=false;paint()},1500);say(it.s.say,lang);
+  const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.height]};
+  let down=false,lastSay=0;c.onpointerdown=e=>{e.preventDefault();down=true;strokes++;showModel=false;c.setPointerCapture(e.pointerId);pts.push(null,pos(e));paint();if(Date.now()-lastSay>1500){lastSay=Date.now();say(it.s.say,lang)}};
+  c.onpointermove=e=>{if(!down)return;pts.push(pos(e));paint()};c.onpointerup=c.onpointercancel=()=>{down=false};
+  $('#sgclr').onclick=()=>{pts=[];paint()};$('#sgsay').onclick=()=>say(it.s.say,lang);
+  $('#sgok').onclick=()=>{const P=pts.filter(Boolean);if(!P.length){K14.fb(el,t('more'),1);return}
+   const near=(a,b,r)=>(a[0]-b[0])**2+(a[1]-b[1])**2<=r*r;
+   const cov=tgt.filter(q=>P.some(s=>near(q,s,16))).length/Math.max(1,tgt.length);
+   const out=P.filter(s=>!tgt.some(q=>near(q,s,26))).length/P.length;
+   const need=mode==='groove'?.6:mode==='dotted'?.55:.45;
+   if(cov>=need&&out<=.35){sfx('good');lad.s=Math.min(2,lad.s+1);lad.m=0;save();
+    try{logQ(p,{act:ctx.id,q:'Trace '+L+' ('+mode+')',given:'traced',correct:'traced',ok:true,first:true})}catch(e){}
+    grow();return}
+   miss++;lad.m++;if(mode==='free'&&lad.m>=2){lad.s=0;lad.m=0;save();K14.fb(el,t('back'),1);LF.later(traceStep,1300);return}
+   save();K14.fb(el,t('more'),1);pts=[];paint()}}
+ round();
+}});
+// ---------- 2. Peek-and-Count Friends (Math, ages 2–5) — research concept #2 (P1) ----------
+// A small group of dates or closed-eye animals flashes for about a second → the child taps the matching group →
+// they hop into a ten-frame home. Levels go real objects → dots → numerals (#72 concrete → pictorial → abstract).
+// Methods: #72 CPA · #55 small sets (1–3 at 2–3, up to 5 at 4, up to 10 later) · #10 easy first unit · #1 review · #13 gentle
+G('peekcount',{title:'Peek-and-Count Friends',subj:'Math',ages:[2,5],
+ desc:'A group peeks out for a moment. How many were there? Tap the group that matches.',
+ t4:{en:'Peek-and-Count Friends',uz:'Bir qarab sana',ru:'Взгляни и сосчитай',ar:'انظر وعُدّ'},
+ d4:{en:'A group peeks out for a moment. How many were there? Tap the group that matches.',uz:'Bir guruh bir lahzaga koʻrinadi. Nechta edi? Mos guruhni bosing.',ru:'Группа выглядывает на миг. Сколько их было? Нажми на такую же группу.',ar:'تظهر مجموعة للحظة. كم كان عددها؟ اضغط المجموعة المطابقة.'},
+ how:{en:'Look fast: some friends peek out, then hide. Tap the group with the same number. Tap “Peek again” if you need another look.',uz:'Tez qarang: doʻstlar koʻrinib, yashirinadi. Xuddi shuncha boʻlgan guruhni bosing. Yana koʻrish kerak boʻlsa, «Yana qarash»ni bosing.',ru:'Смотри быстро: друзья выглядывают и прячутся. Нажми на группу с таким же числом. Нажми «Ещё взгляд», если нужно посмотреть снова.',ar:'انظر بسرعة: يظهر الأصدقاء ثم يختبئون. اضغط المجموعة التي فيها العدد نفسه. اضغط «انظر مرة أخرى» إن احتجت.'},
+ run(ctx){K14.css();
+ css('pkcss',`.pk .peek{position:relative;width:min(84vw,300px);height:min(60vw,200px);margin:6px auto;border-radius:20px;background:#FFF8EA;border:3px solid var(--line)}
+  .pk .peek .o{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);animation:pkin .2s ease-out}.pk .peek .o img{width:100%;height:100%}
+  .pk .peek .cl{position:absolute;inset:0;border-radius:17px;background:repeating-linear-gradient(45deg,#6E7F4F 0 12px,#62724A 12px 24px);display:grid;place-items:center;color:#fff;font-size:42px;font-weight:900}
+  .pk .peek .o b{position:absolute;top:-6px;right:-6px;background:var(--pri);color:#fff;border-radius:50%;width:24px;height:24px;font-size:14px;display:grid;place-items:center}
+  @keyframes pkin{from{transform:translate(-50%,-50%) scale(.2)}}
+  .pk .grp{display:grid;grid-template-columns:repeat(3,22px);gap:4px;justify-content:center}.pk .grp i{width:22px;height:22px;border-radius:50%;background:var(--brass)}.pk .grp img{width:24px;height:24px}
+  .pk .tfh{display:grid;grid-template-columns:repeat(5,38px);gap:4px;justify-content:center;padding:6px;background:#7A5E2F;border-radius:12px;width:max-content;margin:8px auto}
+  .pk .tfh span{width:38px;height:38px;border-radius:8px;background:#FFF8EA;display:grid;place-items:center}.pk .tfh img{width:32px;height:32px;animation:pkhop .4s ease-out backwards}
+  @keyframes pkhop{from{transform:translateY(-40px);opacity:0}}`);
+ const T={
+  look:{en:'Look! How many?',uz:'Qarang! Nechta?',ru:'Смотри! Сколько?',ar:'انظر! كم عددها؟'},
+  tapG:{en:'Tap the group with the same number.',uz:'Xuddi shuncha boʻlgan guruhni bosing.',ru:'Нажми на группу, где столько же.',ar:'اضغط المجموعة التي فيها العدد نفسه.'},
+  tapN:{en:'Tap the number you saw.',uz:'Koʻrgan sonni bosing.',ru:'Нажми на число, которое ты увидел.',ar:'اضغط العدد الذي رأيته.'},
+  peek:{en:'Peek again',uz:'Yana qarash',ru:'Ещё взгляд',ar:'انظر مرة أخرى'},
+  yes:{en:'Yes, {n}! They hop into their home.',uz:'Ha, {n}! Ular uychasiga sakrab kirdi.',ru:'Да, {n}! Они прыгают в свой домик.',ar:'نعم، {n}! يقفزون إلى بيتهم.'},
+  no:{en:'Let’s count them together: ',uz:'Keling, birga sanaymiz: ',ru:'Давай посчитаем вместе: ',ar:'لنعدّها معًا: '},
+  win:{en:'Great looking and counting!',uz:'Zoʻr qaradingiz va sanadingiz!',ru:'Отлично посмотрел и посчитал!',ar:'نظر وعدّ رائعان!'},
+  coplay:{en:'Hold up the same number of fingers together. Count them out loud.',uz:'Birga xuddi shuncha barmoqni koʻrsating. Ularni ovoz chiqarib sanang.',ru:'Покажите вместе столько же пальцев. Посчитайте вслух.',ar:'ارفعوا معًا العدد نفسه من الأصابع. عدّوها بصوت عالٍ.'},
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),lang=curLang(),LA=langAttr();
+ const FR=['dates','camel','duck','apple','rabbit','orange','hen','sheep'];
+ const tr=()=>tier(ctx,3);// 0 objects · 1 dots · 2 numerals
+ const maxN=()=>age<=3?3:age===4?5:tr()===2?8:6;
+ // dice-like layouts keep small groups easy to see at a glance (subitising)
+ const LAY={1:[[50,50]],2:[[30,50],[70,50]],3:[[25,70],[50,30],[75,70]],4:[[30,30],[70,30],[30,70],[70,70]],5:[[25,28],[75,28],[50,50],[25,72],[75,72]],6:[[25,30],[50,30],[75,30],[25,70],[50,70],[75,70]],7:[[20,30],[40,30],[60,30],[80,30],[30,70],[50,70],[70,70]],8:[[20,30],[40,30],[60,30],[80,30],[20,70],[40,70],[60,70],[80,70]]};
+ let items=[],ix=0,miss=0,it=null;
+ function round(){LF.stop();ctx.busy=false;const m=maxN();const used=new Set();items=[];
+  for(let k=0;k<3;k++){let n;do{n=K14.R(1,m)}while(used.has(n)&&used.size<m);used.add(n);const opts=new Set([n]);while(opts.size<Math.min(3,m))opts.add(K14.R(1,m));
+   items.push({n,fr:K14.pick(FR),opts:shuffle([...opts]),bad:new Set(),show:true,lab:false})}
+  ix=0;miss=0;start()}
+ function start(){it=items[ix];it.show=true;draw();autoSay(t('look'));LF.later(()=>{it.show=false;draw()},age<=3?1600:tr()===2?900:1200)}
+ function grp(n){const mode=tr();if(mode===2)return `<span class="big">${n}</span>`;
+  return `<div class="grp">${[...Array(n)].map(()=>mode===0?`<img src="art/stk-${it.fr}.webp" alt="">`:'<i></i>').join('')}</div>`}
+ function draw(home){const el=ctx.el;const pos=LAY[it.n]||LAY[8];
+  el.innerHTML=`<div class="k14 pk">${K14.dots(items.length,ix)}<p class="prompt"${LA}>${esc(t('look'))}</p>
+  <div class="peek">${pos.map(([x,y],i)=>`<div class="o" style="left:${x}%;top:${y}%"><img src="art/stk-${it.fr}.webp" alt="">${it.lab?`<b>${i+1}</b>`:''}</div>`).join('')}${it.show||it.lab||home?'':'<div class="cl">?</div>'}</div>
+  ${home?`<div class="tfh">${[...Array(10)].map((_,i)=>`<span>${i<it.n?`<img src="art/stk-${it.fr}.webp" alt="" style="animation-delay:${i*90}ms">`:''}</span>`).join('')}</div>`:
+  `<p${LA}>${esc(t(tr()===2?'tapN':'tapG'))}</p><div class="ch" id="pkch">${it.show?'':it.opts.map(v=>`<button data-v="${v}" ${it.bad.has(v)||home?'disabled':''} aria-label="${v}">${grp(v)}</button>`).join('')}</div>
+  ${it.show?'':`<div class="k14bar"><button class="btn sm" id="pkpk"${LA}>${esc(t('peek'))}</button></div>`}`}
+  <div class="fb" id="fb" aria-live="polite"${LA}></div>${age<4?K14.grown(t('coplay')):''}</div>`;
+  $$('#pkch button',el).forEach(b=>b.onclick=()=>pickIt(+b.dataset.v));
+  if($('#pkpk'))$('#pkpk').onclick=()=>{it.peeked=true;it.show=true;draw();LF.later(()=>{it.show=false;draw()},1200)}}
+ function pickIt(v){if(v===it.n){sfx('good');K14.review(p,ctx.id,'How many? ('+it.n+')',it.opts.map(String),it.opts.indexOf(it.n),!it.bad.size&&!it.peeked,null,'subitising');
+   try{logQ(p,{act:ctx.id,q:'Peek '+it.n,given:String(v),correct:String(it.n),ok:true,first:!it.bad.size})}catch(e){}
+   draw(true);K14.fb(ctx.el,t('yes',{n:it.n}));LF.later(()=>{ix++;if(ix<items.length)start();else ctx.win(t('win'),miss===0,round,'subitising')},1700);return}
+  miss++;it.bad.add(v);it.lab=true;sfx('tap');draw();const c=[...Array(it.n)].map((_,i)=>i+1).join(', ');K14.fb(ctx.el,t('no')+c,1)}
+ round();
+}});
+// ---------- 3. Guided Toybox (Little ones, 2–5) — research concept #3, reworked for the rules ----------
+// Short sandboxes that each start with a goal and a question (#45 guided play; free play alone is not teaching, #47).
+// Toys: shape maker (make a square from two triangles…), bead patterns (what comes next?), ramps and a ball (which ramp rolls farthest?).
+// Soft sound effects only, no music, no text needed to play (every prompt is spoken for pre-readers).
+G('guidedtoybox',{title:'Guided Toybox',subj:'Little ones',ages:[2,5],
+ desc:'Calm toys with a little goal: build shapes, finish bead patterns and roll balls down ramps.',
+ t4:{en:'Guided Toybox',uz:'Oʻyinchoqlar qutisi',ru:'Коробка с игрушками',ar:'صندوق الألعاب'},
+ d4:{en:'Calm toys with a little goal: build shapes, finish bead patterns and roll balls down ramps.',uz:'Kichik maqsadli tinch oʻyinchoqlar: shakl yasang, munchoq naqshini tugating, toʻpni qiyalikdan dumalating.',ru:'Спокойные игрушки с маленькой целью: складывай фигуры, продолжай узор из бусин, скатывай мяч с горки.',ar:'ألعاب هادئة لها هدف صغير: ركّب الأشكال، وأكمل نمط الخرز، ودحرج الكرة على المنحدر.'},
+ how:{en:'Each toy asks a question. Shapes: tap a piece, then tap where it goes. Beads: tap the bead that comes next. Ramps: try the ramps, then say which one rolled the ball farthest.',uz:'Har bir oʻyinchoq savol beradi. Shakllar: boʻlakni, keyin uning joyini bosing. Munchoqlar: keyingi munchoqni bosing. Qiyaliklar: qiyaliklarni sinab koʻring, soʻng qaysi biri toʻpni eng uzoqqa dumalatganini ayting.',ru:'Каждая игрушка задаёт вопрос. Фигуры: нажми на кусочек, потом на место, куда он идёт. Бусины: нажми на следующую бусину. Горки: попробуй горки и скажи, с какой мяч укатился дальше всех.',ar:'كل لعبة تطرح سؤالًا. الأشكال: اضغط قطعة ثم مكانها. الخرز: اضغط الخرزة التالية. المنحدرات: جرّب المنحدرات ثم قل أيّها دحرج الكرة أبعد.'},
+ run(ctx){K14.css();
+ css('gtcss',`.gt svg{display:block;margin:6px auto;max-width:100%}.gt .tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+  .gt .tray button{width:78px;height:78px;border-radius:16px;border:3px solid var(--line);background:var(--card);padding:6px}.gt .tray button.on{border-color:var(--pri);box-shadow:0 0 0 3px var(--brass)}
+  .gt .tray button:disabled{opacity:.3}.gt .slot{cursor:pointer}.gt .beads{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+  .gt .beads span{width:44px;height:44px;display:grid;place-items:center}.gt .beads .q{border:3px dashed var(--brass);border-radius:50%;font-weight:900;font-size:22px}
+  .gt .ramps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gt .ramps button{min-width:96px;min-height:64px;border-radius:16px;font-weight:800}.gt .ramps button.tried{border-color:var(--ok)}`);
+ const T={
+  shapeQ:{en:'Can you make a {s} from these pieces?',uz:'Bu boʻlaklardan {s} yasay olasizmi?',ru:'Сможешь сложить {s} из этих кусочков?',ar:'هل تستطيع أن تصنع {s} من هذه القطع؟'},
+  sq:{en:'square',uz:'kvadrat',ru:'квадрат',ar:'مربعًا'},rect:{en:'long rectangle',uz:'uzun toʻrtburchak',ru:'длинный прямоугольник',ar:'مستطيلًا طويلًا'},
+  house:{en:'house',uz:'uycha',ru:'домик',ar:'بيتًا'},bigtri:{en:'big triangle',uz:'katta uchburchak',ru:'большой треугольник',ar:'مثلثًا كبيرًا'},
+  tapPiece:{en:'Tap a piece, then tap where it goes.',uz:'Boʻlakni, keyin uning joyini bosing.',ru:'Нажми на кусочек, потом на его место.',ar:'اضغط قطعة ثم اضغط مكانها.'},
+  notFit:{en:'That piece doesn’t fit there. Turn your eyes to the shape of the gap.',uz:'Bu boʻlak u yerga sigʻmaydi. Boʻshliq shakliga qarang.',ru:'Этот кусочек сюда не подходит. Посмотри на форму пустого места.',ar:'هذه القطعة لا تناسب هنا. انظر إلى شكل الفراغ.'},
+  made:{en:'You made a {s}!',uz:'Siz {s} yasadingiz!',ru:'Ты сложил {s}!',ar:'صنعت {s}!'},
+  beadQ:{en:'What comes next in the pattern?',uz:'Naqshda keyin nima keladi?',ru:'Что дальше в узоре?',ar:'ماذا يأتي بعد ذلك في النمط؟'},
+  beadOk:{en:'Yes! The pattern repeats.',uz:'Ha! Naqsh takrorlanadi.',ru:'Да! Узор повторяется.',ar:'نعم! النمط يتكرر.'},
+  beadNo:{en:'Say the pattern out loud from the start, then try again.',uz:'Naqshni boshidan ovoz chiqarib ayting, soʻng yana urining.',ru:'Проговори узор с начала вслух и попробуй снова.',ar:'قل النمط بصوت عالٍ من البداية، ثم حاول مرة أخرى.'},
+  rampQ:{en:'Which ramp will roll the ball the farthest? Try them!',uz:'Qaysi qiyalik toʻpni eng uzoqqa dumalatadi? Sinab koʻring!',ru:'С какой горки мяч укатится дальше всех? Попробуй!',ar:'أيّ منحدر سيدحرج الكرة أبعد؟ جرّبها!'},
+  low:{en:'Low',uz:'Past',ru:'Низкая',ar:'منخفض'},mid:{en:'Middle',uz:'Oʻrta',ru:'Средняя',ar:'متوسط'},high:{en:'High',uz:'Baland',ru:'Высокая',ar:'مرتفع'},
+  tryMore:{en:'Try at least two ramps first.',uz:'Avval kamida ikkita qiyalikni sinang.',ru:'Сначала попробуй хотя бы две горки.',ar:'جرّب منحدرين على الأقل أولًا.'},
+  which:{en:'Which ramp made the ball go farthest?',uz:'Qaysi qiyalik toʻpni eng uzoqqa yubordi?',ru:'С какой горки мяч укатился дальше всех?',ar:'أيّ منحدر جعل الكرة تذهب أبعد؟'},
+  rampOk:{en:'Yes! A higher ramp gives the ball more speed, so it rolls farther.',uz:'Ha! Baland qiyalik toʻpga koʻproq tezlik beradi, shuning uchun u uzoqroqqa dumalaydi.',ru:'Да! С высокой горки мяч разгоняется сильнее и катится дальше.',ar:'نعم! المنحدر الأعلى يعطي الكرة سرعة أكبر، فتتدحرج أبعد.'},
+  rampNo:{en:'Look where each ball stopped. Which one is farthest from the ramp?',uz:'Har bir toʻp qayerda toʻxtaganiga qarang. Qaysi biri qiyalikdan eng uzoqda?',ru:'Посмотри, где остановился каждый мяч. Какой дальше всех от горки?',ar:'انظر أين توقفت كل كرة. أيّها الأبعد عن المنحدر؟'},
+  answer:{en:'I know the answer',uz:'Javobni bilaman',ru:'Я знаю ответ',ar:'أعرف الإجابة'},
+  win:{en:'You played and found out!',uz:'Siz oʻynab, bilib oldingiz!',ru:'Ты поиграл и узнал!',ar:'لعبت واكتشفت!'},
+  coplay:{en:'Ask: “What do you think will happen?” before each try.',uz:'Har bir urinishdan oldin soʻrang: «Nima boʻladi deb oʻylaysan?»',ru:'Перед каждой попыткой спросите: «Как думаешь, что будет?»',ar:'اسأل قبل كل محاولة: «ماذا تظن أنه سيحدث؟»'},
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ const COL=['#C8553D','#2E7DAF','#E2B33C','#4F8A4B','#8A5BA6'];
+ let toyIx=0,miss=0,done=0;
+ // pieces drawn in a 100×100 cell: tl/br/tr/bl = right triangles, sq = square, roof = isoceles triangle
+ const PCE={tl:'0,0 100,0 0,100',br:'100,0 100,100 0,100',tr:'0,0 100,0 100,100',bl:'0,0 100,100 0,100',sq:'0,0 100,0 100,100 0,100',roof:'50,0 100,100 0,100'};
+ const SHAPES=[{n:'sq',cells:[[0,0,'tl'],[0,0,'br']],w:1,h:1},{n:'rect',cells:[[0,0,'sq'],[1,0,'sq']],w:2,h:1},{n:'house',cells:[[0,0,'roof'],[0,1,'sq']],w:1,h:2},{n:'bigtri',cells:[[0,0,'bl'],[1,0,'br']],w:2,h:1}];
+ function shapeToy(){const tr=tier(ctx,3);const S=SHAPES[tr===0?0:K14.R(0,Math.min(3,tr+1))];
+  const need=S.cells.map(c=>c[2]);const decoys=shuffle(Object.keys(PCE).filter(k=>!need.includes(k))).slice(0,age<=3?1:2);
+  const tray=shuffle([...need,...decoys]).map((k,i)=>({k,i,used:false,c:COL[i%COL.length]}));let sel=null;const filled=S.cells.map(()=>null);
+  autoSay(t('shapeQ',{s:t(S.n)}));
+  function draw(){const s=110,W=S.w*s+20,H=S.h*s+20;
+   ctx.el.innerHTML=`<div class="k14 gt"><p class="prompt"${LA}>${esc(t('shapeQ',{s:t(S.n)}))}</p>
+   <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${S.cells.map(([x,y,k],j)=>`<g transform="translate(${10+x*s},${10+y*s}) scale(${s/100})" class="slot" data-j="${j}"><polygon points="${PCE[k]}" fill="${filled[j]?filled[j].c:'#F6EFE3'}" stroke="#9C7B45" stroke-width="${filled[j]?2:4}" stroke-dasharray="${filled[j]?'':'8 6'}"/></g>`).join('')}</svg>
+   <div class="tray">${tray.map(pc=>`<button data-i="${pc.i}" class="${sel===pc?'on':''}" ${pc.used?'disabled':''} aria-label="piece"><svg viewBox="0 0 100 100" width="60" height="60"><polygon points="${PCE[pc.k]}" fill="${pc.c}"/></svg></button>`).join('')}</div>
+   ${age>5?'':`<p class="hint"${LA}>${esc(t('tapPiece'))}</p>`}<div class="fb" id="fb" aria-live="polite"${LA}></div>${age<4?K14.grown(t('coplay')):''}</div>`;
+   $$('.tray button',ctx.el).forEach(b=>b.onclick=()=>{sel=tray[+b.dataset.i];sfx('tap');draw()});
+   $$('.slot',ctx.el).forEach(g=>g.onclick=()=>{const j=+g.dataset.j;if(!sel||filled[j])return;
+    if(sel.k===S.cells[j][2]){filled[j]=sel;sel.used=true;sel=null;sfx('pop');draw();if(filled.every(Boolean)){sfx('good');K14.fb(ctx.el,t('made',{s:t(S.n)}));LF.later(nextToy,1700)}}
+    else{miss++;sfx('tap');K14.fb(ctx.el,t('notFit'),1)}})}
+  draw()}
+ function beadToy(){const tr=tier(ctx,3);const pats=tr===0?[[0,1]]:tr===1?[[0,1],[0,0,1],[0,1,2]]:[[0,0,1],[0,1,2],[0,1,1],[0,1,2,1]];
+  const pat=K14.pick(pats),cols=shuffle([0,1,2,3,4]).slice(0,3);const L=pat.length*2+K14.R(0,pat.length-1);const seq=[...Array(L)].map((_,i)=>cols[pat[i%pat.length]]);const ans=cols[pat[L%pat.length]];
+  const opts=shuffle([...new Set([ans,...cols])]).slice(0,3);if(!opts.includes(ans))opts[0]=ans;const bad=new Set();autoSay(t('beadQ'));
+  const bead=c=>`<svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="17" fill="${COL[c]}"/><circle cx="14" cy="14" r="4" fill="#fff" opacity=".5"/></svg>`;
+  function draw(ok){ctx.el.innerHTML=`<div class="k14 gt"><p class="prompt"${LA}>${esc(t('beadQ'))}</p>
+   <div class="beads">${seq.map(c=>`<span>${bead(c)}</span>`).join('')}<span class="${ok?'':'q'}">${ok?bead(ans):'?'}</span></div>
+   <div class="ch" id="gtch">${shuffle(opts).map(c=>`<button data-c="${c}" ${bad.has(c)||ok?'disabled':''} aria-label="bead">${bead(c)}</button>`).join('')}</div>
+   <div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+   $$('#gtch button',ctx.el).forEach(b=>b.onclick=()=>{const c=+b.dataset.c;if(c===ans){sfx('good');draw(true);K14.fb(ctx.el,t('beadOk'));LF.later(nextToy,1500)}else{miss++;bad.add(c);sfx('tap');draw();K14.fb(ctx.el,t('beadNo'),1)}})}
+  draw()}
+ function rampToy(){const H={low:20,mid:45,high:75},D={low:95,mid:165,high:240};const tried={};let asking=false;const bad=new Set();autoSay(t('rampQ'));
+  function scene(roll){const W=320;return `<svg width="${W}" height="140" viewBox="0 0 ${W} 140"><line x1="0" y1="120" x2="${W}" y2="120" stroke="#9C7B45" stroke-width="4"/>
+   ${Object.keys(tried).map(k=>`<circle cx="${50+D[k]}" cy="111" r="6" fill="${k==='low'?COL[0]:k==='mid'?COL[1]:COL[3]}" opacity=".55"/>`).join('')}
+   ${roll?`<polygon points="0,120 60,120 0,${120-H[roll]}" fill="#E9DFCB" stroke="#7A5E2F" stroke-width="3"/><circle r="9" fill="${roll==='low'?COL[0]:roll==='mid'?COL[1]:COL[3]}"><animateMotion dur="1.6s" fill="freeze" path="M6,${120-H[roll]-9} L60,111 L${50+D[roll]},111" keyTimes="0;0.35;1" keyPoints="0;0.3;1" calcMode="linear"/></circle>`:''}</svg>`}
+  function draw(roll){ctx.el.innerHTML=`<div class="k14 gt"><p class="prompt"${LA}>${esc(t(asking?'which':'rampQ'))}</p>${scene(roll)}
+   <div class="ramps" id="gtr">${['low','mid','high'].map(k=>`<button class="btn ${tried[k]?'tried':''}" data-k="${k}" ${asking&&bad.has(k)?'disabled':''}${LA}>${esc(t(k))}</button>`).join('')}</div>
+   ${asking?'':`<div class="k14bar"><button class="btn pri" id="gta"${LA}>${esc(t('answer'))}</button></div>`}
+   <div class="fb" id="fb" aria-live="polite"${LA}></div>${age<4?K14.grown(t('coplay')):''}</div>`;
+   $$('#gtr button',ctx.el).forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(!asking){tried[k]=1;sfx('whoosh');draw(k);return}
+    if(k==='high'){sfx('good');K14.fb(ctx.el,t('rampOk'));$$('#gtr button',ctx.el).forEach(x=>x.disabled=true);K14.review(p,ctx.id,t('which'),['low','mid','high'].map(x=>t(x)),2,!bad.size,t('rampOk'),'ramps');LF.later(nextToy,2400)}
+    else{miss++;bad.add(k);sfx('tap');draw();K14.fb(ctx.el,t('rampNo'),1)}});
+   if($('#gta'))$('#gta').onclick=()=>{if(Object.keys(tried).length<2){K14.fb(ctx.el,t('tryMore'),1);return}asking=true;draw()}}
+  draw()}
+ const TOYS=[shapeToy,beadToy,rampToy];
+ function nextToy(){done++;if(done>=3){ctx.win(t('win'),miss===0,round,'guided play');return}TOYS[(toyIx+done)%3]()}
+ function round(){LF.stop();ctx.busy=false;miss=0;done=0;toyIx=K14.R(0,2);TOYS[toyIx]()}
+ round();
+}});
+// ---------- 4. Word Hunt Together (Little ones, 2–6) — research concept #4, reworked: no camera, no microphone ----------
+// Hear a word in the home language, then in the second language → three steps: "This is a camel" → "Tap the camel"
+// → "Which one is this?" → an optional Act-it-out card → a grown-up card: "Find something red at home", then the child taps the colour.
+// Methods: #81 three-period lesson · #44 meaning-matched gesture (optional) · #42 #57 · #40 #41 parent co-play
+G('huntogether',{title:'Word Hunt Together',subj:'Little ones',ages:[2,6],
+ desc:'Learn new words in two languages, then hunt for things at home with a grown-up.',
+ t4:{en:'Word Hunt Together',uz:'Birga soʻz ovi',ru:'Охота за словами вместе',ar:'صيد الكلمات معًا'},
+ d4:{en:'Learn new words in two languages, then hunt for things at home with a grown-up.',uz:'Ikki tilda yangi soʻzlarni oʻrganing, soʻng kattalar bilan uyda narsalarni qidiring.',ru:'Учи новые слова на двух языках, а потом ищи вещи дома вместе со взрослым.',ar:'تعلّم كلمات جديدة بلغتين، ثم ابحث عن أشياء في البيت مع شخص كبير.'},
+ how:{en:'First look and listen: “This is…”. Then tap the right picture. Then pick the right word. At the end, a grown-up helps you find something at home.',uz:'Avval qarang va tinglang: «Bu…». Keyin toʻgʻri rasmni bosing. Soʻng toʻgʻri soʻzni tanlang. Oxirida kattalar uyda biror narsa topishga yordam beradi.',ru:'Сначала смотри и слушай: «Это…». Потом нажми на нужную картинку. Потом выбери нужное слово. В конце взрослый поможет найти что-нибудь дома.',ar:'انظر واستمع أولًا: «هذا…». ثم اضغط الصورة الصحيحة. ثم اختر الكلمة الصحيحة. في النهاية يساعدك شخص كبير لتجد شيئًا في البيت.'},
+ run(ctx){K14.css();
+ css('htcss',`.ht .hpic{width:150px;height:150px;margin:4px auto}.ht .hpic img{width:100%;height:100%;object-fit:contain}
+  .ht .wds{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.ht .wds .card{min-width:140px}.ht .wds b{font-size:26px;display:block}
+  .ht .cols{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}.ht .cols button{width:78px;height:78px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--line)}
+  .ht .cols button:disabled{opacity:.3}.ht .actx{font-size:20px;font-weight:800}`);
+ const T={
+  this:{en:'This is…',uz:'Bu…',ru:'Это…',ar:'هذا…'},
+  tap:{en:'Tap the {w}.',uz:'{w}ni bosing.',ru:'Нажми: {w}.',ar:'اضغط على {w}.'},
+  which:{en:'Which word is this?',uz:'Bu qaysi soʻz?',ru:'Какое это слово?',ar:'ما هذه الكلمة؟'},
+  ok:{en:'Yes! {w}.',uz:'Ha! {w}.',ru:'Да! {w}.',ar:'نعم! {w}.'},
+  no:{en:'That is {w}. Let’s look again.',uz:'Bu — {w}. Yana qaraymiz.',ru:'Это — {w}. Посмотрим ещё раз.',ar:'هذا {w}. لننظر مرة أخرى.'},
+  actT:{en:'Act it out! (only if you want to)',uz:'Koʻrsatib bering! (xohlasangiz)',ru:'Покажи это! (если хочешь)',ar:'مثّلها! (إن أردت)'},
+  actBig:{en:'Show with your hands how big a {w} is.',uz:'{w} qanchalik katta ekanini qoʻllaringiz bilan koʻrsating.',ru:'Покажи руками, какого размера {w}.',ar:'أرِ بيديك كم حجم {w}.'},
+  actMove:{en:'Move like a {w}!',uz:'{w}dek harakat qiling!',ru:'Подвигайся, как {w}!',ar:'تحرّك مثل {w}!'},
+  actEat:{en:'Pretend to eat a {w}. Say Bismillah first!',uz:'{w} yeyayotgandek qiling. Avval «Bismillah» deng!',ru:'Сделай вид, что ешь: {w}. Сначала скажи «Бисмиллях»!',ar:'تظاهر أنك تأكل {w}. قل بسم الله أولًا!'},
+  next:{en:'Next',uz:'Keyingisi',ru:'Дальше',ar:'التالي'},
+  hunt:{en:'Find something {c} at home. Bring it or point to it. Then let your child tap the {c} circle.',uz:'Uydan {c} rangli narsa toping. Olib keling yoki koʻrsating. Soʻng bola {c} doirani bossin.',ru:'Найдите дома что-нибудь {c}. Принесите или покажите. Потом пусть ребёнок нажмёт на круг этого цвета.',ar:'ابحثوا في البيت عن شيء {c}. أحضروه أو أشيروا إليه. ثم دعوا الطفل يضغط دائرة هذا اللون.'},
+  tapC:{en:'Tap the colour you found.',uz:'Topgan rangingizni bosing.',ru:'Нажми на цвет, который ты нашёл.',ar:'اضغط اللون الذي وجدته.'},
+  found:{en:'Well found! You are a great word hunter.',uz:'Zoʻr topdingiz! Siz ajoyib soʻz ovchisisiz.',ru:'Отлично нашёл! Ты настоящий охотник за словами.',ar:'أحسنت! أنت صياد كلمات رائع.'},
+  win:{en:'New words learned!',uz:'Yangi soʻzlar oʻrganildi!',ru:'Новые слова выучены!',ar:'تعلّمت كلمات جديدة!'},
+  coplay:{en:'Say each word with your child. Then use it in a short sentence: “The camel is big.”',uz:'Har bir soʻzni bola bilan birga ayting. Soʻng uni qisqa gapda ishlating: «Tuya katta».',ru:'Произносите каждое слово вместе с ребёнком. Потом скажите его в коротком предложении: «Верблюд большой».',ar:'قولوا كل كلمة مع طفلكم. ثم استخدموها في جملة قصيرة: «الجمل كبير».'},
+ };
+ const COLS=[['#C8553D',{en:'red',uz:'qizil',ru:'красное',ar:'أحمر'}],['#2E7DAF',{en:'blue',uz:'koʻk',ru:'синее',ar:'أزرق'}],['#E2B33C',{en:'yellow',uz:'sariq',ru:'жёлтое',ar:'أصفر'}],['#4F8A4B',{en:'green',uz:'yashil',ru:'зелёное',ar:'أخضر'}],['#FFFFFF',{en:'white',uz:'oq',ru:'белое',ar:'أبيض'}]];
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ const home=['en','uz','ru','ar'].includes(curLang())?curLang():'en';
+ const sec=(()=>{try{const r=roomsOf(p).filter(x=>x!==home&&['en','uz','ru','ar'].includes(x));if(r.length)return r[0]}catch(e){}return home==='en'?'ar':'en'})();
+ const wd=(v,l)=>l==='ar'?(v.arv||v.ar):v[l];
+ const pool=VOCAB.filter(v=>hasArt(v)&&v[home]&&v[sec]&&(v.age||3)<=Math.max(3,age)&&v.th!=='deen');
+ const kindOf=v=>v.th==='animals'?'move':v.th==='food'?'eat':'big';
+ let words=[],wi=0,step=0,miss=0,bad=new Set(),ch=[];
+ function round(){LF.stop();ctx.busy=false;words=shuffle(pool).slice(0,3);wi=0;step=0;miss=0;show()}
+ function show(){bad=new Set();const v=words[wi];const el=ctx.el;
+  const head=`${K14.dots(words.length*3,wi*3+step)}`;
+  if(step===0){el.innerHTML=`<div class="k14 ht">${head}<p class="prompt"${LA}>${esc(t('this'))}</p><div class="hpic">${K14.img(v)}</div>
+   <div class="wds"><div class="card"${langAttr(home)}><b>${esc(wd(v,home))}</b>${sayBtn(v[home],home)}</div><div class="card"${langAttr(sec)}><b>${esc(wd(v,sec))}</b>${sayBtn(v[sec],sec)}</div></div>
+   <div class="k14bar"><button class="btn pri" id="htn"${LA}>${esc(t('next'))} →</button></div>${age<5?K14.grown(t('coplay')):''}</div>`;
+   LF.later(()=>say(v[home],home),300);LF.later(()=>say(v[sec],sec),1500);$('#htn').onclick=()=>{step=1;show()};return}
+  if(step===1){ch=shuffle([v,...shuffle(pool.filter(x=>x!==v&&x.th!==v.th||x!==v&&pool.length<8)).slice(0,age<=3?1:2)]);
+   el.innerHTML=`<div class="k14 ht">${head}<p class="prompt"${LA}>${esc(t('tap',{w:wd(v,sec)}))} ${sayBtn(v[sec],sec)}</p>
+   <div class="ch" id="htch">${ch.map((o,i)=>`<button data-i="${i}" aria-label="${esc(o[home])}">${K14.img(o)}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+   LF.later(()=>say(v[sec],sec),300);
+   $$('#htch button',el).forEach(b=>b.onclick=()=>{if(b.disabled)return;const o=ch[+b.dataset.i];if(o===v){sfx('good');K14.fb(el,t('ok',{w:wd(v,sec)}));say(v[sec],sec);$$('#htch button',el).forEach(x=>x.disabled=true);LF.later(()=>{step=2;show()},1200)}
+    else{miss++;b.disabled=true;sfx('tap');K14.fb(el,t('no',{w:wd(o,sec)}),1);say(o[sec],sec)}});return}
+  if(step===2){ch=shuffle([v,...shuffle(pool.filter(x=>x!==v)).slice(0,2)]);let sel=null;
+   el.innerHTML=`<div class="k14 ht">${head}<p class="prompt"${LA}>${esc(t('which'))}</p><div class="hpic">${K14.img(v)}</div>
+   <div class="ch txt" id="htch">${ch.map((o,i)=>`<button data-i="${i}"${langAttr(sec)}>${SPK} ${esc(wd(o,sec))}</button>`).join('')}</div>
+   <div class="k14bar"><button class="btn pri" id="htck"${LA}>✓ ${esc(K14.t({},'check'))}</button></div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+   $$('#htch button',el).forEach(b=>b.onclick=()=>{sel=+b.dataset.i;say(ch[sel][sec],sec);$$('#htch button',el).forEach(x=>x.classList.toggle('on',x===b))});
+   $('#htck').onclick=()=>{if(sel==null||$('#htck').disabled)return;const o=ch[sel];const first=!bad.size;
+    if(o===v){sfx('good');K14.fb(el,t('ok',{w:wd(v,sec)}));K14.review(p,ctx.id,t('which')+' '+v.p,ch.map(x=>wd(x,sec)),ch.indexOf(v),first,null,'vocabulary');
+     try{logQ(p,{act:ctx.id,q:'Word '+v.en+' ('+sec+')',given:wd(o,sec),correct:wd(v,sec),ok:true,first})}catch(e){}
+     $$('#htch button,#htck',el).forEach(x=>x.disabled=true);LF.later(()=>{step=3;show()},1200)}
+    else{miss++;bad.add(sel);$(`#htch [data-i="${sel}"]`,el).disabled=true;sel=null;sfx('tap');K14.fb(el,t('no',{w:wd(o,sec)}),1)}};return}
+  // step 3: optional act-it-out card, then the next word (or the home hunt after the last word)
+  const k=kindOf(v);el.innerHTML=`<div class="k14 ht">${head}<p class="prompt"${LA}>${esc(t('actT'))}</p><div class="hpic">${K14.img(v)}</div>
+   <p class="actx"${LA}>${esc(t(k==='move'?'actMove':k==='eat'?'actEat':'actBig',{w:wd(v,home)}))}</p><div class="k14bar"><button class="btn pri" id="htn"${LA}>${esc(t('next'))} →</button></div></div>`;
+  autoSay(t(k==='move'?'actMove':k==='eat'?'actEat':'actBig',{w:wd(v,home)}));
+  $('#htn').onclick=()=>{if(step!==3)return;step=-1;wi++;step=0;if(wi<words.length)show();else hunt()}}
+ function hunt(){const c=K14.pick(COLS);const opts=shuffle([c,...shuffle(COLS.filter(x=>x!==c)).slice(0,age<=3?1:2)]);const el=ctx.el;
+  el.innerHTML=`<div class="k14 ht">${K14.grown(t('hunt',{c:L4(c[1])}))}<p class="prompt"${LA}>${esc(t('tapC'))}</p>
+  <div class="cols" id="htc">${opts.map((o,i)=>`<button data-i="${i}" style="background:${o[0]}" aria-label="${esc(L4(o[1]))}"></button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+  autoSay(t('tapC'));
+  $$('#htc button',el).forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];if(o===c){sfx('good');K14.fb(el,t('found'));LF.later(()=>ctx.win(t('win'),miss===0,round,'vocabulary'),1300)}else{b.disabled=true;sfx('tap');say(L4(o[1]),curLang())}})}
+ round();
+}});
+// ---------- 5. Teach-a-Friend Reading Path (Words & spelling, ages 4–7) — research concept #5 (P1), reworked: no listening ----------
+// Adopt a closed-eye animal that "can't read yet" → I do: a sound is modelled → we do: push tokens into sound boxes →
+// you do: build the word from tiles → read to your friend: tap any word to hear it, the picture shows after the child reads →
+// a "Tell it back" card the grown-up taps. Placement with 4 entry points, 80% gate per unit, never demote.
+// Tracks: EN synthetic phonics (SB_EN, SB_GRP order s a t i p n …) · RU/UZ syllables (SB_RU/SB_UZ) · AR Qaida ladder with
+// everyday non-Quranic words in full harakat (SB_AR). Word lists come from g/soundblender.js.
+// Methods: #22 #24 #25 #27 systematic phonics · #20 #28 · #49 #52 I do / we do / you do · #50 80% gate · #37 retell
+function tfUnits(lang){
+ if(lang==='en')return SB_GRP.map((g,i)=>({snd:g.split(' '),words:SB_EN.filter(w=>w[3]===i).map(w=>({w:w[0],p:w[1],tiles:w[2].split(' ')}))}));
+ if(lang==='ar'){return [1,2,3].map(l=>({snd:[],words:SB_AR.filter(w=>w[2]===l).map(w=>({w:w[0].split('-').join(''),p:w[1],tiles:w[0].split('-')}))}))}
+ const L=(lang==='ru'?SB_RU:SB_UZ).map(w=>({w:w[0].split('-').join(''),p:w[1],tiles:w[0].split('-')})).sort((a,b)=>a.tiles.length-b.tiles.length||a.w.length-b.w.length);
+ const n=4,sz=Math.ceil(L.length/n);return [...Array(n)].map((_,i)=>({snd:[],words:L.slice(i*sz,(i+1)*sz)})).filter(u=>u.words.length)}
+G('teachfriend',{title:'Teach-a-Friend Reading Path',subj:'Language',ages:[4,7],noLevel:true,
+ desc:'Your animal friend can’t read yet. Learn each sound, build words, then read them to your friend.',
+ t4:{en:'Teach-a-Friend Reading Path',uz:'Doʻstimga oʻqishni oʻrgataman',ru:'Научи друга читать',ar:'علِّم صديقك القراءة'},
+ d4:{en:'Your animal friend can’t read yet. Learn each sound, build words, then read them to your friend.',uz:'Hayvon doʻstingiz hali oʻqiy olmaydi. Har bir tovushni oʻrganing, soʻz yasang va doʻstingizga oʻqib bering.',ru:'Твой друг-зверёк ещё не умеет читать. Учи звуки, собирай слова и читай их другу.',ar:'صديقك الحيوان لا يقرأ بعد. تعلّم كل صوت، وركّب الكلمات، ثم اقرأها لصديقك.'},
+ how:{en:'Watch how the sounds make a word. Then tap the circles to put each sound in its box. Then build the word from the tiles. Last, read the words to your friend: tap a word to check it.',uz:'Tovushlar qanday soʻz hosil qilishini kuzating. Keyin har bir tovushni qutisiga qoʻyish uchun doirachalarni bosing. Soʻng boʻlaklardan soʻz yasang. Oxirida soʻzlarni doʻstingizga oʻqing: tekshirish uchun soʻzni bosing.',ru:'Посмотри, как звуки складываются в слово. Потом нажимай на кружки, чтобы положить каждый звук в его окошко. Потом собери слово из плиток. В конце прочитай слова другу: нажми на слово, чтобы проверить себя.',ar:'شاهد كيف تكوّن الأصوات كلمة. ثم اضغط الدوائر لتضع كل صوت في مربعه. ثم ركّب الكلمة من القطع. أخيرًا اقرأ الكلمات لصديقك: اضغط الكلمة لتتحقق.'},
+ run(ctx){K14.css();
+ css('tfrcss',`.tfr .pet{display:flex;align-items:flex-end;justify-content:center;gap:4px;min-height:80px}.tfr .pet>img{width:80px;height:80px}.tfr .pet .its img{width:28px;height:28px}
+  .tfr .tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+  .tfr .tile{min-width:64px;min-height:64px;padding:0 10px;border-radius:14px;border:3px solid var(--line);background:#FFF8EA;font-size:30px;font-weight:900;display:grid;place-items:center;color:var(--ink)}
+  .tfr .tile.on{border-color:var(--brass);background:#F2E6CC}.tfr .tile.e{border-style:dashed;background:transparent;color:transparent}.tfr button.tile:disabled{opacity:.3}
+  .tfr .tok{width:46px;height:46px;border-radius:50%;background:var(--pri);border:0;margin:0 6px}.tfr .tok.u{visibility:hidden}
+  .tfr .rd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.tfr .rd button{min-width:110px;min-height:110px;border-radius:18px;border:3px solid var(--line);background:var(--card);font-size:26px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+  .tfr .rd button img{width:54px;height:54px}.tfr .rd button .pic{font-size:40px}
+  .tfr .ent{display:grid;gap:8px;max-width:460px;margin:8px auto}.tfr .ent button{min-height:58px;font-weight:800}
+  .tfr .pets{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.tfr .pets button{width:96px;height:96px;border-radius:20px;border:3px solid var(--line);background:var(--card)}.tfr .pets img{width:76px;height:76px}`);
+ const T={
+  adopt:{en:'Pick a friend to teach. Your friend can’t read yet!',uz:'Oʻrgatish uchun doʻst tanlang. Doʻstingiz hali oʻqiy olmaydi!',ru:'Выбери друга, которого будешь учить. Он ещё не умеет читать!',ar:'اختر صديقًا لتعلّمه. صديقك لا يقرأ بعد!'},
+  where:{en:'Where should we start?',uz:'Qayerdan boshlaymiz?',ru:'С чего начнём?',ar:'من أين نبدأ؟'},
+  e0:{en:'Just starting',uz:'Endi boshlayapman',ru:'Только начинаю',ar:'أبدأ للتو'},e1:{en:'I know some sounds',uz:'Baʼzi tovushlarni bilaman',ru:'Знаю некоторые звуки',ar:'أعرف بعض الأصوات'},
+  e2:{en:'I can read short words',uz:'Qisqa soʻzlarni oʻqiy olaman',ru:'Читаю короткие слова',ar:'أقرأ كلمات قصيرة'},e3:{en:'I can read longer words',uz:'Uzunroq soʻzlarni oʻqiy olaman',ru:'Читаю длинные слова',ar:'أقرأ كلمات أطول'},
+  pickGrown:{en:'A grown-up can help choose. You can always move later.',uz:'Kattalar tanlashga yordam berishi mumkin. Keyin har doim oʻzgartirish mumkin.',ru:'Взрослый может помочь выбрать. Потом всегда можно перейти.',ar:'يمكن لشخص كبير أن يساعد في الاختيار. ويمكنك التغيير لاحقًا.'},
+  newS:{en:'New sounds today:',uz:'Bugungi yangi tovushlar:',ru:'Новые звуки сегодня:',ar:'أصوات جديدة اليوم:'},
+  model:{en:'Listen: each sound, then the whole word.',uz:'Tinglang: har bir tovush, soʻng butun soʻz.',ru:'Слушай: каждый звук, потом всё слово.',ar:'استمع: كل صوت، ثم الكلمة كاملة.'},
+  modelS:{en:'Listen: each part, then the whole word.',uz:'Tinglang: har bir boʻgʻin, soʻng butun soʻz.',ru:'Слушай: каждый слог, потом всё слово.',ar:'استمع: كل مقطع، ثم الكلمة كاملة.'},
+  push:{en:'Tap a circle to push each sound into its box.',uz:'Har bir tovushni qutisiga surish uchun doirachani bosing.',ru:'Нажимай на кружок, чтобы вдвинуть каждый звук в окошко.',ar:'اضغط دائرة لتدفع كل صوت إلى مربعه.'},
+  fast:{en:'Say it fast!',uz:'Tez ayting!',ru:'Скажи быстро!',ar:'قلها بسرعة!'},
+  build:{en:'Build the word. Your friend is watching!',uz:'Soʻzni yasang. Doʻstingiz kuzatyapti!',ru:'Собери слово. Друг смотрит!',ar:'ركّب الكلمة. صديقك يشاهد!'},
+  hearW:{en:'Hear the word',uz:'Soʻzni eshitish',ru:'Послушать слово',ar:'اسمع الكلمة'},
+  undo:{en:'Undo',uz:'Bekor qilish',ru:'Убрать',ar:'تراجع'},
+  built:{en:'You built it!',uz:'Yasadingiz!',ru:'Получилось!',ar:'ركّبتها!'},
+  notYet:{en:'Almost! Listen to the word again and check each sound.',uz:'Deyarli! Soʻzni yana tinglang va har bir tovushni tekshiring.',ru:'Почти! Послушай слово ещё раз и проверь каждый звук.',ar:'قريب! استمع إلى الكلمة مرة أخرى وتحقق من كل صوت.'},
+  readT:{en:'Read these words to your friend. Tap a word after you read it, to check.',uz:'Bu soʻzlarni doʻstingizga oʻqing. Oʻqib boʻlgach, tekshirish uchun soʻzni bosing.',ru:'Прочитай эти слова другу. Прочитав слово, нажми на него, чтобы проверить.',ar:'اقرأ هذه الكلمات لصديقك. بعد أن تقرأ الكلمة اضغطها لتتحقق.'},
+  tell:{en:'Did your child read the words aloud to the friend?',uz:'Farzandingiz soʻzlarni doʻstiga ovoz chiqarib oʻqidimi?',ru:'Ребёнок прочитал слова другу вслух?',ar:'هل قرأ طفلك الكلمات لصديقه بصوت عالٍ؟'},
+  well:{en:'Read it well',uz:'Yaxshi oʻqidi',ru:'Хорошо прочитал',ar:'قرأها جيدًا'},help:{en:'Needs help',uz:'Yordam kerak',ru:'Нужна помощь',ar:'يحتاج مساعدة'},
+  item:{en:'Your friend got a new present for learning!',uz:'Doʻstingiz oʻrgangani uchun yangi sovgʻa oldi!',ru:'Друг получил новый подарок за учёбу!',ar:'حصل صديقك على هدية جديدة لأنه تعلّم!'},
+  up:{en:'Your friend is ready for new sounds!',uz:'Doʻstingiz yangi tovushlarga tayyor!',ru:'Друг готов к новым звукам!',ar:'صديقك مستعد لأصوات جديدة!'},
+  win:{en:'You taught your friend to read!',uz:'Doʻstingizga oʻqishni oʻrgatdingiz!',ru:'Ты научил друга читать!',ar:'علّمت صديقك القراءة!'},
+  unit:{en:'Step {n}',uz:'{n}-bosqich',ru:'Шаг {n}',ar:'الخطوة {n}'},
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,LF=K14.life(ctx);
+ const lang=['en','uz','ru','ar'].includes(ctx.lang)?ctx.lang:'en',LA=langAttr(lang),UL=langAttr();
+ const U=tfUnits(lang);p.k14=p.k14||{};const S=p.k14.tf=p.k14.tf||{};const st=S[lang]=S[lang]||{unit:null,hist:{},items:[]};
+ const PETS=['camel','rabbit','duck','hen','cat','sheep','horse','elephant'];const GIFTS=['balloon','kite','crown','gift','book','umbrella','ball','flag'];
+ const sndSay=s=>lang==='en'?(SB_PH[s]||s):lang==='ru'?sb_ruC(s):s;
+ const head=()=>`<div class="pet"><img src="art/stk-${S.pet||'camel'}.webp" alt=""><span class="its">${st.items.slice(-6).map(g=>`<img src="art/stk-${g}.webp" alt="">`).join('')}</span></div><span class="phase"${UL}>${esc(t('unit',{n:st.unit+1}))}</span>`;
+ let words=[],wi=0,miss=0,firstTry=[];
+ function start(){LF.stop();ctx.busy=false;
+  if(!S.pet)return adopt();if(st.unit==null)return place();lesson()}
+ function adopt(){ctx.el.innerHTML=`<div class="k14 tfr"><p class="prompt"${UL}>${esc(t('adopt'))}</p><div class="pets">${PETS.map(n=>`<button data-n="${n}" aria-label="${n}"><img src="art/stk-${n}.webp" alt=""></button>`).join('')}</div></div>`;autoSay(t('adopt'));
+  $$('.pets button',ctx.el).forEach(b=>b.onclick=()=>{S.pet=b.dataset.n;save();sfx('pop');start()})}
+ function place(){const n=U.length,map=[0,Math.min(n-1,Math.round(n*.3)),Math.min(n-1,Math.round(n*.6)),n-1];
+  ctx.el.innerHTML=`<div class="k14 tfr">${`<div class="pet"><img src="art/stk-${S.pet}.webp" alt=""></div>`}<p class="prompt"${UL}>${esc(t('where'))}</p><div class="ent">${[0,1,2,3].map(i=>`<button class="btn" data-e="${i}"${UL}>${esc(t('e'+i))}</button>`).join('')}</div>${K14.grown(t('pickGrown'))}</div>`;
+  $$('.ent button',ctx.el).forEach(b=>b.onclick=()=>{st.unit=map[+b.dataset.e];save();start()})}
+ function lesson(){const u=U[st.unit];const prev=st.unit>0?U[st.unit-1].words:[];
+  words=shuffle(u.words).slice(0,2).concat(shuffle(prev.length?prev:u.words).slice(0,1));words=shuffle([...new Set(words)]);wi=0;miss=0;firstTry=[];
+  doWord()}
+ // I do → we do → you do for each word; the first word of a lesson is modelled in full
+ function doWord(){const w=words[wi];(wi===0?modelIt:pushIt)(w)}
+ function modelIt(w){const u=U[st.unit];const el=ctx.el;let k=0;
+  el.innerHTML=`<div class="k14 tfr">${head()}${K14.phaseTag('watch')}
+  ${lang==='en'&&u.snd.length?`<p${UL}>${esc(t('newS'))}</p><div class="tiles">${u.snd.map(s=>`<button class="tile" data-s="${esc(s)}"${LA}>${esc(s)}</button>`).join('')}</div>`:''}
+  <p class="prompt"${UL}>${esc(t(lang==='en'?'model':'modelS'))}</p><div class="tiles" id="tfm"${LA}>${w.tiles.map(x=>`<span class="tile e">${esc(x)}</span>`).join('')}</div>
+  <div class="k14bar"><button class="btn pri" id="tfn"${UL}>${esc(K14.t({},'next'))} →</button></div></div>`;
+  $$('[data-s]',el).forEach(b=>b.onclick=()=>say(sndSay(b.dataset.s),lang));
+  const step=()=>{const ts=$$('#tfm .tile',el);if(k<ts.length){ts[k].classList.remove('e');ts[k].classList.add('on');say(sndSay(w.tiles[k]),lang);k++;LF.later(step,900)}else say(w.w,lang)};LF.later(step,600);
+  $('#tfn').onclick=()=>pushIt(w)}
+ function pushIt(w){const el=ctx.el;let k=0;
+  const draw=()=>{el.innerHTML=`<div class="k14 tfr">${head()}${K14.phaseTag('wedo')}<p class="prompt"${UL}>${esc(t('push'))}</p>
+   <div class="tiles"${LA}>${w.tiles.map((x,i)=>`<span class="tile ${i<k?'on':'e'}">${i<k?esc(x):'·'}</span>`).join('')}</div>
+   <div>${w.tiles.map((_,i)=>`<button class="tok ${i<k?'u':''}" data-k="${i}" aria-label="sound ${i+1}"></button>`).join('')}</div>
+   ${k>=w.tiles.length?`<div class="k14bar"><button class="btn" id="tff"${UL}>${SPK} ${esc(t('fast'))}</button><button class="btn pri" id="tfn"${UL}>${esc(K14.t({},'next'))} →</button></div>`:''}</div>`;
+   $$('.tok',el).forEach(b=>b.onclick=()=>{if(k>=w.tiles.length)return;say(sndSay(w.tiles[k]),lang);k++;sfx('pop');draw();if(k>=w.tiles.length)LF.later(()=>say(w.w,lang),700)});
+   if($('#tff'))$('#tff').onclick=()=>say(w.w,lang);if($('#tfn'))$('#tfn').onclick=()=>buildIt(w)};draw()}
+ function buildIt(w){const el=ctx.el;const all=U.flatMap(u=>u.words).flatMap(x=>x.tiles);let dis;do{dis=K14.pick(all)}while(w.tiles.includes(dis)&&all.length>w.tiles.length);
+  const pool=shuffle([...w.tiles,dis].map((x,i)=>({x,i})));const got=[];let bad=0;
+  const draw=(ok)=>{el.innerHTML=`<div class="k14 tfr">${head()}${K14.phaseTag('you')}<p class="prompt"${UL}>${esc(t('build'))} <button class="btn sm" id="tfh"${UL}>${SPK} ${esc(t('hearW'))}</button></p>
+   <div class="tiles"${LA}>${w.tiles.map((_,i)=>`<span class="tile ${got[i]?'on':'e'}">${got[i]?esc(got[i].x):'·'}</span>`).join('')}</div>
+   ${ok?`<div class="big">${pic(w.p)}</div>`:''}
+   <div class="tiles" id="tfp"${LA}>${pool.map(o=>`<button class="tile" data-i="${o.i}" ${got.includes(o)||ok?'disabled':''}>${esc(o.x)}</button>`).join('')}</div>
+   ${ok?'':`<div class="k14bar"><button class="btn sm" id="tfu"${UL}>${esc(t('undo'))}</button></div>`}<div class="fb" id="fb" aria-live="polite"${UL}></div></div>`;
+   $('#tfh').onclick=()=>say(w.w,lang);if($('#tfu'))$('#tfu').onclick=()=>{got.pop();draw()};
+   $$('#tfp button',el).forEach(b=>b.onclick=()=>{const o=pool.find(x=>x.i===+b.dataset.i);got.push(o);say(sndSay(o.x),lang);
+    if(got.length===w.tiles.length){if(got.every((g,i)=>g.x===w.tiles[i])){sfx('good');draw(true);K14.fb(el,t('built'));say(w.w,lang);firstTry.push(!bad);
+      const hs=st.hist[st.unit]=st.hist[st.unit]||[];hs.push(!bad);if(hs.length>10)hs.shift();save();
+      try{logQ(p,{act:ctx.id,q:'Build '+w.w,given:w.w,correct:w.w,ok:true,first:!bad})}catch(e){}
+      LF.later(()=>{wi++;if(wi<words.length)doWord();else readIt()},1500)}
+     else{bad++;miss++;sfx('tap');const g2=got.splice(0);draw();K14.fb(el,t('notYet'),1);say(w.w,lang)}}else draw()})};draw()}
+ function readIt(){const el=ctx.el;const seen=new Set();
+  el.innerHTML=`<div class="k14 tfr">${head()}<p class="prompt"${UL}>${esc(t('readT'))}</p>
+  <div class="rd" id="tfr">${words.map((w,i)=>`<button data-i="${i}"${LA}><span>${esc(w.w)}</span><span class="pw" hidden>${pic(w.p)}</span></button>`).join('')}</div>
+  <div id="tfg"></div></div>`;
+  $$('#tfr button',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;say(words[i].w,lang);$('.pw',b).hidden=false;seen.add(i);
+   if(seen.size===words.length&&!$('#tfg .grown',el)){$('#tfg',el).innerHTML=K14.grown(t('tell'))+`<div class="k14bar"><button class="btn pri" data-g="1"${UL}>${esc(t('well'))}</button><button class="btn" data-g="0"${UL}>${esc(t('help'))}</button></div>`;
+    $$('[data-g]',el).forEach(g=>g.onclick=()=>finish(g.dataset.g==='1'))}})}
+ function finish(readWell){const hs=st.hist[st.unit]||[];const acc=hs.length?hs.filter(Boolean).length/hs.length:0;let msg=t('win');
+  st.items.push(GIFTS[st.items.length%GIFTS.length]);
+  if(readWell&&hs.length>=5&&acc>=.8&&st.unit<U.length-1){st.unit++;msg=t('up')}// 80% gate on the last first tries; below that we stay (never demote)
+  save();ctx.win(msg+' '+t('item'),miss===0,start,'phonics')}
+ start();
+}});
+// ---------- 6. Bead Snakes (Math, ages 5–8) — research concept #6 (P1) ----------
+// Closed-eye bead snakes join head-to-tail to make a sum, or get snipped to take away, to reach the fruit on a number-line path.
+// Each skill: worked example → half-done → alone (#52). "Why that's tempting" feedback (#104). Three-step hints (#51).
+// Levels: dates → bars → numerals (#72 CPA). Review mixes + and − (#63). Ages 7+: "Why?" for some right answers (#58).
+G('beadsnakes',{title:'Bead Snakes',subj:'Math',ages:[5,8],
+ desc:'Join bead snakes to make a number, or snip them to take some away, and reach the fruit.',
+ t4:{en:'Bead Snakes',uz:'Munchoq ilonlar',ru:'Змейки из бусин',ar:'ثعابين الخرز'},
+ d4:{en:'Join bead snakes to make a number, or snip them to take some away, and reach the fruit.',uz:'Munchoq ilonlarni ulab son hosil qiling yoki kesib ayiring va mevaga yeting.',ru:'Соединяй змеек из бусин, чтобы получить число, или отрезай лишнее, и доберись до фрукта.',ar:'اربط ثعابين الخرز لتكوّن عددًا، أو قصّها لتطرح، وصِل إلى الفاكهة.'},
+ how:{en:'The first snake is on the path. Pick the snake that joins it to reach the fruit exactly. When a snake is too long, pick how many beads to snip off. Tap “Hint” if you are stuck.',uz:'Birinchi ilon yoʻlda turibdi. Unga ulanib, aynan mevaga yetadigan ilonni tanlang. Ilon juda uzun boʻlsa, nechta munchoqni kesishni tanlang. Qiynalsangiz «Yordam»ni bosing.',ru:'Первая змейка уже на дорожке. Выбери змейку, которая присоединится к ней и дотянется ровно до фрукта. Если змейка слишком длинная, выбери, сколько бусин отрезать. Застрял — нажми «Подсказка».',ar:'الثعبان الأول على الطريق. اختر الثعبان الذي يتصل به ليصل إلى الفاكهة تمامًا. إذا كان الثعبان طويلًا جدًا، اختر كم خرزة تقص. اضغط «تلميح» إن احترت.'},
+ run(ctx){K14.css();
+ css('bscss',`.bs .line{position:relative;height:120px;margin:10px auto;max-width:560px}
+  .bs .tick{position:absolute;bottom:0;transform:translateX(-50%);font-size:12px;font-weight:800;color:var(--mut)}
+  .bs .snake{position:absolute;bottom:22px;height:34px;display:flex;align-items:center;transition:left .6s,width .6s}
+  .bs .snake .b{flex:1;height:30px;border-radius:50%;margin:0 1px;display:grid;place-items:center}.bs .snake .b img{width:28px;height:28px}
+  .bs .snake.sbar .b{border-radius:6px;margin:0}.bs .snake.num{border-radius:10px;justify-content:center;color:#fff;font-weight:900;font-size:20px}
+  .bs .snake .hd{width:26px;height:26px;margin-left:-4px}.bs .snake .hd img{width:100%;height:100%}
+  .bs .snake.ghost{opacity:.35;outline:2px dashed var(--brass);border-radius:10px}.bs .snake .b.cut{opacity:.2}
+  .bs .fruit{position:absolute;bottom:60px;transform:translateX(-50%);width:40px;height:40px}.bs .fruit img{width:100%;height:100%}
+  .bs .axis{position:absolute;left:0;right:0;bottom:16px;height:4px;background:#9C7B45;border-radius:2px}
+  .bs .eq{font-size:30px;font-weight:900;margin:4px 0}`);
+ const T={
+  addQ:{en:'Which snake joins on to reach the fruit at {x}?',uz:'Qaysi ilon ulanib, {x} dagi mevaga yetadi?',ru:'Какая змейка присоединится и дотянется до фрукта на {x}?',ar:'أيّ ثعبان يتصل ليصل إلى الفاكهة عند {x}؟'},
+  subQ:{en:'This snake is too long. How many beads should we snip off to stop at {x}?',uz:'Bu ilon juda uzun. {x} da toʻxtash uchun nechta munchoqni kesamiz?',ru:'Эта змейка слишком длинная. Сколько бусин отрезать, чтобы остановиться на {x}?',ar:'هذا الثعبان طويل جدًا. كم خرزة نقص لنتوقف عند {x}؟'},
+  watchAdd:{en:'Watch: the snake of {a} joins the snake of {b}. {a} + {b} = {x}.',uz:'Kuzating: {a} lik ilon {b} lik ilonga ulanadi. {a} + {b} = {x}.',ru:'Смотри: змейка из {a} соединяется со змейкой из {b}. {a} + {b} = {x}.',ar:'شاهد: ثعبان {a} يتصل بثعبان {b}. {a} + {b} = {x}.'},
+  watchSub:{en:'Watch: we snip {b} beads off the snake of {a}. {a} − {b} = {x}.',uz:'Kuzating: {a} lik ilondan {b} ta munchoqni kesamiz. {a} − {b} = {x}.',ru:'Смотри: отрезаем {b} бусин от змейки из {a}. {a} − {b} = {x}.',ar:'شاهد: نقص {b} خرزات من ثعبان {a}. {a} − {b} = {x}.'},
+  wedo:{en:'We found two snakes that might fit. Which one is it?',uz:'Mos kelishi mumkin boʻlgan ikkita ilon topdik. Qaysi biri?',ru:'Мы нашли две змейки, которые могут подойти. Какая из них?',ar:'وجدنا ثعبانين قد يناسبان. أيّهما؟'},
+  ok:{en:'Yes! {a} {op} {b} = {x}.',uz:'Ha! {a} {op} {b} = {x}.',ru:'Да! {a} {op} {b} = {x}.',ar:'نعم! {a} {op} {b} = {x}.'},
+  long:{en:'That one goes past the fruit by {d}. Count the beads between the snake and the fruit again.',uz:'Bu mevadan {d} ta oʻtib ketadi. Ilon bilan meva orasidagi munchoqlarni yana sanang.',ru:'Эта уходит за фрукт на {d}. Посчитай ещё раз бусины между змейкой и фруктом.',ar:'هذا يتجاوز الفاكهة بـ {d}. عُدّ الخرز بين الثعبان والفاكهة مرة أخرى.'},
+  short:{en:'That one stops {d} before the fruit. Count the gap again.',uz:'Bu mevaga {d} ta yetmay toʻxtaydi. Boʻshliqni yana sanang.',ru:'Эта останавливается за {d} до фрукта. Посчитай промежуток ещё раз.',ar:'هذا يتوقف قبل الفاكهة بـ {d}. عُدّ الفراغ مرة أخرى.'},
+  isX:{en:'{x} is where the fruit is, but the first snake already covers {a}. We only need the gap.',uz:'{x} — mevaning joyi, lekin birinchi ilon allaqachon {a} ni egallagan. Bizga faqat boʻshliq kerak.',ru:'{x} — это место фрукта, но первая змейка уже занимает {a}. Нужен только промежуток.',ar:'{x} هو مكان الفاكهة، لكن الثعبان الأول يغطي {a} بالفعل. نحتاج الفراغ فقط.'},
+  subLong:{en:'Snipping {c} leaves {r}. That is not {x} yet.',uz:'{c} ni kessak, {r} qoladi. Bu hali {x} emas.',ru:'Если отрезать {c}, останется {r}. Это ещё не {x}.',ar:'إذا قصصنا {c} يبقى {r}. هذا ليس {x} بعد.'},
+  h1:{en:'Start at the end of the snake and count to the fruit.',uz:'Ilonning oxiridan boshlab mevagacha sanang.',ru:'Начни с конца змейки и считай до фрукта.',ar:'ابدأ من نهاية الثعبان وعُدّ حتى الفاكهة.'},
+  h2:{en:'The answer is between {lo} and {hi}.',uz:'Javob {lo} bilan {hi} orasida.',ru:'Ответ между {lo} и {hi}.',ar:'الإجابة بين {lo} و{hi}.'},
+  h3:{en:'Look: {a} … then count on {b} more: {seq}.',uz:'Qarang: {a} … yana {b} ta sanaymiz: {seq}.',ru:'Смотри: {a} … и досчитываем ещё {b}: {seq}.',ar:'انظر: {a} … ثم نعدّ {b} أخرى: {seq}.'},
+  h3s:{en:'Look: count back from {a} to {x}: {seq}. That is {b} beads.',uz:'Qarang: {a} dan {x} gacha orqaga sanang: {seq}. Bu {b} ta munchoq.',ru:'Смотри: считай назад от {a} до {x}: {seq}. Это {b} бусин.',ar:'انظر: عُدّ تنازليًا من {a} إلى {x}: {seq}. هذه {b} خرزات.'},
+  w1:{en:'Because {a} and {b} make {x} together.',uz:'Chunki {a} va {b} birga {x} boʻladi.',ru:'Потому что {a} и {b} вместе дают {x}.',ar:'لأن {a} و{b} معًا يساويان {x}.'},
+  w1s:{en:'Because {a} take away {b} leaves {x}.',uz:'Chunki {a} dan {b} ni olsak, {x} qoladi.',ru:'Потому что {a} без {b} — это {x}.',ar:'لأن {a} ناقص {b} يبقى {x}.'},
+  w2:{en:'Because it is the longest snake.',uz:'Chunki bu eng uzun ilon.',ru:'Потому что это самая длинная змейка.',ar:'لأنه أطول ثعبان.'},
+  w3:{en:'Because the fruit likes that colour.',uz:'Chunki meva shu rangni yaxshi koʻradi.',ru:'Потому что фрукту нравится этот цвет.',ar:'لأن الفاكهة تحب هذا اللون.'},
+  win:{en:'Your snakes reached every fruit!',uz:'Ilonlaringiz hamma mevaga yetdi!',ru:'Твои змейки добрались до всех фруктов!',ar:'وصلت ثعابينك إلى كل الفواكه!'},
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ const COLS=['#C8553D','#2E7DAF','#E2B33C','#4F8A4B','#8A5BA6','#D9822B'];const FRUIT=['apple','orange','grapes','banana','lemon'];
+ const tr=()=>tier(ctx,6);// 0–1 dates, to 10 · 2–3 bars, to 10/15 · 4–5 numerals, to 20
+ const MAX=()=>[10,10,10,15,20,20][tr()];const look=()=>tr()<=1?'date':tr()<=3?'bar':'num';
+ let items=[],ix=0,miss=0,it=null;
+ function mk(kind){const M=MAX();if(kind==='add'){const x=K14.R(3,M),a=K14.R(1,x-1);return{kind,a,b:x-a,x}}const a=K14.R(4,M),b=K14.R(1,Math.min(a-1,tr()<2?4:9));return{kind,a,b,x:a-b}}
+ function round(){LF.stop();ctx.busy=false;const sub=tr()>=1;const kinds=sub?shuffle(['add','sub',K14.pick(['add','sub'])]):['add','add','add'];
+  items=kinds.map(mk);ix=0;miss=0;start()}
+ function start(){it=items[ix];it.bad=new Set();it.hint=K14.hints([()=>t('h1'),()=>t('h2',{lo:Math.max(1,it.b-1),hi:it.b+1}),()=>it.kind==='add'?t('h3',{a:it.a,b:it.b,seq:[...Array(it.b)].map((_,i)=>it.a+i+1).join(', ')}):t('h3s',{a:it.a,x:it.x,b:it.b,seq:[...Array(it.b+1)].map((_,i)=>it.a-i).join(', ')})]);
+  it.ph=K14.phase(p,'bs-'+it.kind+'-'+look());it.sel=null;it.done=false;
+  const M=MAX();if(it.ph==='wedo'){it.opts=shuffle([it.b,it.b+(it.b>1&&Math.random()<.5?-1:1)])}
+  else{const s=new Set([it.b]);[it.b-1,it.b+1,it.kind==='add'?it.x:it.a,it.b+2].filter(v=>v>=1&&v<=M).forEach(v=>{if(s.size<4)s.add(v)});while(s.size<3)s.add(K14.R(1,M));it.opts=shuffle([...s])}
+  draw();autoSay(prompt());if(it.ph==='watch')LF.later(()=>{it.sel=it.b;it.done=true;draw();autoSay(watchText())},1400)}
+ const prompt=()=>it.ph==='watch'?K14.t({},'watch'):it.kind==='add'?t('addQ',{x:it.x}):t('subQ',{x:it.x});
+ const watchText=()=>t(it.kind==='add'?'watchAdd':'watchSub',{a:it.a,b:it.b,x:it.x});
+ function snake(start,len,col,cls='',cut=0){const M=MAX(),L=look();const left=start/M*100,w=len/M*100;
+  const head=`<span class="hd"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="${col}"/><path d="M8 11 q2 -2 4 0 M14 11 q2 -2 4 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>`;
+  if(L==='num')return `<div class="snake num ${cls}" style="left:${left}%;width:${w}%;background:${col}">${len}</div>`;
+  return `<div class="snake ${L==='bar'?'sbar':''} ${cls}" style="left:${left}%;width:${w}%">${[...Array(len)].map((_,i)=>`<span class="b ${i>=len-cut?'cut':''}" style="background:${L==='date'?'transparent':(i%10<5?col:'#fff')};${L==='bar'?`border:1px solid ${col}`:''}">${L==='date'?'<img src="art/stk-dates.webp" alt="">':''}</span>`).join('')}${head}</div>`}
+ function draw(){const el=ctx.el,M=MAX();const sel=it.sel;const fr=FRUIT[ix%FRUIT.length];
+  let sn='';if(it.kind==='add'){sn=snake(0,it.a,COLS[0]);if(sel!=null)sn+=snake(it.a,sel,COLS[1],it.done?'':'ghost')}
+  else{sn=snake(0,it.a,COLS[2],'',sel!=null?Math.min(sel,it.a):0)}
+  const ticks=[...Array(M+1)].map((_,i)=>M<=10||i%5===0||i===it.x?`<span class="tick" style="left:${i/M*100}%">${i}</span>`:'').join('');
+  const eq=it.done?`${it.a} ${it.kind==='add'?'+':'−'} ${it.b} = ${it.x}`:`${it.a} ${it.kind==='add'?'+':'−'} ? = ${it.x}`;
+  el.innerHTML=`<div class="k14 bs">${K14.dots(items.length,ix)}${K14.phaseTag(it.ph)}<p class="prompt"${LA}>${esc(it.ph==='watch'&&it.done?watchText():it.ph==='wedo'?t('wedo'):prompt())}</p>
+  <div class="eq" dir="ltr">${eq}</div>
+  <div class="line" dir="ltr"><div class="axis"></div>${ticks}<div class="fruit" style="left:${it.x/M*100}%"><img src="art/stk-${fr}.webp" alt=""></div>${sn}</div>
+  ${it.ph==='watch'?(it.done?`<div class="k14bar"><button class="btn pri" id="bsn"${LA}>${esc(K14.t({},'next'))} →</button></div>`:''):
+  `<div class="ch" id="bsch" dir="ltr">${it.opts.map(v=>`<button data-v="${v}" class="${sel===v?'on':''}" ${it.bad.has(v)||it.done?'disabled':''}>${v}</button>`).join('')}</div>
+  ${it.done?'':`<div class="k14bar"><button class="btn pri" id="bsck"${LA}>✓ ${esc(K14.t({},'check'))}</button><button class="btn sm" id="bsh"${LA}>${esc(K14.t({},'hint'))}</button></div>`}`}
+  <div id="bshint"></div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+  $$('#bsch button',el).forEach(b=>b.onclick=()=>{it.sel=+b.dataset.v;sfx('tap');draw()});
+  if($('#bsck'))$('#bsck').onclick=check;if($('#bsn'))$('#bsn').onclick=()=>{K14.phaseDone(p,'bs-'+it.kind+'-'+look());next()};
+  if($('#bsh'))$('#bsh').onclick=()=>{miss++;it.hinted=true;const h=it.hint.next();$('#bshint',el).innerHTML=`<div class="hintb"${LA}>${esc(h)}</div>`;autoSay(h)}}
+ function check(){const v=it.sel;if(v==null)return;const first=!it.bad.size&&!it.hinted;
+  if(v===it.b){sfx('good');it.done=true;draw();K14.fb(ctx.el,t('ok',{a:it.a,op:it.kind==='add'?'+':'−',b:it.b,x:it.x}));
+   K14.review(p,ctx.id,`${it.a} ${it.kind==='add'?'+':'−'} ? = ${it.x}`,it.opts.map(String),it.opts.indexOf(it.b),first,null,it.kind==='add'?'addition':'subtraction');
+   try{logQ(p,{act:ctx.id,q:`${it.a}${it.kind==='add'?'+':'-'}?=${it.x}`,given:String(v),correct:String(it.b),ok:true,first})}catch(e){}
+   if(it.ph==='wedo')K14.phaseDone(p,'bs-'+it.kind+'-'+look());else if(first&&it.ph==='you')K14.phaseDone(p,'bs-'+it.kind+'-'+look());
+   if(K14.whyDue(p)){const rs=shuffle([t(it.kind==='add'?'w1':'w1s',{a:it.a,b:it.b,x:it.x}),t('w2'),t('w3')]);LF.later(()=>K14.why($('.k14',ctx.el),rs,rs.indexOf(t(it.kind==='add'?'w1':'w1s',{a:it.a,b:it.b,x:it.x})),next),900);return}
+   LF.later(next,1500);return}
+  miss++;it.bad.add(v);it.sel=null;sfx('tap');let m;
+  if(it.kind==='add'){if(v===it.x)m=t('isX',{x:it.x,a:it.a});else if(v>it.b)m=t('long',{d:v-it.b});else m=t('short',{d:it.b-v})}
+  else m=t('subLong',{c:v,r:it.a-v,x:it.x});
+  draw();K14.fb(ctx.el,K14.t({},'almost')+' '+m,1)}
+ function next(){ix++;if(ix<items.length)start();else ctx.win(t('win'),miss===0,round,'addition and subtraction')}
+ round();
+}});
+// ---------- 7. Path Builder (Coding, ages 5–9) — research concept #7 (P1) ----------
+// 4–6 picture command tiles placed by tap → Run → watch the camel follow the plan → debug.
+// Concept order by level: sequence (1–10) → loops (11–20) → conditionals (21–30). The first level of each concept is a
+// worked example (#52); hints after 2 failed runs fade from pointing to modelling (#51 #54); stars only the first time
+// a level is mastered (#107); ages 7+ sometimes get "Why does this work?" (#58).
+G('pathbuilder',{title:'Path Builder',subj:'Coding',ages:[5,9],
+ desc:'Plan the camel’s path with picture tiles, press Run and fix your plan until it reaches the lantern.',
+ t4:{en:'Path Builder',uz:'Yoʻl quruvchi',ru:'Строитель пути',ar:'بنّاء المسار'},
+ d4:{en:'Plan the camel’s path with picture tiles, press Run and fix your plan until it reaches the lantern.',uz:'Tuyaning yoʻlini rasmli plitkalar bilan rejalashtiring, «Boshlash»ni bosing va fonusga yetguncha rejani tuzating.',ru:'Составь путь верблюда из плиток-картинок, нажми «Пуск» и исправляй план, пока он не дойдёт до фонаря.',ar:'خطّط مسار الجمل بقطع مصوّرة، واضغط «تشغيل»، وأصلح خطتك حتى يصل إلى الفانوس.'},
+ how:{en:'Tap the tiles to build a plan: step, turn left, turn right, jump. Then tap Run and watch. If the camel goes the wrong way, tap a tile in your plan to remove it and try again.',uz:'Reja tuzish uchun plitkalarni bosing: qadam, chapga burilish, oʻngga burilish, sakrash. Soʻng «Boshlash»ni bosib kuzating. Tuya notoʻgʻri yursa, rejadagi plitkani bosib olib tashlang va yana urining.',ru:'Нажимай на плитки, чтобы составить план: шаг, поворот налево, поворот направо, прыжок. Потом нажми «Пуск» и смотри. Если верблюд пошёл не туда, нажми на плитку в плане, чтобы убрать её, и попробуй снова.',ar:'اضغط القطع لتبني خطة: خطوة، انعطف يسارًا، انعطف يمينًا، اقفز. ثم اضغط «تشغيل» وشاهد. إذا ذهب الجمل في الاتجاه الخطأ، اضغط قطعة في خطتك لتزيلها وحاول مرة أخرى.'},
+ run(ctx){K14.css();
+ css('pbcss',`.pb .pgrid{display:grid;gap:3px;margin:6px auto;width:min(90vw,360px);background:#C9B48A;padding:3px;border-radius:12px}
+  .pb .pgrid div{aspect-ratio:1;background:#F3E6C8;border-radius:6px;position:relative;display:grid;place-items:center;overflow:hidden;min-width:0;min-height:0}
+  .pb .pgrid div.path{background:#FFF3D6}.pb .pgrid div.hl{box-shadow:inset 0 0 0 3px #C8553D}.pb .pgrid div img{max-width:82%;max-height:82%;object-fit:contain}
+  .pb .pgrid div .face{position:absolute;width:0;height:0;border:8px solid transparent}
+  .pb .rock{width:70%;height:55%;background:#8D8576;border-radius:45% 50% 40% 45%}
+  .pb .prog{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:62px;padding:6px;border:3px dashed var(--line);border-radius:14px;margin:6px auto;max-width:560px}
+  .pb .pal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .pb .tl{min-width:56px;height:56px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:24px;font-weight:900;display:grid;place-items:center;padding:0 6px;color:var(--ink)}
+  .pb .tl.rep{background:#E3E7D6}.pb .tl.end{background:#E3E7D6;font-size:16px}.pb .tl.cond{background:#F2E6CC;font-size:18px}.pb .tl.cur{box-shadow:0 0 0 3px var(--brass)}
+  .pb .tl.in{margin-left:10px}.pb .lim{font-size:14px;color:var(--mut);font-weight:700}`);
+ const T={
+  goal:{en:'Plan a path for the camel to reach the lantern.',uz:'Tuya fonusga yetishi uchun yoʻl rejalashtiring.',ru:'Спланируй путь верблюда к фонарю.',ar:'خطّط طريقًا ليصل الجمل إلى الفانوس.'},
+  run:{en:'Run',uz:'Boshlash',ru:'Пуск',ar:'تشغيل'},clear:{en:'Clear',uz:'Tozalash',ru:'Очистить',ar:'امسح'},
+  plan:{en:'Your plan (tap a tile to remove it)',uz:'Rejangiz (olib tashlash uchun plitkani bosing)',ru:'Твой план (нажми на плитку, чтобы убрать)',ar:'خطتك (اضغط قطعة لإزالتها)'},
+  lim:{en:'Use at most {n} tiles.',uz:'Koʻpi bilan {n} ta plitka ishlating.',ru:'Используй не больше {n} плиток.',ar:'استخدم {n} قطع على الأكثر.'},
+  tooMany:{en:'That plan has too many tiles. Can a Repeat tile do the same steps for you?',uz:'Bu rejada plitka juda koʻp. «Takrorlash» plitkasi shu qadamlarni siz uchun bajara oladimi?',ru:'В плане слишком много плиток. Может, плитка «Повтор» сделает те же шаги за тебя?',ar:'في الخطة قطع كثيرة جدًا. هل تستطيع قطعة «كرّر» أن تفعل الخطوات نفسها عنك؟'},
+  watchT:{en:'Here is a plan that works. Tap Run and watch each tile.',uz:'Mana ishlaydigan reja. «Boshlash»ni bosing va har bir plitkani kuzating.',ru:'Вот план, который работает. Нажми «Пуск» и следи за каждой плиткой.',ar:'هذه خطة تعمل. اضغط «تشغيل» وراقب كل قطعة.'},
+  wedoT:{en:'The first part of the plan is done. Finish it!',uz:'Rejaning birinchi qismi tayyor. Uni tugating!',ru:'Первая часть плана готова. Закончи её!',ar:'الجزء الأول من الخطة جاهز. أكمله!'},
+  bump:{en:'Bump! The camel hit a rock. A jump tile goes over rocks.',uz:'Toʻqnashdi! Tuya toshga urildi. «Sakrash» plitkasi toshdan oshib oʻtadi.',ru:'Бум! Верблюд упёрся в камень. Плитка «прыжок» перепрыгивает камни.',ar:'اصطدام! اصطدم الجمل بصخرة. قطعة القفز تعبر فوق الصخور.'},
+  edge:{en:'Oops, that would leave the field. Look at which way the camel faces.',uz:'Voy, bu maydondan chiqib ketadi. Tuya qaysi tomonga qarab turganiga qarang.',ru:'Ой, так он выйдет за поле. Посмотри, куда смотрит верблюд.',ar:'أوه، هذا سيخرجه من الملعب. انظر إلى أي اتجاه يتجه الجمل.'},
+  short:{en:'The plan ended before the lantern. Where did it stop?',uz:'Reja fonusga yetmay tugadi. U qayerda toʻxtadi?',ru:'План закончился раньше фонаря. Где он остановился?',ar:'انتهت الخطة قبل الفانوس. أين توقف؟'},
+  noend:{en:'Each Repeat needs an End tile after the steps it repeats.',uz:'Har bir «Takrorlash»dan keyin takrorlanadigan qadamlar va «Tugadi» plitkasi kerak.',ru:'После каждого «Повтора» и его шагов нужна плитка «Конец».',ar:'كل «كرّر» يحتاج قطعة «نهاية» بعد الخطوات التي يكررها.'},
+  yes:{en:'The camel reached the lantern!',uz:'Tuya fonusga yetdi!',ru:'Верблюд дошёл до фонаря!',ar:'وصل الجمل إلى الفانوس!'},
+  h1:{en:'Hint: watch the red square. That is where your plan first goes a different way.',uz:'Yordam: qizil katakka qarang. Rejangiz aynan shu yerda birinchi marta boshqa tomonga ketadi.',ru:'Подсказка: смотри на красную клетку. Там план впервые уходит не туда.',ar:'تلميح: انظر إلى المربع الأحمر. هناك تذهب خطتك أول مرة في اتجاه آخر.'},
+  h2:{en:'Hint: here is the first half of a plan that works.',uz:'Yordam: mana ishlaydigan rejaning birinchi yarmi.',ru:'Подсказка: вот первая половина рабочего плана.',ar:'تلميح: هذا النصف الأول من خطة تعمل.'},
+  h3:{en:'Hint: here is a whole plan that works. Run it and watch.',uz:'Yordam: mana toʻliq ishlaydigan reja. Ishga tushirib kuzating.',ru:'Подсказка: вот целый рабочий план. Запусти и посмотри.',ar:'تلميح: هذه خطة كاملة تعمل. شغّلها وشاهد.'},
+  wyL:{en:'The same steps happen again and again, so Repeat does them for us.',uz:'Bir xil qadamlar qayta-qayta takrorlanadi, shuning uchun «Takrorlash» ularni biz uchun bajaradi.',ru:'Одни и те же шаги повторяются снова и снова, поэтому «Повтор» делает их за нас.',ar:'الخطوات نفسها تتكرر مرة بعد مرة، لذلك «كرّر» يفعلها عنا.'},
+  wyC:{en:'The smart step checks for a rock each time, so it jumps only when it needs to.',uz:'Aqlli qadam har safar toshni tekshiradi, shuning uchun faqat kerak boʻlganda sakraydi.',ru:'Умный шаг каждый раз проверяет, есть ли камень, и прыгает только когда нужно.',ar:'الخطوة الذكية تفحص وجود صخرة كل مرة، فتقفز فقط عند الحاجة.'},
+  wyS:{en:'Each tile moves the camel one step closer, in the right order.',uz:'Har bir plitka tuyani toʻgʻri tartibda bir qadam yaqinlashtiradi.',ru:'Каждая плитка приближает верблюда на шаг, в правильном порядке.',ar:'كل قطعة تقرّب الجمل خطوة، بالترتيب الصحيح.'},
+  wyX1:{en:'Because camels like lanterns.',uz:'Chunki tuyalar fonusni yaxshi koʻradi.',ru:'Потому что верблюды любят фонари.',ar:'لأن الجمال تحب الفوانيس.'},
+  wyX2:{en:'Because a longer plan is always better.',uz:'Chunki uzun reja har doim yaxshiroq.',ru:'Потому что длинный план всегда лучше.',ar:'لأن الخطة الأطول دائمًا أفضل.'},
+  win:{en:'Great plan!',uz:'Ajoyib reja!',ru:'Отличный план!',ar:'خطة رائعة!'},
+  L:{en:'Turn left',uz:'Chapga',ru:'Налево',ar:'يسارًا'},R:{en:'Turn right',uz:'Oʻngga',ru:'Направо',ar:'يمينًا'},F:{en:'Step',uz:'Qadam',ru:'Шаг',ar:'خطوة'},J:{en:'Jump',uz:'Sakrash',ru:'Прыжок',ar:'قفز'},
+  S:{en:'Smart step: jump if a rock is ahead, else step',uz:'Aqlli qadam: oldinda tosh boʻlsa sakra, boʻlmasa qadam tashla',ru:'Умный шаг: если впереди камень — прыгай, иначе шагай',ar:'خطوة ذكية: اقفز إن كانت أمامك صخرة، وإلا فاخطُ'},
+  E:{en:'End of repeat',uz:'Takrorlash tugadi',ru:'Конец повтора',ar:'نهاية التكرار'},P:{en:'Repeat {n} times',uz:'{n} marta takrorlash',ru:'Повторить {n} раза',ar:'كرّر {n} مرات'},
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ const N=6,DX=[0,1,0,-1],DY=[-1,0,1,0];// facing 0 up,1 right,2 down,3 left
+ const ICO={F:'⬆',L:'↶',R:'↷',J:'⤴',S:'🪨?',E:'⏹'};
+ const concept=()=>ctx.lvl<=10?'seq':ctx.lvl<=20?'loop':'cond';
+ const inG=(x,y)=>x>=0&&y>=0&&x<N&&y<N;
+ let solved=false,L=null,prog=[],fails=0,hint=null,running=false,hl=null,state=null,curTile=-1,ph='you';
+ // ---------- level generation ----------
+ function walk(segs){// segs: [[turn,len],...] from a start; returns cells or null
+  for(let tries=0;tries<200;tries++){let x=K14.R(0,N-1),y=K14.R(0,N-1),d=K14.R(0,3);const sx=x,sy=y,sd=d,cells=[[x,y]];let ok=true;
+   for(const [tn,len] of segs){d=(d+tn+4)%4;for(let i=0;i<len;i++){x+=DX[d];y+=DY[d];if(!inG(x,y)||cells.some(c=>c[0]===x&&c[1]===y)){ok=false;break}cells.push([x,y])}if(!ok)break}
+   if(ok)return{sx,sy,sd,cells,gx:x,gy:y}}return null}
+ function mkSeq(){const lv=ctx.lvl,turns=lv<=3?1:lv<=6?2:3;let segs=[[0,K14.R(1,3)]];for(let i=0;i<turns;i++)segs.push([K14.pick([-1,1]),K14.R(1,3)]);
+  const w=walk(segs);if(!w)return mkSeq();const rocks=[];
+  // from level 5, a rock on a straight run of 2+ needs a jump
+  let sol=[];segs.forEach(([tn,len],si)=>{if(tn)sol.push(tn<0?'L':'R');let k=0;while(k<len){if(lv>=5&&!rocks.length&&len-k>=2&&Math.random()<.6){const idx=1+segs.slice(0,si).reduce((s,q)=>s+q[1],0)+k;rocks.push(w.cells[idx]);sol.push('J');k+=2}else{sol.push('F');k++}}});
+  return{...w,rocks,sol,lim:null,pal:lv>=5?['F','L','R','J']:['F','L','R']}}
+ function mkLoop(){const lv=ctx.lvl;const pats=[{body:[['F',2],['R',1]],n:3},{body:[['F',1],['L',1],['F',1],['R',1]],n:3},{body:[['F',1],['R',1],['F',1],['L',1]],n:3}];
+  for(let k=0;k<50;k++){const pt=lv<=13?pats[0]:K14.pick(pats.slice(0,3));const n=pt.n;const flat=[];for(let r=0;r<n;r++)pt.body.forEach(([c,m])=>{for(let i=0;i<m;i++)flat.push(c)});
+   const w=simWalk(flat);if(!w)continue;const body=pt.body.flatMap(([c,m])=>Array(m).fill(c));const sol=['P'+n,...body,'E'];
+   return{...w,rocks:[],sol,lim:sol.length+1,pal:['F','L','R','P2','P3','P4','E']}}return mkSeq()}
+ function mkCond(){for(let k=0;k<80;k++){const len=K14.R(4,5);const w=walk([[0,len]]);if(!w)continue;const rocks=[];
+   for(let i=1;i<len;i++)if(Math.random()<.4&&!rocks.some(r=>Math.abs(w.cells.indexOf(r)-i)<2)&&i+1<=len)rocks.push(w.cells[i]);if(!rocks.length)continue;
+   // smart step moves 1, or jumps 2 over a rock; count how many smart steps reach the goal
+   let pos=0,n=0;while(pos<len){const nxt=w.cells[pos+1];pos+=rocks.includes(nxt)?2:1;n++}if(pos!==len)continue;
+   return{...w,rocks,sol:['P'+Math.min(4,n),'S','E',...Array(Math.max(0,n-4)).fill('S')],lim:3+Math.max(0,n-4),pal:['F','J','S','P2','P3','P4','E']}}return mkSeq()}
+ function simWalk(flat){for(let tries=0;tries<200;tries++){let x=K14.R(0,N-1),y=K14.R(0,N-1),d=K14.R(0,3);const sx=x,sy=y,sd=d,cells=[[x,y]];let ok=true;
+   for(const c of flat){if(c==='L')d=(d+3)%4;else if(c==='R')d=(d+1)%4;else{x+=DX[d];y+=DY[d];if(!inG(x,y)||cells.some(q=>q[0]===x&&q[1]===y)){ok=false;break}cells.push([x,y])}}
+   if(ok)return{sx,sy,sd,cells,gx:x,gy:y}}return null}
+ // ---------- interpreter ----------
+ function expand(pr){const out=[];const st=[];for(let i=0;i<pr.length;i++){const c=pr[i];if(c[0]==='P')st.push({n:+c.slice(1),from:out.length,i});else if(c==='E'){const s=st.pop();if(!s)return{err:'noend'};const body=out.slice(s.from);for(let r=1;r<s.n;r++)out.push(...body)}else out.push({c,i})}
+  if(st.length)return{err:'noend'};return{ops:out}}
+ function exec(pr){const ex=expand(pr);if(ex.err)return{err:ex.err,trace:[]};let x=L.sx,y=L.sy,d=L.sd;const tr=[{x,y,d,i:-1}];const rock=(a,b)=>L.rocks.some(r=>r[0]===a&&r[1]===b);
+  for(const o of ex.ops){let c=o.c;if(c==='S')c=rock(x+DX[d],y+DY[d])?'J':'F';
+   if(c==='L')d=(d+3)%4;else if(c==='R')d=(d+1)%4;
+   else if(c==='F'){const nx=x+DX[d],ny=y+DY[d];if(!inG(nx,ny))return{err:'edge',trace:tr,at:[nx,ny]};if(rock(nx,ny))return{err:'bump',trace:tr,at:[nx,ny]};x=nx;y=ny}
+   else if(c==='J'){const nx=x+2*DX[d],ny=y+2*DY[d];if(!inG(nx,ny))return{err:'edge',trace:tr,at:[nx,ny]};x=nx;y=ny}
+   tr.push({x,y,d,i:o.i});if(x===L.gx&&y===L.gy)return{ok:true,trace:tr}}
+  return{err:'short',trace:tr}}
+ // ---------- screen ----------
+ function round(){LF.stop();ctx.busy=false;const c=concept();L=c==='seq'?mkSeq():c==='loop'?mkLoop():mkCond();fails=0;running=false;solved=false;hl=null;curTile=-1;
+  ph=K14.phase(p,'pb-'+c);prog=ph==='watch'?[...L.sol]:ph==='wedo'?L.sol.slice(0,Math.ceil(L.sol.length/2)):[];
+  if(L.sol[0]&&L.sol[0][0]==='P'&&ph==='wedo')prog=L.sol.slice(0,Math.max(2,Math.ceil(L.sol.length/2)));
+  hint=K14.hints([()=>t('h1'),()=>{prog=L.sol.slice(0,Math.ceil(L.sol.length/2));return t('h2')},()=>{prog=[...L.sol];return t('h3')}]);
+  state={x:L.sx,y:L.sy,d:L.sd};draw();autoSay(ph==='watch'?t('watchT'):ph==='wedo'?t('wedoT'):t('goal'))}
+ const tileL=c=>c[0]==='P'?t('P',{n:c.slice(1)}):t(c);
+ const tileH=(c,i,cls='')=>`<button class="tl ${c[0]==='P'?'rep':c==='E'?'end':c==='S'?'cond':''} ${cls}" ${i!=null?`data-i="${i}"`:`data-c="${c}"`} aria-label="${esc(tileL(c))}" title="${esc(tileL(c))}">${c[0]==='P'?'↻'+c.slice(1):ICO[c]}</button>`;
+ function draw(msg,bad){const el=ctx.el;const onPath=new Set(L.cells.map(c=>c.join(',')));let depth=0;
+  const cells=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=x+','+y;const me=state.x===x&&state.y===y,goal=L.gx===x&&L.gy===y,rk=L.rocks.some(r=>r[0]===x&&r[1]===y);
+   const fc=['border-bottom-color:#C8553D;top:-4px','border-left-color:#C8553D;right:-4px','border-top-color:#C8553D;bottom:-4px','border-right-color:#C8553D;left:-4px'][state.d];
+   cells.push(`<div class="${ph!=='you'||age<7?onPath.has(k)?'path':'':''} ${hl&&hl[0]===x&&hl[1]===y?'hl':''}">${me?`<img src="art/stk-camel.webp" alt=""><span class="face" style="${fc}"></span>`:goal?'<img src="art/stk-lantern.webp" alt="">':rk?'<span class="rock"></span>':''}</div>`)}
+  el.innerHTML=`<div class="k14 pb">${K14.phaseTag(ph)}<p class="prompt"${LA}>${esc(ph==='watch'?t('watchT'):ph==='wedo'?t('wedoT'):t('goal'))}</p>
+  <div class="pgrid" style="grid-template-columns:repeat(${N},1fr)" dir="ltr">${cells.join('')}</div>
+  <p class="lim"${LA}>${esc(t('plan'))}${L.lim?' · '+esc(t('lim',{n:L.lim})):''}</p>
+  <div class="prog" id="pbp" dir="ltr">${prog.map((c,i)=>{const h=tileH(c,i,(i===curTile?'cur ':'')+(depth>0&&c!=='E'?'in':''));if(c[0]==='P')depth++;if(c==='E')depth=Math.max(0,depth-1);return h}).join('')}</div>
+  <div class="pal" id="pbpal" dir="ltr">${L.pal.map(c=>tileH(c)).join('')}</div>
+  <div class="k14bar"><button class="btn pri" id="pbr"${LA}>▶ ${esc(t('run'))}</button><button class="btn sm" id="pbc"${LA}>${esc(t('clear'))}</button>${fails>=2&&ph==='you'?`<button class="btn sm" id="pbh"${LA}>${esc(K14.t({},'hint'))}</button>`:''}</div>
+  <div id="pbhint"></div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+  if(msg)K14.fb(el,msg,bad);
+  $$('#pbpal [data-c]',el).forEach(b=>b.onclick=()=>{if(running)return;prog.push(b.dataset.c);sfx('tap');reset()});
+  $$('#pbp [data-i]',el).forEach(b=>b.onclick=()=>{if(running||ph==='watch')return;prog.splice(+b.dataset.i,1);sfx('tap');reset()});
+  $('#pbr').onclick=runIt;$('#pbc').onclick=()=>{if(running||ph==='watch')return;prog=[];reset()};
+  if(solved)$$('#pbr,#pbc,#pbh,#pbpal .tl,#pbp .tl',el).forEach(b=>b.disabled=true);
+  if($('#pbh'))$('#pbh').onclick=()=>{if(running)return;const h=hint.next();if(hint.used()===1){const r=exec(prog);hl=firstOff(r)}reset();$('#pbhint',ctx.el).innerHTML=`<div class="hintb"${LA}>${esc(h)}</div>`;autoSay(h)}}
+ function reset(){state={x:L.sx,y:L.sy,d:L.sd};curTile=-1;draw()}
+ function firstOff(r){const ok=new Set(L.cells.map(c=>c.join(',')));for(const s of r.trace)if(!ok.has(s.x+','+s.y))return[s.x,s.y];return r.at||null}
+ function runIt(){if(running||!prog.length)return;running=true;hl=null;const r=exec(prog);let k=0;
+  const step=()=>{if(k<r.trace.length){const s=r.trace[k];state={x:s.x,y:s.y,d:s.d};curTile=s.i;draw();sfx('tap');k++;LF.later(step,ph==='watch'?650:420);return}
+   running=false;curTile=-1;
+   if(r.ok){if(L.lim&&prog.length>L.lim){draw(t('tooMany'),1);fails++;return}
+    running=true;solved=true;sfx('good');const opt=L.sol.length;const stars=prog.length<=opt?3:prog.length<=opt+2?2:1;const first=fails===0&&ph==='you';
+    if(ph!=='you'||first)K14.phaseDone(p,'pb-'+concept());
+    try{logQ(p,{act:ctx.id,q:'Path '+concept()+' L'+ctx.lvl,given:prog.join(' '),correct:L.sol.join(' '),ok:true,first})}catch(e){}
+    const give=first&&K14.firstStar(p,'pb',ctx.lvl);draw(t('yes'));
+    const fin=()=>ctx.win(t('win'),first,round,'algorithms',give?{stars}:{});
+    if(ph==='you'&&K14.whyDue(p)){const right=t(concept()==='loop'?'wyL':concept()==='cond'?'wyC':'wyS');const rs=shuffle([right,t('wyX1'),t('wyX2')]);K14.why($('.k14',ctx.el),rs,rs.indexOf(right),fin)}else LF.later(fin,900);return}
+   fails++;if(r.err==='noend'){draw(t('noend'),1);return}draw(K14.t({},'almost')+' '+t(r.err),1);if(r.at&&inG(...r.at)){hl=r.at;draw(K14.t({},'almost')+' '+t(r.err),1)}};
+  step()}
+ round();
+}});
+// ---------- 8. Talking Letters Workshop (Words & spelling, ages 5–8) — research concept #8 (P2) ----------
+// Tap letters that say their sounds into a word → the meaning picture appears after it is built (#26, picture after reading)
+// → the word joins the child's word collection and Daily Review (#1 #2) → collected words come back later to rebuild
+// from memory, with no faint guide letters (#66 generation, #17). Word length grows with the level: 3 → 4 → 5 … letters.
+function tlTiles(w,lang){const s=String(w);if(lang==='uz'){const out=[];for(let i=0;i<s.length;i++){const d=s.slice(i,i+2);if(['sh','ch','ng','oʻ','gʻ','Oʻ','Gʻ','Sh','Ch'].includes(d)){out.push(d);i++}else if(!/[\s\-]/.test(s[i]))out.push(s[i])}return out}
+ return [...s.replace(/[ً-ْٰ]/g,'')].filter(c=>!/[\s\-]/.test(c))}
+G('talkletters',{title:'Talking Letters Workshop',subj:'Language',ages:[5,8],
+ desc:'Letters say their sounds as you build a word. Then see what the word means and keep it in your collection.',
+ t4:{en:'Talking Letters Workshop',uz:'Gapiradigan harflar ustaxonasi',ru:'Мастерская говорящих букв',ar:'ورشة الحروف الناطقة'},
+ d4:{en:'Letters say their sounds as you build a word. Then see what the word means and keep it in your collection.',uz:'Soʻz yasayotganingizda harflar oʻz tovushini aytadi. Soʻng soʻz maʼnosini koʻring va uni toʻplamingizga qoʻshing.',ru:'Буквы произносят свои звуки, пока ты собираешь слово. Потом увидишь, что оно значит, и сохранишь его в коллекции.',ar:'تقول الحروف أصواتها وأنت تبني الكلمة. ثم ترى معناها وتحفظها في مجموعتك.'},
+ how:{en:'Listen to the word. Tap the letters in order to fill the boxes. Each letter says its sound. When the word is built, its picture appears. Words you build come back later to build from memory.',uz:'Soʻzni tinglang. Kataklarni toʻldirish uchun harflarni tartib bilan bosing. Har bir harf oʻz tovushini aytadi. Soʻz yasalgach, uning rasmi chiqadi. Yasagan soʻzlaringiz keyinroq yoddan yasash uchun qaytadi.',ru:'Послушай слово. Нажимай на буквы по порядку, чтобы заполнить окошки. Каждая буква говорит свой звук. Когда слово собрано, появляется картинка. Собранные слова потом вернутся, чтобы собрать их по памяти.',ar:'استمع إلى الكلمة. اضغط الحروف بالترتيب لتملأ المربعات. كل حرف يقول صوته. عندما تكتمل الكلمة تظهر صورتها. الكلمات التي تبنيها تعود لاحقًا لتبنيها من الذاكرة.'},
+ run(ctx){K14.css();
+ css('tlcss',`.tlw .slots,.tlw .tray{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+  .tlw .slots span{width:50px;height:58px;border-bottom:4px solid var(--brass);font-size:32px;font-weight:900;display:grid;place-items:center;color:var(--ink)}
+  .tlw .slots span.g{color:#D8CBB0}.tlw .tray button{width:58px;height:58px;border-radius:14px;border:3px solid var(--line);background:#FFF8EA;font-size:28px;font-weight:900;color:var(--ink)}
+  .tlw .tray button:disabled{opacity:.25}.tlw .mean{width:140px;height:140px;margin:0 auto;animation:tlin .5s ease-out}.tlw .mean img{width:100%;height:100%;object-fit:contain}
+  @keyframes tlin{from{transform:scale(.3);opacity:0}}.tlw .coll{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px}.tlw .coll span{background:var(--soft);border-radius:999px;padding:3px 10px;font-weight:700;font-size:14px}`);
+ const T={
+  build:{en:'Build the word you hear.',uz:'Eshitgan soʻzingizni yasang.',ru:'Собери слово, которое слышишь.',ar:'ركّب الكلمة التي تسمعها.'},
+  memory:{en:'From memory! Build this word.',uz:'Yoddan! Bu soʻzni yasang.',ru:'По памяти! Собери это слово.',ar:'من الذاكرة! ركّب هذه الكلمة.'},
+  hear:{en:'Hear the word',uz:'Soʻzni eshitish',ru:'Послушать слово',ar:'اسمع الكلمة'},
+  undo:{en:'Undo',uz:'Bekor qilish',ru:'Убрать',ar:'تراجع'},
+  wrong:{en:'Listen again: the next sound is not “{s}”. Try another letter.',uz:'Yana tinglang: keyingi tovush «{s}» emas. Boshqa harfni sinang.',ru:'Послушай ещё: следующий звук не «{s}». Попробуй другую букву.',ar:'استمع مرة أخرى: الصوت التالي ليس «{s}». جرّب حرفًا آخر.'},
+  built:{en:'You built “{w}”! It goes in your collection.',uz:'Siz «{w}» soʻzini yasadingiz! U toʻplamingizga qoʻshildi.',ru:'Ты собрал «{w}»! Слово попадает в коллекцию.',ar:'ركّبت «{w}»! أُضيفت إلى مجموعتك.'},
+  coll:{en:'My words: {n}',uz:'Mening soʻzlarim: {n}',ru:'Мои слова: {n}',ar:'كلماتي: {n}'},
+  win:{en:'Wonderful word building!',uz:'Ajoyib soʻz yasadingiz!',ru:'Отлично собираешь слова!',ar:'بناء كلمات رائع!'},
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,LF=K14.life(ctx),UL=langAttr();
+ const lang=['en','uz','ru','ar'].includes(ctx.lang)?ctx.lang:'en',LA=langAttr(lang);
+ p.k14=p.k14||{};const S=p.k14.tl=p.k14.tl||{};const coll=S[lang]=S[lang]||[];
+ const len=()=>Math.min(8,3+tier(ctx,6));
+ const all=VOCAB.filter(v=>hasArt(v)&&v[lang]&&v.th!=='deen');
+ const fit=n=>all.filter(v=>tlTiles(v[lang],lang).length===n);
+ const sndOf=c=>lang==='en'?(SB_PH[c.toLowerCase()]||c):lang==='ru'&&typeof sb_ruC==='function'?sb_ruC(c):lang==='ar'?c+'َ':c;
+ let items=[],ix=0,miss=0,it=null;
+ function round(){LF.stop();ctx.busy=false;let n=len(),pool=fit(n);while(pool.length<3&&n>3){n--;pool=fit(n)}
+  const fresh=shuffle(pool.filter(v=>!coll.includes(v.en)));const old=shuffle(all.filter(v=>coll.includes(v.en)&&tlTiles(v[lang],lang).length<=len()));
+  items=[...fresh.slice(0,old.length?2:3).map(v=>({v,mem:false})),...old.slice(0,1).map(v=>({v,mem:true}))];if(!items.length)items=shuffle(all).slice(0,3).map(v=>({v,mem:false}));
+  items=shuffle(items);ix=0;miss=0;start()}
+ function start(){it=items[ix];it.tiles=tlTiles(it.v[lang],lang);it.got=[];it.bad=0;const extra=tier(ctx,6)>=2?shuffle(all.flatMap(v=>tlTiles(v[lang],lang)).filter(c=>!it.tiles.includes(c))).slice(0,tier(ctx,6)>=4?2:1):[];
+  it.tray=shuffle([...it.tiles,...extra].map((c,i)=>({c,i,used:false})));draw();LF.later(()=>say(it.v[lang],lang),300)}
+ function draw(done){const el=ctx.el;const w=it.v[lang];
+  el.innerHTML=`<div class="k14 tlw">${K14.dots(items.length,ix)}<p class="prompt"${UL}>${esc(t(it.mem?'memory':'build'))} <button class="btn sm" id="tlh"${UL}>${SPK} ${esc(t('hear'))}</button></p>
+  ${it.mem||done?`<div class="mean">${K14.img(it.v)}</div>`:''}
+  <div class="slots"${LA}>${it.tiles.map((c,i)=>`<span class="${it.got[i]?'':'g'}">${it.got[i]?esc(it.got[i].c):it.mem?'':esc(c)}</span>`).join('')}</div>
+  ${done?`<p class="big"${LA}>${esc(lang==='ar'?(it.v.arv||w):w)}</p>${lang!=='en'&&curLang()==='en'?`<p class="muted">${esc(it.v.en)}</p>`:''}`:
+  `<div class="tray" id="tlt"${LA}>${it.tray.map(o=>`<button data-i="${o.i}" ${o.used?'disabled':''}>${esc(o.c)}</button>`).join('')}</div><div class="k14bar"><button class="btn sm" id="tlu"${UL}>${esc(t('undo'))}</button></div>`}
+  <div class="fb" id="fb" aria-live="polite"${UL}></div>
+  <div class="coll"${UL}><span>${esc(t('coll',{n:coll.length}))}</span>${coll.slice(-8).map(e=>{const v=all.find(x=>x.en===e);return v?`<span${LA}>${esc(v[lang])}</span>`:''}).join('')}</div></div>`;
+  $('#tlh').onclick=()=>say(w,lang);
+  if($('#tlu'))$('#tlu').onclick=()=>{const o=it.got.pop();if(o){o.used=false;draw()}};
+  $$('#tlt button',el).forEach(b=>b.onclick=()=>{const o=it.tray.find(x=>x.i===+b.dataset.i);say(sndOf(o.c),lang);
+   const k=it.got.length;if(o.c===it.tiles[k]){o.used=true;it.got.push(o);sfx('pop');if(it.got.length===it.tiles.length)return good();draw()}
+   else{it.bad++;miss++;sfx('tap');K14.fb(el,t('wrong',{s:o.c}),1)}})}
+ function good(){sfx('good');const w=it.v[lang];if(!coll.includes(it.v.en)){coll.push(it.v.en);if(coll.length>200)coll.shift()}save();draw(true);K14.fb(ctx.el,t('built',{w}));say(w,lang);
+  const opts=shuffle([w,...shuffle(all.filter(x=>x!==it.v&&x[lang]&&x[lang].length===w.length)).slice(0,2).map(x=>x[lang])]);
+  K14.review(p,ctx.id,'Spell: '+it.v.p,opts,opts.indexOf(w),!it.bad,null,'spelling');
+  try{logQ(p,{act:ctx.id,q:'Build '+w+(it.mem?' (memory)':''),given:w,correct:w,ok:true,first:!it.bad})}catch(e){}
+  LF.later(()=>{ix++;if(ix<items.length)start();else ctx.win(t('win'),miss===0,round,'spelling')},1900)}
+ round();
+}});
+// ---------- 9. Roll & Reason Mazes (Puzzles & logic, ages 5–9) — research concept #9 (P3) ----------
+// Roll a ball through a maze: it rolls until something stops it. Each world adds ONE new object with ONE property (#55):
+// world 1 walls · world 2 rough sand (the ball stops on it) · world 3 a heavy crate (moves one square, then the ball stops)
+// · world 4 balloons (pop when hit; the ball stops). Easy and Hard share the same levels: Easy shows where the ball will stop.
+// Before a roll, ages 7+ sometimes pick why it will stop there (1 of 3) (#58 #59). Guided play (#45).
+G('rollmazes',{title:'Roll & Reason Mazes',subj:'Logic',ages:[5,9],
+ desc:'Roll the ball to the star. It keeps rolling until something stops it. Each world adds one new object.',
+ t4:{en:'Roll & Reason Mazes',uz:'Dumalat va oʻyla',ru:'Катись и думай',ar:'دحرج وفكّر'},
+ d4:{en:'Roll the ball to the star. It keeps rolling until something stops it. Each world adds one new object.',uz:'Toʻpni yulduzgacha dumalating. U biror narsa toʻxtatmaguncha dumalayveradi. Har bir dunyoda bitta yangi narsa qoʻshiladi.',ru:'Докати мяч до звезды. Он катится, пока что-нибудь его не остановит. В каждом мире появляется один новый предмет.',ar:'دحرج الكرة إلى النجمة. تبقى تتدحرج حتى يوقفها شيء. كل عالم يضيف شيئًا جديدًا واحدًا.'},
+ how:{en:'Tap an arrow to roll the ball. It rolls until it hits something. Reach the star. Sand stops the ball, a heavy crate moves one square, and a balloon pops.',uz:'Toʻpni dumalatish uchun strelkani bosing. U biror narsaga urilguncha dumalaydi. Yulduzga yeting. Qum toʻpni toʻxtatadi, ogʻir quti bir katak siljiydi, shar esa yorilib ketadi.',ru:'Нажми на стрелку, чтобы покатить мяч. Он катится, пока во что-то не упрётся. Доберись до звезды. Песок останавливает мяч, тяжёлый ящик сдвигается на одну клетку, а шарик лопается.',ar:'اضغط سهمًا لتدحرج الكرة. تتدحرج حتى تصطدم بشيء. صِل إلى النجمة. الرمل يوقف الكرة، والصندوق الثقيل يتحرك مربعًا واحدًا، والبالون ينفجر.'},
+ run(ctx){K14.css();
+ css('rmcss',`.rm .pgrid{display:grid;gap:2px;margin:6px auto;width:min(90vw,350px);background:#9C8E73;padding:3px;border-radius:12px}
+  .rm .pgrid div{aspect-ratio:1;background:#EFE7D6;border-radius:4px;display:grid;place-items:center;position:relative}
+  .rm .pgrid div.w{background:#5E5546}.rm .pgrid div.s{background:repeating-radial-gradient(#E2C98F 0 2px,#D6BA7A 2px 5px)}
+  .rm .pgrid div.ps::after{content:"";position:absolute;inset:30%;border-radius:50%;border:3px dashed #C8553D}
+  .rm .pgrid img{width:80%;height:80%}.rm .ball{width:70%;height:70%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7FB2D9,#2E7DAF)}
+  .rm .crate{width:80%;height:80%;background:#9A6B3A;border:3px solid #6E4B26;border-radius:4px}
+  .rm .arrows{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin:8px auto}
+  .rm .arrows button{font-size:26px;font-weight:900;border-radius:14px}.rm .mode{font-size:14px}`);
+ const T={
+  goal:{en:'Roll the ball to the star.',uz:'Toʻpni yulduzgacha dumalating.',ru:'Докати мяч до звезды.',ar:'دحرج الكرة إلى النجمة.'},
+  new1:{en:'New: rough sand. The ball stops on sand.',uz:'Yangi: gʻadir-budur qum. Toʻp qumda toʻxtaydi.',ru:'Новое: шершавый песок. На песке мяч останавливается.',ar:'جديد: رمل خشن. تتوقف الكرة على الرمل.'},
+  new2:{en:'New: a heavy crate. The ball pushes it one square, then stops.',uz:'Yangi: ogʻir quti. Toʻp uni bir katak suradi va toʻxtaydi.',ru:'Новое: тяжёлый ящик. Мяч толкает его на одну клетку и останавливается.',ar:'جديد: صندوق ثقيل. تدفعه الكرة مربعًا واحدًا ثم تتوقف.'},
+  new3:{en:'New: balloons. A balloon pops when the ball hits it, and the ball stops.',uz:'Yangi: sharlar. Toʻp tegsa, shar yoriladi va toʻp toʻxtaydi.',ru:'Новое: шарики. Шарик лопается, когда в него попадает мяч, и мяч останавливается.',ar:'جديد: بالونات. ينفجر البالون عندما تصطدم به الكرة، وتتوقف الكرة.'},
+  easy:{en:'Easy: show where it stops',uz:'Oson: qayerda toʻxtashini koʻrsat',ru:'Легко: показывать, где остановится',ar:'سهل: أظهر أين تتوقف'},
+  hard:{en:'Hard: I will think it through',uz:'Qiyin: oʻzim oʻylab topaman',ru:'Сложно: я сам подумаю',ar:'صعب: سأفكر بنفسي'},
+  restart:{en:'Start again',uz:'Qaytadan',ru:'Сначала',ar:'من جديد'},
+  moves:{en:'Rolls: {n}',uz:'Dumalatish: {n}',ru:'Бросков: {n}',ar:'الدحرجات: {n}'},
+  whyQ:{en:'Before it rolls: why will the ball stop there?',uz:'Dumalashdan oldin: toʻp nega oʻsha yerda toʻxtaydi?',ru:'Пока не покатился: почему мяч остановится там?',ar:'قبل أن تتدحرج: لماذا ستتوقف الكرة هناك؟'},
+  rW:{en:'It rolls until it bumps into a wall or the edge.',uz:'U devorga yoki chetga urilguncha dumalaydi.',ru:'Он катится, пока не упрётся в стену или край.',ar:'تتدحرج حتى تصطدم بجدار أو بالحافة.'},
+  rS:{en:'Rough sand slows it down, so it stops on the sand.',uz:'Gʻadir-budur qum uni sekinlashtiradi, shuning uchun u qumda toʻxtaydi.',ru:'Шершавый песок тормозит мяч, и он останавливается на песке.',ar:'الرمل الخشن يبطئها فتتوقف على الرمل.'},
+  rC:{en:'The crate is heavy: it slides one square and the ball stops.',uz:'Quti ogʻir: u bir katak siljiydi va toʻp toʻxtaydi.',ru:'Ящик тяжёлый: он сдвигается на клетку, и мяч останавливается.',ar:'الصندوق ثقيل: ينزلق مربعًا واحدًا وتتوقف الكرة.'},
+  rB:{en:'The balloon pops, and that stops the ball.',uz:'Shar yoriladi va bu toʻpni toʻxtatadi.',ru:'Шарик лопается, и это останавливает мяч.',ar:'ينفجر البالون فيوقف الكرة.'},
+  rX:{en:'The ball gets tired.',uz:'Toʻp charchaydi.',ru:'Мяч устаёт.',ar:'الكرة تتعب.'},
+  hint:{en:'Hint: try rolling {d} first.',uz:'Yordam: avval {d} tomonga dumalating.',ru:'Подсказка: сначала покати {d}.',ar:'تلميح: جرّب الدحرجة {d} أولًا.'},
+  up:{en:'up',uz:'yuqoriga',ru:'вверх',ar:'للأعلى'},down:{en:'down',uz:'pastga',ru:'вниз',ar:'للأسفل'},left:{en:'left',uz:'chapga',ru:'влево',ar:'لليسار'},right:{en:'right',uz:'oʻngga',ru:'вправо',ar:'لليمين'},
+  win:{en:'You reached the star!',uz:'Yulduzga yetdingiz!',ru:'Ты добрался до звезды!',ar:'وصلت إلى النجمة!'},
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ p.k14=p.k14||{};const S=p.k14.rm=p.k14.rm||{};if(S.hard==null)S.hard=age>=7;
+ const N=7,DX=[0,1,0,-1],DY=[-1,0,1,0],DN=['up','right','down','left'];
+ const world=()=>tier(ctx,4);let lv,st,moves=0,busy=false,hintI=0;
+ const key=s=>s.b+'|'+s.c.join(',')+'|'+s.l.join(',');
+ function roll(L,s,d){let b=s.b,c=[...s.c],l=[...s.l];let x=b%N,y=Math.floor(b/N);const path=[b];let stop='w',hitGoal=false;
+  for(let k=0;k<50;k++){const nx=x+DX[d],ny=y+DY[d];if(nx<0||ny<0||nx>=N||ny>=N)break;const n=ny*N+nx;
+   if(L.w.has(n))break;
+   if(c.includes(n)){const bx=nx+DX[d],by=ny+DY[d],bn=by*N+bx;if(bx>=0&&by>=0&&bx<N&&by<N&&!L.w.has(bn)&&!c.includes(bn)&&!l.includes(bn)){c=c.map(v=>v===n?bn:v);x=nx;y=ny;path.push(n)}stop='c';break}
+   if(l.includes(n)){l=l.filter(v=>v!==n);stop='l';break}
+   x=nx;y=ny;path.push(n);if(n===L.g)hitGoal=true;if(L.s.has(n)){stop='s';break}}
+  return{s:{b:y*N+x,c,l},path,stop,hit:hitGoal||y*N+x===L.g}}
+ function solve(L,s0,max){const seen=new Set([key(s0)]);let fr=[{s:s0,m:[]}];for(let d=0;d<max;d++){const nx=[];for(const f of fr)for(let k=0;k<4;k++){const r=roll(L,f.s,k);if(r.hit)return[...f.m,k];const kk=key(r.s);if(!seen.has(kk)){seen.add(kk);nx.push({s:r.s,m:[...f.m,k]})}}fr=nx;if(!fr.length)break}return null}
+ function gen(){const W=world(),want=Math.min(6,2+Math.floor((ctx.lvl-1)%8/2));
+  for(let tries=0;tries<400;tries++){const w=new Set(),s=new Set();const free=()=>{let n;do{n=K14.R(0,N*N-1)}while(w.has(n)||s.has(n));return n};
+   for(let i=0;i<K14.R(7,11);i++)w.add(K14.R(0,N*N-1));if(W>=1)for(let i=0;i<K14.R(1,3);i++)s.add(free());
+   const b=free();const c=W>=2?[free(),...(Math.random()<.4?[free()]:[])].filter(v=>v!==b):[];const l=W>=3?[free(),free()].filter(v=>v!==b&&!c.includes(v)):[];
+   const g=free();if(g===b||c.includes(g)||l.includes(g))continue;
+   const L={w,s,g},s0={b,c,l};const sol=solve(L,s0,8);if(!sol||sol.length<Math.max(1,want-1)||sol.length>want+1)continue;
+   // the newest object must matter: without it the level must not be solvable the same way
+   if(W>=1){const used=sol.reduce((a,d)=>{const r=roll(L,a.s,d);a.st.push(r.stop);a.s=r.s;return a},{s:s0,st:[]}).st;const need=['w','s','c','l'][W];if(!used.includes(need))continue}
+   return{L,s0,sol}}
+  return gen0()}
+ function gen0(){const w=new Set([8,9,10,22,24,36,38]);const L={w,s:new Set(),g:6};return{L,s0:{b:42,c:[],l:[]},sol:solve(L,{b:42,c:[],l:[]},8)||[0]}}
+ function round(){LF.stop();ctx.busy=false;lv=gen();st=lv.s0;moves=0;busy=false;hintI=0;draw();autoSay(t('goal'))}
+ function draw(prev){const el=ctx.el,L=lv.L,W=world();
+  const pr=new Set();if(prev!=null){roll(L,st,prev).path.forEach(n=>pr.add(n))}
+  const cells=[...Array(N*N)].map((_,n)=>{const c=L.w.has(n)?'w':L.s.has(n)?'s':'';
+   const inner=st.b===n?'<span class="ball"></span>':st.c.includes(n)?'<span class="crate"></span>':st.l.includes(n)?'<img src="art/stk-balloon.webp" alt="">':n===L.g?'<img src="art/stk-star.webp" alt="">':'';
+   return `<div class="${c} ${pr.has(n)&&n!==st.b?'ps':''}">${inner}</div>`}).join('');
+  el.innerHTML=`<div class="k14 rm"><p class="prompt"${LA}>${esc(t('goal'))}</p>${W?`<p class="hint"${LA}>${esc(t('new'+W))}</p>`:''}
+  <div class="pgrid" style="grid-template-columns:repeat(${N},1fr)" dir="ltr">${cells}</div>
+  <div class="arrows" dir="ltr"><span></span><button class="btn" data-d="0" aria-label="${esc(t('up'))}">▲</button><span></span><button class="btn" data-d="3" aria-label="${esc(t('left'))}">◀</button><button class="btn" data-d="2" aria-label="${esc(t('down'))}">▼</button><button class="btn" data-d="1" aria-label="${esc(t('right'))}">▶</button></div>
+  <div class="k14bar"><span class="muted"${LA}>${esc(t('moves',{n:moves}))}</span><button class="btn sm" id="rmr"${LA}>${esc(t('restart'))}</button><button class="btn sm" id="rmh"${LA}>${esc(K14.t({},'hint'))}</button><button class="btn sm mode" id="rmm"${LA}>${esc(t(S.hard?'hard':'easy'))}</button></div>
+  <div id="rmhint"></div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+  $$('[data-d]',el).forEach(b=>{const d=+b.dataset.d;b.onclick=()=>go(d);if(!S.hard){b.onpointerenter=()=>{if(!busy)draw(d)};b.onfocus=()=>{}}});
+  $('#rmr').onclick=()=>{if(busy)return;st=lv.s0;moves=0;hintI=0;draw()};$('#rmm').onclick=()=>{S.hard=!S.hard;save();draw()};
+  $('#rmh').onclick=()=>{if(busy)return;const sol=solve(lv.L,st,10);if(!sol)return;hintI++;const h=t('hint',{d:t(DN[sol[0]])});if(hintI>1)draw(sol[0]);$('#rmhint',ctx.el).innerHTML=`<div class="hintb"${LA}>${esc(h)}</div>`;autoSay(h)}}
+ let pending=null;
+ function go(d){if(busy)return;const r=roll(lv.L,st,d);if(r.path.length===1&&r.stop==='w'){sfx('tap');return}
+  if(!S.hard&&pending!==d&&!(matchMedia&&matchMedia('(hover:hover)').matches)){pending=d;draw(d);return}// touch Easy mode: first tap previews, second tap rolls
+  pending=null;
+  if(age>=7&&K14.whyDue(p)&&r.stop!=='w'||age>=7&&Math.random()<.12){const right=t({w:'rW',s:'rS',c:'rC',l:'rB'}[r.stop]);const rs=shuffle([...new Set([right,t('rW'),t(world()>=1?'rS':'rX'),t('rX')])]).slice(0,3);if(!rs.includes(right))rs[0]=right;
+   draw(d);const box=$('.k14',ctx.el);const q=document.createElement('p');q.className='prompt';q.textContent=t('whyQ');box.appendChild(q);busy=true;K14.why(box,rs,rs.indexOf(right),()=>{busy=false;anim(r)});return}
+  anim(r)}
+ function anim(r){busy=true;moves++;let k=0;const pth=r.path;const step=()=>{if(k<pth.length){st={...st,b:pth[k]};draw();k++;LF.later(step,90);return}
+   st=r.s;busy=false;draw();sfx(r.stop==='l'?'pop':'tap');
+   if(r.hit){busy=true;$$("#stage .arrows button,#rmr,#rmh,#rmm").forEach(b=>b.disabled=true);sfx('good');const first=moves<=lv.sol.length+1&&hintI===0;try{logQ(p,{act:ctx.id,q:'Roll maze W'+world(),given:moves+' rolls',correct:lv.sol.length+' rolls',ok:true,first})}catch(e){}
+    LF.later(()=>ctx.win(t('win'),first,round,'reasoning'),500)}};step()}
+ round();
+}});
+// ---------- 10. Little Lab (Science, ages 5–9) — research concept #10 (P3), reworked as guided discovery ----------
+// Each experiment opens with a wonder question and a goal → predict → try at least two set-ups and watch → answer →
+// a one-line explanation → the result fills the child's nature notebook (on the device).
+// Unguided discovery tested worse than teaching (#47), so every step has a prompt (#48 #114 #59 #56). Accurate science only.
+G('littlelab',{title:'Little Lab',subj:'Science',ages:[5,9],
+ desc:'Wonder, guess, test and find out: melting ice, magnets, mixing colours, shadows, steam and seeds.',
+ t4:{en:'Little Lab',uz:'Kichik laboratoriya',ru:'Маленькая лаборатория',ar:'المختبر الصغير'},
+ d4:{en:'Wonder, guess, test and find out: melting ice, magnets, mixing colours, shadows, steam and seeds.',uz:'Qiziqing, taxmin qiling, sinang va bilib oling: muz erishi, magnitlar, ranglarni aralashtirish, soyalar, bugʻ va urugʻlar.',ru:'Удивляйся, угадывай, проверяй и узнавай: тающий лёд, магниты, смешивание красок, тени, пар и семена.',ar:'تساءل وخمّن وجرّب واكتشف: ذوبان الجليد، والمغناطيس، وخلط الألوان، والظلال، والبخار، والبذور.'},
+ how:{en:'Read the wonder question. Guess what will happen. Then try at least two ways and watch. Answer the question, and the result goes in your nature notebook.',uz:'Qiziqarli savolni oʻqing. Nima boʻlishini taxmin qiling. Soʻng kamida ikki usulni sinab, kuzating. Savolga javob bering, natija tabiat daftaringizga yoziladi.',ru:'Прочитай вопрос. Угадай, что будет. Потом попробуй хотя бы два способа и понаблюдай. Ответь на вопрос, и результат попадёт в твой дневник природы.',ar:'اقرأ سؤال التعجّب. خمّن ماذا سيحدث. ثم جرّب طريقتين على الأقل وشاهد. أجب عن السؤال، فتُكتب النتيجة في دفتر الطبيعة.'},
+ run(ctx){K14.css();
+ css('llcss',`.ll .viz{width:min(88vw,340px);height:170px;margin:6px auto;display:block;background:#FFFDF6;border:2px solid var(--line);border-radius:16px}
+  .ll .opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.ll .opts button{min-height:56px;min-width:110px;border-radius:14px;font-weight:800}
+  .ll .opts button.tried{border-color:var(--ok);background:var(--okbg)}.ll .opts button.on{box-shadow:0 0 0 3px var(--brass)}.ll .opts button:disabled{opacity:.35}
+  .ll .lnote{background:#FFF8E6;border:2px solid #E2C98F;border-radius:14px;padding:8px 12px;max-width:520px;margin:8px auto;text-align:start}
+  .ll .lnote li{margin:3px 0}.ll .llst{font-weight:800;color:var(--mut);font-size:14px}`);
+ const A=(en,uz,ru,ar)=>({en,uz,ru,ar});
+ const T={
+  guess:A('First, guess! What do you think?','Avval taxmin qiling! Sizningcha qanday?','Сначала угадай! Как ты думаешь?','خمّن أولًا! ما رأيك؟'),
+  test:A('Now test it. Try at least two ways.','Endi sinab koʻring. Kamida ikki usulni sinang.','Теперь проверь. Попробуй хотя бы два способа.','الآن جرّب. جرّب طريقتين على الأقل.'),
+  tryMore:A('Try one more way first, so you can compare.','Solishtirish uchun avval yana bir usulni sinang.','Сначала попробуй ещё один способ, чтобы сравнить.','جرّب طريقة أخرى أولًا حتى تقارن.'),
+  ready:A('I can answer now','Endi javob bera olaman','Теперь могу ответить','أستطيع الإجابة الآن'),
+  yourGuess:A('Your guess was: {g}.','Taxminingiz: {g}.','Твоя догадка: {g}.','تخمينك كان: {g}.'),
+  guessOk:A('Your guess was right!','Taxminingiz toʻgʻri chiqdi!','Твоя догадка оказалась верной!','كان تخمينك صحيحًا!'),
+  guessNo:A('Scientists often guess wrong. Testing is how we find out!','Olimlar ham koʻpincha xato taxmin qiladi. Sinash orqali bilib olamiz!','Учёные тоже часто ошибаются в догадках. Мы узнаём, проверяя!','العلماء كثيرًا ما يخطئون في التخمين. بالتجربة نعرف!'),
+  wrongA:A('Look at what happened again. Which one did that?','Nima boʻlganiga yana qarang. Qaysi biri shunday qildi?','Посмотри ещё раз, что произошло. Где так получилось?','انظر مرة أخرى إلى ما حدث. أيّها فعل ذلك؟'),
+  book:A('My nature notebook','Mening tabiat daftarim','Мой дневник природы','دفتر الطبيعة الخاص بي'),
+  added:A('Added to your nature notebook!','Tabiat daftaringizga yozildi!','Записано в дневник природы!','أُضيف إلى دفتر الطبيعة!'),
+  win:A('You found out like a real scientist!','Haqiqiy olimdek bilib oldingiz!','Ты всё выяснил, как настоящий учёный!','اكتشفت مثل عالم حقيقي!'),
+ };
+ const E=[
+  {id:'ice',lv:0,q:A('Can you make the ice melt faster?','Muzni tezroq eritish mumkinmi?','Можно ли растопить лёд быстрее?','هل تستطيع أن تذيب الجليد أسرع؟'),
+   o:{sun:A('In the sun','Quyoshda','На солнце','في الشمس'),shade:A('In the shade','Soyada','В тени','في الظل'),frz:A('In the freezer','Muzlatkichda','В морозилке','في المجمّد')},r:'sun',
+   ask:A('Where did the ice melt fastest?','Muz qayerda eng tez eridi?','Где лёд растаял быстрее всего?','أين ذاب الجليد أسرع؟'),
+   ex:A('Heat makes ice melt. The sun gives the most heat, so that ice turned to water first.','Issiqlik muzni eritadi. Quyosh eng koʻp issiqlik beradi, shuning uchun oʻsha muz birinchi boʻlib suvga aylandi.','Тепло растапливает лёд. Солнце даёт больше всего тепла, поэтому этот лёд первым превратился в воду.','الحرارة تذيب الجليد. الشمس تعطي أكبر قدر من الحرارة، لذلك تحوّل ذلك الجليد إلى ماء أولًا.'),
+   viz(k){const m=k==='sun'?.85:k==='shade'?.4:0;return `<circle cx="290" cy="35" r="${k==='sun'?24:0}" fill="#F2B84B"/><rect x="${150-40*(1-m)}" y="${70+50*m}" width="${80*(1-m)+10}" height="${60*(1-m)+6}" rx="8" fill="#BFE3F2" stroke="#7FB2D9" stroke-width="3"/><ellipse cx="155" cy="140" rx="${20+70*m}" ry="${4+8*m}" fill="#7FB2D9" opacity=".6"/>${k==='frz'?'<text x="20" y="40" font-size="26">❄</text>':''}`}},
+  {id:'mag',lv:0,q:A('What will a magnet pick up?','Magnit nimani tortadi?','Что притянет магнит?','ماذا سيلتقط المغناطيس؟'),
+   o:{clip:A('Paper clip','Qogʻoz qisqich','Скрепка','مشبك ورق'),wood:A('Wooden spoon','Yogʻoch qoshiq','Деревянная ложка','ملعقة خشبية'),plas:A('Plastic button','Plastmassa tugma','Пластмассовая пуговица','زر بلاستيكي'),paper:A('Paper','Qogʻoz','Бумага','ورق')},r:'clip',
+   ask:A('Which one did the magnet pick up?','Magnit qaysi birini tortdi?','Что притянул магнит?','أيّها التقط المغناطيس؟'),
+   ex:A('Magnets pull things made of iron or steel. The paper clip is steel. Wood, plastic and paper are not pulled.','Magnit temir yoki poʻlatdan yasalgan narsalarni tortadi. Qisqich poʻlatdan. Yogʻoch, plastmassa va qogʻoz tortilmaydi.','Магнит притягивает вещи из железа или стали. Скрепка стальная. Дерево, пластмасса и бумага не притягиваются.','المغناطيس يجذب الأشياء المصنوعة من الحديد أو الفولاذ. المشبك من الفولاذ. الخشب والبلاستيك والورق لا تنجذب.'),
+   viz(k){const up=k==='clip';const shape={clip:'<path d="M0 0 h30 a8 8 0 0 1 0 16 h-26 a6 6 0 0 1 0 -12 h22" fill="none" stroke="#777" stroke-width="3"/>',wood:'<ellipse cx="10" cy="6" rx="10" ry="7" fill="#B07A45"/><rect x="18" y="3" width="34" height="6" rx="3" fill="#B07A45"/>',plas:'<circle cx="12" cy="8" r="11" fill="#2E7DAF"/><circle cx="8" cy="6" r="2" fill="#fff"/><circle cx="16" cy="10" r="2" fill="#fff"/>',paper:'<rect x="0" y="0" width="34" height="24" fill="#fff" stroke="#bbb"/>'}[k];
+    return `<path d="M130 20 v40 a30 30 0 0 0 60 0 v-40 h-18 v40 a12 12 0 0 1 -24 0 v-40z" fill="#C8553D"/><rect x="130" y="20" width="18" height="12" fill="#ccc"/><rect x="172" y="20" width="18" height="12" fill="#ccc"/><g transform="translate(145,${up?96:136})">${shape}</g><line x1="20" y1="158" x2="320" y2="158" stroke="#9C7B45" stroke-width="3"/>`}},
+  {id:'mix',lv:0,q:A('Can you make green paint?','Yashil boʻyoq yasay olasizmi?','Можно ли получить зелёную краску?','هل تستطيع أن تصنع طلاءً أخضر؟'),
+   o:{ry:A('Red + yellow','Qizil + sariq','Красная + жёлтая','أحمر + أصفر'),yb:A('Yellow + blue','Sariq + koʻk','Жёлтая + синяя','أصفر + أزرق'),rb:A('Red + blue','Qizil + koʻk','Красная + синяя','أحمر + أزرق')},r:'yb',
+   ask:A('Which two colours made green?','Qaysi ikki rang yashil hosil qildi?','Какие две краски дали зелёный?','أيّ لونين صنعا الأخضر؟'),
+   ex:A('Yellow and blue paint mix to make green. Red and yellow make orange. Red and blue make purple.','Sariq va koʻk boʻyoq aralashsa, yashil boʻladi. Qizil va sariq — toʻq sariq. Qizil va koʻk — binafsha.','Жёлтая и синяя краски дают зелёную. Красная и жёлтая — оранжевую. Красная и синяя — фиолетовую.','الأصفر والأزرق يصنعان الأخضر. الأحمر والأصفر يصنعان البرتقالي. الأحمر والأزرق يصنعان البنفسجي.'),
+   viz(k){const c={ry:['#C8553D','#E2B33C','#E07B2B'],yb:['#E2B33C','#2E7DAF','#4F8A4B'],rb:['#C8553D','#2E7DAF','#7B4FA0']}[k];return `<circle cx="80" cy="60" r="30" fill="${c[0]}"/><circle cx="260" cy="60" r="30" fill="${c[1]}"/><text x="160" y="70" font-size="30" text-anchor="middle">+</text><ellipse cx="170" cy="130" rx="60" ry="22" fill="${c[2]}"/>`}},
+  {id:'shadow',lv:1,q:A('How can you make a shadow bigger?','Soyani qanday kattalashtirish mumkin?','Как сделать тень больше?','كيف تجعل الظل أكبر؟'),
+   o:{near:A('Lamp near the toy','Chiroq oʻyinchoqqa yaqin','Лампа близко к игрушке','المصباح قريب من اللعبة'),mid:A('Lamp in the middle','Chiroq oʻrtada','Лампа посередине','المصباح في الوسط'),far:A('Lamp far away','Chiroq uzoqda','Лампа далеко','المصباح بعيد')},r:'near',
+   ask:A('Which made the biggest shadow?','Qaysi biri eng katta soya hosil qildi?','Где получилась самая большая тень?','أيّها صنع أكبر ظل؟'),
+   ex:A('When the light is close, the toy blocks more of it, so the shadow on the wall is bigger.','Chiroq yaqin boʻlsa, oʻyinchoq yorugʻlikning koʻproq qismini toʻsadi, shuning uchun devordagi soya kattaroq.','Когда свет близко, игрушка загораживает больше света, и тень на стене больше.','عندما يكون الضوء قريبًا تحجب اللعبة جزءًا أكبر منه، فيكون الظل على الجدار أكبر.'),
+   viz(k){const lx={near:110,mid:70,far:25}[k],h={near:120,mid:75,far:48}[k];return `<rect x="300" y="10" width="12" height="150" fill="#D6CBB5"/><circle cx="${lx}" cy="85" r="12" fill="#F2B84B"/><rect x="150" y="70" width="14" height="30" rx="4" fill="#4F8A4B"/><rect x="${300-12}" y="${85-h/2}" width="12" height="${h}" fill="#444" opacity=".7"/>`}},
+  {id:'steam',lv:1,q:A('How do we make steam from water?','Suvdan qanday qilib bugʻ hosil qilamiz?','Как получить пар из воды?','كيف نصنع البخار من الماء؟'),
+   o:{heat:A('Heat it on the stove','Plitada isitish','Нагреть на плите','سخّنه على الموقد'),cool:A('Put it in the freezer','Muzlatkichga qoʻyish','Поставить в морозилку','ضعه في المجمّد'),wait:A('Leave it on the table','Stol ustida qoldirish','Оставить на столе','اتركه على الطاولة')},r:'heat',
+   ask:A('What made steam?','Nima bugʻ hosil qildi?','Что дало пар?','ما الذي صنع البخار؟'),
+   ex:A('Heating water turns it into steam, a gas. Cooling water turns it into ice, a solid. A grown-up always handles hot water.','Suvni isitsak, u bugʻga — gazga aylanadi. Sovutsak, muzga — qattiq jismga aylanadi. Issiq suvni doim kattalar ushlaydi.','При нагревании вода превращается в пар — газ. При охлаждении — в лёд, твёрдое тело. С горячей водой всегда обращается взрослый.','تسخين الماء يحوّله إلى بخار، أي غاز. وتبريده يحوّله إلى جليد، أي صلب. الكبار فقط يتعاملون مع الماء الساخن.'),
+   viz(k){return `<rect x="120" y="80" width="100" height="50" rx="6" fill="#9AA5AE"/><rect x="128" y="88" width="84" height="20" fill="${k==='cool'?'#DDF0F8':'#7FB2D9'}"/>${k==='heat'?'<path d="M140 150 q10 -16 20 0 q10 -16 20 0 q10 -16 20 0" fill="#E07B2B"/><path d="M150 70 q-10 -15 0 -30 q10 -15 0 -30 M175 70 q-10 -15 0 -30 q10 -15 0 -30 M200 70 q-10 -15 0 -30" stroke="#BBB" stroke-width="5" fill="none" stroke-linecap="round"/>':''}${k==='cool'?'<text x="240" y="60" font-size="30">❄</text>':''}`}},
+  {id:'seed',lv:2,q:A('What does a seed need to grow?','Urugʻ oʻsishi uchun nima kerak?','Что нужно семени, чтобы расти?','ماذا تحتاج البذرة لتنمو؟'),
+   o:{wl:A('Water and light','Suv va yorugʻlik','Вода и свет','ماء وضوء'),nw:A('Light, no water','Yorugʻlik, suvsiz','Свет без воды','ضوء بلا ماء'),dark:A('Water, in the dark','Suv, qorongʻida','Вода в темноте','ماء في الظلام')},r:'wl',
+   ask:A('Which seed grew into a healthy green plant?','Qaysi urugʻ sogʻlom yashil oʻsimlik boʻlib oʻsdi?','Какое семя выросло в здоровое зелёное растение?','أيّ بذرة نمت نبتة خضراء صحية؟'),
+   ex:A('Seeds need water to start growing, and green plants need light to make their food.','Urugʻ oʻsishni boshlashi uchun suv kerak, yashil oʻsimlik esa oʻz ozuqasini tayyorlashi uchun yorugʻlikka muhtoj.','Семени нужна вода, чтобы начать расти, а зелёному растению нужен свет, чтобы делать себе пищу.','البذور تحتاج الماء لتبدأ النمو، والنباتات الخضراء تحتاج الضوء لتصنع غذاءها.'),
+   viz(k){const g=k==='wl'?1:k==='dark'?.6:.05;return `<rect x="130" y="110" width="80" height="45" rx="6" fill="#B07A45"/>${k==='dark'?'<rect x="0" y="0" width="340" height="170" fill="#333" opacity=".35"/>':'<circle cx="300" cy="30" r="18" fill="#F2B84B"/>'}<line x1="170" y1="110" x2="170" y2="${110-70*g}" stroke="${k==='dark'?'#C9C27A':'#4F8A4B'}" stroke-width="5"/>${g>.5?`<ellipse cx="${152}" cy="${110-60*g}" rx="16" ry="7" fill="${k==='dark'?'#D8CF8A':'#5E9E4F'}"/><ellipse cx="188" cy="${110-70*g}" rx="16" ry="7" fill="${k==='dark'?'#D8CF8A':'#5E9E4F'}"/>`:''}${k==='nw'?'<circle cx="170" cy="112" r="5" fill="#6E4B26"/>':''}`}},
+ ];
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ p.k14=p.k14||{};const NB=p.k14.lab=p.k14.lab||[];
+ let ex,guess,tried,bad,stage,miss=0;
+ function round(){LF.stop();ctx.busy=false;const tr=tier(ctx,3);const pool=E.filter(e=>e.lv<=tr);const notYet=pool.filter(e=>!NB.includes(e.id));ex=K14.pick(notYet.length?notYet:pool);
+  guess=null;tried={};bad=new Set();stage='guess';miss=0;draw();autoSay(L4(ex.q))}
+ const notebook=()=>NB.length?`<div class="lnote"${LA}><b>${esc(t('book'))}</b><ul>${NB.map(id=>{const e=E.find(x=>x.id===id);return e?`<li>${esc(L4(e.ex).split('. ')[0])}.</li>`:''}).join('')}</ul></div>`:'';
+ function draw(show){const el=ctx.el;const ks=Object.keys(ex.o);
+  el.innerHTML=`<div class="k14 ll"><p class="prompt"${LA}>🔍 ${esc(L4(ex.q))}</p>
+  <svg class="viz" viewBox="0 0 340 170">${show?ex.viz(show):''}</svg>
+  <p class="llst"${LA}>${esc(stage==='guess'?t('guess'):stage==='test'?t('test'):L4(ex.ask))}</p>
+  <div class="opts" id="llo">${ks.map(k=>`<button class="btn ${tried[k]?'tried':''} ${guess===k&&stage==='guess'?'on':''}" data-k="${k}" ${stage==='ask'&&bad.has(k)?'disabled':''}${LA}>${esc(L4(ex.o[k]))}</button>`).join('')}</div>
+  ${stage==='test'?`<div class="k14bar"><button class="btn pri" id="llr"${LA}>${esc(t('ready'))}</button></div>`:''}
+  <div class="fb" id="fb" aria-live="polite"${LA}></div>${notebook()}</div>`;
+  $$('#llo button',el).forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+   if(stage==='guess'){guess=k;sfx('tap');stage='test';draw();K14.fb(el,t('yourGuess',{g:L4(ex.o[k])}));return}
+   if(stage==='test'){tried[k]=1;sfx('whoosh');draw(k);return}
+   if(k===ex.r){sfx('good');const first=!bad.size;if(!NB.includes(ex.id)){NB.push(ex.id);save()}
+    K14.review(p,ctx.id,L4(ex.ask),ks.map(x=>L4(ex.o[x])),ks.indexOf(ex.r),first,L4(ex.ex),'science');
+    try{logQ(p,{act:ctx.id,q:'Lab '+ex.id,given:k,correct:ex.r,ok:true,first})}catch(e){}
+    stage='done';draw(ex.r);$$('#llo button',el).forEach(x=>x.disabled=true);
+    K14.fb(el,(guess===ex.r?t('guessOk'):t('guessNo'))+' '+L4(ex.ex)+' '+t('added'));
+    const nb=document.createElement('div');nb.className='k14bar';nb.innerHTML=`<button class="btn pri"${LA}>${esc(K14.t({},'next'))} →</button>`;$('.k14',el).insertBefore(nb,$('.lnote',el)||null);
+    $('button',nb).onclick=()=>ctx.win(t('win'),first,round,'science');return}
+   miss++;bad.add(k);sfx('tap');draw();K14.fb(el,t('wrongA'),1)});
+  if($('#llr'))$('#llr').onclick=()=>{if(Object.keys(tried).length<2){K14.fb(el,t('tryMore'),1);return}stage='ask';draw();autoSay(L4(ex.ask))}}
+ round();
+}});
+// ---------- 11. Fact Studio (Math, ages 8–12) — research concept #11 (P2), reworked: no rankings, no music theme ----------
+// Nickname + faceless avatar → adaptive fact rounds that mix × and ÷ (#63 interleaving, #70) → a private personal-best
+// chart, accuracy first, timer optional and hideable → ages 9+ tap "Sure / Not sure" before answering (#103) →
+// a cooperative family goal for the week instead of duels (#109; no sibling ranking, #110). All data stays on the device.
+G('factstudio',{title:'Fact Studio',subj:'Math',ages:[8,12],
+ desc:'Practise times tables and division at your own pace. Beat your own best and help the family goal.',
+ t4:{en:'Fact Studio',uz:'Jadval studiyasi',ru:'Студия таблицы',ar:'استوديو الحقائق'},
+ d4:{en:'Practise times tables and division at your own pace. Beat your own best and help the family goal.',uz:'Koʻpaytirish jadvali va boʻlishni oʻz sur’atingizda mashq qiling. Oʻz rekordingizni yangilang va oila maqsadiga hissa qoʻshing.',ru:'Тренируй таблицу умножения и деление в своём темпе. Побей свой рекорд и помоги семейной цели.',ar:'تدرّب على جدول الضرب والقسمة بسرعتك. تفوّق على أفضل نتيجة لك وساعد في هدف العائلة.'},
+ how:{en:'Answer each fact with the number pad. Ages 9 and up first tap “Sure” or “Not sure”. The timer is optional: tap it to hide it. Your chart only compares you with yourself.',uz:'Har bir misolga raqamlar paneli bilan javob bering. 9 yoshdan kattalar avval «Ishonchim komil» yoki «Ishonchim yoʻq»ni bosadi. Taymer ixtiyoriy: yashirish uchun bosing. Jadvalingiz sizni faqat oʻzingiz bilan solishtiradi.',ru:'Отвечай на каждый пример с помощью цифровой клавиатуры. С 9 лет сначала нажми «Уверен» или «Не уверен». Таймер по желанию: нажми, чтобы скрыть его. Твой график сравнивает тебя только с тобой.',ar:'أجب عن كل مسألة بلوحة الأرقام. من عمر 9 فما فوق اضغط أولًا «متأكد» أو «غير متأكد». المؤقت اختياري: اضغطه لإخفائه. رسمك البياني يقارنك بنفسك فقط.'},
+ run(ctx){K14.css();
+ css('fscss',`.fs .av{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;color:#fff;font-weight:900;vertical-align:middle}
+  .fs .q{font-size:46px;font-weight:900;margin:6px 0}.fs .ans{font-size:36px;font-weight:900;min-height:52px;letter-spacing:2px;border-bottom:4px solid var(--brass);display:inline-block;min-width:120px}
+  .fs .pad{display:grid;grid-template-columns:repeat(3,70px);gap:8px;justify-content:center;margin:10px auto}.fs .pad button{height:62px;font-size:26px;font-weight:900;border-radius:14px}
+  .fs .conf{display:flex;gap:10px;justify-content:center}.fs .conf button{min-width:130px;min-height:58px;font-weight:800}
+  .fs .tm{font-size:14px;color:var(--mut);font-weight:800}.fs .chart{display:block;margin:6px auto}.fs .goal{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:420px;margin:4px auto}.fs .goal i{display:block;height:100%;background:var(--pri)}
+  .fs .setup input{font-size:20px;padding:10px;border-radius:12px;border:2px solid var(--line);max-width:260px;width:100%}.fs .shapes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.fs .shapes button{width:58px;height:58px;border-radius:14px;border:3px solid var(--line);background:var(--card)}.fs .shapes button.on{border-color:var(--pri)}`);
+ const A=(en,uz,ru,ar)=>({en,uz,ru,ar});
+ const T={
+  hello:A('Make your studio badge','Studiya nishoningizni yarating','Создай значок своей студии','اصنع شارة الاستوديو'),
+  nick:A('Your stage name (not your real name)','Sahna ismingiz (haqiqiy ismingiz emas)','Твой псевдоним (не настоящее имя)','اسمك المستعار (ليس اسمك الحقيقي)'),
+  start:A('Start','Boshlash','Начать','ابدأ'),
+  sure:A('Sure','Ishonchim komil','Уверен','متأكد'),notsure:A('Not sure','Ishonchim yoʻq','Не уверен','غير متأكد'),
+  howSure:A('How sure are you?','Qanchalik ishonchingiz komil?','Насколько ты уверен?','ما مدى تأكدك؟'),
+  ok:A('Right! {f}','Toʻgʻri! {f}','Верно! {f}','صحيح! {f}'),
+  sureNo:A('You felt sure, so this one is worth a second look: {f}','Ishonchingiz komil edi, shuning uchun bunga yana bir qarang: {f}','Ты был уверен, поэтому стоит взглянуть ещё раз: {f}','كنت متأكدًا، لذا تستحق هذه نظرة ثانية: {f}'),
+  no:A('Not yet. {f}','Hali emas. {f}','Пока нет. {f}','ليس بعد. {f}'),
+  dbl:A(' Think: {a} × {h} = {p}, and double it is {r}.',' Oʻylang: {a} × {h} = {p}, ikki baravari {r}.',' Подумай: {a} × {h} = {p}, а вдвое больше — {r}.',' فكّر: {a} × {h} = {p}، وضعفها {r}.'),
+  divW:A(' Because {b} × {c} = {a}.',' Chunki {b} × {c} = {a}.',' Потому что {b} × {c} = {a}.',' لأن {b} × {c} = {a}.'),
+  nine:A(' Think: {a} × 10 = {t}, take away {a} is {r}.',' Oʻylang: {a} × 10 = {t}, {a} ni ayirsak {r}.',' Подумай: {a} × 10 = {t}, минус {a} — это {r}.',' فكّر: {a} × 10 = {t}، ناقص {a} يساوي {r}.'),
+  timer:A('Timer: {s}s','Taymer: {s} s','Таймер: {s} с','المؤقت: {s} ث'),hideT:A('Hide timer','Taymerni yashirish','Скрыть таймер','إخفاء المؤقت'),showT:A('Show timer','Taymerni koʻrsatish','Показать таймер','إظهار المؤقت'),
+  best:A('My last rounds (only you see this)','Soʻnggi raundlarim (buni faqat siz koʻrasiz)','Мои последние раунды (видишь только ты)','جولاتي الأخيرة (أنت فقط ترى هذا)'),
+  fam:A('Family goal this week: {n} of {g} facts together','Bu haftaning oila maqsadi: birgalikda {g} tadan {n} ta misol','Семейная цель недели: {n} из {g} примеров вместе','هدف العائلة هذا الأسبوع: {n} من {g} مسألة معًا'),
+  famDone:A('Family goal reached! Well done, everyone.','Oila maqsadiga erishildi! Hammaga barakalla.','Семейная цель достигнута! Молодцы все.','تحقق هدف العائلة! أحسنتم جميعًا.'),
+  res:A('{r} of {n} right first time.','{n} tadan {r} tasi birinchi urinishda toʻgʻri.','{r} из {n} верно с первого раза.','{r} من {n} صحيحة من المرة الأولى.'),
+  newBest:A(' A new personal best!',' Yangi shaxsiy rekord!',' Новый личный рекорд!',' أفضل نتيجة جديدة لك!'),
+  clear:A('Clear','Tozalash','Стереть','امسح'),
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ p.k14=p.k14||{};const FS=p.k14.fs=p.k14.fs||{f:{},hist:[],showT:true};
+ const COLS=['#2E7DAF','#4F8A4B','#C8553D','#8A5BA6','#D9822B','#2E3B2A'],SH=['●','■','▲','◆','★','⬢'];
+ const badge=()=>`<span class="av" style="background:${COLS[FS.col||0]}">${SH[FS.sh||0]}</span>`;
+ const TABLES=[[2,5,10],[2,3,4,5,10],[2,3,4,5,6,10],[2,3,4,5,6,7,8,10],[2,3,4,5,6,7,8,9,10],[2,3,4,5,6,7,8,9,10,11,12]];
+ const wk=()=>{try{return Math.floor((dayNo(p)+3)/7)}catch(e){return 0}};
+ const famN=()=>((typeof S!=='undefined'&&S.profiles)||[p]).reduce((s,q)=>{const f=q.k14&&q.k14.fs&&q.k14.fs.week;return s+(f&&f.wk===wk()?f.n:0)},0);
+ const GOAL=300;
+ function setup(){let sh=FS.sh||0,col=FS.col||0;const el=ctx.el;
+  el.innerHTML=`<div class="k14 fs setup"><p class="prompt"${LA}>${esc(t('hello'))}</p><label${LA}>${esc(t('nick'))}<br><input id="fsn" maxlength="16" autocomplete="off" value="${esc(FS.nick||'')}"></label>
+  <div class="shapes" id="fssh">${SH.map((s,i)=>`<button data-s="${i}" class="${i===sh?'on':''}" style="color:${COLS[col]};font-size:28px">${s}</button>`).join('')}</div>
+  <div class="shapes" id="fsc">${COLS.map((c,i)=>`<button data-c="${i}" class="${i===col?'on':''}" style="background:${c}"></button>`).join('')}</div>
+  <button class="btn pri" id="fsgo"${LA}>${esc(t('start'))}</button></div>`;
+  $$('#fssh button',el).forEach(b=>b.onclick=()=>{sh=+b.dataset.s;$$('#fssh button',el).forEach(x=>x.classList.toggle('on',x===b))});
+  $$('#fsc button',el).forEach(b=>b.onclick=()=>{col=+b.dataset.c;$$('#fsc button',el).forEach(x=>x.classList.toggle('on',x===b));$$('#fssh button',el).forEach(x=>x.style.color=COLS[col])});
+  $('#fsgo').onclick=()=>{FS.nick=($('#fsn').value||'').trim().slice(0,16)||'Star';FS.sh=sh;FS.col=col;save();round()}}
+ // adaptive pick: facts missed recently come back more often; each fact's record lives on the device
+ function pickFacts(n){const tabs=TABLES[tier(ctx,6)],div=tier(ctx,6)>=4;const all=[];
+  for(const a of tabs)for(let b=2;b<=(tier(ctx,6)>=5?12:10);b++){all.push({k:a+'x'+b,a,b,op:'×',ans:a*b});if(div)all.push({k:a*b+'/'+a,a:a*b,b:a,op:'÷',ans:b})}
+  const w=f=>{const r=FS.f[f.k];return r?1+3*r.w/(1+r.c):2};const out=[];const pool=[...all];
+  while(out.length<n&&pool.length){const tot=pool.reduce((s,f)=>s+w(f),0);let x=Math.random()*tot;let i=0;for(;i<pool.length;i++){x-=w(pool[i]);if(x<=0)break}out.push(pool.splice(Math.min(i,pool.length-1),1)[0])}return out}
+ let facts=[],ix=0,right=0,typed='',conf=null,t0=0,times=[],tick=null,missed=false;
+ function round(){LF.stop();ctx.busy=false;if(!FS.nick)return setup();facts=pickFacts(age<9?8:10);ix=0;right=0;times=[];start()}
+ function start(){typed='';conf=age>=9?null:'na';missed=false;t0=Date.now();draw()}
+ function expl(f){if(f.op==='÷')return t('divW',{b:f.b,c:f.ans,a:f.a});const a=Math.max(f.a,f.b),b=Math.min(f.a,f.b);
+  if(b===9||a===9){const o=a===9?b:a;return t('nine',{a:o,t:o*10,r:o*9})}if(b%2===0&&b>2)return t('dbl',{a,h:b/2,p:a*b/2,r:a*b});if(a%2===0&&a>2)return t('dbl',{a:b,h:a/2,p:b*a/2,r:a*b});return''}
+ function chart(){const H=FS.hist.slice(-10);if(!H.length)return'';const W=24;return `<p class="muted small"${LA}>${esc(t('best'))}</p><svg class="chart" width="${H.length*(W+6)}" height="64" viewBox="0 0 ${H.length*(W+6)} 64">${H.map((h,i)=>`<rect x="${i*(W+6)}" y="${60-56*h}" width="${W}" height="${56*h}" rx="4" fill="${i===H.length-1?'var(--brass)':'#9DB38A'}"/>`).join('')}</svg>`}
+ function draw(fbm,bad){clearInterval(tick);const el=ctx.el,f=facts[ix];const fn=famN();
+  el.innerHTML=`<div class="k14 fs"><div class="row" style="justify-content:center;gap:8px">${badge()}<b${LA}>${esc(FS.nick)}</b>
+  <button class="btn sm tm" id="fst"${LA}>${FS.showT?esc(t('timer',{s:Math.floor((Date.now()-t0)/1000)})):esc(t('showT'))}</button></div>${K14.dots(facts.length,ix)}
+  <div class="q" dir="ltr">${f.a} ${f.op} ${f.b} = <span class="ans">${typed||'?'}</span></div>
+  ${conf===null?`<p${LA}>${esc(t('howSure'))}</p><div class="conf"><button class="btn" data-cf="1"${LA}>${esc(t('sure'))}</button><button class="btn" data-cf="0"${LA}>${esc(t('notsure'))}</button></div>`:
+  `<div class="pad" dir="ltr">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="btn" data-n="${n}">${n}</button>`).join('')}<button class="btn" data-x>⌫</button><button class="btn" data-n="0">0</button><button class="btn pri" data-ok>✓</button></div>`}
+  <div class="fb" id="fb" aria-live="polite"${LA}></div>
+  <p class="muted small"${LA}>${esc(fn>=GOAL?t('famDone'):t('fam',{n:fn,g:GOAL}))}</p><div class="goal"><i style="width:${Math.min(100,fn/GOAL*100)}%"></i></div>${chart()}</div>`;
+  if(fbm)K14.fb(el,fbm,bad);
+  $('#fst').onclick=()=>{FS.showT=!FS.showT;save();draw()};if(FS.showT)tick=setInterval(()=>{if(!LF.alive()){clearInterval(tick);return}const b=$('#fst');if(b)b.textContent=t('timer',{s:Math.floor((Date.now()-t0)/1000)})},1000);
+  $$('[data-cf]',el).forEach(b=>b.onclick=()=>{conf=b.dataset.cf;draw()});
+  $$('[data-n]',el).forEach(b=>b.onclick=()=>{if(typed.length<3){typed+=b.dataset.n;$('.ans',el).textContent=typed}});
+  if($('[data-x]',el))$('[data-x]',el).onclick=()=>{typed=typed.slice(0,-1);$('.ans',el).textContent=typed||'?'};
+  if($('[data-ok]',el))$('[data-ok]',el).onclick=check}
+ function check(){if(!typed)return;const f=facts[ix],v=+typed,ok=v===f.ans;const r=FS.f[f.k]=FS.f[f.k]||{c:0,w:0};const fact=`${f.a} ${f.op} ${f.b} = ${f.ans}.`;
+  if(ok){if(!missed){right++;r.c++;times.push(Date.now()-t0)}r.w=Math.max(0,r.w-1);sfx('good');
+   const wkr=FS.week&&FS.week.wk===wk()?FS.week:{wk:wk(),n:0};wkr.n++;FS.week=wkr;save();
+   K14.review(p,ctx.id,`${f.a} ${f.op} ${f.b} = ?`,[String(f.ans),String(f.ans+f.b===f.ans?f.ans+1:f.ans+(f.op==='×'?f.a:1)),String(Math.max(0,f.ans-(f.op==='×'?f.a:1)))],0,!missed,fact,'times tables');
+   try{logQ(p,{act:ctx.id,q:`${f.a}${f.op}${f.b}`,given:typed,correct:String(f.ans),ok:true,first:!missed,conf})}catch(e){}
+   clearInterval(tick);draw(t('ok',{f:fact}));LF.later(next,900);return}
+  missed=true;r.w+=2;save();sfx('tap');typed='';const m=(conf==='1'?t('sureNo',{f:fact}):t('no',{f:fact}))+expl(f);draw(m,1)}
+ function next(){ix++;if(ix<facts.length)return start();clearInterval(tick);const acc=right/facts.length;const best=Math.max(0,...FS.hist);FS.hist.push(acc);if(FS.hist.length>30)FS.hist.shift();save();
+  ctx.win(t('res',{r:right,n:facts.length})+(acc>best&&FS.hist.length>1?t('newBest'):''),right===facts.length,round,'times tables')}
+ round();
+}});
+// ---------- 12. Balance Puzzles (Math, ages 8–13) — research concept #12 (P3) ----------
+// A two-pan scale. Stage 1: make bars A and B equal, before any numbers (#79). Then picture tiles, then numbers, then letters:
+// get one bag alone by doing the same thing to both sides. Worked example → half-done → alone (#52 #53).
+// Ages 10+ at the letter stages sometimes get a "find the mistake" card (#68).
+G('balancepuzzles',{title:'Balance Puzzles',subj:'Math',ages:[8,13],
+ desc:'Keep the scale level while you get the mystery bag alone. Pictures first, then numbers, then letters.',
+ t4:{en:'Balance Puzzles',uz:'Tarozi jumboqlari',ru:'Головоломки с весами',ar:'ألغاز الميزان'},
+ d4:{en:'Keep the scale level while you get the mystery bag alone. Pictures first, then numbers, then letters.',uz:'Sirli xaltani yolgʻiz qoldirayotganda tarozini teng ushlang. Avval rasmlar, keyin sonlar, soʻng harflar.',ru:'Держи весы ровно и оставь загадочный мешок одного. Сначала картинки, потом числа, потом буквы.',ar:'حافظ على توازن الميزان وأنت تجعل الكيس الغامض وحده. الصور أولًا، ثم الأرقام، ثم الحروف.'},
+ how:{en:'Whatever you do to one side, do to the other, and the scale stays level. Take the same weights off both sides, or split both sides into equal groups, until one bag is alone.',uz:'Bir tomonga nima qilsangiz, ikkinchisiga ham shuni qiling, shunda tarozi teng qoladi. Ikkala tomondan bir xil toshlarni oling yoki ikkala tomonni teng guruhlarga boʻling, toki bitta xalta yolgʻiz qolguncha.',ru:'Что делаешь с одной стороной, делай и с другой — тогда весы останутся ровными. Снимай одинаковые гири с обеих сторон или дели обе стороны на равные группы, пока один мешок не останется один.',ar:'ما تفعله في جهة افعله في الأخرى، فيبقى الميزان متوازنًا. أزل الأوزان نفسها من الجهتين، أو قسّم الجهتين إلى مجموعات متساوية، حتى يبقى كيس واحد وحده.'},
+ run(ctx){K14.css();
+ css('bpcss',`.bp svg.sc{display:block;margin:4px auto;width:min(94vw,420px);height:auto}.bp .eqn{font-size:28px;font-weight:900;margin:4px 0}
+  .bp .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.bp .acts button{min-height:56px;font-weight:800}
+  .bp .num{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.bp .num button{min-width:52px;min-height:52px;font-size:20px;font-weight:900}
+  .bp .steps{display:grid;gap:8px;max-width:440px;margin:8px auto}.bp .steps button{min-height:52px;font-size:20px;font-weight:800;border-radius:12px}`);
+ const A=(en,uz,ru,ar)=>({en,uz,ru,ar});
+ const T={
+  barsQ:A('Make bar A as long as bar B. Add blocks to A.','A chiziqni B chiziq bilan teng qiling. A ga gʻisht qoʻshing.','Сделай полоску A такой же длины, как B. Добавляй блоки к A.','اجعل الشريط A بطول الشريط B. أضف قطعًا إلى A.'),
+  add1:A('Add a block to A','A ga gʻisht qoʻshish','Добавить блок к A','أضف قطعة إلى A'),
+  barsOk:A('Equal! You added {n} blocks.','Teng! Siz {n} ta gʻisht qoʻshdingiz.','Поровну! Ты добавил {n} блоков.','متساويان! أضفت {n} قطع.'),
+  barsOver:A('A is now longer than B. Take one away.','Endi A B dan uzun. Bittasini oling.','Теперь A длиннее B. Убери один.','أصبح A أطول من B. أزل واحدة.'),
+  take1:A('Take one away','Bittasini olish','Убрать один','أزل واحدة'),
+  goal:A('Get one bag alone on the left. Keep the scale level!','Chapda bitta xaltani yolgʻiz qoldiring. Tarozini teng ushlang!','Оставь один мешок слева. Весы должны быть ровными!','اجعل كيسًا واحدًا وحده على اليسار. حافظ على توازن الميزان!'),
+  offBoth:A('Take 1 weight off both sides','Ikkala tomondan 1 tadan tosh olish','Снять по 1 гире с обеих сторон','أزل وزنًا واحدًا من الجهتين'),
+  offN:A('Take this many off both sides:','Ikkala tomondan shunchani olish:','Снять столько с обеих сторон:','أزل هذا العدد من الجهتين:'),
+  split:A('Split both sides into {m} equal groups','Ikkala tomonni {m} ta teng guruhga boʻlish','Разделить обе стороны на {m} равные группы','قسّم الجهتين إلى {m} مجموعات متساوية'),
+  tooMany:A('There are only {k} loose weights on the left side.','Chap tomonda faqat {k} ta alohida tosh bor.','Слева только {k} отдельных гирь.','على اليسار {k} أوزان منفصلة فقط.'),
+  first:A('Take the loose weights off first, so only bags are left on the left side.','Avval alohida toshlarni oling, chapda faqat xaltalar qolsin.','Сначала сними отдельные гири, чтобы слева остались только мешки.','أزل الأوزان المنفصلة أولًا حتى تبقى الأكياس وحدها على اليسار.'),
+  alone:A('One bag is alone! How heavy is one bag?','Bitta xalta yolgʻiz qoldi! Bitta xalta qancha ogʻir?','Один мешок остался один! Сколько весит мешок?','بقي كيس واحد وحده! كم يزن الكيس؟'),
+  yes:A('Yes! One bag weighs {x}.','Ha! Bitta xalta {x} ga teng.','Да! Мешок весит {x}.','نعم! الكيس يزن {x}.'),
+  check:A('Check: put {x} back in each bag. Both sides still match.','Tekshiring: har bir xaltaga {x} ni qoʻying. Ikkala tomon baribir teng.','Проверка: подставь {x} в каждый мешок. Обе стороны равны.','تحقّق: ضع {x} في كل كيس. تبقى الجهتان متساويتين.'),
+  look:A('Look at the right side now. What is left there?','Endi oʻng tomonga qarang. U yerda nima qoldi?','Посмотри на правую сторону. Что там осталось?','انظر إلى الجهة اليمنى الآن. ماذا بقي هناك؟'),
+  w1:A('Watch: we take {k} off both sides, then split into {m} groups.','Kuzating: ikkala tomondan {k} ni olamiz, soʻng {m} guruhga boʻlamiz.','Смотри: снимаем {k} с обеих сторон, потом делим на {m} группы.','شاهد: نزيل {k} من الجهتين، ثم نقسّم إلى {m} مجموعات.'),
+  w2:A('The first step is done for you. Finish it!','Birinchi qadam siz uchun bajarildi. Tugating!','Первый шаг сделан за тебя. Закончи!','الخطوة الأولى منجزة لك. أكملها!'),
+  mist:A('Find the mistake! Which step is wrong?','Xatoni toping! Qaysi qadam notoʻgʻri?','Найди ошибку! Какой шаг неверный?','اعثر على الخطأ! أيّ خطوة خاطئة؟'),
+  mistOk:A('Yes. That step changed only one side, so the scale would tip.','Ha. Bu qadam faqat bir tomonni oʻzgartirdi, shuning uchun tarozi ogʻib ketadi.','Да. Этот шаг изменил только одну сторону, и весы бы наклонились.','نعم. هذه الخطوة غيّرت جهة واحدة فقط، فيميل الميزان.'),
+  mistNo:A('That step is fine. Check each step: was the same thing done to both sides?','Bu qadam toʻgʻri. Har bir qadamni tekshiring: ikkala tomonga bir xil ish qilindimi?','Этот шаг верный. Проверь каждый: с обеими сторонами сделали одно и то же?','هذه الخطوة صحيحة. تحقّق من كل خطوة: هل فُعل الشيء نفسه في الجهتين؟'),
+  win:A('Balanced and solved!','Muvozanat saqlandi, yechildi!','Равновесие сохранено, решено!','توازن وحل!'),
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ const stage=()=>tier(ctx,5);// 0 bars · 1 pictures · 2 numbers · 3 letters · 4 letters, bigger
+ let st,ph,miss=0,x=0;
+ function round(){LF.stop();ctx.busy=false;miss=0;const s=stage();
+  if(s===0)return bars();
+  if(s>=3&&age>=10&&Math.random()<.25)return mistake();
+  const m=s===1?1:s===2?K14.R(1,2):s===3?K14.R(2,3):K14.R(2,5);x=K14.R(1,s>=4?9:6);const k=K14.R(1,s===1?5:s>=4?12:9);
+  st={m,k,r:m*x+k,s};ph=K14.phase(p,'bp-'+Math.min(3,s));
+  if(ph==='watch'){draw(t('w1',{k,m}));LF.later(()=>{st.r-=st.k;st.k=0;draw(t('w1',{k,m}));LF.later(()=>{if(st.m>1){st.r/=st.m;st.m=1}draw();ask()},1500)},1500);return}
+  if(ph==='wedo'){st.r-=st.k;st.k=0;draw(t('w2'));if(st.m===1)ask();return}
+  draw(t('goal'))}
+ function bars(){const b=K14.R(5,11),a0=K14.R(1,b-2);let a=a0;ph=K14.phase(p,'bp-0');
+  const draw=(m,bad)=>{const u=24;ctx.el.innerHTML=`<div class="k14 bp">${K14.phaseTag(ph)}<p class="prompt"${LA}>${esc(t('barsQ'))}</p>
+   <svg class="sc" viewBox="0 0 ${12*u+40} 110"><text x="4" y="34" font-weight="900">A</text>${[...Array(a)].map((_,i)=>`<rect x="${24+i*u}" y="14" width="${u-2}" height="30" rx="4" fill="${i<a0?'#2E7DAF':'#E2B33C'}"/>`).join('')}
+   <text x="4" y="88" font-weight="900">B</text>${[...Array(b)].map((_,i)=>`<rect x="${24+i*u}" y="68" width="${u-2}" height="30" rx="4" fill="#4F8A4B"/>`).join('')}</svg>
+   <div class="acts"><button class="btn pri" id="bpa"${LA}>+ ${esc(t('add1'))}</button><button class="btn" id="bpt"${LA}>− ${esc(t('take1'))}</button></div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+   if(m)K14.fb(ctx.el,m,bad);
+   $('#bpa').onclick=()=>{a++;sfx('pop');if(a===b){draw(t('barsOk',{n:b-a0}));sfx('good');K14.phaseDone(p,'bp-0');$$('.acts button',ctx.el).forEach(x=>x.disabled=true);LF.later(()=>ctx.win(t('win'),miss===0,round,'equations'),1500)}else if(a>b){miss++;draw(t('barsOver'),1)}else draw()};
+   $('#bpt').onclick=()=>{if(a>a0){a--;draw()}}};
+  if(ph==='watch'){draw();const go=()=>{if(a<b){a++;draw();LF.later(go,450)}else{draw(t('barsOk',{n:b-a0}));K14.phaseDone(p,'bp-0');LF.later(()=>ctx.win(t('win'),true,round,'equations'),1500)}};LF.later(go,800)}else draw()}
+ function scale(){const s=st.s,W=420;const pan=(cx,items)=>`<line x1="${cx-70}" y1="96" x2="${cx+70}" y2="96" stroke="#7A5E2F" stroke-width="5"/><g>${items}</g>`;
+  const bag=(i,n)=>{const cx=110-((n-1)*36)/2+i*36;return `<g transform="translate(${cx-16},44)"><path d="M4 14 q12 -18 24 0 l4 34 h-32z" fill="#B07A45"/><rect x="10" y="4" width="12" height="8" rx="3" fill="#8A5A2E"/>${s>=3?`<text x="16" y="40" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">x</text>`:s>=2?`<text x="16" y="40" text-anchor="middle" fill="#fff" font-weight="900" font-size="16">?</text>`:''}</g>`};
+  const wts=(cx,n,pic)=>{if(!pic)return n?`<g transform="translate(${cx-22},54)"><rect width="44" height="40" rx="6" fill="#5E5546"/><text x="22" y="28" text-anchor="middle" fill="#fff" font-weight="900" font-size="18">${n}</text></g>`:'';
+   const cols=Math.min(6,n);return [...Array(n)].map((_,i)=>`<rect x="${cx-cols*9+(i%cols)*18}" y="${78-Math.floor(i/cols)*18}" width="16" height="16" rx="3" fill="#5E5546"/>`).join('')};
+  const left=[...Array(st.m)].map((_,i)=>bag(i,st.m)).join('')+(st.k?wts(st.m?110+st.m*18+26:110,st.k,s===1):'');
+  return `<svg class="sc" viewBox="0 0 ${W} 150"><polygon points="${W/2-18},140 ${W/2+18},140 ${W/2},104" fill="#9C7B45"/><line x1="40" y1="104" x2="${W-40}" y2="104" stroke="#7A5E2F" stroke-width="6"/>
+   ${pan(110,left)}${pan(310,wts(310,st.r,s===1))}</svg>`}
+ const eqn=()=>st.s<2?'':`<div class="eqn" dir="ltr">${st.m>1?st.m:''}${st.s>=3?'x':'▢'}${st.k?' + '+st.k:''} = ${st.r}</div>`;
+ function draw(m,bad){const el=ctx.el;const s=st.s;const done=st.m===1&&st.k===0;
+  el.innerHTML=`<div class="k14 bp">${K14.phaseTag(ph)}<p class="prompt"${LA}>${esc(t('goal'))}</p>${scale()}${eqn()}
+  <div id="bpacts">${done||ph==='watch'?'':s===1?`<div class="acts"><button class="btn pri" id="bp1"${LA}>${esc(t('offBoth'))}</button></div>`:
+  `<p${LA}>${esc(t('offN'))}</p><div class="num" dir="ltr">${[...Array(Math.min(12,Math.max(st.k,3)))].map((_,i)=>`<button class="btn" data-n="${i+1}">${i+1}</button>`).join('')}</div>
+   ${st.m>1?`<div class="acts">${[2,3,4,5].filter(g=>g<=Math.max(st.m,3)).map(g=>`<button class="btn" data-g="${g}"${LA}>${esc(t('split',{m:g}))}</button>`).join('')}</div>`:''}`}</div>
+  <div id="bpq"></div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+  if(m)K14.fb(el,m,bad);
+  if($('#bp1'))$('#bp1').onclick=()=>takeOff(1);
+  $$('[data-n]',el).forEach(b=>b.onclick=()=>takeOff(+b.dataset.n));$$('[data-g]',el).forEach(b=>b.onclick=()=>split(+b.dataset.g))}
+ function takeOff(n){if(n>st.k){miss++;sfx('tap');draw(K14.t({},'almost')+' '+t('tooMany',{k:st.k}),1);return}st.k-=n;st.r-=n;sfx('pop');draw();if(st.m===1&&st.k===0)ask()}
+ function split(g){if(st.k>0){miss++;sfx('tap');draw(K14.t({},'almost')+' '+t('first'),1);return}
+  if(g!==st.m){miss++;sfx('tap');draw(K14.t({},'almost')+' '+K14.t({en:{en:`There are ${st.m} bags. Split into ${st.m} groups so each group has one bag.`,uz:`${st.m} ta xalta bor. Har bir guruhda bitta xalta boʻlishi uchun ${st.m} guruhga boʻling.`,ru:`Мешков ${st.m}. Раздели на ${st.m} группы, чтобы в каждой был один мешок.`,ar:`هناك ${st.m} أكياس. قسّم إلى ${st.m} مجموعات ليكون في كل مجموعة كيس واحد.`}},'en'),1);return}
+  st.r/=st.m;st.m=1;sfx('whoosh');draw();ask()}
+ function ask(){const q=$('#bpq',ctx.el);if(!q)return;const opts=shuffle([...new Set([x,x+1,Math.max(1,x-1),st.s>=2?x*2:x+2])]).slice(0,4);if(!opts.includes(x))opts[0]=x;const bad=new Set();
+  const dr=()=>{q.innerHTML=`<p class="prompt"${LA}>${esc(t('alone'))}</p><div class="ch" dir="ltr">${opts.map(v=>`<button data-v="${v}" ${bad.has(v)?'disabled':''}>${v}</button>`).join('')}</div>`;
+   $$('[data-v]',q).forEach(b=>b.onclick=()=>{const v=+b.dataset.v;if(v===x){sfx('good');const first=miss===0&&!bad.size;if(ph!=='you'||first)K14.phaseDone(p,'bp-'+Math.min(3,st.s));
+     K14.review(p,ctx.id,'x = ?',opts.map(String),opts.indexOf(x),first,t('check',{x}),'equations');
+     try{logQ(p,{act:ctx.id,q:'Balance',given:String(v),correct:String(x),ok:true,first})}catch(e){}
+     q.innerHTML=`<p class="fb ok"${LA}>${esc(t('yes',{x})+' '+t('check',{x}))}</p>`;autoSay(t('yes',{x}));LF.later(()=>ctx.win(t('win'),first,round,'equations'),1800)}
+    else{miss++;bad.add(v);sfx('tap');dr();K14.fb(ctx.el,t('look'),1)}})};dr()}
+ function mistake(){const m=K14.R(2,4);x=K14.R(2,7);const k=K14.R(2,9),r=m*x+k;const steps=[`${m}x + ${k} = ${r}`,`${m}x = ${r-k}`,`x = ${x}`];
+  const bad=K14.R(1,2);const wrong=[...steps];if(bad===1)wrong[1]=`${m}x = ${r}`;else wrong[2]=`x = ${r-k}`;const tried=new Set();
+  const dr=(msg,b)=>{ctx.el.innerHTML=`<div class="k14 bp"><p class="prompt"${LA}>${esc(t('mist'))}</p><div class="steps" dir="ltr">${wrong.map((s,i)=>`<button class="btn" data-i="${i}" ${i===0||tried.has(i)?'disabled':''}>${i+1}. ${esc(s)}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+   if(msg)K14.fb(ctx.el,msg,b);
+   $$('[data-i]',ctx.el).forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.i;if(i===bad){sfx('good');K14.fb(ctx.el,t('mistOk')+' '+steps.join('  →  '));LF.later(()=>ctx.win(t('win'),!tried.size,round,'equations'),2600)}else{tried.add(i);miss++;dr(t('mistNo'),1)}})};
+  dr()}
+ round();
+}});
+// ---------- 13. Reading Expeditions (Reading, ages 8–12) — research concept #13 (P3) ----------
+// Parent-approved levelled passages (content/reading.js) → a wonder question first (#114) → read, tapping any word to
+// hear it, with an optional guided-pace window → "Tell it back" with a grown-up (#37) → questions with "why that's tempting"
+// feedback and a re-ask later (#104) → "Why?" for some right answers (#58) → 80% to move up a level (#50) →
+// every passage read adds a stop on the child's expedition map. English passages only for now (enOnly).
+G('readexped',{title:'Reading Expeditions',subj:'Reading',ages:[8,12],enOnly:true,noLevel:true,
+ desc:'Read a passage, tell it back, answer questions and travel to a new city on your expedition map.',
+ t4:{en:'Reading Expeditions',uz:'Oʻqish sayohati',ru:'Читательская экспедиция',ar:'رحلات القراءة'},
+ d4:{en:'Read a passage, tell it back, answer questions and travel to a new city on your expedition map.',uz:'Matnni oʻqing, qayta aytib bering, savollarga javob bering va sayohat xaritangizda yangi shaharga boring.',ru:'Прочитай текст, перескажи его, ответь на вопросы и отправляйся в новый город на карте экспедиции.',ar:'اقرأ نصًا، وأعد حكايته، وأجب عن الأسئلة، وسافر إلى مدينة جديدة على خريطة رحلتك.'},
+ how:{en:'Read the question at the top first, then read the passage to find out. Tap any word to hear it. Tell the story back to a grown-up, then answer the questions. Each passage moves you to a new city on your map.',uz:'Avval yuqoridagi savolni oʻqing, soʻng javobni bilish uchun matnni oʻqing. Istalgan soʻzni eshitish uchun uni bosing. Hikoyani kattalarga qayta aytib bering, soʻng savollarga javob bering. Har bir matn sizni xaritadagi yangi shaharga olib boradi.',ru:'Сначала прочитай вопрос вверху, потом читай текст, чтобы найти ответ. Нажми на любое слово, чтобы услышать его. Перескажи историю взрослому, потом ответь на вопросы. Каждый текст ведёт тебя в новый город на карте.',ar:'اقرأ السؤال في الأعلى أولًا، ثم اقرأ النص لتعرف الجواب. اضغط أي كلمة لتسمعها. أعد حكاية القصة لشخص كبير، ثم أجب عن الأسئلة. كل نص ينقلك إلى مدينة جديدة على خريطتك.'},
+ run(ctx){K14.css();
+ css('rxcss',`.rx .pass{text-align:start;font-size:19px;line-height:1.7;background:#FFFDF6;border:2px solid var(--line);border-radius:16px;padding:12px 14px;max-width:620px;margin:8px auto}
+  .rx .pass span.w{cursor:pointer;border-radius:4px}.rx .pass span.w:active{background:#F2E6CC}.rx .pass .s.dim{opacity:.25}.rx .pass .s.cur{background:#FFF3C9}
+  .rx .wonder{background:#EEF2E6;border-radius:14px;padding:8px 12px;max-width:600px;margin:6px auto;font-weight:800}
+  .rx .opts{display:grid;gap:8px;max-width:560px;margin:8px auto}.rx .opts button{min-height:54px;text-align:start;font-weight:700;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+  .rx .opts button.on{border-color:var(--pri);box-shadow:0 0 0 3px var(--brass)}.rx .opts button:disabled{opacity:.4}
+  .rx .map{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;margin:10px auto;max-width:620px}.rx .map span{font-size:12px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--line);color:var(--mut)}
+  .rx .map span.on{background:var(--pri);color:#fff}.rx .map i{width:12px;height:2px;background:var(--line)}`);
+ const T={
+  wonder:{en:'Read to find out: {q}'},guided:{en:'Guided reading: one sentence at a time'},all:{en:'Show the whole passage'},nextS:{en:'Next sentence'},
+  done:{en:'I finished reading'},tellT:{en:'Ask your child to tell the passage back in their own words: who, where, what happened, and how it ended.'},
+  well:{en:'Told it well'},help:{en:'Needs help'},skip:{en:'No grown-up right now'},
+  why:{en:'Not quite. That answer is tempting, but look at this part of the passage: {ex}'},again:{en:'This one comes back in a moment.'},
+  ok:{en:'Right!'},up:{en:'80% or more: you move up a reading level!'},stay:{en:'Good work. Let’s read another at this level to get even stronger.'},
+  res:{en:'{r} of {n} right first time.'},city:{en:'Your expedition reached {c}!'},
+  r2:{en:'Because it is the longest answer.'},r3:{en:'Because it sounds nice.'},
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx);
+ p.k14=p.k14||{};const S=p.k14.rx=p.k14.rx||{band:age<=8?0:age<=10?1:2,hist:[],stops:0,read:[]};
+ const CITIES=['Makkah','Madinah','Damascus','Baghdad','Cairo','Fez','Cordoba','Samarkand','Bukhara','Istanbul','Isfahan','Timbuktu','Kairouan','Tashkent','Delhi','Jakarta'];
+ const map=()=>`<div class="map">${CITIES.map((c,i)=>`${i?'<i></i>':''}<span class="${i<=S.stops%CITIES.length?'on':''}">${c}</span>`).join('')}</div>`;
+ let P0,qs,qi,right,missed,retry,guided=false,si=0,t0=0;
+ function round(){LF.stop();ctx.busy=false;const bank=(READING_PRACTICE[S.band]||READING_PRACTICE[0]||[]).filter(x=>x&&x.qs&&x.qs.length);
+  const fresh=bank.filter(x=>!S.read.includes(x.t));P0=K14.pick(fresh.length?fresh:bank);qs=shuffle(P0.qs).slice(0,Math.min(6,P0.qs.length)).map(q=>({...q,o:shuffle(q.a)}));
+  qi=0;right=0;missed=new Set();retry=[];si=0;t0=Date.now();read()}
+ const sentences=()=>P0.p.match(/[^.!?]+[.!?”"]*\s*/g)||[P0.p];
+ function read(){const el=ctx.el;const ss=sentences();
+  el.innerHTML=`<div class="k14 rx">${map()}<h2 class="sub2">${esc(P0.t)}</h2><div class="wonder">${esc(t('wonder',{q:qs[0].q}))}</div>
+  <div class="k14bar"><button class="btn sm" id="rxg">${esc(guided?t('all'):t('guided'))}</button></div>
+  <div class="pass">${ss.map((s,i)=>`<span class="s ${guided?(i===si?'cur':i>si?'dim':''):''}">${s.split(/(\s+)/).map(w=>/\S/.test(w)?`<span class="w">${esc(w)}</span>`:w).join('')}</span>`).join('')}</div>
+  <div class="k14bar">${guided&&si<ss.length-1?`<button class="btn" id="rxn">${esc(t('nextS'))} →</button>`:''}<button class="btn pri" id="rxd">${esc(t('done'))}</button></div></div>`;
+  $$('.pass .w',el).forEach(w=>w.onclick=()=>say(w.textContent.replace(/[^\w’'-]/g,''),'en'));
+  $('#rxg').onclick=()=>{guided=!guided;read()};if($('#rxn'))$('#rxn').onclick=()=>{si++;read()};$('#rxd').onclick=tell}
+ function tell(){const el=ctx.el;el.innerHTML=`<div class="k14 rx">${map()}<h2 class="sub2">${esc(P0.t)}</h2>${K14.grown(t('tellT'))}
+  <div class="k14bar"><button class="btn pri" data-g="1">${esc(t('well'))}</button><button class="btn" data-g="0">${esc(t('help'))}</button><button class="btn sm" data-g="-">${esc(t('skip'))}</button></div></div>`;
+  $$('[data-g]',el).forEach(b=>b.onclick=()=>{S.tell=(S.tell||[]).slice(-19).concat(b.dataset.g);save();ask()})}
+ function ask(){const q=qs[qi];let sel=null;const el=ctx.el;const bad=q.bad=q.bad||new Set();
+  const dr=(m,b)=>{el.innerHTML=`<div class="k14 rx">${K14.dots(qs.length,qi)}<p class="prompt">${esc(q.q)}</p>
+   <details><summary class="muted">${esc(P0.t)}</summary><div class="pass">${esc(P0.p)}</div></details>
+   <div class="opts">${q.o.map((a,i)=>`<button data-i="${i}" class="${sel===i?'on':''}" ${bad.has(i)?'disabled':''}>${esc(a)}</button>`).join('')}</div>
+   <div class="k14bar"><button class="btn pri" id="rxc">✓ ${esc(K14.t({},'check'))}</button></div><div class="fb" id="fb" aria-live="polite"></div></div>`;
+   if(m)K14.fb(el,m,b);
+   $$('.opts button',el).forEach(x=>x.onclick=()=>{sel=+x.dataset.i;$$('.opts button',el).forEach(y=>y.classList.toggle('on',y===x))});
+   $('#rxc').onclick=()=>{if(sel==null)return;const ok=q.o[sel]===q.a[0];const first=!bad.size&&!q.re;
+    if(ok){sfx('good');if(first)right++;K14.review(p,ctx.id,q.q,q.o,q.o.indexOf(q.a[0]),first,q.ex,q.skill||'comprehension');
+     try{logQ(p,{act:ctx.id,q:q.q,given:q.o[sel],correct:q.a[0],ok:true,first})}catch(e){}
+     K14.fb(el,t('ok'));$$('.opts button,#rxc',el).forEach(y=>y.disabled=true);
+     if(K14.whyDue(p)&&q.ex){const rs=shuffle([q.ex,t('r2'),t('r3')]);LF.later(()=>K14.why($('.k14',el),rs,rs.indexOf(q.ex),nextQ),600)}else LF.later(nextQ,900);return}
+    bad.add(sel);sel=null;sfx('tap');if(!q.re&&!retry.includes(q))retry.push(q);dr(t('why',{ex:q.ex||''})+(q.re?'':' '+t('again')),1)}};
+  dr()}
+ function nextQ(){qi++;if(qi<qs.length)return ask();if(retry.length){const q=retry.shift();q.re=true;q.bad=new Set();q.o=shuffle(q.a);qs.push(q);return ask()}finish()}
+ function finish(){const n=qs.filter(q=>!q.re).length,acc=right/Math.max(1,n);S.hist.push(acc);if(S.hist.length>20)S.hist.shift();S.read.push(P0.t);if(S.read.length>200)S.read.shift();
+  S.stops++;S.mins=(S.mins||0)+Math.round((Date.now()-t0)/60000);let msg=t('res',{r:right,n});
+  if(acc>=.8&&S.band<3){S.band++;msg+=' '+t('up')}else if(acc<.8)msg+=' '+t('stay');save();
+  ctx.win(msg+' '+t('city',{c:CITIES[S.stops%CITIES.length]}),acc===1,round,'comprehension')}
+ round();
+}});
+// ---------- 14. Maker Studio (Coding, ages 8–13) — research concept #14 (P3), reworked: family-only sharing ----------
+// A story ladder first (#96 #89): put a fable's scenes in order → pick the one-line summary → retell it with another animal.
+// Then build a 4-scene story in blocks (say, move, jump, wait) → switch to text code and back (block-to-text bridge) →
+// play it → share it only inside the family, after a parent approves it with the PIN. Nothing leaves the device.
+G('makerstudio',{title:'Maker Studio',subj:'Coding',ages:[8,13],noLevel:true,
+ desc:'Retell a fable, then build your own four-scene story with code blocks and share it with your family.',
+ t4:{en:'Maker Studio',uz:'Ijod studiyasi',ru:'Студия создателя',ar:'استوديو الصانع'},
+ d4:{en:'Retell a fable, then build your own four-scene story with code blocks and share it with your family.',uz:'Masalni qayta hikoya qiling, soʻng kod bloklari bilan toʻrt sahnali hikoyangizni yarating va oilangiz bilan boʻlishing.',ru:'Перескажи басню, потом собери свою историю из четырёх сцен с помощью блоков кода и покажи её семье.',ar:'أعد حكاية قصة قصيرة، ثم ابنِ قصتك من أربعة مشاهد بكتل البرمجة وشاركها مع عائلتك.'},
+ how:{en:'First put the fable in order and pick its summary. Then build your story: pick a place and an animal for each scene, and add blocks like “say”, “move” and “jump”. Tap Text code to see and edit the code. Tap Play to watch.',uz:'Avval masalni tartibga keltiring va qisqa mazmunini tanlang. Soʻng hikoyangizni yarating: har bir sahna uchun joy va hayvon tanlang, «ayt», «yur», «sakra» kabi bloklarni qoʻshing. Kodni koʻrish va tahrirlash uchun «Matnli kod»ni bosing. Tomosha qilish uchun «Koʻrsatish»ni bosing.',ru:'Сначала расставь басню по порядку и выбери её краткий пересказ. Потом собери свою историю: выбери место и животное для каждой сцены, добавь блоки «сказать», «идти», «прыгнуть». Нажми «Текст кода», чтобы увидеть и изменить код. Нажми «Показать», чтобы посмотреть.',ar:'رتّب القصة أولًا واختر ملخصها. ثم ابنِ قصتك: اختر مكانًا وحيوانًا لكل مشهد، وأضف كتلًا مثل «قل» و«تحرّك» و«اقفز». اضغط «الكود النصي» لترى الكود وتعدّله. اضغط «شغّل» لتشاهد.'},
+ run(ctx){K14.css();
+ css('mscss',`.ms .cards{display:grid;gap:8px;max-width:560px;margin:8px auto}.ms .cards button{min-height:56px;text-align:start;padding:8px 12px;font-weight:700;border-radius:14px;border:2px solid var(--line);background:var(--card)}
+  .ms .cards button.done{border-color:var(--ok);background:var(--okbg)}.ms .stage2{position:relative;height:190px;border-radius:16px;overflow:hidden;max-width:560px;margin:8px auto;border:2px solid var(--line)}
+  .ms .stage2 .who{position:absolute;bottom:26px;width:72px;height:72px;transition:left .5s,bottom .3s}.ms .stage2 .who img{width:100%;height:100%}
+  .ms .bub{position:absolute;bottom:108px;max-width:70%;background:#fff;border:2px solid #333;border-radius:14px;padding:6px 10px;font-weight:700;transform:translateX(-30%)}
+  .ms .tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}.ms .tabs button.on{background:var(--pri);color:var(--onpri)}
+  .ms .blocks{display:grid;gap:6px;max-width:520px;margin:6px auto}.ms .blk{display:flex;gap:6px;align-items:center;background:#E3E7D6;border-radius:12px;padding:6px 8px}
+  .ms .blk input{flex:1;min-width:0;font-size:16px;padding:6px;border-radius:8px;border:1px solid var(--line)}.ms .blk b{min-width:70px;text-align:start}
+  .ms .pick{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.ms .pick button{width:56px;height:56px;border-radius:12px;border:3px solid var(--line);padding:2px}.ms .pick button.on{border-color:var(--pri)}
+  .ms .pick img{width:100%;height:100%}.ms textarea{width:100%;max-width:520px;min-height:160px;font-family:ui-monospace,Menlo,monospace;font-size:15px;border-radius:12px;padding:8px;direction:ltr;text-align:left}
+  .ms .shelf{max-width:560px;margin:10px auto;text-align:start}`);
+ const A=(en,uz,ru,ar)=>({en,uz,ru,ar});
+ const FABLES=[
+  {t:A('The Crow and the Jug','Qargʻa va koʻza','Ворона и кувшин','الغراب والجرة'),who:'bird',s:[
+   A('A thirsty crow found a jug with a little water at the bottom.','Chanqagan qargʻa tubida ozgina suvi bor koʻzani topdi.','Жаждущая ворона нашла кувшин, на дне которого было немного воды.','وجد غراب عطشان جرة في قاعها قليل من الماء.'),
+   A('Its beak could not reach the water.','Uning tumshugʻi suvga yetmasdi.','Клюв не доставал до воды.','لم يصل منقاره إلى الماء.'),
+   A('The crow dropped pebbles into the jug, one by one.','Qargʻa koʻzaga birin-ketin tosh tashladi.','Ворона бросала в кувшин камешки, один за другим.','ألقى الغراب الحصى في الجرة واحدة تلو الأخرى.'),
+   A('The water rose, and the crow drank. Little by little, the job gets done.','Suv koʻtarildi va qargʻa ichdi. Oz-ozdan ish bitadi.','Вода поднялась, и ворона напилась. Понемногу дело делается.','ارتفع الماء وشرب الغراب. قليلًا قليلًا يُنجز العمل.')],
+   sum:[A('A clever crow kept trying until it could drink.','Aqlli qargʻa ichguncha urinishdan toʻxtamadi.','Умная ворона не сдавалась, пока не напилась.','غراب ذكي ظل يحاول حتى استطاع أن يشرب.'),A('A crow broke a jug.','Qargʻa koʻzani sindirdi.','Ворона разбила кувшин.','كسر غراب جرة.'),A('A crow flew to the sea.','Qargʻa dengizga uchib ketdi.','Ворона улетела к морю.','طار غراب إلى البحر.')]},
+  {t:A('The Ant and the Dove','Chumoli va kabutar','Муравей и голубка','النملة والحمامة'),who:'bee',s:[
+   A('An ant fell into a stream and could not get out.','Chumoli ariqqa tushib ketdi va chiqa olmadi.','Муравей упал в ручей и не мог выбраться.','سقطت نملة في جدول ولم تستطع الخروج.'),
+   A('A dove dropped a leaf, and the ant climbed onto it.','Kabutar barg tashladi, chumoli unga chiqib oldi.','Голубка бросила листик, и муравей забрался на него.','أسقطت حمامة ورقة، فتسلقت النملة عليها.'),
+   A('Later, the dove’s foot was caught in a net.','Keyinroq kabutarning oyogʻi toʻrga ilindi.','Позже лапка голубки запуталась в сетке.','لاحقًا علقت رجل الحمامة في شبكة.'),
+   A('The ant chewed the net, and the dove flew free. Kindness comes back.','Chumoli toʻrni kemirdi va kabutar ozod boʻldi. Yaxshilik qaytib keladi.','Муравей перегрыз сетку, и голубка улетела. Доброта возвращается.','قرضت النملة الشبكة فطارت الحمامة حرة. المعروف يعود.')],
+   sum:[A('Two friends helped each other when they were in trouble.','Ikki doʻst qiyin paytda bir-biriga yordam berdi.','Двое друзей помогли друг другу в беде.','ساعد صديقان كل منهما الآخر في الشدة.'),A('An ant learned to swim.','Chumoli suzishni oʻrgandi.','Муравей научился плавать.','تعلّمت نملة السباحة.'),A('A dove built a nest.','Kabutar uya qurdi.','Голубка свила гнездо.','بنت حمامة عشًا.')]}];
+ const T={
+  order:A('Step 1: put the story in order. Tap the scene that comes next.','1-qadam: hikoyani tartibga keltiring. Keyingi sahnani bosing.','Шаг 1: расставь историю по порядку. Нажми на сцену, которая идёт дальше.','الخطوة 1: رتّب القصة. اضغط المشهد التالي.'),
+  notNext:A('Not that one yet. What has to happen first?','Hali bu emas. Avval nima boʻlishi kerak?','Пока не эта. Что должно случиться раньше?','ليس هذا بعد. ماذا يجب أن يحدث أولًا؟'),
+  shorten:A('Step 2: which one sentence tells the whole story?','2-qadam: qaysi bitta gap butun hikoyani aytib beradi?','Шаг 2: какое одно предложение рассказывает всю историю?','الخطوة 2: أيّ جملة واحدة تحكي القصة كلها؟'),
+  shortNo:A('That is only a small part, or it did not happen. Try another.','Bu faqat kichik bir qism yoki bunday boʻlmagan. Boshqasini sinang.','Это лишь маленькая часть или такого не было. Попробуй другое.','هذا جزء صغير فقط أو لم يحدث. جرّب غيره.'),
+  swap:A('Step 3: retell it with another animal. Who will be your hero?','3-qadam: uni boshqa hayvon bilan qayta hikoya qiling. Qahramoningiz kim boʻladi?','Шаг 3: перескажи с другим животным. Кто будет героем?','الخطوة 3: أعد حكايتها بحيوان آخر. من سيكون بطلك؟'),
+  scene:A('Scene {n}','{n}-sahna','Сцена {n}','المشهد {n}'),
+  place:A('Place','Joy','Место','المكان'),hero:A('Animal','Hayvon','Животное','الحيوان'),
+  say:A('say','ayt','сказать','قل'),move:A('move','yur','идти','تحرّك'),jump:A('jump','sakra','прыгнуть','اقفز'),wait:A('wait','kut','ждать','انتظر'),
+  right:A('right','oʻngga','вправо','يمينًا'),left:A('left','chapga','влево','يسارًا'),
+  add:A('Add a block:','Blok qoʻshish:','Добавить блок:','أضف كتلة:'),
+  blocksV:A('Blocks','Bloklar','Блоки','الكتل'),textV:A('Text code','Matnli kod','Текст кода','الكود النصي'),
+  play:A('Play my story','Hikoyamni koʻrsatish','Показать мою историю','شغّل قصتي'),
+  err:A('Line {n} is not code I know. Use: say "…", move right, move left, jump, wait.','{n}-qator men biladigan kod emas. Ishlating: say "…", move right, move left, jump, wait.','Строка {n} — непонятный код. Используй: say "…", move right, move left, jump, wait.','السطر {n} ليس كودًا أعرفه. استخدم: say "…" و move right و move left و jump و wait.'),
+  share:A('Share with my family','Oilam bilan boʻlishish','Показать семье','شارك مع عائلتي'),
+  pinT:A('Share this story with the family on this device?','Bu hikoyani shu qurilmadagi oila bilan boʻlishamizmi?','Показать эту историю семье на этом устройстве?','هل تشارك هذه القصة مع العائلة على هذا الجهاز؟'),
+  shared:A('Shared with your family on this device.','Shu qurilmadagi oilangiz bilan boʻlishildi.','Показано семье на этом устройстве.','تمت المشاركة مع عائلتك على هذا الجهاز.'),
+  shelf:A('Family story shelf','Oilaviy hikoyalar javoni','Семейная полка историй','رف قصص العائلة'),
+  finish:A('I finished my story','Hikoyamni tugatdim','Я закончил историю','أنهيت قصتي'),
+  need:A('Add at least one block to every scene first.','Avval har bir sahnaga kamida bitta blok qoʻshing.','Сначала добавь хотя бы один блок в каждую сцену.','أضف كتلة واحدة على الأقل إلى كل مشهد أولًا.'),
+  win:A('You are a maker!','Siz ijodkorsiz!','Ты настоящий создатель!','أنت صانع!'),
+ };
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ p.k14=p.k14||{};const M=p.k14.ms=p.k14.ms||{};
+ const HEROES=['camel','rabbit','duck','cat','horse','sheep','elephant','fox','bird','bee'];
+ const PLACES=[['desert','#F3D9A4','#E2B979'],['garden','#DDEFD0','#8DBE6E'],['sea','#CFE6F5','#7FB2D9'],['night','#2E3B55','#3F4C68']];
+ let miss=0,fab=null;
+ function round(){LF.stop();ctx.busy=false;miss=0;if(M.story&&M.story.scenes)return studio();ladder()}
+ function ladder(){fab=FABLES[(M.fi=(M.fi||0)+1)%FABLES.length];const sh=shuffle(fab.s.map((s,i)=>({s,i})));let k=0;
+  const dr=m=>{ctx.el.innerHTML=`<div class="k14 ms"><h2 class="sub2"${LA}>${esc(L4(fab.t))}</h2><p class="prompt"${LA}>${esc(t('order'))}</p>
+   <div class="cards">${sh.map(o=>`<button data-i="${o.i}" class="${o.i<k?'done':''}" ${o.i<k?'disabled':''}${LA}>${o.i<k?(o.i+1)+'. ':''}${esc(L4(o.s))}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+   if(m)K14.fb(ctx.el,m,1);
+   $$('.cards button',ctx.el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===k){k++;sfx('pop');if(k===4){sfx('good');LF.later(shorten,700)}dr()}else{miss++;sfx('tap');dr(t('notNext'))}})};dr()}
+ function shorten(){const os=shuffle(fab.sum.map((s,i)=>({s,i})));const bad=new Set();
+  const dr=m=>{ctx.el.innerHTML=`<div class="k14 ms"><p class="prompt"${LA}>${esc(t('shorten'))}</p><div class="cards">${os.map(o=>`<button data-i="${o.i}" ${bad.has(o.i)?'disabled':''}${LA}>${esc(L4(o.s))}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
+   if(m)K14.fb(ctx.el,m,1);$$('.cards button',ctx.el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===0){sfx('good');LF.later(swap,500)}else{bad.add(i);miss++;sfx('tap');dr(t('shortNo'))}})};dr()}
+ function swap(){ctx.el.innerHTML=`<div class="k14 ms"><p class="prompt"${LA}>${esc(t('swap'))}</p><div class="pick">${HEROES.filter(h=>h!==fab.who).map(h=>`<button data-h="${h}" aria-label="${h}"><img src="art/stk-${h}.webp" alt=""></button>`).join('')}</div></div>`;
+  $$('.pick button',ctx.el).forEach(b=>b.onclick=()=>{const h=b.dataset.h;M.story={title:L4(fab.t),scenes:fab.s.map((s,i)=>({pl:i===3?1:0,h,b:[{c:'say',v:L4(s)},...(i===0?[{c:'move',v:'right'}]:[])]}))};M.shared=false;save();studio()})}
+ // ---------- studio: blocks ⇄ text ----------
+ let view='blocks',sc=0,errMsg='';
+ const toText=()=>M.story.scenes.map((s,i)=>`# scene ${i+1}: ${PLACES[s.pl][0]}, ${s.h}\n`+s.b.map(b=>b.c==='say'?`say "${String(b.v).replace(/"/g,'”')}"`:b.c==='move'?`move ${b.v}`:b.c).join('\n')).join('\n\n');
+ function fromText(txt){const out=M.story.scenes.map(s=>({...s,b:[]}));let cur=-1;const lines=txt.split('\n');
+  for(let n=0;n<lines.length;n++){const l=lines[n].trim();if(!l)continue;let m;
+   if((m=l.match(/^#\s*scene\s*(\d)/i))){cur=Math.min(3,+m[1]-1);const pm=l.match(/:\s*(\w+)\s*,\s*(\w+)/);if(pm){const pi=PLACES.findIndex(x=>x[0]===pm[1]);if(pi>=0)out[cur].pl=pi;if(HEROES.includes(pm[2]))out[cur].h=pm[2]}continue}
+   if(cur<0)cur=0;
+   if((m=l.match(/^say\s+["“”](.*)["“”]$/i)))out[cur].b.push({c:'say',v:m[1].slice(0,80)});else if((m=l.match(/^move\s+(right|left)$/i)))out[cur].b.push({c:'move',v:m[1].toLowerCase()});
+   else if(/^(jump|wait)$/i.test(l))out[cur].b.push({c:l.toLowerCase()});else return{err:n+1}}
+  return{scenes:out}}
+ function studio(){const el=ctx.el;const s=M.story.scenes[sc];
+  el.innerHTML=`<div class="k14 ms"><div class="tabs">${M.story.scenes.map((_,i)=>`<button class="btn sm ${i===sc&&view==='blocks'?'on':''}" data-s="${i}"${LA}>${esc(t('scene',{n:i+1}))}</button>`).join('')}</div>
+  <div class="tabs"><button class="btn sm ${view==='blocks'?'on':''}" id="msb"${LA}>${esc(t('blocksV'))}</button><button class="btn sm ${view==='text'?'on':''}" id="mst"${LA}>{ } ${esc(t('textV'))}</button></div>
+  ${view==='text'?`<textarea id="mstx" spellcheck="false">${esc(toText())}</textarea>`:`
+  <p${LA}><b>${esc(t('place'))}</b></p><div class="pick">${PLACES.map((pl,i)=>`<button data-pl="${i}" class="${s.pl===i?'on':''}" style="background:linear-gradient(${pl[1]} 70%,${pl[2]} 70%)" aria-label="${pl[0]}"></button>`).join('')}</div>
+  <p${LA}><b>${esc(t('hero'))}</b></p><div class="pick">${HEROES.map(h=>`<button data-h="${h}" class="${s.h===h?'on':''}" aria-label="${h}"><img src="art/stk-${h}.webp" alt=""></button>`).join('')}</div>
+  <div class="blocks">${s.b.map((b,i)=>`<div class="blk" dir="ltr"><b${LA}>${esc(t(b.c))}</b>${b.c==='say'?`<input data-bi="${i}" maxlength="80" value="${esc(b.v||'')}">`:b.c==='move'?`<button class="btn sm" data-mv="${i}"${LA}>${esc(t(b.v))}</button>`:'<span style="flex:1"></span>'}<button class="btn sm" data-rm="${i}" aria-label="remove">✕</button></div>`).join('')}</div>
+  <p${LA}>${esc(t('add'))}</p><div class="k14bar">${['say','move','jump','wait'].map(c=>`<button class="btn sm" data-add="${c}"${LA}>+ ${esc(t(c))}</button>`).join('')}</div>`}
+  <div class="k14bar"><button class="btn pri" id="msp"${LA}>▶ ${esc(t('play'))}</button></div>
+  <div id="msst"></div><div class="fb" id="fb" aria-live="polite"${LA}></div>
+  <div class="k14bar"><button class="btn" id="msf"${LA}>✓ ${esc(t('finish'))}</button>${M.shared?'':`<button class="btn sm" id="mssh"${LA}>${esc(t('share'))}</button>`}</div>${shelf()}</div>`;
+  if(errMsg){K14.fb(el,errMsg,1);errMsg=''}
+  const syncText=()=>{if(view!=='text')return true;const r=fromText($('#mstx').value);if(r.err){errMsg=t('err',{n:r.err});K14.fb(el,errMsg,1);errMsg='';return false}M.story.scenes=r.scenes;M.shared=false;save();return true};
+  $$('[data-s]',el).forEach(b=>b.onclick=()=>{if(!syncText())return;sc=+b.dataset.s;view='blocks';studio()});
+  $('#msb').onclick=()=>{if(syncText()){view='blocks';studio()}};$('#mst').onclick=()=>{view='text';studio()};
+  $$('[data-pl]',el).forEach(b=>b.onclick=()=>{s.pl=+b.dataset.pl;save();studio()});$$('[data-h]',el).forEach(b=>b.onclick=()=>{s.h=b.dataset.h;save();studio()});
+  $$('[data-bi]',el).forEach(i=>i.oninput=()=>{s.b[+i.dataset.bi].v=i.value;M.shared=false;save()});
+  $$('[data-mv]',el).forEach(b=>b.onclick=()=>{const x=s.b[+b.dataset.mv];x.v=x.v==='right'?'left':'right';save();studio()});
+  $$('[data-rm]',el).forEach(b=>b.onclick=()=>{s.b.splice(+b.dataset.rm,1);save();studio()});
+  $$('[data-add]',el).forEach(b=>b.onclick=()=>{const c=b.dataset.add;s.b.push(c==='say'?{c,v:''}:c==='move'?{c,v:'right'}:{c});save();studio()});
+  $('#msp').onclick=()=>{if(syncText())play(M.story)};
+  $('#msf').onclick=()=>{if(!syncText())return;if(M.story.scenes.some(x=>!x.b.length)){K14.fb(el,t('need'),1);return}
+   try{logQ(p,{act:ctx.id,q:'Maker story',given:M.story.scenes.reduce((n,x)=>n+x.b.length,0)+' blocks',correct:'4 scenes',ok:true,first:true})}catch(e){}
+   ctx.win(t('win'),miss===0,()=>{M.story=null;save();round()},'programming')};
+  if($('#mssh'))$('#mssh').onclick=async()=>{if(!syncText())return;const prev=M.story.scenes.flatMap(x=>x.b.filter(b=>b.c==='say').map(b=>b.v)).filter(Boolean).slice(0,8);
+   const ok=await askPin(t('pinT'),`<div style="text-align:start;max-height:160px;overflow:auto;margin:6px 0">${prev.map(v=>`<p style="margin:2px 0">“${esc(v)}”</p>`).join('')}</div>`);
+   if(ok){M.shared=true;M.sharedStory=JSON.parse(JSON.stringify(M.story));M.sharedBy=p.name||'';save();studio();K14.fb(ctx.el,t('shared'))}};
+  $$('[data-play]',el).forEach(b=>b.onclick=()=>{const q=(S.profiles||[]).find(x=>x.id===b.dataset.play);const st=q&&q.k14&&q.k14.ms&&q.k14.ms.sharedStory;if(st)play(st)})}
+ function shelf(){const L=((typeof S!=='undefined'&&S.profiles)||[]).filter(q=>q.k14&&q.k14.ms&&q.k14.ms.shared&&q.k14.ms.sharedStory);if(!L.length)return'';
+  return `<div class="shelf"><b${LA}>${esc(t('shelf'))}</b><div class="k14bar">${L.map(q=>`<button class="btn sm" data-play="${q.id}">▶ ${esc(q.k14.ms.sharedStory.title||'')}${q.id===p.id?'':' · '+esc(q.name||'')}</button>`).join('')}</div></div>`}
+ function play(story){const box=$('#msst',ctx.el);if(!box)return;let i=0,j=-1,x=10;
+  const step=()=>{if(!box.isConnected)return;const s=story.scenes[i];if(!s)return;j++;
+   if(j>=s.b.length){i++;j=-1;x=10;if(i<story.scenes.length)LF.later(step,500);return}
+   const b=s.b[j];const pl=PLACES[s.pl]||PLACES[0];let say='',jump=false;
+   if(b.c==='move')x=Math.max(2,Math.min(78,x+(b.v==='right'?22:-22)));if(b.c==='jump')jump=true;if(b.c==='say')say=b.v||'';
+   box.innerHTML=`<div class="stage2" style="background:linear-gradient(${pl[1]} 82%,${pl[2]} 82%)"><div class="who" style="left:${x}%;bottom:${jump?80:26}px"><img src="art/stk-${s.h}.webp" alt=""></div>${say?`<div class="bub" style="left:${x+8}%">${esc(say)}</div>`:''}<span style="position:absolute;top:6px;left:10px;font-weight:800;color:${s.pl===3?'#fff':'#333'}"${LA}>${esc(t('scene',{n:i+1}))}</span></div>`;
+   if(jump)LF.later(()=>{const w=$('.who',box);if(w)w.style.bottom='26px'},350);
+   LF.later(step,say?1800:b.c==='wait'?1200:700)};
+  step()}
+ round();
+}});
+// round 4: each new game's own "How to play" text joins GAME_HOW (first-play card, ? button, tests)
+for(const id of ['soundgarden','peekcount','guidedtoybox','huntogether','teachfriend','beadsnakes','pathbuilder','talkletters','rollmazes','littlelab','factstudio','balancepuzzles','readexped','makerstudio'])if(ACT[id]&&ACT[id].how&&typeof GAME_HOW!=='undefined'&&!GAME_HOW[id])GAME_HOW[id]=ACT[id].how;
 // ================= IBRAHIM'S JOURNEY — platformer, 99 levels =================
 // A fictional, faceless boy named Ibrahim. No enemies are hurt: run, jump, ride wind gliders (kite-wing planks),
 // dodge rolling barrels and thorns, time wind gusts, open switch-gates, rise on updrafts, carry lantern-light that
@@ -23705,7 +25047,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   if(st.v&&st.v!=='list'&&st.v!=='quiz')show(st.v);else list();
  }});
 ICO.careers='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg>';
-}</script><script>window.APPV="20261219-110000";
+}</script><script>window.APPV="20261219-193742";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

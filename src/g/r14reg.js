@@ -1,0 +1,2 @@
+// round 4: each new game's own "How to play" text joins GAME_HOW (first-play card, ? button, tests)
+for(const id of ['soundgarden','peekcount','guidedtoybox','huntogether','teachfriend','beadsnakes','pathbuilder','talkletters','rollmazes','littlelab','factstudio','balancepuzzles','readexped','makerstudio'])if(ACT[id]&&ACT[id].how&&typeof GAME_HOW!=='undefined'&&!GAME_HOW[id])GAME_HOW[id]=ACT[id].how;
