@@ -6,6 +6,7 @@ const FPD={
  mode:{two:{en:'Two players',uz:'Ikki oʻyinchi',ru:'Два игрока',ar:'لاعبان'},cpu:{en:'Me vs computer',uz:'Men kompyuterga qarshi',ru:'Я против компьютера',ar:'أنا ضد الحاسوب'}},
  hint2:{en:'One device, two players. Each player slides a paddle on their own half. Paddle size and ball speed are set by age, so the game is fair for everyone. First to 7!',uz:'Bitta qurilma, ikki oʻyinchi. Har kim oʻz yarmida raketkasini suradi. Raketka kattaligi va toʻp tezligi yoshga qarab sozlanadi — hamma uchun adolatli. 7 ochkogacha!',ru:'Одно устройство, два игрока. Каждый двигает ракетку на своей половине. Размер ракетки и скорость мяча зависят от возраста — всё честно. До 7 очков!',ar:'جهاز واحد ولاعبان. يحرّك كل لاعب مضربه في نصفه. حجم المضرب وسرعة الكرة حسب العمر، فاللعب عادل للجميع. أول من يصل إلى 7!'},
  hint1:{en:'Slide your paddle along the bottom. The computer plays gently. First to 7!',uz:'Raketkangizni pastda suring. Kompyuter yumshoq oʻynaydi. 7 ochkogacha!',ru:'Двигай ракетку внизу. Компьютер играет мягко. До 7 очков!',ar:'حرّك مضربك في الأسفل. الحاسوب يلعب بلطف. أول من يصل إلى 7!'},
+ md:{two:{en:'Two people, one screen: one plays at the top, one at the bottom.',uz:'Ikki kishi, bitta ekran: biri yuqorida, biri pastda oʻynaydi.',ru:'Двое на одном экране: один играет сверху, другой снизу.',ar:'شخصان على شاشة واحدة: واحد في الأعلى وآخر في الأسفل.'},cpu:{en:'Play alone against a gentle computer at the top.',uz:'Yuqoridagi yumshoq kompyuterga qarshi yolgʻiz oʻynang.',ru:'Играй один против мягкого компьютера сверху.',ar:'العب وحدك ضد حاسوب لطيف في الأعلى.'}},
  top:{en:'Top player',uz:'Yuqoridagi oʻyinchi',ru:'Игрок сверху',ar:'اللاعب في الأعلى'},bottom:{en:'Bottom player',uz:'Pastdagi oʻyinchi',ru:'Игрок снизу',ar:'اللاعب في الأسفل'},
  age:{en:'Age',uz:'Yosh',ru:'Возраст',ar:'العمر'},guest:{en:'Guest',uz:'Mehmon',ru:'Гость',ar:'ضيف'},cpu:{en:'Computer',uz:'Kompyuter',ru:'Компьютер',ar:'الحاسوب'},
  serve:{en:'Tap to serve',uz:'Toʻp oshirish uchun bosing',ru:'Нажми, чтобы подать',ar:'اضغط للإرسال'},
@@ -14,6 +15,7 @@ const FPD={
  youWin:{en:'You beat the computer!',uz:'Kompyuterni yutdingiz!',ru:'Ты обыграл компьютер!',ar:'فزت على الحاسوب!'},
  cpuWin:{en:'Good game! The computer will play a little softer next time.',uz:'Yaxshi oʻyin! Keyingi safar kompyuter biroz yumshoqroq oʻynaydi.',ru:'Хорошая игра! В следующий раз компьютер сыграет помягче.',ar:'لعبة جميلة! سيلعب الحاسوب بلطف أكثر في المرة القادمة.'},
  fair:{en:'Fair-play settings',uz:'Adolatli oʻyin sozlamalari',ru:'Честная игра',ar:'إعدادات اللعب العادل'},
+ fairD:{en:'Younger players get a bigger paddle and a slower ball, so everyone has a fair game.',uz:'Kichikroq oʻyinchilarga kattaroq raketka va sekinroq toʻp beriladi — hamma uchun adolatli.',ru:'Младшим — ракетка больше и мяч медленнее, чтобы игра была честной для всех.',ar:'الأصغر سنًّا يحصل على مضرب أكبر وكرة أبطأ، ليكون اللعب عادلًا للجميع.'},
  paddleW:{en:'paddle',uz:'raketka',ru:'ракетка',ar:'المضرب'},ballS:{en:'ball',uz:'toʻp',ru:'мяч',ar:'الكرة'},
  fact:{en:'Pickleball was invented in 1965 on Bainbridge Island, near Seattle in the USA. The zone next to the net is called the “kitchen”.',uz:'Pikleboll 1965-yilda AQShning Sietl yaqinidagi Beynbrij orolida oʻylab topilgan. Toʻr yonidagi zona «oshxona» deb ataladi.',ru:'Пиклбол придумали в 1965 году на острове Бейнбридж возле Сиэтла (США). Зона у сетки называется «кухней».',ar:'اختُرعت لعبة البيكلبول سنة 1965 في جزيرة بينبريدج قرب سياتل بأمريكا، وتُسمّى المنطقة المجاورة للشبكة «المطبخ».'}};
 // age → 0 (age 5 and under: biggest help) … 1 (13–64: no help); gentle again for older grandparents
@@ -23,9 +25,10 @@ AG('familypaddle',{title:'Family Paddle',desc:'Two players on one device, or you
  d4:{en:'Two players on one device, or you vs a gentle computer, on a pickleball court. Paddle size and speed adjust to each player’s age.',uz:'Bitta qurilmada ikki oʻyinchi yoki yumshoq kompyuterga qarshi, pikleboll maydonida. Raketka va tezlik har bir oʻyinchining yoshiga moslashadi.',ru:'Два игрока на одном устройстве или ты против мягкого компьютера на корте для пиклбола. Ракетка и скорость подстраиваются под возраст.',ar:'لاعبان على جهاز واحد أو أنت ضد حاسوب لطيف على ملعب بيكلبول. يتكيّف حجم المضرب والسرعة مع عمر كل لاعب.'},
  ages:[5,99],run(ctx){
  const p=ctx.p,pre=isPreReader(p),W=360,H=600,big=pre?72:44;
- const MODES=[{id:'two',t:FPD.mode.two},{id:'cpu',t:FPD.mode.cpu}];
+ const MODES=[{id:'two',t:FPD.mode.two,d:FPD.md.two},{id:'cpu',t:FPD.mode.cpu,d:FPD.md.cpu}];
  let mode=MODES.find(m=>m.id===p.fpMode)?p.fpMode:'two';
  const A=skArena(ctx,{W,H,mw:520,modes:MODES,mode,key:'familypaddle:'+mode,onMode:id=>{p.fpMode=id;save();ACT.familypaddle.run(ctx)}}),g=A.g;
+ {const bp=$('#bs',ctx.el);if(bp&&bp.parentNode)bp.parentNode.style.display='none'}// a 'best' score means nothing in a family match (no ranking)
  const pz=()=>{if(!A.cv.isConnected){removeEventListener('llc-pause',pz);removeEventListener('blur',pz);return}if(A.live())A.pause(true)};addEventListener('llc-pause',pz);addEventListener('blur',pz);
  const me={name:p.name.replace(/\s*\(sample\)/,''),age:p.age!=null?p.age:30};
  const fam=(typeof S!=='undefined'&&S&&S.profiles?S.profiles:[]).filter(x=>x.id!==p.id).map(x=>({name:x.name.replace(/\s*\(sample\)/,''),age:x.age!=null?x.age:30}));
@@ -36,12 +39,17 @@ AG('familypaddle',{title:'Family Paddle',desc:'Two players on one device, or you
   if(mode==='cpu'){const t=tier(ctx,5),ease=Math.min(3,p.fpEase||0);PL[1].skill=Math.max(.2,[.38,.5,.62,.74,.86][t]-ease*.08);PL[1].w=Math.round(70+(1-PL[1].skill)*30);
    // the ball the child sends to the computer goes at the computer's pace; keep it gentle like the child's side
    PL[1].sp=Math.min(1,.7+PL[1].skill*.35)}
-  const row=(i,lbl)=>{const q=PL[i];return `<div class="row" style="gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0"><b class="small">${esc(L4(lbl))}:</b>
-   ${i===1&&mode==='two'?fam.map((f,j)=>`<button class="btn sm${f.name===q.name?' pri':''}" data-f="${j}" style="min-height:${big}px">${esc(f.name)}</button>`).join(''):`<span class="pill">${esc(q.name)}</span>`}
-   ${q.cpu?'':`<span class="small">${esc(L4(FPD.age))}</span><button class="btn sm" data-a="${i}" data-d="-1" style="min-height:${big}px;min-width:${big}px" aria-label="-">−</button><b>${q.age}</b><button class="btn sm" data-a="${i}" data-d="1" style="min-height:${big}px;min-width:${big}px" aria-label="+">+</button>`}
-   <span class="small muted">${esc(L4(FPD.paddleW))} ${Math.round(q.w/66*100)}% · ${esc(L4(FPD.ballS))} ${Math.round(q.sp*100)}%</span></div>`};
-  A.task(`<details${R&&R.live?'':' open'} style="margin-bottom:8px"><summary class="small"><b>${esc(L4(FPD.fair))}</b></summary>${row(1,mode==='two'?FPD.top:FPD.cpu)}${row(0,FPD.bottom)}</details>`);
+  const row=(i,lbl)=>{const q=PL[i];const pickF=i===1&&mode==='two'&&fam.length;
+   const who=pickF?(fam.length<=4?fam.map((f,j)=>`<button class="btn sm${f.name===q.name?' pri':''}" data-f="${j}" style="min-height:${big}px">${esc(f.name)}</button>`).join('')
+    :`<select data-fs style="min-height:${big}px;border-radius:12px;padding:0 8px;max-width:180px">${fam.map((f,j)=>`<option value="${j}"${f.name===q.name?' selected':''}>${esc(f.name)}</option>`).join('')}</select>`):`<span class="pill">${esc(q.name)}</span>`;
+   return `<div style="margin:6px 0 10px"><div class="row" style="gap:6px;align-items:center;flex-wrap:wrap"><b class="small">${esc(L4(lbl))}:</b> ${who}</div>
+   ${q.cpu?'':`<div class="row" style="gap:6px;align-items:center;margin-top:4px"><span class="small">${esc(L4(FPD.age))}</span><button class="btn sm" data-a="${i}" data-d="-1" style="min-height:${big}px;min-width:${big}px" aria-label="-">−</button><b style="min-width:2ch;text-align:center">${q.age}</b><button class="btn sm" data-a="${i}" data-d="1" style="min-height:${big}px;min-width:${big}px" aria-label="+">+</button></div>`}
+   <div class="small muted">${esc(L4(FPD.paddleW))} ${Math.round(q.w/66*100)}% · ${esc(L4(FPD.ballS))} ${Math.round(q.sp*100)}%</div></div>`};
+  const sumTxt=PL.slice().reverse().map(q=>`${esc(q.name)}${q.cpu?'':' ('+q.age+')'}`).join(' · ');
+  const od=$('details.fpfair',ctx.el),wasOpen=od&&od.open;
+  A.task(`<details class="fpfair"${wasOpen?' open':''} style="margin-bottom:8px;border:1px solid var(--line);border-radius:12px;padding:6px 10px"><summary class="small" style="cursor:pointer;min-height:32px"><b>${esc(L4(FPD.fair))}</b> <span class="muted">${sumTxt}</span></summary><p class="small muted" style="margin:4px 0">${esc(L4(FPD.fairD))}</p>${row(1,mode==='two'?FPD.top:FPD.cpu)}${row(0,FPD.bottom)}</details>`);
   $$('[data-f]',ctx.el).forEach(b=>b.onclick=()=>{const f=fam[+b.dataset.f];Object.assign(PL[1],{name:f.name,age:f.age});p.fpTop={name:f.name,age:f.age};save();setup()});
+  {const fs=$('[data-fs]',ctx.el);if(fs)fs.onchange=()=>{const f=fam[+fs.value];Object.assign(PL[1],{name:f.name,age:f.age});p.fpTop={name:f.name,age:f.age};save();setup()}}
   $$('[data-a]',ctx.el).forEach(b=>b.onclick=()=>{const q=PL[+b.dataset.a];q.age=Math.max(3,Math.min(99,q.age+ +b.dataset.d));if(+b.dataset.a===1){p.fpTop={name:q.name,age:q.age};save()}setup()})};
  let R=null,parts=[],held=null;const BR=7,GOAL=7;
  function newGame(){A.clear();R={s:[0,0],ball:null,server:0,live:false,over:false,hits:0,cpuErr:0,cpuT:0};setup();serveReady(0)}

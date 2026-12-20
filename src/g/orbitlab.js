@@ -6,6 +6,9 @@ const ORB_T={
  mode:{mission:{en:'Missions',uz:'Missiyalar',ru:'Миссии',ar:'المهمات'},predict:{en:'Predict the path',uz:'Yoʻlni taxmin qil',ru:'Угадай траекторию',ar:'توقّع المسار'}},
  hintGo:{en:'Pull back anywhere, aim, and let go. Gravity bends the path — fly through the gold gate.',uz:'Istalgan joydan orqaga torting, moʻljallang va qoʻyib yuboring. Tortishish yoʻlni egadi — oltin darvozadan oʻting.',ru:'Потяни назад в любом месте, прицелься и отпусти. Гравитация изгибает путь — пролети через золотые ворота.',ar:'اسحب للخلف من أي مكان وصوّب ثم اترك. الجاذبية تحني المسار — مرّ عبر البوابة الذهبية.'},
  hintOrb:n=>({en:`Orbit challenge: launch the probe so it circles the planet ${n} time${n>1?'s':''} without crashing or flying away.`,uz:`Orbita sinovi: zondni sayyora atrofida ${n} marta aylanadigan qilib uchiring — urilmasin va uchib ketmasin.`,ru:`Орбитальное задание: запусти зонд так, чтобы он облетел планету ${n} раз(а), не разбившись и не улетев.`,ar:`تحدّي المدار: أطلق المسبار ليدور حول الكوكب ${n} مرة دون أن يصطدم أو يبتعد.`}),
+ md:{mission:{en:'Fly missions: launch the probe and let gravity curve it through the gold gate.',uz:'Missiyalar: zondni uchiring, tortishish uni egib oltin darvozadan oʻtkazsin.',ru:'Миссии: запусти зонд, и пусть гравитация проведёт его через золотые ворота.',ar:'مهمّات: أطلق المسبار ودع الجاذبية تحني مساره عبر البوابة الذهبية.'},
+  predict:{en:'Quiz: look at the launch and choose the path the probe will really take.',uz:'Test: uchirishga qarang va zond qaysi yoʻldan borishini tanlang.',ru:'Тест: посмотри на запуск и выбери, по какому пути полетит зонд.',ar:'اختبار: انظر إلى الإطلاق واختر المسار الذي سيسلكه المسبار فعلًا.'}},
+ ready:{en:'Read the mission above, then tap here to begin.',uz:'Yuqoridagi topshiriqni oʻqing, keyin boshlash uchun shu yerni bosing.',ru:'Прочитай задание выше и нажми здесь, чтобы начать.',ar:'اقرأ المهمة في الأعلى ثم اضغط هنا للبدء.'},
  hintQ:{en:'Study the picture, choose the path the probe will really follow, then press Submit.',uz:'Rasmga qarang, zond haqiqatan qaysi yoʻldan borishini tanlang va «Javob berish»ni bosing.',ru:'Изучи картинку, выбери путь, по которому зонд полетит на самом деле, и нажми «Ответить».',ar:'تأمّل الصورة واختر المسار الذي سيسلكه المسبار فعلًا ثم اضغط «أرسل».'},
  probes:{en:'Probes',uz:'Zondlar',ru:'Зонды',ar:'المسابير'},orbits:{en:'Orbits',uz:'Aylanishlar',ru:'Витки',ar:'الدورات'},right:{en:'Right',uz:'Toʻgʻri',ru:'Верно',ar:'صحيح'},
  vecOn:{en:'Forces: on',uz:'Kuchlar: yoniq',ru:'Силы: вкл.',ar:'القوى: ظاهرة'},vecOff:{en:'Forces: off',uz:'Kuchlar: oʻchiq',ru:'Силы: выкл.',ar:'القوى: مخفية'},
@@ -129,7 +132,7 @@ AG('orbitlab',{title:'Orbit Lab',desc:'Slingshot a probe around planets with rea
  d4:{en:'Slingshot a probe around planets with real gravity. Orbit challenges, moons, asteroid fields and a trajectory quiz.',uz:'Haqiqiy tortishish kuchi bilan zondni sayyoralar atrofidan uchiring. Orbita sinovlari, oylar, asteroidlar va traektoriya testi.',ru:'Запускай зонд вокруг планет с настоящей гравитацией. Орбиты, луны, астероиды и тест на траектории.',ar:'أطلق مسبارًا حول الكواكب بجاذبية حقيقية. تحدّيات مدارية وأقمار وكويكبات واختبار مسارات.'},
  ages:[10,18],run(ctx){
  const p=ctx.p,lang=curLang(),pre=isPreReader(p);
- const MODES=[{id:'mission',t:ORB_T.mode.mission},{id:'predict',t:ORB_T.mode.predict}];
+ const MODES=[{id:'mission',t:ORB_T.mode.mission,d:ORB_T.md.mission},{id:'predict',t:ORB_T.mode.predict,d:ORB_T.md.predict}];
  let mode=MODES.find(m=>m.id===p.orbMode)?p.orbMode:'mission';
  const A=skArena(ctx,{W:ORB_W,H:ORB_H,mw:720,modes:MODES,mode,key:'orbitlab:'+mode,onMode:id=>{p.orbMode=id;save();ACT.orbitlab.run(ctx)}}),g=A.g;
  const pz=()=>{if(!A.cv.isConnected){removeEventListener('llc-pause',pz);removeEventListener('blur',pz);return}if(A.live())A.pause(true)};addEventListener('llc-pause',pz);addEventListener('blur',pz);
@@ -212,6 +215,6 @@ AG('orbitlab',{title:'Orbit Lab',desc:'Slingshot a probe around planets with rea
  A.key(e=>{if(mode!=='mission'||!A.live()||st||!L)return;const k=e.key;if(k==='ArrowUp')keyA.a-=.035;else if(k==='ArrowDown')keyA.a+=.035;else if(k==='ArrowRight')keyA.v=Math.min(281,keyA.v+5);else if(k==='ArrowLeft')keyA.v=Math.max(60,keyA.v-5);else if(k===' '||k==='Enter')launch(keyA.a,keyA.v);else return;e.preventDefault()});
  A.cv._t={L:()=>L,launch,st:()=>st,Q:()=>Q};// test hook (read-only use by the Playwright check)
  ui();
- if(mode==='mission'){newLevel(false);A.open(L.orbit?ORB_T.hintOrb(L.orbit):ORB_T.hintGo,()=>{})}else{A.open(ORB_T.hintQ,newQuiz)}
+ if(mode==='mission'){newLevel(false);A.open(ORB_T.ready,()=>{})}else{A.open(ORB_T.hintQ,newQuiz)}
  A.loop(dt=>{sky(dt);if(mode==='mission'){if(A.live())updMission(dt);drawMission(dt)}else drawQuiz(dt)});
 }});

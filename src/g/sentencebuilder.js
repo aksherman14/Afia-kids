@@ -109,7 +109,7 @@ G('sentencebuilder',{title:'Sentence Builder',subj:'Language',ages:[6,14],langs:
  t4:{en:'Sentence Builder',uz:'Gap tuz',ru:'Собери предложение',ar:'رتّب الجملة'},
  d4:{en:'Put the word tiles in order to match the picture.',uz:'Soʻzlarni tartib bilan qoʻyib, rasmga mos gap tuz.',ru:'Расставь слова по порядку, чтобы получилось предложение к картинке.',ar:'رتّب بطاقات الكلمات لتصنع جملة تناسب الصورة.'},
  run(ctx){
- css('sbcss',`.sbw{max-width:760px;margin:0 auto}.sbl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 6px}.sbl button{min-height:44px;min-width:52px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800}.sbl button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ css('sntbcss',`.sbw{max-width:760px;margin:0 auto}.sbl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 6px}.sbl button{min-height:44px;min-width:52px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800}.sbl button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .sbpic{display:flex;justify-content:center;align-items:center;min-height:120px;font-size:84px;line-height:1}.sbpic img.pic{width:clamp(110px,26vw,150px);height:clamp(110px,26vw,150px);object-fit:contain}
  .sbmean{text-align:center;color:var(--mut);font-weight:700;margin:2px 0 6px}
  .sbline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:flex-start;min-height:72px;padding:10px;border:2px dashed var(--line);border-radius:18px;margin:8px 0;background:var(--soft)}

@@ -287,7 +287,7 @@ setInterval(()=>{
 },1000);
 // ---------- Parent Tools auto-lock: 5 min idle, or the app was in the background ≥20 s ----------
 let hiddenAt=0;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();save();try{dispatchEvent(new Event('llc-pause'))}catch(e){}}else{if(SES.parent&&hiddenAt&&Date.now()-hiddenAt>=20000)lockParent(true);hiddenAt=0}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();save();try{dispatchEvent(new Event('llc-pause'))}catch(e){}}else{if(SES.parent&&hiddenAt&&Date.now()-hiddenAt>=20000)lockParent(true);hiddenAt=0;try{dispatchEvent(new Event('llc-resume'))}catch(e){}}});
 setInterval(()=>{if(SES.parent&&Date.now()-lastInput>300000)lockParent(true)},5000);
 // lockParent(): leave Parent Tools. Returns to the child who was playing before the PIN, else to "Who's learning".
 function lockParent(auto){if(!SES.parent)return;SES.parent=false;const k=SES.prevPid&&byId(SES.prevPid);SES.prevPid=null;$$('.sheet,.pinask').forEach(x=>x.remove());
@@ -515,9 +515,9 @@ const ACT_T4={letters:{t:{uz:'Harflar va yozish',ru:'Буквы и пропис�
 const aT=(id,a=ACT[id])=>a?(a.t4?L4({en:a.title,...a.t4}):ACT_T4[id]?L4({en:a.title,...ACT_T4[id].t}):a.title):id;
 const aD=(id,a=ACT[id])=>a?(a.d4?L4({en:a.desc,...a.d4}):ACT_T4[id]?L4({en:a.desc,...ACT_T4[id].d}):a.desc):'';
 // ---------- Play home: categories first ----------
-const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–4','#F6E3D6'],Action:['Action','Fast games for quick fingers','#E9DCC3'],Math:['Math','Numbers, fractions and equations','#E3E7D6'],Logic:['Puzzles & logic','Think it through','#E6DED3'],Language:['Words & spelling','Letters, words and spelling','#E8E1CC'],Reading:['Reading','Short passages and questions','#E1E6DF'],Science:['Science','Experiments, circuits, nature','#DCE6E0'],History:['History','Islamic history in order','#EADFD0'],Money:['Money','Earn, spend, save, give','#E4E3CF'],Coding:['Coding','Think like a programmer','#DFE2E6'],Geography:['Geography','Maps of the Muslim world','#DDE6DA'],'World languages':['World languages','English, Uzbek, Russian, Arabic','#E5DFE3']};
+const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–5','#F6E3D6'],Action:['Action','Fast games for quick fingers','#E9DCC3'],Math:['Math','Numbers, fractions and equations','#E3E7D6'],Logic:['Puzzles & logic','Think it through','#E6DED3'],Language:['Words & spelling','Letters, words and spelling','#E8E1CC'],Reading:['Reading','Short passages and questions','#E1E6DF'],Science:['Science','Experiments, circuits, nature','#DCE6E0'],History:['History','Islamic history in order','#EADFD0'],Money:['Money','Earn, spend, save, give','#E4E3CF'],Coding:['Coding','Think like a programmer','#DFE2E6'],Geography:['Geography','Maps of the Muslim world','#DDE6DA'],'World languages':['World languages','English, Uzbek, Russian, Arabic','#E5DFE3']};
 // kid-facing category names and lines in the app language (CAT_INFO stays English for parent screens)
-const CAT_T4={'Little ones':[{uz:'Kichkintoylar',ru:'Малыши',ar:'الصغار'},{uz:'Bosing, tinglang va oʻynang — 2–4 yosh',ru:'Нажимай, слушай и играй — 2–4 года',ar:'المس واستمع والعب — من 2 إلى 4 سنوات'}],
+const CAT_T4={'Little ones':[{uz:'Kichkintoylar',ru:'Малыши',ar:'الصغار'},{uz:'Bosing, tinglang va oʻynang — 2–5 yosh',ru:'Нажимай, слушай и играй — 2–5 лет',ar:'المس واستمع والعب — من 2 إلى 5 سنوات'}],
  Action:[{uz:'Harakat',ru:'Действие',ar:'حركة'},{uz:'Chaqqon barmoqlar uchun tez oʻyinlar',ru:'Быстрые игры для ловких пальцев',ar:'ألعاب سريعة للأصابع الماهرة'}],
  Math:[{uz:'Matematika',ru:'Математика',ar:'الرياضيات'},{uz:'Sonlar, kasrlar va tenglamalar',ru:'Числа, дроби и уравнения',ar:'الأعداد والكسور والمعادلات'}],
  Logic:[{uz:'Boshqotirma va mantiq',ru:'Головоломки и логика',ar:'الألغاز والمنطق'},{uz:'Oʻylab koʻr',ru:'Подумай хорошенько',ar:'فكّر جيدًا'}],
@@ -598,7 +598,7 @@ VIEWS.play=app=>{
   ${why?'':nxt?`<button class="btn" data-go="${nxt}">${done?'Continue mission':'Start mission'}</button>`:'<b>Mission complete! Masha’Allah.</b>'}</section>`}
  const pool=visibleFor(v);const poolIds=pool.map(([id])=>id);const starred=(v.starred||[]).filter(id=>ACT[id]&&ACT[id].subj!=='Quran');
  const cont=kid?recentActs(p).filter(id=>poolIds.includes(id)):[];
- const cats=SUBJ_ORDER.map(s=>[s,pool.filter(([,a])=>a.subj===s)]).filter(([,x])=>x.length);
+ const cats=SUBJ_ORDER.map(s=>[s,pool.filter(([i,a])=>a.subj===s&&i!=='careers')]).filter(([,x])=>x.length);
  const rms=roomsOf(v).filter(r=>roomItems(v,r).length);
  const hi=L4({en:'Salaam, '+p.name+'!',uz:'Salom, '+p.name+'!',ru:'Салам, '+p.name+'!',ar:'السلام عليكم يا '+p.name+'!'}),pickT=L4({en:'Pick a category to start.',uz:'Boshlash uchun boʻlimni tanlang.',ru:'Выбери раздел.',ar:'اختر قسمًا للبدء.'});
  app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>${kid?hwCard(p):''}
@@ -630,7 +630,7 @@ function roomCard(v,id,a,r){const g=progR(v,id+'@'+r),kid=!SES.parent&&P()&&P().
  return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv"${langAttr()}>${esc(lvlWord())} ${g.lvl}</span>`:''}</span></button></div>`}
 VIEWS.cat=(app,{s})=>{
  const p=P();if(!p)return go('who',{},false,true);const v=viewer();const ui=SES.ui.play||{};
- const items=visibleFor(v).filter(([,a])=>a.subj===s);
+ const items=visibleFor(v).filter(([i,a])=>a.subj===s&&i!=='careers');// careers has its own tile on the Play home
  const groups=[[L4({en:'Games',uz:'Oʻyinlar',ru:'Игры',ar:'ألعاب'}),items.filter(([,a])=>a.kind!=='lesson'&&a.kind!=='quiz')],[L4({en:'Practice',uz:'Mashq',ru:'Тренировка',ar:'تدريب'}),items.filter(([,a])=>a.kind==='lesson')],[L4({en:'Quizzes',uz:'Testlar',ru:'Тесты',ar:'اختبارات'}),items.filter(([,a])=>a.kind==='quiz')]].filter(([,x])=>x.length);
  const kidC=!SES.parent;const CR=[[L4(NAVN.play),'play'],[catN(s),'cat',{s}]];
  app.innerHTML=`${crumbs(CR)}<h1${langAttr()}>${esc(catN(s))}</h1><p class="muted"${langAttr()}>${esc(catD(s))}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>${demoLim()?DEMO_NOTE():''}
@@ -640,7 +640,7 @@ VIEWS.cat=(app,{s})=>{
  $$('[data-cj]',app).forEach(b=>b.onclick=e=>{e.preventDefault();const t=$('#'+b.dataset.cj,app);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 };
 // the next activity in the same list (category or language room), for the "next game" button
-function sibNext(id,room){try{const v=viewer();const L=room?roomItems(v,room):visibleFor(v).filter(([,a])=>a.subj===ACT[id].subj);const ids=L.map(([i])=>i);const k=ids.indexOf(id);return ids.length>1&&k>=0?ids[(k+1)%ids.length]:null}catch(e){return null}}
+function sibNext(id,room){try{const v=viewer();const L=room?roomItems(v,room):visibleFor(v).filter(([i,a])=>a.subj===ACT[id].subj&&i!=='careers');const ids=L.map(([i])=>i);const k=ids.indexOf(id);return ids.length>1&&k>=0?ids[(k+1)%ids.length]:null}catch(e){return null}}
 function openAct(id,extra={}){const p=P();if(!p||!ACT[id])return;const why=blockReason(p,ACT[id].subj==='Quran'?'quran':'play');if(why){timesUp(why,{resume:{v:'act',params:{...extra,id}}});return}go('act',{...extra,id})}
 
 // ---------- activity runner ----------
@@ -685,7 +685,8 @@ VIEWS.act=(app,{id,room})=>{
   runKey:p.id+':'+pk};
  try{a.run(ctx)}catch(err){el.innerHTML='<p class="fb bad">Something went wrong loading this activity.</p>';console.error(err)}
  // games: show how it works the first time only (a.how if the game has one, else its description); "?" in the header reopens it
- if(a.kind==='game'&&a.subj!=='Quran'&&!a.noHow){const how=()=>{const hw0=a.how||(typeof GAME_HOW!=='undefined'&&GAME_HOW[id]);const hw=hw0&&isPreReader(P())&&typeof GAME_HOW_PRE!=='undefined'&&GAME_HOW_PRE[id]||hw0;const t=hw?L4(typeof hw==='string'?{en:hw}:hw):aD(id,a);$$('.howto').forEach(x=>x.remove());const d=document.createElement('div');d.className='win howto uov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML=`<div class="winbox"><p class="wt"${langAttr()}>${esc(L4({en:'How to play',uz:'Qanday oʻynaladi',ru:'Как играть',ar:'طريقة اللعب'}))}</p><p${langAttr()} style="font-size:18px;line-height:1.5">${esc(t)}</p><div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px">${p.muted?'':sayBtn(t,curLang())}<button class="btn pri" data-go${langAttr()}>${esc(L4({en:'Let’s play!',uz:'Oʻynaymiz!',ru:'Играем!',ar:'لنلعب!'}))}</button></div></div>`;document.body.appendChild(d);setTimeout(()=>{try{dispatchEvent(new Event('llc-pause'))}catch(e){}},60);$('[data-go]',d).onclick=()=>{d.remove();p.howto=p.howto||{};p.howto[id]=1;save()};$('[data-go]',d).focus();if(isPreReader(p))autoSay(t)};
+ if(a.kind==='game'&&a.subj!=='Quran'&&!a.noHow){const how=()=>{const hw0=a.how||(typeof GAME_HOW!=='undefined'&&GAME_HOW[id]);const hw=hw0&&isPreReader(P())&&typeof GAME_HOW_PRE!=='undefined'&&GAME_HOW_PRE[id]||hw0;let t=hw?L4(typeof hw==='string'?{en:hw}:hw):aD(id,a);$$('.howto').forEach(x=>x.remove());const d=document.createElement('div');d.className='win howto uov';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');const gd=typeof GAME_GUIDE!=='undefined'&&GAME_GUIDE[id],pre=isPreReader(P());if(gd&&gd.goal&&!pre)t=L4(gd.goal);const keys=gd&&gd.keys&&!pre?gd.keys:[],ex=gd&&gd.ex&&!pre?L4(gd.ex):'';
+  d.innerHTML=`<div class="winbox hwbox"><p class="wt"${langAttr()}>${esc(L4({en:'How to play',uz:'Qanday oʻynaladi',ru:'Как играть',ar:'طريقة اللعب'}))}</p><p${langAttr()} class="hwgoal">${esc(t)}</p>${keys.length?`<p class="hwh"${langAttr()}>${esc(L4({en:'What the buttons do',uz:'Tugmalar nima qiladi',ru:'Что делают кнопки',ar:'ماذا تفعل الأزرار'}))}</p><dl class="hwkeys"${langAttr()}>${keys.map(x=>`<div><dt>${esc(L4(x.k))}</dt><dd>${esc(L4(x.d))}</dd></div>`).join('')}</dl>`:''}${ex?`<div class="hwex"${langAttr()}><b>${esc(L4({en:'Example',uz:'Misol',ru:'Пример',ar:'مثال'}))}</b><p>${esc(ex)}</p></div>`:''}<div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px">${p.muted?'':sayBtn(t,curLang())}<button class="btn pri" data-go${langAttr()}>${esc(L4({en:'Let’s play!',uz:'Oʻynaymiz!',ru:'Играем!',ar:'لنلعب!'}))}</button></div></div>`;document.body.appendChild(d);setTimeout(()=>{try{dispatchEvent(new Event('llc-pause'))}catch(e){}},60);$('[data-go]',d).onclick=()=>{d.remove();p.howto=p.howto||{};p.howto[id]=1;save();setTimeout(()=>{try{dispatchEvent(new Event('llc-resume'))}catch(e){}},30)};$('[data-go]',d).focus();if(isPreReader(p))autoSay(t)};
   const hb=document.createElement('button');hb.className='starb inl';hb.id='hhow';hb.setAttribute('aria-label','How to play');hb.textContent='?';hb.style.cssText='font-weight:900;font-size:18px';const h1=$('.ahead h1',app);if(h1)h1.appendChild(hb);hb.onclick=how;
   if(!(p.howto&&p.howto[id])&&!SES.parent&&!(()=>{try{return localStorage.getItem('llcTestNoLearn')==='1'}catch(e){return false}})())how()}
 };

@@ -9,19 +9,23 @@ G('rollmazes',{title:'Roll & Reason Mazes',subj:'Logic',ages:[5,9],
  d4:{en:'Roll the ball to the star. It keeps rolling until something stops it. Each world adds one new object.',uz:'Toʻpni yulduzgacha dumalating. U biror narsa toʻxtatmaguncha dumalayveradi. Har bir dunyoda bitta yangi narsa qoʻshiladi.',ru:'Докати мяч до звезды. Он катится, пока что-нибудь его не остановит. В каждом мире появляется один новый предмет.',ar:'دحرج الكرة إلى النجمة. تبقى تتدحرج حتى يوقفها شيء. كل عالم يضيف شيئًا جديدًا واحدًا.'},
  how:{en:'Tap an arrow to roll the ball. It rolls until it hits something. Reach the star. Sand stops the ball, a heavy crate moves one square, and a balloon pops.',uz:'Toʻpni dumalatish uchun strelkani bosing. U biror narsaga urilguncha dumalaydi. Yulduzga yeting. Qum toʻpni toʻxtatadi, ogʻir quti bir katak siljiydi, shar esa yorilib ketadi.',ru:'Нажми на стрелку, чтобы покатить мяч. Он катится, пока во что-то не упрётся. Доберись до звезды. Песок останавливает мяч, тяжёлый ящик сдвигается на одну клетку, а шарик лопается.',ar:'اضغط سهمًا لتدحرج الكرة. تتدحرج حتى تصطدم بشيء. صِل إلى النجمة. الرمل يوقف الكرة، والصندوق الثقيل يتحرك مربعًا واحدًا، والبالون ينفجر.'},
  run(ctx){K14.css();
- css('rmcss',`.rm .pgrid{display:grid;gap:2px;margin:6px auto;width:min(90vw,350px);background:#9C8E73;padding:3px;border-radius:12px}
+ css('rmcss',`.rm .pgrid{display:grid;gap:2px;margin:6px auto;width:min(100%,350px);box-sizing:border-box;background:#9C8E73;padding:3px;border-radius:12px}
   .rm .pgrid div{aspect-ratio:1;background:#EFE7D6;border-radius:4px;display:grid;place-items:center;position:relative}
   .rm .pgrid div.w{background:#5E5546}.rm .pgrid div.s{background:repeating-radial-gradient(#E2C98F 0 2px,#D6BA7A 2px 5px)}
   .rm .pgrid div.ps::after{content:"";position:absolute;inset:30%;border-radius:50%;border:3px dashed #C8553D}
   .rm .pgrid img{width:80%;height:80%}.rm .ball{width:70%;height:70%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7FB2D9,#2E7DAF)}
   .rm .crate{width:80%;height:80%;background:#9A6B3A;border:3px solid #6E4B26;border-radius:4px}
   .rm .arrows{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin:8px auto}
-  .rm .arrows button{font-size:26px;font-weight:900;border-radius:14px}.rm .mode{font-size:14px}`);
+  .rm .arrows button{font-size:26px;font-weight:900;border-radius:14px}.rm .mode{font-size:14px}.rm .rmseg{display:flex;gap:6px;justify-content:center;margin:6px 0 2px}.rm .rmseg .btn.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}.rm .rmmd{text-align:center;font-size:14px;color:var(--mut);margin:0 auto 4px;max-width:420px}`);
  const T={
   goal:{en:'Roll the ball to the star.',uz:'Toʻpni yulduzgacha dumalating.',ru:'Докати мяч до звезды.',ar:'دحرج الكرة إلى النجمة.'},
   new1:{en:'New: rough sand. The ball stops on sand.',uz:'Yangi: gʻadir-budur qum. Toʻp qumda toʻxtaydi.',ru:'Новое: шершавый песок. На песке мяч останавливается.',ar:'جديد: رمل خشن. تتوقف الكرة على الرمل.'},
   new2:{en:'New: a heavy crate. The ball pushes it one square, then stops.',uz:'Yangi: ogʻir quti. Toʻp uni bir katak suradi va toʻxtaydi.',ru:'Новое: тяжёлый ящик. Мяч толкает его на одну клетку и останавливается.',ar:'جديد: صندوق ثقيل. تدفعه الكرة مربعًا واحدًا ثم تتوقف.'},
   new3:{en:'New: balloons. A balloon pops when the ball hits it, and the ball stops.',uz:'Yangi: sharlar. Toʻp tegsa, shar yoriladi va toʻp toʻxtaydi.',ru:'Новое: шарики. Шарик лопается, когда в него попадает мяч, и мяч останавливается.',ar:'جديد: بالونات. ينفجر البالون عندما تصطدم به الكرة، وتتوقف الكرة.'},
+  easyB:{en:'Easy',uz:'Oson',ru:'Легко',ar:'سهل'},hardB:{en:'Hard',uz:'Qiyin',ru:'Сложно',ar:'صعب'},
+  easyD:{en:'Easy: tap an arrow once to see the path, tap it again to roll.',uz:'Oson: yoʻlni koʻrish uchun strelkani bir marta, dumalatish uchun yana bir marta bosing.',ru:'Легко: нажми стрелку один раз — увидишь путь, ещё раз — мяч покатится.',ar:'سهل: اضغط السهم مرة لترى الطريق، ومرة ثانية لتدحرج الكرة.'},
+  easyDm:{en:'Easy: point at an arrow to see the path, click to roll.',uz:'Oson: yoʻlni koʻrish uchun strelkaga olib boring, dumalatish uchun bosing.',ru:'Легко: наведи на стрелку — увидишь путь, нажми — мяч покатится.',ar:'سهل: ضع المؤشر على السهم لترى الطريق، واضغط لتدحرج الكرة.'},
+  hardD:{en:'Hard: no path is shown. Think where the ball will stop, then tap.',uz:'Qiyin: yoʻl koʻrsatilmaydi. Toʻp qayerda toʻxtashini oʻylang, keyin bosing.',ru:'Сложно: путь не показан. Подумай, где мяч остановится, и нажми.',ar:'صعب: لا يظهر الطريق. فكّر أين ستتوقف الكرة ثم اضغط.'},
   easy:{en:'Easy: show where it stops',uz:'Oson: qayerda toʻxtashini koʻrsat',ru:'Легко: показывать, где остановится',ar:'سهل: أظهر أين تتوقف'},
   hard:{en:'Hard: I will think it through',uz:'Qiyin: oʻzim oʻylab topaman',ru:'Сложно: я сам подумаю',ar:'صعب: سأفكر بنفسي'},
   restart:{en:'Start again',uz:'Qaytadan',ru:'Сначала',ar:'من جديد'},
@@ -67,12 +71,13 @@ G('rollmazes',{title:'Roll & Reason Mazes',subj:'Logic',ages:[5,9],
    const inner=st.b===n?'<span class="ball"></span>':st.c.includes(n)?'<span class="crate"></span>':st.l.includes(n)?'<img src="art/stk-balloon.webp" alt="">':n===L.g?'<img src="art/stk-star.webp" alt="">':'';
    return `<div class="${c} ${pr.has(n)&&n!==st.b?'ps':''}">${inner}</div>`}).join('');
   el.innerHTML=`<div class="k14 rm"><p class="prompt"${LA}>${esc(t('goal'))}</p>${W?`<p class="hint"${LA}>${esc(t('new'+W))}</p>`:''}
+  <div class="rmseg" role="group"><button class="btn sm mode ${S.hard?'':'on'}" data-hm="0" aria-pressed="${!S.hard}"${LA}>${esc(t('easyB'))}</button><button class="btn sm mode ${S.hard?'on':''}" data-hm="1" aria-pressed="${!!S.hard}"${LA}>${esc(t('hardB'))}</button></div><p class="rmmd"${LA}>${esc(t(S.hard?'hardD':matchMedia&&matchMedia('(hover:hover)').matches?'easyDm':'easyD'))}</p>
   <div class="pgrid" style="grid-template-columns:repeat(${N},1fr)" dir="ltr">${cells}</div>
   <div class="arrows" dir="ltr"><span></span><button class="btn" data-d="0" aria-label="${esc(t('up'))}">▲</button><span></span><button class="btn" data-d="3" aria-label="${esc(t('left'))}">◀</button><button class="btn" data-d="2" aria-label="${esc(t('down'))}">▼</button><button class="btn" data-d="1" aria-label="${esc(t('right'))}">▶</button></div>
-  <div class="k14bar"><span class="muted"${LA}>${esc(t('moves',{n:moves}))}</span><button class="btn sm" id="rmr"${LA}>${esc(t('restart'))}</button><button class="btn sm" id="rmh"${LA}>${esc(K14.t({},'hint'))}</button><button class="btn sm mode" id="rmm"${LA}>${esc(t(S.hard?'hard':'easy'))}</button></div>
+  <div class="k14bar"><span class="muted"${LA}>${esc(t('moves',{n:moves}))}</span><button class="btn sm" id="rmr"${LA}>${esc(t('restart'))}</button><button class="btn sm" id="rmh"${LA}>${esc(K14.t({},'hint'))}</button></div>
   <div id="rmhint"></div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
   $$('[data-d]',el).forEach(b=>{const d=+b.dataset.d;b.onclick=()=>go(d);if(!S.hard){b.onpointerenter=()=>{if(!busy)draw(d)};b.onfocus=()=>{}}});
-  $('#rmr').onclick=()=>{if(busy)return;st=lv.s0;moves=0;hintI=0;draw()};$('#rmm').onclick=()=>{S.hard=!S.hard;save();draw()};
+  $('#rmr').onclick=()=>{if(busy)return;st=lv.s0;moves=0;hintI=0;draw()};$$('[data-hm]',el).forEach(b=>b.onclick=()=>{if(busy)return;S.hard=b.dataset.hm==='1';pending=null;save();sfx('tap');draw()});
   $('#rmh').onclick=()=>{if(busy)return;const sol=solve(lv.L,st,10);if(!sol)return;hintI++;const h=t('hint',{d:t(DN[sol[0]])});if(hintI>1)draw(sol[0]);$('#rmhint',ctx.el).innerHTML=`<div class="hintb"${LA}>${esc(h)}</div>`;autoSay(h)}}
  let pending=null;
  function go(d){if(busy)return;const r=roll(lv.L,st,d);if(r.path.length===1&&r.stop==='w'){sfx('tap');return}
@@ -83,7 +88,7 @@ G('rollmazes',{title:'Roll & Reason Mazes',subj:'Logic',ages:[5,9],
   anim(r)}
  function anim(r){busy=true;moves++;let k=0;const pth=r.path;const step=()=>{if(k<pth.length){st={...st,b:pth[k]};draw();k++;LF.later(step,90);return}
    st=r.s;busy=false;draw();sfx(r.stop==='l'?'pop':'tap');
-   if(r.hit){busy=true;$$("#stage .arrows button,#rmr,#rmh,#rmm").forEach(b=>b.disabled=true);sfx('good');const first=moves<=lv.sol.length+1&&hintI===0;try{logQ(p,{act:ctx.id,q:'Roll maze W'+world(),given:moves+' rolls',correct:lv.sol.length+' rolls',ok:true,first})}catch(e){}
+   if(r.hit){busy=true;$$("#stage .arrows button,#rmr,#rmh,#stage [data-hm]").forEach(b=>b.disabled=true);sfx('good');const first=moves<=lv.sol.length+1&&hintI===0;try{logQ(p,{act:ctx.id,q:'Roll maze W'+world(),given:moves+' rolls',correct:lv.sol.length+' rolls',ok:true,first})}catch(e){}
     LF.later(()=>ctx.win(t('win'),first,round,'reasoning'),500)}};step()}
  round();
 }});

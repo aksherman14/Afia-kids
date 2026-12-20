@@ -5,6 +5,13 @@ const FCX={
  mix:{en:'Mix',uz:'Aralash',ru:'Вперемешку',ar:'منوّع'},build:{en:'Build the chain',uz:'Zanjir tuzish',ru:'Собери цепь',ar:'ابنِ السلسلة'},
  missing:{en:'Missing link',uz:'Yetishmayotgan halqa',ru:'Пропущенное звено',ar:'الحلقة الناقصة'},odd:{en:'Odd one out',uz:'Ortiqchasini top',ru:'Лишний',ar:'الغريب'},
  roles:{en:'Who am I?',uz:'Men kimman?',ru:'Кто я?',ar:'من أنا؟'},web:{en:'Food web',uz:'Oziq toʻri',ru:'Пищевая сеть',ar:'الشبكة الغذائية'},energy:{en:'Energy pyramid',uz:'Energiya piramidasi',ru:'Пирамида энергии',ar:'هرم الطاقة'},
+ dmix:{en:'A different kind of puzzle each round.',uz:'Har raundda boshqa turdagi topshiriq.',ru:'Каждый раунд — новый вид задания.',ar:'نوع مختلف من الألغاز في كل جولة.'},
+ dbuild:{en:'Put the cards in order: the plant first, then who eats it.',uz:'Kartalarni tartiblang: avval oʻsimlik, keyin uni yeydigan.',ru:'Расставь карточки: сначала растение, потом тот, кто его ест.',ar:'رتّب البطاقات: النبات أولًا، ثم من يأكله.'},
+ dmissing:{en:'One card in the chain is missing. Pick the one that fits.',uz:'Zanjirda bitta karta yoʻq. Mosini tanlang.',ru:'В цепи не хватает одной карточки. Выбери подходящую.',ar:'بطاقة واحدة ناقصة من السلسلة. اختر المناسبة.'},
+ dodd:{en:'One animal does not live here. Find it.',uz:'Bitta hayvon bu yerda yashamaydi. Uni toping.',ru:'Одно животное здесь не живёт. Найди его.',ar:'حيوان واحد لا يعيش هنا. جِده.'},
+ droles:{en:'Give each card its job: producer, consumer or decomposer.',uz:'Har bir kartaga vazifasini bering: ishlab chiqaruvchi, isteʼmolchi yoki parchalovchi.',ru:'Назови роль каждой карточки: продуцент, консумент или редуцент.',ar:'أعطِ كل بطاقة دورها: منتج أو مستهلك أو محلِّل.'},
+ dweb:{en:'Read a web of arrows and answer: who eats whom, and what if one disappears?',uz:'Strelkalar toʻrini oʻqing: kim kimni yeydi, biri yoʻqolsa nima boʻladi?',ru:'Читай сеть стрелок: кто кого ест и что будет, если кто-то исчезнет?',ar:'اقرأ شبكة الأسهم: من يأكل من، وماذا يحدث لو اختفى أحدها؟'},
+ denergy:{en:'Only about 1/10 of the energy goes up each level. Work out how much is left.',uz:'Har bosqichga energiyaning taxminan 1/10 qismi oʻtadi. Qancha qolishini hisoblang.',ru:'На каждый уровень переходит лишь около 1/10 энергии. Посчитай, сколько останется.',ar:'ينتقل نحو 1/10 فقط من الطاقة إلى كل مستوى. احسب كم يبقى.'},
  p0:{en:'Who eats what? Put them in order: first the plant, then who eats it.',uz:'Kim nimani yeydi? Tartiblang: avval oʻsimlik, keyin uni yeydigan.',ru:'Кто кого ест? Расставь по порядку: сначала растение, потом тот, кто его ест.',ar:'من يأكل ماذا؟ رتّبها: النبات أولًا، ثم من يأكله.'},
  p1:{en:'Build the food chain: where does the energy go next?',uz:'Oziq zanjirini tuzing: energiya keyin qayerga oʻtadi?',ru:'Собери пищевую цепь: куда дальше переходит энергия?',ar:'ابنِ السلسلة الغذائية: إلى أين تنتقل الطاقة بعد ذلك؟'},
  sun0:{en:'helps plants grow',uz:'oʻsimliklarni oʻstiradi',ru:'помогает растениям расти',ar:'يساعد النباتات على النمو'},
@@ -30,6 +37,8 @@ const FCX={
  more:{en:'More',uz:'Koʻpayadi',ru:'Станет больше',ar:'يزداد'},fewer:{en:'Fewer',uz:'Kamayadi',ru:'Станет меньше',ar:'يقلّ'},same:{en:'About the same',uz:'Deyarli oʻzgarmaydi',ru:'Почти не изменится',ar:'يبقى تقريبًا كما هو'},
  wFew:y=>({en:`The ${y} would lose their only food in this web, so there would be fewer of them.`,uz:`${y} bu toʻrdagi yagona oziqidan ayriladi, shuning uchun ular kamayadi.`,ru:`${y} потеряют единственную пищу в этой сети, поэтому их станет меньше.`,ar:`سيفقد ${y} غذاءهم الوحيد في هذه الشبكة، فيقلّ عددهم.`}),
  wMore:y=>({en:`Nothing in this web would be eating the ${y}, so at first there would be more of them.`,uz:`Bu toʻrda ${y}ni hech kim yemaydi, shuning uchun avvaliga ular koʻpayadi.`,ru:`В этой сети никто не будет есть ${y}, поэтому сначала их станет больше.`,ar:`لن يأكل أحد في هذه الشبكة ${y}، فيزداد عددهم في البداية.`}),
+ wIfH:y=>({en:`Not quite. Look at the arrows that touch the ${y}: what does it eat, and who eats it?`,uz:`Unchalik emas. ${y}ga tegib turgan strelkalarga qarang: u nimani yeydi va uni kim yeydi?`,ru:`Не совсем. Посмотри на стрелки у (${y}): что он ест и кто ест его?`,ar:`ليس تمامًا. انظر إلى الأسهم المتصلة بـ${y}: ماذا يأكل، ومن يأكله؟`}),
+ wEatsH:x=>({en:`Not quite. Find the ${x} and follow the arrow that leaves it: it points to the one that eats it.`,uz:`Unchalik emas. ${x}ni toping va undan chiqadigan strelkaga ergashing: u uni yeydiganga koʻrsatadi.`,ru:`Не совсем. Найди (${x}) и иди по стрелке от него: она указывает на того, кто его ест.`,ar:`ليس تمامًا. جِد ${x} واتبع السهم الخارج منه: إنه يشير إلى من يأكله.`}),
  wWin:{en:'You can read a food web!',uz:'Oziq toʻrini oʻqiy olasiz!',ru:'Ты умеешь читать пищевую сеть!',ar:'أنت تستطيع قراءة الشبكة الغذائية!'},
  wCap:{en:'Arrows show who is eaten by whom: energy moves along each arrow.',uz:'Strelkalar kim kim tomonidan yeyilishini koʻrsatadi: energiya har bir strelka boʻylab oʻtadi.',ru:'Стрелки показывают, кого кто ест: энергия идёт по каждой стрелке.',ar:'تبيّن الأسهم من يُؤكل ومن يأكله: تنتقل الطاقة على كل سهم.'},
  fields:{en:'Fields and farms',uz:'Dala va fermalar',ru:'Поля и фермы',ar:'الحقول والمزارع'},
@@ -66,7 +75,7 @@ G('foodchain',{title:'Food Chain',subj:'Science',desc:'Build food chains and see
  const roleTxt=r=>L4(FC_ROLE[r]||{});
  const modeList=()=>L===0?['build','missing',...(ctx.lvl>=11?['odd']:[])]:L===1?['build','missing','odd','roles']:['build','roles','web','energy'];
  if(st.mode!=='mix'&&!modeList().includes(st.mode))st.mode='mix';
- const chips=()=>oChips([{id:'mix',n:FCX.mix},...modeList().map(id=>({id,n:FCX[id]}))],st.mode);
+ const chips=()=>pickModes([{id:'mix',n:FCX.mix,d:FCX.dmix},...modeList().map(id=>({id,n:FCX[id],d:FCX['d'+id]}))],st.mode);
  // Pool by band and level: short chains first; the top third of levels adds the next band's chains. No repeats until the pool is used up.
  const pool=()=>{const t=tier(ctx,3);let p=[...FOOD_CHAINS[L]];
   if(L===0)p=t===0?p.filter(c=>c.items.length===3):t===1?p:p.concat(FOOD_CHAINS[1].filter(c=>c.items.length<=4));
@@ -143,7 +152,7 @@ G('foodchain',{title:'Food Chain',subj:'Science',desc:'Build food chains and see
   else{prompt=L4(FCX.wEats(nm(Q.x)));const yes=pick(preds(Q.x)),no=shuffle([...N.keys()].filter(k=>k!==Q.x&&!preds(Q.x).includes(k))).slice(0,2);const os=shuffle([yes,...no]);opts=os.map(k=>({h:`${icon(N.get(k))}<span${langAttr()}>${esc(nm(k))}</span>`,say:speakOn?nm(k):null,lang}));r=os.indexOf(yes)}
   ctx.el.innerHTML='';frame(null,prompt,`<p class="oset"${langAttr()}>${esc(L4(w.n))}</p><div class="fweb" style="aspect-ratio:${W}/${H}">${svg}${nodes}</div><p class="hint" style="text-align:center"${langAttr()}>${esc(L4(FCX.wCap))}</p><div data-q></div>`);
   oChoice($('[data-q]',ctx.el),{r,opts,onRight:first=>{const f=$('[data-fb]',ctx.el);f.className='fb good';f.textContent=why||L4(OX.cont);setTimeout(()=>ctx.win(L4(FCX.wWin),first,round,'ecosystems'),why?2200:900)},
-   onWrong:(s,fb)=>{fb.className='fb bad';fb.textContent=L4(OX.again);if(!ctx.gentle)sfx('bad')}})}
+   onWrong:(s,fb)=>{fb.className='fb bad';fb.textContent=L4(Q.t==='if'?FCX.wIfH(nm(Q.ask)):FCX.wEatsH(nm(Q.x)));if(!ctx.gentle)sfx('bad')}})}
 
  // ---- Energy pyramid (band 2+): the 10% rule ----
  function energy(){const c=nextChain(ch=>ch.items.filter(x=>x.k!=='sun'&&x.k!=='decomp').length>=3),liv=c.items.filter(x=>x.k!=='sun'&&x.k!=='decomp'),t=tier(ctx,3);

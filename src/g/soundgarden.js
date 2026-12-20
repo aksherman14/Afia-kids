@@ -15,10 +15,10 @@ G('soundgarden',{title:'Sound Garden',subj:'Little ones',ages:[2,5],
  d4:{en:'Hear a sound, tap the picture that starts with it, and grow your garden.',uz:'Tovushni eshiting, shu tovush bilan boshlanadigan rasmni bosing va bogʻingizni oʻstiring.',ru:'Послушай звук, нажми на картинку, которая с него начинается, и вырасти свой сад.',ar:'استمع إلى الصوت، واضغط الصورة التي تبدأ به، ونمِّ حديقتك.'},
  how:{en:'Listen to the sound. Tap the picture that starts with that sound. Older children then trace the letter with a finger. Each right answer plants a flower.',uz:'Tovushni tinglang. Shu tovush bilan boshlanadigan rasmni bosing. Kattaroq bolalar keyin harfni barmoq bilan chizadi. Har bir toʻgʻri javob bitta gul ekadi.',ru:'Послушай звук. Нажми на картинку, которая начинается с этого звука. Дети постарше потом обводят букву пальцем. Каждый верный ответ сажает цветок.',ar:'استمع إلى الصوت. اضغط الصورة التي تبدأ بهذا الصوت. الأطفال الأكبر يتتبعون الحرف بإصبعهم بعد ذلك. كل إجابة صحيحة تزرع زهرة.'},
  run(ctx){K14.css();
- css('sgcss',`.sg .host{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}.sg .host img{width:72px;height:72px}
-  .sg .snd{font-size:40px;font-weight:900;min-width:120px;min-height:76px;border-radius:20px}
+ css('sogcss',`.sg .host{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0}.sg .host img{width:72px;height:72px}
+  .sg .snd{font-size:40px;font-weight:900;min-width:120px;min-height:76px;border-radius:20px}.sg .snd svg{width:30px;height:30px}
   .sg .garden{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-height:40px;margin:8px auto;padding:6px;border-radius:14px;background:#EAF0DA;max-width:520px}
-  .sg .garden img{width:34px;height:34px}.sg .garden img.new{animation:sgup .6s ease-out}
+  .sg .garden img{width:34px;height:34px}.sg .garden.empty{align-items:center;gap:6px;font-weight:900;color:var(--mut)}.sg .garden.empty img{opacity:.35}.sg .garden img.new{animation:sgup .6s ease-out}
   @keyframes sgup{from{transform:scale(0) translateY(20px)}}
   .sg canvas{touch-action:none;background:#FFFDF6;border:3px solid var(--line);border-radius:18px;width:min(86vw,320px);height:min(86vw,320px)}
   .sg .lvlt{font-weight:800;color:var(--mut);font-size:14px}`);
@@ -36,7 +36,7 @@ G('soundgarden',{title:'Sound Garden',subj:'Little ones',ages:[2,5],
   back:{en:'Let’s use the wide path again.',uz:'Keling, yana keng yoʻldan foydalanamiz.',ru:'Давай снова по широкой дорожке.',ar:'لنستخدم الطريق العريض مرة أخرى.'},
   sprout:{en:'A new flower grows in your garden!',uz:'Bogʻingizda yangi gul oʻsdi!',ru:'В твоём саду вырос новый цветок!',ar:'نمت زهرة جديدة في حديقتك!'},
   coplay:{en:'Say the sound together, slowly. Point at each picture and say its name. Which one starts the same way?',uz:'Tovushni birga, sekin ayting. Har bir rasmni koʻrsatib, nomini ayting. Qaysi biri xuddi shunday boshlanadi?',ru:'Произнесите звук вместе, медленно. Показывайте на каждую картинку и называйте её. Какая начинается так же?',ar:'قولوا الصوت معًا ببطء. أشيروا إلى كل صورة وقولوا اسمها. أيّها يبدأ بالطريقة نفسها؟'},
-  letters:{en:'Letters: {s}',uz:'Harflar: {s}',ru:'Буквы: {s}',ar:'الحروف: {s}'},on:{en:'on',uz:'yoqilgan',ru:'вкл.',ar:'مفعّلة'},off:{en:'off',uz:'oʻchirilgan',ru:'выкл.',ar:'متوقفة'},
+  letters:{en:'Grown-up: letter tracing {s}',uz:'Kattalar uchun: harf chizish {s}',ru:'Для взрослого: обводка букв {s}',ar:'للكبار: تتبّع الحروف {s}'},on:{en:'on',uz:'yoqilgan',ru:'вкл.',ar:'مفعّلة'},off:{en:'off',uz:'oʻchirilgan',ru:'выкл.',ar:'متوقفة'},
   pinT:{en:'Turn letter tracing on or off',uz:'Harf chizishni yoqish yoki oʻchirish',ru:'Включить или выключить обводку букв',ar:'تشغيل تتبع الحروف أو إيقافه'},
   win:{en:'Your garden is growing!',uz:'Bogʻingiz oʻsyapti!',ru:'Твой сад растёт!',ar:'حديقتك تنمو!'},
  };
@@ -54,16 +54,16 @@ G('soundgarden',{title:'Sound Garden',subj:'Little ones',ages:[2,5],
    if(opts.length<n)continue;used.add(s.k);items.push({tg,s,opts:shuffle(opts),bad:new Set()})}
   ix=0;miss=0;start()}
  function start(){it=items[ix];draw();LF.later(()=>say(it.s.say,lang),350)}
- function garden(newOne){const n=st.garden%40,base=st.garden-n;return `<div class="garden" aria-label="${st.garden}">${[...Array(n)].map((_,i)=>`<img src="art/stk-${(base/40+i)%5===4?'tree':'flower'}.webp" alt="" class="${newOne&&i===n-1?'new':''}">`).join('')}</div>`}
+ function garden(newOne){const n=st.garden%40,base=st.garden-n;if(!st.garden)return `<div class="garden empty" aria-label="0"><img src="art/stk-flower.webp" alt=""><b>0</b></div>`;return `<div class="garden" aria-label="${st.garden}">${[...Array(n)].map((_,i)=>`<img src="art/stk-${(base/40+i)%5===4?'tree':'flower'}.webp" alt="" class="${newOne&&i===n-1?'new':''}">`).join('')}</div>`}
  function draw(newOne){const el=ctx.el;
   el.innerHTML=`<div class="k14 sg">${K14.dots(items.length,ix)}
-  <div class="host"><img src="art/stk-${host}.webp" alt=""><button class="btn pri snd" id="sgs" aria-label="${esc(t('again'))}"${LA}>${SPK} ${esc(lang==='ar'?it.s.k:it.s.k)}</button></div>
   <p class="prompt"${LA}>${esc(t('which'))}</p>
+  <div class="host"><img src="art/stk-${host}.webp" alt=""><button class="btn pri snd say" id="sgs" aria-label="${esc(t('again'))}"${LA}>${SPK} ${esc(it.s.k)}</button></div>
   <div class="ch" id="sgch">${it.opts.map((o,i)=>`<button data-i="${i}" ${it.bad.has(i)?'disabled':''} aria-label="${esc(o.w)}">${K14.img(o)}</button>`).join('')}</div>
   <div class="fb" id="fb" aria-live="polite"${LA}></div>
   ${age<4?K14.grown(t('coplay')):''}
   ${garden(newOne)}
-  ${age>=4?`<p class="lvlt"><button class="btn sm" id="sglet"${LA}>${esc(t('letters',{s:t(st.letters?'on':'off')}))}</button></p>`:''}</div>`;
+  ${age>=4?`<p class="lvlt"><button class="btn sm" id="sglet"${LA} aria-label="${esc(t('pinT'))}">🔒 ${esc(t('letters',{s:t(st.letters?'on':'off')}))}</button></p>`:''}</div>`;
   $('#sgs').onclick=()=>say(it.s.say,lang);
   $$('#sgch button',el).forEach(b=>b.onclick=()=>pickIt(+b.dataset.i));
   if($('#sglet'))$('#sglet').onclick=async()=>{if(await askPin(t('pinT'))){st.letters=!st.letters;save();draw()}}}

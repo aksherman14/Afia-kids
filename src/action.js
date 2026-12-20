@@ -53,3 +53,25 @@ function arena(ctx,{W,H,mw=520,goal,unit,hint}){
 const burst=(arr,x,y,col,n=14,sp=160)=>{for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=sp*(.4+Math.random()*.8);arr.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:.6+Math.random()*.4,col,r:2+Math.random()*3})}};
 function drawParts(g,parts,dt,grav=300){for(let i=parts.length-1;i>=0;i--){const q=parts[i];q.life-=dt;if(q.life<=0){parts.splice(i,1);continue}q.vy+=grav*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;g.globalAlpha=Math.min(1,q.life*1.6);g.fillStyle=q.col;g.beginPath();g.arc(q.x,q.y,q.r,0,7);g.fill()}g.globalAlpha=1}
 const AG=(id,o)=>ACT[id]={kind:'game',subj:'Action',...o};
+// ---------- shared mode picker (review fix: never more than 4 mode chips at once) ----------
+// actModes({modes:[{id,t:{en..},d:{en..}}],cur,max,big}) -> html. Modes are listed best-fit first; the first `max` show,
+// the rest wait behind one "More games" chip. Under the chips one line says what the selected mode does.
+// actModesBind(root,{modes,cur,onPick(id),instant}) wires it: instant=true calls onPick at once (tab-style),
+// otherwise onPick just selects (menu-style, a Start button follows).
+const AMT={more:{en:'More games ▾',uz:'Boshqa oʻyinlar ▾',ru:'Ещё игры ▾',ar:'ألعاب أخرى ▾'},less:{en:'Fewer ▴',uz:'Kamroq ▴',ru:'Меньше ▴',ar:'أقل ▴'}};
+css('amcss',`.amodes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.amodes button{flex:0 1 auto;min-height:44px;border:2px solid var(--line);border-radius:14px;padding:6px 12px;background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer;white-space:normal;text-align:center}
+.amodes button.on{border-color:var(--pri);background:var(--pri);color:var(--onpri)}
+.amodes button.ammore{border-style:dashed;color:var(--mut);font-weight:700}
+.amodes.ambig button{min-height:64px;font-size:18px;padding:8px 16px}
+.amodes [hidden]{display:none!important}
+.amd{margin:0 0 10px;font-size:14px;color:var(--mut);min-height:1.3em}`);
+function actModes({modes,cur,max=4,big=false}){
+ const vis=modes.slice(0,max).map(m=>m.id);if(modes.length>max&&!vis.includes(cur)){vis[max-1]=cur}
+ const extra=modes.length>max;const sel=modes.find(m=>m.id===cur)||modes[0];
+ return `<div class="amodes${big?' ambig':''}" role="group">${modes.map(m=>`<button type="button" data-am="${m.id}" class="${m.id===cur?'on':''}" aria-pressed="${m.id===cur}"${vis.includes(m.id)?'':' hidden data-amx'}>${esc(L4(m.t))}</button>`).join('')}${extra?`<button type="button" class="ammore" data-ammore>${esc(L4(AMT.more))}</button>`:''}</div>${sel&&sel.d?`<p class="amd" data-amd>${esc(L4(sel.d))}</p>`:''}`}
+function actModesBind(root,{modes,onPick,instant=false}){
+ const box=$('.amodes',root);if(!box)return;const mb=$('[data-ammore]',box);
+ if(mb)mb.onclick=()=>{const open=mb.dataset.open==='1';mb.dataset.open=open?'0':'1';$$('[data-amx]',box).forEach(b=>b.hidden=open);mb.textContent=L4(open?AMT.more:AMT.less)};
+ $$('[data-am]',box).forEach(b=>b.onclick=()=>{const id=b.dataset.am;b.removeAttribute('data-amx');$$('[data-am]',box).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+  const m=modes.find(x=>x.id===id),d=$('[data-amd]',root);if(d&&m&&m.d)d.textContent=L4(m.d);try{sfx('tap')}catch(e){}onPick&&onPick(id)})}

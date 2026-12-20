@@ -17,8 +17,21 @@ const oLA=l=>l==='en'?(curLang()!=='en'?' lang="en" dir="ltr"':''):langAttr(l);
 const O_SUN='<svg class="opic osun" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#E0A526" stroke-width="3" stroke-linecap="round"><path d="M20 2v6M20 32v6M2 20h6M32 20h6M7 7l4 4M29 29l4 4M33 7l-4 4M11 29l-4 4"/></g><circle cx="20" cy="20" r="9" fill="#F4C542"/></svg>';
 const oPic=e=>!e?'':String(e).replace(/\uFE0F/g,'')==='☀'?O_SUN:ART[String(e).replace(/️/g,'')]?pic(e,'opic'):`<span class="em" aria-hidden="true">${e}</span>`;
 const oSay=(t,l)=>{try{say(plain(String(t)),l||curLang())}catch(e){}};
-const oChips=(list,cur)=>`<div class="omodes" role="toolbar">${list.map(m=>`<button class="chip${m.id===cur?' on':''}" data-mode="${m.id}"${m.lock?` disabled title="${esc(L4(OX.lock(m.lock)))}"`:''} aria-pressed="${m.id===cur}">${m.lock?'🔒 ':''}${esc(L4(m.n))}${m.lock?` · ${esc(L4(OX.lock(m.lock)))}`:''}</button>`).join('')}</div>`;
-function ordCss(){css('ordcss',`.omodes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.omodes .chip{min-height:40px;font-size:14px;max-width:none}.omodes .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}.omodes .chip[disabled]{opacity:.55}
+// Mode picker shared by the Science / History / Geography games (timeline, foodchain, circuit, plantlab, mirrors, moonwatch, buildatom, pendulumlab, bodybuilder, balanceequation, thennow).
+// At most 4 buttons for a child: the first 3 modes (the selected one always shown) + "More games ▾" for the rest; one line under it says what the selected mode does.
+// list:[{id, n:{en,uz,ru,ar}|[en,uz,ru,ar], d:(same, what it does), lock}] · o:{attr:'mode'|'m', max:4}. Buttons carry data-<attr>="id" so each game wires them as before.
+const PMX={more:{en:'More games',uz:'Boshqa oʻyinlar',ru:'Ещё игры',ar:'ألعاب أخرى'}};
+const pmT=x=>!x?'':Array.isArray(x)?L4({en:x[0],uz:x[1],ru:x[2],ar:x[3]}):typeof x==='string'?x:L4(x);
+function pickModes(list,cur,o={}){ordCss();const at=o.attr||'mode',max=o.max||4;
+ if(!window.__pmK){window.__pmK=1;document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pmore]');if(!b)return;const x=b.parentNode.querySelector('.pmx');if(!x)return;x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden));b.classList.toggle('on',!x.hidden)})}
+ let vis=list;if(list.length>max){vis=list.slice(0,max-1);if(!vis.some(m=>m.id===cur)){const c=list.find(m=>m.id===cur);if(c)vis=[...vis.slice(0,max-2),c]}}
+ const hid=list.filter(m=>!vis.includes(m)),c=list.find(m=>m.id===cur),d=c&&pmT(c.d);
+ const chip=m=>`<button class="chip${m.id===cur?' on':''}" data-${at}="${m.id}"${m.lock?` disabled title="${esc(L4(OX.lock(m.lock)))}"`:''} aria-pressed="${m.id===cur}"${langAttr()}>${m.lock?'🔒 ':''}${esc(pmT(m.n))}${m.lock?` · ${esc(L4(OX.lock(m.lock)))}`:''}</button>`;
+ return `<div class="omodes pmodes" role="toolbar">${vis.map(chip).join('')}${hid.length?`<button class="chip pmore" data-pmore aria-expanded="false"${langAttr()}>${esc(L4(PMX.more))} ▾</button><div class="pmx" hidden>${hid.map(chip).join('')}</div>`:''}</div>${d?`<p class="pmd"${langAttr()}>${esc(d)}</p>`:''}`}
+const oChips=(list,cur)=>pickModes(list,cur);
+// The How-to-play card sends 'llc-pause' when it opens. If it is that card (not a real pause), run fn when the card closes, so the game does not sit on "Paused".
+function afterHow(fn){if(!document.querySelector('.howto'))return;const w=setInterval(()=>{if(!document.querySelector('.howto')){clearInterval(w);try{fn()}catch(e){}}},250)}
+function ordCss(){css('ordcss',`.omodes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.omodes .chip{min-height:40px;font-size:14px;max-width:none}.omodes .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}.omodes .chip[disabled]{opacity:.55}.pmx{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;width:100%;padding-top:6px;border-top:1px dashed var(--line)}.pmx[hidden]{display:none}.omodes .pmore{background:transparent;border-style:dashed}.omodes .pmore.on{background:var(--soft);color:inherit;border-color:var(--line)}.pmd{text-align:center;color:var(--mut);font-size:14px;font-weight:600;line-height:1.35;margin:-2px auto 12px;max-width:520px}
 .ohead{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;text-align:center}.ohead .prompt{margin:4px 0}.oset{text-align:center;font-weight:800;color:var(--brass);margin:0}.onote{text-align:center;margin:2px 0 8px}
 .ol2{display:grid;gap:8px;max-width:620px;margin:8px auto 0}.oi2{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 8px 8px 12px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative;transition:box-shadow .15s,border-color .15s}
 .oi2 .gr{width:16px;flex:none;color:var(--mut);letter-spacing:-2px}.oi2 .num{width:28px;height:28px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:13px;font-weight:900}.oi2 .t{flex:1;min-width:0}
@@ -66,7 +79,12 @@ const TLX={
  order:{en:'Put in order',uz:'Tartiblash',ru:'По порядку',ar:'رتّب'},first:{en:'Which came first?',uz:'Qaysi biri oldin?',ru:'Что было раньше?',ar:'أيّهما أولًا؟'},
  first0:{en:'What comes first?',uz:'Qaysi biri birinchi?',ru:'Что сначала?',ar:'ماذا يأتي أولًا؟'},era:{en:'Era sort',uz:'Davrlarga ajratish',ru:'Эпохи',ar:'رتّب حسب العصر'},
  place:{en:'Place on the line',uz:'Chiziqqa joylash',ru:'На линии времени',ar:'ضعه على الخط'},streak:{en:'Streak',uz:'Ketma-ketlik',ru:'Серия',ar:'سلسلة'},
- hijri:{en:'Hijri years (AH)',uz:'Hijriy yillar',ru:'Годы хиджры',ar:'السنوات الهجرية'},
+ hijri:{en:'Also show Hijri years (AH)',uz:'Hijriy yillarni ham koʻrsatish',ru:'Показывать и годы хиджры',ar:'أظهر السنوات الهجرية أيضًا'},
+ dOrder:{en:'Sort a whole set of cards, from first to last.',uz:'Butun kartalar toʻplamini birinchisidan oxirgisigacha tartiblang.',ru:'Расставь весь набор карточек — от первого к последнему.',ar:'رتّب مجموعة البطاقات كلها من الأول إلى الأخير.'},
+ dFirst:{en:'Two cards at a time: tap the one that happened first.',uz:'Har safar ikki karta: oldin boʻlganini bosing.',ru:'Две карточки: нажми на ту, что была раньше.',ar:'بطاقتان في كل مرة: اضغط على التي حدثت أولًا.'},
+ dEra:{en:'Put each event into its period of history.',uz:'Har bir voqeani oʻz tarixiy davriga joylang.',ru:'Отнеси каждое событие к его эпохе.',ar:'ضع كل حدث في عصره من التاريخ.'},
+ dPlace:{en:'Guess the year of each event on a ruler. Close counts!',uz:'Har bir voqea yilini chizgʻichda taxmin qiling. Yaqin boʻlsa ham hisoblanadi!',ru:'Угадай год каждого события на линейке. Близко — тоже засчитывается!',ar:'خمّن سنة كل حدث على المسطرة. القريب يُحسب أيضًا!'},
+ dStreak:{en:'Add one new event at a time to the line. How many in a row can you get?',uz:'Chiziqqa har safar bitta yangi voqea qoʻshing. Ketma-ket nechta topasiz?',ru:'Добавляй на линию по одному событию. Сколько подряд получится?',ar:'أضف حدثًا جديدًا واحدًا كل مرة إلى الخط. كم حدثًا متتاليًا تستطيع؟'},
  pOrder:{en:'Put these in order, first to last.',uz:'Ularni birinchisidan oxirgisigacha tartiblang.',ru:'Расставь по порядку: от первого к последнему.',ar:'رتّبها من الأول إلى الأخير.'},
  pYears:{en:'Put these events in order, earliest first.',uz:'Voqealarni eng oldingisidan boshlab tartiblang.',ru:'Расставь события по порядку, начиная с самого раннего.',ar:'رتّب الأحداث من الأقدم إلى الأحدث.'},
  hint:(a,b)=>({en:`Hint: “${a}” comes before “${b}”.`,uz:`Maslahat: “${a}” “${b}”dan oldin.`,ru:`Подсказка: «${a}» было раньше, чем «${b}».`,ar:`تلميح: «${a}» قبل «${b}».`}),
@@ -158,13 +176,13 @@ function tlCss(){ordCss();css('tlcss2',`.tlv{position:relative;max-width:620px;m
 G('timeline',{title:'Timeline',subj:'History',desc:'Put events in order: daily steps, the Seerah and Islamic history.',run(ctx){
  tlCss();const st=tlSt(ctx),lang=curLang(),pre=!!ctx.pre,L=Math.max(0,Math.min(3,ctx.L|0)),g=prog(ctx.p,'timeline');
  const speakOn=pre||L<=1,big=pre||(L===0&&tier(ctx,3)===0);
- const modes=()=>[{id:'order',n:TLX.order},{id:'first',n:L===0?TLX.first0:TLX.first},
-  ...(L>=1?[{id:'era',n:TLX.era,lock:L>=2||ctx.lvl>=4?0:4}]:[]),...(L>=2?[{id:'place',n:TLX.place,lock:L>=3||ctx.lvl>=4?0:4}]:[]),
-  ...(L>=2||ctx.teen?[{id:'streak',n:TLX.streak}]:[])];
+ const modes=()=>[{id:'order',n:TLX.order,d:TLX.dOrder},{id:'first',n:L===0?TLX.first0:TLX.first,d:TLX.dFirst},
+  ...(L>=1?[{id:'era',n:TLX.era,d:TLX.dEra,lock:L>=2||ctx.lvl>=4?0:4}]:[]),...(L>=2?[{id:'place',n:TLX.place,d:TLX.dPlace,lock:L>=3||ctx.lvl>=4?0:4}]:[]),
+  ...(L>=2||ctx.teen?[{id:'streak',n:TLX.streak,d:TLX.dStreak}]:[])];
  if(!st.mode||!modes().some(m=>m.id===st.mode&&!m.lock))st.mode=L===0&&(pre||ctx.lvl<=5)?'first':'order';
  const hijOK=L>=2||(+ctx.grade||0)>=4,hij=()=>hijOK&&!!g.hijri;
- const top=()=>`${oChips(modes(),st.mode)}${hijOK?`<div class="omodes"><button class="chip${g.hijri?' on':''}" data-hij aria-pressed="${!!g.hijri}">${g.hijri?'✓ ':''}${esc(L4(TLX.hijri))}</button></div>`:''}`;
- const wire=()=>{$$('[data-mode]',ctx.el).forEach(b=>b.onclick=()=>{if(b.disabled)return;st.mode=b.dataset.mode;sfx('tap');start()});const h=$('[data-hij]',ctx.el);if(h)h.onclick=()=>{g.hijri=!g.hijri;save();sfx('tap');start()}};
+ const top=()=>pickModes(modes(),st.mode);
+ const wire=()=>{$$('[data-mode]',ctx.el).forEach(b=>b.onclick=()=>{if(b.disabled)return;st.mode=b.dataset.mode;sfx('tap');start()});if(hijOK&&!$('[data-hij]',ctx.el))ctx.el.insertAdjacentHTML('beforeend',`<div class="omodes tlhij"><button class="chip${g.hijri?' on':''}" data-hij aria-pressed="${!!g.hijri}"${langAttr()}>${g.hijri?'✓':'○'} ${esc(L4(TLX.hijri))}</button></div>`);const h=$('[data-hij]',ctx.el);if(h)h.onclick=()=>{g.hijri=!g.hijri;save();sfx('tap');start()}};
  const head=(title,prompt,note)=>`${top()}${title?`<p class="oset"${langAttr()}>${esc(L4(title))}</p>`:''}<div class="ohead"><p class="prompt"${langAttr()}>${esc(prompt)}</p>${speakOn?sayBtn(prompt,lang,L4(OX.listen)):''}</div>${note?`<p class="hint onote"${langAttr()}>${esc(L4(note))}</p>`:''}`;
  const lab=x=>{const[t,l]=oTx(x);return `${oPic(x.p)}<span class="t"${oLA(l)}>${esc(t)}</span>${speakOn?sayBtn(t,l,''):''}`};
  const start=()=>({order,first,era,place,streak}[st.mode]||order)();
@@ -210,7 +228,7 @@ G('timeline',{title:'Timeline',subj:'History',desc:'Put events in order: daily s
   const es=cards.map(x=>tlEraOf(x.y)),lo=Math.min(...es),hi=Math.max(...es,lo+2);const bks=TL_ERAS.slice(lo,Math.min(TL_ERAS.length,hi+1)).map((e,i)=>({e,i:lo+i}));
   const where=cards.map(()=>-1);let sel=-1,marks=null,checks=0;
   const draw=()=>{const card=(x,i)=>{const[t,l]=oTx(x);return `<button class="ecard${sel===i?' on':''}${marks?marks[i]?' ok':' no':''}" data-e="${i}"${oLA(l)}>${esc(t)}</button>`};
-   ctx.el.innerHTML=`${head(TLX.era,L4(TLX.eraP))}<div class="etray">${cards.map((x,i)=>where[i]<0?card(x,i):'').join('')}</div><div class="ebks">${bks.map(b=>`<div class="ebk" data-b="${b.i}" role="button" tabindex="0"><b${langAttr()}><bdi>${esc(L4(b.e.n))}</bdi> <small dir="ltr">${b.e.a}–${b.e.b>2050?'':b.e.b}</small></b>${cards.map((x,i)=>where[i]===b.i?card(x,i):'').join('')}</div>`).join('')}</div><div class="orow"><button class="btn pri" id="ck">${esc(L4(OX.submit))}</button></div><div class="fb" id="fb" style="text-align:center"></div>`;wire();
+   ctx.el.innerHTML=`${head(null,L4(TLX.eraP))}<div class="etray">${cards.map((x,i)=>where[i]<0?card(x,i):'').join('')}</div><div class="ebks">${bks.map(b=>`<div class="ebk" data-b="${b.i}" role="button" tabindex="0"><b${langAttr()}><bdi>${esc(L4(b.e.n))}</bdi> <small dir="ltr">${b.e.a}–${b.e.b>2050?'':b.e.b}</small></b>${cards.map((x,i)=>where[i]===b.i?card(x,i):'').join('')}</div>`).join('')}</div><div class="orow"><button class="btn pri" id="ck">${esc(L4(OX.submit))}</button></div><div class="fb" id="fb" style="text-align:center"></div>`;wire();
    $$('[data-e]',ctx.el).forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.e;if(sel>=0&&sel!==i&&where[i]>=0){where[sel]=where[i];if(marks)marks[sel]=null;sel=-1;sfx('tap');draw();return}sel=sel===i?-1:i;if(sel>=0&&speakOn){const[t,l]=oTx(cards[i]);oSay(t,l)}sfx('tap');draw()});
    $$('[data-b]',ctx.el).forEach(b=>b.onclick=b.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(sel<0)return;where[sel]=+b.dataset.b;if(marks)marks[sel]=null;sel=-1;sfx('tap');draw()});
    $('#ck').onclick=()=>{const fb=$('#fb');if(where.some(w=>w<0)){fb.className='fb';fb.textContent=L4(TLX.eraAll);return}checks++;marks=cards.map((x,i)=>tlEraOf(x.y)===where[i]);const ok=marks.filter(Boolean).length;draw();
@@ -224,7 +242,7 @@ G('timeline',{title:'Timeline',subj:'History',desc:'Put events in order: daily s
   const ahTxt=y=>y>=622?`${Math.max(1,Math.round((y-622)*33/32))} AH`:L4(TLX.preH);
   const ruler=(extra)=>`<div class="pruler">${[600,800,1000,1200,1400,1600,1800,2000].map(y=>`<div class="tk" style="left:${pct(y)}"><span>${y}</span></div>`).join('')}${res.map(r=>`<div class="mk old" style="left:${pct(r.x.y)}" title="${esc(r.x.t)}"></div>`).join('')}${extra||''}</div>`;
   const draw=(done)=>{const x=qs[k],[t,l]=oTx(x);
-   ctx.el.innerHTML=`${head(TLX.place,L4(TLX.plP))}<div class="tdots">${qs.map((_,i)=>`<i class="${i<res.length?(res[i].ok?'f':''):''}"></i>`).join('')}</div><div class="pev"${oLA(l)}>${esc(t)}</div>
+   ctx.el.innerHTML=`${head(null,L4(TLX.plP))}<div class="tdots">${qs.map((_,i)=>`<i class="${i<res.length?(res[i].ok?'f':''):''}"></i>`).join('')}</div><div class="pev"${oLA(l)}>${esc(t)}</div>
    ${ruler(`<div class="mk" style="left:${pct(val)}"></div>${done?`<div class="mk real" style="left:${pct(x.y)}"></div>`:''}`)}
    <input class="prng" type="range" min="${Y0}" max="${Y1}" step="1" value="${val}" aria-label="${esc(L4(TLX.place))}"${done?' disabled':''}>
    <div class="pread" data-rd>${val} CE${hij()?`<small>${esc(ahTxt(val))}</small>`:''}</div>
@@ -234,7 +252,7 @@ G('timeline',{title:'Timeline',subj:'History',desc:'Put events in order: daily s
    $('.prng',ctx.el).oninput=e=>{val=+e.target.value;upd()};
    $$('[data-dv]',ctx.el).forEach(b=>b.onclick=()=>{val=Math.max(Y0,Math.min(Y1,val+ +b.dataset.dv));$('.prng',ctx.el).value=val;upd()});
    $('#pl').onclick=()=>{const d=Math.abs(val-x.y),ok=d<=tol;res.push({x,d,ok});sfx(ok?'good':'tap');draw(true)}};
-  const sum=()=>{const ok=res.filter(r=>r.ok).length,win=ok>=Math.ceil(N*2/3);ctx.el.innerHTML=`${head(TLX.place,L4(TLX.plSum(ok,N)))}${ruler(res.map(r=>`<div class="mk real" style="left:${pct(r.x.y)}"></div>`).join(''))}<div style="height:24px"></div>${tlReveal([...res.map(r=>r.x)].sort((a,b)=>a.y-b.y),hij())}`;wire();tlFix(ctx.el);
+  const sum=()=>{const ok=res.filter(r=>r.ok).length,win=ok>=Math.ceil(N*2/3);ctx.el.innerHTML=`${head(null,L4(TLX.plSum(ok,N)))}${ruler(res.map(r=>`<div class="mk real" style="left:${pct(r.x.y)}"></div>`).join(''))}<div style="height:24px"></div>${tlReveal([...res.map(r=>r.x)].sort((a,b)=>a.y-b.y),hij())}`;wire();tlFix(ctx.el);
    setTimeout(()=>win?ctx.win(L4(TLX.plWin),ok===N,place,'chronology'):ctx.lose(L4(TLX.plLose),place),1400)};
   draw(false)}
 
@@ -242,7 +260,7 @@ G('timeline',{title:'Timeline',subj:'History',desc:'Put events in order: daily s
  function streak(){const goal=[3,4,5,6][tier(ctx,4)],ev=shuffle(tlEvents(ctx).concat(L>=3?TL_SETS[3].flatMap(s=>s.yrs?s.items:[]):[]));const pool=[],ys=new Set();ev.forEach(x=>{if(!ys.has(x.y)){ys.add(x.y);pool.push(x)}});
   const line=[pool.shift()];let cur=pool.shift(),n=0;
   const draw=(wrong)=>{const best=g.tlBest||0;
-   ctx.el.innerHTML=`${head(TLX.streak,L4(TLX.stP))}<div class="tsbar"><span>${esc(L4(TLX.stEnd(n)))}</span><span>${esc(L4(TLX.stBest))}: ${best}</span><span class="muted">${esc(L4(TLX.stGoal(goal)))}</span></div>
+   ctx.el.innerHTML=`${head(null,L4(TLX.stP))}<div class="tsbar"><span>${esc(L4(TLX.stEnd(n)))}</span><span>${esc(L4(TLX.stBest))}: ${best}</span><span class="muted">${esc(L4(TLX.stGoal(goal)))}</span></div>
    ${wrong||!cur?'':(()=>{const[t,l]=oTx(cur);return `<div class="pev"><small class="muted">${esc(L4(TLX.newE))}</small><br><span${oLA(l)}>${esc(t)}</span></div>`})()}
    <div class="sline">${line.map((x,i)=>`${wrong?'':`<button class="sgap" data-g="${i}">↓ ${esc(L4(TLX.here))}</button>`}<div class="scard${wrong&&x===cur?' no':''}${!wrong&&x.__new?' new':''}"><b>${esc(tlYear(x,hij()))}</b><span${oLA(oTx(x)[1])}>${esc(oTx(x)[0])}</span></div>`).join('')}${wrong?'':`<button class="sgap" data-g="${line.length}">↓ ${esc(L4(TLX.here))}</button>`}</div><div class="fb" id="fb" style="text-align:center"></div>${wrong?`<div class="orow"><button class="btn pri" id="nx">${esc(L4(OX.cont))}</button></div>`:''}`;wire();
    line.forEach(x=>delete x.__new);

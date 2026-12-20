@@ -63,9 +63,11 @@ const K14={
  grown(text){return `<div class="grown"${langAttr()}><b>${esc(L4(K14.T.grown))}</b>${esc(text)}</div>`},
  dots(n,i){return `<div class="dots">${[...Array(n)].map((_,j)=>`<i class="${j<i?'f':j===i?'c':''}"></i>`).join('')}</div>`},
  // timers that stop when the child leaves the screen or the app pauses
- life(ctx){const alive=()=>ctx.el.isConnected;let ts=[];const ac=new AbortController();
-  addEventListener('llc-pause',()=>{if(!alive()){ac.abort();return}ts.forEach(clearTimeout);ts=[]},{signal:ac.signal});
-  return{alive,later(f,ms){const h=setTimeout(()=>{if(alive())f()},ms);ts.push(h);return h},stop(){ts.forEach(clearTimeout);ts=[]}}},
+ // a pause holds the pending steps; 'llc-resume' (How-to card closed, app visible again) runs them again
+ life(ctx){const alive=()=>ctx.el.isConnected;let ts=[],held=[];const ac=new AbortController();
+  addEventListener('llc-pause',()=>{if(!alive()){ac.abort();return}ts.forEach(t=>{clearTimeout(t.h);held.push(t.f)});ts=[]},{signal:ac.signal});
+  addEventListener('llc-resume',()=>{if(!alive()){ac.abort();return}const fs=held;held=[];fs.forEach((f,i)=>me.later(f,400+i*50))},{signal:ac.signal});
+  const me={alive,later(f,ms){const t={f};t.h=setTimeout(()=>{ts=ts.filter(x=>x!==t);if(alive())f()},ms);ts.push(t);return t.h},stop(){ts.forEach(t=>clearTimeout(t.h));ts=[];held=[]}};return me},
  fb(el,m,bad){const f=$('#fb',el);if(f){f.className='fb '+(bad?'bad':'ok');f.textContent=m}if(m)autoSay(m)},
  age(p){return p.age!=null?+p.age:(p.grade!=null?p.grade+6:6)},
  // a word list in the child's language with closed-eye stickers / safe object pictures only

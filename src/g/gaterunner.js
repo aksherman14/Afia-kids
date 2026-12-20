@@ -28,6 +28,8 @@ const GATERUNNER_FACTS=[
   {en:'From Bukhara to Cordoba is nearly 6,000 km in a straight line, and the road was much longer. The journey took many months.',uz:'Buxorodan Kordovagacha toʻgʻri chiziqda qariyb 6000 km, yoʻl esa ancha uzunroq edi. Bu safar koʻp oylar davom etardi.',ru:'От Бухары до Кордовы почти 6000 км по прямой, а дорога была намного длиннее. Путь занимал много месяцев.',ar:'المسافة من بخارى إلى قرطبة نحو 6000 كم في خط مستقيم، والطريق أطول بكثير. وكانت الرحلة تستغرق شهورًا.'}]];
 const GATERUNNER_T={
  math:{en:'Math',uz:'Matematika',ru:'Математика',ar:'رياضيات'},words:{en:'Words',uz:'Soʻzlar',ru:'Слова',ar:'كلمات'},
+ d_math:{en:'Solve the sum on the sign, then steer into the gate with that answer.',uz:'Belgidagi misolni yeching va oʻsha javobli darvozaga kiring.',ru:'Реши пример на табличке и въезжай в ворота с этим ответом.',ar:'حُلّ المسألة على اللوحة ثم ادخل البوابة التي عليها الجواب.'},
+ d_words:{en:'See a picture, then steer into the gate with its word or first letter.',uz:'Rasmni koʻring va uning soʻzi yoki birinchi harfi yozilgan darvozaga kiring.',ru:'Смотри на картинку и въезжай в ворота с её словом или первой буквой.',ar:'انظر إلى الصورة ثم ادخل البوابة التي عليها كلمتها أو حرفها الأول.'},
  read:{en:'Read it to me',uz:'Menga oʻqib ber',ru:'Прочитай мне',ar:'اقرأ لي'},
  road:{en:'Road to',uz:'Yoʻl:',ru:'Путь в',ar:'الطريق إلى'},
  how:{en:'Swipe or tap a lane to steer into the gate with the right answer.',uz:'Toʻgʻri javobli darvozaga kirish uchun suring yoki yoʻlakni bosing.',ru:'Проведи пальцем или нажми на дорожку, чтобы въехать в ворота с верным ответом.',ar:'اسحب أو اضغط على المسار لتدخل البوابة ذات الجواب الصحيح.'},
@@ -80,10 +82,13 @@ AG('gaterunner',{title:'Caravan Gate Runner',desc:'Lead the caravan along the Si
  st.mode=st.mode||'math';st.wl=st.wl||curLang();if(ctx.fixed)st.wl=ctx.lang;
  const goal=gentle?8:9;
  const A=arena(ctx,{W,H,mw:480,goal,unit:gaterunner_t('gates'),hint:L4h(GATERUNNER_T.how)});const g=A.g; {const MW=480,ar=$('.arena',ctx.el),fh=()=>{if(ar)ar.style.setProperty('--mw',Math.round(Math.max(300,Math.min(MW,(innerHeight-250)*W/H)))+'px')};fh();addEventListener('resize',function rz(){if(!ctx.el.isConnected||!ar.isConnected){removeEventListener('resize',rz);return}fh()})}
+ A.cv.style.direction='ltr';// sums read left-to-right on the sign, also in Arabic
  const ex=$('#extra',ctx.el);
- const chips=()=>{ex.innerHTML=`<div class="grx"><div class="smr"><button class="say" id="grsay">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(gaterunner_t('read'))}</span></button>${['math','words'].map(m=>`<button class="gc ${st.mode===m?'on':''}" data-m="${m}">${esc(gaterunner_t(m))}</button>`).join('')}</div>
+ const GM=['math','words'].map(id=>({id,t:GATERUNNER_T[id],d:GATERUNNER_T['d_'+id]}));
+ {const top=document.createElement('div');top.innerHTML=actModes({modes:GM,cur:st.mode,big:!!ctx.pre});ctx.el.prepend(top);
+  actModesBind(top,{modes:GM,onPick:id=>{st.mode=id;save();chips();if(A.running)nextQ(true)}})}
+ const chips=()=>{ex.innerHTML=`<div class="grx"><div class="smr"><button class="say" id="grsay">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(gaterunner_t('read'))}</span></button></div>
   ${st.mode==='words'&&!ctx.fixed?`<div class="smr"><span class="small muted">${esc(gaterunner_t('lang'))}</span>${Object.keys(LANGS).map(l=>`<button class="gc ${st.wl===l?'on':''}" data-l="${l}"${l==='ar'?' lang="ar"':''}>${esc(LANGS[l])}</button>`).join('')}</div>`:''}<div id="grfact"></div></div>`;
-  $$('[data-m]',ex).forEach(b=>b.onclick=()=>{st.mode=b.dataset.m;save();chips();if(A.running)nextQ(true)});
   $$('[data-l]',ex).forEach(b=>b.onclick=()=>{st.wl=b.dataset.l;save();chips();if(A.running)nextQ(true)});
   $('#grsay',ex).onclick=()=>{if(S.q)say(S.q.sp,S.q.sl)}};
  chips();

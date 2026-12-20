@@ -62,7 +62,7 @@ G('islandbridges',{title:'Island Bridges',subj:'Logic',ages:[9,18],desc:'Connect
  t4:{en:'Island Bridges',uz:'Orol koʻpriklari',ru:'Мосты между островами',ar:'جسور الجزر'},
  d4:{en:'Connect the island villages with bridges so every number is met — a Hashi logic puzzle.',uz:'Orol qishloqlarini koʻpriklar bilan bogʻlang, har bir son bajarilsin — Hashi mantiqiy jumbogʻi.',ru:'Соедини деревни на островах мостами, чтобы выполнилось каждое число, — логическая головоломка Хаси.',ar:'صِل قرى الجزر بالجسور حتى يتحقق كل رقم — لغز هاشي المنطقي.'},
  run(ctx){
- css('ibcss',`.ibw{max-width:640px;margin:0 auto;text-align:center}.ibhow{font-size:14px;color:var(--mut);margin:0 auto 8px;max-width:560px;line-height:1.4}
+ css('isbcss',`.ibw{max-width:640px;margin:0 auto;text-align:center}.ibhow{font-size:14px;color:var(--mut);margin:0 auto 8px;max-width:560px;line-height:1.4}
  .ibsea{position:relative;margin:0 auto;border-radius:18px;background:linear-gradient(160deg,#CFE6EC,#A9D2DD);box-shadow:inset 0 0 0 2px rgb(47 95 120/.18);touch-action:none;user-select:none;-webkit-user-select:none;max-width:min(100%,560px)}
  .ibsea svg{display:block;width:100%;height:auto}.ibsea .isl{cursor:pointer}.ibsea .isl circle{fill:#F4E7C6;stroke:#8A6A3A;stroke-width:2.5;transition:fill .2s}
  .ibsea .isl.done circle{fill:#CFE3C2;stroke:#3F7346}.ibsea .isl.over circle{fill:#F6D9D4;stroke:#A4493D}.ibsea .isl.sel circle{stroke:#C99A3B;stroke-width:5}
@@ -106,7 +106,7 @@ G('islandbridges',{title:'Island Bridges',subj:'Logic',ages:[9,18],desc:'Connect
  function draw(){const{W,H}=P,c=counts();const d=P.isl.filter((x,i)=>c[i]===x.n).length;
   ctx.el.innerHTML=`<div class="ibw"><p class="ibhow"${ar}>${esc(t('how'))} ${sayBtn(t('how'),lang,esc(t('listen')))}</p>
   <div class="ibrules"${ar}><span>• ${esc(t('r1'))}</span><span>• ${esc(t('r2'))}</span><span>• ${esc(t('r3'))}</span><span>• ${esc(t('r4'))}</span></div>
-  <div class="ibsea" id="ibsea"><svg viewBox="0 0 ${W*S} ${H*S}">${P.E.map((e,k)=>bridgeSvg(k)).join('')}<path class="pv" id="ibpv" d=""/>
+  <div class="ibsea" id="ibsea"><svg viewBox="${-S*.15} ${-S*.15} ${W*S+S*.3} ${H*S+S*.3}">${P.E.map((e,k)=>bridgeSvg(k)).join('')}<path class="pv" id="ibpv" d=""/>
   ${P.isl.map((x,i)=>`<g class="isl ${c[i]===x.n?'done':c[i]>x.n?'over':''} ${sel===i?'sel':''}" data-i="${i}"><circle cx="${cx(i)}" cy="${cy(i)}" r="${S*.4}"/><text x="${cx(i)}" y="${cy(i)+7}" text-anchor="middle">${x.n}</text></g>`).join('')}</svg></div>
   <p class="ibstat" id="ibst"${ar}>${esc(t('left',{d,n:P.isl.length}))} · <span class="muted small">${esc(t('size',{w:W,h:H,n:P.isl.length}))}</span></p><p class="fb" id="fb"${ar}></p>
   <div class="ibbar"><button class="btn" id="ibu">${esc(t('undo'))}</button><button class="btn" id="ibc">${esc(t('check'))}</button><button class="btn" id="ibh">${esc(t('hint'))}</button><button class="btn" id="ibr">${esc(t('clear'))}</button><button class="btn" id="ibn">${esc(t('newp'))}</button></div></div>`;
@@ -117,7 +117,7 @@ G('islandbridges',{title:'Island Bridges',subj:'Logic',ages:[9,18],desc:'Connect
   hist.push(cur.slice());cur[k]=(cur[k]+1)%3;sfx(cur[k]?'tap':'whoosh');sel=-1;draw();after()}
  function after(){const c=counts();if(P.isl.every((x,i)=>c[i]===x.n)){if(linked()){win()}else msg(t('split'),'bad')}}
  function win(){const h=hints?t('withH',{n:hints}):t('noH');ctx.el.__ibDone=true;setTimeout(()=>{if(!ctx.el.isConnected)return;ctx.win(t('win',{n:P.isl.length,h}),hints===0,newPuzzle,'logic')},350)}
- function bind(){const sea=$('#ibsea',ctx.el),svg=$('svg',sea);const pt=ev=>{const r=svg.getBoundingClientRect();return[(ev.clientX-r.left)*P.W*S/r.width,(ev.clientY-r.top)*P.H*S/r.height]};
+ function bind(){const sea=$('#ibsea',ctx.el),svg=$('svg',sea);const pt=ev=>{const r=svg.getBoundingClientRect(),m=S*.15;return[(ev.clientX-r.left)*(P.W*S+2*m)/r.width-m,(ev.clientY-r.top)*(P.H*S+2*m)/r.height-m]};
   const islAt=(x,y)=>P.isl.findIndex((q,i)=>Math.hypot(cx(i)-x,cy(i)-y)<S*.9);
   // neighbour of island i in the drag direction
   const nb=(i,dx,dy)=>{let best=-1,bd=1e9;P.E.forEach((e,k)=>{const j=e.a===i?e.b:e.b===i?e.a:-1;if(j<0)return;const vx=P.isl[j].x-P.isl[i].x,vy=P.isl[j].y-P.isl[i].y;if(Math.sign(vx)===Math.sign(dx)&&Math.sign(vy)===Math.sign(dy)){const d=Math.abs(vx)+Math.abs(vy);if(d<bd){bd=d;best=k}}});return best};

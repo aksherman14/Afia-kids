@@ -2,7 +2,7 @@ G('lanternswitch',{title:'Lantern Switch',subj:'Logic',ages:[7,18],desc:'Tap a l
  t4:{en:'Lantern Switch',uz:'Fonar kaliti',ru:'Фонарики',ar:'مفتاح الفوانيس'},
  d4:{en:'Tap a lantern to switch it and its neighbours. Light every lantern!',uz:'Fonarni bossangiz, u va qoʻshnilari almashadi. Hamma fonarlarni yoqing!',ru:'Нажми на фонарь — он и его соседи переключатся. Зажги все фонари!',ar:'اضغط فانوسًا فيتبدّل هو وجيرانه. أضئ كل الفوانيس!'},
  run(ctx){
- css('lscss',`.lsm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.lsm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ css('lscss',`.lsm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.lsm .chip{max-width:none}.lsmd{text-align:center;font-size:14px;color:var(--mut);margin:0 auto 8px;max-width:520px}.lsm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .lshead{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}.lshead .prompt{margin:4px 0}
  .lspat{display:inline-grid;gap:2px;padding:4px;border-radius:8px;background:var(--soft);vertical-align:middle}.lspat i{width:9px;height:9px;border-radius:2px;background:var(--line)}.lspat i.lson{background:#E0A93B}.lspat i.lsme{background:#B0413E}
  .lsbd{--n:3;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(4px,1.4vw,10px);width:min(100%,calc(var(--n)*104px),560px);margin:8px auto 0;padding:clamp(8px,2.4vw,16px);border-radius:22px;
@@ -10,7 +10,7 @@ G('lanternswitch',{title:'Lantern Switch',subj:'Logic',ages:[7,18],desc:'Tap a l
  .lsbd button{position:relative;aspect-ratio:1;border:0;border-radius:14px;background:rgb(255 255 255/.04);padding:6%;display:grid;place-items:center;cursor:pointer;transition:background .2s}
  .lsbd button:focus-visible{outline:3px solid #F2D58A;outline-offset:1px}
  .lsbd.lspre button{min-height:72px}
- .lsbd .pic{width:auto;height:92%;max-width:100%;object-fit:contain;pointer-events:none;transition:filter .25s,transform .15s;filter:grayscale(.9) brightness(.42) contrast(.9)}
+ .lsbd .pic{position:absolute;left:8%;top:8%;width:84%;height:84%;max-width:none;object-fit:contain;pointer-events:none;transition:filter .25s,transform .15s;filter:grayscale(.9) brightness(.42) contrast(.9)}
  .lsbd button.lson{background:radial-gradient(circle at 50% 55%,rgb(255 200 90/.38),rgb(255 200 90/0) 70%)}
  .lsbd button.lson .pic{filter:drop-shadow(0 0 8px rgb(255 196 80/.9)) brightness(1.06)}
  .lsbd button:active .pic{transform:scale(.92)}
@@ -64,8 +64,10 @@ G('lanternswitch',{title:'Lantern Switch',subj:'Logic',ages:[7,18],desc:'Tap a l
   start=st.slice();taps=0;hist=[];hinted=false;lock=false;draw(true)}
  const promptText=()=>t(mode==='diag'?'p_diag':mode==='knight'?'p_knight':'p_classic');
  function patHTML(){const sz=mode==='knight'?5:3,h=Math.floor(sz/2);let o='';for(let y=-h;y<=h;y++)for(let x=-h;x<=h;x++){const on=pat.some(([a,b])=>a===y&&b===x);o+=`<i class="${!y&&!x?'lsme':on?'lson':''}"></i>`}return `<span class="lspat" style="grid-template-columns:repeat(${sz},9px)" aria-hidden="true">${o}</span>`}
+ const MD={
+  daily:{en:'One puzzle a day, the same for the whole family.',uz:'Kuniga bitta jumboq, butun oila uchun bir xil.',ru:'Одна задача в день, одна для всей семьи.',ar:'لغز واحد كل يوم، نفسه لكل العائلة.'}};
  function draw(fresh,won){const pr=promptText(),showOpt=!pre&&age>=9;
-  ctx.el.innerHTML=`${MODES.length>1&&!pre?`<div class="lsm">${MODES.map(m=>`<button class="chip ${m===mode?'on':''}" data-m="${m}">${esc(t('m_'+m))}</button>`).join('')}</div>`:''}
+  ctx.el.innerHTML=`${MODES.length>1&&!pre?`<div class="lsm">${MODES.map(m=>`<button class="chip ${m===mode?'on':''}" data-m="${m}" aria-pressed="${m===mode}">${esc(t('m_'+m))}</button>`).join('')}</div>${mode==='daily'?`<p class="lsmd"${LA}>${esc(L4(MD.daily))}</p>`:''}`:''}
   <div class="lshead"><p class="prompt"${LA}>${esc(pr)}</p>${sayBtn(pr,lang,esc(t('listen')))}</div>
   <p class="hint" style="text-align:center;margin:0"${LA}>${patHTML()} ${esc(t('how'))}</p>
   <div class="lsbd ${pre?'lspre':''} ${won?'lswon':''}" style="--n:${n}">${[...st].map((v,i)=>`<button class="${v?'lson':''}" data-i="${i}" aria-pressed="${v?'true':'false'}" aria-label="${esc(t('lantern',{r:Math.floor(i/n)+1,c:i%n+1})+', '+t(v?'lit':'dark'))}">${pic('🏮')}</button>`).join('')}</div>

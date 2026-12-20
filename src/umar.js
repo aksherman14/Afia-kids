@@ -12,7 +12,8 @@ const UANIMAL=/[\u{1F400}-\u{1F43F}\u{1F54A}\u{1F980}-\u{1F9AE}\u{1FAB0}-\u{1FAB
 const upic=e=>{const n=typeof ART!=='undefined'&&ART[String(e).replace(/️/g,'')];return n?pic(e):UANIMAL.test(String(e))?'📖':e};
 const UT={
  sub:{en:'A journey with a boy named Ibrahim',uz:'Ibrohim ismli bola bilan sayohat',ru:'Путешествие с мальчиком по имени Ибрагим',ar:'رحلة مع ولد اسمه إبراهيم'},
- choose:{en:'Choose a level',uz:'Bosqichni tanlang',ru:'Выбери уровень',ar:'اختر مرحلة'},
+ choose:{en:'Or choose a level',uz:'Yoki bosqichni tanlang',ru:'Или выбери уровень',ar:'أو اختر مرحلة'},
+ playL:{en:'Play level',uz:'Oʻynash: bosqich',ru:'Играть: уровень',ar:'العب المرحلة'},jumpB:{en:'JUMP',uz:'SAKRA',ru:'ПРЫЖОК',ar:'اقفز'},heartsH:{en:'How hearts work',uz:'Yuraklar qanday ishlaydi',ru:'Как работают сердца',ar:'كيف تعمل القلوب'},
  hint1:{en:'Each fall or bump costs a heart. Hearts come back after a short rest — or reach a wisdom lamp and answer its question to earn one.',uz:'Har bir yiqilish yoki urilish bitta yurakni oladi. Yuraklar qisqa dam olishdan keyin qaytadi — yoki hikmat chirogʻiga yetib, savolga javob bering.',ru:'Каждое падение или удар стоит одно сердце. Сердца возвращаются после короткого отдыха — или доберись до фонаря мудрости и ответь на вопрос.',ar:'كل سقطة أو اصطدام تكلّف قلبًا. تعود القلوب بعد استراحة قصيرة، أو صِل إلى فانوس الحكمة وأجب عن سؤاله.'},
  hint2:{en:'Collect dates and the three golden stars, then reach the gate. No one gets hurt — just jump, dodge and explore!',uz:'Xurmolar va uchta oltin yulduzni yigʻing, soʻng darvozaga yeting. Hech kim jabr koʻrmaydi — sakrang, chetlang va kashf eting!',ru:'Собирай финики и три золотые звезды, потом дойди до ворот. Никто не пострадает — прыгай, уворачивайся и исследуй!',ar:'اجمع التمر والنجوم الذهبية الثلاث، ثم صِل إلى البوابة. لا أحد يتأذّى، فقط اقفز وتفادَ واستكشف!'},
  world:{en:'World',uz:'Olam',ru:'Мир',ar:'العالم'},levels:{en:'Levels',uz:'Bosqichlar',ru:'Уровни',ar:'المراحل'},level:{en:'Level',uz:'Bosqich',ru:'Уровень',ar:'المرحلة'},
@@ -155,10 +156,11 @@ AG('umar',{noLevel:true,title:'Ibrahim’s Journey',desc:'A journey with a boy n
  .ugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}.ulv{aspect-ratio:1;border-radius:14px;border:0;font-weight:900;font-size:17px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 3px 0 rgb(0 0 0/.18)}
  .ulv small{font-size:9px;letter-spacing:1px;color:#FFE08A}.ulv.lock{opacity:.35}.ulv.cur{outline:3px solid var(--brass);outline-offset:2px}
  .uwrap{position:relative;user-select:none;-webkit-user-select:none;touch-action:none}.uwrap canvas{display:block;width:100%;border-radius:18px;background:#9FD3E6}
- .uctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}.uctl .pad{display:flex;gap:10px}
+ .uctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;direction:ltr}.uctl .pad{display:flex;gap:10px}
  .ub{width:76px;height:68px;border-radius:20px;border:0;background:var(--pri);color:var(--onpri);font-size:28px;font-weight:900;box-shadow:0 4px 0 rgb(0 0 0/.25);touch-action:none}.ub:active,.ub.on{transform:translateY(3px);box-shadow:0 1px 0 rgb(0 0 0/.25)}
- .ub.jump{width:96px;background:var(--brass);color:#fff}
- .uhud{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;justify-content:space-between;align-items:center;pointer-events:none}.uhud span{background:rgb(20 24 30/.55);color:#fff;font-weight:800;font-size:13px;padding:5px 10px;border-radius:14px;backdrop-filter:blur(4px)}
+ .ub.jump{width:96px;background:var(--brass);color:#fff;font-size:17px;padding:0 4px;line-height:1.1;display:grid;place-items:center}
+ .ubar{justify-content:center;margin-top:8px;flex-wrap:wrap}@media (hover:none){.ukeys{display:none}}
+ .uhud{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;justify-content:space-between;align-items:center;pointer-events:none}.uhud>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;background:rgb(20 24 30/.55);color:#fff;font-weight:800;font-size:13px;padding:5px 10px;border-radius:14px;backdrop-filter:blur(4px)}
  .uhud .upz{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:0;background:rgb(20 24 30/.55);color:#fff;font-size:16px;font-weight:900;flex:none}
  .uov{position:fixed;inset:0;display:grid;place-items:center;background:rgb(20 24 30/.55);z-index:400;padding:16px;overflow:auto}.uov .winbox{margin:auto;max-height:calc(100vh - 32px);overflow:auto}
  .ux,.urot{display:none}
@@ -177,11 +179,15 @@ AG('umar',{noLevel:true,title:'Ibrahim’s Journey',desc:'A journey with a boy n
  body.ufsb{overflow:hidden}body.ufsb .top{display:none}`);
  let view='map',lvl=Math.min(U.unlocked,99),played=false;
  function map(){view='map';stopLoop();document.body.classList.remove('gaming','ufsb');SES.ufs=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}
-  ctx.el.innerHTML=`<div class="umap"><p class="usub">${esc(ut('sub'))}</p><div class="row" style="justify-content:space-between"><p class="prompt" style="margin:0">${esc(ut('choose'))}</p><span class="uhw">${heartsHTML()}</span></div><p class="hint" style="margin:4px 0 10px">${esc(ut('hint1'))}</p><p class="hint" style="margin-top:-8px">${esc(ut('hint2'))}</p>
+  // review fix: no repeated subtitle; one big "Play level N" button; worlds not reached yet are one locked line each (not 80 lock tiles)
+  ctx.el.innerHTML=`<div class="umap"><div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><button class="btn pri" id="ugo" style="min-height:56px;font-size:18px;padding:0 22px">▶ ${esc(ut('playL'))} ${lvl}</button><span class="uhw">${heartsHTML()}</span></div>
+  <p class="hint" style="margin:10px 0 4px">${esc(ut('hint2'))}</p><details class="small" style="margin:0 0 10px"><summary style="cursor:pointer;font-weight:700;min-height:32px">${esc(ut('heartsH'))}</summary><p class="hint" style="margin:4px 0 0">${esc(ut('hint1'))}</p></details>
   ${SES.parent?`<label class="upar"><input type="checkbox" id="uinst" ${U.instant?'checked':''}> ${esc(ut('instant'))}</label>`:''}
-  ${UW.map((w,wi)=>`<div class="wld"><i style="background:${w.acc}"></i><b>${esc(ut('world'))} ${wi+1}: ${esc(L4(w.nm))}</b><span class="small muted">${esc(ut('levels'))} ${w.from}–${w.to}</span></div><div class="ugrid">${Array.from({length:w.to-w.from+1},(_,i)=>{const n=w.from+i,lock=n>U.unlocked,b=U.best[n];return `<button class="ulv ${lock?'lock':''} ${n===lvl?'cur':''}" data-l="${n}" style="background:linear-gradient(160deg,${w.acc},${w.mid})" ${lock?'disabled aria-label="locked"':''}>${lock?'🔒':n}${b!=null?`<small>${'★'.repeat(b)}${'☆'.repeat(3-b)}</small>`:''}</button>`}).join('')}</div>`).join('')}</div>`;
+  <p class="prompt" style="margin:6px 0 0">${esc(ut('choose'))}</p>
+  ${UW.map((w,wi)=>w.from>U.unlocked?`<div class="wld" style="opacity:.6"><i style="background:${w.acc}"></i><b>🔒 ${esc(ut('world'))} ${wi+1}: ${esc(L4(w.nm))}</b><span class="small muted">${esc(ut('levels'))} ${w.from}–${w.to}</span></div>`:`<div class="wld"><i style="background:${w.acc}"></i><b>${esc(ut('world'))} ${wi+1}: ${esc(L4(w.nm))}</b><span class="small muted">${esc(ut('levels'))} ${w.from}–${w.to}</span></div><div class="ugrid">${Array.from({length:w.to-w.from+1},(_,i)=>{const n=w.from+i,lock=n>U.unlocked,b=U.best[n];return `<button class="ulv ${lock?'lock':''} ${n===lvl?'cur':''}" data-l="${n}" style="background:linear-gradient(160deg,${w.acc},${w.mid})" ${lock?'disabled aria-label="locked"':''}>${lock?'🔒':n}${b!=null?`<small>${'★'.repeat(b)}${'☆'.repeat(3-b)}</small>`:''}</button>`}).join('')}</div>`).join('')}</div>`;
   if($('#uinst',ctx.el))$('#uinst',ctx.el).onchange=e=>{U.instant=e.target.checked;tickHearts();save();$$('.uhw',ctx.el).forEach(x=>x.innerHTML=heartsHTML())};
   $$('.ulv',ctx.el).forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;if(tickHearts()<1){toast(ut('noh'));return}sfx('tap');play()});
+  $('#ugo',ctx.el).onclick=()=>{if(tickHearts()<1){toast(ut('noh'));return}sfx('tap');play()};
   const cur=$('.ulv.cur',ctx.el);if(cur&&U.unlocked>8)setTimeout(()=>cur.scrollIntoView({block:'center'}),50)}
  // ----- runtime -----
  let G,raf=0,cv,g,LW=440,LH=ROWS*TS,keys={l:0,r:0,j:0},fitFn=null;
@@ -193,11 +199,11 @@ AG('umar',{noLevel:true,title:'Ibrahim’s Journey',desc:'A journey with a boy n
  const ku=e=>{const k=e.key;if(['ArrowLeft','a','A'].includes(k))keys.l=0;else if(['ArrowRight','d','D'].includes(k))keys.r=0;else if([' ','ArrowUp','w','W'].includes(k))keys.j=0};
  function play(){stopLoop();view='play';document.body.classList.add('gaming');if(!played){played=true;try{ctx.play('platform')}catch(e){}}
   const LWd=levelWord(lvl,p.lang||'en');const lv=genLevel(lvl,LWd.toks);const W=lv.W;const rtl=LWd.lang==='ar';
-  ctx.el.innerHTML=`<div class="uwrap" id="uw"><canvas></canvas><div class="uhud"><button class="upz" id="upz" aria-label="${esc(ut('pause'))}">❚❚</button><span id="ulv">${esc(L4(W.nm))} · ${esc(ut('level'))} ${lvl}</span><span><span id="uhh">♥ ${U.hearts}</span> · <span id="ust">★ 0/3 · 0</span></span></div><div class="uword ${rtl?'ar':''}" id="uwd" ${rtl?'dir="rtl" lang="ar"':''}>${LWd.toks.map((t,i)=>`<i data-wi="${i}">${esc(t)}</i>`).join('')}</div>
+  ctx.el.innerHTML=`<div class="uwrap" id="uw"><canvas></canvas><div class="uhud"><button class="upz" id="upz" aria-label="${esc(ut('pause'))}">❚❚</button><span id="ulv">${esc(ut('level'))} ${lvl}</span><span><span id="uhh">♥ ${U.hearts}</span> · <span id="ust">★ 0/3 · 0</span></span></div><div class="uword ${rtl?'ar':''}" id="uwd" ${rtl?'dir="rtl" lang="ar"':''}>${LWd.toks.map((t,i)=>`<i data-wi="${i}">${esc(t)}</i>`).join('')}</div>
   <button class="ux" id="ux" aria-label="Exit full screen">✕</button><div class="urot">${esc(ut('rot'))}</div>
   <div class="uctl"><div class="pad"><button class="ub" id="bl" aria-label="Left">◀</button><button class="ub" id="br" aria-label="Right">▶</button></div>
-  <div class="row ubar" style="gap:6px"><button class="btn sm" id="um">${esc(ut('levels'))}</button><button class="btn sm" id="ur">${esc(ut('restart'))}</button><button class="btn sm pri" id="uf">${esc(ut('fs'))}</button></div>
-  <button class="ub jump" id="bj" aria-label="Jump">JUMP</button></div></div><p class="hint" style="text-align:center">${esc(ut('keys'))}</p>`;
+  <button class="ub jump" id="bj" aria-label="Jump">${esc(ut('jumpB'))}</button></div>
+  <div class="row ubar" style="gap:6px"><button class="btn sm" id="um">${esc(ut('levels'))}</button><button class="btn sm" id="ur">${esc(ut('restart'))}</button><button class="btn sm" id="uf">${esc(ut('fs'))}</button></div></div><p class="hint ukeys" style="text-align:center">${esc(ut('keys'))}</p>`;
   cv=$('canvas',ctx.el);g=cv.getContext('2d');
   const fit=()=>{const fs=$('#uw')&&$('#uw').classList.contains('ufs');const w=fs?innerWidth:(cv.clientWidth||400);const h=fs?Math.min(innerHeight,Math.round(innerWidth/1.15)):Math.round(Math.min(innerHeight*.62,Math.max(w*.62,250)));cv.style.width=fs?w+'px':'';cv.style.height=h+'px';const dpr=Math.min(2.5,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);LW=LH*w/h;g.setTransform(cv.width/LW,0,0,cv.height/LH,0,0);g.imageSmoothingEnabled=true};
   fitFn=fit;fit();const ro=new ResizeObserver(fit);ro.observe(cv);

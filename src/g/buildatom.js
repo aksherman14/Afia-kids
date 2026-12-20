@@ -48,10 +48,11 @@ G('buildatom',{title:'Build an Atom',subj:'Science',ages:[11,18],desc:'Add proto
  .bagoal{background:var(--soft);border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:700}`);
  const pre=isPreReader(ctx.p),lang=curLang();let pause=false;
  const MODES=[['ch',ba_t('Challenges','Topshiriqlar','Задания','تحديات')],['free',ba_t('Free build','Erkin yasash','Свободная сборка','بناء حر')],['quiz',ba_t('Atom quiz','Atom testi','Тест об атоме','اختبار الذرّة')]];
+ const BA_MD={ch:['Build the atom or ion the task asks for, then tap Check my atom.','Topshiriqdagi atom yoki ionni yasang, soʻng «Atomimni tekshir»ni bosing.','Собери атом или ион из задания и нажми «Проверить атом».','ابنِ الذرّة أو الأيون المطلوب، ثم اضغط «تحقّق من ذرّتي».'],free:['Add any particles you like and see which element you made.','Istalgan zarralarni qoʻshing va qaysi element hosil boʻlganini koʻring.','Добавляй любые частицы и смотри, какой элемент получился.','أضف ما تشاء من الجسيمات وانظر أيّ عنصر صنعت.'],quiz:['Short questions about protons, neutrons and electrons.','Proton, neytron va elektronlar haqida qisqa savollar.','Короткие вопросы о протонах, нейтронах и электронах.','أسئلة قصيرة عن البروتونات والنيوترونات والإلكترونات.']};
  let mode=MODES.some(m=>m[0]===ctx.p.baMode)?ctx.p.baMode:'ch';
- const onPause=()=>{pause=true;$$('.baorb',ctx.el).forEach(g=>g.style.animationPlayState='paused')};addEventListener('llc-pause',onPause);
+ const onPause=()=>{pause=true;$$('.baorb',ctx.el).forEach(g=>g.style.animationPlayState='paused');afterHow(()=>{pause=false;$$('.baorb',ctx.el).forEach(g=>g.style.animationPlayState='')})};addEventListener('llc-pause',onPause);
  const gone=setInterval(()=>{if(!document.body.contains(ctx.el)){removeEventListener('llc-pause',onPause);clearInterval(gone)}},2000);
- function shell(){ctx.el.innerHTML=`<div${ba_dir()} class="${pre?'babig':''}"><div class="seg" style="margin-bottom:10px;flex-wrap:wrap;width:auto">${MODES.map(([k,n])=>`<button data-bam="${k}" class="${k===mode?'on':''}" aria-pressed="${k===mode}">${esc(n)}</button>`).join('')}</div><div id="bam"></div></div>`;
+ function shell(){ctx.el.innerHTML=`<div${ba_dir()} class="${pre?'babig':''}">${pickModes(MODES.map(([id,n])=>({id,n,d:BA_MD[id]})),mode,{attr:'bam'})}<div id="bam"></div></div>`;
   $$('[data-bam]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.bam;ctx.p.baMode=mode;save();sfx('tap');start()});return $('#bam',ctx.el)}
  function start(){const box=shell();pause=false;({ch:challenge,free:b=>builder(b,null),quiz})[mode](box)}
  // ----- target generator: difficulty by level tier -----
@@ -115,5 +116,5 @@ G('buildatom',{title:'Build an Atom',subj:'Science',ages:[11,18],desc:'Add proto
     const right=ba_t(`Isotopes of ${ba_nm(el)}`,`${ba_nm(el)} izotoplari`,`Изотопы элемента ${ba_nm(el)}`,`نظائر ${ba_nm(el)}`);const o=shuffle([right,ba_t('Two different elements','Ikki xil element','Два разных элемента','عنصران مختلفان'),ba_t('Ions with different charges','Har xil zaryadli ionlar','Ионы с разным зарядом','أيونات بشحنات مختلفة')]);return{q,o,r:o.indexOf(right),ex:ba_t('Same protons = same element. Different neutrons = different isotopes.','Bir xil proton = bir xil element. Har xil neytron = har xil izotop.','Одинаковые протоны — тот же элемент. Разные нейтроны — разные изотопы.','نفس البروتونات = نفس العنصر. نيوترونات مختلفة = نظائر مختلفة.')}}];
   const use=t===0?gens.slice(0,4):gens;let guard=0;while(out.length<8&&guard++<80){const it=use[rnd(0,use.length-1)]();if(it&&!out.some(x=>x.q===it.q))out.push({...it,lang:L,gen:true,skill:'atoms'})}
   return out}
- function quiz(box){quizRun({...ctx,el:box},{items:quizItems(),again:quizItems,title:ba_t('Atom quiz','Atom testi','Тест об атоме','اختبار الذرّة'),skill:'atoms',onDone:()=>start()})}
+ function quiz(box){quizRun({...ctx,el:box},{items:quizItems(),again:quizItems,title:'',skill:'atoms',onDone:()=>start()})}
  start()}});

@@ -27,7 +27,7 @@ function mcPick(host,{q,qs,o,r,done}){const lang=curLang(),DIR=lang==='ar'?' dir
  ck.onclick=()=>{if(sel<0)return;ck.disabled=true;$$('.mcb',host).forEach(x=>x.disabled=true);sfx(sel===r?'good':'bad');done(sel===r,sel)};
  if(isPreReader(P()))say(qs,lang)}
 
-const BK={mOrders:{en:'Orders',uz:'Buyurtmalar',ru:'Заказы',ar:'الطلبات'},mSame:{en:'Same Amount?',uz:'Barobarmi?',ru:'Что больше?',ar:'أيّهما أكثر؟'},mShare:{en:'Fair Share',uz:'Teng ulush',ru:'Делим поровну',ar:'قسمة عادلة'},mTray:{en:'Trays ×',uz:'Patnis ×',ru:'Противни ×',ar:'الصواني ×'},mIftar:{en:'Iftar Rush',uz:'Iftorga tayyor',ru:'К ифтару',ar:'قبل الإفطار'},
+const BK={mOrders:{en:'Orders',uz:'Buyurtmalar',ru:'Заказы',ar:'الطلبات'},mSame:{en:'Which is more?',uz:'Qaysi koʻproq?',ru:'Что больше?',ar:'أيّهما أكثر؟'},mShare:{en:'Fair Share',uz:'Teng ulush',ru:'Делим поровну',ar:'قسمة عادلة'},mTray:{en:'Part of a part ×',uz:'Qismning qismi ×',ru:'Часть от части ×',ar:'جزء من جزء ×'},mIftar:{en:'Iftar Rush',uz:'Iftorga tayyor',ru:'К ифтару',ar:'قبل الإفطار'},
  serve:{en:(a,i)=>`Serve ${a} of the ${i}.`,uz:(a,i)=>`${i}ning ${a} qismini bering.`,ru:(a,i)=>`Подайте ${a} ${i}.`,ar:(a,i)=>`قدّم ${a} من ${i}.`},
  stuck:{en:(c,a,i)=>`The cutter only cuts ${c} slices. Serve ${a} of the ${i}.`,uz:(c,a,i)=>`Pichoq faqat ${c} boʻlakka kesadi. ${i}ning ${a} qismini bering.`,ru:(c,a,i)=>`Нож режет только на ${c} частей. Подайте ${a} ${i}.`,ar:(c,a,i)=>`السكين تقطع ${c} قطع فقط. قدّم ${a} من ${i}.`},
  big:{en:a=>`Serve ${a} pies.`,uz:a=>`${a} pirog bering.`,ru:a=>`Подайте ${a} пирога.`,ar:a=>`قدّم ${a} فطيرة.`},
@@ -74,21 +74,26 @@ G('bakery',{title:'Bakery Orders',subj:'Math',desc:'Cut pies and trays into equa
  .hl{fill:none;stroke:#1d6b4f;stroke-width:5;stroke-dasharray:12 8;pointer-events:none}.bkbig{font-size:1.25em;color:var(--pri)}
  .bkcmp{display:flex;gap:22px;justify-content:center;align-items:flex-end;margin:6px 0}.bkcmp>div{text-align:center;font-size:26px}.mini{width:min(120px,36vw);display:block;margin:0 auto 4px}
  .bkrow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.bkrow .mini{width:64px;margin:0}
- .bkrush{display:flex;align-items:center;gap:10px;margin:0 0 8px}.bkrush .bar{flex:1;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.bkrush .bar i{display:block;height:100%;background:#C99A3B;transition:width .4s}.bkrush .pic{width:40px;height:40px}
+ .bkrush{display:flex;align-items:center;gap:10px;margin:0 0 8px}.bkrush .bkbar{flex:1;height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.bkrush .bkbar i{display:block;height:100%;background:#C99A3B;transition:width .4s}.bkrush .pic{width:40px;height:40px}
  .bkbox{display:inline-flex;align-items:center;gap:6px;font-weight:800}.bkbox .pic{width:36px;height:36px}
- @media (prefers-reduced-motion:reduce){.bkpies,.sl,.bkrush .bar i{transition:none}.kn{display:none}}`);
+ @media (prefers-reduced-motion:reduce){.bkpies,.sl,.bkrush .bkbar i{transition:none}.kn{display:none}}`);
  mcCss();
  const p=ctx.p,lang=curLang(),DIR=lang==='ar'?' dir="rtl" lang="ar"':'',W=L4,TF=(k,...a)=>(BK[k][lang]||BK[k].en)(...a);
  const age=p.age!=null?p.age:(ctx.grade!=null?ctx.grade+5:7),gr=ctx.grade!=null?ctx.grade:Math.max(0,age-5);
  const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  const MODES=[['orders','mOrders',1],['same','mSame',gr>=2],['share','mShare',gr>=3],['tray','mTray',gr>=5],['iftar','mIftar',1]].filter(m=>m[2]);
- let mode='orders',count=0,timer=null;const recent=[];
+ let mode=(p.gm&&p.gm.bakery)||'orders';if(!MODES.some(m=>m[0]===mode))mode='orders';let count=0,timer=null;const recent=[];
  const fresh=k=>{if(recent.includes(k))return false;recent.push(k);if(recent.length>5)recent.shift();return true};
  const host=()=>$('.bkb',ctx.el);
  const stage=()=>Math.min(gr<=1?1:7,[0,1,3,4][ctx.L]+tier(ctx,[3,6,5,4][ctx.L]));
  const autoSay=s=>{if(isPreReader(p)||age<=6)say(s,lang)};
- function shell(){clearInterval(timer);ctx.el.innerHTML=`<div class="bkm seg">${MODES.map(m=>`<button data-m="${m[0]}" class="${m[0]===mode?'on':''}">${W(BK[m[1]])}</button>`).join('')}</div><div class="bkb"></div>`;
-  $$('.bkm button',ctx.el).forEach(b=>b.onclick=()=>{if(ctx.busy)return;mode=b.dataset.m;sfx('tap');shell()});next()}
+ const BKD={orders:{en:'Serve exactly the fraction of pie that the guest orders.',uz:'Mehmon buyurtma qilgan kasr qismini aynan bering.',ru:'Подай ровно ту долю пирога, которую заказал гость.',ar:'قدّم الكسر الذي يطلبه الضيف من الفطيرة بالضبط.'},
+  same:{en:'Two fractions: tap the bigger one, or “Same amount” if they are equal.',uz:'Ikki kasr: kattasini bosing yoki teng boʻlsa “Bir xil” ni bosing.',ru:'Две дроби: нажми большую или «Поровну», если они равны.',ar:'كسران: اضغط الأكبر، أو «الكمية نفسها» إن كانا متساويين.'},
+  share:{en:'Share pies fairly between friends. How much does each friend get?',uz:'Piroglarni doʻstlar oʻrtasida teng boʻling. Har biriga qancha tegadi?',ru:'Подели пироги поровну между друзьями. Сколько получит каждый?',ar:'قسّم الفطائر بالعدل بين الأصدقاء. كم يأخذ كل صديق؟'},
+  tray:{en:'Take a part of what is left on the tray: this is multiplying fractions.',uz:'Patnisda qolganining bir qismini oling: bu kasrlarni koʻpaytirish.',ru:'Возьми часть от того, что осталось на противне: это умножение дробей.',ar:'خذ جزءًا مما بقي في الصينية: هذا هو ضرب الكسور.'},
+  iftar:{en:'6 orders in a row before Maghrib. The timer is off unless you turn it on.',uz:'Shomgacha ketma-ket 6 ta buyurtma. Taymerni yoqmasangiz, u oʻchiq.',ru:'6 заказов подряд до магриба. Таймер выключен, пока ты его не включишь.',ar:'6 طلبات متتالية قبل المغرب. المؤقت متوقف ما لم تشغّله.'}};
+ function shell(){clearInterval(timer);ctx.el.innerHTML=`${mxModeBar(MODES.map(m=>[m[0],BK[m[1]],BKD[m[0]]]),mode)}<div class="bkb"></div>`;
+  mxBindModes(ctx.el,m=>{if(ctx.busy)return;mode=m;p.gm=p.gm||{};p.gm.bakery=m;save();shell()});next()}
  function next(){clearInterval(timer);({orders:orderRound,same:sameRound,share:shareRound,tray:trayRound,iftar:iftarIntro})[mode]()}
 
  // ---- order content ----
@@ -210,7 +215,7 @@ G('bakery',{title:'Bakery Orders',subj:'Math',desc:'Cut pies and trays into equa
   $('.go2',h).onclick=()=>{sfx('whoosh');rush(canT&&timerOn)}}
  function rush(useT){let i=0,right=0,left=300,ended=false;const st=Math.min(stage(),3);
   const finish=late=>{if(ended)return;ended=true;clearInterval(timer);(right>=5?()=>ctx.win((late?W(BK.maghrib):'')+TF('ready',right),true,iftarIntro,'fractions'):()=>ctx.lose((late?W(BK.maghrib):'')+TF('again',right),iftarIntro))()};
-  const head=()=>`<div class="bkrush">${pic('🌅')}<div class="bar"><i style="width:${i/6*100}%"></i></div><b>${Math.min(i+1,6)}/6</b>${useT?`<b class="tm">${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</b>`:''}</div>`;
+  const head=()=>`<div class="bkrush">${pic('🌅')}<div class="bkbar"><i style="width:${i/6*100}%"></i></div><b>${Math.min(i+1,6)}/6</b>${useT?`<b class="tm">${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}</b>`:''}</div>`;
   const one=()=>{if(ended)return;if(i>=6)return finish(false);const o=pickOrder(st,null);board(o,{head:head(),done:(ok,first)=>{if(ended)return;if(ok&&first)right++;i++;if(ok){const f=$('.fb',host());if(f){f.className='fb ok';f.textContent='✓'}}setTimeout(one,ok&&!RM?650:0)}})};
   clearInterval(timer);if(useT)timer=setInterval(()=>{const h=host();if(!h||!document.body.contains(h)){clearInterval(timer);return}left--;const tm=$('.tm',h);if(tm)tm.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;if(left<=0)finish(true)},1000);
   one()}

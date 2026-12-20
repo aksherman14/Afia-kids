@@ -21,6 +21,8 @@ G('beadsnakes',{title:'Bead Snakes',subj:'Math',ages:[5,8],
  const T={
   addQ:{en:'Which snake joins on to reach the fruit at {x}?',uz:'Qaysi ilon ulanib, {x} dagi mevaga yetadi?',ru:'Какая змейка присоединится и дотянется до фрукта на {x}?',ar:'أيّ ثعبان يتصل ليصل إلى الفاكهة عند {x}؟'},
   subQ:{en:'This snake is too long. How many beads should we snip off to stop at {x}?',uz:'Bu ilon juda uzun. {x} da toʻxtash uchun nechta munchoqni kesamiz?',ru:'Эта змейка слишком длинная. Сколько бусин отрезать, чтобы остановиться на {x}?',ar:'هذا الثعبان طويل جدًا. كم خرزة نقص لنتوقف عند {x}؟'},
+  watchQa:{en:'Watch how I pick the snake that reaches the fruit.',uz:'Mevaga yetadigan ilonni qanday tanlashimni kuzating.',ru:'Смотри, как я выбираю змейку, которая дотянется до фрукта.',ar:'شاهد كيف أختار الثعبان الذي يصل إلى الفاكهة.'},
+  watchQs:{en:'Watch how I snip the snake so it stops at the fruit.',uz:'Ilonni mevada toʻxtashi uchun qanday kesishimni kuzating.',ru:'Смотри, как я отрезаю змейку, чтобы она остановилась у фрукта.',ar:'شاهد كيف أقص الثعبان ليتوقف عند الفاكهة.'},
   watchAdd:{en:'Watch: the snake of {a} joins the snake of {b}. {a} + {b} = {x}.',uz:'Kuzating: {a} lik ilon {b} lik ilonga ulanadi. {a} + {b} = {x}.',ru:'Смотри: змейка из {a} соединяется со змейкой из {b}. {a} + {b} = {x}.',ar:'شاهد: ثعبان {a} يتصل بثعبان {b}. {a} + {b} = {x}.'},
   watchSub:{en:'Watch: we snip {b} beads off the snake of {a}. {a} − {b} = {x}.',uz:'Kuzating: {a} lik ilondan {b} ta munchoqni kesamiz. {a} − {b} = {x}.',ru:'Смотри: отрезаем {b} бусин от змейки из {a}. {a} − {b} = {x}.',ar:'شاهد: نقص {b} خرزات من ثعبان {a}. {a} − {b} = {x}.'},
   wedo:{en:'We found two snakes that might fit. Which one is it?',uz:'Mos kelishi mumkin boʻlgan ikkita ilon topdik. Qaysi biri?',ru:'Мы нашли две змейки, которые могут подойти. Какая из них?',ar:'وجدنا ثعبانين قد يناسبان. أيّهما؟'},
@@ -39,7 +41,7 @@ G('beadsnakes',{title:'Bead Snakes',subj:'Math',ages:[5,8],
   w3:{en:'Because the fruit likes that colour.',uz:'Chunki meva shu rangni yaxshi koʻradi.',ru:'Потому что фрукту нравится этот цвет.',ar:'لأن الفاكهة تحب هذا اللون.'},
   win:{en:'Your snakes reached every fruit!',uz:'Ilonlaringiz hamma mevaga yetdi!',ru:'Твои змейки добрались до всех фруктов!',ar:'وصلت ثعابينك إلى كل الفواكه!'},
  };
- const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=mxLife(ctx),LA=langAttr();
  const COLS=['#C8553D','#2E7DAF','#E2B33C','#4F8A4B','#8A5BA6','#D9822B'];const FRUIT=['apple','orange','grapes','banana','lemon'];
  const tr=()=>tier(ctx,6);// 0–1 dates, to 10 · 2–3 bars, to 10/15 · 4–5 numerals, to 20
  const MAX=()=>[10,10,10,15,20,20][tr()];const look=()=>tr()<=1?'date':tr()<=3?'bar':'num';
@@ -52,7 +54,7 @@ G('beadsnakes',{title:'Bead Snakes',subj:'Math',ages:[5,8],
   const M=MAX();if(it.ph==='wedo'){it.opts=shuffle([it.b,it.b+(it.b>1&&Math.random()<.5?-1:1)])}
   else{const s=new Set([it.b]);[it.b-1,it.b+1,it.kind==='add'?it.x:it.a,it.b+2].filter(v=>v>=1&&v<=M).forEach(v=>{if(s.size<4)s.add(v)});while(s.size<3)s.add(K14.R(1,M));it.opts=shuffle([...s])}
   draw();autoSay(prompt());if(it.ph==='watch')LF.later(()=>{it.sel=it.b;it.done=true;draw();autoSay(watchText())},1400)}
- const prompt=()=>it.ph==='watch'?K14.t({},'watch'):it.kind==='add'?t('addQ',{x:it.x}):t('subQ',{x:it.x});
+ const prompt=()=>it.ph==='watch'?t(it.kind==='add'?'watchQa':'watchQs'):it.kind==='add'?t('addQ',{x:it.x}):t('subQ',{x:it.x});
  const watchText=()=>t(it.kind==='add'?'watchAdd':'watchSub',{a:it.a,b:it.b,x:it.x});
  function snake(start,len,col,cls='',cut=0){const M=MAX(),L=look();const left=start/M*100,w=len/M*100;
   const head=`<span class="hd"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="${col}"/><path d="M8 11 q2 -2 4 0 M14 11 q2 -2 4 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>`;

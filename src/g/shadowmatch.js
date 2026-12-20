@@ -16,6 +16,7 @@ const shadowmatch_T={
  good:[{en:'Well done!',uz:'Barakalla!',ru:'Молодец!',ar:'أحسنت!'},{en:'Yes!',uz:'Ha!',ru:'Да!',ar:'نعم!'},{en:'Great looking!',uz:'Zoʻr qarading!',ru:'Отлично смотришь!',ar:'نظرٌ رائع!'}],
  how:{en:'Look at the picture, then tap the shadow that matches. Later: find the picture for a shadow, and peek through a little window.',uz:'Rasmga qara, keyin unga mos soyani bos. Keyinroq: soyaga mos rasmni top va kichik oynadan moʻralab qara.',ru:'Посмотри на картинку и нажми на подходящую тень. Потом: найди картинку по тени и подсмотри в маленькое окошко.',ar:'انظر إلى الصورة ثم اضغط على الظل المطابق. لاحقًا: ابحث عن الصورة لظلٍّ ما، وانظر من نافذة صغيرة.'},
  win:{en:'All shadows found!',uz:'Hamma soyalar topildi!',ru:'Все тени найдены!',ar:'وجدت كل الظلال!'},
+ notThis:w=>({en:`That one is ${w}.`,uz:`Bu — ${w}.`,ru:`Это — ${w}.`,ar:`هذا ${w}.`}),
  hear:{en:'Hear it again',uz:'Yana eshitish',ru:'Послушать ещё',ar:'استمع مرة أخرى'}};
 function shadowmatch_name(e){try{const w=mwBank().find(w=>mwKey(w.p)===e);if(w)return{en:w.en,uz:w.uz,ru:w.ru,ar:w.ar}}catch(x){}return null}
 const shadowmatch_RECENT={};
@@ -73,7 +74,7 @@ G('shadowmatch',{title:'Shadow Match',subj:'Little ones',ages:[2,5],desc:'Match 
   const optCls=it.mode==='shadow'?'sil':'';
   const cs=n<=3?130:n<=4?120:104;
   ctx.el.innerHTML=`<div class="shm">${pre?'':`<p class="hint" style="margin:0 0 6px"${langAttr()}>${esc(L4(shadowmatch_T.how))}</p>`}
-  <div class="gtop"><p class="prompt" style="margin:0"${langAttr()}>${esc(prompt(it))}</p><button class="btn sm" id="shmSay" aria-label="${esc(L4(shadowmatch_T.hear))}">${SPK}</button></div>
+  <div class="gtop"><p class="prompt" style="margin:0"${langAttr()}>${esc(prompt(it))}</p><button class="btn sm say" id="shmSay" aria-label="${esc(L4(shadowmatch_T.hear))}">${SPK}</button></div>
   <div class="dots">${items.map((_,k)=>`<i class="${k<i?'f':''}"></i>`).join('')}</div>
   <div class="tgt ${tgtCls}" id="shmT" style="--x:${it.px}%;--y:${it.py}%;--r:${it.r}%">${pic(it.e)}</div>
   <div class="ch" style="--cs:${cs}px">${it.opts.map((e,k)=>`<button class="o ${optCls}" data-k="${k}" aria-label="${esc(it.mode==='shadow'?L4({en:'shadow',uz:'soya',ru:'тень',ar:'ظل'})+' '+(k+1):nm(e))}">${pic(e)}</button>`).join('')}</div></div>`;
@@ -84,7 +85,7 @@ G('shadowmatch',{title:'Shadow Match',subj:'Little ones',ages:[2,5],desc:'Match 
     speak(nm(e)+'! '+L4(pick(shadowmatch_T.good)));
     later(()=>{i++;if(i>=items.length)finish();else draw()},1500)}
    else{if(b.classList.contains('no'))return;tries++;b.classList.add('no');sfx(pre?'tap':'bad');
-    if(it.mode!=='shadow')speak(nm(e)+'? '+L4(shadowmatch_T.again));else speak(L4(shadowmatch_T.again));
+    speak(L4(shadowmatch_T.notThis(nm(e)))+' '+L4(shadowmatch_T.again));
     if(tries===1)miss++;
     if(tries>=2||(n===2)){const k=it.opts.indexOf(it.e);const c=$(`.o[data-k="${k}"]`,ctx.el);if(c)c.classList.add('glow');later(()=>speak(L4(shadowmatch_T.here)),900)}}})}
  function finish(){ctx.win(L4(shadowmatch_T.win),miss===0,start,'visual matching')}

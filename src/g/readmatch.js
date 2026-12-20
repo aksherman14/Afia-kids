@@ -76,7 +76,7 @@ G('readmatch',{title:'Read & Match',desc:'Read the sentence, then tap the pictur
  t4:{en:'Read & Match',uz:'Oʻqi va top',ru:'Прочитай и найди',ar:'اقرأ وطابِق'},
  d4:{en:'Read the sentence, then tap the picture that matches it.',uz:'Gapni oʻqing, keyin unga mos rasmni bosing.',ru:'Прочитай предложение и выбери подходящую картинку.',ar:'اقرأ الجملة، ثم اختر الصورة المطابقة لها.'},
  run(ctx){
-  css('rmcss',`.rm-langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 8px}.rm-langs button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:800}.rm-langs button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+  css('rdmcss',`.rm-langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 8px}.rm-langs button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:800}.rm-langs button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
   .rm-sen{font-size:clamp(26px,6.4vw,40px);font-weight:800;line-height:1.35;text-align:center;margin:6px auto 4px;max-width:760px}.rm-sen button{font:inherit;color:inherit;background:none;border:0;border-bottom:3px dotted transparent;padding:0 2px;margin:0 1px;border-radius:6px;cursor:pointer}.rm-sen button:hover,.rm-sen button:focus-visible{border-bottom-color:var(--brass);background:var(--soft)}
   .rm-ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,200px),1fr));gap:12px;max-width:820px;margin:12px auto 0}
   .rm-op{position:relative;aspect-ratio:4/3;min-height:96px;border:3px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 4px 0 var(--line);overflow:hidden;padding:0;cursor:pointer;transition:transform .08s}.rm-op:active{transform:translateY(2px)}
@@ -101,7 +101,7 @@ G('readmatch',{title:'Read & Match',desc:'Read the sentence, then tap the pictur
   function draw(fresh){const it=items[i];tries=0;sel=-1;if(window.__llcTest)window.__llcTest.readmatch=it.r;const sen=rmSent(lang,it.s),ar=lang==='ar';
    el.innerHTML=`<div class="rm-langs" role="group" aria-label="${esc(L4(U.read))}">${Object.keys(LN).map(k=>`<button data-l="${k}" class="${k===lang?'on':''}" ${k==='ar'?'dir="rtl" lang="ar"':`lang="${k}"`}>${LN[k]}</button>`).join('')}</div>
    <div class="rm-dots" aria-hidden="true">${items.map((_,k)=>`<i class="${k<i?(items[k].ok?'f':'m'):''}"></i>`).join('')}</div>
-   <p class="hint" style="text-align:center;margin:4px 0"${langAttr()}>${esc(L4(U.how))}</p>
+   ${i===0?`<p class="hint" style="text-align:center;margin:4px 0"${langAttr()}>${esc(L4(U.how))}</p>`:''}
    <p class="rm-sen" ${ar?'dir="rtl" lang="ar"':`lang="${lang}"`}>${sen.split(' ').map(w=>`<button data-w="${esc(w.replace(/[.,]/g,''))}">${esc(w)}</button>`).join(' ')}</p>
    <p class="hint small" style="text-align:center;margin:0"${langAttr()}>${esc(L4(U.word))}</p>
    <div class="rm-ops">${it.o.map((s,k)=>`<button class="rm-op" data-i="${k}" aria-label="${esc(L4({en:'Picture',uz:'Rasm',ru:'Картинка',ar:'صورة'}))} ${k+1}" aria-pressed="false">${rmScene(s)}</button>`).join('')}</div>

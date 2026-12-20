@@ -15,7 +15,7 @@ G('readexped',{title:'Reading Expeditions',subj:'Reading',ages:[8,12],enOnly:tru
   .rx .opts{display:grid;gap:8px;max-width:560px;margin:8px auto}.rx .opts button{min-height:54px;text-align:start;font-weight:700;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card)}
   .rx .opts button.on{border-color:var(--pri);box-shadow:0 0 0 3px var(--brass)}.rx .opts button:disabled{opacity:.4}
   .rx .map{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px;margin:10px auto;max-width:620px}.rx .map span{font-size:12px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--line);color:var(--mut)}
-  .rx .map span.on{background:var(--pri);color:#fff}.rx .map i{width:12px;height:2px;background:var(--line)}`);
+  .rx .map span.on{background:var(--pri);color:#fff}.rx .map i{width:18px;height:2px;background:var(--line)}.rx .map{gap:6px}.rx .map small{font-size:12px;font-weight:700}`);
  const T={
   wonder:{en:'Read to find out: {q}'},guided:{en:'Guided reading: one sentence at a time'},all:{en:'Show the whole passage'},nextS:{en:'Next sentence'},
   done:{en:'I finished reading'},tellT:{en:'Ask your child to tell the passage back in their own words: who, where, what happened, and how it ended.'},
@@ -28,24 +28,25 @@ G('readexped',{title:'Reading Expeditions',subj:'Reading',ages:[8,12],enOnly:tru
  const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx);
  p.k14=p.k14||{};const S=p.k14.rx=p.k14.rx||{band:age<=8?0:age<=10?1:2,hist:[],stops:0,read:[]};
  const CITIES=['Makkah','Madinah','Damascus','Baghdad','Cairo','Fez','Cordoba','Samarkand','Bukhara','Istanbul','Isfahan','Timbuktu','Kairouan','Tashkent','Delhi','Jakarta'];
- const map=()=>`<div class="map">${CITIES.map((c,i)=>`${i?'<i></i>':''}<span class="${i<=S.stops%CITIES.length?'on':''}">${c}</span>`).join('')}</div>`;
+ // compact map: where you are now → the next city (the full list of 16 chips was too busy on a phone)
+ const map=()=>{const k=S.stops%CITIES.length;return `<div class="map" aria-label="Expedition map"><small class="muted">Expedition:</small><span class="on">${CITIES[k]}</span><i></i><span>${CITIES[(k+1)%CITIES.length]}</span><small class="muted">· city ${k+1} of ${CITIES.length}</small></div>`};
  let P0,qs,qi,right,missed,retry,guided=false,si=0,t0=0;
  function round(){LF.stop();ctx.busy=false;const bank=(READING_PRACTICE[S.band]||READING_PRACTICE[0]||[]).filter(x=>x&&x.qs&&x.qs.length);
   const fresh=bank.filter(x=>!S.read.includes(x.t));P0=K14.pick(fresh.length?fresh:bank);qs=shuffle(P0.qs).slice(0,Math.min(6,P0.qs.length)).map(q=>({...q,o:shuffle(q.a)}));
   qi=0;right=0;missed=new Set();retry=[];si=0;t0=Date.now();read()}
  const sentences=()=>P0.p.match(/[^.!?]+[.!?”"]*\s*/g)||[P0.p];
  function read(){const el=ctx.el;const ss=sentences();
-  el.innerHTML=`<div class="k14 rx">${map()}<h2 class="sub2">${esc(P0.t)}</h2><div class="wonder">${esc(t('wonder',{q:qs[0].q}))}</div>
+  el.innerHTML=`<div class="k14 rx" dir="ltr" lang="en">${map()}<h2 class="sub2">${esc(P0.t)}</h2><div class="wonder">${esc(t('wonder',{q:qs[0].q}))}</div>
   <div class="k14bar"><button class="btn sm" id="rxg">${esc(guided?t('all'):t('guided'))}</button></div>
   <div class="pass">${ss.map((s,i)=>`<span class="s ${guided?(i===si?'cur':i>si?'dim':''):''}">${s.split(/(\s+)/).map(w=>/\S/.test(w)?`<span class="w">${esc(w)}</span>`:w).join('')}</span>`).join('')}</div>
   <div class="k14bar">${guided&&si<ss.length-1?`<button class="btn" id="rxn">${esc(t('nextS'))} →</button>`:''}<button class="btn pri" id="rxd">${esc(t('done'))}</button></div></div>`;
   $$('.pass .w',el).forEach(w=>w.onclick=()=>say(w.textContent.replace(/[^\w’'-]/g,''),'en'));
   $('#rxg').onclick=()=>{guided=!guided;read()};if($('#rxn'))$('#rxn').onclick=()=>{si++;read()};$('#rxd').onclick=tell}
- function tell(){const el=ctx.el;el.innerHTML=`<div class="k14 rx">${map()}<h2 class="sub2">${esc(P0.t)}</h2>${K14.grown(t('tellT'))}
+ function tell(){const el=ctx.el;el.innerHTML=`<div class="k14 rx" dir="ltr" lang="en">${map()}<h2 class="sub2">${esc(P0.t)}</h2>${K14.grown(t('tellT'))}
   <div class="k14bar"><button class="btn pri" data-g="1">${esc(t('well'))}</button><button class="btn" data-g="0">${esc(t('help'))}</button><button class="btn sm" data-g="-">${esc(t('skip'))}</button></div></div>`;
   $$('[data-g]',el).forEach(b=>b.onclick=()=>{S.tell=(S.tell||[]).slice(-19).concat(b.dataset.g);save();ask()})}
  function ask(){const q=qs[qi];let sel=null;const el=ctx.el;const bad=q.bad=q.bad||new Set();
-  const dr=(m,b)=>{el.innerHTML=`<div class="k14 rx">${K14.dots(qs.length,qi)}<p class="prompt">${esc(q.q)}</p>
+  const dr=(m,b)=>{el.innerHTML=`<div class="k14 rx" dir="ltr" lang="en">${K14.dots(qs.length,qi)}<p class="prompt">${esc(q.q)}</p>
    <details><summary class="muted">${esc(P0.t)}</summary><div class="pass">${esc(P0.p)}</div></details>
    <div class="opts">${q.o.map((a,i)=>`<button data-i="${i}" class="${sel===i?'on':''}" ${bad.has(i)?'disabled':''}>${esc(a)}</button>`).join('')}</div>
    <div class="k14bar"><button class="btn pri" id="rxc">✓ ${esc(K14.t({},'check'))}</button></div><div class="fb" id="fb" aria-live="polite"></div></div>`;

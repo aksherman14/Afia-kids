@@ -75,7 +75,7 @@ G('watercycle',{title:'Water Cycle Sim',subj:'Science',ages:[5,10],desc:'Use the
   const S={sun:0,wind:vari==='b'?2:0,vap:[],clouds:[{x:70,y:62,w:2}],drops:[],run:[],got:0,seen:[0,0,0,0],acc:0,paused:false,over:false,t:0};
   const sl=(id,k)=>{const e=$('#'+id,ctx.el);e.oninput=()=>{S[k]=+e.value;sfx('tap')};e.onchange=()=>{if(pre)say(T(k)+' '+e.value,lang)}};sl('wcsun','sun');sl('wcwind','wind');
   const mark=i=>{if(S.seen[i])return;S.seen[i]=1;$(`[data-st="${i}"]`,ctx.el).classList.add('on');const x=la4(WC_T.st[i])+': '+la4(WC_T.stx[i]);$('#wcx',ctx.el).textContent=x;sfx('pop');if(pre)say(x,lang)};
-  const pz=$('#wcpz',ctx.el);const onP=()=>{if(!cv.isConnected)return removeEventListener('llc-pause',onP);S.paused=true;pz.hidden=false};addEventListener('llc-pause',onP);pz.onclick=()=>{S.paused=false;pz.hidden=true};
+  const pz=$('#wcpz',ctx.el);const onP=()=>{if(!cv.isConnected)return removeEventListener('llc-pause',onP);S.paused=true;pz.hidden=false;afterHow(()=>{if(cv.isConnected){S.paused=false;pz.hidden=true}})};addEventListener('llc-pause',onP);pz.onclick=()=>{S.paused=false;pz.hidden=true};
   function draw(){const sun=S.sun;g.clearRect(0,0,W,H);
    const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,['#9FB4C8','#8EC5EA','#73B9EE','#5AAEF0'][sun]);sky.addColorStop(1,'#E9F3FA');g.fillStyle=sky;g.fillRect(0,0,W,H);
    // sun (plain disc + rays, no face)

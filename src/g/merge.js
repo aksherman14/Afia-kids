@@ -3,6 +3,11 @@ const MG_T={
  modes:{fruit:{en:'Fruits',uz:'Mevalar',ru:'Фрукты',ar:'فواكه'},sunnah:{en:'Sunnah fruits',uz:'Sunnat mevalari',ru:'Фрукты сунны',ar:'فواكه السنة'},number:{en:'Number Merge',uz:'Raqamlarni birlashtirish',ru:'Слияние чисел',ar:'دمج الأرقام'},letter:{en:'Letter Merge',uz:'Harflarni birlashtirish',ru:'Слияние букв',ar:'دمج الحروف'}},
  plays:{calm:{en:'Calm',uz:'Xotirjam',ru:'Спокойно',ar:'هادئ'},normal:{en:'Normal',uz:'Oddiy',ru:'Обычно',ar:'عادي'},expert:{en:'Expert',uz:'Usta',ru:'Эксперт',ar:'خبير'},relax:{en:'Relax',uz:'Dam olish',ru:'Отдых',ar:'استرخاء'}},
  pdesc:{calm:{en:'No game over. Small fruits only — the top one pops away when it gets full.',uz:'Yutqazish yoʻq. Faqat kichik mevalar — savat toʻlsa, yuqoridagisi uchib ketadi.',ru:'Без проигрыша. Только маленькие фрукты — если тесно, верхний исчезает.',ar:'لا خسارة. فواكه صغيرة فقط — تختفي العليا إذا امتلأت السلة.'},normal:{en:'Keep the fruit below the line.',uz:'Mevalarni chiziqdan pastda saqlang.',ru:'Держи фрукты ниже линии.',ar:'أبقِ الفواكه تحت الخط.'},expert:{en:'Narrow basket and a 150-second timer.',uz:'Tor savat va 150 soniyalik taymer.',ru:'Узкая корзина и таймер на 150 секунд.',ar:'سلة ضيقة ومؤقت 150 ثانية.'},relax:{en:'No line, no score. When the basket is full, we harvest it.',uz:'Chiziq ham, ochko ham yoʻq. Savat toʻlsa, hosil yigʻamiz.',ru:'Без линии и очков. Когда корзина полна — собираем урожай.',ar:'لا خط ولا نقاط. عندما تمتلئ السلة نحصدها.'}},
+ pickH:{en:'Choose a game',uz:'Oʻyinni tanlang',ru:'Выбери игру',ar:'اختر لعبة'},moreH:{en:'Daily challenge and Fruit Book',uz:'Kunlik sinov va Mevalar kitobi',ru:'Задание дня и Книга фруктов',ar:'تحدي اليوم وكتاب الفواكه'},
+ mdesc:{fruit:{en:'Cherry + cherry makes a strawberry, and so on up to a watermelon.',uz:'Gilos + gilos = qulupnay, va shu tariqa tarvuzgacha.',ru:'Черешня + черешня = клубника, и так до арбуза.',ar:'كرزة + كرزة = فراولة، وهكذا حتى البطيخة.'},
+  sunnah:{en:'Shorter chain: date, bunch of dates, grapes, bowl of dates, watermelon.',uz:'Qisqa zanjir: xurmo, xurmo shingili, uzum, bir kosa xurmo, tarvuz.',ru:'Короткая цепочка: финик, гроздь фиников, виноград, миска фиников, арбуз.',ar:'سلسلة أقصر: تمرة، عذق تمر، عنب، طبق تمر، بطيخة.'},
+  number:{en:'Doubling: 1 + 1 makes 2, 2 + 2 makes 4, 4 + 4 makes 8… up to 1024.',uz:'Ikki baravar: 1 + 1 = 2, 2 + 2 = 4, 4 + 4 = 8… 1024 gacha.',ru:'Удвоение: 1 + 1 = 2, 2 + 2 = 4, 4 + 4 = 8… до 1024.',ar:'المضاعفة: ١ + ١ = ٢، ٢ + ٢ = ٤، ٤ + ٤ = ٨… حتى ١٠٢٤.'},
+  letter:{en:'Two A’s make B, two B’s make C. Climb the alphabet!',uz:'Ikki A dan B, ikki B dan D chiqadi. Alifbo boʻylab koʻtariling!',ru:'Две А дают Б, две Б дают В. Поднимайся по алфавиту!',ar:'حرفا أ يصنعان ب، وحرفا ب يصنعان ت. اصعد في الحروف!'}},
  playH:{en:'How hard?',uz:'Qanchalik qiyin?',ru:'Сложность',ar:'الصعوبة'},
  make:{en:'Make: {x}',uz:'Yasang: {x}',ru:'Сделай: {x}',ar:'اصنع: {x}'},drops:{en:'{n} drops left',uz:'{n} ta tashlash qoldi',ru:'Осталось бросков: {n}',ar:'تبقّى {n} رميات'},chainN:{en:'and a Chain ×3',uz:'va Zanjir ×3',ru:'и цепочку ×3',ar:'وسلسلة ×3'},
  warn:{en:'Too high! Make room…',uz:'Juda baland! Joy oching…',ru:'Слишком высоко! Освободи место…',ar:'مرتفع جدًا! أفسح مكانًا…'},next:{en:'Next',uz:'Keyingi',ru:'Далее',ar:'التالي'},chain:{en:'Chain',uz:'Zanjir',ru:'Цепочка',ar:'سلسلة'},
@@ -31,7 +36,7 @@ const MG_SUN=[
  ['🍇','#9B6BC2',MG_FRUIT[2][2],MG_FRUIT[2][3]],
  ['img:stk-datebowl','#D8B983',{en:'Bowl of dates',uz:'Bir kosa xurmo',ru:'Миска фиников',ar:'طبق تمر'},{en:'A bowl of dates is lovely to share with guests.',uz:'Bir kosa xurmo bilan mehmonlarni siylash yoqimli.',ru:'Миской фиников приятно угостить гостей.',ar:'طبق التمر جميل لإكرام الضيوف.'}],
  ['🍉','#5FA65A',MG_FRUIT[10][2],MG_FRUIT[10][3]]];
-AG('merge',{title:'Fruit Merge',desc:'Drop fruits into the basket. Two of the same merge into a bigger one — fruits, Sunnah fruits, numbers or letters!',run(ctx){
+AG('merge',{title:'Fruit Merge',desc:'Drop fruits into the basket. Two of the same join into a bigger one.',run(ctx){
  const p=ctx.p,W=380,H=640,A=smArena(ctx,{W,H,mw:400}),g=A.g,st=smSet(p,'merge'),lang=curLang(),pre=isPreReader(p),T=L4;
  const small=pre||(p.age!=null&&p.age<=6);
  const cfg={mode:st.mode||'fruit',play:st.play||(small?'calm':'normal')};
@@ -47,12 +52,14 @@ AG('merge',{title:'Fruit Merge',desc:'Drop fruits into the basket. Two of the sa
  let F=null,TI=tiers('fruit'),parts=[],pops=[],px=W/2,aiming=false,shake=0;
  // ---------- menu + book ----------
  function menu(){F=null;const dn=smDayN()%3,done=st.daily===smDay();
-  const m=A.menu(`<div class="smmenu${pre?' smbig':''}"><h3>${smT('mode')}</h3><div class="smchips" data-g="mode">${Object.keys(MG_T.modes).map(k=>`<button data-v="${k}" class="${cfg.mode===k?'on':''}">${T(MG_T.modes[k])}</button>`).join('')}</div>
+  const MD=Object.keys(MG_T.modes).map(k=>({id:k,t:MG_T.modes[k],d:MG_T.mdesc[k]}));
+  const m=A.menu(`<div class="smmenu${pre?' smbig':''}"><h3>${T(MG_T.pickH)}</h3>${actModes({modes:MD,cur:cfg.mode,big:pre})}
   <h3>${T(MG_T.playH)}</h3><div class="smchips" data-g="play">${Object.keys(MG_T.plays).map(k=>`<button data-v="${k}" class="${cfg.play===k?'on':''}">${T(MG_T.plays[k])}</button>`).join('')}</div><p class="small muted" id="pd" style="margin:0"></p>
-  <div class="smcard"><div><b>${smT('daily')}</b><br><span class="small">${T(MG_T.dly[dn])}</span>${done?`<br><span class="small muted">${smT('dailyDone')}</span>`:''}</div><button class="btn" data-daily>${smT('play')}</button></div>
-  <div class="smrow" style="justify-content:space-between"><button class="btn" data-book>📗 ${T(MG_T.book)}</button><button class="btn pri" data-go style="min-height:56px;flex:1">${smT('start')}</button></div><p class="small muted" style="margin:0">${T(MG_T.hint)}</p></div>`);
+  <button class="btn pri" data-go style="min-height:56px">${smT('start')}</button><p class="small muted" style="margin:0">${T(MG_T.hint)}</p>
+  <details class="smmore"><summary>${T(MG_T.moreH)}</summary><div class="smcard" style="margin:8px 0"><div><b>${smT('daily')}</b><br><span class="small">${T(MG_T.dly[dn])}</span>${done?`<br><span class="small muted">${smT('dailyDone')}</span>`:''}</div><button class="btn" data-daily>${smT('play')}</button></div>
+  <button class="btn" data-book>${T(MG_T.book)}</button></details></div>`);
   const desc=()=>{$('#pd',m).textContent=T(MG_T.pdesc[cfg.play]);$('[data-go]',m).textContent=smT('start')+(cfg.play!=='relax'?` · ${smT('level')} ${ctx.lvl}`:'')};
-  smChips(m,cfg,desc);desc();$('[data-go]',m).onclick=()=>start(false);$('[data-daily]',m).onclick=()=>start(true);$('[data-book]',m).onclick=book}
+  smChips(m,cfg,desc);actModesBind(m,{modes:MD,onPick:id=>{cfg.mode=id;desc()}});desc();$('[data-go]',m).onclick=()=>start(false);$('[data-daily]',m).onclick=()=>start(true);$('[data-book]',m).onclick=book}
  function icon(t){if(t.e&&t.e.startsWith('img:')){const n=t.e.slice(4);return`<img src="art/${n}.webp" alt="">`}return`<div class="big">${pic(t.e)}</div>`}
  function book(){const sec=(mode,arr)=>`<h3>${T(MG_T.modes[mode])}</h3><div class="smbook">${tiers(mode).map((t,i)=>arr.includes(i)?`<div>${icon(t)}<p><b>${esc(fname(t))}</b></p><p class="muted">${['en','uz','ru','ar'].filter(l=>l!==lang).map(l=>`<span ${l==='ar'?'dir="rtl" lang="ar"':''}>${esc(t.name[l])}</span>`).join(' · ')}</p><p>${esc(T(t.fact))}</p></div>`:`<div class="lock"><div class="big">?</div><p class="small">${T(MG_T.bookH)}</p></div>`).join('')}</div>`;
   const m=A.menu(`<div class="smmenu"><button class="btn" data-b>← ${smT('back')}</button><h3>${T(MG_T.book)}</h3><p class="small muted" style="margin:0">${smFill(T(MG_T.sharedN),{n:st.shared})}</p>${sec('fruit',st.book.fruit)}${sec('sunnah',st.book.sunnah)}</div>`);$('[data-b]',m).onclick=menu}

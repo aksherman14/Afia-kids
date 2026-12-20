@@ -15,8 +15,8 @@ G('estimationjar',{title:'Estimation Jar',subj:'Math',ages:[5,14],desc:'Guess ho
  .ej .zone{display:inline-block;background:var(--soft);border-radius:14px;padding:4px 12px;font-weight:800;font-size:14px;margin:4px 0}
  .ej .tray{width:100%;max-width:560px;margin:8px auto}.ej .cnt{font-size:22px;font-weight:900;min-height:30px}
  .ej .res{border:2px solid var(--brass);border-radius:16px;padding:10px;margin:10px auto;max-width:480px;background:var(--card)}
- .ej .bar{position:relative;height:16px;border-radius:8px;background:var(--soft);margin:22px 8px 6px}.ej .bar i{position:absolute;top:-6px;width:4px;height:28px;border-radius:2px}.ej .bar .z{position:absolute;top:0;bottom:0;background:#DCEBD2;border-radius:8px}
- .ej .bar b{position:absolute;top:-22px;font-size:12px;transform:translateX(-50%);white-space:nowrap}`);
+ .ej .ejbar{position:relative;height:16px;border-radius:8px;background:var(--soft);margin:22px 8px 6px}.ej .ejbar i{position:absolute;top:-6px;width:4px;height:28px;border-radius:2px}.ej .ejbar .z{position:absolute;top:0;bottom:0;background:#DCEBD2;border-radius:8px}
+ .ej .ejbar b{position:absolute;top:-22px;font-size:12px;transform:translateX(-50%);white-space:nowrap}`);
  const T={
   jarQ:{en:'About how many {o} are in the jar?',uz:'Bankada taxminan nechta {o} bor?',ru:'Примерно сколько {o} в банке?',ar:'كم {o} تقريبًا في البرطمان؟'},
   lenQ:{en:'The short stick is 1 unit. About how many units long is the rope?',uz:'Qisqa tayoqcha — 1 birlik. Arqon taxminan necha birlik uzun?',ru:'Короткая палочка — 1 единица. Примерно сколько единиц длина верёвки?',ar:'العصا القصيرة وحدة واحدة. كم وحدة تقريبًا طول الحبل؟'},
@@ -88,7 +88,7 @@ G('estimationjar',{title:'Estimation Jar',subj:'Math',ages:[5,14],desc:'Guess ho
   const ans=P*N/100;return{kind:'pct',p:P,N,n:ans,max:N,step:N>=400?5:1,tol:Math.max(1,Math.round(ans*.1))}}
  let phase,val,lo,hi,sel;
  function round(){ctx.busy=false;timers.forEach(clearTimeout);timers=[];finishNow=null;Q=make();sel=null;lo=hi=null;
-  phase=Q.ch?'pick':Q.bounds?'lo':'guess';val=Q.kind==='jar'?Math.round(Q.max/2):Q.kind==='pct'?Math.round(Q.N/2/Q.step)*Q.step:Math.round(Q.max/2);draw();autoSay(question())}
+  phase=Q.ch?'pick':Q.bounds?'lo':'guess';val=Q.bounds?Q.step*Math.max(1,Math.round(Q.max/10/Q.step)):Q.kind==='jar'?Math.round(Q.max/2):Q.kind==='pct'?Math.round(Q.N/2/Q.step)*Q.step:Math.round(Q.max/2);draw();autoSay(question())}
  function question(){return Q.kind==='jar'?t('jarQ',{o:t(Q.ob)}):Q.kind==='len'?t('lenQ'):Q.kind==='ang'?t('angQ'):t('pctQ',{p:Q.p,n:Q.N})}
  function scene(){if(Q.kind==='jar'){const its=Q.pts.map((q,i)=>item(Q.ob,q,Q.r,i)).join('');
    const b=Q.bench?`<figure class="bench">${JAR(Q.bpts.map((q,i)=>item(Q.ob,q,Q.r,i)).join(''))}<figcaption${LA}>${esc(t('holds',{n:Q.bench}))}</figcaption></figure>`:'';
@@ -106,11 +106,11 @@ G('estimationjar',{title:'Estimation Jar',subj:'Math',ages:[5,14],desc:'Guess ho
  const unit=()=>Q.kind==='ang'?'°':'';
  function draw(){if(!alive())return;const el=ctx.el;const prompt=phase==='lo'?t('lo'):phase==='hi'?t('hi'):phase==='guess'&&Q.bounds?t('gs'):question();
   const mn=phase==='hi'?lo+Q.step:phase==='guess'&&lo!=null?lo:0,mx=phase==='guess'&&hi!=null?hi:Q.max;
-  el.innerHTML=`<div class="ej"><div class="row" style="justify-content:center"><p class="prompt" style="margin:4px 0"${LA}>${esc(phase==='lo'||phase==='hi'||Q.bounds&&phase==='guess'?question():prompt)}</p>${sayBtn(prompt,lang,L4(TB_LISTEN))}</div>
+  el.innerHTML=`<div class="ej"><div class="row" style="justify-content:center"><p class="prompt" style="margin:4px 0"${LA}>${esc(phase==='lo'||phase==='hi'||Q.bounds&&phase==='guess'?question():prompt)}</p>${sayBtn(Q.bounds&&(phase==='lo'||phase==='hi'||phase==='guess')?question()+' '+prompt:prompt,lang,L4(TB_LISTEN))}</div>
   ${Q.ch?'':`<span class="zone"${LA}>⭐ ${esc(t('zone',{t:fmtN(Q.tol)+unit()}))}</span>`}
   ${scene()}
   ${phase==='pick'?`<div class="ch" id="ejch">${Q.ch.map(v=>`<button data-v="${v}" class="${sel===v?'on':''}">${v}</button>`).join('')}</div><button class="btn pri" style="min-height:72px;min-width:150px;font-size:22px" id="ejgo">✓ ${esc(t('lock'))}</button>`:''}
-  ${phase==='lo'||phase==='hi'||phase==='guess'?`${Q.bounds&&phase!=='lo'?`<p class="hint" dir="ltr">${phase==='hi'?`${lo} &lt; ?`:`${lo} &lt; ? &lt; ${hi}`}</p>`:''}<p class="prompt" style="font-size:17px;margin:6px 0"${LA}>${Q.bounds?esc(prompt):''}</p>
+  ${phase==='lo'||phase==='hi'||phase==='guess'?`${Q.bounds&&phase!=='lo'?`<p class="hint" dir="ltr">${phase==='hi'?`${lo} &lt; ?`:`${lo} &lt; ? &lt; ${hi}`}</p>`:''}${Q.bounds?`<p class="ejstep" style="font-size:17px;font-weight:800;margin:6px 0;text-align:center"${LA}>${esc(prompt)}</p>`:''}
    <div class="rd" id="ejv" dir="ltr">${fmtN(val)}${unit()}</div>
    <div class="adj"><button id="ejm" aria-label="minus">−</button><input type="range" id="ejr" min="${mn}" max="${mx}" step="${Q.step}" value="${Math.min(mx,Math.max(mn,val))}" aria-label="estimate"><button id="ejp" aria-label="plus">+</button></div>
    <button class="btn pri" style="margin-top:10px;min-width:150px" id="ejgo">✓ ${esc(t('lock'))}</button>`:''}
@@ -142,7 +142,7 @@ G('estimationjar',{title:'Estimation Jar',subj:'Math',ages:[5,14],desc:'Guess ho
   else if(Q.kind==='len')how=t('lenR',{n:fmtN(n)});else if(Q.kind==='ang')how=t('angR',{n});else{const a=Q.N/10;how=t('pctR',{n:Q.N,a:+a.toFixed(1),p:Q.p,b:+n.toFixed(2)})}
   const d=Math.abs(g-n),pc=Math.round(d/n*100),ok=Q.ch?Q.ch.reduce((b,v)=>Math.abs(v-n)<Math.abs(b-n)?v:b,Q.ch[0])===g:d<=Q.tol;
   const sc=Math.max(Q.max||n*2,g,n)*1.05,X=v=>(v/sc*100).toFixed(1)+'%';
-  const bar=Q.ch?'':`<div class="bar" dir="ltr"><span class="z" style="left:${X(Math.max(0,n-Q.tol))};width:${X(2*Q.tol)}"></span><i style="left:${X(n)};background:var(--ok)"></i><b style="left:${X(n)}">${fmtN(n)}${unit()}</b><i style="left:${X(g)};background:var(--brass);top:-2px;height:20px"></i></div>`;
+  const bar=Q.ch?'':`<div class="ejbar" dir="ltr"><span class="z" style="left:${X(Math.max(0,n-Q.tol))};width:${X(2*Q.tol)}"></span><i style="left:${X(n)};background:var(--ok)"></i><b style="left:${X(n)}">${fmtN(n)}${unit()}</b><i style="left:${X(g)};background:var(--brass);top:-2px;height:20px"></i></div>`;
   const rng=Q.bounds&&lo!=null?`<p class="small"${LA}>${esc(t('range',{a:lo,b:hi,ok:lo<n&&n<hi?t('held'):t('missed')}))}</p>`:'';
   box.insertAdjacentHTML('beforeend',`<div class="res"${LA}><p style="font-weight:800;margin:4px 0">${esc(Q.kind==='jar'?'':how)}</p><p style="margin:4px 0">${esc(t('real',{n:fmtN(n)+unit(),g:fmtN(g)+unit()}))} ${Q.ch?'':esc(t('off',{d:fmtN(+d.toFixed(2))+unit(),p:pc}))}</p>${bar}${rng}</div>`);
   try{logQ(p,{act:ctx.id,q:'Estimate '+Q.kind+(Q.kind==='pct'?' '+Q.p+'% of '+Q.N:''),given:String(g),correct:String(n),ok,first:ok})}catch(e){}

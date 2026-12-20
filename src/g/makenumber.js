@@ -6,7 +6,7 @@ G('makenumber',{title:'Make the Number',subj:'Math',ages:[8,18],desc:'Combine th
  css('mncss',`.mn{max-width:560px;margin:0 auto;text-align:center}
  .mn .tg{display:inline-grid;place-items:center;min-width:110px;height:110px;padding:0 14px;border-radius:55px;background:var(--pri);color:var(--onpri);font-size:44px;font-weight:900;margin:4px auto 10px;box-shadow:0 0 0 5px var(--brass)}
  .mn .tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0;min-height:84px}
- .mn .tile{min-width:78px;height:78px;padding:0 10px;border-radius:18px;border:3px solid var(--line);background:#FFF8EA;color:#313B33;font-size:30px;font-weight:900;touch-action:manipulation;transition:transform .12s}
+ .mn .tile{font-variant-numeric:lining-nums;font-family:inherit;min-width:78px;height:78px;padding:0 10px;border-radius:18px;border:3px solid var(--line);background:#FFF8EA;color:#313B33;font-size:30px;font-weight:900;touch-action:manipulation;transition:transform .12s}
  .mn .tile.on{border-color:var(--brass);background:#F2D58A;transform:translateY(-4px)}.mn .tile.hl{box-shadow:0 0 0 4px #6E7F4F}.mn .tile.new{animation:mnin .3s ease-out}
  .mn .tile.ok{background:#DCEBD2;border-color:var(--ok)}.mn .fr{display:inline-flex;flex-direction:column;line-height:1;font-size:22px}.mn .fr i{font-style:normal;border-top:2px solid currentColor}
  @keyframes mnin{from{transform:scale(.5);opacity:0}}
@@ -16,7 +16,9 @@ G('makenumber',{title:'Make the Number',subj:'Math',ages:[8,18],desc:'Combine th
  .mn .tabs{display:flex;gap:6px;justify-content:center;margin-bottom:6px}.mn .tabs .on{background:var(--pri);color:var(--onpri)}
  .mn .rule{font-size:14px;color:var(--mut);margin:2px 0 6px}`);
  const T={
-  play:{en:'Play',uz:'Oʻynash',ru:'Играть',ar:'العب'},daily:{en:'Family puzzle of the day',uz:'Kunning oilaviy jumbogʻi',ru:'Семейная задача дня',ar:'لغز العائلة اليومي'},
+  play:{en:'Play',uz:'Oʻynash',ru:'Играть',ar:'العب'},daily:{en:'Puzzle of the day',uz:'Kun jumbogʻi',ru:'Задача дня',ar:'لغز اليوم'},
+  dPlay:{en:'New puzzles that get harder as you level up.',uz:'Darajangiz oshgani sari qiyinlashadigan yangi jumboqlar.',ru:'Новые задачи, которые усложняются с каждым уровнем.',ar:'ألغاز جديدة تصعب كلما ارتفع مستواك.'},
+  dDaily:{en:'One puzzle a day — the same one for the whole family.',uz:'Kuniga bitta jumboq — butun oila uchun bir xil.',ru:'Одна задача в день — одна и та же для всей семьи.',ar:'لغز واحد كل يوم — هو نفسه للعائلة كلها.'},
   how:{en:'Tap a number, then a sign, then another number.',uz:'Sonni, keyin belgini, keyin boshqa sonni bosing.',ru:'Нажми число, потом знак, потом другое число.',ar:'اضغط رقمًا ثم إشارة ثم رقمًا آخر.'},
   ruleAll:{en:'Use every tile once to make the target.',uz:'Har bir kartani bir marta ishlatib, maqsadli sonni hosil qiling.',ru:'Используй каждое число один раз и получи цель.',ar:'استعمل كل بطاقة مرة واحدة لتصل إلى الهدف.'},
   ruleAny:{en:'Use some or all tiles, each once. No fractions or negatives.',uz:'Kartalarning bir qismini yoki hammasini bir martadan ishlating. Kasr va manfiy son yoʻq.',ru:'Используй часть чисел или все, каждое один раз. Без дробей и минусов.',ar:'استعمل بعض البطاقات أو كلها، كلًّا مرة واحدة. بلا كسور ولا سوالب.'},
@@ -105,20 +107,20 @@ G('makenumber',{title:'Make the Number',subj:'Math',ages:[8,18],desc:'Combine th
  const PREC={'+':1,'−':1,'×':2,'÷':2};
  function expr(a,o,b){const w=(x,right)=>x.c&&(PREC[x.o]<PREC[o]||(right&&PREC[x.o]===PREC[o]&&(o==='−'||o==='÷')))?`(${x.e})`:x.e;return w(a,false)+' '+o+' '+w(b,true)}
  function draw(){if(!alive())return;const el=ctx.el;const rule=M.big?t('ruleAny'):t('ruleAll')+(M.frac?' '+t('frac'):'');
-  el.innerHTML=`<div class="mn"><div class="tabs"><button class="btn sm ${mode==='play'?'on':''}" data-m="play">${esc(t('play'))}</button><button class="btn sm ${mode==='daily'?'on':''}" data-m="daily">${esc(t('daily'))}</button></div>
+  el.innerHTML=`<div class="mn">${mxModeBar([['play',T.play,T.dPlay],['daily',T.daily,T.dDaily]],mode)}
   <div class="tg" aria-label="target">${fmtH(P.target)}</div>
   <div class="row" style="justify-content:center"><p class="rule"${LA}>${esc(rule)}</p>${sayBtn(rule,lang,L4(TB_LISTEN))}</div>
   <div class="tiles" id="mnt">${tiles.map((x,i)=>`<button class="tile ${selA===i?'on':''} ${hl.includes(i)?'hl':''} ${x.fresh?'new':''} ${solved&&eq(x.v,P.target)?'ok':''}" data-i="${i}" aria-label="${fmt(x.v)}">${fmtH(x.v)}</button>`).join('')}</div>
   <div class="ops">${['+','−','×','÷'].map(o=>`<button data-o="${o}" class="${selO===o?'on':''}" ${M.ops.includes(o)&&!solved?'':'disabled'} aria-label="${o}">${o}</button>`).join('')}</div>
   <div class="log" dir="ltr">${stepsLog.map(s=>`<div>${esc(s)}</div>`).join('')}</div>
-  <div class="row" style="justify-content:center"><button class="btn sm" id="mnu">↶ ${esc(t('undo'))}</button><button class="btn sm" id="mnr">⟲ ${esc(t('reset'))}</button><button class="btn sm" id="mnh">💡 ${esc(t('hint'))}</button><button class="btn sm" id="mns">${esc(t('show'))}</button></div>
+  <div class="row" style="justify-content:center"><button class="btn sm" id="mnu">↶ ${esc(t('undo'))}</button><button class="btn sm" id="mnr">⟲ ${esc(t('reset'))}</button><button class="btn sm" id="mnh">💡 ${esc(t('hint'))}</button>${hints?`<button class="btn sm" id="mns">${esc(t('show'))}</button>`:''}</div>
   <div class="fb" id="fb" aria-live="polite"${LA}></div><p class="hint"${LA}>${esc(t('how'))}</p></div>`;
   tiles.forEach(x=>x.fresh=false);
-  $$('[data-m]',el).forEach(b=>b.onclick=()=>{if(b.dataset.m!==mode){mode=b.dataset.m;round()}});
+  mxBindModes(el,m=>{if(m!==mode){mode=m;round()}});
   $$('#mnt .tile',el).forEach(b=>b.onclick=()=>tapTile(+b.dataset.i));
   $$('.ops button',el).forEach(b=>b.onclick=()=>{if(selA==null){fb(t('pickN'),1);return}selO=b.dataset.o;sfx('tap');draw()});
   $('#mnu').onclick=undo;$('#mnr').onclick=()=>{if(!hist.length)return;tiles=hist[0].tiles;stepsLog=[];hist=[];selA=selO=null;hl=[];sfx('whoosh');draw()};
-  $('#mnh').onclick=hint;$('#mns').onclick=showWay}
+  $('#mnh').onclick=hint;if($('#mns'))$('#mns').onclick=showWay}
  function fb(m,bad){const f=$('#fb',ctx.el);if(f){f.className='fb '+(bad?'bad':'ok');f.textContent=m}}
  function tapTile(i){if(solved)return;sfx('tap');
   if(selA==null||selO==null||selA===i){selA=selA===i&&selO==null?null:i;selO=null;draw();return}

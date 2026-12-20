@@ -93,7 +93,8 @@ G('thennow',{title:'Then & Now',subj:'History',ages:[4,7],
  const MODES=[['sort',T('Which is older?','Qaysi biri eski?','Что старее?','أيّهما أقدم؟')],['match',T('Match','Moslash','Найди пару','طابِق')]];
  // no-repeat queue of pairs across rounds
  const nextPairs=n=>{p.tnQ=(p.tnQ||[]).filter(i=>thennow_P[i]&&thennow_P[i].lv<=tr);if(p.tnQ.length<n)p.tnQ=p.tnQ.concat(shuffle(pool.map(x=>thennow_P.indexOf(x)).filter(i=>!p.tnQ.includes(i))));const out=p.tnQ.splice(0,n);save();return out.map(i=>thennow_P[i])};
- function shell(){ctx.el.innerHTML=`<div class="tnw"><div class="seg" role="group">${MODES.map(([k,n])=>`<button data-m="${k}" class="${k===mode?'on':''}" aria-pressed="${k===mode}">${esc(n)}</button>`).join('')}</div><div id="tnm"></div></div>`;
+ const TN_MD={sort:T('Two pictures: tap the one from long ago.','Ikki rasm: qadimgisini bosing.','Две картинки: нажми на ту, что из давних времён.','صورتان: اضغط على التي من قديم الزمان.'),match:T('See an old tool. Pick what we use today for the same job.','Eski buyumga qarang. Bugun shu ish uchun nimadan foydalanishimizni tanlang.','Посмотри на старую вещь. Выбери, чем мы пользуемся для этого сегодня.','انظر إلى أداة قديمة. اختر ما نستخدمه اليوم للعمل نفسه.')};
+ function shell(){ctx.el.innerHTML=`<div class="tnw">${pickModes(MODES.map(([id,n])=>({id,n,d:TN_MD[id]})),mode,{attr:'m'})}<div id="tnm"></div></div>`;
   $$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{if(ctx.busy)return;mode=b.dataset.m;p.tnMode=mode;save();sfx('tap');start()});return $('#tnm',ctx.el)}
  function start(){const box=shell();(mode==='match'?match:sort)(box)}
  // ---------- WHICH IS OLDER: an old tool and today's tool that do the same job, side by side ----------

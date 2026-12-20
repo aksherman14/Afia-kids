@@ -46,14 +46,14 @@ G('minicrossword',{title:'Mini Crossword',subj:'Language',ages:[7,18],langs:'EN 
  t4:{en:'Mini Crossword',uz:'Mini krossvord',ru:'Мини-кроссворд',ar:'كلمات متقاطعة صغيرة'},
  d4:{en:'Fill a 5×5 crossword from picture or word clues.',uz:'Rasm yoki soʻz topishmoqlari boʻyicha 5×5 krossvordni toʻldir.',ru:'Заполни кроссворд 5×5 по картинкам или подсказкам.',ar:'املأ شبكة كلمات متقاطعة 5×5 من صور أو تلميحات.'},
  run(ctx){
- css('mccss',`.mcw{max-width:860px;margin:0 auto}.mctop{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}.mctop button{min-height:44px;min-width:52px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800}.mctop button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ css('mxwcss',`.mcw{max-width:860px;margin:0 auto}.mctop{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}.mctop button{min-height:44px;min-width:52px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800}.mctop button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .mclay{display:grid;gap:12px;align-items:start}@media(min-width:760px){.mclay{grid-template-columns:auto 1fr}}
  .mcg{display:grid;grid-template-columns:repeat(5,var(--mcs));grid-template-rows:repeat(5,var(--mcs));gap:3px;justify-content:center;margin:0 auto;--mcs:clamp(52px,16vw,68px)}
  .mcc{position:relative;border:0;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 2px var(--line);font-size:clamp(22px,7vw,30px);font-weight:900;text-transform:uppercase;padding:0;color:var(--ink)}
  .mcc.blk{background:transparent;box-shadow:none}.mcc.inw{background:#F4EBD8}.mcc.cur{box-shadow:inset 0 0 0 3px var(--brass);background:#FFF3D6}.mcc.giv{color:var(--mut)}.mcc.ok{background:var(--okbg);box-shadow:inset 0 0 0 2px var(--ok)}.mcc.no{box-shadow:inset 0 0 0 3px var(--bad)}
  .mcc .n{position:absolute;top:2px;inset-inline-start:4px;font-size:11px;font-weight:800;color:var(--mut)}
- .mcclue{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 12px;border-radius:16px;background:var(--soft);margin:8px 0;font-weight:800}.mcclue .pic{width:56px;height:56px;object-fit:contain}.mcclue .big{font-size:40px}
- .mcl{display:grid;gap:6px}.mcl h4{margin:6px 0 0;font-size:14px;color:var(--mut)}.mcl button{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:start;font-weight:700;width:100%}
+ .mcclue{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-height:64px;padding:8px 12px;border-radius:16px;background:var(--soft);margin:8px 0;font-weight:800}.mcclue .pic{width:56px;height:56px;object-fit:contain}.mcclue .big{font-size:40px}
+ .mcl{display:grid;gap:6px}.mcl summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer;color:var(--mut)}.mcl details{display:grid;gap:6px}.mcl details[open]>summary{margin-bottom:4px}.mcl h4{margin:6px 0 0;font-size:14px;color:var(--mut)}.mcl button{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:start;font-weight:700;width:100%}
  .mcl button.on{border-color:var(--brass);background:#FFF3D6}.mcl button.done{opacity:.6}.mcl .pic{width:36px;height:36px;object-fit:contain}.mcl b{min-width:22px}
  .mckb{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0}.mck{min-width:40px;min-height:48px;padding:0 8px;border-radius:10px;border:0;background:linear-gradient(#FFF8EA,#EBDDC4);box-shadow:0 3px 0 #C2AA7E;font-weight:900;font-size:19px;text-transform:uppercase;color:#313B33}
  .mck.wide{min-width:64px;font-size:14px}.mcrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}`);
@@ -71,6 +71,8 @@ G('minicrossword',{title:'Mini Crossword',subj:'Language',ages:[7,18],langs:'EN 
  const clueLang=()=>lg==='en'?'en':curLang()!==lg?curLang():'en';
  const clueText=x=>lg==='en'?MINICROSSWORD_DEF[x.v.en.toLowerCase()]:(clueLang()==='ar'?(x.v.arv||x.v.ar):x.v[clueLang()]);
  let X,ans,given,sel,dir,checks,hinted,done,marks,fb;
+ // the current clue sits above the grid; the full list is folded on phones (it would repeat that clue) and open on wide screens
+ let allOpen=(()=>{try{return matchMedia('(min-width:760px)').matches}catch(e){return false}})();
  const K=(r,c)=>r+','+c;
  function newPuzzle(){const pl=pool();X=minicrossword_build(pl,want());if(!X||X.list.length<2){ctx.el.innerHTML=`<p class="hint">${esc(T({en:'Not enough words for this language yet.',uz:'Bu til uchun soʻzlar hali yetarli emas.',ru:'Для этого языка пока мало слов.',ar:'لا توجد كلمات كافية لهذه اللغة بعد.'}))}</p>`;return}
   ans={};given=new Set();marks={};checks=0;hinted=false;done=false;fb='';
@@ -99,11 +101,12 @@ G('minicrossword',{title:'Mini Crossword',subj:'Language',ages:[7,18],langs:'EN 
    ${done?'':`<div class="mckb" ${ar?'dir="rtl" lang="ar"':`lang="${lg}"`}>${KEYS.map(k=>`<button class="mck" data-k="${esc(k)}">${esc(k)}</button>`).join('')}<button class="mck wide" data-k="back" aria-label="Delete">⌫</button></div>`}
    <div class="mcrow">${done?'':`${st<=1?`<button class="btn sm" id="mchn">${esc(T({en:'Show a letter',uz:'Harf koʻrsat',ru:'Показать букву',ar:'أظهر حرفًا'}))}</button>`:''}<button class="btn sm pri" id="mcck">${esc(T({en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقق'}))}</button>`}</div>
    <div class="fb ${fb&&!done?'bad':''}"${langAttr()}>${esc(fb)}</div></div>
-  <div class="mcl">${across?`<h4${langAttr()}>${esc(T({en:'Across',uz:'Gorizontal',ru:'По горизонтали',ar:'أفقي'}))}</h4>${lst(0)}`:''}${down?`<h4${langAttr()}>${esc(T({en:'Down',uz:'Vertikal',ru:'По вертикали',ar:'عمودي'}))}</h4>${lst(1)}`:''}</div></div></div>`;
+  <div class="mcl"><details id="mcall" ${allOpen?'open':''}><summary${langAttr()}>${esc(T({en:'All clues',uz:'Barcha topishmoqlar',ru:'Все подсказки',ar:'كل التلميحات'}))} (${X.list.length})</summary>${across?`<h4${langAttr()}>${esc(T({en:'Across',uz:'Gorizontal',ru:'По горизонтали',ar:'أفقي'}))}</h4>${lst(0)}`:''}${down?`<h4${langAttr()}>${esc(T({en:'Down',uz:'Vertikal',ru:'По вертикали',ar:'عمودي'}))}</h4>${lst(1)}`:''}</details></div></div></div>`;
   $$('[data-l]',ctx.el).forEach(b=>b.onclick=()=>{lg=b.dataset.l;p.mcLang=lg;save();sfx('tap');KEYS=[];newPuzzle()});
   $$('.mcc[data-r]',ctx.el).forEach(b=>b.onclick=()=>{if(done)return;const r=+b.dataset.r,c=+b.dataset.c;if(sel[0]===r&&sel[1]===c&&wordAt(r,c,1-dir))dir=1-dir;else{sel=[r,c];if(!wordAt(r,c,dir))dir=1-dir}sfx('tap');render()});
   $$('[data-w]',ctx.el).forEach(b=>b.onclick=()=>{if(done)return;const w=X.list[+b.dataset.w];dir=w.d;sel=[w.r,w.c];advanceFrom(w);sfx('tap');render()});
   $$('[data-k]',ctx.el).forEach(b=>b.onclick=()=>key(b.dataset.k));
+  const al=$('#mcall',ctx.el);if(al)al.ontoggle=()=>{allOpen=al.open};
   const hn=$('#mchn',ctx.el);if(hn)hn.onclick=hint;const ck=$('#mcck',ctx.el);if(ck)ck.onclick=check}
  function step(delta){const w=curWord();if(!w)return;const cs=cellsOf(w);const i=cs.findIndex(([r,c])=>r===sel[0]&&c===sel[1]);const j=i+delta;if(j>=0&&j<cs.length)sel=cs[j]}
  function key(k){if(done||!X)return;const kk=K(sel[0],sel[1]);

@@ -10,6 +10,8 @@ const lettercatch_toks=(w,l)=>{const t=[];if(l==='uz'){for(let i=0;i<w.length;){
 const LETTERCATCH_T={
  how:{en:'Drag the basket. Catch the letters of the word in order!',uz:'Savatni suring. Soʻz harflarini tartib bilan tuting!',ru:'Двигай корзинку. Лови буквы слова по порядку!',ar:'حرّك السلة. التقط حروف الكلمة بالترتيب!'},
  howD:{en:'Drag the basket. Catch the dates, skip the stones!',uz:'Savatni suring. Xurmolarni tuting, toshlardan qoching!',ru:'Двигай корзинку. Лови финики, пропускай камни!',ar:'حرّك السلة. التقط التمر واترك الحجارة!'},
+ d_letters:{en:'See a picture. Catch its letters in order to spell the word.',uz:'Rasmni koʻring. Soʻzni yozish uchun harflarni tartib bilan tuting.',ru:'Смотри на картинку. Лови буквы по порядку и собери слово.',ar:'انظر إلى الصورة والتقط حروفها بالترتيب لتكتب الكلمة.'},
+ d_dates:{en:'For little ones: catch the dates and count them. Let the stones fall.',uz:'Kichkintoylar uchun: xurmolarni tuting va sanang. Toshlarni tushib ketishiga qoʻying.',ru:'Для малышей: лови финики и считай их. Камни пропускай.',ar:'للصغار: التقط التمر وعُدّه، واترك الحجارة تسقط.'},
  letters:{en:'Letters',uz:'Harflar',ru:'Буквы',ar:'حروف'},dates:{en:'Dates',uz:'Xurmolar',ru:'Финики',ar:'تمر'},
  words:{en:'words',uz:'soʻz',ru:'слов',ar:'كلمات'},datesU:{en:'dates',uz:'xurmo',ru:'фиников',ar:'تمرات'},
  hear:{en:'Hear the word',uz:'Soʻzni eshit',ru:'Послушай слово',ar:'اسمع الكلمة'},
@@ -31,10 +33,12 @@ AG('lettercatch',{title:'Letter Catch',desc:'Drag the basket to catch falling le
  const goal=st.mode==='dates'?nDates():nWords();
  const A=arena(ctx,{W,H,mw:480,goal,unit:st.mode==='dates'?lettercatch_t('datesU'):lettercatch_t('words'),hint:L4h(st.mode==='dates'?LETTERCATCH_T.howD:LETTERCATCH_T.how)});const g=A.g; {const MW=480,ar=$('.arena',ctx.el),fh=()=>{if(ar)ar.style.setProperty('--mw',Math.round(Math.max(300,Math.min(MW,(innerHeight-250)*W/H)))+'px')};fh();addEventListener('resize',function rz(){if(!ctx.el.isConnected||!ar.isConnected){removeEventListener('resize',rz);return}fh()})}
  const ex=$('#extra',ctx.el);
- const chips=()=>{ex.innerHTML=`<div class="lcx"><div class="smr">${st.mode==='dates'?`<button class="say" id="lcsayd">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(lettercatch_t('hear'))}</span></button>`:''}${st.mode==='letters'?`<button class="say" id="lcsay">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(lettercatch_t('hear'))}</span></button>`:''}${['letters','dates'].map(m=>`<button class="gc ${st.mode===m?'on':''}" data-m="${m}">${esc(lettercatch_t(m))}</button>`).join('')}</div>
+ const LM=['letters','dates'].map(id=>({id,t:LETTERCATCH_T[id],d:LETTERCATCH_T['d_'+id]}));
+ {const top=document.createElement('div');top.innerHTML=actModes({modes:LM,cur:st.mode,big:!!ctx.pre});ctx.el.prepend(top);
+  actModesBind(top,{modes:LM,onPick:id=>{if(st.mode===id)return;st.mode=id;save();ACT.lettercatch.run(ctx)}})}
+ const chips=()=>{ex.innerHTML=`<div class="lcx"><div class="smr">${st.mode==='dates'?`<button class="say" id="lcsayd">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(lettercatch_t('hear'))}</span></button>`:''}${st.mode==='letters'?`<button class="say" id="lcsay">${typeof SPK!=='undefined'?SPK:''}<span class="lbl">${esc(lettercatch_t('hear'))}</span></button>`:''}</div>
   ${st.mode==='letters'&&!ctx.fixed?`<div class="smr"><span class="small muted">${esc(lettercatch_t('lang'))}</span>${Object.keys(LANGS).map(l=>`<button class="gc ${st.lang===l?'on':''}" data-l="${l}"${l==='ar'?' lang="ar"':''}>${esc(LANGS[l])}</button>`).join('')}</div>`:''}</div>`;
   // mode change rebuilds the game (goal and unit differ); language change starts a new word
-  $$('[data-m]',ex).forEach(b=>b.onclick=()=>{if(st.mode===b.dataset.m)return;st.mode=b.dataset.m;save();ACT.lettercatch.run(ctx)});
   $$('[data-l]',ex).forEach(b=>b.onclick=()=>{st.lang=b.dataset.l;save();chips();newWord();if(!A.running)drawOnly()});
   const sb=$('#lcsay',ex);if(sb)sb.onclick=()=>{if(R.word)say(R.word.w,R.word.l)};const sd=$('#lcsayd',ex);if(sd)sd.onclick=()=>say(L4(LETTERCATCH_T.catchN).replace('{n}',nDates()),curLang())};
  const R={boost:1,bx:W/2,tx:W/2,tiles:[],parts:[],spawn:0,word:null,got:0,done:0,count:0,t:0,flash:0,pause:0,used:{}};

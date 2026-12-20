@@ -4,9 +4,9 @@ G('market',{title:'Market Stall',subj:'Money',desc:'Sell, shop with a budget, sa
  .mk .till{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-end;margin:12px 0}
  .mk .mon{display:inline-flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:60px;min-height:60px;padding:4px;border:0;background:none;font-weight:800;color:var(--ink);cursor:pointer}
  .mk .mon small{font-size:11px;font-weight:700;color:var(--mut)}.mk.pre .mon{min-width:76px;min-height:76px}
- .mk .note{display:grid;place-items:center;width:84px;height:42px;border-radius:6px;background:linear-gradient(135deg,#9DB38F,#6F8A62);border:2px solid #4E6545;color:#fff;font-size:18px;font-weight:900;box-shadow:inset 0 0 0 3px rgb(255 255 255/.25)}
+ .mk .mknote{display:grid;place-items:center;width:84px;height:42px;border-radius:6px;background:linear-gradient(135deg,#9DB38F,#6F8A62);border:2px solid #4E6545;color:#fff;font-size:18px;font-weight:900;box-shadow:inset 0 0 0 3px rgb(255 255 255/.25)}
  .mk .tray{min-height:68px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center}
- .mk .tray .mon{min-width:56px;min-height:56px}.mk .tray .note{width:70px;height:36px;font-size:15px}
+ .mk .tray .mon{min-width:56px;min-height:56px}.mk .tray .mknote{width:70px;height:36px;font-size:15px}
  .mk .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
  .mk .tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;min-height:96px;border:2px solid var(--line);border-radius:18px;background:var(--card);font-weight:800;text-align:center;color:var(--ink)}
  .mk .tile .pic{width:44px;height:44px}.mk .tile small{font-weight:600;color:var(--mut);font-size:12px}.mk .tile.on{border-color:var(--brass);background:var(--soft)}.mk .tile.ok{border-color:var(--ok);background:var(--okbg)}.mk .tile.no{border-color:var(--bad);background:var(--badbg)}
@@ -19,7 +19,7 @@ G('market',{title:'Market Stall',subj:'Money',desc:'Sell, shop with a budget, sa
  .mk .dots{display:flex;gap:6px;justify-content:center;margin:4px 0}.mk .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.mk .dots i.f{background:var(--brass)}
  .mk .ledger{max-width:420px;margin:10px auto;border:2px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card)}.mk .ledger div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line)}
  .mk .lesson{border-inline-start:4px solid var(--brass);padding:8px 12px;background:var(--soft);border-radius:10px;margin:10px auto;max-width:560px}
- .mk .modes{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}`);
+ .mk .tile.mkh{display:none}.mk .modes{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}`);
  const t4=(en,uz,ru,ar)=>L4({en,uz,ru,ar}),lg=curLang(),AR=lg==='ar',pre=isPreReader(ctx.p);
  const age=ctx.p.age!=null?ctx.p.age:(ctx.grade||0)+6;
  const m=c=>c%100===0?'$'+c/100:'$'+(c/100).toFixed(2), mc=c=>c<100?c+'¢':m(c);
@@ -44,7 +44,7 @@ G('market',{title:'Market Stall',subj:'Money',desc:'Sell, shop with a budget, sa
   100:['note',0,0,['one dollar','bir dollar','один доллар','دولار واحد']],500:['note',0,0,['five dollars','besh dollar','пять долларов','خمسة دولارات']],1000:['note',0,0,['ten dollars','oʻn dollar','десять долларов','عشرة دولارات']],2000:['note',0,0,['twenty dollars','yigirma dollar','двадцать долларов','عشرون دولارًا']]};
  const centW=c=>t4(c===1?'1 cent':c+' cents',c+' sent',c+(c===1?' цент':' центов'),c+' سنت');
  const mname=d=>g4(MON[d][3])+(d<100?', '+centW(d):'');
- const monPic=(d,sm)=>{const o=MON[d];if(o[0]==='note')return `<span class="note">$${d/100}</span>`;const s=Math.round(o[2]*(sm?.8:1));
+ const monPic=(d,sm)=>{const o=MON[d];if(o[0]==='note')return `<span class="mknote">$${d/100}</span>`;const s=Math.round(o[2]*(sm?.8:1));
   return `<svg viewBox="0 0 40 40" width="${s}" height="${s}" aria-hidden="true"><defs><radialGradient id="mg${d}" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="${o[0]}"/><stop offset="1" stop-color="${o[1]}"/></radialGradient></defs><circle cx="20" cy="20" r="19" fill="url(#mg${d})" stroke="${o[1]}" stroke-width="1.5"/><circle cx="20" cy="20" r="15" fill="none" stroke="${o[1]}" stroke-width="1" stroke-dasharray="1.5 1.5" opacity=".7"/><path d="M20 6l1.6 3-1.6 1-1.6-1zM20 34l1.6-3-1.6-1-1.6 1z" fill="${o[1]}" opacity=".6"/><text x="20" y="24.5" text-anchor="middle" font-size="12" font-weight="900" fill="#3A2F1F" font-family="system-ui,sans-serif">${d}¢</text></svg>`};
  const monBtn=(d,attr,sm)=>`<button class="mon" ${attr} aria-label="${esc(mname(d))}">${monPic(d,sm)}${sm?'':`<small>${esc(g4(MON[d][3]))}</small>`}</button>`;
  const greedy=(v,den)=>{const out=[];[...den].sort((a,b)=>b-a).forEach(d=>{while(v>=d){out.push(d);v-=d}});return v?null:out};
@@ -61,13 +61,16 @@ G('market',{title:'Market Stall',subj:'Money',desc:'Sell, shop with a budget, sa
  const icon={'🏪':sk('building'),'👛':pic('👛'),'🏺':'🏺','🎁':pic('🎁'),'⚖':'⚖️','🏷':'🏷️','🪙':isc(1)};
  const avail=MODES.filter(x=>age>=x[4]&&!(pre&&x[4]>5));
  let mode=avail.length===1?'sell':null,tries=0,day={n:0,inn:0,chg:0,cost:0},rot=0,state={};
- const root=(inner,extra='')=>{ctx.el.innerHTML=`<div class="mk${pre?' pre':''}" ${AR?'dir="rtl" lang="ar"':''}>${avail.length>1&&mode?`<div class="modes"><button class="btn sm" id="mkm">☰ ${t4('Modes','Rejimlar','Режимы','الأوضاع')}</button><b class="small muted">${esc(g4(MODES.find(x=>x[0]===mode)[2]))}</b></div>`:''}${inner}</div>`;const b=$('#mkm',ctx.el);if(b)b.onclick=()=>{sfx('tap');mode=null;next()}};
+ const root=(inner,extra='')=>{ctx.el.innerHTML=`<div class="mk${pre?' pre':''}" ${AR?'dir="rtl" lang="ar"':''}>${avail.length>1&&mode?`<div class="modes"><button class="btn sm" id="mkm">☰ ${t4('Other games','Boshqa oʻyinlar','Другие игры','ألعاب أخرى')}</button><b class="small muted">${esc(g4(MODES.find(x=>x[0]===mode)[2]))}</b></div>`:''}${inner}</div>`;const b=$('#mkm',ctx.el);if(b)b.onclick=()=>{sfx('tap');mode=null;next()}};
  const fb=(t,ok)=>{const f=$('#fb',ctx.el);if(!f)return;f.className='fb '+(ok?'good':'bad');f.innerHTML=t;if(pre||ctx.L===0)sp(t)};
  const fail=(msg,nx)=>{if(pre){setTimeout(nx,2200)}else ctx.lose(msg,nx)};
  function next(){tries=0;if(!mode)return menu();({sell,shop,jar,give,honest,pct,coins})[mode]()}
  function menu(){const t=t4('What shall we do at the market today?','Bugun bozorda nima qilamiz?','Чем займёмся на рынке сегодня?','ماذا نفعل في السوق اليوم؟');
-  root(`<div class="awn"></div><p class="prompt">${t} ${listen(t)}</p><div class="tiles">${avail.map(x=>`<button class="tile" data-mode="${x[0]}"><span style="font-size:36px">${icon[x[1]]}</span>${esc(g4(x[2]))}<small>${esc(g4(x[3]))}</small></button>`).join('')}</div>`);
-  $$('[data-mode]',ctx.el).forEach(b=>b.onclick=()=>{sfx('tap');mode=b.dataset.mode;if(pre)sp(b.textContent);next()});if(pre)sp(t)}
+  // at most 4 choices at once: Sell + Shop, then the newest ones for this age; the rest wait behind "More games"
+  const top=avail.length<=4?avail.map(x=>x[0]):['sell','shop',...avail.filter(x=>x[0]!=='sell'&&x[0]!=='shop').sort((a,b)=>b[4]-a[4]).slice(0,2).map(x=>x[0])];
+  root(`<div class="awn"></div><p class="prompt">${t} ${listen(t)}</p><div class="tiles">${avail.map(x=>`<button class="tile${top.includes(x[0])?'':' mkh'}" data-mode="${x[0]}"><span style="font-size:36px">${icon[x[1]]}</span>${esc(g4(x[2]))}<small>${esc(g4(x[3]))}</small></button>`).join('')}</div>${avail.length>top.length?`<p style="text-align:center;margin-top:10px"><button class="btn" id="mkmore">${esc(L4(MX_MORE))}</button></p>`:''}`);
+  $$('[data-mode]',ctx.el).forEach(b=>b.onclick=()=>{sfx('tap');mode=b.dataset.mode;if(pre)sp(b.textContent);next()});if(pre)sp(t);
+  const mm=$('#mkmore',ctx.el);if(mm)mm.onclick=()=>{sfx('tap');$$('.mkh',ctx.el).forEach(x=>x.classList.remove('mkh'));mm.parentNode.remove()}}
  // generic question: tap = speak + select, Submit = grade
  function ask({head='',q,opts,r,ex,ok,big}){let sel=-1;
   root(`${head}<p class="prompt">${q} ${listen(q)}</p><div class="opts ${big?'big':''}">${opts.map((o,i)=>`<button class="opt" data-o="${i}">${o}</button>`).join('')}</div><div class="row" style="justify-content:center"><button class="btn pri" id="sub">${t4('Submit','Javob berish','Ответить','إرسال')}</button></div><div class="fb" id="fb" style="text-align:center"></div>`);

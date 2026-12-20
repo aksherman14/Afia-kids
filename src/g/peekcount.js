@@ -27,7 +27,7 @@ G('peekcount',{title:'Peek-and-Count Friends',subj:'Math',ages:[2,5],
   win:{en:'Great looking and counting!',uz:'Zoʻr qaradingiz va sanadingiz!',ru:'Отлично посмотрел и посчитал!',ar:'نظر وعدّ رائعان!'},
   coplay:{en:'Hold up the same number of fingers together. Count them out loud.',uz:'Birga xuddi shuncha barmoqni koʻrsating. Ularni ovoz chiqarib sanang.',ru:'Покажите вместе столько же пальцев. Посчитайте вслух.',ar:'ارفعوا معًا العدد نفسه من الأصابع. عدّوها بصوت عالٍ.'},
  };
- const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),lang=curLang(),LA=langAttr();
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=mxLife(ctx),lang=curLang(),LA=langAttr();
  const FR=['dates','camel','duck','apple','rabbit','orange','hen','sheep'];
  const tr=()=>tier(ctx,3);// 0 objects · 1 dots · 2 numerals
  const maxN=()=>age<=3?3:age===4?5:tr()===2?8:6;

@@ -99,7 +99,7 @@ G('moonwatch',{title:'Moon Watch',subj:'Science',ages:[6,12],desc:'Watch the Moo
  const pre=ctx.pre,lang=curLang(),T=k=>la4(MW_T[k]),rib=tl4('Read it to me','Oʻqib ber','Прочитай мне','اقرأ لي');
  let mode='chal',timer=0;const stop=()=>{clearInterval(timer);timer=0};
  const onP=()=>{stop();if(!ctx.el.isConnected)removeEventListener('llc-pause',onP)};addEventListener('llc-pause',onP);
- const shell=()=>{ctx.el.innerHTML=`<div class="mww ${pre?'mwbig labbig':''}"${labDir()}><div class="seg labm" role="tablist">${[['chal',T('chal')],['diary',T('diary')]].map(([k,n])=>`<button class="${k===mode?'on':''}" data-m="${k}" aria-pressed="${k===mode}">${esc(n)}</button>`).join('')}</div><div id="mwb"></div></div>`;
+ const shell=()=>{ctx.el.innerHTML=`<div class="mww ${pre?'mwbig labbig':''}"${labDir()}>${pickModes([{id:'chal',n:MW_T.chal,d:['Put the moon shapes in order through the month, then answer questions.','Oy shakllarini oy davomidagi tartibda joylang, soʻng savollarga javob bering.','Расставь фазы Луны по порядку за месяц, потом ответь на вопросы.','رتّب أشكال القمر خلال الشهر، ثم أجب عن الأسئلة.']},{id:'diary',n:MW_T.diary,d:['Move through the days of the month and watch the moon change.','Oy kunlari boʻylab yuring va Oy qanday oʻzgarishini kuzating.','Листай дни месяца и смотри, как меняется Луна.','تنقّل بين أيام الشهر وشاهد كيف يتغيّر القمر.']}],mode,{attr:'m'})}<div id="mwb"></div></div>`;
   $$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{stop();mode=b.dataset.m;sfx('tap');shell()});mode==='diary'?diary():challenge()};
  // ---- diary ----
  function diary(){const box=$('#mwb',ctx.el);let d=+(ctx.p.mwDay||1);

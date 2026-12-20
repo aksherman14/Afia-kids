@@ -3,20 +3,33 @@ const tbLA=()=>curLang()==='ar'?' dir="rtl" lang="ar"':'';
 const tbF=(o,...a)=>L4(o).replace(/\{(\d)\}/g,(m,i)=>a[i]);
 const tbAge=ctx=>ctx.p&&ctx.p.age!=null?ctx.p.age:[5,9,12,15][ctx.L]||8;
 const TB_LISTEN={en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'};
-function tbPrompt(text,sub){return `<div class="tbp"><p class="prompt"${tbLA()}>${esc(text)}</p>${sayBtn(text,curLang(),L4(TB_LISTEN))}</div>${sub?`<p class="hint"${tbLA()} style="margin-top:-6px">${sub}</p>`:''}`}
+function tbPrompt(text,sub,spoken){return `<div class="tbp"><p class="prompt"${tbLA()}>${esc(text)}</p>${sayBtn(spoken||text,curLang(),L4(TB_LISTEN))}</div>${sub?`<p class="hint"${tbLA()} style="margin-top:-6px">${sub}</p>`:''}`}
 function tbAuto(ctx,text){if(isPreReader(ctx.p))setTimeout(()=>say(text,curLang()),250)}
-function tbModeBar(ctx,key,list,cur,extra=''){return list.length<2&&!extra?'':`<div class="tbm">${list.map(([id,l])=>`<button class="chip${id===cur?' on':''}" data-m="${id}">${esc(L4(l))}</button>`).join('')}${extra}</div>`}
-function tbBindModes(ctx,key,set){$$('.tbm [data-m]',ctx.el).forEach(b=>b.onclick=()=>{sfx('tap');ctx.p.gm=ctx.p.gm||{};ctx.p.gm[key]=b.dataset.m;save();set(b.dataset.m)})}
+// Shared mode picker (Math group): list = [[id,label,desc?],...] ordered best-fit first.
+// 4 or fewer modes: all shown. More: the first 3 (or 2 + the selected one) and one "More games" chip that shows the rest.
+// Under the chips, one line says what the selected mode does. `extra` (toggles such as a timer) goes on its own row.
+const MX_MORE={en:'More games ▾',uz:'Boshqa oʻyinlar ▾',ru:'Ещё игры ▾',ar:'ألعاب أخرى ▾'};
+function mxModeBar(list,cur,extra=''){if((!list||list.length<2)&&!extra)return '';list=list||[];const many=list.length>4;let vis=list.slice(0,3).map(m=>m[0]);if(many&&!vis.includes(cur))vis=[...vis.slice(0,2),cur];
+ const d=(list.find(m=>m[0]===cur)||[])[2];
+ return `<div class="mxw">${list.length>1?`<div class="mxm" role="group">${list.map(([id,l])=>`<button type="button" class="chip${id===cur?' on':''}${many&&!vis.includes(id)?' mxh':''}" data-mx="${id}" aria-pressed="${id===cur}">${esc(L4(l))}</button>`).join('')}${many?`<button type="button" class="chip mxmore" data-mxmore aria-expanded="false">${esc(L4(MX_MORE))}</button>`:''}</div>`:''}${d&&list.length>1?`<p class="mxd"${tbLA()}>${esc(L4(d))}</p>`:''}${extra?`<div class="mxx">${extra}</div>`:''}</div>`}
+function mxBindModes(root,onPick){$$('[data-mx]',root).forEach(b=>b.onclick=()=>{sfx('tap');onPick(b.dataset.mx)});const m=$('[data-mxmore]',root);if(m)m.onclick=()=>{sfx('tap');$$('.mxh',root).forEach(x=>x.classList.remove('mxh'));m.remove()}}
+// Timers for the kit14 games that survive the "How to play" card: K14.life() clears every pending timer on 'llc-pause',
+// which the How card fires as it opens, so a peek/demo that was waiting never finished (dead end on first play).
+function mxLife(ctx){const alive=()=>ctx.el.isConnected;let ts=[];return{alive,later(f,ms){const h=setTimeout(()=>{ts=ts.filter(x=>x!==h);if(alive())f()},ms);ts.push(h);return h},stop(){ts.forEach(clearTimeout);ts=[]}}}
+function tbModeBar(ctx,key,list,cur,extra=''){return mxModeBar(list,cur,extra)}
+function tbBindModes(ctx,key,set){mxBindModes(ctx.el,m=>{ctx.p.gm=ctx.p.gm||{};ctx.p.gm[key]=m;save();set(m)})}
 const tbFb=(cls,text)=>{const f=$('#fb');if(f){f.className='fb '+cls;f.innerHTML=`<span${tbLA()}>${esc(text)}</span>`}};
 css('tbcss',`.tbp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.tbp .prompt{margin:0;flex:1;min-width:180px}
- .tbm{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:4px;scrollbar-width:none}.tbm .chip{flex:none;max-width:none}.tbm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}`);
+ .tbm{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:4px;scrollbar-width:none}.tbm .chip{flex:none;max-width:none}.tbm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ .mxw{margin:0 0 8px}.mxm,.mxx{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.mxm .chip,.mxx .chip{max-width:100%;flex:none}.mxm .chip.on,.mxx .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}.mxm .mxh{display:none}.mxm .mxmore{border-style:dashed;color:var(--mut)}
+ .mxd{margin:6px auto 0;max-width:520px;text-align:center;font-size:14px;line-height:1.35;color:var(--mut)}.mxx{margin-top:6px}`);
 
 // ---------- Number Trails ----------
 const TRT={
  path:{en:'Trail',uz:'Yoʻl',ru:'Тропа',ar:'المسار'},walk:{en:'Camel Walk',uz:'Tuya yurishi',ru:'Прогулка верблюда',ar:'مشي الجمل'},
  down:{en:'Countdown',uz:'Teskari sanash',ru:'Обратный отсчёт',ar:'العد التنازلي'},oe:{en:'Odd & Even',uz:'Toq va juft',ru:'Чётные и нечётные',ar:'فردي وزوجي'},
  nl:{en:'Number–Letter',uz:'Son–harf',ru:'Число–буква',ar:'رقم–حرف'},hid:{en:'Path Puzzle',uz:'Yoʻl jumbogʻi',ru:'Головоломка-путь',ar:'لغز المسار'},
- beat:{en:'Beat your trail',uz:'Oʻz rekordingni yangila',ru:'Побей свой рекорд',ar:'تحدَّ رقمك'},
+ beat:{en:'⏱ Beat your time',uz:'⏱ Vaqtingni yangila',ru:'⏱ Побей своё время',ar:'⏱ تحدَّ وقتك'},
  tapN:{en:'Tap 1 to {0} in order',uz:'1 dan {0} gacha tartib bilan bosing',ru:'Нажимай от 1 до {0} по порядку',ar:'اضغط من 1 إلى {0} بالترتيب'},
  tapDown:{en:'Count down! Tap {0} down to {1}',uz:'Teskari sanang! {0} dan {1} gacha bosing',ru:'Обратный отсчёт! Нажимай от {0} до {1}',ar:'عُدّ تنازليًا! اضغط من {0} إلى {1}'},
  tapBy:{en:'Count down by {2}s! Tap {0} down to {1}',uz:'{2} tadan teskari sanang: {0} dan {1} gacha',ru:'Считай назад по {2}: от {0} до {1}',ar:'عُدّ تنازليًا بخطوة {2}: من {0} إلى {1}'},
@@ -78,6 +91,13 @@ G('trails',{title:'Number Trails',subj:'Math',desc:'Tap tiles in the right order
  if(ag<=7||ctx.L<=1)modes.push(['down',TRT.down]);
  if(ag>=5&&ag<=8||ctx.L===1)modes.push(['oe',TRT.oe]);
  if(ag>=7||ctx.L>=1){modes.push(['nl',TRT.nl]);modes.push(['hid',TRT.hid])}
+ const TRD={path:{en:'Read the task, then tap the tiles one by one in that order.',uz:'Topshiriqni oʻqing, keyin kataklarni shu tartibda birma-bir bosing.',ru:'Прочитай задание и нажимай плитки по одной в этом порядке.',ar:'اقرأ المهمة، ثم اضغط المربعات واحدًا تلو الآخر بهذا الترتيب.'},
+  walk:{en:'Walk the camel along a number line, 1 or 2 steps at a time.',uz:'Tuyani sonlar chizigʻi boʻylab 1 yoki 2 qadamdan yurgizing.',ru:'Веди верблюда по числовой прямой, по 1 или 2 шага.',ar:'امشِ بالجمل على خط الأعداد، خطوة أو خطوتين في كل مرة.'},
+  down:{en:'Count backwards: tap from the biggest number to the smallest.',uz:'Teskari sanang: eng katta sondan eng kichigiga bosing.',ru:'Считай назад: нажимай от большего числа к меньшему.',ar:'عُدّ للخلف: اضغط من أكبر رقم إلى أصغره.'},
+  oe:{en:'Two trails: first the odd numbers 1, 3, 5…, then the even ones 2, 4, 6…',uz:'Ikki yoʻl: avval toq sonlar 1, 3, 5…, keyin juftlari 2, 4, 6…',ru:'Две тропы: сначала нечётные 1, 3, 5…, потом чётные 2, 4, 6…',ar:'مساران: أولًا الأعداد الفردية 1، 3، 5…، ثم الزوجية 2، 4، 6…'},
+  nl:{en:'Switch between numbers and letters: 1, A, 2, B, 3, C…',uz:'Son va harfni almashtiring: 1, A, 2, B, 3, D…',ru:'Чередуй числа и буквы: 1, А, 2, Б, 3, В…',ar:'بدّل بين الأرقام والحروف: 1، أ، 2، ب، 3، ت…'},
+  hid:{en:'Fill the empty squares so each number touches the one before it.',uz:'Boʻsh kataklarni toʻldiring: har bir son oldingisiga tegib tursin.',ru:'Заполни пустые клетки так, чтобы каждое число касалось предыдущего.',ar:'املأ المربعات الفارغة بحيث يلمس كل رقم الرقمَ الذي قبله.'}};
+ modes.forEach(m=>m[2]=TRD[m[0]]);
  let mode=(p.gm&&p.gm.trails)||'path';if(!modes.some(m=>m[0]===mode))mode='path';
  const canBeat=ag>=8;
  let mist,timer=null,t0=0;

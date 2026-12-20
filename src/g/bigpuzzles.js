@@ -54,6 +54,7 @@ G('bigpuzzles',{title:'Big Piece Puzzles',subj:'Little ones',ages:[2,5],
  .bpz-pc{position:absolute;left:0;top:0;background-repeat:no-repeat;transform-origin:0 0;cursor:grab;filter:drop-shadow(0 3px 4px rgb(0 0 0/.28));transition:transform .28s cubic-bezier(.2,.8,.3,1.2);will-change:transform;touch-action:none}
  .bpz-pc.drag{transition:none;cursor:grabbing;filter:drop-shadow(0 10px 12px rgb(0 0 0/.3));z-index:50}
  .bpz-pc.in{filter:none;cursor:default;z-index:1;pointer-events:none}
+ .bpz-pc.nudge{animation:bpzNudge .8s 3}@keyframes bpzNudge{50%{filter:drop-shadow(0 0 10px #E0A526) drop-shadow(0 0 4px #E0A526)}}
  .bpz.done .bpz-board{box-shadow:0 0 0 5px #E0A526,0 8px 30px rgb(224 165 38/.45);transition:box-shadow .4s}
  .bpz-name{text-align:center;font-weight:900;font-size:clamp(20px,4vw,28px);margin:10px 0 0;min-height:1.3em}
  @media (prefers-reduced-motion:reduce){.bpz-pc{transition:none}}`);
@@ -84,7 +85,10 @@ G('bigpuzzles',{title:'Big Piece Puzzles',subj:'Little ones',ages:[2,5],
   pieces.forEach(pc=>{const d=document.createElement('div');d.className='bpz-pc';d.setAttribute('role','button');d.setAttribute('aria-label',T({en:'puzzle piece',uz:'boshqotirma boʻlagi',ru:'кусочек пазла',ar:'قطعة أحجية'}));pc.el=d;bind(pc)});
   layout();
   pieces.forEach(pc=>wrapEl.appendChild(pc.el));
-  autoSay(prompt,lg)}
+  autoSay(prompt,lg);idle(1)}
+ let idleT=0,nudges=0;function idle(fresh){if(fresh)nudges=0;clearTimeout(idleT);if(nudges>=3)return;idleT=setTimeout(()=>{if(!ctx.el.isConnected||done||!wrapEl||!wrapEl.isConnected)return;
+  if(document.hidden||pieces.some(x=>x.drag)){idle();return}const pc=pieces.find(x=>!x.in);if(!pc)return;
+  nudges++;pc.el.classList.add('nudge');setTimeout(()=>pc.el.classList.remove('nudge'),2400);hint(pc);idle()},8000)}
  function pathOf(pc,pw,ph,tb){const x0=tb,y0=tb,x1=tb+pw,y1=tb+ph,k=tb*.9;
   return `M${x0} ${y0}`+bigpuzzles_edge(x0,y0,x1,y0,pc.top*k)+bigpuzzles_edge(x1,y0,x1,y1,pc.rig*k)+bigpuzzles_edge(x1,y1,x0,y1,pc.bot*k)+bigpuzzles_edge(x0,y1,x0,y0,pc.lef*k)+'Z'}
  function layout(){if(!wrapEl||!wrapEl.isConnected)return;const [R,C]=GRID;
@@ -121,10 +125,10 @@ G('bigpuzzles',{title:'Big Piece Puzzles',subj:'Little ones',ages:[2,5],
   d.onpointerdown=e=>{if(pc.in||done||ctx.busy||pid!==null)return;e.preventDefault();pid=e.pointerId;try{d.setPointerCapture(pid)}catch(_){}
    const [x,y]=pt(e);sx=x;sy=y;moved=false;rx=(x-pc.x)/pc.sc;ry=(y-pc.y)/pc.sc;pc.drag=true;d.classList.add('drag');
    // grow to full size around the finger
-   setPos(pc,x-rx,y-ry,1);sfx('tap')};
+   setPos(pc,x-rx,y-ry,1);sfx('tap');idle(1)};
   d.onpointermove=e=>{if(e.pointerId!==pid||!pc.drag)return;const [x,y]=pt(e);if(Math.hypot(x-sx,y-sy)>6)moved=true;setPos(pc,x-rx,y-ry,1)};
   const up=e=>{if(e.pointerId!==pid)return;pid=null;if(!pc.drag)return;pc.drag=false;d.classList.remove('drag');
-   if(!moved){toTray(pc);hint(pc);miss++;return}
+   if(!moved){toTray(pc);hint(pc);return}
    const dist=Math.hypot(pc.x-pc.tx,pc.y-pc.ty);
    if(dist<snapF*Math.min(geo.pw,geo.ph)+geo.tb){pc.in=true;d.classList.add('in');setPos(pc,pc.tx,pc.ty,1);sfx('pop');placed++;
     if(placed===pieces.length)finish()}

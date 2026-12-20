@@ -26,7 +26,9 @@ const JOB_T={
  none:{en:'No jobs match. Try another word.',uz:'Mos kasb topilmadi.',ru:'Ничего не найдено.',ar:'لا توجد نتائج.'},
  count:{en:'jobs',uz:'kasb',ru:'профессий',ar:'مهنة'},
  listen:{en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'},
- next:{en:'Next',uz:'Keyingi',ru:'Далее',ar:'التالي'}
+ next:{en:'Next',uz:'Keyingi',ru:'Далее',ar:'التالي'},
+ intro:{en:'Tap a job to read about it. Tap ♡ to keep the ones you love. Not sure? Tap “Help me choose”.',uz:'Kasb haqida oʻqish uchun uni bosing. Yoqqanini ♡ bilan saqlang. Bilmasangiz — “Tanlashga yordam ber”ni bosing.',ru:'Нажми на профессию, чтобы прочитать о ней. ♡ — сохранить любимые. Не знаешь? Нажми «Помоги выбрать».',ar:'اضغط على مهنة لتقرأ عنها، واضغط ♡ لتحفظ ما تحب. لست متأكدًا؟ اضغط «ساعدني في الاختيار».'},
+ more:{en:'Show all {n} jobs',uz:'Barcha {n} kasbni koʻrsatish',ru:'Показать все {n} профессий',ar:'اعرض كل المهن ({n})'}
 };
 const JOB_LI={en:1,uz:2,ru:3,ar:4};
 const jobTier=p=>{const a=+(p&&p.age)||8;return a<=8?0:a<=12?1:2};
@@ -85,9 +87,11 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   const norm=s=>String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f\u064b-\u0652ʻʼ'’]/g,'');
   const list=()=>{st.v='list';
    const q=norm(st.q||'');let js=JOBS.filter(j=>(!st.c||(st.c==='dreams'?isD(j.id):j.c===st.c))&&(!q||norm(j.t.join(' ')+' '+j.y[JOB_LI[l]-1]).includes(q)));
-   el.innerHTML=`<div class="jb-top"><input id="jbq" type="search" placeholder="${esc(T('search'))}" value="${esc(st.q||'')}"${la} aria-label="${esc(T('search'))}"><button class="btn" id="jbquiz"${la}>🧭 ${esc(T('quiz'))}</button></div>
+   const cut=!q&&!st.c&&!st.all&&js.length>24,shown=cut?js.slice(0,24):js;
+    el.innerHTML=`<p class="muted small" style="margin:0 0 8px"${la}>${esc(T('intro'))}</p><div class="jb-top"><input id="jbq" type="search" placeholder="${esc(T('search'))}" value="${esc(st.q||'')}"${la} aria-label="${esc(T('search'))}"><button class="btn" id="jbquiz"${la}>🧭 ${esc(T('quiz'))}</button></div>
    <div class="jb-chips" role="tablist"><button data-c="" class="${!st.c?'on':''}"${la}>${esc(T('all'))} · ${JOBS.length}</button><button data-c="dreams" class="${st.c==='dreams'?'on':''}"${la}>♥ ${esc(T('dreams'))}${p.dreams.length?' · '+p.dreams.length:''}</button>${JOB_CATS.map(c=>`<button data-c="${c[0]}" class="${st.c===c[0]?'on':''}"${la}>${c[1]} ${esc(c[1+JOB_LI[l]])}</button>`).join('')}</div>
-   ${st.c==='dreams'&&!js.length?`<div class="empty"${la}>${esc(T('nodreams'))}</div>`:`<div class="jb-grid">${js.map(card).join('')||`<div class="empty"${la}>${esc(T('none'))}</div>`}</div>`}`;
+   ${st.c==='dreams'&&!js.length?`<div class="empty"${la}>${esc(T('nodreams'))}</div>`:`<div class="jb-grid">${shown.map(card).join('')||`<div class="empty"${la}>${esc(T('none'))}</div>`}</div>${cut?`<p style="text-align:center;margin-top:12px"><button class="btn" id="jball"${la}>${esc(T('more').replace('{n}',js.length))}</button></p>`:''}`}`;
+    if($('#jball',el))$('#jball',el).onclick=()=>{st.all=1;list()};
    const inp=$('#jbq',el);inp.oninput=()=>{st.q=inp.value;const pos=inp.selectionStart;list();const n=$('#jbq',el);n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
    $$('[data-c]',el).forEach(b=>b.onclick=()=>{st.c=b.dataset.c;list()});
    $$('[data-j]',el).forEach(b=>b.onclick=()=>show(b.dataset.j));$('#jbquiz',el).onclick=()=>quiz(0,{});

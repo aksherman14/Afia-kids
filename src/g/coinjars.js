@@ -44,7 +44,7 @@ G('coinjars',{title:'Coin Jars',subj:'Money',ages:[3,6],
  .cj-lab{display:flex;align-items:center;gap:4px;font-weight:800;font-size:clamp(12px,3vw,15px);text-align:center;line-height:1.1}.cj-lab svg{width:26px;height:26px;flex:none;border-radius:50%}
  .cj-jar.sel .cj-glass{filter:drop-shadow(0 0 8px #E0A526)}.cj-jar.full .cj-glass{filter:drop-shadow(0 0 7px var(--ok))}
  .cj-jar.bump{animation:cjBump .4s}@keyframes cjBump{30%{transform:translateX(-6px)}60%{transform:translateX(6px)}}
- .cj-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px;border-radius:20px;background:color-mix(in srgb,var(--soft) 60%,transparent);min-height:96px}
+ .cj-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px;border-radius:20px;background:color-mix(in srgb,var(--soft) 60%,transparent);min-height:96px}.cj-tray[hidden]{display:none}
  .cj-coin{width:var(--cd);height:var(--cd);min-width:72px;min-height:72px;border:0;background:none;padding:0;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;transition:transform .15s}
  .cj-coin .cjc{pointer-events:none;filter:drop-shadow(0 3px 2px rgb(0 0 0/.25))}
  .cj-coin.sel{transform:translateY(-8px) scale(1.08)}.cj-coin.sel .cjc{filter:drop-shadow(0 0 6px #E0A526)}

@@ -10,6 +10,8 @@ const BT={
  weigh:{en:'Weigh it',uz:'Tortib koʻr',ru:'Взвесить',ar:'زِن'},totals:{en:'Show totals',uz:'Jamini koʻrsat',ru:'Показать суммы',ar:'أظهر المجموع'},
  lHeavy:{en:'The left side is heavier.',uz:'Chap tomon ogʻirroq.',ru:'Левая сторона тяжелее.',ar:'الجهة اليسرى أثقل.'},rHeavy:{en:'The right side is heavier.',uz:'Oʻng tomon ogʻirroq.',ru:'Правая сторона тяжелее.',ar:'الجهة اليمنى أثقل.'},
  lr:{en:'Left = {0}, right = {1}.',uz:'Chap = {0}, oʻng = {1}.',ru:'Слева = {0}, справа = {1}.',ar:'اليسار = {0}، اليمين = {1}.'},
+ tryUp:{en:'Try a bigger x.',uz:'Kattaroq x ni sinang.',ru:'Попробуй x побольше.',ar:'جرّب x أكبر.'},tryDown:{en:'Try a smaller x.',uz:'Kichikroq x ni sinang.',ru:'Попробуй x поменьше.',ar:'جرّب x أصغر.'},
+ tryMoreW:{en:'Put more on the right.',uz:'Oʻngga koʻproq qoʻying.',ru:'Положи справа больше.',ar:'ضع أكثر في اليمين.'},tryLessW:{en:'Take some off the right.',uz:'Oʻngdan biroz oling.',ru:'Убери немного справа.',ar:'أزل بعضها من اليمين.'},
  bal:{en:'Balanced!',uz:'Teng boʻldi!',ru:'Равновесие!',ar:'توازن!'},balX:{en:'x = {0}. Balanced!',uz:'x = {0}. Teng boʻldi!',ru:'x = {0}. Равновесие!',ar:'x = {0}. توازن!'},
  less:{en:'less',uz:'kamroq',ru:'меньше',ar:'أقل'},more:{en:'more',uz:'koʻproq',ru:'больше',ar:'أكثر'},ok:{en:'OK',uz:'OK',ru:'OK',ar:'موافق'},
  check:{en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقّق'},
@@ -79,18 +81,30 @@ G('balance',{title:'Balance Scale',subj:'Math',desc:'Find the mystery weight tha
  .blops{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}.blops .btn{font-size:14px}
  .shp{display:inline-block;width:26px;height:26px;vertical-align:middle;position:relative;color:#fff;font-size:11px;font-weight:900;text-align:center;line-height:26px}.shp.c{border-radius:50%;background:#4E8A3A}.shp.d{background:#2F6D9C;transform:rotate(45deg) scale(.8)}.shp.t{width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-bottom:26px solid #C0662B}
  .blsc{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px;margin:8px auto;max-width:460px;border:2px solid var(--line);border-radius:16px;background:var(--card)}.blsc .sd{display:flex;gap:4px;align-items:center;flex-wrap:wrap;min-width:70px;justify-content:center}.blsc i{font-style:normal;font-weight:900;color:var(--brass);font-size:22px}
- .bmob{display:flex;align-items:flex-start;justify-content:center;margin:10px auto;max-width:440px;position:relative;padding-top:18px}.bmob::before{content:"";position:absolute;top:0;left:50%;width:2px;height:18px;background:var(--line)}.bmob .bar{position:absolute;top:18px;left:10%;right:10%;height:6px;border-radius:3px;background:var(--pri)}
+ .bmob{display:flex;align-items:flex-start;justify-content:center;margin:10px auto;max-width:440px;position:relative;padding-top:18px}.bmob::before{content:"";position:absolute;top:0;left:50%;width:2px;height:18px;background:var(--line)}.bmob .bmbar{position:absolute;top:18px;left:10%;right:10%;height:6px;border-radius:3px;background:var(--pri)}
  .bmob .sd{flex:1;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;padding-top:22px;min-height:60px;border-top:0}
  .nl{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:12px;direction:ltr}.nl button{width:42px;height:48px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:900;font-size:18px}.nl button.sel{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .blk{max-width:520px;margin:6px auto;padding:10px 12px;border-radius:14px;background:var(--soft);font-weight:700}`);
  const p=ctx.p,ag=tbAge(ctx),pre=isPreReader(p),lang=curLang(),T=(o,...a)=>tbF(o,...a);
- const modes=[['scale',BT.scale],['daily',BT.daily]];
+ const modes=[['scale',BT.scale]];
  if(ag<=7||ctx.L===0)modes.push(['bag',BT.bag]);
  if(ag>=6&&ag<=10||ctx.L<=1)modes.push(['market',BT.market]);
  if(ag>=7&&ag<=11||ctx.L===1||ctx.L===2)modes.push(['shape',BT.shape]);
+ if(ag>=9||ctx.L>=2)modes.push(['moves',BT.moves]);
  if(ag>=8||ctx.L>=1)modes.push(['heavy',BT.heavy]);
- if(ag>=9||ctx.L>=2)modes.push(['moves',BT.moves],['khw',BT.khw]);
+ if(ag>=9||ctx.L>=2)modes.push(['khw',BT.khw]);
  if(ag>=10||ctx.L>=2)modes.push(['mobile',BT.mobile]);
+ modes.push(['daily',BT.daily]);
+ const BD={scale:{en:'Change the number with − and +, then press Weigh it to see if the two sides are equal.',uz:'Sonni − va + bilan oʻzgartiring, keyin “Tortib koʻr” ni bosib, ikki tomon tengmi, tekshiring.',ru:'Меняй число кнопками − и +, потом нажми «Взвесить» и проверь, равны ли стороны.',ar:'غيّر الرقم بـ − و +، ثم اضغط «زِن» لترى هل تساوى الطرفان.'},
+  bag:{en:'Take the same dates off both sides to find how many are in one bag.',uz:'Bitta xaltada nechta xurmo borligini topish uchun ikkala tomondan bir xil xurmo oling.',ru:'Убери одинаковые финики с обеих сторон и узнай, сколько их в мешочке.',ar:'أزل التمر نفسه من الجهتين لتعرف كم تمرة في الكيس.'},
+  market:{en:'Put gram weights on the pan to weigh what the customer asks for.',uz:'Xaridor soʻragan narsani tortish uchun pallaga gramm toshlarini qoʻying.',ru:'Ставь гири в граммах, чтобы отвесить то, что просит покупатель.',ar:'ضع أوزان الغرامات في الكفة لتزن ما يطلبه الزبون.'},
+  shape:{en:'Use the balanced scales to work out what one shape weighs.',uz:'Teng tarozilar yordamida bitta shakl qancha tortishini toping.',ru:'По уравновешенным весам узнай, сколько весит одна фигура.',ar:'استعمل الموازين المتوازنة لتعرف وزن شكل واحد.'},
+  heavy:{en:'Guess which way the scale tips before it moves.',uz:'Tarozi qaysi tomonga ogʻishini oldindan toping.',ru:'Угадай, куда наклонятся весы, до того как они качнутся.',ar:'توقّع إلى أي جهة سيميل الميزان قبل أن يتحرك.'},
+  moves:{en:'Do the same move to both sides until x is alone. This is how equations are solved.',uz:'x yolgʻiz qolguncha ikkala tomonga bir xil amal bajaring. Tenglamalar shunday yechiladi.',ru:'Делай одинаковый ход с обеими сторонами, пока x не останется один. Так решают уравнения.',ar:'افعل الحركة نفسها بالجهتين حتى تبقى x وحدها. هكذا تُحل المعادلات.'},
+  khw:{en:'30 puzzles in 3 chapters, the way Al-Khwarizmi solved equations.',uz:'3 bobda 30 ta jumboq — Al-Xorazmiy tenglamalarni qanday yechgan boʻlsa, shunday.',ru:'30 задач в 3 главах — уравнения так, как решал их аль-Хорезми.',ar:'30 لغزًا في 3 فصول، على طريقة الخوارزمي في حل المعادلات.'},
+  mobile:{en:'Two hanging scales, two mystery shapes: find the weight of both.',uz:'Ikki osma tarozi, ikki sirli shakl: ikkalasining ogʻirligini toping.',ru:'Два подвесных мобиля, две загадочные фигуры: найди вес обеих.',ar:'ميزانان معلّقان وشكلان غامضان: أوجد وزن كليهما.'},
+  daily:{en:'One puzzle a day — the same for the whole family.',uz:'Kuniga bitta jumboq — butun oila uchun bir xil.',ru:'Одна задача в день — одна и та же для всей семьи.',ar:'لغز واحد كل يوم — هو نفسه للعائلة كلها.'}};
+ modes.forEach(m=>m[2]=BD[m[0]]);
  let mode=(p.gm&&p.gm.balance)||'scale';if(!modes.some(m=>m[0]===mode))mode='scale';
  const head=()=>tbModeBar(ctx,'balance',modes,mode);
  const bindHead=()=>tbBindModes(ctx,'balance',m=>{mode=m;round()});
@@ -135,7 +149,7 @@ G('balance',{title:'Balance Scale',subj:'Math',desc:'Find the mystery weight tha
  function classic(P,daily){let guess,weighs=0,shown=false;const blocks=P.mode==='blocks';const ans=fixAns(P);const hi=blocks?60:Math.max(30,Math.abs(ans)*2+10),lo=blocks?0:(ans<0?-30:0);
   guess=blocks?bR(0,2):Math.round(lo>=0?Math.max(1,(Math.abs(ans)+bR(3,9))*(bR(0,1)?.5:1.3)):0);if(!blocks&&guess===ans)guess++;guess=Math.max(lo,Math.min(hi,guess));
   const prompt=L4(blocks?BT.pBlocks:BT.pX);const eq=blocks?'':blEq(P.left,P.right);
-  ctx.el.innerHTML=`${head()}${daily?`<p class="blk"${tbLA()}>${esc(L4(BT.dIntro))}</p>`:''}${tbPrompt(prompt)}${eq?`<div class="tbp" style="justify-content:center"><p class="bleq" id="eq">${eq}</p>${sayBtn(blSpoken(P.left,P.right),lang,L4(TB_LISTEN))}</div>`:''}${scaleHTML()}
+  ctx.el.innerHTML=`${head()}${tbPrompt(prompt,'',eq?prompt+' '+blSpoken(P.left,P.right):'')}${eq?`<div class="tbp" style="justify-content:center"><p class="bleq" id="eq">${eq}</p></div>`:''}${scaleHTML()}
    ${stepper(()=>guess,v=>{guess=v;upd()},lo,hi,blocks?'':'x')}
    <div class="row" style="justify-content:center;margin-top:12px;gap:8px"><button class="btn pri" id="wg">${esc(L4(BT.weigh))}</button>${blocks?'':`<button class="btn" id="tot">${esc(L4(BT.totals))}</button>`}</div><div class="fb" id="fb" aria-live="polite" style="text-align:center"></div>`;
   bindHead();tbAuto(ctx,blocks?prompt:prompt+' '+blSpoken(P.left,P.right));
@@ -147,7 +161,7 @@ G('balance',{title:'Balance Scale',subj:'Math',desc:'Find the mystery weight tha
   $('#wg').onclick=()=>{if(ctx.busy)return;weighs++;const[lv,rv]=vals();tilt(lv,rv);
    if(lv===rv){sfx('good');const msg=blocks?L4(BT.bal):T(BT.balX,guess);tbFb('ok',msg);if(pre)say(msg,lang);
     if(daily){p.blDaily=today();save()}setTimeout(()=>ctx.win(msg,weighs===1&&!shown,daily?()=>{mode='scale';round()}:round,blocks?'equality':'equations'),800)}
-   else{sfx('bad');const m=L4(lv>rv?BT.lHeavy:BT.rHeavy)+(shown?' '+T(BT.lr,lv,rv):'');tbFb('bad',m);if(pre)say(m,lang)}}}
+   else{sfx('bad');const sl=blocks?-1:P.left.x-P.right.x,up=sl&&(lv-rv)*sl<0;const m=L4(lv>rv?BT.lHeavy:BT.rHeavy)+(shown?' '+T(BT.lr,lv,rv):'')+(sl?' '+L4(blocks?(up?BT.tryMoreW:BT.tryLessW):(up?BT.tryUp:BT.tryDown)):'');tbFb('bad',m);if(pre)say(m,lang)}}}
  // ---- Mystery Bag (picture-only, spoken, 3 big answer tiles) ----
  function bag(){const lv=ctx.lvl;let L,R,ans;const date=pic('🌴'),bagI=v=>`<span class="bag">${pic('👛')}</span>`;
   if(lv<=10){ans=bR(1,6);const k=bR(1,Math.min(4,10-ans));L=bagI()+date.repeat(k);R=date.repeat(ans+k)}
@@ -185,7 +199,7 @@ G('balance',{title:'Balance Scale',subj:'Math',desc:'Find the mystery weight tha
  function heavy(){const s=tier(ctx,3);
   if(s<2){const x=bR(1,9),a=bR(1,4),b=bR(0,9);const lv=a*x+b;const d=[-bR(1,3),0,bR(1,3)][bR(0,2)];let R;if(s===0)R={x:0,k:Math.max(0,lv+d)};else{const c=bR(1,3);R={x:c,k:Math.max(0,lv+d-c*x)}}
    const Lf={x:a,k:b},rv=R.x*x+R.k,truth=lv>rv?0:lv===rv?1:2;const prompt=T(BT.pHeavy,x);
-   ctx.el.innerHTML=`${head()}${tbPrompt(prompt)}<div class="tbp" style="justify-content:center"><p class="bleq">${blTerm(Lf)} ? ${blTerm(R)}</p>${sayBtn(blTerm(Lf)+' ? '+blTerm(R),lang,L4(TB_LISTEN))}</div>${scaleHTML()}
+   ctx.el.innerHTML=`${head()}${tbPrompt(prompt,'',prompt+' '+blTerm(Lf)+' ? '+blTerm(R))}<div class="tbp" style="justify-content:center"><p class="bleq">${blTerm(Lf)} ? ${blTerm(R)}</p></div>${scaleHTML()}
     ${choices([BT.hL,BT.hB,BT.hR].map(o=>({h:esc(L4(o))})),i=>{tilt(lv,rv);pans(items(Lf)+`<b>x=${x}</b>`,items(R));if(i===truth){sfx('good');tbFb('ok',L4(BT.hOk));setTimeout(()=>ctx.win(L4(BT.hOk),true,round,'inequalities'),900)}
      else{sfx('bad');tbFb('bad',L4(BT.hNo));setTimeout(()=>ctx.lose(L4(BT.hNo),round),1400)}},'sm')}<div class="fb" id="fb" aria-live="polite" style="text-align:center"></div>`;
    bindHead();pans(items(Lf),items(R));tilt(0,0);return}
@@ -213,7 +227,7 @@ G('balance',{title:'Balance Scale',subj:'Math',desc:'Find the mystery weight tha
  function moves(start,onSolved,extraTop='',after){let st=[...start],hist=[blEq({x:st[0],k:st[1]},{x:st[2],k:st[3]})],n=0;const best=minMoves(start);const prompt=L4(BT.pMoves);
   const maxD=()=>Math.max(2,Math.max(st[0],st[2],2));
   function paint(){const Ls={x:st[0],k:st[1]},Rs={x:st[2],k:st[3]};const eq=blEq(Ls,Rs);
-   ctx.el.innerHTML=`${head()}${extraTop}${tbPrompt(prompt)}<div class="tbp" style="justify-content:center"><p class="bleq">${eq}</p>${sayBtn(blSpoken(Ls,Rs),lang,L4(TB_LISTEN))}</div>${scaleHTML()}
+   ctx.el.innerHTML=`${head()}${extraTop}${tbPrompt(prompt,'',prompt+' '+blSpoken(Ls,Rs))}<div class="tbp" style="justify-content:center"><p class="bleq">${eq}</p></div>${scaleHTML()}
     <div class="blh">${hist.map((h,i)=>`${i?'<span>→</span>':''}<span>${h}</span>`).join('')}</div>
     <div class="blops">${[['s1',1],['s5',5],['s10',10]].map(([o,d])=>`<button class="btn" data-o="${o}" data-d="${d}">− ${d}</button>`).join('')}<button class="btn" data-o="sx" data-d="0">− x</button>${[['a1',1],['a5',5]].map(([o,d])=>`<button class="btn" data-o="${o}" data-d="${d}">+ ${d}</button>`).join('')}</div>
     <div class="blops">${[2,3,4,5,6,7,8,9].filter(d=>d<=Math.max(maxD(),2)).map(d=>`<button class="btn" data-o="dv" data-d="${d}" title="${esc(T(BT.split,d))}">÷ ${d}</button>`).join('')}</div>
@@ -227,7 +241,7 @@ G('balance',{title:'Balance Scale',subj:'Math',desc:'Find the mystery weight tha
   paint();tbAuto(ctx,prompt)}
  // ---- Hanger Mobiles (two unknowns); also chapter 3 of the Workshop ----
  function mobile(eqs,onSolved,extraTop='',after){let a=0,b=0,tries=0;const prompt=L4(BT.pMob);
-  const draw=([p1,q1,s])=>`<div class="bmob"><div class="bar"></div><div class="sd">${Array(p1).fill(blShape('c','a')).join('')}${Array(q1).fill(blShape('t')).join('')}</div><div class="sd">${blWts(s)}</div></div>`;
+  const draw=([p1,q1,s])=>`<div class="bmob"><div class="bmbar"></div><div class="sd">${Array(p1).fill(blShape('c','a')).join('')}${Array(q1).fill(blShape('t')).join('')}</div><div class="sd">${blWts(s)}</div></div>`;
   ctx.el.innerHTML=`${head()}${extraTop}${tbPrompt(prompt)}${eqs.map(draw).join('')}<div class="blh">${eqs.map(([p1,q1,s])=>`<span>${[p1?(p1>1?p1:'')+'a':'',q1?(q1>1?q1:'')+'b':''].filter(Boolean).join(' + ')} = ${s}</span>`).join('<span>·</span>')}</div>
    <div class="row" style="justify-content:center;gap:18px;margin-top:10px;flex-wrap:wrap"><div>${blShape('c','a')} <span id="sa"></span></div><div>${blShape('t')} <span id="sb"></span></div></div>
    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" id="ck">${esc(L4(BT.check))}</button></div><div class="fb" id="fb" aria-live="polite" style="text-align:center"></div>`;
