@@ -2,7 +2,7 @@ G('codebreaker',{title:'Code Breaker',subj:'Logic',ages:[6,18],desc:'Find the hi
  t4:{en:'Code Breaker',uz:'Kodni top',ru:'Взломщик кода',ar:'كاشف الرمز'},
  d4:{en:'Find the hidden code. Brass dots and rings tell you how close each guess is.',uz:'Yashirin kodni toping. Nuqta va halqalar har bir taxmin qanchalik yaqinligini aytadi.',ru:'Найди спрятанный код. Точки и кольца подскажут, насколько близка каждая догадка.',ar:'اكتشف الرمز المخفي. النقاط والحلقات تخبرك بمدى قرب كل تخمين.'},
  run(ctx){
- css('cbcss',`.cbm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.cbm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ css('cbcss',`.cbm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.cbm .chip{max-width:none}.cbmd{text-align:center;font-size:14px;color:var(--mut);margin:0 auto 8px;max-width:520px}.cbm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .cbhead{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}.cbhead .prompt{margin:4px 0}
  .cbkey{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;color:var(--mut);margin:2px 0 8px}.cbkey span{display:inline-flex;align-items:center;gap:6px}
  .cbwrap{max-width:560px;margin:0 auto}
@@ -74,7 +74,9 @@ G('codebreaker',{title:'Code Breaker',subj:'Logic',ages:[6,18],desc:'Find the hi
  const codeW=c=>c.map(symW).join(cfg.dig?' ':', ');
  const fbH=(x,y)=>`<span class="cbfb" style="--c:${cfg.n>4?3:2}" role="img" aria-label="${esc(t('fbSay',{x,y}))}">${[...Array(cfg.n)].map((_,i)=>`<i class="${i<x?'cbx':i<x+y?'cby':''}"></i>`).join('')}</span>`;
  const keyH=()=>`<div class="cbkey"${LA}><span><i class="cbx"></i>${esc(t('keyx'))}</span><span><i class="cby"></i>${esc(t('keyy'))}</span></div>`;
- const chips=()=>MODES.length>1?`<div class="cbm">${MODES.map(m=>`<button class="chip ${m===mode?'on':''}" data-m="${m}">${esc(t('m_'+m))}</button>`).join('')}</div>`:'';
+ const MD={play:{en:'I hide a secret code. You guess, and the dots tell you how close you are.',uz:'Men maxfiy kod yashiraman. Siz topasiz, nuqtalar qanchalik yaqinligingizni koʻrsatadi.',ru:'Я прячу код. Ты угадываешь, а точки показывают, насколько ты близко.',ar:'أنا أخفي رمزًا سريًا. أنت تخمّن، والنقاط تخبرك كم اقتربت.'},
+  rev:{en:'You hide a code. I guess, and you give me the dots.',uz:'Siz kod yashirasiz. Men topaman, siz menga nuqta berasiz.',ru:'Ты прячешь код. Я угадываю, а ты ставишь мне точки.',ar:'أنت تخفي رمزًا. أنا أخمّن وأنت تعطيني النقاط.'}};
+ const chips=()=>MODES.length>1?`<div class="cbm">${MODES.map(m=>`<button class="chip ${m===mode?'on':''}" data-m="${m}" aria-pressed="${m===mode}">${esc(t('m_'+m))}</button>`).join('')}</div>${MD[mode]?`<p class="cbmd"${LA}>${esc(L4(MD[mode]))}</p>`:''}`:'';
  const bindChips=()=>$$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{if(ctx.busy)return;mode=b.dataset.m;p.cbMode=mode;save();sfx('tap');round()});
  const repT=()=>t(cfg.rep?'rep1':'rep0');
  const nWord=()=>cfg.dig?L4({en:`${cfg.n} digits`,uz:`${cfg.n} ta raqam`,ru:`${cfg.n} цифр`,ar:`${cfg.n} أرقام`}):L4({en:`${cfg.n} pictures`,uz:`${cfg.n} ta rasm`,ru:`${cfg.n} картинок`,ar:`${cfg.n} صور`});

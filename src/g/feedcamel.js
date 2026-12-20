@@ -50,7 +50,7 @@ G('feedcamel',{title:'Feed the Camel',subj:'Little ones',ages:[3,5],desc:'Give t
  .fcm .bub{position:relative;min-width:96px;padding:10px 14px;border-radius:22px;background:var(--card);border:3px solid var(--brass);box-shadow:0 6px 14px rgb(0 0 0/.1);align-self:center}
  .fcm .bub::after{content:"";position:absolute;right:-12px;bottom:18px;border:10px solid transparent;border-left-color:var(--brass)}
  [dir=rtl] .fcm .bub::after{right:auto;left:-12px;border-left-color:transparent;border-right-color:var(--brass)}
- .fcm .bub b{display:block;font-size:44px;line-height:1;color:var(--brass);font-family:"Cormorant Garamond",serif}
+ .fcm .bub b{display:block;font-size:44px;line-height:1;color:var(--brass)}
  .fcdots{display:grid;grid-template-columns:repeat(var(--c),12px);gap:4px;justify-content:center;margin-top:6px}.fcdots i{width:12px;height:12px;border-radius:50%;background:#83320F}
  .fcm .bowl{position:relative;margin:8px auto 6px;max-width:420px;min-height:120px;padding:14px 18px 20px;border-radius:24px 24px 120px 120px/24px 24px 70px 70px;background:linear-gradient(180deg,#2F6E54,#1F4E3B);border:4px solid #C9A86A;box-shadow:inset 0 8px 18px rgb(0 0 0/.25),0 8px 16px rgb(0 0 0/.12);display:grid;grid-template-columns:repeat(5,minmax(0,56px));justify-content:center;align-content:center;gap:4px;touch-action:none}
  .fcm .bowl.hot{outline:4px dashed var(--brass);outline-offset:4px}
@@ -89,12 +89,13 @@ G('feedcamel',{title:'Feed the Camel',subj:'Little ones',ages:[3,5],desc:'Give t
  const askText=tk=>tk.kind==='more'?L4(feedcamel_T.more(tk.a,tk.m)):tk.kind==='cmp'?L4(feedcamel_T.cmp[tk.ask]):L4(feedcamel_T.want(tk.n));
  const ask=()=>speak(askText(tasks[ti]));
  const dotsH=()=>`<div class="dots">${tasks.map((_,k)=>`<i class="${k<ti?'f':''}"></i>`).join('')}</div>`;
- const topH=tk=>`<div class="gtop"><p class="prompt"${langAttr()}>${esc(askText(tk))}</p><button class="btn sm" id="fcSay" aria-label="${esc(L4(feedcamel_T.hear))}">${SPK}</button></div>${dotsH()}`;
+ const topH=tk=>`<div class="gtop"><p class="prompt"${langAttr()}>${esc(askText(tk))}</p><button class="btn sm say" id="fcSay" aria-label="${esc(L4(feedcamel_T.hear))}">${SPK}</button></div>${dotsH()}`;
  function draw(){const tk=tasks[ti];const ask_n=tk.kind==='more'?tk.m:tk.n;
   ctx.el.innerHTML=`<div class="fcm">${pre?'':`<p class="hint" style="margin:0 0 4px"${langAttr()}>${esc(L4(feedcamel_T.how))}</p>`}${topH(tk)}
   <div class="scene"><div class="bub"><b>${tk.kind==='more'?'+'+ask_n:ask_n}</b>${feedcamel_dots(ask_n)}</div><div class="camel" id="fcCam">${pic('🐫')}</div></div>
   <div class="bowl" id="fcBowl" aria-label="bowl"><span class="cnt" id="fcCnt">${c}</span>${Array.from({length:c},(_,k)=>`<button class="d" data-b="${k}" aria-label="date ${k+1} in bowl">${feedcamel_DATE}<b class="bn">${k+1}</b></button>`).join('')}</div>
   <div class="tray" id="fcTray">${Array.from({length:tray},(_,k)=>`<button class="d" data-t="${k}" aria-label="date">${feedcamel_DATE}</button>`).join('')}</div>
+  <p class="fb" id="fcFb" aria-live="polite"${langAttr()}></p>
   <button class="btn pri give" id="fcGive">${pic('🐫')} ${esc(L4(feedcamel_T.give))}</button></div>`;
   $('#fcSay',ctx.el).onclick=ask;$('#fcGive',ctx.el).onclick=give;
   $$('.d',ctx.el).forEach(d=>bindDate(d))}
@@ -117,15 +118,15 @@ G('feedcamel',{title:'Feed the Camel',subj:'Little ones',ages:[3,5],desc:'Give t
     speak(L4(feedcamel_T.total(W(tk.n)))+' '+L4(pick(feedcamel_T.yum)));later(next,1900)})}
   else{if(!tk.wrong)miss++;tk.wrong++;
    countBowl(0,()=>{const d=c-tk.n,fix=d>0?(d===1?feedcamel_T.back1:feedcamel_T.backN):(d===-1?feedcamel_T.add1:feedcamel_T.addN);
-    speak(L4(feedcamel_T.total(W(c)))+' '+L4(feedcamel_T.need(W(tk.n)))+' '+L4(fix));
-    later(()=>{busy=false;draw()},1600)})}}
+    const m=L4(feedcamel_T.total(W(c)))+' '+L4(feedcamel_T.need(W(tk.n)))+' '+L4(fix);speak(m);
+    later(()=>{busy=false;draw();const f=$('#fcFb',ctx.el);if(f){f.className='fb bad';f.textContent=`${c} → ${tk.n}: ${L4(fix)}`}},1600)})}}
  function next(){ti++;if(ti>=tasks.length){busy=true;ctx.win(L4(feedcamel_T.win),miss===0,start,'counting')}else load()}
  // ---- compare two plates ----
  function drawCmp(quiet){const tk=tasks[ti];tk.wrong=tk.wrong||0;
   const plate=(n,s)=>`<button class="plate" data-s="${s}" aria-label="plate ${s+1}">${Array.from({length:n},()=>`<span class="d">${feedcamel_DATE}</span>`).join('')}</button>`;
   ctx.el.innerHTML=`<div class="fcm">${pre?'':`<p class="hint" style="margin:0 0 4px"${langAttr()}>${esc(L4(feedcamel_T.howC))}</p>`}${topH(tk)}
   <div class="scene"><div class="camel" style="width:clamp(90px,22vw,130px)">${pic('🐫')}</div></div>
-  <div class="plates">${plate(tk.a,0)}${plate(tk.b,1)}</div><button class="btn same" id="fcSame">${esc(L4(feedcamel_T.same))}</button></div>`;
+  <div class="plates">${plate(tk.a,0)}${plate(tk.b,1)}</div><button class="btn same" id="fcSame"><b aria-hidden="true">=</b> ${esc(L4(feedcamel_T.same))}</button><p class="fb" id="fcFb" aria-live="polite"${langAttr()}></p></div>`;
   $('#fcSay',ctx.el).onclick=ask;if(!quiet)later(ask,300);
   const right=tk.a===tk.b?'same':(tk.ask==='more')===(tk.a>tk.b)?0:1;
   const choose=(v,btn)=>{if(busy)return;busy=true;const ok=v===right;
@@ -135,7 +136,8 @@ G('feedcamel',{title:'Feed the Camel',subj:'Little ones',ages:[3,5],desc:'Give t
    const step=()=>{if(side>1){const big=Math.max(tk.a,tk.b),sm=Math.min(tk.a,tk.b);
      const msg=tk.a===tk.b?feedcamel_T.isSame:tk.ask==='more'?feedcamel_T.isMore(W(big)):feedcamel_T.isFewer(W(sm));
      if(!ok){const h=right==='same'?$('#fcSame',ctx.el):ps[right];h&&h.classList.add('glow')}
-     speak((ok?L4(feedcamel_T.good)+' ':'')+L4(msg));later(next,2200);return}
+     const say2=(ok?L4(feedcamel_T.good)+' ':'')+L4(msg);speak(say2);const f=$('#fcFb',ctx.el);if(f){f.className='fb '+(ok?'ok':'bad');f.textContent=`${tk.a} · ${tk.b} — ${L4(msg)}`}
+     later(next,2200);return}
     const ds=$$('.d',ps[side]);if(k>=ds.length){side++;k=0;return later(step,350)}
     ds[k].classList.add('lit');speak(num(k+1));k++;later(step,650)};
    later(step,400)};

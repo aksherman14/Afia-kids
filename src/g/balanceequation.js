@@ -77,8 +77,9 @@ G('balanceequation',{title:'Balance the Equation',subj:'Science',ages:[13,18],de
  .bebig .bek b{min-width:56px;height:56px}.bebig .bek button{width:56px;height:40px}.bebig .betiles button{width:72px;height:72px}`);
  const pre=isPreReader(ctx.p),lang=curLang(),T=tier(ctx,4);
  const MODES=[['bal',be_t('Balance','Tenglashtirish','Уравнивать','وازن')],['count',be_t('Count atoms','Atomlarni sanash','Считай атомы','عُدّ الذرّات')]];
+ const BE_MD={bal:['Put a number in front of each formula so both sides have the same atoms.','Ikkala tomonda atomlar teng boʻlishi uchun har bir formula oldiga son qoʻying.','Поставь число перед каждой формулой, чтобы атомов слева и справа было поровну.','ضع عددًا أمام كل صيغة لتتساوى الذرّات في الطرفين.'],count:['Count how many atoms of each kind are in a formula, like 2H₂O.','Formulada har bir turdagi atomdan nechta borligini sanang, masalan 2H₂O.','Посчитай, сколько атомов каждого вида в формуле, например 2H₂O.','عُدّ ذرّات كل نوع في الصيغة، مثل 2H₂O.']};
  let mode=MODES.some(m=>m[0]===ctx.p.beMode)?ctx.p.beMode:'bal',deck=[];
- function shell(){ctx.el.innerHTML=`<div${be_dir()} class="${pre?'bebig':''}"><div class="seg" style="margin-bottom:10px;flex-wrap:wrap;width:auto">${MODES.map(([k,n])=>`<button data-bem="${k}" class="${k===mode?'on':''}" aria-pressed="${k===mode}">${esc(n)}</button>`).join('')}</div><div id="bem"></div></div>`;
+ function shell(){ctx.el.innerHTML=`<div${be_dir()} class="${pre?'bebig':''}">${pickModes(MODES.map(([id,n])=>({id,n,d:BE_MD[id]})),mode,{attr:'bem'})}<div id="bem"></div></div>`;
   $$('[data-bem]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.bem;ctx.p.beMode=mode;save();sfx('tap');start()});return $('#bem',ctx.el)}
  function start(){const box=shell();mode==='bal'?balance(box):count(box)}
  const nextRx=()=>{if(!deck.length){const lo=Math.max(0,T-1);deck=shuffle(BE_RX.filter(r=>r[0]===T||(r[0]===lo&&Math.random()<.3)))}return deck.pop()};
@@ -125,5 +126,5 @@ G('balanceequation',{title:'Balance the Equation',subj:'Science',ages:[13,18],de
    if(out.some(x=>x.q===q))continue;const o=shuffle([...new Set([right,c[e],right+k,Math.max(1,right-k),k+c[e],right*2].filter(x=>x>0))]).slice(0,4);if(!o.includes(right))o[rnd(0,o.length-1)]=right;
    out.push({q,o:o.map(String),r:o.indexOf(right),ex:be_t(`${f} has ${c[e]} ${e}; × ${k} = ${right}.`,`${f} da ${c[e]} ta ${e}; × ${k} = ${right}.`,`В ${f} ${c[e]} атом(а) ${e}; × ${k} = ${right}.`,`في ${f} عدد ${c[e]} من ${e}؛ × ${k} = ${right}.`),lang,gen:true,skill:'chem'})}
   return out}
- function count(box){quizRun({...ctx,el:box},{items:countItems(),again:countItems,title:be_t('Count atoms','Atomlarni sanash','Считай атомы','عُدّ الذرّات'),skill:'chem',onDone:()=>start()})}
+ function count(box){quizRun({...ctx,el:box},{items:countItems(),again:countItems,title:'',skill:'chem',onDone:()=>start()})}
  start()}});

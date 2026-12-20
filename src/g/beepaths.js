@@ -11,7 +11,7 @@ const BEEP_SHAPES=[
  // 0: straight lines
  [()=>{const y=.3+Math.random()*.4;return{s:[BEEP_L([[.12,y],[.88,y]])],n:{en:'a straight line',uz:'toʻgʻri chiziq',ru:'прямую линию',ar:'خطًّا مستقيمًا'}}},
   ()=>{const x=.3+Math.random()*.4;return{s:[BEEP_L([[x,.12],[x,.88]])],n:{en:'a line going down',uz:'pastga tushuvchi chiziq',ru:'линию вниз',ar:'خطًّا نازلًا'}}},
-  ()=>({s:[BEEP_L([[.15,.18],[.85,.82]])],n:{en:'a slide line',uz:'qiya chiziq',ru:'наклонную линию',ar:'خطًّا مائلًا'}}),
+  ()=>({s:[BEEP_L([[.15,.18],[.85,.82]])],n:{en:'a slanting line',uz:'qiya chiziq',ru:'наклонную линию',ar:'خطًّا مائلًا'}}),
   ()=>({s:[BEEP_L([[.15,.82],[.85,.18]])],n:{en:'a line going up',uz:'yuqoriga chiquvchi chiziq',ru:'линию вверх',ar:'خطًّا صاعدًا'}})],
  // 1: curves
  [()=>({s:[BEEP_ARC(.5,.68,.38,.45,BEEP_PI,2*BEEP_PI)],n:{en:'a rainbow curve',uz:'kamalak egri chizigʻi',ru:'дугу-радугу',ar:'قوس قزح'}}),
@@ -100,7 +100,7 @@ G('beepaths',{title:'Bee Paths',subj:'Little ones',ages:[2,4],
   <div class="beep-dots">${seq.map((_,i)=>`<i class="${i<k?'f':''}"></i>`).join('')}</div>
   <p class="hint" style="text-align:center">${esc(T({en:'Put your finger on the bee and follow the path.',uz:'Barmogʻingni ariga qoʻy va yoʻl boʻylab yur.',ru:'Поставь палец на пчелу и веди по дорожке.',ar:'ضع إصبعك على النحلة واتبع الطريق.'}))}</p>`;
   const box=$('#beep',ctx.el);cv=$('canvas',box);g=cv.getContext('2d');beeEl=$('.bee',box);goalEl=$('.goal',box);
-  beeEl.innerHTML=pic('🐝');goal=it.d!=null?'🍯':BEEP_GOAL[Math.floor(Math.random()*3)];goalEl.innerHTML=pic(goal);
+  beeEl.innerHTML=pic('🐝');goal=it.d!=null?'🍯':BEEP_GOAL[Math.floor(Math.random()*2)];goalEl.innerHTML=pic(goal);
   box.__beep=()=>({s:strokes[si],cur,si,n:strokes.length});strokes=it.s;si=0;cur=0;trail=strokes.map(()=>0);stray=0;size();bind(box);autoSay(pr,lg)}
  function size(){const box=$('#beep',ctx.el);if(!box)return;const Wd=((e=>{const c=getComputedStyle(e);return e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)})(ctx.el)||360);const top=box.getBoundingClientRect().top;const nav=$('#nav');const nr=nav&&!nav.hidden&&nav.offsetParent!==null?nav.getBoundingClientRect().height:0;
   Wc=Math.round(Math.max(260,Math.min(Wd,560,innerHeight-Math.max(80,top)-nr-90)));box.style.width=Wc+'px';box.style.height=Wc+'px';

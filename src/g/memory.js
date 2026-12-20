@@ -32,7 +32,7 @@ function mwDraw(key,pool,n,idOf=x=>x.en){const b=MW_BAG[key]=MW_BAG[key]||{q:[],
 const MW_LN={en:'English',uz:'Oʻzbekcha',ru:'Русский',ar:'العربية'};
 
 G('memory',{title:'Memory',subj:'Language',desc:'Flip cards and find the matching pairs.',langs:'EN · UZ · RU · AR',run(ctx){
- css('mcss',`.mb{display:grid;gap:8px;margin:0 auto;justify-content:center}
+ css('memcss',`.mb{display:grid;gap:8px;margin:0 auto;justify-content:center}
  .mc{width:var(--cw,80px);height:calc(var(--cw,80px)*1.25);border:0;background:none;padding:0;perspective:600px}
  .mc .in{position:relative;display:block;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
  .mc.up .in,.mc.got .in{transform:rotateY(180deg)}
@@ -44,7 +44,7 @@ G('memory',{title:'Memory',subj:'Language',desc:'Flip cards and find the matchin
  .mc .em{display:grid;place-items:center;font-size:calc(var(--cw,80px)*.5);line-height:1}.mc .em img.pic{width:calc(var(--cw,80px)*.72);height:calc(var(--cw,80px)*.72);object-fit:contain}
  .mc .rw img.pic{width:calc(var(--cw,80px)*.42);height:calc(var(--cw,80px)*.42);object-fit:contain}.mc .rw{display:none}.mc.got .rw{display:block}
  .mc .spk svg{width:calc(var(--cw,80px)*.42);height:calc(var(--cw,80px)*.42);color:#9C7B45}
- .mmodes{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:-4px 0 4px;scrollbar-width:none}.mmodes button{flex:none;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+ .mmodes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;padding:2px 0 8px;margin:0 0 4px}.mmodes .ml2{font-size:14px;font-weight:700;color:var(--mut)}.mmodes button{flex:none;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px}
  .mmodes svg{width:22px;height:22px}.mmodes button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}.mmodes img.pic{width:24px;height:24px}
  .mtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.mtop .prompt{margin:2px 0 8px}`);
  const p=ctx.p,lg=ctx.lang||'en',age=p.age||(ctx.grade+6),pre=isPreReader(p),L=ctx.L;
@@ -58,11 +58,21 @@ G('memory',{title:'Memory',subj:'Language',desc:'Flip cards and find the matchin
   {id:'arl',ic:'ب',min:5,max:99,n:{en:'Arabic Letters',uz:'Arab harflari',ru:'Арабские буквы',ar:'الحروف العربية'}},
   {id:'isl',ic:'🏮',min:4,max:99,n:{en:'Islamic Words',uz:'Islomiy soʻzlar',ru:'Исламские слова',ar:'كلمات إسلامية'}},
   {id:'num',ic:'✏',min:10,max:99,n:{en:'Number Facts',uz:'Sonlar',ru:'Числа',ar:'حقائق الأعداد'}}];
- const avail=MODES.filter(m=>age>=m.min&&age<=m.max);
- let mode=avail.find(m=>m.id===p.memMode)?p.memMode:(age<=5?'twin':age>=12?'two':'pw');
+ const ico=e=>e==='👂'?SPK:e==='ب'?'<b class="ar" lang="ar">ب</b>':pic(e);
+ const MD={twin:{en:'Find two cards with the same picture.',uz:'Bir xil rasmli ikkita kartani top.',ru:'Найди две карточки с одинаковой картинкой.',ar:'ابحث عن بطاقتين عليهما الصورة نفسها.'},
+  pw:{en:'Match each picture with its written word.',uz:'Har bir rasmni yozilgan soʻzi bilan juftla.',ru:'Соедини каждую картинку с её словом.',ar:'طابق كل صورة مع كلمتها المكتوبة.'},
+  two:{en:'Match a word with the same word in another language.',uz:'Soʻzni boshqa tildagi xuddi shu soʻz bilan juftla.',ru:'Соедини слово с таким же словом на другом языке.',ar:'طابق الكلمة مع الكلمة نفسها بلغة أخرى.'},
+  listen:{en:'A speaker card says a word. Find its picture.',uz:'Karnay kartasi soʻzni aytadi. Uning rasmini top.',ru:'Карточка с динамиком говорит слово. Найди его картинку.',ar:'بطاقة السماعة تقول كلمة. ابحث عن صورتها.'},
+  from:{en:'Match things that come from each other: bee and honey.',uz:'Biri ikkinchisidan chiqadigan narsalarni juftla: ari va asal.',ru:'Соедини то, что получается одно из другого: пчела и мёд.',ar:'طابق الأشياء التي يأتي أحدها من الآخر: النحلة والعسل.'},
+  arl:{en:'Match each Arabic letter with its name.',uz:'Har bir arab harfini nomi bilan juftla.',ru:'Соедини каждую арабскую букву с её названием.',ar:'طابق كل حرف عربي مع اسمه.'},
+  isl:{en:'Match Islamic pictures with their words.',uz:'Islomiy rasmlarni soʻzlari bilan juftla.',ru:'Соедини исламские картинки со словами.',ar:'طابق الصور الإسلامية مع كلماتها.'},
+  num:{en:'Match a sum with its answer: 3 × 4 and 12.',uz:'Misolni javobi bilan juftla: 3 × 4 va 12.',ru:'Соедини пример с ответом: 3 × 4 и 12.',ar:'طابق المسألة مع جوابها: 3 × 4 و12.'}};
+ // age order: the modes that fit the child best come first; the rest wait behind "More games"
+ const ORD=age<=6?['twin','pw','from','listen','isl','arl']:age<=9?['pw','two','listen','from','isl','arl','twin']:['pw','two','num','listen','isl','arl','from'];
+ const avail=MODES.filter(m=>age>=m.min&&age<=m.max).sort((a,b)=>(ORD.indexOf(a.id)+99)%99-(ORD.indexOf(b.id)+99)%99).map(m=>({...m,d:MD[m.id],ic:ico(m.ic)}));
+ let mode=avail.find(m=>m.id===p.memMode)?p.memMode:(avail[0]||MODES[1]).id;
  const others=['en','uz','ru','ar'].filter(x=>x!==lg);
  let l2=others.includes(p.memL2)?p.memL2:(lg==='en'?'ar':'en');
- const ico=e=>e==='👂'?SPK:e==='ب'?'<b class="ar" lang="ar">ب</b>':pic(e);
  // pair count from the level (1–30), capped by age
  const pairN=()=>{const lv=ctx.lvl||1;let n=lv<=5?3:lv<=10?4:lv<=18?6:lv<=25?8:10;if(age<=3)n=lv<=5?2:lv<=15?3:4;else if(age<=6)n=Math.min(n,6);else if(L<=1)n=Math.min(n,8);return n};
  const W=(w,l)=>`<span class="${l==='ar'?'ar':''}" lang="${l}"${l==='ar'?' dir="rtl"':''}>${esc(l==='ar'&&w.arv?w.arv:w[l])}</span>`;
@@ -113,13 +123,13 @@ G('memory',{title:'Memory',subj:'Language',desc:'Flip cards and find the matchin
    arl:{en:tier(ctx,3)===2?'Match each letter to its joined form':'Match each letter to its name',uz:'Harfni nomi bilan juftla',ru:'Соедини букву с её названием',ar:'طابق الحرف مع اسمه'},
    isl:{en:'Match each picture to its word',uz:'Har bir rasmni soʻzi bilan juftla',ru:'Соедини картинку со словом',ar:'طابق كل صورة مع كلمتها'},
    num:{en:'Match each question to its answer',uz:'Misolni javobi bilan juftla',ru:'Соедини пример с ответом',ar:'طابق كل سؤال مع جوابه'}};
-  const pr=T(prompts[mode]);
-  ctx.el.innerHTML=`${avail.length>1?`<div class="mmodes" role="tablist">${avail.map(m=>`<button data-m="${m.id}" class="${m.id===mode?'on':''}" role="tab" aria-selected="${m.id===mode}">${ico(m.ic)}${esc(T(m.n))}</button>`).join('')}</div>`:''}
-  ${mode==='two'?`<div class="mmodes">${others.map(x=>`<button data-l2="${x}" class="${x===l2?'on':''}">${esc(MW_LN[x])}</button>`).join('')}</div>`:''}
+  const pr=T(['two','arl'].includes(mode)?prompts[mode]:MD[mode]||prompts[mode]);// the prompt is the mode's one-line explanation
+  ctx.el.innerHTML=`${wgModes('memory',avail,mode,{desc:false})}
+  ${mode==='two'?`<div class="mmodes" role="tablist"><span class="ml2"${langAttr()}>${esc(T({en:'Second language:',uz:'Ikkinchi til:',ru:'Второй язык:',ar:'اللغة الثانية:'}))}</span>${others.map(x=>`<button data-l2="${x}" class="${x===l2?'on':''}" role="tab" aria-selected="${x===l2}">${esc(MW_LN[x])}</button>`).join('')}</div>`:''}
   <div class="mtop"><p class="prompt">${esc(pr)}</p>${sayBtn(pr,lg,T({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}</div>
   <div class="mb">${cards.map((c,j)=>`<button class="mc" data-j="${j}" aria-label="${esc(T({en:'card',uz:'karta',ru:'карточка',ar:'بطاقة'}))} ${j+1}"><span class="in"><span class="bc"></span><span class="fc">${c.h}</span></span></button>`).join('')}</div>
   <p class="hint" id="fl">${esc(T({en:'Turns',uz:'Yurishlar',ru:'Ходы',ar:'المحاولات'}))}: 0</p>`;
-  $$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;p.memMode=mode;save();sfx('tap');round()});
+  wgBind(ctx.el,'memory',mode,m=>{mode=m;p.memMode=mode;save();round()});
   $$('[data-l2]',ctx.el).forEach(b=>b.onclick=()=>{l2=b.dataset.l2;p.memL2=l2;save();sfx('tap');round()});
   fit();requestAnimationFrame(fit);
   if(pre)say(pr,lg);

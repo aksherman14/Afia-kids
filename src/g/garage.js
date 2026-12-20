@@ -20,6 +20,8 @@ G('garage',{title:'Puzzle Garage',subj:'Logic',desc:'Slide the cars and trucks t
  .gv.hl{animation:gflash .5s 4 alternate}@keyframes gflash{to{outline:5px solid #fff;outline-offset:-3px}}
  .garr{position:absolute;z-index:4;color:#fff;font-weight:900;font-size:34px;text-shadow:0 2px 4px #000;pointer-events:none;display:grid;place-items:center}
  .gexit{position:absolute;right:-14px;width:14px;border-radius:0 8px 8px 0;background:var(--brass);display:grid;place-items:center;color:#fff;font-weight:900;font-size:12px}
+ .gstep{display:flex;align-items:center;gap:8px;justify-content:center;width:100%;max-width:420px}.gstep .btn{min-width:48px;font-size:20px}.gstep .gsl{flex:1;text-align:center;font-weight:800}.gstep .gsl small{color:var(--brass);font-weight:700}
+ .gmd{margin:0;text-align:center;font-size:14px;color:var(--mut,#6b6b6b);max-width:420px}
  .gpal{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
  .gturn{font-weight:900;padding:6px 14px;border-radius:20px;background:#EBDDC4;color:#313B33}
  @media (prefers-reduced-motion: reduce){.gv{transition:none}.gv.hl{animation:none;outline:5px solid #fff}}`);
@@ -109,10 +111,15 @@ G('garage',{title:'Puzzle Garage',subj:'Logic',desc:'Slide the cars and trucks t
  function setPos(i,np,silent){const v=B[i],op=posOf(v);if(np===op)return false;hist.push([i,op]);if(v.h)v.c=np;else v.r=np;moves++;if(!silent)sfx('whoosh');if(src==='duo')turn^=1;return true}
  const vName=(v,i)=>{if(v.red)return t('family');const kind=v.fixed?t('conew'):v.len>=4?t('bus'):v.len===3?t('truck'):t('car');return(v.fixed?'':L4(COL[i%COL.length][1])+' ')+kind+`, ${t('row')} ${v.r+1} ${t('col')} ${v.c+1}`};
  // ----- drawing -----
- function head(){const older2=older;return `<div class="gtabs" role="tablist">${[['worlds','worlds'],['daily','daily'],['duo','duo'],...(older2?[['design','design']]:[])].map(([m,k])=>`<button class="btn sm ${mode===m?'on':''}" data-m="${m}" role="tab" aria-selected="${mode===m}">${t(k)}</button>`).join('')}</div>`}
- function worldBar(){if(mode!=='worlds'&&mode!=='duo')return'';
-  return `<div class="gwl">${PACK.map((_,w)=>`<button class="btn sm ${w===W?'on':''}" data-w="${w}" ${unlocked(w)?'':'aria-disabled="true"'}${LA}>${unlocked(w)?'':'🔒 '}${esc(L4(WN[w]))} <span class="small">${solvedIn(w)}/20</span></button>`).join('')}</div>
-  <div class="gbl">${PACK[W].map((_,i)=>{const s=g.gs[W+'-'+i]||0;return `<button class="btn sm ${i===BI?'on':''}" data-b="${i}" aria-label="${t('board')} ${i+1}${s?', '+s+' ★':''}">${i+1}<small>${s?'★'.repeat(s):'&nbsp;'}</small></button>`}).join('')}</div>`}
+ const MDESC={worlds:{en:'Solve the boards in order. Each new world has harder parking puzzles.',uz:'Taxtalarni tartib bilan yeching. Har bir yangi olamda jumboqlar qiyinroq.',ru:'Решай поля по порядку. В каждом новом мире задачи сложнее.',ar:'حلّ اللوحات بالترتيب. كل عالم جديد ألغازه أصعب.'},
+  daily:{en:'One new board every day — the same for the whole family.',uz:'Har kuni bitta yangi taxta — butun oila uchun bir xil.',ru:'Каждый день новое поле — одно для всей семьи.',ar:'لوحة جديدة كل يوم — نفسها لكل العائلة.'},
+  duo:{en:'Two players share one board and take turns: one move each.',uz:'Ikki oʻyinchi bitta taxtada navbat bilan bittadan yurish qiladi.',ru:'Двое играют на одном поле по очереди: по одному ходу.',ar:'لاعبان على لوحة واحدة بالتناوب: حركة لكل واحد.'},
+  design:{en:'Make your own puzzle, then see how many moves it needs.',uz:'Oʻz jumbogʻingizni yarating va necha yurish kerakligini bilib oling.',ru:'Сделай свою головоломку и узнай, сколько ходов она требует.',ar:'اصنع لغزك وانظر كم حركة يحتاج.'}};
+ function head(){const older2=older;return `<div class="gtabs" role="tablist">${[['worlds','worlds'],['daily','daily'],['duo','duo'],...(older2?[['design','design']]:[])].map(([m,k])=>`<button class="btn sm ${mode===m?'on':''}" data-m="${m}" role="tab" aria-selected="${mode===m}">${t(k)}</button>`).join('')}</div>${pre?'':`<p class="gmd"${LA}>${esc(L4(MDESC[mode]))}</p>`}`}
+ // one compact stepper for the world and one for the board (was 7 world buttons + 20 board buttons)
+ function worldBar(){if(mode!=='worlds'&&mode!=='duo')return'';const nb=PACK[W].length,s=g.gs[W+'-'+BI]||0;
+  return `<div class="gstep"><button class="btn sm" data-w="${W-1}" ${W>0?'':'disabled'} aria-label="‹">‹</button><span class="gsl"${LA}>${esc(L4(WN[W]))} <small>${solvedIn(W)}/${nb} ★</small></span><button class="btn sm" data-w="${W+1}" ${W<PACK.length-1?'':'disabled'} aria-label="›">${W<PACK.length-1&&!unlocked(W+1)?'🔒':'›'}</button></div>
+  <div class="gstep"><button class="btn sm" data-b="${BI-1}" ${BI>0?'':'disabled'} aria-label="‹">‹</button><span class="gsl"${LA}>${t('board')} ${BI+1}/${nb} <small>${s?'★'.repeat(s):''}</small></span><button class="btn sm" data-b="${BI+1}" ${BI<nb-1?'':'disabled'} aria-label="›">›</button></div>`}
  function draw(){
   const el=ctx.el;
   el.innerHTML=`<div class="gwrap">${head()}${worldBar()}

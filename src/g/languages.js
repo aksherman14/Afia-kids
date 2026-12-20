@@ -12,13 +12,14 @@ G('languages',{title:'Language Explorer',subj:'World languages',ages:[2,18],lang
  .wlh{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:0 0 8px}.wlh b{font-size:18px}
  .wlb{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800;cursor:pointer}
  .wlb.pri{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
- .wlhow{color:var(--muted);margin:2px 0 10px}
+ .wlhow{color:var(--mut);margin:2px 0 10px}
  .wllg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:640px;margin:8px auto}@media(min-width:700px){.wllg{grid-template-columns:repeat(5,1fr);max-width:none}}
  .wllg button{min-height:92px;border-radius:20px;border:3px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px}
- .wllg button b{font-size:24px}.wllg button small{color:var(--muted);font-weight:700}.wllg button.on{border-color:var(--pri);background:var(--soft,#F3EFE4)}
+ .wllg button b{font-size:24px}.wllg button small{color:var(--mut);font-weight:700}.wllg button.on{border-color:var(--pri);background:var(--soft,#F3EFE4)}
  .wlm{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:640px;margin:8px auto}@media(min-width:700px){.wlm{grid-template-columns:repeat(3,1fr)}}
  .wlm button{min-height:110px;border-radius:22px;border:3px solid var(--line);background:var(--card);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:16px;padding:10px}
  .wlm button svg{width:44px;height:44px;color:var(--pri)}.wlm.pre button{min-height:140px}.wlm.pre button svg{width:64px;height:64px}
+ .wlm button .wlmd{font-weight:600;font-size:13px;color:var(--mut);line-height:1.25;max-width:240px}
  .wlm button .due{font-size:12px;background:var(--brass,#C9A227);color:#fff;border-radius:10px;padding:1px 8px}
  .wlspk{width:96px;height:96px;border-radius:50%;border:0;background:var(--pri);color:var(--onpri);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 0 rgb(0 0 0/.15);margin:2px auto 8px;cursor:pointer}
  .wlspk svg{width:50px;height:50px}.wlspk.on{animation:wlp 1s ease-in-out infinite}@keyframes wlp{50%{transform:scale(1.08)}}
@@ -33,17 +34,17 @@ G('languages',{title:'Language Explorer',subj:'World languages',ages:[2,18],lang
  .wlqp{display:flex;justify-content:center;margin:4px 0}.wlqp .wlc{width:150px;cursor:default}
  .wlabc{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:8px 0}
  .wlabc button{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:28px;font-weight:800;cursor:pointer;padding:4px}.wlabc button.h{border-color:var(--ok);background:#E8F4EA}
- .wlabc button small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+ .wlabc button small{display:block;font-size:11px;color:var(--mut);font-weight:700}
  .wlcard{border:2px solid var(--line);border-radius:22px;background:var(--card);padding:12px;margin:8px auto;max-width:520px;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
  .wlcard .gl{font-size:64px;font-weight:800;line-height:1.1;min-width:90px}.wlcard .ex{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:800}.wlcard .ex img.pic{width:64px;height:64px}
- .wlforms{font-size:26px;letter-spacing:2px;color:var(--muted)}.wlforms span{margin:0 6px}
- .wlt{font-weight:800}.wlpy{display:block;font-size:13px;color:var(--muted);font-weight:700}
+ .wlforms{font-size:26px;letter-spacing:2px;color:var(--mut)}.wlforms span{margin:0 6px}
+ .wlt{font-weight:800}.wlpy{display:block;font-size:13px;color:var(--mut);font-weight:700}
  .wltr{position:relative;width:min(340px,86vw);aspect-ratio:1;margin:6px auto;touch-action:none;border:3px dashed var(--line);border-radius:24px;background:var(--card)}
  .wltr canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
  .wlbar{height:10px;border-radius:6px;background:var(--line);max-width:340px;margin:6px auto;overflow:hidden}.wlbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
  .wlph{display:grid;gap:10px;max-width:640px;margin:8px auto}@media(min-width:700px){.wlph{grid-template-columns:repeat(2,1fr)}}
  .wlph button{min-height:76px;border-radius:18px;border:3px solid var(--line);background:var(--card);cursor:pointer;padding:8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
- .wlph button b{font-size:22px}.wlph button small{color:var(--muted)}.wlph button.h{border-color:var(--ok)}
+ .wlph button b{font-size:22px}.wlph button small{color:var(--mut)}.wlph button.h{border-color:var(--ok)}
  .wlcount{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:620px;margin:8px auto}
  .wlcount button{width:92px;height:92px;border-radius:20px;border:3px solid var(--line);background:var(--card);cursor:pointer;padding:6px;position:relative}.wlcount button img.pic{width:100%;height:100%;object-fit:contain;pointer-events:none}
  .wlcount button.h{border-color:var(--ok);background:#E8F4EA}.wlcount button span{position:absolute;top:-10px;right:-8px;background:var(--ok);color:#fff;border-radius:14px;min-width:28px;height:28px;line-height:28px;font-weight:900}
@@ -141,14 +142,38 @@ G('languages',{title:'Language Explorer',subj:'World languages',ages:[2,18],lang
   autoSay(T(TX.choose));
   $$('[data-l]',el).forEach(b=>b.onclick=()=>{sfx('tap');lg=b.dataset.l;p.wlLang=lg;save();$$('[data-l]',el).forEach(x=>x.classList.toggle('on',x===b));speak(LI(lg).self,lg);later(menu,pre?1300:500)})}
  // ---------- menu ----------
- function modes(){const cyrLat=['latin','cyr'].includes(LI(lg).type);
-  if(band===0)return['tap','hello','count'];
-  if(band===1)return['abc','tap','match','trace','hello','review','count'];
-  return['read','hear','build',...(cyrLat?['spell']:[]),'review','abc','trace','match']}
- function menu(){clear();stopSpeak();const nd=dueKeys().length;
+ // at most 4 activities at once (best fit for the age first), the rest behind "More activities".
+ // In a language room, an activity that has its own game in the same room (Listen & Tap, Phrase Builder, Letters & tracing) is left out here, so nothing shows twice.
+ // Review shows only when something is due (no empty "nothing to review" screen).
+ const inRm=id=>{try{return !!ctx.room&&typeof roomItems==='function'&&roomItems(p,ctx.room).some(([x])=>x===id)}catch(e){return false}};
+ function modes(){const cyrLat=['latin','cyr'].includes(LI(lg).type);let L;
+  if(band===0)L=['tap','hello','count'];
+  else if(band===1)L=['abc','match','hello','tap','trace','count'];
+  else L=['read','hear','build',...(cyrLat?['spell']:[]),'abc','match','trace'];
+  if(inRm('listentap'))L=L.filter(m=>m!=='tap');if(inRm('phrasebuilder'))L=L.filter(m=>m!=='build');if(inRm('letters'))L=L.filter(m=>m!=='trace');
+  if(dueKeys().length)L.splice(Math.min(3,L.length),0,'review');
+  return L}
+ const MD={tap:{en:'Hear a word, then tap its picture.',uz:'Soʻzni eshit, keyin rasmini bos.',ru:'Послушай слово и нажми на картинку.',ar:'استمع إلى الكلمة ثم اضغط على صورتها.'},
+  hello:{en:'Tap a greeting, listen and say it aloud.',uz:'Salomlashuvni bos, tingla va ovoz chiqarib ayt.',ru:'Нажми на приветствие, послушай и повтори вслух.',ar:'اضغط على التحية واستمع وردّدها بصوت عالٍ.'},
+  count:{en:'Tap each thing and count out loud.',uz:'Har birini bos va ovoz chiqarib sana.',ru:'Нажимай на каждый предмет и считай вслух.',ar:'اضغط على كل شيء وعُدّ بصوت عالٍ.'},
+  abc:{en:'Tap a letter to hear its name and a word.',uz:'Harfni bos: nomini va bir soʻzni eshitasan.',ru:'Нажми на букву: услышишь её название и слово.',ar:'اضغط على حرف لتسمع اسمه وكلمة.'},
+  abczh:{en:'Tap a sound or character to hear it.',uz:'Tovush yoki belgini bosib tingla.',ru:'Нажми на звук или иероглиф, чтобы услышать.',ar:'اضغط على صوت أو رمز لتسمعه.'},
+  trace:{en:'Trace a letter with your finger.',uz:'Harfni barmogʻing bilan chizib chiq.',ru:'Обведи букву пальцем.',ar:'تتبّع الحرف بإصبعك.'},
+  match:{en:'Learn new words, then match word and picture.',uz:'Yangi soʻzlarni oʻrgan, keyin soʻz va rasmni moslashtir.',ru:'Выучи новые слова, потом соедини слово и картинку.',ar:'تعلّم كلمات جديدة ثم طابق الكلمة بالصورة.'},
+  read:{en:'See a letter or word and pick its sound or meaning.',uz:'Harf yoki soʻzni koʻr, uning tovushi yoki maʼnosini tanla.',ru:'Посмотри на букву или слово и выбери звук или значение.',ar:'انظر إلى حرف أو كلمة واختر صوتها أو معناها.'},
+  hear:{en:'Hear a word or phrase and pick what it means.',uz:'Soʻz yoki iborani eshit va maʼnosini tanla.',ru:'Послушай слово или фразу и выбери, что это значит.',ar:'استمع إلى كلمة أو عبارة واختر معناها.'},
+  build:{en:'Put word tiles in order to make a phrase.',uz:'Soʻzlarni tartib bilan qoʻyib ibora tuz.',ru:'Расставь слова по порядку и собери фразу.',ar:'رتّب الكلمات لتصنع عبارة.'},
+  spell:{en:'Hear a word, then tap its letters in order.',uz:'Soʻzni eshit, keyin harflarini tartib bilan bos.',ru:'Послушай слово и нажимай его буквы по порядку.',ar:'استمع إلى الكلمة ثم اضغط حروفها بالترتيب.'},
+  review:{en:'Words you met before that are due today.',uz:'Avval koʻrgan, bugun takrorlanadigan soʻzlar.',ru:'Слова, которые пора повторить сегодня.',ar:'كلمات تعرّفت عليها وحان وقت مراجعتها اليوم.'}};
+ const MOREL={en:'More activities',uz:'Yana mashgʻulotlar',ru:'Ещё занятия',ar:'أنشطة أخرى'},LESS={en:'Show fewer',uz:'Kamroq koʻrsatish',ru:'Показать меньше',ar:'أظهر أقل'};
+ let showAll=false;
+ function menu(){clear();stopSpeak();const nd=dueKeys().length;const L=modes(),main=L.slice(0,4),rest=L.slice(4);
+  const tile=m=>{const zh=m==='abc'&&lg==='zh';return `<button data-m="${m}">${ico(m)}<span>${esc(T(zh?TX.abczh:TX[m]))}</span>${pre?'':`<small class="wlmd"${langAttr()}>${esc(T(zh?MD.abczh:MD[m]))}</small>`}${m==='review'&&nd?`<span class="due">${nd} ${esc(T(TX.due))}</span>`:''}</button>`};
   el.innerHTML=`<div class="wlw"><div class="wlh">${lock?'<span></span>':`<button class="wlb" data-chg>‹ ${esc(T(TX.change))}</button>`}<b${D(lg)} style="font-size:26px">${esc(LI(lg).self)}</b><span></span></div>
-  <div class="wlm ${pre?'pre':''}">${modes().map(m=>`<button data-m="${m}">${ico(m)}<span>${esc(T(m==='abc'&&lg==='zh'?TX.abczh:TX[m]))}</span>${m==='review'&&nd?`<span class="due">${nd} ${esc(T(TX.due))}</span>`:''}</button>`).join('')}</div></div>`;
+  <div class="wlm ${pre?'pre':''}">${main.map(tile).join('')}${showAll?rest.map(tile).join(''):''}</div>
+  ${rest.length?`<button class="wlb" id="wlmore" style="margin-top:6px"${langAttr()}>${esc(T(showAll?LESS:MOREL))}${showAll?'':' ('+rest.length+')'}</button>`:''}</div>`;
   if($('[data-chg]',el))$('[data-chg]',el).onclick=()=>{sfx('tap');picker()};
+  const mb=$('#wlmore',el);if(mb)mb.onclick=()=>{sfx('tap');showAll=!showAll;menu()};
   $$('[data-m]',el).forEach(b=>b.onclick=()=>{sfx('tap');const m=b.dataset.m;if(pre)autoSay(T(TX[m]));later(()=>MODES[m](),pre?600:0)})}
  // ---------- 1. Listen & tap (all ages; no fail screen) ----------
  function mTap(){clear();const t=tier(ctx,5),n=band===0?[2,3,3,4,4][t]:[3,4,4,5,6][t],len=band===0?4:5;

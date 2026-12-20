@@ -52,6 +52,9 @@ const WN_SVG={
 const WN_DROPS='<g fill="#7DC4EE"><path d="M80 14q4 7 0 10q-4-3 0-10z"/><path d="M88 28q4 7 0 10q-4-3 0-10z"/><path d="M14 18q4 7 0 10q-4-3 0-10z"/></g>';
 const wnPic=k=>WN_SVG[k]?`<svg viewBox="0 0 100 100" class="wnsvg" aria-hidden="true">${WN_SVG[k]}</svg>`:pic(k);
 const S4=(en,uz,ru,ar)=>({en,uz,ru,ar});
+// the two modes: short name on the tab + one line under the tabs that says what the mode does
+const WN_MODES={order:{n:S4('Picture stories','Rasmli hikoyalar','Истории в картинках','قصص مصوّرة'),d:S4('Put the pictures in the order they happen. You get stars here.','Rasmlarni boʻladigan tartibda qoʻy. Bu yerda yulduz olasan.','Разложи картинки в том порядке, как всё происходит. Здесь можно получить звёзды.','رتّب الصور بحسب ترتيب حدوثها. هنا تحصل على نجوم.')},
+ wudu:{n:S4('Wudu steps','Tahorat qadamlari','Шаги омовения','خطوات الوضوء'),d:S4('Tap the shining card and hear each step of wudu. Just practice, no stars.','Yonayotgan kartani bos va tahoratning har bir qadamini eshit. Faqat mashq, yulduzsiz.','Нажимай на светящуюся карточку и слушай каждый шаг омовения. Просто практика, без звёзд.','اضغط على البطاقة المضيئة واسمع كل خطوة من خطوات الوضوء. تدريب فقط، بلا نجوم.')}};
 // sets: c = pictures in order, s = sentence per step, t3 = which three steps to use for 3-card rounds
 const WN_SETS=[
  {id:'plant',c:['seed','sprout','plant','🌳'],t3:[0,1,3],n:S4('A plant grows','Oʻsimlik oʻsadi','Растение растёт','النبتة تنمو'),s:[
@@ -114,9 +117,11 @@ const WN_WUDU=[['heart',S4('Make the intention in your heart to do wudu.','Qalbi
 G('whatnext',{title:'What Happens Next?',subj:'Little ones',ages:[3,6],
  desc:'Put 3 or 4 picture cards in order: plants growing, day and night, making bread, bedtime and more.',
  t4:{en:'What Happens Next?',uz:'Keyin nima boʻladi?',ru:'Что будет дальше?',ar:'ماذا يحدث بعد ذلك؟'},
+ how:{en:'Picture stories: tap the pictures in the order they happen — first, then, last. Wudu steps: tap the shining card to hear each step of wudu.',uz:'Rasmli hikoyalar: rasmlarni boʻladigan tartibda bos — avval, keyin, oxirida. Tahorat qadamlari: tahoratning har bir qadamini eshitish uchun yonayotgan kartani bos.',ru:'Истории в картинках: нажимай на картинки в том порядке, как всё происходит, — сначала, потом, в конце. Шаги омовения: нажимай на светящуюся карточку и слушай каждый шаг.',ar:'قصص مصوّرة: اضغط على الصور بترتيب حدوثها: أولًا، ثم، أخيرًا. خطوات الوضوء: اضغط على البطاقة المضيئة لتسمع كل خطوة من خطوات الوضوء.'},
  d4:{en:'Put 3 or 4 picture cards in order: plants growing, day and night, making bread, bedtime and more.',uz:'3 yoki 4 ta rasmli kartani tartib bilan qoʻy: oʻsimlik oʻsishi, kun va tun, non yopish, uyqu va boshqalar.',ru:'Разложи 3–4 картинки по порядку: растение растёт, день и ночь, печём хлеб, готовимся ко сну и другое.',ar:'رتّب 3 أو 4 بطاقات مصوّرة: نموّ النبتة، الليل والنهار، صنع الخبز، وقت النوم وغيرها.'},
  run(ctx){
  css('wncss',`.wn-modes{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 8px}.wn-modes button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px}.wn-modes button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ .wn-mdesc{margin:-4px 0 8px;font-size:14px;color:var(--mut);font-weight:700}
  .wn-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.wn-top .prompt{margin:2px 0 8px}
  .wn-slots{display:flex;align-items:center;justify-content:center;gap:4px;margin:6px auto 14px;flex-wrap:nowrap}
  .wn-slot{position:relative;width:var(--cw);height:calc(var(--cw)*1.12);border-radius:18px;border:3px dashed var(--line);background:var(--soft);display:grid;place-items:center;flex:none}
@@ -145,8 +150,8 @@ G('whatnext',{title:'What Happens Next?',subj:'Little ones',ages:[3,6],
  let mode=p.wnMode==='wudu'?'wudu':'order';
  let set,order,slots,tray,miss,cw=90;
  function nextSet(){const pool=WN_SETS.filter(s=>N===3||s.c.length>=4);let o=Array.isArray(p.wnOrder)?p.wnOrder.filter(id=>pool.some(s=>s.id===id)):[];if(!o.length)o=shuffle(pool.map(s=>s.id));const id=o.shift();p.wnOrder=o;save();return pool.find(s=>s.id===id)}
- const modeBar=()=>`<div class="wn-modes" role="tablist"><button data-mode="order" class="${mode==='order'?'on':''}" role="tab">${esc(T({en:'What comes next',uz:'Keyin nima',ru:'Что дальше',ar:'ماذا بعد'}))}</button><button data-mode="wudu" class="${mode==='wudu'?'on':''}" role="tab">${esc(T({en:'Wudu steps',uz:'Tahorat qadamlari',ru:'Шаги омовения',ar:'خطوات الوضوء'}))}</button></div>`;
- const bindModes=()=>$$('[data-mode]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.mode;p.wnMode=mode;save();sfx('tap');mode==='wudu'?wudu():round()});
+ const modeBar=()=>`<div class="wn-modes" role="tablist"><button data-mode="order" class="${mode==='order'?'on':''}" role="tab"><span aria-hidden="true" dir="ltr">1·2·3</span> ${esc(T(WN_MODES.order.n))}</button><button data-mode="wudu" class="${mode==='wudu'?'on':''}" role="tab"><span aria-hidden="true">💧</span> ${esc(T(WN_MODES.wudu.n))}</button></div><p class="wn-mdesc"${langAttr()}>${esc(T(WN_MODES[mode].d))}</p>`;
+ const bindModes=()=>$$('[data-mode]',ctx.el).forEach(b=>b.onclick=()=>{if(b.dataset.mode===mode)return;mode=b.dataset.mode;p.wnMode=mode;save();sfx('tap');mode==='wudu'?wudu():round()});
  function fitW(){const W=Math.min(((e=>{const c=getComputedStyle(e);return e.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)})(ctx.el)||360),760);const arr=W>=N*84+(N-1)*24;ctx.el.classList.toggle('wn-noarr',!arr);cw=Math.floor(Math.max(64,Math.min(150,arr?(W-(N-1)*24-8)/N:(W-(N-1)*6-4)/N)));ctx.el.style.setProperty('--cw',cw+'px')}
  const onR=()=>{if(!ctx.el.isConnected){removeEventListener('resize',onR);return}if(mode==='order')fitW()};addEventListener('resize',onR);
  function round(){set=nextSet();miss=0;
@@ -160,6 +165,7 @@ G('whatnext',{title:'What Happens Next?',subj:'Little ones',ages:[3,6],
   draw();
   autoSay(prompt(),lg)}
  const prompt=()=>odd?T({en:'Put the pictures in order. One picture does not belong!',uz:'Rasmlarni tartib bilan qoʻy. Bittasi ortiqcha!',ru:'Разложи картинки по порядку. Одна картинка лишняя!',ar:'رتّب الصور. صورة واحدة لا تنتمي!'})
+  :fixFirst?T({en:'Here is the first picture. What happens next? Put the pictures in order.',uz:'Mana birinchi rasm. Keyin nima boʻladi? Rasmlarni tartib bilan qoʻy.',ru:'Вот первая картинка. Что дальше? Разложи картинки по порядку.',ar:'هذه هي الصورة الأولى. ماذا يحدث بعد ذلك؟ رتّب الصور.'})
   :T({en:'What happens first? Put the pictures in order.',uz:'Avval nima boʻladi? Rasmlarni tartib bilan qoʻy.',ru:'Что сначала? Разложи картинки по порядку.',ar:'ماذا يحدث أولًا؟ رتّب الصور.'});
  const cardH=(i,cls='')=>`<button class="wn-card ${cls}" data-c="${i}" aria-label="${esc(T({en:'picture',uz:'rasm',ru:'картинка',ar:'صورة'}))} ${i+1}">${wnPic(order[i].k)}</button>`;
  function draw(){fitW();const pr=prompt();

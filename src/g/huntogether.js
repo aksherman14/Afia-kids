@@ -39,7 +39,7 @@ G('huntogether',{title:'Word Hunt Together',subj:'Little ones',ages:[2,6],
  let words=[],wi=0,step=0,miss=0,bad=new Set(),ch=[];
  function round(){LF.stop();ctx.busy=false;words=shuffle(pool).slice(0,3);wi=0;step=0;miss=0;show()}
  function show(){bad=new Set();const v=words[wi];const el=ctx.el;
-  const head=`${K14.dots(words.length*3,wi*3+step)}`;
+  const head=`${K14.dots(words.length*4,wi*4+step)}`;
   if(step===0){el.innerHTML=`<div class="k14 ht">${head}<p class="prompt"${LA}>${esc(t('this'))}</p><div class="hpic">${K14.img(v)}</div>
    <div class="wds"><div class="card"${langAttr(home)}><b>${esc(wd(v,home))}</b>${sayBtn(v[home],home)}</div><div class="card"${langAttr(sec)}><b>${esc(wd(v,sec))}</b>${sayBtn(v[sec],sec)}</div></div>
    <div class="k14bar"><button class="btn pri" id="htn"${LA}>${esc(t('next'))} →</button></div>${age<5?K14.grown(t('coplay')):''}</div>`;
@@ -48,7 +48,7 @@ G('huntogether',{title:'Word Hunt Together',subj:'Little ones',ages:[2,6],
    el.innerHTML=`<div class="k14 ht">${head}<p class="prompt"${LA}>${esc(t('tap',{w:wd(v,sec)}))} ${sayBtn(v[sec],sec)}</p>
    <div class="ch" id="htch">${ch.map((o,i)=>`<button data-i="${i}" aria-label="${esc(o[home])}">${K14.img(o)}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
    LF.later(()=>say(v[sec],sec),300);
-   $$('#htch button',el).forEach(b=>b.onclick=()=>{if(b.disabled)return;const o=ch[+b.dataset.i];if(o===v){sfx('good');K14.fb(el,t('ok',{w:wd(v,sec)}));say(v[sec],sec);$$('#htch button',el).forEach(x=>x.disabled=true);LF.later(()=>{step=2;show()},1200)}
+   $$('#htch button',el).forEach(b=>b.onclick=()=>{if(b.disabled)return;const o=ch[+b.dataset.i];if(o===v){sfx('good');K14.fb(el,t('ok',{w:wd(v,sec)}));say(v[sec],sec);$$('#htch button',el).forEach(x=>x.disabled=true);LF.later(()=>{step=age<=3?3:2;show()},1200)}
     else{miss++;b.disabled=true;sfx('tap');K14.fb(el,t('no',{w:wd(o,sec)}),1);say(o[sec],sec)}});return}
   if(step===2){ch=shuffle([v,...shuffle(pool.filter(x=>x!==v)).slice(0,2)]);let sel=null;
    el.innerHTML=`<div class="k14 ht">${head}<p class="prompt"${LA}>${esc(t('which'))}</p><div class="hpic">${K14.img(v)}</div>

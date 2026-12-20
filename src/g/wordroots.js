@@ -68,7 +68,7 @@ G('wordroots',{title:'Word Roots Lab',subj:'Language',ages:[9,18],langs:'EN · R
  t4:{en:'Word Roots Lab',uz:'Soʻz oʻzaklari laboratoriyasi',ru:'Лаборатория корней',ar:'مختبر جذور الكلمات'},
  d4:{en:'Build words from their parts: prefixes, roots and suffixes, or root families.',uz:'Soʻzlarni qismlaridan yasang: old qoʻshimcha, oʻzak va qoʻshimchalar yoki oʻzak oilalari.',ru:'Собирай слова из частей: приставок, корней и суффиксов или семей корней.',ar:'ركّب الكلمات من أجزائها: السوابق والجذور واللواحق، أو عائلات الجذور.'},
  run(ctx){
- css('wrcss',`.wrw{max-width:780px;margin:0 auto}.wrbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.wrbar button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px}.wrbar button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}.wrbar.m button.on{background:var(--brass);border-color:var(--brass);color:#fff}
+ css('wrcss',`.wrq{display:flex;flex-direction:column;align-items:center;gap:4px}.wrw{max-width:780px;margin:0 auto}.wrbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.wrbar button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px}.wrbar button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}.wrbar.m button.on{background:var(--brass);border-color:var(--brass);color:#fff}
  .wrclue{font-size:20px;font-weight:800;text-align:center;margin:4px 0 8px}.wrslots,.wrtiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
  .wrsl{min-width:84px;min-height:64px;padding:4px 12px;border-radius:14px;border:2px dashed var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:900}.wrsl small{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
  .wrsl.f{border-style:solid;border-color:var(--brass);background:#FFF8EA;color:#313B33}.wrsl.ok{border-color:var(--ok);background:var(--okbg)}
@@ -84,10 +84,21 @@ G('wordroots',{title:'Word Roots Lab',subj:'Language',ages:[9,18],langs:'EN · R
  let alive=true;const tms=new Set();const later=(f,ms)=>{const t=setTimeout(()=>{tms.delete(t);if(alive&&ctx.el.isConnected)f()},ms);tms.add(t)};
  const ac=new AbortController();addEventListener('llc-pause',()=>{try{stopSpeak()}catch(e){}},{signal:ac.signal});
  const watch=setInterval(()=>{if(!document.body.contains(ctx.el)){alive=false;tms.forEach(clearTimeout);ac.abort();clearInterval(watch)}},1500);
+ // one line under the mode buttons: what the mode does, with an example
+ const WR_MD={build:{en:'Join word parts to make a word: home + less = homeless.',uz:'Qismlarni qoʻshib soʻz yasang: ish + chi = ishchi.',ru:'Собери слово из частей: при + ход = приход.',ar:'اجمع أجزاء الكلمة لتصنع كلمة: home + less = homeless.'},
+  'uz:build':{en:'Join word parts to make a word: ish + chi = ishchi.',uz:'Qismlarni qoʻshib soʻz yasang: ish + chi = ishchi.',ru:'Собери слово из частей: ish + chi = ishchi.',ar:'اجمع أجزاء الكلمة: ish + chi = ishchi.'},
+  'ru:build':{en:'Join word parts to make a word: при + ход = приход.',uz:'Qismlarni qoʻshib soʻz yasang: при + ход = приход.',ru:'Собери слово из частей: при + ход = приход.',ar:'اجمع أجزاء الكلمة: при + ход = приход.'},
+  meaning:{en:'Choose what a word part means: un- = not.',uz:'Soʻz qismi nimani bildirishini tanlang: be- = -siz.',ru:'Выбери, что значит часть слова: un- = «не».',ar:'اختر معنى جزء الكلمة: un- = «لا».'},
+  'uz:meaning':{en:'Choose what an Uzbek suffix means: -chi = a person who does it (ishchi).',uz:'Qoʻshimcha nimani bildirishini tanlang: -chi — kasb egasi (ishchi).',ru:'Выбери, что значит узбекский суффикс: -chi — человек-деятель (ishchi).',ar:'اختر معنى اللاحقة الأوزبكية: ‎-chi‎ = من يقوم بالعمل (ishchi).'},
+  'ar:meaning':{en:'Choose what an Arabic word means: كتاب = book.',uz:'Arabcha soʻz maʼnosini tanlang: كتاب — kitob.',ru:'Выбери, что значит арабское слово: كتاب — книга.',ar:'اختر معنى الكلمة: كتاب = book.'},
+  root:{en:'Find the root of a Russian word: лесник → лес.',uz:'Ruscha soʻzning oʻzagini toping: лесник → лес.',ru:'Найди корень слова: лесник → лес.',ar:'جد جذر الكلمة الروسية: лесник ← лес.'},
+  fam:{en:'Find the word from the same family: كتب → كتاب.',uz:'Bir oʻzakli soʻzni toping: كتب → كتاب.',ru:'Найди однокоренное слово: كتب → كتاب.',ar:'جد الكلمة من الجذر نفسه: كتب ← كتاب.'},
+  'ru:fam':{en:'Find the word with the same root: лес → лесной.',uz:'Bir oʻzakli soʻzni toping: лес → лесной.',ru:'Найди однокоренное слово: лес → лесной.',ar:'جد الكلمة من الجذر نفسه: лес ← лесной.'},
+  pat:{en:'Fit a root into a pattern: كتب on فاعل = كاتب.',uz:'Oʻzakni qolipga soling: كتب + فاعل = كاتب.',ru:'Вставь корень в модель: كتب + فاعل = كاتب.',ar:'ضع الجذر في الوزن: كتب على فاعل = كاتب.'}};
  const bars=()=>`<div class="wrbar">${TRKS.map(k=>`<button data-tk="${k}" class="${k===trk?'on':''}">${esc(T(wr_TX.trk[k]))}</button>`).join('')}</div>
-  <div class="wrbar m">${MODES[trk].map(m=>`<button data-md="${m}" class="${m===mode?'on':''}">${esc(T(wr_TX[m]))}</button>`).join('')}</div>`;
+  ${wgModes('wordroots',MODES[trk].map(m=>({id:m,n:wr_TX[m],d:(WR_MD[trk+':'+m]||WR_MD[m])})),mode)}`;
  const bindBars=()=>{$$('[data-tk]',ctx.el).forEach(b=>b.onclick=()=>{if(b.dataset.tk===trk)return;trk=b.dataset.tk;p.wrTrack=trk;mode=(p.wrMode&&p.wrMode[trk]&&MODES[trk].includes(p.wrMode[trk]))?p.wrMode[trk]:MODES[trk][0];save();sfx('tap');go()});
-  $$('[data-md]',ctx.el).forEach(b=>b.onclick=()=>{if(b.dataset.md===mode)return;mode=b.dataset.md;p.wrMode=Object.assign({},p.wrMode,{[trk]:mode});save();sfx('tap');go()})};
+  wgBind(ctx.el,'wordroots',mode,m=>{mode=m;p.wrMode=Object.assign({},p.wrMode,{[trk]:mode});save();go()})};
  const shell=()=>{ctx.el.innerHTML=`<div class="wrw">${bars()}<div id="wrbody"></div></div>`;bindBars();return $('#wrbody',ctx.el)};
  const src=()=>trk==='en'?WR_EN:trk==='ru'?WR_RU:WR_UZ;
  // ---------------- BUILD ----------------
@@ -104,8 +115,8 @@ G('wordroots',{title:'Word Roots Lab',subj:'Language',ages:[9,18],langs:'EN · R
   const built=()=>slots.map(s=>s==null?'':tiles[s].x);
   const draw=()=>{if(!alive||!body.isConnected)return;const showTy=t<2||done;
    body.innerHTML=`<div class="wrdots">${set.map((_,i)=>`<i class="${i<si?(marks[i]?'f':'x'):''}"></i>`).join('')}</div>
-   <p class="prompt" style="text-align:center;margin:8px 0 2px"${langAttr()}>${esc(T(wr_TX.bq))}</p><div class="wrclue" lang="${lg}">${esc(it[2])}</div>
-   <div class="row" style="justify-content:center">${sayBtn(it[2],lg,T(wr_TX.hear))}</div>
+   <div class="wrq"><p class="prompt" style="text-align:center;margin:8px 0 2px"${langAttr()}>${esc(T(wr_TX.bq))}</p><div class="wrclue" lang="${lg}">${esc(it[2])}</div>
+   ${sayBtn(it[2],lg,T(wr_TX.hear))}</div>
    ${done?`<div class="wrword" lang="${lg}">${parts.map((x,i)=>`<span style="background:${wr_COL[ty[i]]}">${esc(x)}<em>${esc(T(wr_TY[ty[i]]))}</em></span>`).join('')}</div>`:
    `<div class="wrslots" lang="${lg}">${parts.map((x,i)=>`<button class="wrsl ${slots[i]!=null?'f':''} ${tries>=1&&slots[i]!=null&&tiles[slots[i]].x===x?'ok':''}" data-s="${i}">${slots[i]!=null?esc(tiles[slots[i]].x):'&nbsp;'}${showTy?`<small>${esc(T(wr_TY[ty[i]]))}</small>`:''}</button>`).join('')}</div>
    <div class="wrtiles" lang="${lg}">${tiles.map(tl=>`<button class="wrti ${tl.used?'used':''}" data-t="${tl.i}">${esc(tl.x)}</button>`).join('')}</div>`}
@@ -154,7 +165,7 @@ G('wordroots',{title:'Word Roots Lab',subj:'Language',ages:[9,18],langs:'EN · R
  function quizMode(){const body=shell();const B={'en:meaning':enMeaning,'uz:meaning':uzMeaning,'ru:root':ruRoot,'ru:fam':ruFam,'ar:fam':arFam,'ar:pat':arPat,'ar:meaning':arMeaning}[trk+':'+mode];
   if(trk==='ar')body.insertAdjacentHTML('beforebegin',`<p class="wrnote"${langAttr()}>${esc(T(wr_TX.arNote))}</p>`);
   const sub={...ctx,el:body,runKey:ctx.runKey+':'+trk+':'+mode};
-  quizRun(sub,{items:B(),again:B,key:sub.runKey,title:T(wr_TX[mode]),skill:'word parts',onDone:()=>go()})}
+  quizRun(sub,{items:B(),again:B,key:sub.runKey,title:'',skill:'word parts',onDone:()=>go()})}
  function go(){if(!alive)return;if(mode==='build')buildRound();else quizMode()}
  go();
 }});

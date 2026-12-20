@@ -127,7 +127,7 @@ G('historydetective',{title:'History Detective',subj:'History',ages:[13,18],
  run(ctx){
  css('hdcss',`.hdw{max-width:760px;margin:0 auto}.hdsrc{background:#FBF5E8;border:1px solid #E2D3B4;border-radius:18px;padding:16px 18px;font-size:17px;line-height:1.6;color:#3A3226;position:relative}
  .hdsrc::before{content:"";position:absolute;inset:6px;border:1px dashed #D9C7A3;border-radius:14px;pointer-events:none}.hdsrc .lab{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8C7A62;font-weight:900;margin-bottom:6px}
- .hdtips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.hdtips span{padding:4px 10px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:13px;font-weight:700}
+ .hdtips{margin:10px 0;font-size:14px}.hdtips b{color:var(--brass)}.hdtips ul{margin:4px 0 0;padding-inline-start:20px}.hdtips li{margin:2px 0;font-weight:600}
  details.hdmini{margin:0 0 10px}details.hdmini summary{cursor:pointer;font-weight:800;color:var(--brass);min-height:44px;display:flex;align-items:center}details.hdmini .hdsrc{font-size:15px}
  .hdcase{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}`);
  const p=ctx.p,lang=curLang(),T=historydetective_t,la=historydetective_la,tr=tier(ctx,3);
@@ -139,7 +139,7 @@ G('historydetective',{title:'History Detective',subj:'History',ages:[13,18],
   const tip=[T('Who is speaking?','Kim gapiryapti?','Кто говорит?','من المتكلّم؟'),T('Which places and people are named?','Qaysi joylar va odamlar tilga olingan?','Какие места и люди названы?','ما الأماكن والأشخاص المذكورون؟'),T('Why would someone write this?','Nega kimdir buni yozgan boʻlishi mumkin?','Зачем кто-то стал бы это писать?','لماذا قد يكتب أحد هذا؟'),T('Whose voice is missing?','Kimning ovozi yetishmayapti?','Чьего голоса не хватает?','صوت من الغائب؟')].slice(0,nQ);
   ctx.el.innerHTML=`<div class="hdw"><div class="hdcase"><b>${esc(T(`Case file #${n}`,`Ish #${n}`,`Дело №${n}`,`الملف رقم ${n}`))}</b>${sayBtn(la(s.txt),lang,T('Read it to me','Menga oʻqib ber','Прочитай мне','اقرأه لي'))}</div>
   <p class="hint">${esc(T('Read the source like a historian. Look for clues, then answer the questions.','Manbani tarixchi kabi oʻqing. Ishoralarni toping, soʻng savollarga javob bering.','Прочитай источник как историк. Найди подсказки, потом ответь на вопросы.','اقرأ المصدر كما يقرؤه المؤرخ. ابحث عن القرائن ثم أجب عن الأسئلة.'))}</p>
-  ${srcBox(s)}<div class="hdtips">${tip.map(x=>`<span>🔎 ${esc(x)}</span>`).join('')}</div>
+  ${srcBox(s)}<div class="hdtips"${langAttr()}><b>🔎 ${esc(T('While you read, think:','Oʻqiyotganda oʻylang:','Пока читаешь, подумай:','وأنت تقرأ، فكّر:'))}</b><ul>${tip.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
   <div class="row" style="justify-content:center"><button class="btn pri" id="hdgo">${esc(T('Answer the questions','Savollarga javob berish','Ответить на вопросы','أجب عن الأسئلة'))}</button></div></div>`;
   $('#hdgo',ctx.el).onclick=()=>{sfx('tap');quiz(s)}}
  function quiz(s){

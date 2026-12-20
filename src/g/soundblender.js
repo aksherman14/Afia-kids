@@ -38,7 +38,8 @@ const sb_TX={
  slide:{en:'Now slide along the line to blend the sounds.',uz:'Endi chiziq boʻylab suring va tovushlarni qoʻshing.',ru:'Теперь проведи по линии и слей звуки вместе.',ar:'الآن مرّر على الخط لتدمج الأصوات.'},
  pick:{en:'Which picture is it?',uz:'Qaysi rasm?',ru:'Какая это картинка?',ar:'أيّ صورة هي؟'},
  pickS:{en:'Which one did you make?',uz:'Qaysi birini yasadingiz?',ru:'Какой слог получился?',ar:'أيّها صنعت؟'},
- blend:{en:'Blend',uz:'Qoʻshish',ru:'Слить',ar:'ادمج'},hear:{en:'Hear the sounds again',uz:'Tovushlarni yana tinglash',ru:'Послушать звуки ещё раз',ar:'استمع إلى الأصوات مرة أخرى'},
+ blend:{en:'Blend for me',uz:'Men uchun qoʻsh',ru:'Слей за меня',ar:'ادمج لي'},
+ s1:{en:'1 Tap the sounds',uz:'1 Tovushlarni bos',ru:'1 Нажми звуки',ar:'١ اضغط الأصوات'},s2:{en:'2 Slide to blend',uz:'2 Surib qoʻsh',ru:'2 Проведи и слей',ar:'٢ مرّر لتدمج'},s3:{en:'3 Pick the answer',uz:'3 Javobni tanla',ru:'3 Выбери ответ',ar:'٣ اختر الجواب'},hear:{en:'Hear the sounds again',uz:'Tovushlarni yana tinglash',ru:'Послушать звуки ещё раз',ar:'استمع إلى الأصوات مرة أخرى'},
  again:{en:'Not that one. Listen and try again.',uz:'Bu emas. Tinglab, yana urinib koʻring.',ru:'Не то. Послушай и попробуй ещё.',ar:'ليست هذه. استمع وحاول مرة أخرى.'},
  was:{en:'It was this one.',uz:'Mana shu edi.',ru:'Вот правильный ответ.',ar:'كانت هذه.'},
  win:{en:'You blended them all!',uz:'Hammasini qoʻshdingiz!',ru:'Ты всё прочитал!',ar:'دمجتها كلها!'},
@@ -57,19 +58,20 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
  t4:{en:'Sound Blender',uz:'Tovush qoʻshgich',ru:'Сливаем звуки',ar:'دمج الأصوات'},
  d4:{en:'Tap the sounds, slide to blend them into a word, then find the picture. Phonics, syllables and Arabic harakat.',uz:'Tovushlarni bosing, ularni soʻzga qoʻshish uchun suring va rasmni toping. Tovushlar, boʻgʻinlar va arab harakatlari.',ru:'Нажимай на звуки, проводи по линии, чтобы слить их в слово, и находи картинку. Звуки, слоги и арабские огласовки.',ar:'اضغط على الأصوات، ومرّر لتدمجها في كلمة، ثم جد الصورة. أصوات ومقاطع وحركات عربية.'},
  run(ctx){
- css('sbcss',`.sbw{max-width:720px;margin:0 auto}.sbtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.sbtabs button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px}.sbtabs button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ css('sndbcss',`.sndw{max-width:720px;margin:0 auto}.sbtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.sbtabs button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:14px}.sbtabs button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .sbtop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.sbdots{display:flex;gap:6px}.sbdots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.sbdots i.f{background:var(--brass)}.sbdots i.c{outline:2px solid var(--brass);outline-offset:2px}
- .sbtiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px}.sbt{min-width:64px;height:72px;padding:0 14px;border-radius:16px;border:0;font-size:32px;font-weight:900;background:linear-gradient(#FFF8EA,#EBDDC4);color:#313B33;box-shadow:0 4px 0 #C2AA7E;transition:transform .1s,background .2s}.sbt:active{transform:translateY(3px)}
- .sbt.done{background:linear-gradient(#EAF3E6,#CFE3C9);box-shadow:0 4px 0 #8DB384}.sbt.lit{transform:translateY(-6px) scale(1.06);background:linear-gradient(#FFF1C9,#F2D58A)}.sbt.need{animation:sbpulse 1.4s ease-in-out infinite}.sbt.ar{font-size:40px;min-width:76px}
- @keyframes sbpulse{50%{box-shadow:0 4px 0 #C2AA7E,0 0 0 6px rgb(201 168 106/.35)}}@media(prefers-reduced-motion:reduce){.sbt.need{animation:none}}
+ .sbtiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px}.sndt{min-width:64px;height:72px;padding:0 14px;border-radius:16px;border:0;font-size:32px;font-weight:900;background:linear-gradient(#FFF8EA,#EBDDC4);color:#313B33;box-shadow:0 4px 0 #C2AA7E;transition:transform .1s,background .2s}.sndt:active{transform:translateY(3px)}
+ .sndt.done{background:linear-gradient(#EAF3E6,#CFE3C9);box-shadow:0 4px 0 #8DB384}.sndt.lit{transform:translateY(-6px) scale(1.06);background:linear-gradient(#FFF1C9,#F2D58A)}.sndt.need{animation:sbpulse 1.4s ease-in-out infinite}.sndt.ar{font-size:40px;min-width:76px}
+ @keyframes sbpulse{50%{box-shadow:0 4px 0 #C2AA7E,0 0 0 6px rgb(201 168 106/.35)}}@media(prefers-reduced-motion:reduce){.sndt.need{animation:none}}
  .sbslide{display:flex;align-items:center;gap:10px;max-width:520px;margin:10px auto}.sbslide input{flex:1;height:48px;accent-color:var(--brass);touch-action:none}.sbslide input:disabled{opacity:.45}
  .sbslide input::-webkit-slider-thumb{width:40px;height:40px}.sbslide .btn{flex:none;min-height:48px}
  .sbword{text-align:center;font-size:44px;font-weight:900;min-height:60px;letter-spacing:.02em;color:var(--pri)}.sbword.ar{font-size:54px}.sbword:empty{visibility:hidden}
  .sbopts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:8px 0}.sbo{width:112px;height:112px;border-radius:20px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:56px;box-shadow:0 3px 0 var(--line);transition:transform .08s}.sbo:active{transform:translateY(2px)}
  .sbo img.pic{width:84px;height:84px;object-fit:contain}.sbo.txt{width:auto;min-width:100px;padding:0 18px;font-size:36px;font-weight:900}.sbo.txt.ar{font-size:46px}.sbo.no{border-color:var(--bad);opacity:.45}.sbo.ok{border-color:var(--ok);background:var(--okbg)}
  .sbo small{display:block;font-size:13px;color:var(--mut);font-weight:700}
- .sbpre .sbt{min-width:84px;height:84px;font-size:38px}.sbpre .sbo{width:128px;height:128px}.sbgrp{text-align:center;font-size:13px;color:var(--mut);margin:2px 0}
- @media(max-width:420px){.sbt{min-width:54px;height:64px;font-size:28px;padding:0 10px}.sbo{width:96px;height:96px}.sbo img.pic{width:72px;height:72px}.sbword{font-size:36px}}`);
+ .sndpre .sndt{min-width:84px;height:84px;font-size:38px}.sndpre .sbo{width:128px;height:128px}.sbgrp{text-align:center;font-size:13px;color:var(--mut);margin:2px 0}
+ .sbsteps{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;list-style:none;padding:0;margin:4px 0 0}.sbsteps li{font-size:13px;font-weight:800;padding:4px 10px;border-radius:14px;background:var(--soft);color:var(--mut)}.sbsteps li.on{background:var(--pri);color:var(--onpri)}.sbsteps li.ok{background:var(--okbg);color:var(--ok)}
+ @media(max-width:420px){.sndt{min-width:54px;height:64px;font-size:28px;padding:0 10px}.sbo{width:96px;height:96px}.sbo img.pic{width:72px;height:72px}.sbword{font-size:36px}}`);
  const p=ctx.p,pre=isPreReader(p),T=sb_t;
  const TRK=['en','ru','uz','ar'];
  let trk=ctx.fixed?(TRK.includes(ctx.lang)?ctx.lang:'en'):TRK.includes(p.sbTrack)?p.sbTrack:TRK.includes(ctx.lang)?ctx.lang:'en';
@@ -110,26 +112,26 @@ G('soundblender',{title:'Sound Blender',subj:'Language',ages:[4,7],langs:'EN · 
  function draw(){if(!alive||!ctx.el.isConnected)return;const rtl=it.lang==='ar',la=rtl?' dir="rtl" lang="ar"':` lang="${it.lang}"`;
   const instr=ph===0?T(trk==='en'?sb_TX.tap:sb_TX.tapS):ph===1?T(sb_TX.slide):T(it.kind==='pic'?sb_TX.pick:sb_TX.pickS);
   const g=trk==='en'?sb_grp(ctx.lvl):-1;
-  ctx.el.innerHTML=`<div class="sbw ${pre?'sbpre':''}">
+  ctx.el.innerHTML=`<div class="sndw ${pre?'sndpre':''}">
   <div class="sbtabs" role="tablist">${TRK.map(k=>`<button role="tab" data-trk="${k}" class="${k===trk?'on':''}" aria-selected="${k===trk}">${esc(T(SB_TRK[k]))}</button>`).join('')}</div>
   <div class="sbtop"><p class="prompt" style="margin:4px 0"${langAttr()}>${esc(instr)}</p><span class="sbdots" aria-label="${ix+1}/${items.length}">${items.map((_,i)=>`<i class="${i<ix?'f':i===ix?'c':''}"></i>`).join('')}</span></div>
-  ${g>=0&&!pre?`<p class="sbgrp">${esc(T(sb_TX.group))} <b>${esc(SB_GRP[g])}</b></p>`:''}
-  <div class="sbtiles"${rtl?' dir="rtl"':''}>${it.segs.map((s,i)=>`<button class="sbt ${rtl?'ar':''} ${tapped.has(i)?'done':''} ${lit===i?'lit':''} ${ph===0&&!tapped.has(i)?'need':''}" data-s="${i}"${la}>${esc(s)}</button>`).join('')}</div>
+  ${pre?'':`<ol class="sbsteps"${langAttr()}>${[sb_TX.s1,sb_TX.s2,sb_TX.s3].map((x,i)=>`<li class="${i===ph?'on':i<ph?'ok':''}">${esc(T(x))}</li>`).join('')}</ol>`}
+  <div class="sbtiles"${rtl?' dir="rtl"':''}>${it.segs.map((s,i)=>`<button class="sndt ${rtl?'ar':''} ${tapped.has(i)?'done':''} ${lit===i?'lit':''} ${ph===0&&!tapped.has(i)?'need':''}" data-s="${i}"${la}>${esc(s)}</button>`).join('')}</div>
   <div class="sbslide"${rtl?' dir="rtl"':''}><input type="range" min="0" max="1000" value="${blended?1000:0}" id="sbr" aria-label="${esc(T(sb_TX.blend))}" ${ph===1?'':'disabled'}${rtl?' dir="rtl"':''}><button class="btn sm" id="sbb" ${ph===1?'':'disabled'}>${esc(T(sb_TX.blend))}</button></div>
   <div class="sbword ${rtl?'ar':''}"${la}>${blended?esc(it.word):''}</div>
   ${ph===2?`<div class="sbopts">${it.opts.map((o,i)=>`<button class="sbo ${it.kind==='txt'?'txt':''} ${it.kind==='txt'&&rtl?'ar':''}" data-o="${i}"${it.kind==='txt'?la:''} aria-label="${i+1}">${it.kind==='pic'?pic(o):esc(o)}</button>`).join('')}</div>
    <div class="row" style="justify-content:center"><button class="btn" id="sbrep"${langAttr()}>${esc(T(sb_TX.hear))}</button></div>`:''}
-  <div class="fb" id="sbfb"></div>${ix===0&&ph===0&&!pre?`<p class="hint" style="text-align:center"${langAttr()}>${esc(T(sb_TX.how))}</p>`:''}</div>`;
+  <div class="fb" id="sbfb"></div></div>`;
   bind()}
  const sayTile=i=>{say(it.snd[i],it.lang)};
  function bind(){const el=ctx.el;
   $$('[data-trk]',el).forEach(b=>b.onclick=()=>{if(b.dataset.trk===trk)return;trk=b.dataset.trk;p.sbTrack=trk;save();stopAuto();sfx('tap');round()});
-  $$('.sbt',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.s;sfx('tap');sayTile(i);tapped.add(i);lit=i;
+  $$('.sndt',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.s;sfx('tap');sayTile(i);tapped.add(i);lit=i;
    if(ph===0&&tapped.size===it.segs.length){ph=1;setTimeout(()=>{if(ph===1&&alive){lit=-1;draw();say(T(sb_TX.slide),curLang())}},700)}draw()});
   const r=$('#sbr',el),bb=$('#sbb',el);
   if(r&&ph===1){const n=it.segs.length;
-   const onv=()=>{const v=+r.value;const k=Math.min(n-1,Math.floor(v/1000*n));if(k!==said){said=k;sayTile(k)}$$('.sbt',el).forEach((t,j)=>t.classList.toggle('lit',j===k));if(v>=970)finish()};
-   r.addEventListener('input',onv);r.addEventListener('change',()=>{if(!blended&&+r.value<970){r.value=0;said=-1;$$('.sbt',el).forEach(t=>t.classList.remove('lit'))}})}
+   const onv=()=>{const v=+r.value;const k=Math.min(n-1,Math.floor(v/1000*n));if(k!==said){said=k;sayTile(k)}$$('.sndt',el).forEach((t,j)=>t.classList.toggle('lit',j===k));if(v>=970)finish()};
+   r.addEventListener('input',onv);r.addEventListener('change',()=>{if(!blended&&+r.value<970){r.value=0;said=-1;$$('.sndt',el).forEach(t=>t.classList.remove('lit'))}})}
   if(bb&&ph===1)bb.onclick=()=>{stopAuto();let v=0;const n=it.segs.length;said=-1;timer=setInterval(()=>{if(!alive||!r.isConnected)return stopAuto();v=Math.min(1000,v+Math.ceil(1000/n/3));r.value=v;r.dispatchEvent(new Event('input'));if(v>=1000)stopAuto()},260)};
   const rp=$('#sbrep',el);if(rp)rp.onclick=replaySegs;
   $$('.sbo',el).forEach(b=>b.onclick=()=>choose(+b.dataset.o,b))}

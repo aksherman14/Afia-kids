@@ -16,6 +16,7 @@ G('signs',{title:'Sign Language',subj:'World languages',ages:[2,18],langs:'ASL',
  .sgm{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:640px;margin:8px auto}@media(min-width:700px){.sgm{grid-template-columns:repeat(3,1fr)}}
  .sgm button{min-height:110px;border-radius:22px;border:3px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:16px;padding:10px}
  .sgm button img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:12px;padding:3px}.sgm.pre button{min-height:150px}.sgm.pre button img{width:80px;height:80px}
+ .sgm button .sgmd{font-weight:600;font-size:13px;color:var(--mut);line-height:1.25;max-width:240px}
  .sgm button .due{font-size:12px;background:var(--brass);color:#fff;border-radius:10px;padding:1px 8px}
  .sgimg{background:#fff;border-radius:18px;object-fit:contain;display:block}
  .sgdots{display:flex;gap:6px;justify-content:center;margin:2px 0 10px}.sgdots i{width:14px;height:14px;border-radius:50%;background:var(--line)}.sgdots i.f{background:var(--ok)}.sgdots i.c{background:var(--brass)}
@@ -109,12 +110,29 @@ G('signs',{title:'Sign Language',subj:'World languages',ages:[2,18],langs:'ASL',
  const credit=()=>`<p class="sgcr"${langAttr()}>${esc(T(SIGN_CREDIT))}</p>`;
  const fin=(first,next,skill)=>{save();ctx.win(T(TX.win),first,next,skill||'sign language')};
  // ---------- menu ----------
- const MODES_BY=[['learn','count'],['abc','nums','name','match','words','learn','review'],['read','phr','cul','abc','nums','name','review']];
+ // menu: at most 4 activities at once (the best fit for the age first); the rest sit behind "More activities". Review shows only when something is due.
+ const MODES_BY=[['learn','count'],['abc','nums','learn','name','match','words'],['phr','abc','read','cul','nums','name']];
  const MICON={learn:hsImg('B'),count:hsImg('5'),abc:hsImg('A'),nums:hsImg('3'),name:hsImg('L'),match:hsImg('C'),words:hsImg('W'),read:hsImg('R'),phr:hsImg('Y'),cul:hsImg('F'),review:hsImg('O')};
- function menu(){clear();const nd=dueKeys().length;
-  el.innerHTML=`<div class="sgw"><h2 style="margin:4px 0 8px">${esc(T({en:'Sign Language',uz:'Imo-ishora tili',ru:'Язык жестов',ar:'لغة الإشارة'}))} <small style="color:var(--mut)">ASL</small></h2>
-  <div class="sgm ${pre?'pre':''}">${MODES_BY[band].map(m=>`<button data-m="${m}">${img(MICON[m],'','')}<span>${esc(T(TX[m]))}</span>${m==='review'&&nd?`<span class="due">${nd} ${esc(T(TX.due))}</span>`:''}</button>`).join('')}</div>${credit()}</div>`;
-  $$('[data-m]',el).forEach(b=>b.onclick=()=>{sfx('tap');const m=b.dataset.m;if(pre)autoSay(T(TX[m]));later(()=>MODES[m](),pre?500:0)})}
+ const MD={learn:{en:'See a sign, hear the word, then do it with me.',uz:'Ishorani koʻr, soʻzni eshit va men bilan birga qil.',ru:'Посмотри жест, послушай слово и повтори со мной.',ar:'شاهد الإشارة واسمع الكلمة ثم قلّدها معي.'},
+  count:{en:'Count 1 to 5 on your fingers.',uz:'Barmoqlaringda 1 dan 5 gacha sana.',ru:'Считай на пальцах от 1 до 5.',ar:'عُدّ من 1 إلى 5 بأصابعك.'},
+  abc:{en:'Tap a letter to see its hand shape.',uz:'Harfni bos va uning qoʻl shaklini koʻr.',ru:'Нажми на букву и посмотри, как её показать.',ar:'اضغط على حرف لترى شكل اليد.'},
+  nums:{en:'Tap a number to see how to sign it.',uz:'Raqamni bos va uni qanday koʻrsatishni bil.',ru:'Нажми на число и узнай, как его показать.',ar:'اضغط على رقم لترى كيف تشير إليه.'},
+  name:{en:'Make each letter of your name with your hand.',uz:'Ismingning har bir harfini qoʻling bilan koʻrsat.',ru:'Покажи рукой каждую букву своего имени.',ar:'اصنع كل حرف من اسمك بيدك.'},
+  match:{en:'Quiz: which letter does this hand show?',uz:'Test: bu qoʻl qaysi harfni koʻrsatyapti?',ru:'Тест: какую букву показывает рука?',ar:'اختبار: أي حرف تُظهره هذه اليد؟'},
+  words:{en:'Quiz: watch a short word spelled out and pick it.',uz:'Test: harflab koʻrsatilgan qisqa soʻzni top.',ru:'Тест: посмотри короткое слово по буквам и выбери его.',ar:'اختبار: شاهد كلمة قصيرة مُتهجّاة واخترها.'},
+  read:{en:'Words flash letter by letter. Read them fast!',uz:'Soʻzlar harfma-harf tez koʻrinadi. Tez oʻqi!',ru:'Слова мелькают по буквам. Читай быстро!',ar:'تظهر الكلمات حرفًا حرفًا بسرعة. اقرأها!'},
+  phr:{en:'Learn common signs like “thank you”, then a quiz.',uz:'«Rahmat» kabi koʻp ishlatiladigan ishoralarni oʻrgan, keyin test.',ru:'Выучи частые жесты, например «спасибо», потом тест.',ar:'تعلّم إشارات شائعة مثل «شكرًا» ثم اختبار.'},
+  cul:{en:'How Deaf people talk, meet and get attention.',uz:'Karlar qanday gaplashadi, tanishadi va eʼtiborni tortadi.',ru:'Как глухие общаются, знакомятся и привлекают внимание.',ar:'كيف يتحدث الصمّ ويتعارفون ويلفتون الانتباه.'},
+  review:{en:'Signs you learned before that are due today.',uz:'Avval oʻrgangan, bugun takrorlanadigan ishoralar.',ru:'Жесты, которые ты учил(а) и пора повторить сегодня.',ar:'إشارات تعلّمتها من قبل وحان وقت مراجعتها اليوم.'}};
+ const MORE={en:'More activities',uz:'Yana mashgʻulotlar',ru:'Ещё занятия',ar:'أنشطة أخرى'},LESS={en:'Show fewer',uz:'Kamroq koʻrsatish',ru:'Показать меньше',ar:'أظهر أقل'};
+ let showAll=false;
+ function menu(){clear();const nd=dueKeys().length;let L=MODES_BY[band].slice();if(nd)L.splice(Math.min(3,L.length),0,'review');
+  const main=L.slice(0,4),rest=L.slice(4);
+  const tile=m=>`<button data-m="${m}">${img(MICON[m],'','')}<span>${esc(T(TX[m]))}</span>${pre?'':`<small class="sgmd"${langAttr()}>${esc(T(MD[m]))}</small>`}${m==='review'&&nd?`<span class="due">${nd} ${esc(T(TX.due))}</span>`:''}</button>`;
+  el.innerHTML=`<div class="sgw"><div class="sgm ${pre?'pre':''}">${main.map(tile).join('')}${showAll?rest.map(tile).join(''):''}</div>
+  ${rest.length?`<button class="sgb" id="sgmore" style="margin-top:6px"${langAttr()}>${esc(T(showAll?LESS:MORE))}${showAll?'':' ('+rest.length+')'}</button>`:''}${credit()}</div>`;
+  $$('[data-m]',el).forEach(b=>b.onclick=()=>{sfx('tap');const m=b.dataset.m;if(pre)autoSay(T(TX[m]));later(()=>MODES[m](),pre?500:0)});
+  const mb=$('#sgmore',el);if(mb)mb.onclick=()=>{sfx('tap');showAll=!showAll;menu()}}
  // ---------- 1. Everyday signs (2–9): card → do it with me → "which one is this sign?" (no fail screen) ----------
  function mLearn(){clear();const t=tier(ctx,5),n=band===0?[3,3,4,4,5][t]:[4,5,5,6,6][t],nOpt=band===0?2:[2,3,3,3,3][t];
   const set=prio(SIGN_BABY,b=>'B'+b.k,n);let i=0,phase='learn',order=[],miss=0;

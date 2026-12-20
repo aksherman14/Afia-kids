@@ -1,5 +1,9 @@
 // ---------- Data Detective (pictograms → bar charts → line graphs → averages) ----------
 const DATADETECTIVE_T={
+ d_pict:{en:'Each picture stands for some items. Read the key, then count.',uz:'Har bir rasm bir nechta narsani bildiradi. Kalitni oʻqing, keyin sanang.',ru:'Каждая картинка означает несколько штук. Прочитай ключ и посчитай.',ar:'كل صورة تمثل عددًا من الأشياء. اقرأ المفتاح ثم عُدّ.'},
+ d_bar:{en:'Build the bar chart from the table, then answer questions about it.',uz:'Jadval asosida ustunli diagramma tuzing, keyin savollarga javob bering.',ru:'Построй столбчатую диаграмму по таблице и ответь на вопросы.',ar:'ابنِ المخطط بالأعمدة من الجدول، ثم أجب عن الأسئلة.'},
+ d_line:{en:'Read how something changes over time: when it went up, down, or was highest.',uz:'Narsa vaqt oʻtishi bilan qanday oʻzgarishini oʻqing: qachon oshdi, kamaydi yoki eng yuqori boʻldi.',ru:'Читай, как что-то меняется со временем: когда росло, падало или было выше всего.',ar:'اقرأ كيف يتغير شيء مع الوقت: متى ارتفع أو انخفض أو كان في أعلاه.'},
+ d_avg:{en:'Find the mean, median, mode and range of a small set of numbers.',uz:'Kichik sonlar toʻplamining oʻrta qiymati, medianasi, modasi va oraligʻini toping.',ru:'Найди среднее, медиану, моду и размах небольшого набора чисел.',ar:'أوجد المتوسط والوسيط والمنوال والمدى لمجموعة صغيرة من الأعداد.'},
  m_pict:{en:'Pictograms',uz:'Piktogrammalar',ru:'Пиктограммы',ar:'المخططات بالصور'},m_bar:{en:'Bar charts',uz:'Ustunli diagrammalar',ru:'Столбчатые диаграммы',ar:'الأعمدة البيانية'},
  m_line:{en:'Line graphs',uz:'Chiziqli grafiklar',ru:'Линейные графики',ar:'الخطوط البيانية'},m_avg:{en:'Averages',uz:'Oʻrtacha qiymatlar',ru:'Средние',ar:'المتوسطات'},
  listen:{en:'Listen',uz:'Tingla',ru:'Слушать',ar:'استمع'},check:{en:'Check my chart',uz:'Diagrammani tekshir',ru:'Проверить диаграмму',ar:'تحقّق من مخططي'},
@@ -172,8 +176,8 @@ G('datadetective',{title:'Data Detective',subj:'Math',ages:[6,14],desc:'Read pic
   const A=barSVG(S,{step:10,label:10,max:60}).svg,B=barSVG(S,{step:2,label:4,y0:st,max:56}).svg;const o=[datadetective_t('oAxis'),datadetective_t('oMoreD'),datadetective_t('oWide'),datadetective_t('oNew')];const sh=shuffle(o);
   return{q:datadetective_t('qMis'),o:sh,r:sh.indexOf(o[0]),ex:datadetective_t('exMis',{s:st}),lang,gen:true,skill:'misleading graphs',pre:`<div class="ddtwo">${card(datadetective_t('chartA'),A)}${card(datadetective_t('chartB'),B)}</div>`}}
  // ---- rounds ----
- function bar(){return `<div class="ddm">${MODES.length>1?MODES.map(m=>`<button data-m="${m}" class="${m===mode?'on':''}">${esc(datadetective_t('m_'+m))}</button>`).join(''):''}</div>`}
- function bindBar(){$$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;p.gm.datadetective=mode;save();sfx('tap');round()})}
+ function bar(){return `<div class="ddm">${mxModeBar(MODES.map(m=>[m,DATADETECTIVE_T['m_'+m],DATADETECTIVE_T['d_'+m]]),mode)}</div>`}
+ function bindBar(){mxBindModes(ctx.el,m=>{mode=m;p.gm.datadetective=mode;save();round()})}
  function ask(items){// mode chips stay above the quiz
   quizRun(ctx,{items,title:datadetective_t('title')+' · '+datadetective_t('m_'+mode),skill:'data',onDone:()=>round()});
   const h=document.createElement('div');h.innerHTML=bar();ctx.el.prepend(h.firstChild);bindBar()}

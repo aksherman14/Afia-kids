@@ -62,8 +62,8 @@ G('gapreader',{title:'Gap Reader',desc:'Read a passage and choose the missing wo
   .gr-g{display:inline-flex;align-items:center;justify-content:center;min-width:92px;min-height:40px;padding:0 10px;margin:2px 2px;border:2px dashed var(--brass);border-radius:12px;background:var(--soft);font:inherit;font-weight:800;color:var(--ink);vertical-align:middle;line-height:1.2;cursor:pointer}
   .gr-g.gr-on{border-style:solid;border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}.gr-g.fill{border-style:solid;background:var(--card)}.gr-g.ok{border:2px solid var(--ok);background:var(--okbg)}.gr-g.bad{border:2px solid var(--bad);background:var(--badbg)}
   .gr-g small{font-size:12px;color:var(--mut);margin-right:4px}.gr-g s{color:var(--bad);margin-right:6px;font-weight:600}
-  .gr-ch{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:10px 4px 12px;margin-top:12px}.gr-ch .opts{grid-template-columns:repeat(3,1fr);max-width:760px;margin:6px auto 0}.gr-ch .opt{text-align:center;font-size:18px;min-height:56px;padding:6px}
-  .gr-ch .opt.sel{border-color:var(--pri);background:var(--soft)}@media(max-width:480px){.gr-ch .opts{grid-template-columns:1fr}}.gr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;max-width:760px;margin:0 auto 8px}`);
+  .gr-ch{position:sticky;bottom:0;z-index:2;background:var(--bg);border-top:1px solid var(--line);padding:10px 4px 12px;margin-top:12px}.gr-ch .opts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:6px auto 0}.gr-ch .opt{text-align:center;font-size:18px;min-height:48px;padding:6px 14px;flex:1 1 auto;width:auto;margin:0}.gr-ch>b{display:block;text-align:center;font-size:14px;color:var(--mut)}
+  .gr-ch .opt.sel{border-color:var(--pri);background:var(--soft)}.gr-p[lang=en],.gr-ch [lang=en]{direction:ltr}.gr-p[lang=en]{text-align:left}.gr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;max-width:760px;margin:0 auto 8px}`);
   const p=ctx.p,el=ctx.el;p.grDone=p.grDone||{};
   const U={how:{en:'Tap a gap, then tap the word that fits. Fill every gap, then press Submit.',uz:'Boʻshliqni bosing, keyin mos soʻzni bosing. Hamma boʻshliqlarni toʻldiring va «Topshirish»ni bosing.',ru:'Нажми на пропуск, потом на подходящее слово. Заполни все пропуски и нажми «Отправить».',ar:'اضغط على الفراغ، ثم على الكلمة المناسبة. املأ كل الفراغات ثم اضغط «إرسال».'},
    gap:{en:'Gap',uz:'Boʻshliq',ru:'Пропуск',ar:'الفراغ'},sub:{en:'Submit',uz:'Topshirish',ru:'Отправить',ar:'إرسال'},
@@ -74,7 +74,7 @@ G('gapreader',{title:'Gap Reader',desc:'Read a passage and choose the missing wo
    const fresh=bank.filter(x=>!p.grDone[x[0]]),pool=fresh.length?fresh:bank;if(!fresh.length)bank.forEach(x=>delete p.grDone[x[0]]);
    P=pick(pool);D=grParse(P[1]);if(window.__llcTest)window.__llcTest.gapreader=D.gaps.map(g=>g.o.indexOf(g.c));fill=D.gaps.map(()=>-1);cur=0;done=false;p.grLast=today;draw()}
   function draw(res){const left=fill.filter(x=>x<0).length,g=D.gaps[cur];
-   el.innerHTML=`<div class="gr-top"><span class="pill">${esc(L4({en:'Passage level',uz:'Matn darajasi',ru:'Уровень текста',ar:'مستوى النص'}))} ${lvl()+1}/3</span>${res?'':`<span class="pill"${langAttr()}>${left} ${esc(L4(U.left))}</span>`}</div>
+   el.innerHTML=`<div class="gr-top"><span></span>${res?'':`<span class="pill"${langAttr()}>${left} ${esc(L4(U.left))}</span>`}</div>
    ${res?'':`<p class="hint" style="max-width:760px;margin:0 auto 6px"${langAttr()}>${esc(L4(U.how))}</p>`}
    <div class="card gr-p" lang="en"><h3>${esc(P[0])}</h3>${D.parts.map(x=>typeof x==='number'?(()=>{const G2=D.gaps[x],f=fill[x],w=f>=0?G2.o[f]:'';
      if(res){const ok=w===G2.c;return `<span class="gr-g ${ok?'ok':'bad'}">${ok?'':`<s>${esc(w)}</s>`}${esc(G2.c)}</span>`}

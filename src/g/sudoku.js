@@ -12,7 +12,8 @@ G('sudoku',{title:'Sudoku',subj:'Logic',desc:'Fill the grid so every row, column
  .sd .pic,.pad .pic{width:78%;height:78%;object-fit:contain;pointer-events:none}.sd svg,.pad svg{width:70%;height:70%;pointer-events:none}
  .sd .mo{font-size:clamp(8px,2.3vw,13px);line-height:1.05;text-align:center}
  .pad{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.pad button{min-width:48px;height:52px;font-size:22px;touch-action:none;display:inline-grid;place-items:center}
- .pad.big button{min-width:76px;height:76px}.pad button.on{background:var(--pri);color:#fff}
+ .pad.big button{min-width:0;width:min(76px,21vw);height:min(76px,21vw);padding:0}.pad button.on{background:var(--pri);color:#fff}
+ .sdmd{text-align:center;font-size:14px;color:var(--mut);margin:0 0 8px}.sdsym{text-align:center;margin:10px auto 0;max-width:520px}.sdsym summary{cursor:pointer;font-weight:800;color:var(--mut);min-height:40px;display:inline-flex;align-items:center;gap:4px}
  .sdtabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}.sdtabs .btn.on{background:var(--pri);color:#fff}
  .sdtip{max-width:460px;margin:0 auto 12px;border:2px solid var(--brass);border-radius:14px;padding:12px;background:var(--card)}
  .sdtip .ex{display:inline-grid;grid-auto-flow:column;gap:3px;margin:6px 0}.sdtip .ex b{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px}.sdtip .ex b.q{background:#F2D58A}
@@ -186,9 +187,14 @@ G('sudoku',{title:'Sudoku',subj:'Logic',desc:'Fill the grid so every row, column
  function promptText(){if(st.kind==='kk')return t('kkrule');if(st.kind==='k')return t('krule');if(st.kind==='j')return t('jrule');if(st.kind==='x')return t('promptNum',{n:dg(st.n),o:dg(1)})+' '+t('xrule');if(st.kind==='eo')return t('promptNum',{n:dg(st.n),o:dg(1)})+' '+t('even');
   if(pre||st.n===4&&theme()!=='num')return t('promptMini',{w:word(1)});return theme()==='num'?t('promptNum',{n:dg(st.n),o:dg(1)}):t('prompt')}
  // ----- drawing (board built once per puzzle; refresh() patches cells) -----
+ const MDESC={play:{en:'A new puzzle that grows with your level.',uz:'Darajangizga mos yangi jumboq.',ru:'Новая задача по твоему уровню.',ar:'لغز جديد يناسب مستواك.'},daily:{en:'One puzzle a day for the whole family — each at their own size.',uz:'Butun oila uchun kuniga bitta jumboq — har kim oʻz oʻlchamida.',ru:'Одна задача в день для всей семьи — каждому своего размера.',ar:'لغز واحد يوميًا لكل العائلة — كلٌّ بحجمه.'},var:{en:'Sudoku with an extra rule: pick one below.',uz:'Qoʻshimcha qoidali sudoku: quyidan birini tanlang.',ru:'Судоку с дополнительным правилом: выбери ниже.',ar:'سودوكو بقاعدة إضافية: اختر واحدًا بالأسفل.'}};
+ const SYMW={en:'Symbols',uz:'Belgilar',ru:'Символы',ar:'الرموز'};
  function tabs(){return `<div class="sdtabs">${[['play','play'],['daily','daily'],...(canVar?[['var','variants']]:[])].map(([m,k])=>`<button class="btn sm ${mode===m?'on':''}" data-m="${m}">${t(k)}</button>`).join('')}</div>
-  ${mode==='var'?`<div class="sdtabs">${[['kk','vKK'],['k','vK'],['j','vJ'],['x','vX'],['eo','vEO']].map(([k,s])=>`<button class="btn sm ${vk===k?'on':''}" data-v="${k}">${t(s)}</button>`).join('')}</div>`:''}
-  ${st.kind==='classic'?`<div class="sdtabs">${Object.keys(SETS).filter(k=>ok4(k,st.n)).map(k=>`<button class="btn sm ${theme()===k?'on':''}" data-th="${k}"${LA}>${esc(L4(SETS[k].nm))}</button>`).join('')}${lang==='ar'?`<button class="btn sm" id="ead">${ead()?'123':'١٢٣'}</button>`:''}</div>`:''}`}
+  ${!pre&&(canVar||mode!=='play')?`<p class="sdmd"${LA}>${esc(L4(MDESC[mode]))}</p>`:''}
+  ${mode==='var'?`<div class="sdtabs">${[['kk','vKK'],['k','vK'],['j','vJ'],['x','vX'],['eo','vEO']].map(([k,s])=>`<button class="btn sm ${vk===k?'on':''}" data-v="${k}">${t(s)}</button>`).join('')}</div>`:''}`}
+ // the symbol skins used to fill a whole row above the board; now one folded picker under the buttons
+ function themeRow(){if(st.kind!=='classic')return'';const ks=Object.keys(SETS).filter(k=>ok4(k,st.n));if(ks.length<2&&lang!=='ar')return'';
+  return `<details class="sdsym"><summary${LA}>🎨 ${esc(L4(SYMW))}: ${esc(L4(SETS[theme()].nm))}</summary><div class="sdtabs" style="margin-top:8px">${ks.map(k=>`<button class="btn sm ${theme()===k?'on':''}" data-th="${k}"${LA}>${esc(L4(SETS[k].nm))}</button>`).join('')}${lang==='ar'?`<button class="btn sm" id="ead">${ead()?'123':'١٢٣'}</button>`:''}</div></details>`}
  function tipCard(){if(!g.swins)return'';g.tips=g.tips||[];const tp=TIPS.find(x=>(ctx.lvl||1)>=x.lv&&!g.tips.includes(x.k));if(!tp)return'';
   return `<div class="sdtip" id="tip"${LA}><b>💡 ${t('why')}</b><div class="ex" aria-hidden="true">${tp.ex.map(x=>`<b class="${x?'':'q'}">${x?dg(x):'?'}</b>`).join('')}</div><p style="margin:4px 0">${esc(L4(tp.t))}</p><div class="row">${sayBtn(L4(tp.t),lang,L4(TB_LISTEN))}<button class="btn sm pri" id="tipok" data-k="${tp.k}">${t('gotIt')}</button></div></div>`}
  function draw(){const{n}=st;const el=ctx.el;
@@ -198,7 +204,7 @@ G('sudoku',{title:'Sudoku',subj:'Logic',desc:'Fill the grid so every row, column
   ${st.theme==='months'&&st.kind==='classic'?`<p class="sdleg"${LA}>${SETS.months.w.slice(0,n).map((w,i)=>`${dg(i+1)}. ${esc(L4(w))}`).join(' · ')}</p>`:''}
   <div class="pad ${pre||n===4?'big':''}" id="pad">${[...Array(n).keys()].map(k=>`<button class="btn" data-pv="${k+1}" aria-label="${esc(word(k+1))}">${symHTML(k+1,1)}</button>`).join('')}<button class="btn" data-pv="0" aria-label="${t('erase')}">⌫</button></div>
   <div class="row" style="justify-content:center"><button class="btn sm" id="sun">↶ ${t('undo')}</button><button class="btn sm" id="shn">💡 ${t('hint')}</button><button class="btn sm" id="sck">✓ ${t('check')}</button>${n>=6?`<button class="btn sm" id="snt" aria-pressed="false">✎ ${t('notes')}</button>`:''}<button class="btn sm" id="snw">${t('newp')}</button></div>
-  <div class="fb" id="fb" aria-live="polite" style="text-align:center"${LA}></div>${pre?'':`<p class="hint" style="text-align:center"${LA}>${esc(t('how'))}</p>`}`;
+  <div class="fb" id="fb" aria-live="polite" style="text-align:center"${LA}></div>${themeRow()}${pre?'':`<p class="hint" style="text-align:center"${LA}>${esc(t('how'))}</p>`}`;
   // static cell decoration (regions, cages, parity, diagonals)
   const M=st.M;$$('#sd button',el).forEach(b=>{const i=+b.dataset.i,r=Math.floor(i/n),c=i%n;
    if(M.reg[0]>=0){if(c<n-1&&M.reg[i]!==M.reg[i+1])b.classList.add('br');if(r<n-1&&M.reg[i]!==M.reg[i+n])b.classList.add('bb')}
@@ -207,7 +213,7 @@ G('sudoku',{title:'Sudoku',subj:'Logic',desc:'Fill the grid so every row, column
    b.onclick=()=>pickCell(i);b.onkeydown=e=>keyNav(e,i)});
   $$('[data-m]',el).forEach(b=>b.onclick=()=>{if(b.dataset.m!==mode){mode=b.dataset.m;round()}});
   $$('[data-v]',el).forEach(b=>b.onclick=()=>{vk=b.dataset.v;g.svk=vk;round()});
-  $$('[data-th]',el).forEach(b=>b.onclick=()=>{st.theme=b.dataset.th;g.stheme=st.theme;save();draw()});
+  $$('[data-th]',el).forEach(b=>b.onclick=()=>{st.theme=b.dataset.th;g.stheme=st.theme;save();draw();const d=$('.sdsym',ctx.el);if(d)d.open=true});
   if($('#ead'))$('#ead').onclick=()=>{g.ead=!ead();save();draw()};
   if($('#tipok'))$('#tipok').onclick=e=>{g.tips.push(e.target.dataset.k);save();$('#tip').remove()};
   $$('#pad button',el).forEach(bindPad);

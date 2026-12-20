@@ -72,6 +72,7 @@ body:not(.par) .btn,body:not(.par) button:not(.pd){min-height:56px}body.par .btn
 .pill[hidden]{display:none}.pill{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 10px;border-radius:18px;background:var(--soft);font-weight:800;white-space:nowrap;font-size:14px}
 .pill svg{width:16px;height:16px;flex:none;color:var(--brass)}
 .chip{min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage .chip{max-width:none}
 main{max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) 120px}
 .nav{position:fixed;z-index:30;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:flex-end;gap:2px;padding:6px 8px;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 28px rgb(46 59 42/.14);width:min(520px,calc(100vw - 20px))}
 .nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:0;border-radius:20px;background:transparent;color:var(--ink);font-size:12px;font-weight:600;font-family:var(--afia-sans)}
@@ -106,6 +107,7 @@ body.kidnav #backLbl{position:static;width:auto;height:auto;clip:auto;max-width:
 html.kidrtl .act,html.kidrtl .act .go{text-align:right}.grid.kidc{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}.grid.kidc .act{min-height:0;padding:10px 12px}.grid.kidc .act .go{display:grid;grid-template-columns:56px 1fr;column-gap:12px;row-gap:2px;align-items:center}.grid.kidc .act .mot{grid-row:span 3;width:56px;height:56px}.grid.kidc .act b{font-size:19px;line-height:1.2}.grid.kidc .act small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px}.grid.kidc .act .meta{margin:0}#starN{white-space:nowrap}.catt b{overflow-wrap:anywhere;hyphens:auto}
 html.kidrtl .ahead,html.kidrtl .cjump,html.kidrtl .sec,html.kidrtl .grid{direction:rtl}html.kidrtl .back svg,html.kidrtl .exit svg{transform:scaleX(-1)}
 .win.howto{position:fixed;inset:0;z-index:1050;background:rgb(0 0 0/.35)}
+.hwbox{max-width:440px;max-height:calc(100dvh - 32px);overflow:auto}.hwgoal{font-size:18px;line-height:1.5}.hwh{font-weight:900;margin:14px 0 6px;text-align:start}.hwkeys{margin:0;display:grid;gap:6px;text-align:start}.hwkeys div{background:var(--soft);border-radius:12px;padding:8px 12px}.hwkeys dt{font-weight:900}.hwkeys dd{margin:0;font-size:15px;line-height:1.4}.hwex{margin-top:10px;text-align:start;border:2px dashed var(--brass);border-radius:14px;padding:8px 12px}.hwex p{margin:2px 0 0;font-size:15px;line-height:1.45}
 #hhow.starb.inl{width:56px;height:56px;font-size:22px}@media(max-width:430px){.brand i{display:none}.top{grid-template-columns:auto 1fr auto}#whoBtn{min-width:0;max-width:30vw}}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
 .catt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-height:150px;padding:16px;border-radius:var(--afia-radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--tint) 0%,var(--card) 85%);box-shadow:var(--sh)}
@@ -133,7 +135,7 @@ html.kidrtl .ahead,html.kidrtl .cjump,html.kidrtl .sec,html.kidrtl .grid{directi
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .seg{display:flex;gap:2px;padding:3px;border-radius:var(--afia-radius-sm);background:var(--card);border:1px solid var(--line);width:max-content;max-width:100%;overflow-x:auto}
-.seg button{min-height:var(--tap);padding:0 16px;border:0;border-radius:10px;background:transparent;font-weight:800;color:var(--mut);white-space:nowrap}
+.seg button{flex:none;min-height:var(--tap);padding:0 16px;border:0;border-radius:10px;background:transparent;font-weight:800;color:var(--mut);white-space:nowrap}
 .seg button.on{background:var(--pri);color:var(--onpri)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .filters button{min-height:var(--tap);padding:0 14px;border-radius:20px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:14px}

@@ -24,6 +24,7 @@ G('dailyword',{title:'Daily Word',subj:'Language',ages:[9,18],langs:'EN · UZ ·
  .dwc.f{border-color:var(--mut)}.dwc.g{background:#3F7346;border-color:#3F7346;color:#fff}.dwc.y{background:#C9A86A;border-color:#C9A86A;color:#fff}.dwc.x{background:#8a8f86;border-color:#8a8f86;color:#fff}
  .dwkb{display:grid;gap:6px;margin:10px auto 4px;max-width:520px}.dwkr{display:flex;gap:4px;justify-content:center}.dwk{flex:1 1 0;min-width:0;max-width:46px;min-height:52px;border-radius:8px;border:0;background:var(--soft);font-weight:900;font-size:clamp(13px,3.8vw,18px);text-transform:uppercase;padding:0}
  .dwk.wide{flex:1.6 1 0;max-width:74px;font-size:13px}.dwk.g{background:#3F7346;color:#fff}.dwk.y{background:#C9A86A;color:#fff}.dwk.x{background:#8a8f86;color:#fff;opacity:.75}
+ .dwleg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:13px;color:var(--mut);margin:0 0 4px}.dwleg span{display:inline-flex;align-items:center;gap:4px}.dwleg i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;color:#fff;font-size:12px;font-weight:900}.dwleg .g{background:#3F7346}.dwleg .y{background:#C9A86A}.dwleg .x{background:#8a8f86}
  .dwinfo{text-align:center;margin:6px 0}.dwinfo .pic{width:84px;height:84px;object-fit:contain}.dwrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}`);
  const p=ctx.p,T=o=>L4(o),st=tier(ctx,3);
  const LGS=['en','uz','ru'];let lg=ctx.fixed?(LGS.includes(ctx.lang)?ctx.lang:'en'):LGS.includes(p.dwLang)?p.dwLang:LGS.includes(ctx.lang)?ctx.lang:'en';
@@ -34,6 +35,8 @@ G('dailyword',{title:'Daily Word',subj:'Language',ages:[9,18],langs:'EN · UZ ·
  const dailyWord=l=>{const a=list(l);const o=fixedOrder(a.length,l==='en'?7:l==='ru'?11:13);return a[o[((dayN%a.length)+a.length)%a.length]]};
  const practicePool=l=>{const a=list(l);return st===0?a.slice(0,Math.ceil(a.length*.45)):st===1?a.slice(0,Math.ceil(a.length*.75)):a};
  p.dw=p.dw||{};
+ const DW_MODES=[{id:'daily',n:{en:'Today',uz:'Bugun',ru:'Сегодня',ar:'اليوم'},d:{en:'One new word each day, the same for the whole family.',uz:'Har kuni bitta yangi soʻz, butun oila uchun bir xil.',ru:'Одно новое слово в день, одно на всю семью.',ar:'كلمة جديدة كل يوم، نفسها لكل العائلة.'}},
+  {id:'practice',n:{en:'Practice',uz:'Mashq',ru:'Тренировка',ar:'تدريب'},d:{en:'Extra words, as many as you like.',uz:'Qoʻshimcha soʻzlar, xohlagancha.',ru:'Дополнительные слова, сколько хочешь.',ar:'كلمات إضافية، بقدر ما تريد.'}}];
  let mode='daily',G0;// G0 = {ans:[tokens], word, rows:[[tokens]], cur:[tokens], over, won, hints:Set}
  const newGame=(word)=>({word,ans:dailyword_tok(word,lg),rows:[],cur:[],over:false,won:false,hints:[]});
  function startDaily(){mode='daily';const s=p.dw[lg];const word=dailyWord(lg);
@@ -55,8 +58,8 @@ G('dailyword',{title:'Daily Word',subj:'Language',ages:[9,18],langs:'EN · UZ ·
    info=`<div class="dwinfo">${v&&v.img?pic(v.p):''}<p style="font-size:22px;font-weight:900;margin:4px 0;text-transform:uppercase" lang="${lg}">${esc(G0.word)}</p>${sayBtn(G0.word,lg,T({en:'Hear it',uz:'Tinglash',ru:'Послушать',ar:'استمع'}))}
     ${v&&lg!==curLang()?`<p class="hint"${langAttr()}>${esc(curLang()==='ar'?(v.arv||v.ar):v[curLang()]||'')}</p>`:''}</div>`}
   ctx.el.innerHTML=`<div class="dww"><div class="dwtop">${LGS.map(l=>`<button data-l="${l}" class="${l===lg?'on':''}">${l.toUpperCase()}</button>`).join('')}
-   <button data-md="daily" class="${mode==='daily'?'on':''}"${langAttr()}>${esc(T({en:'Today',uz:'Bugun',ru:'Сегодня',ar:'اليوم'}))}</button><button data-md="practice" class="${mode==='practice'?'on':''}"${langAttr()}>${esc(T({en:'Practice',uz:'Mashq',ru:'Тренировка',ar:'تدريب'}))}</button></div>
-   <p class="hint" style="text-align:center;margin:2px 0"${langAttr()}>${esc(T({en:'Green = right letter, right place. Gold = in the word, other place. Grey = not in the word.',uz:'Yashil — harf toʻgʻri joyda. Tilla — harf bor, lekin boshqa joyda. Kulrang — bu harf yoʻq.',ru:'Зелёный — буква на месте. Золотой — буква есть, но в другом месте. Серый — буквы нет.',ar:'الأخضر: حرف صحيح في مكانه. الذهبي: الحرف موجود في مكان آخر. الرمادي: الحرف غير موجود.'}))}${st===2?' <b>'+esc(T({en:'Hard mode: use the letters you found.',uz:'Qiyin rejim: topgan harflaringni ishlat.',ru:'Сложный режим: используй найденные буквы.',ar:'الوضع الصعب: استخدم الحروف التي وجدتها.'}))+'</b>':''}</p>
+</div>${wgModes('dailyword',DW_MODES,mode)}
+   <div class="dwleg"${langAttr()}><span><i class="g">A</i>${esc(T({en:'right place',uz:'toʻgʻri joyda',ru:'на месте',ar:'في مكانه'}))}</span><span><i class="y">A</i>${esc(T({en:'in the word, wrong place',uz:'bor, boshqa joyda',ru:'есть, не на месте',ar:'موجود في مكان آخر'}))}</span><span><i class="x">A</i>${esc(T({en:'not in the word',uz:'soʻzda yoʻq',ru:'буквы нет',ar:'غير موجود'}))}</span></div>${st===2?' <b>'+esc(T({en:'Hard mode: use the letters you found.',uz:'Qiyin rejim: topgan harflaringni ishlat.',ru:'Сложный режим: используй найденные буквы.',ar:'الوضع الصعب: استخدم الحروف التي وجدتها.'}))+'</b>':''}</p>
    ${mode==='daily'&&sk>1?`<p class="hint" style="text-align:center;margin:0"${langAttr()}>${esc(T({en:`${sk} days in a row`,uz:`${sk} kun ketma-ket`,ru:`${sk} дн. подряд`,ar:`${sk} أيام متتالية`}))}</p>`:''}
    <div class="dwg" lang="${lg}">${rows.join('')}</div>${info}
    <div class="fb" id="dwfb"${langAttr()}>${esc(fb)}</div>
@@ -64,7 +67,7 @@ G('dailyword',{title:'Daily Word',subj:'Language',ages:[9,18],langs:'EN · UZ ·
    `<div class="dwkb" lang="${lg}">${kb}</div>${st===0&&G0.rows.length>=2&&G0.hints.length<2?`<div class="dwrow"><button class="btn sm" id="dwhn">${esc(T({en:'Show one letter',uz:'Bitta harfni koʻrsat',ru:'Показать букву',ar:'أظهر حرفًا'}))}</button></div>`:''}`}</div>`;
   shake=false;
   $$('[data-l]',ctx.el).forEach(b=>b.onclick=()=>{lg=b.dataset.l;p.dwLang=lg;save();fb='';sfx('tap');mode==='daily'?startDaily():startPractice()});
-  $$('[data-md]',ctx.el).forEach(b=>b.onclick=()=>{fb='';sfx('tap');b.dataset.md==='daily'?startDaily():startPractice()});
+  wgBind(ctx.el,'dailyword',mode,m=>{fb='';m==='daily'?startDaily():startPractice()});
   $$('[data-k]',ctx.el).forEach(b=>b.onclick=()=>key(b.dataset.k));
   const pr=$('#dwpr',ctx.el);if(pr)pr.onclick=startPractice;
   const hn=$('#dwhn',ctx.el);if(hn)hn.onclick=()=>{const i=[0,1,2,3,4].find(i=>!G0.hints.includes(i)&&!G0.rows.some(r=>r[i]===G0.ans[i]));if(i==null)return;G0.hints.push(i);saveDaily();sfx('tap');render()}}

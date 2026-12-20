@@ -12,10 +12,10 @@ const skAr=()=>curLang()==='ar'?' dir="rtl" lang="ar"':'';
 const skSay=(ctx,o)=>{try{if(isPreReader(ctx.p))say(typeof o==='string'?o:L4(o),curLang())}catch(e){}};
 function skArena(ctx,{W,H,mw,modes,mode,onMode,key}){
  const p=ctx.p,el=ctx.el,pre=isPreReader(p);p.best=p.best||{};SFX.on=p.gsnd!==false;ctx.busy=false;
- el.innerHTML=`${modes.length>1?`<div class="seg skm" style="margin-bottom:8px"${skAr()}>${modes.map(m=>`<button data-m="${m.id}" class="${m.id===mode?'on':''}"${pre?' style="min-height:72px;font-size:18px"':''}>${esc(L4(m.t))}</button>`).join('')}</div>`:''}
+ el.innerHTML=`${modes.length>1?`<div class="skm"${skAr()}>${actModes({modes,cur:mode,big:pre})}</div>`:''}
  <div class="hud"${skAr()}><span class="pill"><span id="scl"></span> <b id="sc">0</b></span><span class="pill">${esc(L4(SKT.best))} <b id="bs">${p.best[key]||0}</b></span><span class="small muted" id="gl"></span><span style="display:flex;gap:6px"><button class="btn sm" id="pz">${esc(L4(SKT.pause))}</button>${p.muted?'':'<button class="btn sm" id="snd"></button>'}</span></div>
  <div id="tsk"${skAr()}></div><div class="arena" style="--mw:${mw}px"><canvas></canvas><div class="ov" id="ov"></div></div><div id="extra" style="margin-top:10px"${skAr()}></div>`;
- $$('[data-m]',el).forEach(b=>b.onclick=()=>{if(b.dataset.m!==mode)onMode(b.dataset.m)});
+ actModesBind(el,{modes,instant:true,onPick:id=>{if(id!==mode)onMode(id)}});
  const snd=$('#snd',el),sl=()=>{if(snd)snd.textContent=L4(SFX.on?SKT.son:SKT.soff)};sl();
  if(snd)snd.onclick=()=>{SFX.on=!SFX.on;p.gsnd=SFX.on;save();sl()};
  const cv=$('canvas',el),g=cv.getContext('2d');let timers=[],keyF=null;
@@ -65,6 +65,13 @@ const ARC={
  mode:{little:{en:'Little Archer',uz:'Kichik kamonchi',ru:'Юный лучник',ar:'الرامي الصغير'},range:{en:'Range Path',uz:'Mashq yoʻli',ru:'Путь стрелка',ar:'مسار الرماية'},
   number:{en:'Number Target',uz:'Raqamli nishon',ru:'Числовая мишень',ar:'هدف الأرقام'},angle:{en:'Angle Lab',uz:'Burchak laboratoriyasi',ru:'Лаборатория углов',ar:'مختبر الزوايا'},
   lantern:{en:'Lantern Pop',uz:'Fonuslar',ru:'Фонарики',ar:'فرقعة الفوانيس'},flight:{en:'Flight Shot',uz:'Uzoqqa otish',ru:'Дальний выстрел',ar:'الرمي البعيد'},family:{en:'Family Match',uz:'Oilaviy bellashuv',ru:'Семейный матч',ar:'مباراة العائلة'}},
+ md:{little:{en:'Easy: just tap when the green sight is on the gold.',uz:'Oson: yashil nishoncha oltin markazda boʻlganda bosing.',ru:'Легко: нажми, когда зелёный прицел на золотом центре.',ar:'سهل: اضغط عندما يكون المؤشّر الأخضر على المركز الذهبي.'},
+  range:{en:'Shoot 6 arrows at the target. Score points to earn a star.',uz:'Nishonga 6 ta oʻq oting. Yulduz uchun ochko toʻplang.',ru:'6 стрел в мишень. Набери очки на звезду.',ar:'ارمِ ٦ أسهم على الهدف واجمع النقاط لتربح نجمة.'},
+  number:{en:'The rings have numbers. Hit the ones the task asks for.',uz:'Halqalarda sonlar bor. Topshiriq soʻragan songa tegizing.',ru:'На кольцах числа. Попадай в те, что просит задание.',ar:'على الحلقات أعداد. أصب العدد الذي تطلبه المهمة.'},
+  angle:{en:'Science: pick an angle and power, guess where the arrow lands.',uz:'Fan: burchak va kuchni tanlang, oʻq qayerga tushishini taxmin qiling.',ru:'Наука: выбери угол и силу, угадай, куда упадёт стрела.',ar:'علوم: اختر الزاوية والقوة وتوقّع أين يسقط السهم.'},
+  lantern:{en:'Pop 5 swinging lanterns with 8 arrows before time runs out.',uz:'Vaqt tugaguncha 8 ta oʻq bilan 5 ta tebranuvchi fonusni yoring.',ru:'Лопни 5 качающихся фонариков 8 стрелами, пока идёт время.',ar:'افرقع ٥ فوانيس متأرجحة بثمانية أسهم قبل انتهاء الوقت.'},
+  flight:{en:'No target: 3 arrows, shoot as far as you can.',uz:'Nishonsiz: 3 ta oʻq, iloji boricha uzoqqa oting.',ru:'Без мишени: 3 стрелы, стреляй как можно дальше.',ar:'بلا هدف: ٣ أسهم، ارمِ أبعد ما تستطيع.'},
+  family:{en:'2–4 players take turns on one device. Same target, same wind.',uz:'2–4 oʻyinchi bitta qurilmada navbat bilan otadi. Nishon va shamol bir xil.',ru:'2–4 игрока по очереди на одном устройстве. Мишень и ветер одинаковые.',ar:'من ٢ إلى ٤ لاعبين يتناوبون على جهاز واحد. الهدف والريح نفسهما.'}},
  hint:{little:{en:'Watch the green sight. Tap when it is on the gold!',uz:'Yashil nishonchaga qarang. U oltin markazda boʻlganda bosing!',ru:'Следи за зелёным прицелом. Нажми, когда он на золотом центре!',ar:'راقب المؤشّر الأخضر. اضغط عندما يكون على المركز الذهبي!'},
   range:{en:'Drag back anywhere to pull the bow, then let go. All 6 arrows stay in the target.',uz:'Kamonni tortish uchun orqaga suring, keyin qoʻyib yuboring. 6 ta oʻq ham nishonda qoladi.',ru:'Потяни назад, чтобы натянуть лук, и отпусти. Все 6 стрел остаются в мишени.',ar:'اسحب للخلف لشدّ القوس ثم اترك. تبقى الأسهم الستة في الهدف.'},
   number:{en:'Read the task, then aim for the right numbers.',uz:'Topshiriqni oʻqing, keyin kerakli sonlarni nishonga oling.',ru:'Прочитай задание и целься в нужные числа.',ar:'اقرأ المهمة ثم صوّب نحو الأعداد الصحيحة.'},
@@ -104,9 +111,9 @@ const ARC={
   {en:'Saʻd ibn Abi Waqqas (may Allah be pleased with him) was one of the most famous archers among the Companions.',uz:'Saʼd ibn Abu Vaqqos (roziyallohu anhu) sahobalar orasida eng mashhur kamonchilardan biri edi.',ru:'Саад ибн Абу Ваккас (да будет доволен им Аллах) был одним из самых известных лучников среди сподвижников.',ar:'كان سعد بن أبي وقاص رضي الله عنه من أشهر الرماة بين الصحابة.'},
   {en:'Archers learn to stay calm and breathe out slowly before they let the arrow go.',uz:'Kamonchilar oʻqni qoʻyib yuborishdan oldin xotirjam boʻlib, sekin nafas chiqarishni oʻrganadilar.',ru:'Лучники учатся сохранять спокойствие и медленно выдыхать перед выстрелом.',ar:'يتعلّم الرماة الهدوء والزفير ببطء قبل إطلاق السهم.'},
   {en:'Archers only shoot at targets — never at living things.',uz:'Kamonchilar faqat nishonga otadi — hech qachon tirik jonga emas.',ru:'Лучники стреляют только по мишеням — никогда по живым существам.',ar:'الرماة يرمون الأهداف فقط — لا يرمون كائنًا حيًّا أبدًا.'}]};
-AG('archery',{title:'Archery',desc:'Pull back, aim for the gold and mind the wind. Range Path, Number Target, Angle Lab, Lantern Pop and more.',run(ctx){
+AG('archery',{title:'Archery',desc:'Pull back, aim for the gold and mind the wind.',run(ctx){
  const p=ctx.p,age=p.age!=null?p.age:30,pre=isPreReader(p),lv=ctx.lvl||1,lang=curLang();
- const MODES=[['little',age<=7||pre],['range',!pre],['number',age>=6&&age<=11],['angle',age>=10||ctx.L>=2],['lantern',age>=5],['flight',age>=6],['family',true]].filter(m=>m[1]).map(([id])=>({id,t:ARC.mode[id]}));
+ const MODES=[['little',age<=7||pre],['range',!pre],['number',age>=6&&age<=11],['lantern',age>=5],['angle',age>=10||ctx.L>=2],['flight',age>=6],['family',true]].filter(m=>m[1]).map(([id])=>({id,t:ARC.mode[id],d:ARC.md[id]}));
  let mode=MODES.find(m=>m.id===p.arcMode)?p.arcMode:(pre||age<6?'little':'range');if(!MODES.find(m=>m.id===mode))mode=MODES[0].id;
  const W=480,H=320,key='archery:'+mode,A=skArena(ctx,{W,H,mw:620,modes:MODES,mode,key,onMode:id=>{p.arcMode=id;save();ACT.archery.run(ctx)}});const g=A.g;
  const BX=62,BY=208,GR=262,GRAV=420,rI=tier(ctx,5),f=(lv-1)/29;

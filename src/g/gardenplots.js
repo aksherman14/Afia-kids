@@ -1,5 +1,10 @@
 // ---------- Garden Plots (area & perimeter on a grid) ----------
 const GARDENPLOTS_T={
+ d_area:{en:'Colour squares to make one bed with exactly the area asked.',uz:'Soʻralgan yuzaga teng bitta poliz hosil qilish uchun kataklarni boʻyang.',ru:'Закрась клетки, чтобы получилась одна грядка нужной площади.',ar:'لوّن المربعات لتصنع حوضًا واحدًا بالمساحة المطلوبة تمامًا.'},
+ d_rect:{en:'Make a rectangle bed with the area asked, for example 3 rows of 4 = 12.',uz:'Soʻralgan yuzali toʻrtburchak poliz yasang, masalan 3 qator 4 tadan = 12.',ru:'Сделай прямоугольную грядку нужной площади, например 3 ряда по 4 = 12.',ar:'اصنع حوضًا مستطيلًا بالمساحة المطلوبة، مثلًا 3 صفوف في كل صف 4 = 12.'},
+ d_ap:{en:'Match both the area (squares inside) and the fence (the edge all around).',uz:'Ham yuzani (ichidagi kataklar), ham panjarani (atrofidagi chegara) moslang.',ru:'Подбери и площадь (клетки внутри), и забор (край вокруг).',ar:'طابق المساحة (المربعات في الداخل) والسياج (الحافة من حولها) معًا.'},
+ d_split:{en:'One bed is split into two rectangles. Add their areas to find the total.',uz:'Bitta poliz ikki toʻrtburchakka boʻlingan. Jami yuzani topish uchun ularni qoʻshing.',ru:'Грядка разделена на два прямоугольника. Сложи их площади, чтобы найти всю.',ar:'حوض مقسوم إلى مستطيلين. اجمع مساحتيهما لتجد المساحة كلها.'},
+ d_max:{en:'You have a set length of fence. Find the bed that holds the most squares.',uz:'Panjara uzunligi belgilangan. Eng koʻp katak sigʻadigan polizni toping.',ru:'Длина забора задана. Найди грядку, в которую войдёт больше всего клеток.',ar:'لديك طول محدد من السياج. أوجد الحوض الذي يتسع لأكثر عدد من المربعات.'},
  m_area:{en:'Area',uz:'Yuza',ru:'Площадь',ar:'المساحة'},m_rect:{en:'Rectangles',uz:'Toʻrtburchaklar',ru:'Прямоугольники',ar:'المستطيلات'},
  m_ap:{en:'Area + fence',uz:'Yuza + panjara',ru:'Площадь + забор',ar:'المساحة + السياج'},m_split:{en:'Split the bed',uz:'Polizni boʻl',ru:'Раздели грядку',ar:'قسّم الحوض'},
  m_max:{en:'Best bed',uz:'Eng yaxshi poliz',ru:'Лучшая грядка',ar:'أفضل حوض'},
@@ -89,14 +94,14 @@ G('gardenplots',{title:'Garden Plots',subj:'Math',ages:[7,12],desc:'Build garden
   const showP=show&&(t===0||counted||mode==='max');
   return `<span class="pill">${esc(gardenplots_t('area'))}: ${show?s.a:'?'}</span><span class="pill">${esc(gardenplots_t('per'))}: ${showP?s.per:'?'}</span>`}
  function draw(fresh){const split=mode==='split',pr=goal.prompt;
-  ctx.el.innerHTML=`<div class="gpm">${MODES.length>1?MODES.map(m=>`<button data-m="${m}" class="${m===mode?'on':''}">${esc(gardenplots_t('m_'+m))}</button>`).join(''):''}</div>
+  ctx.el.innerHTML=`${mxModeBar(MODES.map(m=>[m,GARDENPLOTS_T['m_'+m],GARDENPLOTS_T['d_'+m]]),mode)}
   <div class="gpp"><p class="prompt"${ar}>${esc(pr)}</p>${sayBtn(pr,lang,esc(gardenplots_t('listen')))}</div><p class="gph"${ar}>${esc(gardenplots_t(split?'howSplit':'how'))}</p>
   <div class="gpg ${split?'split':''}" id="gpg" style="grid-template-columns:repeat(${N},1fr)">${cells.map((v,i)=>`<div class="gpc ${v?'on':''}" data-i="${i}"></div>`).join('')}</div>
   ${split?'':`<div class="gpst" id="gpst">${counters()}</div>`}
   <div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap">${split?'':`<button class="btn" id="gpclr">${esc(gardenplots_t('clear'))}</button>${T(3)>0?`<button class="btn" id="gpcnt">${esc(gardenplots_t('count'))}</button>`:''}<button class="btn pri" id="gpok">${esc(gardenplots_t('plant'))}</button>`}</div>
   <div class="fb gpfb" id="gpfb" aria-live="polite"${ar}></div>`;
   shade();
-  $$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{if(ctx.busy)return;mode=b.dataset.m;p.gm.gardenplots=mode;save();sfx('tap');round()});
+  mxBindModes(ctx.el,m=>{if(ctx.busy)return;mode=m;p.gm.gardenplots=mode;save();round()});
   if(split)bindSplit();else bindPaint();
   if(fresh)autoSay(pr,lang)}
  // fence edges drawn as inset shadows on the soil squares

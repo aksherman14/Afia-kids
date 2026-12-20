@@ -12,13 +12,14 @@ G('guidedtoybox',{title:'Guided Toybox',subj:'Little ones',ages:[2,5],
   .gt .tray button{width:78px;height:78px;border-radius:16px;border:3px solid var(--line);background:var(--card);padding:6px}.gt .tray button.on{border-color:var(--pri);box-shadow:0 0 0 3px var(--brass)}
   .gt .tray button:disabled{opacity:.3}.gt .slot{cursor:pointer}.gt .beads{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
   .gt .beads span{width:44px;height:44px;display:grid;place-items:center}.gt .beads .q{border:3px dashed var(--brass);border-radius:50%;font-weight:900;font-size:22px}
-  .gt .ramps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gt .ramps button{min-width:96px;min-height:64px;border-radius:16px;font-weight:800}.gt .ramps button.tried{border-color:var(--ok)}`);
+  .gt .ramps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.gt .ramps button{min-width:92px;min-height:64px;border-radius:16px;font-weight:800;flex-direction:column;gap:2px;padding:6px 10px}.gt .ramps button.tried{border-color:var(--ok)}`);
  const T={
   shapeQ:{en:'Can you make a {s} from these pieces?',uz:'Bu boʻlaklardan {s} yasay olasizmi?',ru:'Сможешь сложить {s} из этих кусочков?',ar:'هل تستطيع أن تصنع {s} من هذه القطع؟'},
   sq:{en:'square',uz:'kvadrat',ru:'квадрат',ar:'مربعًا'},rect:{en:'long rectangle',uz:'uzun toʻrtburchak',ru:'длинный прямоугольник',ar:'مستطيلًا طويلًا'},
   house:{en:'house',uz:'uycha',ru:'домик',ar:'بيتًا'},bigtri:{en:'big triangle',uz:'katta uchburchak',ru:'большой треугольник',ar:'مثلثًا كبيرًا'},
   tapPiece:{en:'Tap a piece, then tap where it goes.',uz:'Boʻlakni, keyin uning joyini bosing.',ru:'Нажми на кусочек, потом на его место.',ar:'اضغط قطعة ثم اضغط مكانها.'},
-  notFit:{en:'That piece doesn’t fit there. Turn your eyes to the shape of the gap.',uz:'Bu boʻlak u yerga sigʻmaydi. Boʻshliq shakliga qarang.',ru:'Этот кусочек сюда не подходит. Посмотри на форму пустого места.',ar:'هذه القطعة لا تناسب هنا. انظر إلى شكل الفراغ.'},
+  notFit:{en:'That piece doesn’t fit there. Look at the shape of the empty space.',uz:'Bu boʻlak u yerga sigʻmaydi. Boʻsh joyning shakliga qarang.',ru:'Этот кусочек сюда не подходит. Посмотри на форму пустого места.',ar:'هذه القطعة لا تناسب هنا. انظر إلى شكل المكان الفارغ.'},
+  noPlace:{en:'This piece is not part of the shape. Try another piece.',uz:'Bu boʻlak shaklga kirmaydi. Boshqa boʻlakni sinang.',ru:'Этот кусочек не из этой фигуры. Попробуй другой.',ar:'هذه القطعة ليست من الشكل. جرّب قطعة أخرى.'},
   made:{en:'You made a {s}!',uz:'Siz {s} yasadingiz!',ru:'Ты сложил {s}!',ar:'صنعت {s}!'},
   beadQ:{en:'What comes next in the pattern?',uz:'Naqshda keyin nima keladi?',ru:'Что дальше в узоре?',ar:'ماذا يأتي بعد ذلك في النمط؟'},
   beadOk:{en:'Yes! The pattern repeats.',uz:'Ha! Naqsh takrorlanadi.',ru:'Да! Узор повторяется.',ar:'نعم! النمط يتكرر.'},
@@ -51,7 +52,8 @@ G('guidedtoybox',{title:'Guided Toybox',subj:'Little ones',ages:[2,5],
    $$('.tray button',ctx.el).forEach(b=>b.onclick=()=>{sel=tray[+b.dataset.i];sfx('tap');draw()});
    $$('.slot',ctx.el).forEach(g=>g.onclick=()=>{const j=+g.dataset.j;if(!sel||filled[j])return;
     if(sel.k===S.cells[j][2]){filled[j]=sel;sel.used=true;sel=null;sfx('pop');draw();if(filled.every(Boolean)){sfx('good');K14.fb(ctx.el,t('made',{s:t(S.n)}));LF.later(nextToy,1700)}}
-    else{miss++;sfx('tap');K14.fb(ctx.el,t('notFit'),1)}})}
+    else{miss++;sfx('tap');const j2=S.cells.findIndex((c,q)=>!filled[q]&&c[2]===sel.k);
+     if(j2<0){K14.fb(ctx.el,t('noPlace'),1);return}K14.fb(ctx.el,t('notFit'),1);const sl=$(`.slot[data-j="${j2}"] polygon`,ctx.el);if(sl){sl.setAttribute('fill','#FFE7A8');setTimeout(()=>{if(sl.isConnected)sl.setAttribute('fill','#F6EFE3')},1400)}}})}
   draw()}
  function beadToy(){const tr=tier(ctx,3);const pats=tr===0?[[0,1]]:tr===1?[[0,1],[0,0,1],[0,1,2]]:[[0,0,1],[0,1,2],[0,1,1],[0,1,2,1]];
   const pat=K14.pick(pats),cols=shuffle([0,1,2,3,4]).slice(0,3);const L=pat.length*2+K14.R(0,pat.length-1);const seq=[...Array(L)].map((_,i)=>cols[pat[i%pat.length]]);const ans=cols[pat[L%pat.length]];
@@ -61,18 +63,19 @@ G('guidedtoybox',{title:'Guided Toybox',subj:'Little ones',ages:[2,5],
    <div class="beads">${seq.map(c=>`<span>${bead(c)}</span>`).join('')}<span class="${ok?'':'q'}">${ok?bead(ans):'?'}</span></div>
    <div class="ch" id="gtch">${shuffle(opts).map(c=>`<button data-c="${c}" ${bad.has(c)||ok?'disabled':''} aria-label="bead">${bead(c)}</button>`).join('')}</div>
    <div class="fb" id="fb" aria-live="polite"${LA}></div></div>`;
-   $$('#gtch button',ctx.el).forEach(b=>b.onclick=()=>{const c=+b.dataset.c;if(c===ans){sfx('good');draw(true);K14.fb(ctx.el,t('beadOk'));LF.later(nextToy,1500)}else{miss++;bad.add(c);sfx('tap');draw();K14.fb(ctx.el,t('beadNo'),1)}})}
+   $$('#gtch button',ctx.el).forEach(b=>b.onclick=()=>{const c=+b.dataset.c;if(c===ans){sfx('good');draw(true);K14.fb(ctx.el,t('beadOk'));LF.later(nextToy,1500)}else{miss++;bad.add(c);sfx('tap');draw();K14.fb(ctx.el,t('beadNo'),1);if(bad.size>=2){const r=$(`#gtch [data-c="${ans}"]`,ctx.el);if(r)r.classList.add('on')}}})}
   draw()}
  function rampToy(){const H={low:20,mid:45,high:75},D={low:95,mid:165,high:240};const tried={};let asking=false;const bad=new Set();autoSay(t('rampQ'));
   function scene(roll){const W=320;return `<svg width="${W}" height="140" viewBox="0 0 ${W} 140"><line x1="0" y1="120" x2="${W}" y2="120" stroke="#9C7B45" stroke-width="4"/>
    ${Object.keys(tried).map(k=>`<circle cx="${50+D[k]}" cy="111" r="6" fill="${k==='low'?COL[0]:k==='mid'?COL[1]:COL[3]}" opacity=".55"/>`).join('')}
+   ${roll?'':['high','mid','low'].map(k=>`<polygon points="0,120 60,120 0,${120-H[k]}" fill="${tried[k]?'#E9DFCB':'#F6EFE3'}" stroke="#B49A6A" stroke-width="2" stroke-dasharray="${tried[k]?'':'5 4'}"/>`).join('')}
    ${roll?`<polygon points="0,120 60,120 0,${120-H[roll]}" fill="#E9DFCB" stroke="#7A5E2F" stroke-width="3"/><circle r="9" fill="${roll==='low'?COL[0]:roll==='mid'?COL[1]:COL[3]}"><animateMotion dur="1.6s" fill="freeze" path="M6,${120-H[roll]-9} L60,111 L${50+D[roll]},111" keyTimes="0;0.35;1" keyPoints="0;0.3;1" calcMode="linear"/></circle>`:''}</svg>`}
   function draw(roll){ctx.el.innerHTML=`<div class="k14 gt"><p class="prompt"${LA}>${esc(t(asking?'which':'rampQ'))}</p>${scene(roll)}
-   <div class="ramps" id="gtr">${['low','mid','high'].map(k=>`<button class="btn ${tried[k]?'tried':''}" data-k="${k}" ${asking&&bad.has(k)?'disabled':''}${LA}>${esc(t(k))}</button>`).join('')}</div>
-   ${asking?'':`<div class="k14bar"><button class="btn pri" id="gta"${LA}>${esc(t('answer'))}</button></div>`}
+   <div class="ramps" id="gtr">${['low','mid','high'].map(k=>`<button class="btn ${tried[k]?'tried':''}" data-k="${k}" ${asking&&bad.has(k)?'disabled':''}${LA}><svg viewBox="0 0 40 30" width="40" height="30" aria-hidden="true" style="display:block;margin:0 auto 2px"><polygon points="2,28 38,28 2,${28-Math.round(H[k]/3)}" fill="#E9DFCB" stroke="#7A5E2F" stroke-width="2"/><circle cx="34" cy="22" r="5" fill="${k==='low'?COL[0]:k==='mid'?COL[1]:COL[3]}"/></svg>${esc(t(k))}</button>`).join('')}</div>
+   ${asking?'':`<div class="k14bar"><button class="btn ${Object.keys(tried).length>=2?'pri':''}" id="gta"${LA}>${esc(t('answer'))}</button></div>`}
    <div class="fb" id="fb" aria-live="polite"${LA}></div>${age<4?K14.grown(t('coplay')):''}</div>`;
    $$('#gtr button',ctx.el).forEach(b=>b.onclick=()=>{const k=b.dataset.k;
-    if(!asking){tried[k]=1;sfx('whoosh');draw(k);return}
+    if(!asking){tried[k]=1;sfx('whoosh');draw(k);if(Object.keys(tried).length===3)LF.later(()=>{if(!asking){asking=true;draw();autoSay(t('which'))}},2000);return}
     if(k==='high'){sfx('good');K14.fb(ctx.el,t('rampOk'));$$('#gtr button',ctx.el).forEach(x=>x.disabled=true);K14.review(p,ctx.id,t('which'),['low','mid','high'].map(x=>t(x)),2,!bad.size,t('rampOk'),'ramps');LF.later(nextToy,2400)}
     else{miss++;bad.add(k);sfx('tap');draw();K14.fb(ctx.el,t('rampNo'),1)}});
    if($('#gta'))$('#gta').onclick=()=>{if(Object.keys(tried).length<2){K14.fb(ctx.el,t('tryMore'),1);return}asking=true;draw()}}

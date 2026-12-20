@@ -62,6 +62,15 @@ G('wordsorter',{title:'Word Sorter',subj:'Language',ages:[7,13],langs:'EN · UZ 
   {id:'pl',n:{en:'One or many',uz:'Birlik yoki koʻplik',ru:'Один или много',ar:'مفرد، مثنى، جمع'}},
   {id:'sp',n:lg==='ru'?{en:'он / она / оно',uz:'он / она / оно',ru:'Он, она, оно',ar:'он / она / оно'}:lg==='ar'?{en:'Masculine or feminine',uz:'Muzakkar yoki muannas',ru:'Мужской или женский',ar:'مذكر أم مؤنث'}:lg==='uz'?{en:'kim? or nima?',uz:'Kim? yoki nima?',ru:'kim? или nima?',ar:'kim? أم nima?'}:{en:'Past or present',uz:'Oʻtgan yoki hozirgi',ru:'Прошлое или настоящее',ar:'ماضٍ أم حاضر'}},
   {id:'tn',n:{en:'Tenses',uz:'Zamonlar',ru:'Времена',ar:'الأزمنة'}}];
+ const WSD={nv:{en:'Noun = a thing (book). Verb = an action (run).',uz:'Ot — narsa (kitob). Feʼl — harakat (yugurmoq).',ru:'Существительное — предмет (книга). Глагол — действие (бежать).',ar:'الاسم شيء (كتاب). الفعل عمل (يجري).'},
+  nva:{en:'Noun = thing (cat), verb = action (jump), adjective = describes (big).',uz:'Ot — narsa (mushuk), feʼl — harakat (sakramoq), sifat — belgi (katta).',ru:'Сущ. — предмет (кот), глагол — действие (прыгать), прил. — признак (большой).',ar:'اسم: شيء (قطة)، فعل: عمل (يقفز)، صفة: تصف (كبير).'},
+  pl:{en:'Is it one thing or many? cat / cats',uz:'Bitta narsami yoki koʻpmi? kitob / kitoblar',ru:'Один предмет или много? кот / коты',ar:'شيء واحد أم أكثر؟ كتاب / كتابان / كتب'},
+  sp:lg==='ru'?{en:'Sort Russian nouns: он (стол), она (книга), оно (окно).',uz:'Ruscha otlarni ajrat: он (стол), она (книга), оно (окно).',ru:'Разложи слова: он (стол), она (книга), оно (окно).',ar:'صنّف الأسماء الروسية: он (стол)، она (книга)، оно (окно).'}
+   :lg==='ar'?{en:'Is the word masculine or feminine? قلم / شجرة',uz:'Soʻz muzakkarmi yoki muannasmi? قلم / شجرة',ru:'Слово мужского или женского рода? قلم / شجرة',ar:'هل الكلمة مذكر أم مؤنث؟ قلم / شجرة'}
+   :lg==='uz'?{en:'Sort the words: kim? (a person) or nima? (a thing).',uz:'Soʻzlarni ajrat: kim? (odam) yoki nima? (narsa).',ru:'Разложи слова: kim? (человек) или nima? (предмет).',ar:'صنّف الكلمات: kim؟ (شخص) أم nima؟ (شيء).'}
+   :{en:'Did it happen before, or is it now? I jumped / I jump',uz:'Oldin boʻlganmi yoki hozirmi? I jumped / I jump',ru:'Это было раньше или сейчас? I jumped / I jump',ar:'هل حدث من قبل أم الآن؟ I jumped / I jump'},
+  tn:{en:'Past, present or future: I ran / I run / I will run',uz:'Oʻtgan, hozirgi yoki kelasi zamon: yozdi / yozadi / yozajak',ru:'Прошлое, настоящее, будущее: читал / читаю / буду читать',ar:'ماضٍ، مضارع، مستقبل: كتب / يكتب / سيكتب'}};
+ MODES.forEach(m=>m.d=WSD[m.id]);
  const unlocked=()=>{const t=tier(ctx,5);let n=t+1;if(age>=10)n=Math.max(n,2);return MODES.slice(0,Math.min(5,n))};
  let mode=(unlocked().find(m=>m.id===p.wsMode)||unlocked().slice(-1)[0]).id;
  const draw=(key,arr,n)=>{p.wsDeck=p.wsDeck||{};let d=(p.wsDeck[key]||[]).filter(i=>i<arr.length);const out=[];let g=0;while(out.length<n&&g++<500){if(!d.length)d=shuffle([...arr.keys()]);const i=d.shift();if(!out.includes(arr[i]))out.push(arr[i])}p.wsDeck[key]=d;save();return out};
@@ -92,14 +101,14 @@ G('wordsorter',{title:'Word Sorter',subj:'Language',ages:[7,13],langs:'EN · UZ 
  function render(){if(!ctx.el.isConnected)return;const un=unlocked();const la=ar?' dir="rtl" lang="ar"':` lang="${lg}"`;
   const card=x=>`<button class="wsc ${ar?'ar':''} ${sel===x.i?'sel':''} ${marks[x.i]===true?'ok':marks[x.i]===false?'no':''}" data-c="${x.i}"${la}>${esc(x.w)}</button>`;
   const pool=R.W.filter(x=>x.at==null);
-  ctx.el.innerHTML=`<div class="wsw ${pre?'wspre':''}">${un.length>1?`<div class="wsm" role="tablist">${un.map(m=>`<button data-m="${m.id}" class="${m.id===mode?'on':''}" role="tab" aria-selected="${m.id===mode}"${langAttr()}>${esc(T(m.n))}</button>`).join('')}</div>`:''}
+  ctx.el.innerHTML=`<div class="wsw ${pre?'wspre':''}">${wgModes('wordsorter',un,mode)}
   <p class="hint" style="text-align:center;margin:2px 0"${langAttr()}>${esc(T({en:'Tap a word (it is read aloud), then tap its basket, or drag it. Press Check when all words are sorted.',uz:'Soʻzni bosing (u oʻqiladi), keyin savatini bosing yoki suring. Hammasi joylashgach, Tekshirishni bosing.',ru:'Нажми на слово (его прочитают), потом на корзину, или перетащи. Когда всё разложено, нажми «Проверить».',ar:'اضغط على كلمة (ستُقرأ)، ثم اضغط على سلّتها أو اسحبها. عندما ترتّب كل الكلمات اضغط «تحقق».'}))}</p>
   ${R.tip&&checks>0?`<p class="wstip"${langAttr()}>${esc(T(R.tip))}</p>`:''}
   <div class="wspool" id="wspool">${pool.length?pool.map(card).join(''):`<span class="hint"${langAttr()}>${esc(T({en:'All sorted!',uz:'Hammasi joyida!',ru:'Всё разложено!',ar:'رُتّبت كلها!'}))}</span>`}</div>
   <div class="wsb">${R.B.map(b=>`<div class="wsk" data-k="${b.k}"><h3${langAttr()}>${esc(b.label)}</h3><div class="wsin">${R.W.filter(x=>x.at===b.k).map(card).join('')}</div></div>`).join('')}</div>
   <div class="wsrow">${done?'':`<button class="btn pri" id="wsck" ${pool.length?'disabled':''}>${esc(T({en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقق'}))}</button>`}</div>
   <div class="fb ${msg?'bad':''}"${langAttr()}>${esc(msg)}</div></div>`;
-  $$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;p.wsMode=mode;save();sfx('tap');round()});
+  wgBind(ctx.el,'wordsorter',mode,m=>{mode=m;p.wsMode=mode;save();round()});
   $$('.wsc',ctx.el).forEach(b=>b.onpointerdown=e=>grab(e,b,+b.dataset.c));
   $$('.wsk',ctx.el).forEach(k=>k.onclick=e=>{if(e.target.closest('.wsc'))return;if(sel>=0)drop(sel,k.dataset.k)});
   const ck=$('#wsck',ctx.el);if(ck)ck.onclick=check}

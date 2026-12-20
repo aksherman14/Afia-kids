@@ -251,12 +251,13 @@ G('whoami',{title:'Who Am I?',subj:'History',ages:[8,15],
     ${s.st&&typeof STORIES!=='undefined'&&STORIES.some(x=>x.id===s.st)?`<button class="btn" id="wast">${esc(T('Read the story →','Hikoyani oʻqish →','Читать историю →','اقرأ القصة ←'))}</button>`:''}</div></div>
     <div class="wabtns"><button class="btn pri" id="wanx">${esc(T('Next mystery','Keyingi topishmoq','Следующая загадка','اللغز التالي'))}</button></div>`;
     const st=$('#wast',host);if(st)st.onclick=()=>go('story',{id:s.st});$('#wanx',host).onclick=round;$('#wanx',host).focus()}})};
-  function draw(){const shown=s.cl.slice(0,k),lab=whoami_la(whoami_C[s.c]),last=whoami_la(s.cl[k-1]);
+  const waPt=n=>T(`${n} point${n===1?'':'s'}`,`${n} ball`,`${n} ${n===1?'очко':n<5?'очка':'очков'}`,`${n} ${n===1?'نقطة':n===2?'نقطتان':n<=10?'نقاط':'نقطة'}`);
+ function draw(){const shown=s.cl.slice(0,k),lab=whoami_la(whoami_C[s.c]),last=whoami_la(s.cl[k-1]);
    ctx.el.innerHTML=`<div class="waw"><div class="wahd"><span class="wachip">${esc(lab)}</span><span class="small">${esc(T('Total points','Jami ball','Всего очков','مجموع النقاط'))}: <b class="wapts">${p.waPts||0}</b></span></div>
    <p class="hint">${esc(T('Read the clues. Ask for another clue, or answer when you are sure. Fewer clues = more points.','Ishoralarni oʻqing. Yana ishora soʻrang yoki ishonchingiz komil boʻlsa, javob bering. Ishora qancha kam boʻlsa, ball shuncha koʻp.','Читай подсказки. Попроси ещё одну или отвечай, когда уверен(а). Меньше подсказок — больше очков.','اقرأ الأدلة. اطلب دليلًا آخر، أو أجب عندما تتأكد. أدلة أقل = نقاط أكثر.'))}</p>
    <ol class="wacl">${shown.map((c,i)=>`<li class="${i===k-1&&!done?'new':''}"${langAttr()}>${esc(whoami_la(c))}</li>`).join('')}${done?'':s.cl.slice(k).map(()=>`<li class="lock" aria-hidden="true">?</li>`).join('')}</ol>
    ${done?'<div id="waq"></div>':`<div class="wabtns">${sayBtn(last,lang,T('Read it to me','Menga oʻqib ber','Прочитай мне','اقرأها لي'))}
-   ${k<5?`<button class="btn" id="wamore">${esc(T('Another clue','Yana ishora','Ещё подсказка','دليل آخر'))} (−1)</button>`:''}<button class="btn pri" id="waans">${esc(T('I know!','Bilaman!','Я знаю!','عرفتُ!'))} · <span class="wapts">${6-k}</span></button></div>`}</div>`;
+   ${k<5?`<button class="btn" id="wamore">${esc(T('Another clue','Yana ishora','Ещё подсказка','دليل آخر'))} (−1)</button>`:''}<button class="btn pri" id="waans">${esc(T('I know!','Bilaman!','Я знаю!','عرفتُ!'))} <span class="wapts">(${esc(waPt(6-k))})</span></button></div>`}</div>`;
    if(done)return;
    const m=$('#wamore',ctx.el);if(m)m.onclick=()=>{k++;sfx('tap');draw()};$('#waans',ctx.el).onclick=()=>{sfx('tap');ask()}}
   draw()}

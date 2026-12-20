@@ -113,9 +113,10 @@ G('bodybuilder',{title:'Body Builder',subj:'Science',ages:[6,14],desc:'Put the o
  .bbsteps{display:flex;flex-wrap:wrap;gap:8px}.bbsteps .btn.done{background:var(--okbg);pointer-events:none}`);
  const pre=isPreReader(ctx.p),lang=curLang(),T=tier(ctx,4),adv=T>=1||ctx.L>=1;
  const MODES=[['org',bb_t('Organs','Aʼzolar','Органы','الأعضاء')],['bone',bb_t('Bones','Suyaklar','Кости','العظام')]].concat(adv?[['path',bb_t('Journeys','Sayohatlar','Путешествия','رحلات')],['quiz',bb_t('What does it do?','U nima qiladi?','Что он делает?','ما وظيفته؟')]]:[]);
+ const BB_MD={org:['Put the heart, lungs and other organs in their places.','Yurak, oʻpka va boshqa aʼzolarni oʻz joyiga qoʻying.','Поставь сердце, лёгкие и другие органы на свои места.','ضع القلب والرئتين وباقي الأعضاء في أماكنها.'],bone:['Put the bones in their places on the skeleton.','Suyaklarni skeletdagi joyiga qoʻying.','Поставь кости на свои места в скелете.','ضع العظام في أماكنها في الهيكل العظمي.'],path:['Follow food, air or blood through the body: tap the stops in order.','Ovqat, havo yoki qon yoʻlini kuzating: bekatlarni tartib bilan bosing.','Проследи путь еды, воздуха или крови: нажимай остановки по порядку.','تتبّع رحلة الطعام أو الهواء أو الدم: اضغط المحطات بالترتيب.'],quiz:['Questions: what does each body part do?','Savollar: har bir aʼzo nima ish qiladi?','Вопросы: что делает каждая часть тела?','أسئلة: ما وظيفة كل جزء من الجسم؟']};
  let mode=MODES.some(m=>m[0]===ctx.p.bbMode)?ctx.p.bbMode:'org',cleanup=[];
  const gone=setInterval(()=>{if(!document.body.contains(ctx.el)){cleanup.forEach(f=>f());clearInterval(gone)}},2000);
- function shell(){cleanup.forEach(f=>f());cleanup=[];ctx.el.innerHTML=`<div${bb_dir()} class="${pre?'bbbig':''}"><div class="seg" style="margin-bottom:10px;flex-wrap:wrap;width:auto">${MODES.map(([k,n])=>`<button data-bbm="${k}" class="${k===mode?'on':''}" aria-pressed="${k===mode}">${esc(n)}</button>`).join('')}</div><div id="bbm"></div></div>`;
+ function shell(){cleanup.forEach(f=>f());cleanup=[];ctx.el.innerHTML=`<div${bb_dir()} class="${pre?'bbbig':''}">${pickModes(MODES.map(([id,n])=>({id,n,d:BB_MD[id]})),mode,{attr:'bbm'})}<div id="bbm"></div></div>`;
   $$('[data-bbm]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.bbm;ctx.p.bbMode=mode;save();sfx('tap');start()});return $('#bbm',ctx.el)}
  function start(){const box=shell();({org:b=>place(b,'org'),bone:b=>place(b,'bone'),path:journey,quiz})[mode](box)}
  const partSvg=(p,sz=54)=>`<svg viewBox="-42 -42 84 84" width="${sz}" height="${sz}" aria-hidden="true">${p.svg}</svg>`;
@@ -174,5 +175,5 @@ G('bodybuilder',{title:'Body Builder',subj:'Science',ages:[6,14],desc:'Put the o
  function quizItems(){const pool=BB_PARTS.filter(p=>p.lv<=Math.max(1,T+1));
   return shuffle(pool).slice(0,8).map(p=>{const same=shuffle(pool.filter(x=>x.sys===p.sys&&x!==p)).slice(0,3);const o=shuffle([p,...same]);
    return{q:bb_la(p.q),o:o.map(x=>bb_la(x.n)),r:o.indexOf(p),ex:`${bb_la(p.n)}: ${bb_la(p.j)}`,lang,skill:'body',id:'bb-'+p.k+'-'+lang}})}
- function quiz(box){quizRun({...ctx,el:box},{items:quizItems(),again:quizItems,title:bb_t('What does it do?','U nima qiladi?','Что он делает?','ما وظيفته؟'),skill:'body',onDone:()=>start()})}
+ function quiz(box){quizRun({...ctx,el:box},{items:quizItems(),again:quizItems,title:'',skill:'body',onDone:()=>start()})}
  start()}});

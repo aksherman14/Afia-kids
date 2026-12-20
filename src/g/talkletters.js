@@ -40,7 +40,7 @@ G('talkletters',{title:'Talking Letters Workshop',subj:'Language',ages:[5,8],
  function start(){it=items[ix];it.tiles=tlTiles(it.v[lang],lang);it.got=[];it.bad=0;const extra=tier(ctx,6)>=2?shuffle(all.flatMap(v=>tlTiles(v[lang],lang)).filter(c=>!it.tiles.includes(c))).slice(0,tier(ctx,6)>=4?2:1):[];
   it.tray=shuffle([...it.tiles,...extra].map((c,i)=>({c,i,used:false})));draw();LF.later(()=>say(it.v[lang],lang),300)}
  function draw(done){const el=ctx.el;const w=it.v[lang];
-  el.innerHTML=`<div class="k14 tlw">${K14.dots(items.length,ix)}<p class="prompt"${UL}>${esc(t(it.mem?'memory':'build'))} <button class="btn sm" id="tlh"${UL}>${SPK} ${esc(t('hear'))}</button></p>
+  el.innerHTML=`<div class="k14 tlw">${K14.dots(items.length,ix)}<p class="prompt"${UL}>${esc(t(it.mem?'memory':'build'))} <button class="btn sm say" id="tlh"${UL}>${SPK} ${esc(t('hear'))}</button></p>
   ${it.mem||done?`<div class="mean">${K14.img(it.v)}</div>`:''}
   <div class="slots"${LA}>${it.tiles.map((c,i)=>`<span class="${it.got[i]?'':'g'}">${it.got[i]?esc(it.got[i].c):it.mem?'':esc(c)}</span>`).join('')}</div>
   ${done?`<p class="big"${LA}>${esc(lang==='ar'?(it.v.arv||w):w)}</p>${lang!=='en'&&curLang()==='en'?`<p class="muted">${esc(it.v.en)}</p>`:''}`:

@@ -57,7 +57,7 @@ G('phrasebuilder',{title:'Phrase Builder',subj:'World languages',ages:[8,15],lan
  t4:{en:'Phrase Builder',uz:'Ibora tuz',ru:'Собери фразу',ar:'ركّب العبارة'},
  d4:{en:'Put the word tiles in order to make polite, everyday phrases.',uz:'Soʻzlarni tartib bilan qoʻyib, odobli kundalik iboralar tuzing.',ru:'Расставь слова по порядку и собери вежливые фразы на каждый день.',ar:'رتّب بطاقات الكلمات لتصنع عبارات مهذبة للحياة اليومية.'},
  run(ctx){
- css('pbcss',`.pbw{max-width:780px;margin:0 auto}.pbl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 6px}.pbl button{min-height:44px;min-width:52px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800}.pbl button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ css('phbcss',`.pbw{max-width:780px;margin:0 auto}.pbl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 6px}.pbl button{min-height:44px;min-width:52px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800}.pbl button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .pbtop{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0}.pbpic{font-size:60px;line-height:1}.pbpic img.pic{width:84px;height:84px;object-fit:contain}
  .pbmean{font-size:20px;font-weight:800;text-align:center;margin:4px 0}.pbtheme{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;text-align:center}
  .pbline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:72px;padding:10px;border:2px dashed var(--line);border-radius:18px;margin:10px 0;background:var(--soft)}
@@ -70,7 +70,8 @@ G('phrasebuilder',{title:'Phrase Builder',subj:'World languages',ages:[8,15],lan
  const LG=['uz','ru','ar','en'],LN={en:'EN',uz:'UZ',ru:'RU',ar:'AR'},VI={en:2,uz:3,ru:4,ar:5};
  let lg=ctx.tgt&&LG.includes(ctx.tgt)?ctx.tgt:LG.includes(p.pbLang)?p.pbLang:(home==='en'?'uz':'en');
  const TH={greet:{en:'Greetings',uz:'Salomlashish',ru:'Приветствия',ar:'التحية'},adab:{en:'Good manners',uz:'Odob',ru:'Вежливость',ar:'الآداب'},ask:{en:'Asking',uz:'Soʻrash',ru:'Вопросы',ar:'السؤال'},shop:{en:'At the market',uz:'Bozorda',ru:'На рынке',ar:'في السوق'},family:{en:'Family & school',uz:'Oila va maktab',ru:'Семья и школа',ar:'العائلة والمدرسة'}};
- const TX={how:{en:'Tap the words in the right order. Tap a word in the line to send it back. Gold words are already in place.',uz:'Soʻzlarni toʻgʻri tartibda bosing. Qaytarish uchun chiziqdagi soʻzni bosing. Oltin rangli soʻzlar oʻz joyida turibdi.',ru:'Нажимай на слова в правильном порядке. Нажми на слово в строке, чтобы вернуть его. Золотые слова уже на месте.',ar:'اضغط على الكلمات بالترتيب الصحيح. اضغط على كلمة في السطر لإرجاعها. الكلمات الذهبية في مكانها.'},
+ const TX={how:{en:'Tap the words in the right order. Tap a word in the line to send it back.',uz:'Soʻzlarni toʻgʻri tartibda bosing. Qaytarish uchun chiziqdagi soʻzni bosing.',ru:'Нажимай на слова в правильном порядке. Нажми на слово в строке, чтобы вернуть его.',ar:'اضغط على الكلمات بالترتيب الصحيح. اضغط على كلمة في السطر لإرجاعها.'},
+  gold:{en:'The gold word is already in place.',uz:'Oltin rangli soʻz oʻz joyida turibdi.',ru:'Золотое слово уже на месте.',ar:'الكلمة الذهبية في مكانها.'},
   listen:{en:'Listen, then build the phrase.',uz:'Tinglang, keyin iborani tuzing.',ru:'Послушай и собери фразу.',ar:'استمع ثم ركّب العبارة.'},
   decoy:{en:'One word does not belong.',uz:'Bitta soʻz ortiqcha.',ru:'Одно слово лишнее.',ar:'كلمة واحدة زائدة.'},
   check:{en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقق'},clear:{en:'Clear',uz:'Tozalash',ru:'Стереть',ar:'مسح'},hint:{en:'Hint',uz:'Yordam',ru:'Подсказка',ar:'تلميح'},hear:{en:'Hear it',uz:'Tinglash',ru:'Послушать',ar:'استمع'},
@@ -99,7 +100,7 @@ G('phrasebuilder',{title:'Phrase Builder',subj:'World languages',ages:[8,15],lan
   const full=line.every(Boolean);
   ctx.el.innerHTML=`<div class="pbw">
   <div class="pbl" role="tablist">${LG.map(l=>`<button data-l="${l}" class="${l===lg?'on':''}" role="tab" aria-selected="${l===lg}">${LN[l]}</button>`).join('')}</div>
-  <p class="hint" style="text-align:center;margin:2px 0"${langAttr()}>${esc(T(TX.how))}${R.decoy?' <b>'+esc(T(TX.decoy))+'</b>':''}</p>
+  <p class="hint" style="text-align:center;margin:2px 0"${langAttr()}>${esc(T(TX.how))}${R.tl.some(t=>t.lk)?' '+esc(T(TX.gold)):''}${R.decoy?' <b>'+esc(T(TX.decoy))+'</b>':''}</p>
   <p class="pbtheme"${langAttr()}>${esc(T(TH[R.r[1]]))}</p>
   <div class="pbtop"><span class="pbpic">${pic(R.r[0])}</span>${R.st<=2||lg===home?sayBtn(plainOf(R.r,lg),lg,T(TX.hear)):''}</div>${meaning()}${lg===home?`<p class="hint" style="text-align:center"${langAttr()}>${esc(T(TX.listen))}</p>`:''}
   <div class="pbline" id="pbline" dir="${ar?'rtl':'ltr'}"${ar?' lang="ar"':` lang="${lg}"`}>${line.map((t,k)=>t?`<button class="pbt ${ar?'ar':''} ${t.lk?'lk':''} ${marks&&!t.lk?marks[k]?'ok':(tries>=2?'no':''):''}" data-s="${k}" ${t.lk?'aria-disabled="true"':''}>${esc(t.w)}</button>`:`<span class="pbslot" aria-hidden="true"></span>`).join('')}</div>

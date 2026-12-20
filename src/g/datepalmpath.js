@@ -33,7 +33,7 @@ G('datepalmpath',{title:'Date Palm Path',subj:'Little ones',ages:[4,6],desc:'A s
  .dpp .gtop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.dpp .prompt{margin:0}
  .dpp .wrap{overflow-x:auto;overflow-y:hidden;padding:84px 8px 12px;margin:8px -4px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin;background:linear-gradient(180deg,transparent 0 60%,#EAD9B5 60%);border-radius:20px}
  .dpp .board{display:flex;align-items:flex-end;gap:6px;width:max-content;margin:0 auto}
- .dpp .sq{position:relative;flex:none;width:var(--sq,76px);height:var(--sq,76px);border-radius:16px;border:3px solid #C9A86A;background:#FFF8E6;font-weight:900;font-size:28px;color:#5A3A12;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;padding:0;touch-action:manipulation;transition:background .2s,transform .15s}
+ .dpp .sq{position:relative;flex:none;width:var(--sq,76px);height:var(--sq,76px);border-radius:16px;border:3px solid #C9A86A;background:#FFF8E6;font-weight:900;font-size:28px;color:#5A3A12;display:grid;place-items:center;padding:0;touch-action:manipulation;transition:background .2s,transform .15s}
  .dpp .sq:nth-child(even){background:#FBEFD2}.dpp .sq.start{font-family:inherit;font-size:14px;font-weight:800;background:var(--soft);border-style:dashed}
  .dpp .sq.next{animation:dppGlow 1s infinite;border-color:var(--brass);background:#FFF1C2}.dpp .sq.been{background:#F3E2B3}.dpp .sq.glow{animation:dppGlow .6s 4;border-color:var(--brass)}
  .dpp .sq .dt{position:absolute;bottom:4px;right:4px;width:20px;height:30px}.dpp .sq .dt svg{width:100%;height:100%}
@@ -43,13 +43,13 @@ G('datepalmpath',{title:'Date Palm Path',subj:'Little ones',ages:[4,6],desc:'A s
  @keyframes dppGlow{50%{transform:translateY(-4px);box-shadow:0 6px 14px rgb(201 168 106/.6)}}
  @keyframes dppHop{0%{transform:translate(-50%,0)}40%{transform:translate(-50%,-18px)}100%{transform:translate(-50%,0)}}
  .dpp .cards{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
- .dpp .ncard{width:96px;min-height:118px;border-radius:18px;border:3px solid var(--line);background:var(--card);box-shadow:0 5px 12px rgb(0 0 0/.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:40px;color:var(--brass);font-family:"Cormorant Garamond",serif;transition:transform .15s,opacity .2s}
+ .dpp .ncard{width:96px;min-height:118px;border-radius:18px;border:3px solid var(--line);background:var(--card);box-shadow:0 5px 12px rgb(0 0 0/.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:900;font-size:40px;color:var(--brass);transition:transform .15s,opacity .2s}
  .dpp .ncard .pp{display:flex;gap:2px}.dpp .ncard .pp svg{width:18px;height:27px}
  .dpp .ncard.off{opacity:.35}.dpp .ncard.on{border-color:var(--brass);transform:translateY(-6px)}
  .dpp .ncard:active{transform:scale(.96)}
- .dpp .pred{display:flex;gap:12px;justify-content:center;margin:10px 0}.dpp .pred button{width:84px;height:84px;border-radius:20px;border:3px solid var(--line);background:var(--card);font-size:34px;font-weight:900;color:#5A3A12;font-family:"Cormorant Garamond",serif}
+ .dpp .pred{display:flex;gap:12px;justify-content:center;margin:10px 0}.dpp .pred button{width:84px;height:84px;border-radius:20px;border:3px solid var(--line);background:var(--card);font-size:34px;font-weight:900;color:#5A3A12}
  .dpp .pred button.ok{border-color:var(--ok);background:var(--okbg)}.dpp .pred button.no{opacity:.4}
- .dpp .bag{display:inline-flex;align-items:center;gap:6px}.dpp .bag svg{width:16px;height:24px}
+ .dpp .bag{display:inline-flex;align-items:center;gap:6px}.dpp .bag svg{width:16px;height:24px}.dpp .goalp svg{width:22px;height:28px}
  @media(max-width:500px){.dpp .sq{--sq:72px}.dpp .ncard{width:84px;min-height:104px}}`);
  const p=ctx.p,lg=curLang(),pre=isPreReader(p),age=+p.age||(ctx.grade!=null?ctx.grade+6:5);
  const t=tier(ctx,4);
@@ -71,8 +71,8 @@ G('datepalmpath',{title:'Date Palm Path',subj:'Little ones',ages:[4,6],desc:'A s
  function draw(){const lab=phase==='pick'?datepalmpath_T.pick:phase==='pred'?datepalmpath_T.predict:datepalmpath_T.walk;
   const sq=k=>{const show=!sparse||k===1||k%5===0;const cls=[k<pos?'been':'',phase==='walk'&&glow&&k===pos+1?'next':''].join(' ');
    return `<button class="sq ${cls}" data-k="${k}" aria-label="${k}">${show?k:''}${dates.has(k)?`<span class="dt">${datepalmpath_DATE}</span>`:''}${k===pos?`<span class="cm">${pic('🐫')}</span>`:''}</button>`};
-  ctx.el.innerHTML=`<div class="dpp">${pre?'':`<p class="hint" style="margin:0 0 4px"${langAttr()}>${esc(L4(datepalmpath_T.how))}</p>`}
-  <div class="gtop"><p class="prompt"${langAttr()}>${esc(L4(lab))}</p><button class="btn sm" id="dpSay" aria-label="${esc(L4(datepalmpath_T.hear))}">${SPK}</button><span class="pill bag">${datepalmpath_DATE} <b>${got}</b></span></div>
+  ctx.el.innerHTML=`<div class="dpp">
+  <div class="gtop"><p class="prompt"${langAttr()}>${esc(L4(lab))}</p><button class="btn sm say" id="dpSay" aria-label="${esc(L4(datepalmpath_T.hear))}">${SPK}</button><span class="pill bag" title="${esc(L4(datepalmpath_T.dates))}">${datepalmpath_DATE} <b>${got}</b></span><span class="pill goalp" aria-label="${END}">${datepalmpath_PALM} <b>${END}</b></span></div>
   <div class="wrap" id="dpW" dir="ltr"><div class="board"><button class="sq start" data-k="0" aria-label="${esc(L4(datepalmpath_T.start))}"><span${langAttr()}>${esc(L4(datepalmpath_T.start))}</span>${pos===0?`<span class="cm">${pic('🐫')}</span>`:''}</button>${Array.from({length:END},(_,i)=>sq(i+1)).join('')}<div class="palm">${datepalmpath_PALM}</div></div></div>
   ${phase==='pick'?`<div class="cards">${CARDS.map(n=>`<button class="ncard ${pos+n>END?'off':''}" data-n="${n}" aria-label="${n}"><span>${n}</span>${pips(n)}</button>`).join('')}</div>`:''}
   ${phase==='walk'?`<div class="cards"><div class="ncard on" aria-hidden="true"><span>${card}</span>${pips(card)}</div></div>`:''}

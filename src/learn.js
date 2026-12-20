@@ -29,7 +29,12 @@ function lSeries(ctx,o){let i=0,c=0;const pre=isPreReader(ctx.p);
   else if(pre){ctx.el.innerHTML=`<div style="text-align:center;padding:30px 0"><p class="prompt">${esc(L4(LR_T.keep))}</p><button class="btn pri" id="lag" style="min-height:72px;min-width:200px;font-size:22px">${esc(L4(LR_T.play))}</button></div>`;say(L4(LR_T.keep),curLang());$('#lag',ctx.el).onclick=restart}
   else ctx.lose(`${c} / ${o.n} ${L4(LR_T.score)}`,restart)};
  const restart=()=>{i=0;c=0;step()};step()}
-const lSeg=(items,cur,attr)=>`<div class="seg" style="margin-bottom:12px">${items.map(([k,t])=>`<button data-${attr}="${k}" class="${k===cur?'on':''}">${esc(t)}</button>`).join('')}</div>`;
+// mode picker: tabs wrap at 390px (never overlap), at most o.max shown (rest behind "More"), one line under it says what the chosen mode does
+const LSEG_T={more:{en:'More ▾',uz:'Yana ▾',ru:'Ещё ▾',ar:'المزيد ▾'}};
+css('lsgcss',`.seg.lsg{flex-wrap:wrap;width:auto;overflow:visible;margin-bottom:6px}.seg.lsg button{flex:1 1 auto;padding:0 12px;white-space:normal;line-height:1.15;min-width:0}.seg.lsg button[hidden]{display:none}.seg.lsg .lsgm{flex:0 0 auto;color:var(--brass)}.lsgd{margin:0 0 12px;font-size:14px;color:var(--mut);line-height:1.35}`);
+const lSeg=(items,cur,attr,o={})=>{const max=o.max||99;let vis=items.map(x=>x[0]);if(items.length>max){vis=vis.slice(0,max);if(!vis.includes(cur))vis[max-1]=cur}const more=vis.length<items.length;
+ return `<div class="seg lsg" role="tablist">${items.map(([k,t])=>`<button data-${attr}="${k}" class="${k===cur?'on':''}" role="tab" aria-selected="${k===cur}"${vis.includes(k)?'':' hidden'}>${esc(t)}</button>`).join('')}${more?`<button class="lsgm" data-lsgmore>${esc(L4(LSEG_T.more))}</button>`:''}</div>${o.desc?`<p class="lsgd">${esc(o.desc)}</p>`:'<div style="height:6px"></div>'}`};
+document.addEventListener('click',e=>{const m=e.target&&e.target.closest&&e.target.closest('[data-lsgmore]');if(!m)return;const sg=m.parentNode;sg.querySelectorAll('[hidden]').forEach(b=>b.hidden=false);m.remove()});
 const ageOf=p=>p.age!=null?p.age:(p.grade!=null?p.grade+5:8);
 
 const DUAS=[
@@ -117,6 +122,12 @@ const LL_T={trace:{en:'Trace',uz:'Chizish',ru:'Обводка',ar:'التتبّ�
  qm:{en:'Which letter is missing?',uz:'Qaysi harf tushib qolgan?',ru:'Какой буквы не хватает?',ar:'ما الحرف الناقص؟'},qf:{en:'Which word has this letter?',uz:'Qaysi soʻzda bu harf bor?',ru:'В каком слове есть эта буква?',ar:'أيّ كلمة فيها هذا الحرف؟'},
  alone:{en:'Alone',uz:'Alohida',ru:'Отдельно',ar:'منفصل'},start:{en:'Start',uz:'Boshi',ru:'Начало',ar:'أول'},mid:{en:'Middle',uz:'Oʻrtasi',ru:'Середина',ar:'وسط'},end:{en:'End',uz:'Oxiri',ru:'Конец',ar:'آخر'},
  forms2:{en:'How it looks in a word:',uz:'Soʻz ichida qanday koʻrinadi:',ru:'Как выглядит в слове:',ar:'شكله داخل الكلمة:'}};
+const LL_D={trace:{en:'Trace with your finger, then tap Check. Letters you have traced get a green ✓.',uz:'Barmogʻingiz bilan chizing va Tekshirishni bosing. Chizilgan harflarga yashil ✓ qoʻyiladi.',ru:'Обведи пальцем и нажми «Проверить». Обведённые буквы получают зелёную ✓.',ar:'تتبّع بإصبعك ثم اضغط تحقّق. الحروف التي تتبّعتها تحصل على ✓ خضراء.'},
+ hunt:{en:'Listen to a sound, then tap the letter that makes it.',uz:'Tovushni tinglang va uni chiqaradigan harfni bosing.',ru:'Послушай звук и нажми на букву, которая так звучит.',ar:'استمع إلى صوت، ثم اضغط على الحرف الذي يصدره.'},
+ cas:{en:'Match each small letter to its big letter: a goes on A.',uz:'Har bir kichik harfni kattasiga moslang: a — A ga.',ru:'Соедини маленькую букву с большой: а — к А.',ar:'طابق كل حرف صغير مع حرفه الكبير: a مع A.'},
+ miss:{en:'A word is missing a letter. Pick the letter that fits.',uz:'Soʻzda bitta harf yetishmaydi. Mosini tanlang.',ru:'В слове не хватает буквы. Выбери подходящую.',ar:'في الكلمة حرف ناقص. اختر الحرف المناسب.'},
+ forms:{en:'See how a letter changes shape, then find a word that has it.',uz:'Harf shakli qanday oʻzgarishini koʻring va u bor soʻzni toping.',ru:'Посмотри, как меняется буква, и найди слово с ней.',ar:'شاهد كيف يتغيّر شكل الحرف، ثم جد كلمة فيها هذا الحرف.'},
+ hara:{en:'Hear بَ, بِ or بُ and tap the one you heard.',uz:'بَ, بِ yoki بُ ni eshiting va eshitganingizni bosing.',ru:'Послушай بَ, بِ или بُ и нажми то, что услышал(а).',ar:'استمع إلى بَ أو بِ أو بُ واضغط على ما سمعت.'}};
 const HARAKA=[['َ','fatha','a'],['ِ','kasra','i'],['ُ','damma','u']];
 ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace letters, hear their names and sounds, and play phonics games.',langs:'EN · UZ · RU · AR',run(ctx){
  const p=ctx.p;p.letters=p.letters||{};const age=ageOf(p),little=age<5,pre=isPreReader(p);
@@ -137,7 +148,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
  const poolN=n=>Math.max(little?4:6,Math.ceil(n*(tier(ctx,5)+1)/5));
  function top(){const ms=modes();if(!ms.some(m=>m[0]===mode))mode='trace';
   const langSeg=ctx.fixed?'':little?`<button class="btn sm" id="loth">${esc(L4(LL_T.other))}</button>`:`<div class="seg" style="margin-bottom:8px">${Object.entries(ALPHA).map(([k,v])=>`<button data-lg="${k}" class="${k===lang?'on':''} lzz" ${k==='ar'?'lang="ar"':''}>${v.n}</button>`).join('')}</div>`;
-  return `<div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">${langSeg}${little?`<b>${esc(ALPHA[lang].n)}</b>`:''}</div><div class="lmodes">${lSeg(ms,mode,'lm')}</div><div id="lbody"></div>`}
+  return `<div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px">${langSeg}${little?`<b>${esc(ALPHA[lang].n)}</b>`:''}</div><div class="lmodes">${lSeg(ms,mode,'lm',{max:4,desc:L4(LL_D[mode])})}</div><div id="lbody"></div>`}
  function bindTop(){$$('[data-lg]',ctx.el).forEach(b=>b.onclick=()=>{lang=SES.ui.letLang=b.dataset.lg;show()});
   if($('#loth',ctx.el))$('#loth',ctx.el).onclick=()=>{const ks=Object.keys(ALPHA);lang=SES.ui.letLang=ks[(ks.indexOf(lang)+1)%ks.length];show()};
   $$('[data-lm]',ctx.el).forEach(b=>b.onclick=()=>{mode=SES.ui.letMode=b.dataset.lm;show()})}
@@ -237,19 +248,23 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
 // ---------- Times tables: tiers, calm / timed / missing-number rounds ----------
 const TT_T={mastered:{en:'Mastered',uz:'Oʻzlashtirildi',ru:'Выучено',ar:'أتقنت'},of:{en:'of',uz:'/',ru:'из',ar:'من'},facts:{en:'facts',uz:'misol',ru:'примеров',ar:'حقيقة'},
  calm:{en:'Calm 10 (no timer)',uz:'Tinch 10 (vaqtsiz)',ru:'Спокойные 10 (без таймера)',ar:'١٠ بهدوء (بلا مؤقت)'},timed:{en:'60-second round',uz:'60 soniyalik raund',ru:'Раунд 60 секунд',ar:'جولة ٦٠ ثانية'},miss:{en:'Missing number',uz:'Yashirin son',ru:'Пропущенное число',ar:'العدد الناقص'},
- locked:{en:'locked',uz:'yopiq',ru:'закрыто',ar:'مغلق'},unlock:{en:'Master 80% of the tier before to open it.',uz:'Ochish uchun oldingi bosqichning 80% ini oʻzlashtiring.',ru:'Выучи 80% предыдущего уровня, чтобы открыть.',ar:'أتقن ٨٠٪ من المستوى السابق لفتحه.'},
+ locked:{en:'locked',uz:'yopiq',ru:'закрыто',ar:'مغلق'},unlock:{en:'Get 8 out of 10 facts in a colour green ✓ to unlock the next colour.',uz:'Keyingi rangni ochish uchun shu rangdagi 10 ta misoldan 8 tasini yashil ✓ qiling.',ru:'Сделай зелёными ✓ 8 из 10 примеров цвета, чтобы открыть следующий.',ar:'اجعل ٨ من كل ١٠ حقائق في اللون خضراء ✓ لتفتح اللون التالي.'},
  key:{en:'Green ✓ = mastered (right 3 times in a row, quickly). Yellow = practising.',uz:'Yashil ✓ = oʻzlashtirilgan (ketma-ket 3 marta, tez). Sariq = mashq qilinmoqda.',ru:'Зелёный ✓ = выучено (3 раза подряд, быстро). Жёлтый = тренируется.',ar:'الأخضر ✓ = أتقنته (٣ مرات متتالية بسرعة). الأصفر = قيد التدريب.'},
  best:{en:'Your best',uz:'Eng yaxshi natijangiz',ru:'Твой рекорд',ar:'أفضل نتيجة لك'},newbest:{en:'New best!',uz:'Yangi rekord!',ru:'Новый рекорд!',ar:'رقم قياسي جديد!'},more:{en:'more than last time!',uz:'oldingisidan koʻp!',ru:'больше, чем в прошлый раз!',ar:'أكثر من المرة السابقة!'},
  right:{en:'right',uz:'toʻgʻri',ru:'верно',ar:'صحيحة'},topr:{en:'to practise',uz:'mashq uchun',ru:'потренировать',ar:'للتدريب'},again:{en:'Another round',uz:'Yana bir raund',ru:'Ещё раунд',ar:'جولة أخرى'},chart:{en:'See my chart',uz:'Jadvalim',ru:'Моя таблица',ar:'جدولي'},
  timedLock:{en:'Master 10 facts to open the 60-second round.',uz:'60 soniyalik raund uchun 10 ta misolni oʻzlashtiring.',ru:'Выучи 10 примеров, чтобы открыть раунд на 60 секунд.',ar:'أتقن ١٠ حقائق لفتح جولة ٦٠ ثانية.'}};
+const TT_D={calm:{en:'10 questions, no clock. Take your time.',uz:'10 ta savol, vaqt yoʻq. Shoshilmang.',ru:'10 вопросов без таймера. Не спеши.',ar:'١٠ أسئلة بلا مؤقت. خذ وقتك.'},
+ timed:{en:'Answer as many as you can in 60 seconds.',uz:'60 soniyada imkon qadar koʻp javob bering.',ru:'Ответь на как можно больше за 60 секунд.',ar:'أجب عن أكبر عدد ممكن في ٦٠ ثانية.'},
+ miss:{en:'Find the hidden number: 4 × ? = 20 (answer 5).',uz:'Yashirin sonni toping: 4 × ? = 20 (javob 5).',ru:'Найди спрятанное число: 4 × ? = 20 (ответ 5).',ar:'جد العدد المخفي: ٤ × ؟ = ٢٠ (الجواب ٥).'}};
 const TT_TIERS=[{n:'Bronze',c:'#B07A4A',t:[2,5,10]},{n:'Silver',c:'#8E9AA6',t:[3,4]},{n:'Gold',c:'#C9A227',t:[6,7,8,9]},{n:'Platinum',c:'#6F8F8A',t:[11,12]},{n:'Diamond',c:'#4A7FA8',t:[]}];
 const ttSay=(q,l)=>{const{a,b,c,ty}=q;return ty==='div'?{en:`${c} divided by ${a}`,uz:`${c} ni ${a} ga boʻling`,ru:`${c} разделить на ${a}`,ar:`${c} تقسيم ${a}`}[l]:ty==='miss'?{en:`${a} times what makes ${c}?`,uz:`${a} karra nechchi ${c} boʻladi?`,ru:`${a} умножить на сколько будет ${c}?`,ar:`${a} في كم يساوي ${c}؟`}[l]:{en:`${a} times ${b}`,uz:`${a} karra ${b}`,ru:`${a} умножить на ${b}`,ar:`${a} في ${b}`}[l]};
-ACT.tables={kind:'lesson',subj:'Math',title:'Times Tables Challenge',noLevel:true,desc:'Calm practice, 60-second rounds and missing-number puzzles. Climb from Bronze (×2, ×5, ×10) to Diamond.',run(ctx){
+ACT.tables={kind:'lesson',subj:'Math',title:'Times Tables Challenge',noLevel:true,desc:'Times tables three ways: calm, 60-second or missing-number rounds.',run(ctx){
  const p=ctx.p;p.tt=p.tt||{};p.ttBest=p.ttBest||{};const age=ageOf(p),young=age<8,pre=isPreReader(p),lang=curLang();
  const lim=age<=8?6:age<=10?5:4;// seconds allowed for "mastered", scaled by age
  css('ttcss',`.ttg{display:grid;gap:2px;font-size:11px;font-weight:800;max-width:560px}.ttg span{aspect-ratio:1;display:grid;place-items:center;border-radius:5px}.ttg .h{color:var(--mut)}.ttg .m2{background:#3F7346;color:#fff}.ttg .m1{background:#F2D99A;color:var(--ink)}.ttg .m0{background:var(--soft);color:var(--ink)}
  .tk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:300px;margin:10px auto}.tk button{height:60px;border-radius:14px;border:0;font-size:24px;font-weight:800;background:linear-gradient(#FFFBF2,#EFE4CE);color:#313B33;box-shadow:0 3px 0 #CDBB97}.tk button:disabled{opacity:.5}.tq{font-size:48px;font-weight:900;text-align:center;font-family:"Cormorant Garamond",serif}
- .tiers{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.tiers span{padding:5px 12px;border-radius:14px;font-weight:800;font-size:13px;color:#fff}.tiers span.lk{background:var(--soft)!important;color:var(--mut)}`);
+ .tiers{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.tiers span{padding:5px 12px;border-radius:14px;font-weight:800;font-size:13px;color:#fff}.tiers span.lk{background:var(--soft)!important;color:var(--mut)}
+  .ttms{display:grid;gap:8px;margin:4px 0 10px}.ttm{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;padding:10px 14px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}.ttm b{font-size:17px}.ttm small{font-size:13px;color:var(--mut);font-weight:600}.ttm.pri{background:var(--pri);border-color:var(--pri);color:var(--onpri)}.ttm.pri small{color:inherit;opacity:.85}.ttm:disabled{opacity:.5}`);
  const key=(a,b)=>Math.min(a,b)+'x'+Math.max(a,b);const st=k=>p.tt[k]||{c:0,w:0,t:9,s:0};
  const level=k=>{const s=st(k);return s.s>=3&&s.t<lim?2:s.c>0?1:0};
  const tOf=x=>{const i=TT_TIERS.findIndex(T=>T.t.includes(x));return i<0?0:i};
@@ -262,12 +277,14 @@ ACT.tables={kind:'lesson',subj:'Math',title:'Times Tables Challenge',noLevel:tru
  const mastered=()=>facts.filter(x=>level(key(...x))===2).length;
  function home(){const t=curTier(),rows=young?[2,5,10]:[2,3,4,5,6,7,8,9,10,11,12],cols=young?[1,2,3,4,5,6,7,8,9,10]:[2,3,4,5,6,7,8,9,10,11,12];
   const timedOK=!young||mastered()>=10;
+  const mb=(id,k,on)=>`<button class="ttm ${k==='calm'?'pri':''}" id="${id}" ${on?'':'disabled'}><b>${esc(L4(TT_T[k]))}</b><small>${esc(L4(TT_D[k]))}</small></button>`;
   ctx.el.innerHTML=`<p class="prompt" style="margin-top:0">${esc(L4(TT_T.mastered))} ${mastered()} ${esc(L4(TT_T.of))} ${facts.length} ${esc(L4(TT_T.facts))}</p>
-  <div class="tiers">${(young?TT_TIERS.slice(0,1):TT_TIERS).map((T,i)=>`<span class="${i>t?'lk':''}" style="background:${T.c}" title="${i>t?esc(L4(TT_T.unlock)):''}">${T.n}${T.t.length?' ×'+T.t.join(' ×'):' ÷'}${i>t?' · '+esc(L4(TT_T.locked)):''}</span>`).join('')}</div>
+  <div class="ttms">${mb('gc','calm',true)}${mb('gt','timed',timedOK)}${mb('gm','miss',true)}</div>
+  ${timedOK?(p.ttBest.timed?`<p class="small muted">${esc(L4(TT_T.best))} (60 s): ${p.ttBest.timed}</p>`:''):`<p class="small muted">${esc(L4(TT_T.timedLock))}</p>`}
+  <div class="tiers">${(young?TT_TIERS.slice(0,1):TT_TIERS).map((T,i)=>`<span class="${i>t?'lk':''}" style="background:${T.c}" title="${i>t?esc(L4(TT_T.unlock)):''}">${i>t?'🔒 ':''}${T.n}${T.t.length?' ×'+T.t.join(' ×'):' ÷'}</span>`).join('')}</div>
+  ${young?'':`<p class="small muted" style="margin:-6px 0 10px">${esc(L4(TT_T.unlock))}</p>`}
   <div class="ttg" style="grid-template-columns:28px repeat(${cols.length},minmax(0,1fr))"><span class="h">×</span>${cols.map(n=>`<span class="h">${n}</span>`).join('')}${rows.map(a=>`<span class="h">${a}</span>`+cols.map(b=>{const l=level(key(a,b)),on=seen.has(key(a,b));return `<span class="${on?'m'+l:''}">${l===2?'✓':a*b}</span>`}).join('')).join('')}</div>
-  <p class="small muted">${esc(L4(TT_T.key))}</p>
-  <div class="row"><button class="btn pri" id="gc">${esc(L4(TT_T.calm))}</button><button class="btn" id="gt" ${timedOK?'':'disabled'}>${esc(L4(TT_T.timed))}</button><button class="btn" id="gm">${esc(L4(TT_T.miss))}</button></div>
-  ${timedOK?(p.ttBest.timed?`<p class="small muted">${esc(L4(TT_T.best))} (60 s): ${p.ttBest.timed}</p>`:''):`<p class="small muted">${esc(L4(TT_T.timedLock))}</p>`}`;
+  <p class="small muted">${esc(L4(TT_T.key))}</p>`;
   $('#gc').onclick=()=>round('calm');$('#gt').onclick=()=>round('timed');$('#gm').onclick=()=>round('miss')}
  function round(mode){const timed=mode==='timed',N=10,end=performance.now()+60000;let q=null,qt,ans='',right=0,wrong=0,asked=0,timer=null,pend=null,done=false,lock=false,lastK=null;
   const pool=active(),div=curTier()>=4;
@@ -309,6 +326,9 @@ const CK_T={read:{en:'Read the clock',uz:'Soatni oʻqi',ru:'Узнай врем�
  gen:{en:'Example times. A parent can turn on salah times for your city in Settings.',uz:'Namuna vaqtlar. Ota-ona sozlamalarda shahringiz uchun namoz vaqtlarini yoqishi mumkin.',ru:'Примерное время. Родитель может включить время намаза для вашего города в настройках.',ar:'أوقات للتمثيل فقط. يمكن لأحد الوالدين تفعيل أوقات الصلاة لمدينتكم في الإعدادات.'},
  setP:{en:'is at',uz:'vaqti',ru:'в',ar:'في'},howlong:{en:'How long is it from {a} to {b}?',uz:'{a} dan {b} gacha qancha vaqt?',ru:'Сколько времени от {a} до {b}?',ar:'كم من الوقت بين {a} و{b}؟'},
  win:{en:'Right on time!',uz:'Aynan vaqtida!',ru:'Точно вовремя!',ar:'في الوقت تمامًا!'}};
+const CK_D={read:{en:'Look at the clock, then tap the time it shows.',uz:'Soatga qarang va u koʻrsatgan vaqtni bosing.',ru:'Посмотри на часы и нажми время, которое они показывают.',ar:'انظر إلى الساعة ثم اضغط على الوقت الذي تشير إليه.'},
+ set:{en:'Drag the long hand (or use − hour / + hour) to make the time, then tap Check.',uz:'Uzun milni suring (yoki − soat / + soat) va Tekshirishni bosing.',ru:'Двигай длинную стрелку (или − час / + час), потом нажми «Проверить».',ar:'اسحب العقرب الطويل (أو − ساعة / + ساعة) ثم اضغط تحقّق.'},
+ salah:{en:'Practise with prayer times: set the clock to Fajr, Dhuhr, Asr, Maghrib or Isha.',uz:'Namoz vaqtlari bilan mashq: soatni Bomdod, Peshin, Asr, Shom yoki Xuftonga qoʻying.',ru:'Тренируйся на времени намаза: поставь часы на Фаджр, Зухр, Аср, Магриб или Иша.',ar:'تدرّب بأوقات الصلاة: اضبط الساعة على الفجر أو الظهر أو العصر أو المغرب أو العشاء.'}};
 const CK_CTX=[{en:'Quran class starts at {a} and ends at {b}. How long is it?',uz:'Qurʼon darsi {a} da boshlanib, {b} da tugaydi. Dars qancha davom etadi?',ru:'Урок Корана начинается в {a} и заканчивается в {b}. Сколько он длится?',ar:'يبدأ درس القرآن الساعة {a} وينتهي الساعة {b}. كم مدته؟',k:'d'},
  {en:'The bus leaves at {a} and arrives at {b}. How long is the ride?',uz:'Avtobus {a} da joʻnab, {b} da yetib keladi. Yoʻl qancha vaqt oladi?',ru:'Автобус отправляется в {a} и прибывает в {b}. Сколько длится поездка?',ar:'تنطلق الحافلة الساعة {a} وتصل الساعة {b}. كم تستغرق الرحلة؟',k:'d'},
  {en:'We put the bread in the oven at {a}. It bakes for {d}. When is it ready?',uz:'Nonni {a} da pechga qoʻydik. U {d} pishadi. Qachon tayyor boʻladi?',ru:'Мы поставили хлеб в печь в {a}. Он печётся {d}. Когда он будет готов?',ar:'وضعنا الخبز في الفرن الساعة {a}، ويُخبز لمدة {d}. متى يجهز؟',k:'e',mx:45},
@@ -327,7 +347,7 @@ const ckWords=(h,m,l)=>{const n=h%12+1,ordRu=['первого','второго',
  if(l==='ar')return m===0?`الساعة ${h}`:m===30?`الساعة ${h} والنصف`:m===15?`الساعة ${h} والربع`:m===45?`الساعة ${n} إلا ربعًا`:m<30?`الساعة ${h} و${m} دقيقة`:`الساعة ${n} إلا ${60-m} دقيقة`;
  return m===0?`${h} o’clock`:m===30?`half past ${h}`:m===15?`quarter past ${h}`:m===45?`quarter to ${n}`:m<30?`${m} minute${m===1?'':'s'} past ${h}`:`${60-m} minute${m===59?'':'s'} to ${n}`};
 const ckDur=(d,l)=>{const h=Math.floor(d/60),m=d%60;const U={en:['hour','hours','minutes'],uz:['soat','soat','daqiqa'],ru:['ч','ч','мин'],ar:['ساعة','ساعات','دقيقة']}[l]||['hour','hours','minutes'];return [h?`${h} ${h===1?U[0]:U[1]}`:'',m?`${m} ${U[2]}`:''].filter(Boolean).join(' ')};
-ACT.clock={kind:'game',subj:'Math',title:'What Time Is It?',desc:'Read and set the clock — o’clock, half past, quarters, 5 minutes, any minute, then elapsed time and 24-hour time. Link it to today’s salah times.',run(ctx){
+ACT.clock={kind:'game',subj:'Math',title:'What Time Is It?',desc:'Read and set the clock, from o’clock to any minute, and practise with salah times.',run(ctx){
  const p=ctx.p,lang=curLang(),pre=isPreReader(p);let mode=SES.ui.ckMode||'read';
  const STEP=['oclock','half','quarter','five','minute','elapsed','h24'];
  const stepNow=()=>{const base=[0,2,3,4][ctx.L]||0,cap=ctx.L===0?((ctx.grade|0)<=0?2:3):6;// K: up to quarters; G1–2: up to 5 minutes
@@ -335,7 +355,7 @@ ACT.clock={kind:'game',subj:'Math',title:'What Time Is It?',desc:'Read and set t
  const face=(h,m,o={})=>{const ha=((h%12)+m/60)*30,ma=m*6;let ticks='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?88:82;ticks+=`<line x1="${100+Math.sin(a)*r1}" y1="${100-Math.cos(a)*r1}" x2="${100+Math.sin(a)*92}" y2="${100-Math.cos(a)*92}" stroke="#313B33" stroke-width="${i%5?1:3}"/>`}
   let nums='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;nums+=`<text x="${100+Math.sin(a)*68}" y="${106-Math.cos(a)*68}" text-anchor="middle" font-size="17" font-weight="800" fill="#313B33" font-family="Nunito Sans,sans-serif">${i}</text>`;if(o.ring)nums+=`<text x="${100+Math.sin(a)*106}" y="${104-Math.cos(a)*106}" text-anchor="middle" font-size="10" font-weight="800" fill="#1F8A87" font-family="Nunito Sans,sans-serif">${(i*5)%60||'00'}</text>`}
   return `<svg viewBox="${o.ring?'-16 -16 232 232':'0 0 200 200'}" class="ckf" ${o.id?`id="${o.id}"`:''} style="width:min(260px,72vw);display:block;margin:0 auto;touch-action:none"><circle cx="100" cy="100" r="96" fill="#FFFBF2" stroke="#9C7B45" stroke-width="6"/>${ticks}${nums}<line id="ckh" x1="100" y1="100" x2="${100+Math.sin(ha*Math.PI/180)*45}" y2="${100-Math.cos(ha*Math.PI/180)*45}" stroke="${o.hh?'#B0413E':'#313B33'}" stroke-width="7" stroke-linecap="round"/><line id="ckm" x1="100" y1="100" x2="${100+Math.sin(ma*Math.PI/180)*72}" y2="${100-Math.cos(ma*Math.PI/180)*72}" stroke="#9C7B45" stroke-width="${o.set?6:4}" stroke-linecap="round"/>${o.set?`<circle id="ckk" cx="${100+Math.sin(ma*Math.PI/180)*72}" cy="${100-Math.cos(ma*Math.PI/180)*72}" r="10" fill="#9C7B45" opacity=".85"/>`:''}<circle cx="100" cy="100" r="6" fill="#313B33"/></svg>`};
- const head=()=>`${lSeg([['read',L4(CK_T.read)],['set',L4(CK_T.set)],['salah',L4(CK_T.salah)]],mode,'ck')}<div id="ckb"></div>`;
+ const head=()=>`${lSeg([['read',L4(CK_T.read)],['set',L4(CK_T.set)],['salah',L4(CK_T.salah)]],mode,'ck',{desc:L4(CK_D[mode])})}<div id="ckb"></div>`;
  function show(){ctx.el.innerHTML=head();$$('[data-ck]',ctx.el).forEach(b=>b.onclick=()=>{mode=SES.ui.ckMode=b.dataset.ck;show()});const sub={...ctx,el:$('#ckb',ctx.el)};
   if(mode==='read')readQ(sub);else if(mode==='set')setQ(sub,null);else salahQ(sub)}
  const minsFor=s=>s<=0?[0]:s===1?[0,30]:s===2?[0,15,30,45]:s===3||s>=5?[0,5,10,15,20,25,30,35,40,45,50,55]:[...Array(60).keys()];
@@ -399,6 +419,9 @@ const HJ_T={order:{en:'Month order',uz:'Oylar tartibi',ru:'Порядок мес
  cycle:{en:'12 months make one Hijri year, then Muharram comes again.',uz:'12 oy bir hijriy yilni tashkil qiladi, keyin yana Muharram keladi.',ru:'12 месяцев — один год по хиджре, а потом снова наступает Мухаррам.',ar:'اثنا عشر شهرًا تكوّن سنة هجرية، ثم يعود مُحَرَّم من جديد.'},
  today:{en:'Today in the Hijri calendar',uz:'Bugun hijriy taqvimda',ru:'Сегодня по хиджре',ar:'اليوم في التقويم الهجري'},local:{en:'This date is calculated. Your local masjid announces when each month begins.',uz:'Bu sana hisoblab topilgan. Har oy qachon boshlanishini mahalliy masjidingiz eʼlon qiladi.',ru:'Эта дата рассчитана. Начало каждого месяца объявляет ваша мечеть.',ar:'هذا التاريخ محسوب، ومسجدك المحلي يعلن بداية كل شهر.'},
  sacred:{en:'sacred month',uz:'harom oy',ru:'запретный месяц',ar:'شهر حرام'}};
+const HJ_D={order:{en:'Learn the order of the 12 Islamic months, from Muharram to Dhul-Hijjah.',uz:'12 hijriy oy tartibini oʻrganing: Muharramdan Zulhijjagacha.',ru:'Выучи порядок 12 исламских месяцев: от Мухаррама до Зуль-хиджи.',ar:'تعلّم ترتيب الشهور الهجرية الاثني عشر من مُحرّم إلى ذي الحجة.'},
+ which:{en:'Read a question, like “Muslims fast in…”, and tap the right month.',uz:'Savolni oʻqing (masalan, “Musulmonlar qaysi oyda roʻza tutadi?”) va toʻgʻri oyni bosing.',ru:'Прочитай вопрос (например, «В каком месяце пост?») и нажми нужный месяц.',ar:'اقرأ السؤال مثل «في أيّ شهر يصوم المسلمون؟» واضغط على الشهر الصحيح.'},
+ moon:{en:'Open each month to read about it, then try the short Moon quiz.',uz:'Har bir oyni ochib oʻqing, soʻng qisqa Oy viktorinasini yeching.',ru:'Открой каждый месяц и прочитай о нём, потом пройди короткую викторину.',ar:'افتح كل شهر واقرأ عنه، ثم جرّب اختبار القمر القصير.'}};
 // facts kept to well-established points; no disputed dates
 const HJ_FACT=[{en:'The first month of the year. Fasting on Ashura, the 10th, was recommended by the Prophet ﷺ (Bukhari 2004).'},{en:'The Prophet ﷺ taught that there is no bad omen in Safar or any month (Bukhari 5757).'},{en:'Rabiʻ means spring. The Hijrah to Madinah happened in this month.'},{en:'“The last of the two Rabiʻs”, also called Rabiʻ ath-Thani.'},{en:'Jumada is linked to the word for dry or frozen water.'},{en:'The second Jumada month.'},{en:'One of the four sacred months (Quran 9:36).'},{en:'The Prophet ﷺ fasted more in Shaʻban than in any month except Ramadan (Bukhari 1969).'},{en:'The month of fasting. The Quran began to be revealed in it (Quran 2:185). Laylat al-Qadr is in its last ten nights (Bukhari 2017).'},{en:'Eid al-Fitr is on the 1st. Fasting six days of Shawwal is Sunnah (Muslim 1164).'},{en:'One of the four sacred months (Quran 9:36).'},{en:'A sacred month: Hajj, the Day of Arafah on the 9th and Eid al-Adha on the 10th. Its first ten days are the best days (Bukhari 969).'}];
 const HJ_Q=[[{en:'Muslims fast in the month of…',uz:'Musulmonlar qaysi oyda roʻza tutadi?',ru:'В каком месяце мусульмане держат пост?',ar:'في أيّ شهر يصوم المسلمون؟'},8],
@@ -428,7 +451,7 @@ ACT.hijri={kind:'game',subj:'History',title:'Islamic Months',desc:'The Hijri cal
  const p=ctx.p,age=ageOf(p),lang=curLang();let mode=SES.ui.hjMode||'order';
  const T=hijriToday(p);
  function show(){ctx.el.innerHTML=`${T?`<div class="card" style="display:flex;gap:12px;align-items:center;margin-bottom:12px;padding:10px 14px">${HJ_MOONSVG}<div><p class="small muted" style="margin:0">${esc(L4(HJ_T.today))}</p><p style="margin:2px 0;font-weight:800;font-size:20px">${T.d} ${esc(hjName(T.m))} ${T.y} AH ${lang!=='ar'?`<span class="ar" dir="rtl" lang="ar" style="font-weight:400"> · ${hjName(T.m,'ar')}</span>`:''}</p><p class="small muted" style="margin:0">${esc(L4(HJ_T.local))}</p></div></div>`:''}
-  ${lSeg([['order',L4(HJ_T.order)],['which',L4(HJ_T.which)],['moon',L4(HJ_T.moon)]],mode,'hj')}<div id="hjb"></div>`;
+  ${lSeg([['order',L4(HJ_T.order)],['which',L4(HJ_T.which)],['moon',L4(HJ_T.moon)]],mode,'hj',{desc:L4(HJ_D[mode])})}<div id="hjb"></div>`;
   $$('[data-hj]',ctx.el).forEach(b=>b.onclick=()=>{mode=SES.ui.hjMode=b.dataset.hj;show()});const sub={...ctx,el:$('#hjb',ctx.el)};
   if(mode==='order')order(sub);else if(mode==='which')which(sub);else moon(sub)}
  const label=i=>`${hjName(i)}${lang!=='ar'?' · '+hjName(i,'ar'):''}`;
@@ -461,10 +484,18 @@ const MP_T={countries:{en:'Countries',uz:'Davlatlar',ru:'Страны',ar:'ال�
  inX:{en:'{a} is in {b}!',uz:'{a} — {b} da!',ru:'{a} — в стране {b}!',ar:'{a} في {b}!'},yes:{en:'That’s {x}!',uz:'Bu — {x}!',ru:'Это {x}!',ar:'هذه {x}!'},
  qq:{en:'From {x}, which way is the Qibla (Makkah)?',uz:'{x} dan Qibla (Makka) qaysi tomonda?',ru:'Из города {x} в какой стороне кибла (Мекка)?',ar:'من {x}، في أيّ اتجاه القبلة (مكة)؟'},
  qn:{en:'Approximate direction along the shortest path on the globe. For prayer, use a compass or Qibla app at home.',uz:'Globusdagi eng qisqa yoʻl boʻyicha taxminiy yoʻnalish. Namoz uchun uyda kompas yoki Qibla ilovasidan foydalaning.',ru:'Приблизительное направление по кратчайшему пути на глобусе. Для намаза используй компас или приложение «Кибла».',ar:'اتجاه تقريبي على أقصر طريق فوق الكرة الأرضية. للصلاة استخدم البوصلة أو تطبيق القبلة في البيت.'}};
+const MP_D={countries:{en:'A country is named. Find it and tap it on the map.',uz:'Davlat nomi aytiladi. Uni xaritadan topib bosing.',ru:'Называется страна. Найди её на карте и нажми.',ar:'يُذكر اسم دولة. جدها واضغط عليها في الخريطة.'},
+ cont:{en:'Tap any country in the continent named.',uz:'Aytilgan qitʼadagi istalgan davlatni bosing.',ru:'Нажми любую страну названной части света.',ar:'اضغط على أيّ دولة في القارة المذكورة.'},
+ city:{en:'A city is named. Tap the country it is in.',uz:'Shahar nomi aytiladi. U joylashgan davlatni bosing.',ru:'Называется город. Нажми страну, где он находится.',ar:'يُذكر اسم مدينة. اضغط على الدولة التي تقع فيها.'},
+ cap:{en:'A capital city is named. Tap its country.',uz:'Poytaxt nomi aytiladi. Uning davlatini bosing.',ru:'Называется столица. Нажми её страну.',ar:'يُذكر اسم عاصمة. اضغط على دولتها.'},
+ her:{en:'A famous Muslim place is named. Tap the country where it is.',uz:'Mashhur islomiy joy aytiladi. U joylashgan davlatni bosing.',ru:'Называется известное место исламского наследия. Нажми страну, где оно.',ar:'يُذكر مكان إسلامي مشهور. اضغط على الدولة التي يقع فيها.'},
+ wat:{en:'A river or sea is named. Tap the blue line or the water.',uz:'Daryo yoki dengiz aytiladi. Koʻk chiziqni yoki suvni bosing.',ru:'Называется река или море. Нажми синюю линию или воду.',ar:'يُذكر نهر أو بحر. اضغط على الخط الأزرق أو الماء.'},
+ mtn:{en:'A mountain is named. Tap its brown triangle.',uz:'Togʻ nomi aytiladi. Uning jigarrang uchburchagini bosing.',ru:'Называется гора. Нажми её коричневый треугольник.',ar:'يُذكر جبل. اضغط على مثلثه البني.'},
+ qibla:{en:'Pick which way you would face from a city to pray towards Makkah.',uz:'Shahardan Makka tomon qaysi yoʻnalishda turishni tanlang.',ru:'Выбери, в какую сторону повернуться из города к Мекке.',ar:'اختر الاتجاه الذي تتجه إليه من مدينة نحو مكة.'}};
 const MP_DIR=[{en:'North',uz:'Shimol',ru:'Север',ar:'الشمال'},{en:'North-east',uz:'Shimoli-sharq',ru:'Северо-восток',ar:'الشمال الشرقي'},{en:'East',uz:'Sharq',ru:'Восток',ar:'الشرق'},{en:'South-east',uz:'Janubi-sharq',ru:'Юго-восток',ar:'الجنوب الشرقي'},{en:'South',uz:'Janub',ru:'Юг',ar:'الجنوب'},{en:'South-west',uz:'Janubi-gʻarb',ru:'Юго-запад',ar:'الجنوب الغربي'},{en:'West',uz:'Gʻarb',ru:'Запад',ar:'الغرب'},{en:'North-west',uz:'Shimoli-gʻarb',ru:'Северо-запад',ar:'الشمال الغربي'}];
 const MP_REG={af:'Africa',as:'Asia',eu:'Europe'};
 const mpLL=(x,y)=>[(417.6-y)/6.253,(x-124.9)/6.253];
-ACT.worldmap={kind:'game',subj:'Geography',title:'Map Explorer',desc:'Find countries, continents, cities, capitals, Muslim heritage places, rivers, seas and mountains on the map.',run(ctx){
+ACT.worldmap={kind:'game',subj:'Geography',title:'Map Explorer',desc:'Find countries, cities and famous places on the world map.',run(ctx){
  const p=ctx.p,age=ageOf(p),lang=curLang(),pre=isPreReader(p);
  const MODES=[['countries',6,99],['cont',5,9],['city',6,99],['cap',8,99],['her',7,99],['wat',8,99],['mtn',9,99],['qibla',12,99]].filter(m=>age>=m[1]&&age<=m[2]).map(m=>[m[0],L4(MP_T[m[0]])]);
  if(!MODES.length)MODES.push(['cont',L4(MP_T.cont)]);
@@ -481,7 +512,7 @@ ACT.worldmap={kind:'game',subj:'Geography',title:'Map Explorer',desc:'Find count
  .mapw .mt{fill:#7A6A55;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}.mapw .mt.ok{fill:#5B9A57}.mapw .mt.hint{fill:#F2C14E}.mapfb{min-height:84px}.mleg{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 8px}.mleg span{padding:3px 10px;border-radius:12px;font-weight:800;font-size:13px}`);
  const svgMap=(extra='',cls=()=> '')=>`<svg viewBox="0 0 1000 560" id="mp">${GEO.map(([n,d],i)=>`<path d="${d}" data-c="${esc(n)}" data-i="${i}" class="${n?'geo-c':'geo-o'} ${cls(n,i)}"/>`).join('')}${Object.entries(GEODOT).map(([n,[x,y]])=>`<circle cx="${x}" cy="${y}" r="7" data-c="${esc(n)}" class="geo-c ${cls(n,-1)}"/>`).join('')}${extra}<g id="pin"></g></svg>`;
  const pinAt=(x,y,c='#B0413E')=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#fff" stroke-width="2"/>`;
- function show(){ctx.el.innerHTML=`${MODES.length>1?lSeg(MODES,mode,'mm'):''}<div id="mpb"></div>`;$$('[data-mm]',ctx.el).forEach(b=>b.onclick=()=>{mode=SES.ui.mapMode=b.dataset.mm;show()});const sc={...ctx,el:$('#mpb',ctx.el)};mode==='qibla'?qibla(sc):round(sc)}
+ function show(){ctx.el.innerHTML=`${MODES.length>1?lSeg(MODES,mode,'mm',{max:4,desc:L4(MP_D[mode])}):`<p class="lsgd">${esc(L4(MP_D[mode]))}</p>`}<div id="mpb"></div>`;$$('[data-mm]',ctx.el).forEach(b=>b.onclick=()=>{mode=SES.ui.mapMode=b.dataset.mm;show()});const sc={...ctx,el:$('#mpb',ctx.el)};mode==='qibla'?qibla(sc):round(sc)}
  function question(){const lvl=ctx.lvl;
   if(mode==='cont'){const r=fresh(['af','as','eu'],x=>x),R=MP_REG[r];return{say:fill(MP_T.tapR,{x:geoName(R)}),ok:h=>h.c&&(reg[h.c]===r||reg['#'+h.i]===r),reg:r,win:fill(MP_T.yes,{x:geoName(R)})}}
   if(mode==='city'){const ks=Object.keys(GEOCITY),pool=ks.slice(0,Math.min(ks.length,2+lvl));const c=fresh(pool,x=>x),[x,y,country]=GEOCITY[c];return{say:fill(MP_T.cityQ,{x:c}),country,pin:[x,y],win:fill(MP_T.inX,{a:c,b:geoName(country)})}}

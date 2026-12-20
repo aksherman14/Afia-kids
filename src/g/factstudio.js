@@ -9,7 +9,7 @@ G('factstudio',{title:'Fact Studio',subj:'Math',ages:[8,12],
  how:{en:'Answer each fact with the number pad. Ages 9 and up first tap “Sure” or “Not sure”. The timer is optional: tap it to hide it. Your chart only compares you with yourself.',uz:'Har bir misolga raqamlar paneli bilan javob bering. 9 yoshdan kattalar avval «Ishonchim komil» yoki «Ishonchim yoʻq»ni bosadi. Taymer ixtiyoriy: yashirish uchun bosing. Jadvalingiz sizni faqat oʻzingiz bilan solishtiradi.',ru:'Отвечай на каждый пример с помощью цифровой клавиатуры. С 9 лет сначала нажми «Уверен» или «Не уверен». Таймер по желанию: нажми, чтобы скрыть его. Твой график сравнивает тебя только с тобой.',ar:'أجب عن كل مسألة بلوحة الأرقام. من عمر 9 فما فوق اضغط أولًا «متأكد» أو «غير متأكد». المؤقت اختياري: اضغطه لإخفائه. رسمك البياني يقارنك بنفسك فقط.'},
  run(ctx){K14.css();
  css('fscss',`.fs .av{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;color:#fff;font-weight:900;vertical-align:middle}
-  .fs .q{font-size:46px;font-weight:900;margin:6px 0}.fs .ans{font-size:36px;font-weight:900;min-height:52px;letter-spacing:2px;border-bottom:4px solid var(--brass);display:inline-block;min-width:120px}
+  .fs .q{font-size:clamp(32px,10vw,46px);font-weight:900;margin:6px 0;white-space:nowrap}.fs .ans{font-size:36px;font-weight:900;min-height:52px;letter-spacing:2px;border-bottom:4px solid var(--brass);display:inline-block;min-width:120px}
   .fs .pad{display:grid;grid-template-columns:repeat(3,70px);gap:8px;justify-content:center;margin:10px auto}.fs .pad button{height:62px;font-size:26px;font-weight:900;border-radius:14px}
   .fs .conf{display:flex;gap:10px;justify-content:center}.fs .conf button{min-width:130px;min-height:58px;font-weight:800}
   .fs .tm{font-size:14px;color:var(--mut);font-weight:800}.fs .chart{display:block;margin:6px auto}.fs .goal{height:14px;border-radius:7px;background:var(--line);overflow:hidden;max-width:420px;margin:4px auto}.fs .goal i{display:block;height:100%;background:var(--pri)}
@@ -19,6 +19,7 @@ G('factstudio',{title:'Fact Studio',subj:'Math',ages:[8,12],
   hello:A('Make your studio badge','Studiya nishoningizni yarating','Создай значок своей студии','اصنع شارة الاستوديو'),
   nick:A('Your stage name (not your real name)','Sahna ismingiz (haqiqiy ismingiz emas)','Твой псевдоним (не настоящее имя)','اسمك المستعار (ليس اسمك الحقيقي)'),
   start:A('Start','Boshlash','Начать','ابدأ'),
+  defNick:A('Star','Yulduz','Звезда','نجمة'),editB:A('Change my badge','Nishonimni oʻzgartirish','Изменить значок','غيّر شارتي'),
   sure:A('Sure','Ishonchim komil','Уверен','متأكد'),notsure:A('Not sure','Ishonchim yoʻq','Не уверен','غير متأكد'),
   howSure:A('How sure are you?','Qanchalik ishonchingiz komil?','Насколько ты уверен?','ما مدى تأكدك؟'),
   ok:A('Right! {f}','Toʻgʻri! {f}','Верно! {f}','صحيح! {f}'),
@@ -35,7 +36,7 @@ G('factstudio',{title:'Fact Studio',subj:'Math',ages:[8,12],
   newBest:A(' A new personal best!',' Yangi shaxsiy rekord!',' Новый личный рекорд!',' أفضل نتيجة جديدة لك!'),
   clear:A('Clear','Tozalash','Стереть','امسح'),
  };
- const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=mxLife(ctx),LA=langAttr();
  p.k14=p.k14||{};const FS=p.k14.fs=p.k14.fs||{f:{},hist:[],showT:true};
  const COLS=['#2E7DAF','#4F8A4B','#C8553D','#8A5BA6','#D9822B','#2E3B2A'],SH=['●','■','▲','◆','★','⬢'];
  const badge=()=>`<span class="av" style="background:${COLS[FS.col||0]}">${SH[FS.sh||0]}</span>`;
@@ -50,20 +51,20 @@ G('factstudio',{title:'Fact Studio',subj:'Math',ages:[8,12],
   <button class="btn pri" id="fsgo"${LA}>${esc(t('start'))}</button></div>`;
   $$('#fssh button',el).forEach(b=>b.onclick=()=>{sh=+b.dataset.s;$$('#fssh button',el).forEach(x=>x.classList.toggle('on',x===b))});
   $$('#fsc button',el).forEach(b=>b.onclick=()=>{col=+b.dataset.c;$$('#fsc button',el).forEach(x=>x.classList.toggle('on',x===b));$$('#fssh button',el).forEach(x=>x.style.color=COLS[col])});
-  $('#fsgo').onclick=()=>{FS.nick=($('#fsn').value||'').trim().slice(0,16)||'Star';FS.sh=sh;FS.col=col;save();round()}}
+  $('#fsgo').onclick=()=>{FS.nick=($('#fsn').value||'').trim().slice(0,16);FS.sh=sh;FS.col=col;save();round()}}
  // adaptive pick: facts missed recently come back more often; each fact's record lives on the device
  function pickFacts(n){const tabs=TABLES[tier(ctx,6)],div=tier(ctx,6)>=4;const all=[];
   for(const a of tabs)for(let b=2;b<=(tier(ctx,6)>=5?12:10);b++){all.push({k:a+'x'+b,a,b,op:'×',ans:a*b});if(div)all.push({k:a*b+'/'+a,a:a*b,b:a,op:'÷',ans:b})}
   const w=f=>{const r=FS.f[f.k];return r?1+3*r.w/(1+r.c):2};const out=[];const pool=[...all];
   while(out.length<n&&pool.length){const tot=pool.reduce((s,f)=>s+w(f),0);let x=Math.random()*tot;let i=0;for(;i<pool.length;i++){x-=w(pool[i]);if(x<=0)break}out.push(pool.splice(Math.min(i,pool.length-1),1)[0])}return out}
  let facts=[],ix=0,right=0,typed='',conf=null,t0=0,times=[],tick=null,missed=false;
- function round(){LF.stop();ctx.busy=false;if(!FS.nick)return setup();facts=pickFacts(age<9?8:10);ix=0;right=0;times=[];start()}
+ function round(){LF.stop();ctx.busy=false;facts=pickFacts(age<9?8:10);ix=0;right=0;times=[];start()}
  function start(){typed='';conf=age>=9?null:'na';missed=false;t0=Date.now();draw()}
  function expl(f){if(f.op==='÷')return t('divW',{b:f.b,c:f.ans,a:f.a});const a=Math.max(f.a,f.b),b=Math.min(f.a,f.b);
   if(b===9||a===9){const o=a===9?b:a;return t('nine',{a:o,t:o*10,r:o*9})}if(b%2===0&&b>2)return t('dbl',{a,h:b/2,p:a*b/2,r:a*b});if(a%2===0&&a>2)return t('dbl',{a:b,h:a/2,p:b*a/2,r:a*b});return''}
  function chart(){const H=FS.hist.slice(-10);if(!H.length)return'';const W=24;return `<p class="muted small"${LA}>${esc(t('best'))}</p><svg class="chart" width="${H.length*(W+6)}" height="64" viewBox="0 0 ${H.length*(W+6)} 64">${H.map((h,i)=>`<rect x="${i*(W+6)}" y="${60-56*h}" width="${W}" height="${56*h}" rx="4" fill="${i===H.length-1?'var(--brass)':'#9DB38A'}"/>`).join('')}</svg>`}
  function draw(fbm,bad){clearInterval(tick);const el=ctx.el,f=facts[ix];const fn=famN();
-  el.innerHTML=`<div class="k14 fs"><div class="row" style="justify-content:center;gap:8px">${badge()}<b${LA}>${esc(FS.nick)}</b>
+  el.innerHTML=`<div class="k14 fs"><div class="row" style="justify-content:center;gap:8px"><button class="btn sm" id="fsbd" aria-label="${esc(t('editB'))}" title="${esc(t('editB'))}">${badge()} <b${LA}>${esc(FS.nick||t('defNick'))}</b> ✎</button>
   <button class="btn sm tm" id="fst"${LA}>${FS.showT?esc(t('timer',{s:Math.floor((Date.now()-t0)/1000)})):esc(t('showT'))}</button></div>${K14.dots(facts.length,ix)}
   <div class="q" dir="ltr">${f.a} ${f.op} ${f.b} = <span class="ans">${typed||'?'}</span></div>
   ${conf===null?`<p${LA}>${esc(t('howSure'))}</p><div class="conf"><button class="btn" data-cf="1"${LA}>${esc(t('sure'))}</button><button class="btn" data-cf="0"${LA}>${esc(t('notsure'))}</button></div>`:
@@ -71,7 +72,7 @@ G('factstudio',{title:'Fact Studio',subj:'Math',ages:[8,12],
   <div class="fb" id="fb" aria-live="polite"${LA}></div>
   <p class="muted small"${LA}>${esc(fn>=GOAL?t('famDone'):t('fam',{n:fn,g:GOAL}))}</p><div class="goal"><i style="width:${Math.min(100,fn/GOAL*100)}%"></i></div>${chart()}</div>`;
   if(fbm)K14.fb(el,fbm,bad);
-  $('#fst').onclick=()=>{FS.showT=!FS.showT;save();draw()};if(FS.showT)tick=setInterval(()=>{if(!LF.alive()){clearInterval(tick);return}const b=$('#fst');if(b)b.textContent=t('timer',{s:Math.floor((Date.now()-t0)/1000)})},1000);
+  $('#fsbd').onclick=()=>{clearInterval(tick);LF.stop();setup()};$('#fst').onclick=()=>{FS.showT=!FS.showT;save();draw()};if(FS.showT)tick=setInterval(()=>{if(!LF.alive()){clearInterval(tick);return}const b=$('#fst');if(b)b.textContent=t('timer',{s:Math.floor((Date.now()-t0)/1000)})},1000);
   $$('[data-cf]',el).forEach(b=>b.onclick=()=>{conf=b.dataset.cf;draw()});
   $$('[data-n]',el).forEach(b=>b.onclick=()=>{if(typed.length<3){typed+=b.dataset.n;$('.ans',el).textContent=typed}});
   if($('[data-x]',el))$('[data-x]',el).onclick=()=>{typed=typed.slice(0,-1);$('.ans',el).textContent=typed||'?'};

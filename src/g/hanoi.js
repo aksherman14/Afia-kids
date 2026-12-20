@@ -1,5 +1,5 @@
 G('hanoi',{title:'Tower of Hanoi',subj:'Logic',desc:'Move the whole tower to the marked peg — never put a big disc on a small one.',run(ctx){
- css('hcss',`.hnm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.hnm .chip{min-height:40px;font-size:14px}.hnm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ css('hcss',`.hnm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px}.hnm .chip{min-height:40px;font-size:14px;max-width:none}.hnmd{text-align:center;font-size:14px;color:var(--mut);margin:-4px auto 10px;max-width:520px}.hnlook{text-align:center;margin-top:10px}.hnlook summary{cursor:pointer;font-weight:800;color:var(--mut);min-height:40px;display:inline-flex;align-items:center}.hnm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .hnp{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}.hnp .prompt{margin:6px 0}
  .pegs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;margin:8px auto 0}.pegs.k4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
  .peg{position:relative;height:clamp(200px,40vh,360px);border-radius:16px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column-reverse;align-items:center;padding:14px 4px;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -47,6 +47,15 @@ G('hanoi',{title:'Tower of Hanoi',subj:'Logic',desc:'Move the whole tower to the
   dexp:{en:'Why? To move a tower, move the smaller tower aside, move the biggest disc once, then move the smaller tower back on top. So each new disc doubles the work and adds 1: 1, 3, 7, 15, 31, 63… = 2ⁿ − 1.',uz:'Nega? Minorani oʻtkazish uchun kichikroq minorani chetga olasan, eng katta diskni bir marta oʻtkazasan, keyin kichik minorani uning ustiga qaytarasan. Shuning uchun har yangi disk ishni ikki baravar qilib, 1 qoʻshadi: 1, 3, 7, 15, 31, 63… = 2ⁿ − 1.',ru:'Почему? Чтобы перенести башню, убираешь меньшую башню в сторону, один раз переносишь самый большой диск и возвращаешь меньшую башню наверх. Поэтому каждый новый диск удваивает работу и добавляет 1: 1, 3, 7, 15, 31, 63… = 2ⁿ − 1.',ar:'لماذا؟ لنقل برج، تنقل البرج الأصغر جانبًا، ثم تنقل القرص الأكبر مرة واحدة، ثم تعيد البرج الأصغر فوقه. لذلك كل قرص جديد يضاعف العمل ويزيد 1: ‎1، 3، 7، 15، 31، 63… = 2ⁿ − 1.'},
   dfact:{en:'A step-by-step plan like this is called an algorithm. The word comes from the name of the Muslim scholar al-Khwarizmi, who worked in Baghdad about 1,200 years ago.',uz:'Bunday qadam-baqadam reja algoritm deyiladi. Bu soʻz musulmon olim al-Xorazmiy nomidan kelib chiqqan — u taxminan 1200 yil oldin Bagʻdodda ishlagan.',ru:'Такой пошаговый план называется алгоритмом. Это слово произошло от имени мусульманского учёного аль-Хорезми, который работал в Багдаде около 1200 лет назад.',ar:'تُسمّى هذه الخطة خطوةً بخطوة «خوارزمية»، وهي كلمة مأخوذة من اسم العالم المسلم الخوارزمي الذي عمل في بغداد قبل نحو 1200 عام.'},
   peg:{en:'Peg',uz:'Qoziq',ru:'Стержень',ar:'العمود'},empty:{en:'empty',uz:'boʻsh',ru:'пусто',ar:'فارغ'},top:{en:'Top',uz:'Ustki',ru:'Верхний',ar:'العلوي'},goal:{en:'goal',uz:'maqsad',ru:'цель',ar:'الهدف'}};
+ const MD={pic:{en:'Move the picture stack to the ★ spot. Big pieces stay at the bottom.',uz:'Rasmli minorani ★ joyga oʻtkaz. Kattalari doim pastda.',ru:'Перенеси башенку на место со ★. Большие всегда внизу.',ar:'انقل البرج إلى مكان ★. القطع الكبيرة تبقى في الأسفل.'},
+  classic:{en:'Move the whole tower to the ★ peg, one disc at a time.',uz:'Butun minorani ★ qoziqqa bittadan disk bilan oʻtkaz.',ru:'Перенеси всю башню на стержень со ★, по одному диску.',ar:'انقل البرج كله إلى عمود ★، قرصًا قرصًا.'},
+  budget:{en:'Like Classic, but you only have a few spare moves.',uz:'Klassik kabi, lekin ortiqcha yurishlar juda oz.',ru:'Как классика, но лишних ходов совсем мало.',ar:'مثل الكلاسيكي، لكن الحركات الزائدة قليلة.'},
+  any:{en:'The discs start mixed up on all pegs. Build the tower on the ★ peg.',uz:'Disklar turli qoziqlarda aralash. Minorani ★ qoziqda qur.',ru:'Диски разбросаны по стержням. Собери башню на стержне со ★.',ar:'الأقراص مبعثرة على الأعمدة. ابنِ البرج على عمود ★.'},
+  disc:{en:'Solve with 1, 2, 3… discs and find the rule for the fewest moves.',uz:'1, 2, 3… disk bilan yeching va eng kam yurish qoidasini toping.',ru:'Реши с 1, 2, 3… дисками и найди правило наименьшего числа ходов.',ar:'حلّ بقرص ثم قرصين ثم ثلاثة… واكتشف قاعدة أقل عدد من الحركات.'},
+  four:{en:'A fourth peg makes big towers quicker. Find the shortcut.',uz:'Toʻrtinchi qoziq katta minorani tezlashtiradi. Qisqa yoʻlni toping.',ru:'Четвёртый стержень ускоряет большие башни. Найди короткий путь.',ar:'العمود الرابع يجعل البرج الكبير أسرع. اكتشف الطريق الأقصر.'},
+  daily:{en:'One mixed-up puzzle a day, the same for the whole family.',uz:'Kuniga bitta aralash jumboq, butun oila uchun bir xil.',ru:'Одна задача в день, одна для всей семьи.',ar:'لغز واحد كل يوم، نفسه لكل العائلة.'}};
+ const MORE={en:'More games',uz:'Boshqa oʻyinlar',ru:'Ещё игры',ar:'ألعاب أخرى'},LOOK={en:'Look',uz:'Koʻrinish',ru:'Вид',ar:'الشكل'};
+ let moreOpen=false;
  const t=(k,v={})=>L4(TX[k]).replace(/\{(\w+)\}/g,(_,x)=>v[x]);
  const p=ctx.p,lang=curLang(),pre=isPreReader(p),age=p.age!=null?p.age:(p.grade!=null?p.grade+6:8);
  const ar=lang==='ar'?' dir="rtl" lang="ar"':'';
@@ -92,17 +101,21 @@ G('hanoi',{title:'Tower of Hanoi',subj:'Logic',desc:'Move the whole tower to the
  function pegLabel(pg,i){return `${t('peg')} ${i+1}${i===tg?' ('+t('goal')+')':''}: ${pg.length?pg.join(', ')+'. '+t('top')+': '+pg[pg.length-1]:t('empty')}`}
  function draw(fresh){const pic=mode==='pic',H=pic?Math.min(54,Math.floor(220/n)):Math.max(14,Math.min(28,Math.floor(170/n))),C=SKINS[skin];
   const pr=promptText();
-  ctx.el.innerHTML=`<div class="hnm" role="tablist">${MODES.length>1?MODES.map(m=>`<button class="chip ${m===mode?'on':''}" data-m="${m}">${esc(t('m_'+m))}</button>`).join(''):''}</div>
+  const MAIN=MODES.filter(m=>['pic','classic','budget','daily'].includes(m)).slice(0,3),EXTRA=MODES.filter(m=>!MAIN.includes(m));if(EXTRA.includes(mode))moreOpen=true;
+  const chip=m=>`<button class="chip ${m===mode?'on':''}" data-m="${m}" role="tab" aria-selected="${m===mode}">${esc(t('m_'+m))}</button>`;
+  ctx.el.innerHTML=`<div class="hnm" role="tablist">${MODES.length>1?MAIN.map(chip).join('')+(EXTRA.length?`<button class="chip" id="hmore" aria-expanded="${moreOpen}">${esc(L4(MORE))} ${moreOpen?'▴':'▾'}</button>`:''):''}</div>
+  ${moreOpen&&EXTRA.length?`<div class="hnm">${EXTRA.map(chip).join('')}</div>`:''}${MODES.length>1?`<p class="hnmd"${ar}>${esc(L4(MD[mode]))}</p>`:''}
   <div class="hnp"><p class="prompt"${ar}>${esc(pr)}</p>${sayBtn(pr,lang,esc(t('listen')))}</div>
   <div class="pegs ${k===4?'k4':''} ${pic?'pic':''} sk-${skin}">${pegs.map((pg,i)=>`<button class="peg ${sel===i?'sel':''} ${i===tg?'tg':''}" data-p="${i}" aria-label="${esc(pegLabel(pg,i))}">${i===tg?'<span class="flag" aria-hidden="true">★</span>':''}${pg.map(d=>`<span class="disc" style="width:${(pic?30:20)+d*((pic?66:72)/n)}%;height:${H}px;background-color:${C[(d-1)%C.length]}"><b>${d}</b></span>`).join('')}</button>`).join('')}</div>
   <div class="row" style="justify-content:center;margin-top:12px;flex-wrap:wrap;gap:6px">
    ${pic?'':`<span class="pill">${esc(t('moves'))}: ${moves}</span>`}${mode==='budget'?`<span class="pill">${esc(t('left'))}: ${Math.max(0,budget-moves)}</span>`:pic?'':`<span class="pill">${esc(t('fewest'))}: ${opt}</span>`}
    <button class="btn sm" id="hun" ${hist.length?'':'disabled'}>${esc(t('undo'))}</button><button class="btn sm" id="hhi">${esc(t('hint'))}</button><button class="btn sm" id="hrs">${esc(t('restart'))}</button>${k===3&&mode!=='daily'?`<button class="btn sm" id="hdm">${esc(t('watch'))}</button>`:''}</div>
-  <div class="hnm" style="margin-top:10px">${Object.keys(SKINS).map(s=>`<button class="chip ${s===skin?'on':''}" data-s="${s}">${esc(t('s_'+s))}</button>`).join('')}</div>
+  <details class="hnlook"><summary${ar}>🎨 ${esc(L4(LOOK))}: ${esc(t('s_'+skin))}</summary><div class="hnm" style="margin-top:8px">${Object.keys(SKINS).map(s=>`<button class="chip ${s===skin?'on':''}" data-s="${s}">${esc(t('s_'+s))}</button>`).join('')}</div></details>
   ${disc?discTable():''}
   <div class="fb" id="fb" style="text-align:center"${ar}></div>`;
   $$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{if(lock)return;mode=b.dataset.m;p.hnMode=mode;save();disc=null;sfx('tap');round()});
-  $$('[data-s]',ctx.el).forEach(b=>b.onclick=()=>{skin=b.dataset.s;p.hnSkin=skin;save();sfx('tap');draw()});
+  $$('[data-s]',ctx.el).forEach(b=>b.onclick=()=>{skin=b.dataset.s;p.hnSkin=skin;save();sfx('tap');draw();const d=$('.hnlook',ctx.el);if(d)d.open=true});
+  if($('#hmore'))$('#hmore').onclick=()=>{moreOpen=!moreOpen;sfx('tap');draw()};
   $$('.peg',ctx.el).forEach(b=>{const i=+b.dataset.p;
    b.onpointerdown=e=>{if(lock||ctx.busy)return;const dEl=pegs[i].length?b.querySelector('.disc:last-child'):null;drag={i,x:e.clientX,y:e.clientY,moved:false,dEl};try{b.setPointerCapture(e.pointerId)}catch(_){}};
    b.onpointermove=e=>{if(!drag||!drag.dEl)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)+Math.abs(dy)>14){drag.moved=true;drag.dEl.classList.add('drag')}if(drag.moved)drag.dEl.style.transform=`translate(${dx}px,${dy}px)`};

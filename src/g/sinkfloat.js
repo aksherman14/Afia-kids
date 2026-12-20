@@ -72,7 +72,7 @@ const SF_OBJ=[
  {k:'gem',e:'💎',d:3.5,w:'heavy',t:2,n:sfN('gemstone','qimmatbaho tosh','драгоценный камень','حجر كريم')},
  {k:'nail',dr:'nail',d:7.8,w:'heavy',t:2,n:sfN('iron nail','temir mix','железный гвоздь','مسمار حديدي')}];
 const SF_T={
- how:['Will it float or sink? Tap your guess, then drop it in the water.','U suzadimi yoki choʻkadimi? Taxminingizni bosing, keyin suvga tashlang.','Поплывёт или утонет? Выбери ответ и брось предмет в воду.','هل يطفو أم يغرق؟ اضغط توقّعك، ثم أسقطه في الماء.'],
+ how:['First tap Float or Sink to guess. Then tap Drop it in!','Avval taxmin qilish uchun «Suzadi» yoki «Choʻkadi»ni bosing. Keyin «Suvga tashla!»ni bosing.','Сначала нажми «Плавает» или «Тонет». Потом нажми «Бросай в воду!».','اضغط أولًا «يطفو» أو «يغرق» لتخمّن. ثم اضغط «أسقطه في الماء!».'],
  q:n=>[`Will the ${n} float or sink?`,`${n} suzadimi yoki choʻkadimi?`,`Этот предмет (${n}) поплывёт или утонет?`,`هل يطفو هذا الشيء (${n}) أم يغرق؟`],
  fl:['Float','Suzadi','Плавает','يطفو'],sk:['Sink','Choʻkadi','Тонет','يغرق'],drop:['Drop it in!','Suvga tashla!','Бросай в воду!','أسقطه في الماء!'],
  isF:['It floats!','U suzadi!','Плавает!','إنه يطفو!'],isS:['It sinks!','U choʻkadi!','Тонет!','إنه يغرق!'],

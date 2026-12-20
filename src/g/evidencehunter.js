@@ -42,7 +42,7 @@ G('evidencehunter',{title:'Evidence Hunter',desc:'Answer the question, then tap 
   .eh-s{display:inline;font:inherit;color:inherit;text-align:left;background:none;border:0;padding:2px 3px;margin:0;border-radius:6px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .eh-s:hover,.eh-s:focus-visible{background:var(--soft)}.eh-s.sel{background:color-mix(in srgb,var(--brass) 30%,transparent);outline:2px solid var(--brass)}.eh-s.ok{background:var(--okbg);outline:2px solid var(--ok)}.eh-s.bad{background:var(--badbg);outline:2px solid var(--bad)}.eh-s.hint{outline:2px dashed var(--ok)}
   .eh-step{display:flex;align-items:center;gap:8px;font-weight:800;margin:14px 0 6px}.eh-step i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pri);color:var(--onpri);font-size:14px;flex:none}.eh-step.done i{background:var(--ok)}
-  .eh-q .opts .opt.sel{border-color:var(--pri);background:var(--soft)}.eh-ev{font-size:14px;color:var(--mut);margin:4px 0 0}.eh-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}`);
+  .eh-q .opts .opt.sel{border-color:var(--pri);background:var(--soft)}.eh-ev{font-size:14px;color:var(--mut);margin:4px 0 0}.eh-wrap [lang=en]{direction:ltr;text-align:left}.eh-wrap .opt[lang=en]{text-align:left}.eh-qtop{margin:0 0 10px;padding:10px 12px;border-radius:14px;background:var(--soft)}.eh-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}`);
   const p=ctx.p,el=ctx.el;p.ehDone=p.ehDone||{};
   const U={step1:{en:'Choose the answer',uz:'Javobni tanlang',ru:'Выбери ответ',ar:'اختر الجواب'},
    step2:{en:'Tap the sentence in the passage that proves it',uz:'Matnda buni isbotlovchi gapni bosing',ru:'Нажми на предложение в тексте, которое это доказывает',ar:'اضغط على الجملة في النص التي تثبت ذلك'},
@@ -62,10 +62,11 @@ G('evidencehunter',{title:'Evidence Hunter',desc:'Answer the question, then tap 
    i=0;pts=0;draw()}
   function draw(){const it=items[i];sa=-1;ss=-1;graded=null;if(window.__llcTest)window.__llcTest.evidencehunter={r:it.r,ev:it.ev[0]};render()}
   function render(){const it=items[i],g=graded;
-   el.innerHTML=`<div class="eh-wrap"><div class="eh-top"><span class="pill">${i+1} / ${items.length}</span><span class="pill">★ ${pts} / ${items.length*2}</span></div>
+   el.innerHTML=`<div class="eh-wrap"><div class="eh-top"><span class="pill">${i+1} / ${items.length}</span><span class="pill"${langAttr()}>${esc(L4({en:'Points',uz:'Ball',ru:'Баллы',ar:'النقاط'}))} ${pts} / ${items.length*2}</span></div>
+   <div class="eh-qtop"><p class="prompt" lang="en" style="margin:4px 0">${esc(it.q)}</p>${qSay(it.q,'en')}<p class="eh-ev" style="margin:0"${langAttr()}>${esc(L4({en:'Read the question first, then find the answer in the passage.',uz:'Avval savolni oʻqing, keyin javobni matndan toping.',ru:'Сначала прочитай вопрос, потом найди ответ в тексте.',ar:'اقرأ السؤال أولًا، ثم ابحث عن الجواب في النص.'}))}</p></div>
    <div class="card eh-p" lang="en"><h3>${esc(P.t)}</h3>${P.s.map((s,k)=>{let c='';if(g){if(it.ev.includes(k))c=ss===k?'ok':'hint';else if(k===ss)c='bad'}else if(k===ss)c='sel';
      return `<button class="eh-s ${c}" data-s="${k}" ${g?'disabled':''} aria-pressed="${k===ss}">${esc(s)}</button>`}).join(' ')}</div>
-   <div class="eh-q"><p class="prompt" lang="en" style="margin-top:14px">${esc(it.q)}</p>${qSay(it.q,'en')}
+   <div class="eh-q">
    <div class="eh-step ${sa>=0?'done':''}"><i>1</i><span${langAttr()}>${esc(L4(U.step1))}</span></div>
    <div class="opts qopts">${it.o.map((x,k)=>{let c='';if(g){if(k===it.r)c='ok';else if(k===sa)c='bad'}else if(k===sa)c='sel';return `<button class="opt ${c}" data-i="${k}" lang="en" ${g?'disabled':''} aria-pressed="${k===sa}">${esc(x)}</button>`}).join('')}</div>
    <div class="eh-step ${ss>=0?'done':''}"><i>2</i><span${langAttr()}>${esc(L4(U.step2))}</span></div>

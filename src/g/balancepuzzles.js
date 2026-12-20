@@ -8,7 +8,7 @@ G('balancepuzzles',{title:'Balance Puzzles',subj:'Math',ages:[8,13],
  d4:{en:'Keep the scale level while you get the mystery bag alone. Pictures first, then numbers, then letters.',uz:'Sirli xaltani yolgʻiz qoldirayotganda tarozini teng ushlang. Avval rasmlar, keyin sonlar, soʻng harflar.',ru:'Держи весы ровно и оставь загадочный мешок одного. Сначала картинки, потом числа, потом буквы.',ar:'حافظ على توازن الميزان وأنت تجعل الكيس الغامض وحده. الصور أولًا، ثم الأرقام، ثم الحروف.'},
  how:{en:'Whatever you do to one side, do to the other, and the scale stays level. Take the same weights off both sides, or split both sides into equal groups, until one bag is alone.',uz:'Bir tomonga nima qilsangiz, ikkinchisiga ham shuni qiling, shunda tarozi teng qoladi. Ikkala tomondan bir xil toshlarni oling yoki ikkala tomonni teng guruhlarga boʻling, toki bitta xalta yolgʻiz qolguncha.',ru:'Что делаешь с одной стороной, делай и с другой — тогда весы останутся ровными. Снимай одинаковые гири с обеих сторон или дели обе стороны на равные группы, пока один мешок не останется один.',ar:'ما تفعله في جهة افعله في الأخرى، فيبقى الميزان متوازنًا. أزل الأوزان نفسها من الجهتين، أو قسّم الجهتين إلى مجموعات متساوية، حتى يبقى كيس واحد وحده.'},
  run(ctx){K14.css();
- css('bpcss',`.bp svg.sc{display:block;margin:4px auto;width:min(94vw,420px);height:auto}.bp .eqn{font-size:28px;font-weight:900;margin:4px 0}
+ css('bpcss',`.bp svg.sc{display:block;margin:4px auto;width:100%;max-width:420px;height:auto}.bp .eqn{font-size:28px;font-weight:900;margin:4px 0}
   .bp .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.bp .acts button{min-height:56px;font-weight:800}
   .bp .num{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.bp .num button{min-width:52px;min-height:52px;font-size:20px;font-weight:900}
   .bp .steps{display:grid;gap:8px;max-width:440px;margin:8px auto}.bp .steps button{min-height:52px;font-size:20px;font-weight:800;border-radius:12px}`);
@@ -36,7 +36,7 @@ G('balancepuzzles',{title:'Balance Puzzles',subj:'Math',ages:[8,13],
   mistNo:A('That step is fine. Check each step: was the same thing done to both sides?','Bu qadam toʻgʻri. Har bir qadamni tekshiring: ikkala tomonga bir xil ish qilindimi?','Этот шаг верный. Проверь каждый: с обеими сторонами сделали одно и то же?','هذه الخطوة صحيحة. تحقّق من كل خطوة: هل فُعل الشيء نفسه في الجهتين؟'),
   win:A('Balanced and solved!','Muvozanat saqlandi, yechildi!','Равновесие сохранено, решено!','توازن وحل!'),
  };
- const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=K14.life(ctx),LA=langAttr();
+ const t=(k,o)=>K14.t(T,k,o);const p=ctx.p,age=K14.age(p),LF=mxLife(ctx),LA=langAttr();
  const stage=()=>tier(ctx,5);// 0 bars · 1 pictures · 2 numbers · 3 letters · 4 letters, bigger
  let st,ph,miss=0,x=0;
  function round(){LF.stop();ctx.busy=false;miss=0;const s=stage();

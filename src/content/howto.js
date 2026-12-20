@@ -397,10 +397,10 @@ const GAME_HOW={
 "ar": "اختر نمطًا. استخدم + و− لإضافة البروتونات والنيوترونات والإلكترونات. ابنِ الذرّة أو الأيون المطلوب، ثم المس «تحقّق من ذرّتي»."
 },
 "listentap": {
-"en": "Listen to the word, then tap its picture. Tap the speaker to hear it again. You can pick the language at the top.",
-"uz": "Soʻzni tinglang, keyin uning rasmini bosing. Yana eshitish uchun karnayni bosing. Tilni yuqorida tanlash mumkin.",
-"ru": "Послушай слово и нажми на его картинку. Нажми на динамик, чтобы услышать ещё раз. Язык можно выбрать вверху.",
-"ar": "استمع إلى الكلمة، ثم المس صورتها. المس السمّاعة لتسمعها مرة أخرى. يمكنك اختيار اللغة في الأعلى."
+"en": "Listen to the word, then tap its picture. Tap the speaker to hear it again.",
+"uz": "Soʻzni tinglang, keyin uning rasmini bosing. Yana eshitish uchun karnayni bosing.",
+"ru": "Послушай слово и нажми на его картинку. Нажми на динамик, чтобы услышать ещё раз.",
+"ar": "استمع إلى الكلمة، ثم المس صورتها. المس السمّاعة لتسمعها مرة أخرى."
 },
 "quranicwords": {
 "en": "Learn words that appear often in the Quran. Read each Arabic word and its meaning, tap Listen to hear it, then start the quiz and pick the right meaning.",

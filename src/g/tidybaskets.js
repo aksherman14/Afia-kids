@@ -30,6 +30,7 @@ const tidybaskets_ODD=[['food','animal'],['animal','food'],['food','toy'],['toy'
 const tidybaskets_T={
  sort:{en:'Put each picture in the right basket!',uz:'Har bir rasmni toʻgʻri savatga soling!',ru:'Положи каждую картинку в нужную корзинку!',ar:'ضع كل صورة في السلة الصحيحة!'},
  odd:{en:'Which one does not belong?',uz:'Qaysi biri ortiqcha?',ru:'Что здесь лишнее?',ar:'أيّها لا ينتمي إلى المجموعة؟'},
+ same:{en:'goes with the others.',uz:'boshqalari bilan bir guruhda.',ru:'— из той же группы, что и остальные.',ar:'من نفس مجموعة البقية.'},
  notb:{en:'does not belong.',uz:'ortiqcha.',ru:'— лишнее.',ar:'لا ينتمي.'},
  again:{en:'Look again!',uz:'Yana qara!',ru:'Посмотри ещё раз!',ar:'انظر مرة أخرى!'},
  how:{en:'Tap the right basket (or drag the picture into it). Later: find the one that does not belong.',uz:'Toʻgʻri savatni bosing (yoki rasmni unga suring). Keyinroq: ortiqchasini toping.',ru:'Нажми на нужную корзинку (или перетащи туда картинку). Потом: найди лишнее.',ar:'اضغط على السلة الصحيحة (أو اسحب الصورة إليها). لاحقًا: ابحث عمّا لا ينتمي.'},
@@ -94,7 +95,7 @@ G('tidybaskets',{title:'Tidy-Up Baskets',subj:'Little ones',ages:[2,5],desc:'Sor
  const szc=it=>bks[it.b]&&bks[it.b].sz!=null?(bks[it.b].sz?' zbig':' zsmall'):'';
  function draw(){const it=items[i];
   ctx.el.innerHTML=`<div class="tdb">${pre?'':`<p class="hint" style="margin:0 0 4px"${langAttr()}>${esc(L4(tidybaskets_T.how))}</p>`}
-  <div class="gtop"><p class="prompt"${langAttr()}>${esc(L4(tidybaskets_T.sort))}</p><button class="btn sm" id="tdSay" aria-label="${esc(L4(tidybaskets_T.hear))}">${SPK}</button></div>
+  <div class="gtop"><p class="prompt"${langAttr()}>${esc(L4(tidybaskets_T.sort))}</p><button class="btn sm say" id="tdSay" aria-label="${esc(L4(tidybaskets_T.hear))}">${SPK}</button></div>
   <div class="dots">${items.map((_,k)=>`<i class="${k<i?'f':''}"></i>`).join('')}</div>
   <div class="cur${szc(it)}" id="tdCur" role="button" aria-label="${esc(nm(it.e))}">${pic(it.e)}</div>
   <div class="bs">${bks.map((b,bi)=>`<button class="bk" data-b="${bi}" aria-label="${esc(L4(b.l))}"><span class="lab">${labH(b)}</span><span class="bsk"><span class="in">${b.inn.map(e=>pic(e)).join('')}</span>${tidybaskets_BASKET}</span><small${langAttr()}>${esc(L4(b.l))}</small></button>`).join('')}</div></div>`;
@@ -123,7 +124,7 @@ G('tidybaskets',{title:'Tidy-Up Baskets',subj:'Little ones',ages:[2,5],desc:'Sor
   return{opts:shuffle([...three,one]),odd:one,A}})}
  function drawOdd(){const q=odd[i];q.wrong=q.wrong||0;busy=false;
   ctx.el.innerHTML=`<div class="tdb">${pre?'':`<p class="hint" style="margin:0 0 4px"${langAttr()}>${esc(L4(tidybaskets_T.how))}</p>`}
-  <div class="gtop"><p class="prompt"${langAttr()}>${esc(L4(tidybaskets_T.odd))}</p><button class="btn sm" id="tdSay" aria-label="${esc(L4(tidybaskets_T.hear))}">${SPK}</button></div>
+  <div class="gtop"><p class="prompt"${langAttr()}>${esc(L4(tidybaskets_T.odd))}</p><button class="btn sm say" id="tdSay" aria-label="${esc(L4(tidybaskets_T.hear))}">${SPK}</button></div>
   <div class="dots">${odd.map((_,k)=>`<i class="${k<i?'f':''}"></i>`).join('')}</div>
   <div class="og">${q.opts.map((e,k)=>`<button class="oo" data-k="${k}" aria-label="${esc(nm(e))}">${pic(e)}</button>`).join('')}</div></div>`;
   const ask=()=>speak(L4(tidybaskets_T.odd));$('#tdSay',ctx.el).onclick=ask;later(ask,300);
@@ -132,8 +133,8 @@ G('tidybaskets',{title:'Tidy-Up Baskets',subj:'Little ones',ages:[2,5],desc:'Sor
    if(e===q.odd){busy=true;b.classList.add('ok');sfx('good');speak(explain());
     later(()=>{i++;if(i>=odd.length)ctx.win(L4(tidybaskets_T.winO),miss===0,start,'odd one out');else drawOdd()},2600)}
    else{if(b.classList.contains('no'))return;b.classList.add('no');sfx(pre?'tap':'bad');if(!q.wrong)miss++;q.wrong++;
-    if(q.wrong>=2){const c=$(`.oo[data-k="${q.opts.indexOf(q.odd)}"]`,ctx.el);c&&c.classList.add('glow');speak(nm(e)+'? '+L4(tidybaskets_T.again))}
-    else speak(nm(e)+'? '+L4(tidybaskets_T.again))}})}
+    if(q.wrong>=2){const c=$(`.oo[data-k="${q.opts.indexOf(q.odd)}"]`,ctx.el);c&&c.classList.add('glow')}
+    speak(nm(e)+' '+L4(tidybaskets_T.same)+' '+L4(tidybaskets_T.again))}})}
  const onP=()=>{if(!ctx.el.isConnected){removeEventListener('llc-pause',onP);clear();return}
   if(busy){clear();busy=false;if(mode==='odd'){i++;if(i>=odd.length)ctx.win(L4(tidybaskets_T.winO),miss===0,start,'odd one out');else drawOdd()}else{if(i>=items.length)ctx.win(L4(tidybaskets_T.win),miss===0,start,'sorting');else draw()}}};
  addEventListener('llc-pause',onP);

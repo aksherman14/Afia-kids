@@ -9,10 +9,10 @@ G('pathbuilder',{title:'Path Builder',subj:'Coding',ages:[5,9],
  d4:{en:'Plan the camel’s path with picture tiles, press Run and fix your plan until it reaches the lantern.',uz:'Tuyaning yoʻlini rasmli plitkalar bilan rejalashtiring, «Boshlash»ni bosing va fonusga yetguncha rejani tuzating.',ru:'Составь путь верблюда из плиток-картинок, нажми «Пуск» и исправляй план, пока он не дойдёт до фонаря.',ar:'خطّط مسار الجمل بقطع مصوّرة، واضغط «تشغيل»، وأصلح خطتك حتى يصل إلى الفانوس.'},
  how:{en:'Tap the tiles to build a plan: step, turn left, turn right, jump. Then tap Run and watch. If the camel goes the wrong way, tap a tile in your plan to remove it and try again.',uz:'Reja tuzish uchun plitkalarni bosing: qadam, chapga burilish, oʻngga burilish, sakrash. Soʻng «Boshlash»ni bosib kuzating. Tuya notoʻgʻri yursa, rejadagi plitkani bosib olib tashlang va yana urining.',ru:'Нажимай на плитки, чтобы составить план: шаг, поворот налево, поворот направо, прыжок. Потом нажми «Пуск» и смотри. Если верблюд пошёл не туда, нажми на плитку в плане, чтобы убрать её, и попробуй снова.',ar:'اضغط القطع لتبني خطة: خطوة، انعطف يسارًا، انعطف يمينًا، اقفز. ثم اضغط «تشغيل» وشاهد. إذا ذهب الجمل في الاتجاه الخطأ، اضغط قطعة في خطتك لتزيلها وحاول مرة أخرى.'},
  run(ctx){K14.css();
- css('pbcss',`.pb .pgrid{display:grid;gap:3px;margin:6px auto;width:min(90vw,360px);background:#C9B48A;padding:3px;border-radius:12px}
+ css('pbcss',`.pb .pgrid{display:grid;gap:3px;margin:6px auto;width:min(100%,360px);box-sizing:border-box;background:#C9B48A;padding:3px;border-radius:12px}
   .pb .pgrid div{aspect-ratio:1;background:#F3E6C8;border-radius:6px;position:relative;display:grid;place-items:center;overflow:hidden;min-width:0;min-height:0}
   .pb .pgrid div.path{background:#FFF3D6}.pb .pgrid div.hl{box-shadow:inset 0 0 0 3px #C8553D}.pb .pgrid div img{max-width:82%;max-height:82%;object-fit:contain}
-  .pb .pgrid div .face{position:absolute;width:0;height:0;border:8px solid transparent}
+  .pb .pgrid div .face{position:absolute;width:0;height:0;border:8px solid transparent}.pb .pgrid div .face2{position:absolute;top:2px;inset-inline-end:2px;width:20px;height:20px;border-radius:50%;background:#C8553D;color:#fff;font-size:11px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 3px rgb(0 0 0/.3)}
   .pb .rock{width:70%;height:55%;background:#8D8576;border-radius:45% 50% 40% 45%}
   .pb .prog{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:62px;padding:6px;border:3px dashed var(--line);border-radius:14px;margin:6px auto;max-width:560px}
   .pb .pal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -93,8 +93,7 @@ G('pathbuilder',{title:'Path Builder',subj:'Coding',ages:[5,9],
  const tileH=(c,i,cls='')=>`<button class="tl ${c[0]==='P'?'rep':c==='E'?'end':c==='S'?'cond':''} ${cls}" ${i!=null?`data-i="${i}"`:`data-c="${c}"`} aria-label="${esc(tileL(c))}" title="${esc(tileL(c))}">${c[0]==='P'?'↻'+c.slice(1):ICO[c]}</button>`;
  function draw(msg,bad){const el=ctx.el;const onPath=new Set(L.cells.map(c=>c.join(',')));let depth=0;
   const cells=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=x+','+y;const me=state.x===x&&state.y===y,goal=L.gx===x&&L.gy===y,rk=L.rocks.some(r=>r[0]===x&&r[1]===y);
-   const fc=['border-bottom-color:#C8553D;top:-4px','border-left-color:#C8553D;right:-4px','border-top-color:#C8553D;bottom:-4px','border-right-color:#C8553D;left:-4px'][state.d];
-   cells.push(`<div class="${ph!=='you'||age<7?onPath.has(k)?'path':'':''} ${hl&&hl[0]===x&&hl[1]===y?'hl':''}">${me?`<img src="art/stk-camel.webp" alt=""><span class="face" style="${fc}"></span>`:goal?'<img src="art/stk-lantern.webp" alt="">':rk?'<span class="rock"></span>':''}</div>`)}
+   cells.push(`<div class="${ph!=='you'||age<7?onPath.has(k)?'path':'':''} ${hl&&hl[0]===x&&hl[1]===y?'hl':''}">${me?`<img src="art/stk-camel.webp" alt=""${state.d===3?' style="transform:scaleX(-1)"':''}><span class="face2" aria-hidden="true">${'▲▶▼◀'[state.d]}</span>`:goal?'<img src="art/stk-lantern.webp" alt="">':rk?'<span class="rock"></span>':''}</div>`)}
   el.innerHTML=`<div class="k14 pb">${K14.phaseTag(ph)}<p class="prompt"${LA}>${esc(ph==='watch'?t('watchT'):ph==='wedo'?t('wedoT'):t('goal'))}</p>
   <div class="pgrid" style="grid-template-columns:repeat(${N},1fr)" dir="ltr">${cells.join('')}</div>
   <p class="lim"${LA}>${esc(t('plan'))}${L.lim?' · '+esc(t('lim',{n:L.lim})):''}</p>

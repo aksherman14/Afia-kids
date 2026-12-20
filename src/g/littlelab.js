@@ -12,7 +12,7 @@ G('littlelab',{title:'Little Lab',subj:'Science',ages:[5,9],
   .ll .opts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.ll .opts button{min-height:56px;min-width:110px;border-radius:14px;font-weight:800}
   .ll .opts button.tried{border-color:var(--ok);background:var(--okbg)}.ll .opts button.on{box-shadow:0 0 0 3px var(--brass)}.ll .opts button:disabled{opacity:.35}
   .ll .lnote{background:#FFF8E6;border:2px solid #E2C98F;border-radius:14px;padding:8px 12px;max-width:520px;margin:8px auto;text-align:start}
-  .ll .lnote li{margin:3px 0}.ll .llst{font-weight:800;color:var(--mut);font-size:14px}`);
+  .ll .lnote li{margin:3px 0}.ll .llsteps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 2px;padding:0;list-style:none}.ll .llsteps li{padding:4px 10px;border-radius:999px;border:2px solid var(--line);font-size:13px;font-weight:800;color:var(--mut)}.ll .llsteps li.on{border-color:var(--brass);color:var(--ink);background:var(--soft)}.ll .llsteps li.dn{border-color:var(--ok);background:var(--okbg);color:var(--ink)}.ll .llst{font-weight:800;color:var(--mut);font-size:14px}`);
  const A=(en,uz,ru,ar)=>({en,uz,ru,ar});
  const T={
   guess:A('First, guess! What do you think?','Avval taxmin qiling! Sizningcha qanday?','Сначала угадай! Как ты думаешь?','خمّن أولًا! ما رأيك؟'),
@@ -22,9 +22,10 @@ G('littlelab',{title:'Little Lab',subj:'Science',ages:[5,9],
   yourGuess:A('Your guess was: {g}.','Taxminingiz: {g}.','Твоя догадка: {g}.','تخمينك كان: {g}.'),
   guessOk:A('Your guess was right!','Taxminingiz toʻgʻri chiqdi!','Твоя догадка оказалась верной!','كان تخمينك صحيحًا!'),
   guessNo:A('Scientists often guess wrong. Testing is how we find out!','Olimlar ham koʻpincha xato taxmin qiladi. Sinash orqali bilib olamiz!','Учёные тоже часто ошибаются в догадках. Мы узнаём, проверяя!','العلماء كثيرًا ما يخطئون في التخمين. بالتجربة نعرف!'),
-  wrongA:A('Look at what happened again. Which one did that?','Nima boʻlganiga yana qarang. Qaysi biri shunday qildi?','Посмотри ещё раз, что произошло. Где так получилось?','انظر مرة أخرى إلى ما حدث. أيّها فعل ذلك؟'),
+  wrongA:A('Look at the picture: this is what that one did. Try another answer.','Rasmga qarang: oʻsha bilan shunday boʻldi. Boshqa javobni tanlang.','Посмотри на картинку: вот что получилось с этим. Выбери другой ответ.','انظر إلى الصورة: هذا ما حدث مع ذلك. جرّب إجابة أخرى.'),
   book:A('My nature notebook','Mening tabiat daftarim','Мой дневник природы','دفتر الطبيعة الخاص بي'),
   added:A('Added to your nature notebook!','Tabiat daftaringizga yozildi!','Записано в дневник природы!','أُضيف إلى دفتر الطبيعة!'),
+  s1:A('1 Guess','1 Taxmin','1 Угадай','١ خمّن'),s2:A('2 Test','2 Sinash','2 Проверь','٢ جرّب'),s3:A('3 Answer','3 Javob','3 Ответь','٣ أجب'),
   win:A('You found out like a real scientist!','Haqiqiy olimdek bilib oldingiz!','Ты всё выяснил, как настоящий учёный!','اكتشفت مثل عالم حقيقي!'),
  };
  const E=[
@@ -68,9 +69,10 @@ G('littlelab',{title:'Little Lab',subj:'Science',ages:[5,9],
  const notebook=()=>NB.length?`<div class="lnote"${LA}><b>${esc(t('book'))}</b><ul>${NB.map(id=>{const e=E.find(x=>x.id===id);return e?`<li>${esc(L4(e.ex).split('. ')[0])}.</li>`:''}).join('')}</ul></div>`:'';
  function draw(show){const el=ctx.el;const ks=Object.keys(ex.o);
   el.innerHTML=`<div class="k14 ll"><p class="prompt"${LA}>🔍 ${esc(L4(ex.q))}</p>
-  <svg class="viz" viewBox="0 0 340 170">${show?ex.viz(show):''}</svg>
+  <ol class="llsteps"${LA}>${['guess','test','ask'].map((k,i)=>{const at=['guess','test','ask','done'].indexOf(stage);return `<li class="${i===at?'on':i<at?'dn':''}">${i<at?'✓ ':''}${esc(t('s'+(i+1)))}</li>`}).join('')}</ol>
+  <svg class="viz" viewBox="0 0 340 170" aria-hidden="true">${show?ex.viz(show):'<text x="170" y="108" font-size="64" font-weight="800" text-anchor="middle" fill="#D6CBB5">?</text>'}</svg>
   <p class="llst"${LA}>${esc(stage==='guess'?t('guess'):stage==='test'?t('test'):L4(ex.ask))}</p>
-  <div class="opts" id="llo">${ks.map(k=>`<button class="btn ${tried[k]?'tried':''} ${guess===k&&stage==='guess'?'on':''}" data-k="${k}" ${stage==='ask'&&bad.has(k)?'disabled':''}${LA}>${esc(L4(ex.o[k]))}</button>`).join('')}</div>
+  <div class="opts" id="llo">${ks.map(k=>`<button class="btn ${tried[k]&&stage==='test'?'tried':''} ${guess===k&&stage==='guess'?'on':''}" data-k="${k}" ${stage==='ask'&&bad.has(k)?'disabled':''}${LA}>${esc(L4(ex.o[k]))}</button>`).join('')}</div>
   ${stage==='test'?`<div class="k14bar"><button class="btn pri" id="llr"${LA}>${esc(t('ready'))}</button></div>`:''}
   <div class="fb" id="fb" aria-live="polite"${LA}></div>${notebook()}</div>`;
   $$('#llo button',el).forEach(b=>b.onclick=()=>{const k=b.dataset.k;
@@ -83,7 +85,7 @@ G('littlelab',{title:'Little Lab',subj:'Science',ages:[5,9],
     K14.fb(el,(guess===ex.r?t('guessOk'):t('guessNo'))+' '+L4(ex.ex)+' '+t('added'));
     const nb=document.createElement('div');nb.className='k14bar';nb.innerHTML=`<button class="btn pri"${LA}>${esc(K14.t({},'next'))} →</button>`;$('.k14',el).insertBefore(nb,$('.lnote',el)||null);
     $('button',nb).onclick=()=>ctx.win(t('win'),first,round,'science');return}
-   miss++;bad.add(k);sfx('tap');draw();K14.fb(el,t('wrongA'),1)});
+   miss++;bad.add(k);sfx('tap');draw(k);K14.fb(el,t('wrongA'),1)});
   if($('#llr'))$('#llr').onclick=()=>{if(Object.keys(tried).length<2){K14.fb(el,t('tryMore'),1);return}stage='ask';draw();autoSay(L4(ex.ask))}}
  round();
 }});

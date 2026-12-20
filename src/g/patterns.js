@@ -1,5 +1,5 @@
 G('patterns',{title:'Pattern Builder',subj:'Logic',desc:'Spot the rule and continue the pattern — shapes, numbers, mosque tiles and grids.',run(ctx){
- css('pcss',`.pnm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.pnm .chip{min-height:40px;font-size:14px}.pnm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ css('pcss',`.pnm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.pnm .chip{min-height:40px;font-size:14px;max-width:none}.pnmd{text-align:center;font-size:14px;color:var(--mut);margin:0 auto 8px;max-width:520px}.pnm .chip.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .pnp{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}.pnp .prompt{margin:6px 0}
  .pseq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:12px 0}.ps{width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:20px;position:relative}.ps.e{border:2px dashed var(--brass);background:transparent}
  .ps.u{outline:3px solid var(--brass);outline-offset:2px}.ps.wide{width:auto;min-width:58px;padding:0 10px}.big .ps{width:84px;height:84px}.big .ps .pic,.big .popt .pic{width:64px;height:64px}
@@ -105,9 +105,25 @@ G('patterns',{title:'Pattern Builder',subj:'Logic',desc:'Spot the rule and conti
  const tile=(id,ci,rot=0,sz=52,bg=true)=>`<svg viewBox="0 0 100 100" width="${sz}" height="${sz}" style="display:block">${bg?`<rect width="100" height="100" fill="${BG}"/>`:''}<g transform="rotate(${rot} 50 50)">${TL[id](TC[ci])}</g></svg>`;
  const ea=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
  // ---------- screen helpers ----------
- const modeBar=()=>MODES.length>1?`<div class="pnm">${MODES.map(m=>`<button class="chip ${m===mode?'on':''}" data-m="${m}">${esc(t('m_'+m))}</button>`).join('')}</div>`:'';
+ const MD={mix:{en:'A different kind of pattern each round, picked for your level.',uz:'Har raundda darajangizga mos boshqa xil naqsh.',ru:'Каждый раунд — другой узор под твой уровень.',ar:'نوع مختلف من الأنماط كل جولة، حسب مستواك.'},
+  shapes:{en:'Colours and shapes repeat. Tap what comes next.',uz:'Ranglar va shakllar takrorlanadi. Keyingisini bosing.',ru:'Цвета и фигуры повторяются. Нажми, что дальше.',ar:'ألوان وأشكال تتكرر. اضغط ما يأتي بعدها.'},
+  day:{en:'Things that repeat in real life: times of day, days of the week, a growing plant.',uz:'Hayotda takrorlanadigan narsalar: kun vaqtlari, hafta kunlari, oʻsayotgan oʻsimlik.',ru:'То, что повторяется в жизни: время суток, дни недели, растущее растение.',ar:'أشياء تتكرر في الحياة: أوقات اليوم وأيام الأسبوع ونبتة تكبر.'},
+  tiles:{en:'Mosque tile patterns: find the missing tile, turn a tile, or mirror a half.',uz:'Masjid naqshlari: yetishmayotgan plitkani toping, buring yoki oyna qiling.',ru:'Узоры мечети: найди плитку, поверни её или отрази половину.',ar:'زخارف المسجد: جد البلاطة الناقصة أو أدرها أو اعكس النصف.'},
+  numbers:{en:'Find the jump between numbers (like +2 or ×2) and keep going.',uz:'Sonlar orasidagi sakrashni toping (+2 yoki ×2) va davom eting.',ru:'Найди шаг между числами (например +2 или ×2) и продолжи.',ar:'جد القفزة بين الأعداد (مثل +2 أو ×2) وتابع.'},
+  grid:{en:'Each row follows a rule. Pick the tile that completes the grid.',uz:'Har bir qator qoidaga boʻysunadi. Jadvalni toʻldiruvchi plitkani tanlang.',ru:'Каждый ряд подчиняется правилу. Выбери плитку, которая завершает сетку.',ar:'كل صف يتبع قاعدة. اختر البلاطة التي تكمل الشبكة.'},
+  star:{en:'Turn and repeat one piece to build an eight-point star.',uz:'Bitta boʻlakni burib, takrorlab sakkiz qirrali yulduz quring.',ru:'Поворачивай и повторяй одну деталь, чтобы собрать восьмиконечную звезду.',ar:'أدر قطعة واحدة وكررها لتبني نجمة ثمانية.'},
+  maker:{en:'Make your own repeating pattern. There is no wrong answer.',uz:'Oʻz takroriy naqshingizni yarating. Xato javob yoʻq.',ru:'Создай свой повторяющийся узор. Неправильных ответов нет.',ar:'اصنع نمطك المتكرر. لا يوجد جواب خاطئ.'},
+  daily:{en:'One pattern puzzle a day for the whole family.',uz:'Butun oila uchun kuniga bitta naqsh jumbogʻi.',ru:'Одна задача с узором в день для всей семьи.',ar:'لغز نمط واحد يوميًا لكل العائلة.'}};
+ const MORE={en:'More games',uz:'Boshqa oʻyinlar',ru:'Ещё игры',ar:'ألعاب أخرى'};let moreOpen=false;
+ // at most 3 age-fit modes + "More games"; the rest fold away
+ const MAIN=(age<=5||pre?['mix','shapes','day']:age<=9?['mix','shapes','numbers']:['mix','numbers','grid']).filter(m=>MODES.includes(m)),EXTRA=pre?[]:MODES.filter(m=>!MAIN.includes(m));// pre-readers: 3 picture-led modes, no extra text
+ if(pre&&MAIN.length&&!MAIN.includes(mode))mode='mix';
+ const modeBar=()=>{if(MODES.length<2)return'';if(EXTRA.includes(mode))moreOpen=true;const chip=m=>`<button class="chip ${m===mode?'on':''}" data-m="${m}" aria-pressed="${m===mode}">${esc(t('m_'+m))}</button>`;
+  return `<div class="pnm">${MAIN.map(chip).join('')}${EXTRA.length?`<button class="chip" id="pmore" aria-expanded="${moreOpen}">${esc(L4(MORE))} ${moreOpen?'▴':'▾'}</button>`:''}</div>${moreOpen&&EXTRA.length?`<div class="pnm">${EXTRA.map(chip).join('')}</div>`:''}${pre?'':`<p class="pnmd"${ar}>${esc(L4(MD[mode]||MD.mix))}</p>`}`};
+ function bindBar(){$$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;p.ptMode=mode;save();sfx('tap');round()});
+  if($('#pmore'))$('#pmore').onclick=()=>{moreOpen=!moreOpen;sfx('tap');const old=[...ctx.el.querySelectorAll(':scope > .pnm, :scope > .pnmd')];if(!old.length)return;const box=document.createElement('div');box.innerHTML=modeBar();old[0].replaceWith(...box.childNodes);old.slice(1).forEach(x=>x.remove());bindBar()}}
  function screen(q,body,cls='',quiet=false){cur=q;ctx.el.innerHTML=`${modeBar()}<div class="pnp"><p class="prompt"${ar}>${esc(q)}</p>${sayBtn(q,lang,esc(t('listen')))}</div><div class="${cls}">${body}<div id="pch"></div></div><div class="fb" id="fb" style="text-align:center"${ar}></div>`;
-  $$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;p.ptMode=mode;save();sfx('tap');round()});if(pre&&!quiet)speak(q)}
+  bindBar();if(pre&&!quiet)speak(q)}
  const fb=(m,c='')=>{const f=$('#fb');if(f){f.className='fb '+c;f.textContent=m}};
  const shake=b=>{if(!b)return;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');b.addEventListener('animationend',()=>b.classList.remove('shake'),{once:true})};
  function miss(h1,h2,el){tries++;if(pre){sfx('tap');const m=tries>1&&h2?h2:t('soft');fb(m);speak(m);return}sfx('bad');shake(el);fb(tries>1&&h2?h2:h1,'bad')}
@@ -153,7 +169,7 @@ G('patterns',{title:'Pattern Builder',subj:'Logic',desc:'Spot the rule and conti
     ()=>{const k=ri(1,3+T),d0=ri(1,5),a=ri(0,20);const q=[a];let d=d0;for(let i=0;i<5;i++){q.push(q[i]+d);d+=k}return{seq:q,r:['r_dd',{k}]}},
     ()=>{const s=ri(0,4),g=R()<.5;const q=[s];let st=g?1:ri(2,4);for(let i=0;i<4;i++){q.push(q[i]+st);if(g)st++}return q[4]<26?{seq:q.map(x=>String.fromCharCode(65+x)),r:g?['r_let',{}]:['r_letk',{k:st}],let:1}:{seq:[1,4,9,16,25],r:['r_sq',{}]}}]];
   const g=rp(GN[lvl])();let seq=g.seq,ans=seq.pop();const rule=t(g.r[0],g.r[1]);
-  const free=!g.let&&!g.hij&&L>=3&&T>=1&&R()<.5;const useEA=!g.let&&!g.hij&&age>=7&&R()<(lang==='ar'?.5:.25);const fm=x=>useEA?ea(x):x;
+  const free=!g.let&&!g.hij&&L>=3&&T>=1&&R()<.5;const useEA=!g.let&&!g.hij&&age>=7&&lang==='ar'&&R()<.5;const fm=x=>useEA?ea(x):x;
   const q=g.let?t('q_let'):g.hij?t('q_hij'):free?t('q_free'):t('q_num');
   const cells=seq.map((x,i)=>`<div class="ps wide">${g.hij?`<span>${fm(x)}</span><span class="lb">${esc(HIJRI[x-1])}</span>`:esc(fm(x))}</div>`).join('');
   const tas=g.tas?`<div style="text-align:center">${tasbih()}</div>`:'';

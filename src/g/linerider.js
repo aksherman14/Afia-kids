@@ -1,5 +1,8 @@
 // ---------- Line Rider Graphs (shape a graph so the marble rolls through every star) ----------
 const LINERIDER_T={
+ d_line:{en:'y = mx + b: m sets how steep the line is, b moves it up or down.',uz:'y = mx + b: m chiziq qiyaligini belgilaydi, b uni yuqoriga yoki pastga suradi.',ru:'y = mx + b: m задаёт наклон прямой, b сдвигает её вверх или вниз.',ar:'y = mx + b: ‏m يحدد ميل المستقيم، و b يحركه لأعلى أو لأسفل.'},
+ d_parab:{en:'y = a(x − h)² + k: a opens or flips the curve, h and k move its turning point.',uz:'y = a(x − h)² + k: a egri chiziqni ochadi yoki agʻdaradi, h va k uning uchini suradi.',ru:'y = a(x − h)² + k: a раскрывает или переворачивает кривую, h и k сдвигают её вершину.',ar:'y = a(x − h)² + k: ‏a يفتح المنحنى أو يقلبه، و h و k يحرّكان رأسه.'},
+ d_wave:{en:'Waves: A sets how tall the wave is, B how often it repeats, D moves it up or down.',uz:'Toʻlqinlar: A toʻlqin balandligi, B qanchalik tez-tez takrorlanishi, D uni yuqoriga yoki pastga suradi.',ru:'Волны: A — высота волны, B — как часто она повторяется, D сдвигает её вверх или вниз.',ar:'الموجات: ‏A ارتفاع الموجة، و B عدد تكرارها، و D يحركها لأعلى أو لأسفل.'},
  m_line:{en:'Lines',uz:'Toʻgʻri chiziqlar',ru:'Прямые',ar:'المستقيمات'},m_parab:{en:'Parabolas',uz:'Parabolalar',ru:'Параболы',ar:'القطوع المكافئة'},m_wave:{en:'Waves',uz:'Toʻlqinlar',ru:'Волны',ar:'الموجات'},
  how:{en:'Change the numbers in the equation so the track passes through every star, then press Roll.',uz:'Tenglamadagi sonlarni oʻzgartiring, shunda yoʻl har bir yulduzdan oʻtsin, soʻng “Dumalat”ni bosing.',ru:'Меняй числа в уравнении, чтобы дорожка прошла через все звёзды, затем нажми «Катить».',ar:'غيّر الأعداد في المعادلة حتى يمرّ المسار بكل نجمة، ثم اضغط «دحرج».'},
  pLineB:{en:'The slope is right. Move the line up or down (change b) to hit all the stars.',uz:'Ogʻish toʻgʻri. Barcha yulduzlarga tegishi uchun chiziqni yuqoriga yoki pastga suring (b ni oʻzgartiring).',ru:'Наклон верный. Сдвинь прямую вверх или вниз (измени b), чтобы задеть все звёзды.',ar:'الميل صحيح. حرّك المستقيم لأعلى أو لأسفل (غيّر b) لتصيب كل النجوم.'},
@@ -85,7 +88,7 @@ G('linerider',{title:'Line Rider Graphs',subj:'Math',ages:[11,18],desc:'Shape a 
  const xs=x=>mode==='wave'?piStr(x):fm(x);
  const ys=y=>fm(Math.round(y*100)/100);
  function draw(fresh){const pr=linerider_t(promptKey());
-  ctx.el.innerHTML=`<div class="lrm">${MODES.length>1?MODES.map(m=>`<button data-m="${m}" class="${m===mode?'on':''}">${esc(linerider_t('m_'+m))}</button>`).join(''):''}</div>
+  ctx.el.innerHTML=`${mxModeBar(MODES.map(m=>[m,LINERIDER_T['m_'+m],LINERIDER_T['d_'+m]]),mode)}
   <div class="lrp"><p class="prompt"${ar}>${esc(pr)}</p>${sayBtn(pr,lang,esc(linerider_t('listen')))}</div><p class="lrnote"${ar}>${esc(linerider_t('how'))}${prev()?'':' '+esc(linerider_t('noPrev'))}</p>
   <div class="lrwrap"><div><svg class="lrsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="graph">${gridSVG()}<path id="lrtrack" d="" fill="none" stroke="var(--brass)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
    ${stars.map((s,i)=>`<path class="star" id="lrs${i}" d="${starPath(sx(s.x),sy(s.y),11)}" fill="#E0B640" stroke="#8A6A1E" stroke-width="1.5"/>`).join('')}<circle id="lrball" r="8" cx="-20" cy="-20" fill="#3F6E8C" stroke="#fff" stroke-width="2"/></svg>
@@ -93,7 +96,7 @@ G('linerider',{title:'Line Rider Graphs',subj:'Math',ages:[11,18],desc:'Shape a 
   <div><p class="lreq" id="lreq">${eqHTML()}</p><div class="lrpar">${P.map(q=>`<b>${q.k}</b>${q.lock?`<span></span><span class="v">${fm(vals[q.k])}</span><span></span>`:`<button class="btn" data-d="-1" data-k="${q.k}" aria-label="${q.k} ${esc(linerider_t('less'))}">−</button><input type="range" min="0" max="${q.vals.length-1}" step="1" value="${q.vals.indexOf(vals[q.k])}" data-k="${q.k}" aria-label="${q.k}"><button class="btn" data-d="1" data-k="${q.k}" aria-label="${q.k} ${esc(linerider_t('more'))}">+</button>`}`).join('')}</div>
    <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="btn" id="lrhint">${esc(linerider_t('hint'))}</button><button class="btn pri" id="lrroll">${esc(linerider_t('roll'))}</button></div>
    <div class="fb" id="lrfb" aria-live="polite" style="text-align:center"${ar}></div></div></div>`;
-  $$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{if(rolling)return;mode=b.dataset.m;p.gm.linerider=mode;save();sfx('tap');make()});
+  mxBindModes(ctx.el,m=>{if(rolling)return;mode=m;p.gm.linerider=mode;save();make()});
   $$('.lrpar input',ctx.el).forEach(r=>r.oninput=()=>{const q=P.find(x=>x.k===r.dataset.k);vals[q.k]=q.vals[+r.value];upd()});
   $$('.lrpar .btn',ctx.el).forEach(b=>b.onclick=()=>{if(rolling)return;const q=P.find(x=>x.k===b.dataset.k);const i=Math.max(0,Math.min(q.vals.length-1,q.vals.indexOf(vals[q.k])+ +b.dataset.d));vals[q.k]=q.vals[i];sfx('tap');upd()});
   $('#lrroll',ctx.el).onclick=roll;$('#lrhint',ctx.el).onclick=hint;upd();if(fresh)autoSay(pr,lang)}

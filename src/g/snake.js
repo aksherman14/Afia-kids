@@ -28,10 +28,12 @@ css('smcss',`.smw [hidden]{display:none!important}
 .smcard{border:2px dashed var(--brass,var(--pri));border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .smprm{text-align:center;font-weight:800;font-size:20px;margin:0 0 8px;min-height:30px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.smprm img.pic{width:40px;height:40px}
 .smrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.dpad.big{grid-template-columns:repeat(3,80px);grid-template-rows:repeat(2,74px)}.dpad.p2 button{background:var(--brass,#9C7B45)}
+.dpad.dbig{grid-template-columns:repeat(3,80px);grid-template-rows:repeat(2,74px)}.dpad.p2 button{background:var(--brass,#9C7B45)}
 .smh{width:20px;height:20px;vertical-align:-4px}
 .smbook{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .smbook>div{border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;background:var(--card)}.smbook .lock{opacity:.45}
+
+.smmore{border:1px solid var(--line);border-radius:14px;padding:8px 12px}.smmore summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center}
 .smbook .big{font-size:40px;line-height:56px;height:56px}.smbook img{width:56px;height:56px}.smbook p{margin:4px 0;font-size:13px}`);
 function smArena(ctx,{W,H,mw=460}){
  const p=ctx.p,ar=curLang()==='ar';p.best=p.best||{};
@@ -66,6 +68,15 @@ const SN_T={
  modes:{classic:{en:'Snake Trails',uz:'Ilon yoʻllari',ru:'Тропы змейки',ar:'مسارات الثعبان'},number:{en:'Number Snake',uz:'Raqamli ilon',ru:'Числовая змейка',ar:'ثعبان الأرقام'},math:{en:'Math Snake',uz:'Matematik ilon',ru:'Змейка-математик',ar:'ثعبان الحساب'},letter:{en:'Letter Snake',uz:'Harfli ilon',ru:'Буквенная змейка',ar:'ثعبان الحروف'},family:{en:'Word Families',uz:'Soʻz oilalari',ru:'Семьи слов',ar:'عائلات الكلمات'},shape:{en:'Shape Snake',uz:'Shakl iloni',ru:'Змейка фигур',ar:'ثعبان الأشكال'},zen:{en:'Relax',uz:'Dam olish',ru:'Отдых',ar:'استرخاء'},duel:{en:'Family Duel',uz:'Oilaviy bellashuv',ru:'Семейная дуэль',ar:'مبارزة العائلة'}},
  speeds:{gentle:{en:'Gentle',uz:'Yumshoq',ru:'Мягко',ar:'هادئ'},normal:{en:'Normal',uz:'Oddiy',ru:'Обычно',ar:'عادي'},swift:{en:'Swift',uz:'Tez',ru:'Быстро',ar:'سريع'}},
  spdesc:{gentle:{en:'Slow. Walls let you through. 3 hearts.',uz:'Sekin. Devorlardan oʻtib ketasiz. 3 ta yurak.',ru:'Медленно. Можно проходить сквозь стены. 3 сердца.',ar:'بطيء. تعبر الجدران. 3 قلوب.'},normal:{en:'Walls bump. 1 heart.',uz:'Devorga urilasiz. 1 ta yurak.',ru:'Стены опасны. 1 сердце.',ar:'الجدران توقفك. قلب واحد.'},swift:{en:'Fast! For big kids and parents.',uz:'Tez! Kattalar va ota-onalar uchun.',ru:'Быстро! Для старших и родителей.',ar:'سريع! للكبار والوالدين.'}},
+ pickH:{en:'Choose a game',uz:'Oʻyinni tanlang',ru:'Выбери игру',ar:'اختر لعبة'},moreH:{en:'Colours and daily challenge',uz:'Ranglar va kunlik sinov',ru:'Цвета и задание дня',ar:'الألوان وتحدي اليوم'},
+ mdesc:{classic:{en:'Eat the dates to finish each trail. New worlds bring rocks, palms and gates.',uz:'Har bir yoʻlni tugatish uchun xurmolarni yeng. Yangi olamlarda toshlar, palmalar va darvozalar bor.',ru:'Ешь финики, чтобы пройти тропу. В новых мирах — камни, пальмы и ворота.',ar:'كُل التمر لتُكمل كل مسار. العوالم الجديدة فيها صخور ونخيل وبوابات.'},
+  number:{en:'Count: eat the next number (1, 2, 3… or by 2s, 5s).',uz:'Sanash: keyingi sonni yeng (1, 2, 3… yoki 2, 5 talab).',ru:'Счёт: съешь следующее число (1, 2, 3… или по 2, по 5).',ar:'العدّ: كُل العدد التالي (١، ٢، ٣… أو بخطوة ٢ أو ٥).'},
+  math:{en:'A sum appears at the top. Eat the right answer.',uz:'Tepada misol chiqadi. Toʻgʻri javobni yeng.',ru:'Наверху пример. Съешь правильный ответ.',ar:'تظهر مسألة في الأعلى. كُل الجواب الصحيح.'},
+  letter:{en:'See a picture. Eat its letters in order to spell the word.',uz:'Rasmni koʻring. Soʻzni tuzish uchun harflarni tartib bilan yeng.',ru:'Смотри на картинку. Ешь буквы по порядку и собери слово.',ar:'انظر إلى الصورة. كُل حروفها بالترتيب لتتهجّى الكلمة.'},
+  family:{en:'Eat only things from one group, like Fruits.',uz:'Faqat bitta guruhdagi narsalarni yeng, masalan Mevalar.',ru:'Ешь только предметы одной группы, например Фрукты.',ar:'كُل فقط ما ينتمي إلى مجموعة واحدة، مثل الفواكه.'},
+  shape:{en:'Eat only the shapes or colours you are asked for.',uz:'Faqat soʻralgan shakl yoki rangni yeng.',ru:'Ешь только нужные фигуры или цвета.',ar:'كُل فقط الأشكال أو الألوان المطلوبة.'},
+  zen:{en:'No walls, no score race. Just glide and eat dates.',uz:'Devor ham, poyga ham yoʻq. Shunchaki suzib, xurmo yeng.',ru:'Без стен и гонки за очками. Просто скользи и ешь финики.',ar:'بلا جدران ولا سباق نقاط. انزلق وكُل التمر فقط.'},
+  duel:{en:'Two players, one screen: most dates in 90 seconds wins.',uz:'Ikki oʻyinchi, bitta ekran: 90 soniyada koʻproq xurmo yegan gʻolib.',ru:'Двое на одном экране: за 90 секунд побеждает тот, кто съест больше.',ar:'لاعبان على شاشة واحدة: يفوز من يأكل تمرًا أكثر في ٩٠ ثانية.'}},
  speedH:{en:'Speed',uz:'Tezlik',ru:'Скорость',ar:'السرعة'},palH:{en:'Colours',uz:'Ranglar',ru:'Цвета',ar:'الألوان'},
  pals:{olive:{en:'Olive',uz:'Zaytun',ru:'Оливковый',ar:'زيتوني'},sand:{en:'Sand',uz:'Qum',ru:'Песок',ar:'رملي'},teal:{en:'Teal',uz:'Feruza',ru:'Бирюза',ar:'فيروزي'},plum:{en:'Plum',uz:'Olxoʻri',ru:'Слива',ar:'برقوقي'},tile:{en:'Tile stars',uz:'Naqsh yulduzlar',ru:'Звёзды-узор',ar:'نجوم الزخرفة'}},
  worlds:[{en:'Garden',uz:'Bogʻ',ru:'Сад',ar:'الحديقة'},{en:'Courtyard',uz:'Hovli',ru:'Двор',ar:'الفناء'},{en:'Oasis',uz:'Voha',ru:'Оазис',ar:'الواحة'},{en:'Market',uz:'Bozor',ru:'Рынок',ar:'السوق'},{en:'Night',uz:'Tun',ru:'Ночь',ar:'الليل'},{en:'Mix',uz:'Aralash',ru:'Микс',ar:'خليط'}],
@@ -85,8 +96,8 @@ const SN_T={
  duelH:{en:'Green: bottom pad or WASD. Gold: top pad or arrow keys. Most dates in 90 seconds wins.',uz:'Yashil: pastki tugmalar yoki WASD. Oltin: yuqori tugmalar yoki strelkalar. 90 soniyada koʻproq xurmo yegan gʻolib.',ru:'Зелёный: нижние кнопки или WASD. Золотой: верхние кнопки или стрелки. За 90 секунд побеждает тот, кто съест больше фиников.',ar:'الأخضر: الأزرار السفلية أو WASD. الذهبي: الأزرار العلوية أو الأسهم. يفوز من يأكل تمرًا أكثر في 90 ثانية.'},
  hint:{en:'Swipe, use the arrows below, or the arrow keys.',uz:'Ekranni suring, pastdagi strelkalarni yoki klaviaturani bosing.',ru:'Проведи пальцем, нажимай стрелки внизу или клавиши.',ar:'اسحب أو استخدم الأسهم بالأسفل أو مفاتيح الأسهم.'},
  relaxH:{en:'No bumps, no score race. Wind down slowly.',uz:'Toʻqnashuv ham, poyga ham yoʻq. Sekin dam oling.',ru:'Без столкновений и гонки за очками. Спокойно отдыхай.',ar:'بلا اصطدام ولا سباق نقاط. استرخِ بهدوء.'}};
-AG('snake',{title:'Snake',desc:'Steer the snake to the dates. Trails, number, math, letter and shape modes, and a family duel.',run(ctx){
- const p=ctx.p,W=400,A=smArena(ctx,{W,H:W,mw:460}),g=A.g,st=smSet(p,'snake'),lang=curLang(),pre=isPreReader(p),T=L4;
+AG('snake',{title:'Snake',desc:'Steer the snake to the dates. Learn numbers, sums and letters as you go.',run(ctx){
+ const p=ctx.p,W=400,A=smArena(ctx,{W,H:W,mw:460}),g=(A.cv.style.direction='ltr',A.g),st=smSet(p,'snake'),lang=curLang(),pre=isPreReader(p),T=L4;
  const young=pre||(ctx.gentle!=null?!!ctx.gentle:(p.age!=null?p.age<8:(p.grade!=null&&p.grade<=2)));
  const cfg={mode:st.mode||'classic',speed:st.speed||(young?'gentle':'normal'),pal:st.pal||'olive'};
  const PAL={olive:['#26302A','#4E6B52',0],sand:['#5A4426','#C9A86A',15],teal:['#1F3B3A','#3E7F7A',40],plum:['#3A2A35','#7A5A70',70],tile:['#26302A','#4E6B52',100]};
@@ -102,13 +113,16 @@ AG('snake',{title:'Snake',desc:'Steer the snake to the dates. Trails, number, ma
  const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  // ---------- menu ----------
  function menu(){Z=null;const dn=smDayN()%4,done=st.daily===smDay();
-  const m=A.menu(`<div class="smmenu${pre?' smbig':''}"><h3>${smT('mode')}</h3><div class="smchips" data-g="mode">${Object.keys(SN_T.modes).map(k=>`<button data-v="${k}" class="${cfg.mode===k?'on':''}">${T(SN_T.modes[k])}</button>`).join('')}</div>
-  <h3>${T(SN_T.speedH)}</h3><div class="smchips" data-g="speed">${['gentle','normal','swift'].map(k=>`<button data-v="${k}" class="${cfg.speed===k?'on':''}">${T(SN_T.speeds[k])}</button>`).join('')}</div><p class="small muted" id="spd" style="margin:0"></p>
+  const order=young?['classic','number','shape','letter','family','math','zen','duel']:['classic','math','letter','duel','number','family','shape','zen'];
+  const MD=order.map(k=>({id:k,t:SN_T.modes[k],d:k==='duel'?SN_T.duelH:SN_T.mdesc[k]}));
+  const m=A.menu(`<div class="smmenu${pre?' smbig':''}"><h3>${T(SN_T.pickH)}</h3>${actModes({modes:MD,cur:cfg.mode,big:pre})}
+  <div id="spdw"><h3>${T(SN_T.speedH)}</h3><div class="smchips" data-g="speed">${['gentle','normal','swift'].map(k=>`<button data-v="${k}" class="${cfg.speed===k?'on':''}">${T(SN_T.speeds[k])}</button>`).join('')}</div><p class="small muted" id="spd" style="margin:4px 0 0"></p></div>
+  <button class="btn pri" data-go style="min-height:56px">${smT('start')}</button>
+  <details class="smmore"><summary>${T(SN_T.moreH)}</summary>
   <h3>${T(SN_T.palH)}</h3><div class="smchips" data-g="pal">${Object.keys(PAL).map(k=>{const lk=(p.stars||0)<PAL[k][2];return`<button data-v="${k}" class="${cfg.pal===k?'on':''}" ${lk?'disabled':''}><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${PAL[k][1]};vertical-align:-2px"></span> ${T(SN_T.pals[k])}${lk?` 🔒${PAL[k][2]}★`:''}</button>`}).join('')}</div>
-  <div class="smcard"><div><b>${smT('daily')}</b><br><span class="small">${T(SN_T.dly[dn])}</span>${done?`<br><span class="small muted">${smT('dailyDone')}</span>`:''}</div><button class="btn" data-daily>${smT('play')}</button></div>
-  <button class="btn pri" data-go style="min-height:56px">${smT('start')}</button></div>`);
-  const desc=()=>{$('#spd',m).textContent=cfg.mode==='zen'?T(SN_T.relaxH):cfg.mode==='duel'?T(SN_T.duelH):T(SN_T.spdesc[cfg.speed]);$('[data-go]',m).textContent=smT('start')+(cfg.mode==='classic'?` · ${smT('level')} ${ctx.lvl} · ${T(SN_T.worlds[tier(ctx,6)])}`:'')};
-  smChips(m,cfg,desc);desc();
+  <div class="smcard" style="margin-top:10px"><div><b>${smT('daily')}</b><br><span class="small">${T(SN_T.dly[dn])}</span>${done?`<br><span class="small muted">${smT('dailyDone')}</span>`:''}</div><button class="btn" data-daily>${smT('play')}</button></div></details></div>`);
+  const desc=()=>{const nospd=cfg.mode==='zen'||cfg.mode==='duel';$('#spdw',m).hidden=nospd;$('#spd',m).textContent=T(SN_T.spdesc[cfg.speed]);$('[data-go]',m).textContent=smT('start')+(cfg.mode==='classic'?` · ${smT('level')} ${ctx.lvl} · ${T(SN_T.worlds[tier(ctx,6)])}`:'')};
+  smChips(m,cfg,desc);actModesBind(m,{modes:MD,onPick:id=>{cfg.mode=id;desc()}});desc();
   $('[data-go]',m).onclick=()=>start(cfg.mode);$('[data-daily]',m).onclick=()=>start('daily')}
  A.onMenu=menu;
  // ---------- round setup ----------
@@ -135,7 +149,7 @@ AG('snake',{title:'Snake',desc:'Steer the snake to the dates. Trails, number, ma
   $('#extra0',ctx.el).innerHTML=mode==='duel'?pad('p2'):'';$('#extra',ctx.el).innerHTML=pad('p1');bindPads();
   if(learn)nextQ();else{placeFood();if(mode==='duel')placeFood()}
   hud()}
- const pad=id=>`<div class="dpad ${pre?'big':''} ${id}">${id==='p2'?`<span></span><button data-p="1" data-k="0,-1" aria-label="up">↑</button><span></span><button data-p="1" data-k="-1,0" aria-label="left">←</button><button data-p="1" data-k="0,1" aria-label="down">↓</button><button data-p="1" data-k="1,0" aria-label="right">→</button>`:`<span></span><button data-p="0" data-k="0,-1" aria-label="up">↑</button><span></span><button data-p="0" data-k="-1,0" aria-label="left">←</button><button data-p="0" data-k="0,1" aria-label="down">↓</button><button data-p="0" data-k="1,0" aria-label="right">→</button>`}</div>`;
+ const pad=id=>`<div class="dpad ${pre?'dbig':''} ${id}">${id==='p2'?`<span></span><button data-p="1" data-k="0,-1" aria-label="up">↑</button><span></span><button data-p="1" data-k="-1,0" aria-label="left">←</button><button data-p="1" data-k="0,1" aria-label="down">↓</button><button data-p="1" data-k="1,0" aria-label="right">→</button>`:`<span></span><button data-p="0" data-k="0,-1" aria-label="up">↑</button><span></span><button data-p="0" data-k="-1,0" aria-label="left">←</button><button data-p="0" data-k="0,1" aria-label="down">↓</button><button data-p="0" data-k="1,0" aria-label="right">→</button>`}</div>`;
  const bindPads=()=>$$('.dpad button',ctx.el).forEach(b=>b.onpointerdown=e=>{e.preventDefault();turn(+b.dataset.p,b.dataset.k.split(',').map(Number))});
  function hud(){if(!Z)return;const m=Z.m,hearts=Z.lives<9?[...Array(Math.max(0,Z.lives))].map(()=>`<img class="smh" src="art/g-heart.webp" alt="♥">`).join(''):'';
   if(m==='classic')A.goal(`${T(SN_T.dates)} ${Z.dates}/${Z.goal} ${hearts}`);
@@ -171,7 +185,7 @@ AG('snake',{title:'Snake',desc:'Steer the snake to the dates. Trails, number, ma
    let x;do{x={sh:lvl===1?pk(shs):ts,cl:lvl===0?pk(cls):tc}}while(!good(x));opts=[{...x,ok:true,kind:'shape'}];
    let guard=0;while(opts.length<k&&guard++<200){const o={sh:pk(shs),cl:pk(cls)};if(!good(o))opts.push({...o,ok:false,kind:'shape'})}
    const cw=T(SN_T.col[tc]),sw=T(SN_T.shp[ts]);txt=smFill(T(SN_T.only),{x:lvl===0?sw:lvl===1?smFill(T(SN_T.ones),{c:cw}):(lang==='ar'?sw+' '+cw:cw+' '+sw)});spk=txt}
-  Z.q={ans};shuf(opts).forEach(o=>{const c=free(true);if(c)Z.food.push({...o,c,a:0})});
+  Z.q={ans,expr:m==='math'?txt.replace(/<[^>]+>/g,'').split(': ').pop().replace(' = ?',''):''};shuf(opts).forEach(o=>{const c=free(true);if(c)Z.food.push({...o,c,a:0})});
   if(!Z.food.some(f=>f.ok)){const c=free(false);if(c)Z.food.push({...opts.find(o=>o.ok),c,a:0})}
   A.prompt(txt,spk);hud()}
  function eatLearn(sn,f){const m=Z.m;
@@ -179,7 +193,7 @@ AG('snake',{title:'Snake',desc:'Steer the snake to the dates. Trails, number, ma
    if(m==='letter'){A.say(f.v,lang);Z.li++;Z.prog--;if(Z.li>=Z.word.l.length){Z.prog++;Z.li=0;Z.wi++;setTimeout(()=>A.say(Z.word.w,lang),500)}}
    else if(m==='number'){Z.seq+=Z.step;if(young)A.say(f.v)}else if(m==='math'&&young)A.say(f.v);
    if(Z.prog>=Z.need){finish(true);return}nextQ()}
-  else{Z.food=Z.food.filter(x=>x!==f);Z.pop.push({x:(f.c[0]+.5)*Z.C,y:f.c[1]*Z.C,t:1.1,s:smT('tryOther')});
+  else{Z.food=Z.food.filter(x=>x!==f);Z.pop.push({x:(f.c[0]+.5)*Z.C,y:f.c[1]*Z.C,t:1.6,s:Z.q&&Z.q.expr?`${f.v} ≠ ${Z.q.expr}`:smT('tryOther')});
    if(cfg.speed==='gentle'){A.snd('tap')}else{A.snd('bad');Z.hits++;if(sn.body.length>3){sn.body.pop();sn.prev.pop()}}
    const c=free(true);if(c)Z.food.push({...f,c,a:0});hud()}}
  // ---------- input ----------
@@ -263,9 +277,8 @@ AG('snake',{title:'Snake',desc:'Steer the snake to the dates. Trails, number, ma
   if(cfg.pal==='tile'&&Z.m!=='duel')pts.forEach((q,i)=>{if(i&&i%2===0)star8(q[0],q[1],C*.2,'#D9A441')});
   g.strokeStyle='rgba(255,255,255,.16)';g.lineWidth=C*.18;g.beginPath();pts.forEach((q,i)=>{if(!i||Math.hypot(q[0]-pts[i-1][0],q[1]-pts[i-1][1])>C*1.5)g.moveTo(q[0]-2,q[1]-3);else g.lineTo(q[0]-2,q[1]-3)});g.stroke();
   const[hx,hy]=pts[0],d=sn.dir,a=Math.atan2(d[1],d[0]);g.save();g.translate(hx,hy);g.rotate(a);g.fillStyle=sn.cols[1];g.beginPath();g.ellipse(0,0,C*.5,C*.44,0,0,7);g.fill();
-  // closed eyes: two soft arcs + cheek dots (no open eyes)
-  g.strokeStyle='#1B201C';g.lineWidth=Math.max(1.5,C*.07);g.lineCap='round';
-  for(const s of[-1,1]){g.beginPath();g.arc(C*.12,s*C*.2,C*.1,s<0?Math.PI*1.15:Math.PI*.15,s<0?Math.PI*1.85:Math.PI*.85);g.stroke();g.fillStyle='rgba(224,140,120,.55)';g.beginPath();g.arc(C*.3,s*C*.28,C*.06,0,7);g.fill()}
+  // no face (product rule): a light chevron on the head shows which way the snake is going
+  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=Math.max(1.5,C*.09);g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(-C*.08,-C*.2);g.lineTo(C*.18,0);g.lineTo(-C*.08,C*.2);g.stroke();
   g.restore();g.globalAlpha=1}
  function draw(dt){g.clearRect(0,0,W,W);if(!Z)return;const N=Z.N,C=Z.C,night=Z.w===4,sn0=Z.sn[0];g.save();
   if(shake>0){shake-=dt;g.translate((Math.random()-.5)*8*shake,(Math.random()-.5)*8*shake)}

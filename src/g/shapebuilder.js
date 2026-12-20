@@ -47,7 +47,7 @@ G('shapebuilder',{title:'Shape Builder',subj:'Logic',ages:[4,14],desc:'Tangram p
  t4:{en:'Shape Builder',uz:'Shakl ustasi',ru:'Конструктор фигур',ar:'باني الأشكال'},
  d4:{en:'Tangram puzzles, mirror tiles and girih rosettes — turn, flip and fit the shapes.',uz:'Tangram jumboqlari, koʻzgu naqshlar va girih rozetkalari — shakllarni burib, agʻdarib, joylang.',ru:'Танграмы, зеркальные узоры и розетки гирих — поворачивай, отражай и складывай фигуры.',ar:'ألغاز التانغرام وبلاط المرآة ووردات الگره — أدر الأشكال واقلبها وركّبها.'},
  run(ctx){
- css('sbcss',`.sbm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.sbm button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:700}.sbm button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+ css('sbcss',`.sbmd{text-align:center;font-size:14px;color:var(--mut);margin:0 auto 8px;max-width:520px}.sbm{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.sbm button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:700}.sbm button.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
  .sbp{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center}.sbp .prompt{margin:4px 0}.sbh{font-size:13px;color:var(--mut);text-align:center;margin:0 0 6px}
  .sbsvg{width:100%;max-width:620px;max-height:72vh;margin:0 auto;display:block;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px;background:var(--card);border:1px solid var(--line)}
  .sbsvg .pc{cursor:grab}.sbsvg .pc.sel{stroke:var(--brass);stroke-width:.09}.sbsvg .shake{animation:sbsh .35s}@keyframes sbsh{25%{transform:translateX(-.15px)}75%{transform:translateX(.15px)}}
@@ -205,7 +205,11 @@ G('shapebuilder',{title:'Shape Builder',subj:'Logic',ages:[4,14],desc:'Tangram p
   if(MS.bad.size){MS.first=false;sfx('bad');const m=shapebuilder_t('mirBad',{n:MS.bad.size});drawMirror();fb(m,'bad');autoSay(m,lang);return}
   sfx('good');setTimeout(()=>{if(ctx.el.isConnected)ctx.win(shapebuilder_t('wMir'),MS.first,round,'symmetry')},400)}
  // ---------- modes ----------
- function modeBar(){return MODES.length>1?`<div class="sbm">${MODES.map(m=>`<button data-m="${m}" class="${m===mode?'on':''}">${esc(shapebuilder_t('m_'+m))}</button>`).join('')}</div>`:''}
+ const SBMD={tan:{en:'Fill the outline with the coloured pieces to make a picture.',uz:'Rangli boʻlaklar bilan chiziqni toʻldirib, rasm yasang.',ru:'Заполни контур цветными деталями и собери картинку.',ar:'املأ الشكل بالقطع الملونة لتصنع صورة.'},
+  mystery:{en:'No helping lines: fit all 7 pieces into the dark shape.',uz:'Yordamchi chiziqlarsiz: 7 ta boʻlakni qora shaklga joylang.',ru:'Без подсказок: уложи все 7 деталей в тёмную фигуру.',ar:'بلا خطوط مساعدة: ضع القطع السبع في الشكل الداكن.'},
+  mirror:{en:'Finish the tile so one half is the mirror image of the other.',uz:'Naqshni tugating: bir yarmi ikkinchisining koʻzgudagi aksi boʻlsin.',ru:'Дострой узор: одна половина — зеркальное отражение другой.',ar:'أكمل البلاطة ليكون نصفها صورة مرآة للنصف الآخر.'},
+  girih:{en:'Turn and fit girih tiles to finish a star rosette, like on old mosque walls.',uz:'Girih plitkalarini burib, qadimiy masjid devorlaridagidek yulduz rozetkani tugating.',ru:'Поворачивай плитки гирих и собери звёздную розетку, как на стенах старых мечетей.',ar:'أدر بلاط الگره وركّبه لتكمل وردة نجمية كما على جدران المساجد القديمة.'}};
+ function modeBar(){return MODES.length>1?`<div class="sbm">${MODES.map(m=>`<button data-m="${m}" class="${m===mode?'on':''}" aria-pressed="${m===mode}">${esc(shapebuilder_t('m_'+m))}</button>`).join('')}</div>${SBMD[mode]?`<p class="sbmd"${langAttr()}>${esc(L4(SBMD[mode]))}</p>`:''}`:''}
  function bindModes(){$$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{if(ctx.busy)return;mode=b.dataset.m;p.gm.shapebuilder=mode;save();sfx('tap');round()})}
  function round(){if(!ctx.el.isConnected)return;if(mode==='mirror')return mirrorPuzzle();start(mode==='girih'?girihPuzzle():mode==='mystery'?mysteryPuzzle():tanPuzzle())}
  round();

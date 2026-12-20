@@ -29,7 +29,7 @@ G('cagesums',{title:'Cage Sums',subj:'Math',ages:[7,18],desc:'Fill the grid: no 
   full:{en:'The grid is full, but something is not right yet. Tap Check.',uz:'Jadval toʻldi, lekin nimadir notoʻgʻri. Tekshirishni bosing.',ru:'Сетка заполнена, но что-то не так. Нажми «Проверить».',ar:'امتلأت الشبكة لكن هناك خطأ. اضغط تحقّق.'},
   hWrong:{en:'This square is not right yet. Check its row, column and cage.',uz:'Bu katak hali notoʻgʻri. Qatori, ustuni va qafasini tekshiring.',ru:'Эта клетка пока неверна. Проверь её ряд, столбец и область.',ar:'هذا المربع غير صحيح بعد. راجع صفه وعموده وقفصه.'},
   hOne:{en:'This cage has just one square, so it is {v}.',uz:'Bu qafasda bitta katak bor, demak u {v}.',ru:'В этой области одна клетка — значит, здесь {v}.',ar:'هذا القفص فيه مربع واحد، إذن هو {v}.'},
-  hCombo:{en:'Cage {c} can only be {l}.',uz:'{c} qafasi faqat {l} boʻlishi mumkin.',ru:'Клетка-клетка {c} может быть только {l}.',ar:'القفص {c} لا يكون إلا {l}.'},
+  hCombo:{en:'Cage {c} can only be {l}.',uz:'{c} qafasi faqat {l} boʻlishi mumkin.',ru:'Область {c} может быть только {l}.',ar:'القفص {c} لا يكون إلا {l}.'},
   hR:{en:'Row {r} already has {a}.',uz:'{r}-qatorda allaqachon {a} bor.',ru:'В ряду {r} уже есть {a}.',ar:'الصف {r} فيه {a}.'},
   hC:{en:'Column {c} already has {b}.',uz:'{c}-ustunda allaqachon {b} bor.',ru:'В столбце {c} уже есть {b}.',ar:'العمود {c} فيه {b}.'},
   hSo:{en:'So this square must be {v}.',uz:'Demak bu katak {v}.',ru:'Значит, здесь {v}.',ar:'إذن هذا المربع هو {v}.'},
@@ -88,7 +88,7 @@ G('cagesums',{title:'Cage Sums',subj:'Math',ages:[7,18],desc:'Fill the grid: no 
  const rule=()=>t(st.ops.length===1?'ruleAdd':'ruleOps',{n:st.n}).replace('+ − × ÷',st.ops.join(' '));
  const clueTxt=C=>C.op==='='?String(C.t):C.t+C.op;
  function draw(){const{n,M}=st,el=ctx.el;
-  el.innerHTML=`<div class="cs"><div class="row" style="justify-content:center"><p class="prompt" style="margin:0;font-size:18px"${LA}>${esc(rule())}</p>${sayBtn(rule(),lang,L4(TB_LISTEN))}<span class="pill">${n}×${n}</span></div>
+  el.innerHTML=`<div class="cs"><div class="row" style="justify-content:center"><p class="prompt" style="margin:0;font-size:18px"${LA}>${esc(rule())}</p>${sayBtn(rule(),lang,L4(TB_LISTEN))}</div>
   ${st.ops.length>2?`<div class="tip"${LA}>💡 ${esc(t('tipOps'))}</div>`:''}
   <div class="gr" id="csg" style="--n:${n}" role="grid" dir="ltr">${st.b.map((_,i)=>`<button data-i="${i}" role="gridcell"></button>`).join('')}</div>
   <div class="pad" dir="ltr">${[...Array(n)].map((_,k)=>`<button class="btn" data-v="${k+1}">${k+1}</button>`).join('')}<button class="btn" data-v="0" aria-label="erase">⌫</button></div>

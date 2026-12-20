@@ -45,12 +45,13 @@ G('pendulumlab',{title:'Pendulum & Ramp Lab',subj:'Science',ages:[10,18],desc:'P
  .p2slider{width:100%;height:40px}.p2big .btn,.p2big .seg button{min-height:72px;font-size:19px}`);
  const pre=isPreReader(ctx.p),lang=curLang(),T=tier(ctx,4);
  const MODES=[['pen',pl2_t('Pendulum','Mayatnik','Маятник','البندول')],['ramp',pl2_t('Ramp','Qiya tekislik','Горка','المنحدر')]].concat(T>=1||ctx.L>=2?[['target',pl2_t('Hit the target','Nishonga tushir','Попади в цель','أصب الهدف')]]:[]);
+ const P2_MD={pen:['Predict, then test: what changes how long a pendulum takes to swing?','Taxmin qiling, soʻng sinang: mayatnik tebranish vaqtini nima oʻzgartiradi?','Предскажи и проверь: что меняет время качания маятника?','توقّع ثم اختبر: ما الذي يغيّر زمن تأرجح البندول؟'],ramp:['Predict, then test: what makes a ball roll further off a ramp?','Taxmin qiling, soʻng sinang: shar qiyalikdan nima sababdan uzoqroq dumalaydi?','Предскажи и проверь: от чего шар укатится с горки дальше?','توقّع ثم اختبر: ما الذي يجعل الكرة تتدحرج أبعد من المنحدر؟'],target:['Use what you found: set the sliders so the result hits the target.','Topganingizni qoʻllang: natija nishonga tushadigan qilib slayderlarni sozlang.','Примени открытое: настрой ползунки, чтобы попасть в цель.','استخدم ما اكتشفته: اضبط المنزلقات لتصيب الهدف.']};
  let mode=MODES.some(m=>m[0]===ctx.p.p2Mode)?ctx.p.p2Mode:'pen',raf=0,alive=true;
  const stop=()=>{cancelAnimationFrame(raf);raf=0};
  const onPause=()=>{stop();const b=$('#p2run',ctx.el);if(b)b.disabled=false};addEventListener('llc-pause',onPause);
  const gone=setInterval(()=>{if(!document.body.contains(ctx.el)){alive=false;stop();removeEventListener('llc-pause',onPause);clearInterval(gone)}},1500);
  const fmtU=(v,u)=>u==='g'&&v>=1000?`${v/1000} kg`:`${v}${u==='°'?'°':' '+u}`;
- function shell(){stop();ctx.el.innerHTML=`<div${pl2_dir()} class="${pre?'p2big':''}"><div class="seg" style="margin-bottom:10px;flex-wrap:wrap;width:auto">${MODES.map(([k,n])=>`<button data-p2m="${k}" class="${k===mode?'on':''}" aria-pressed="${k===mode}">${esc(n)}</button>`).join('')}</div><div id="p2m"></div></div>`;
+ function shell(){stop();ctx.el.innerHTML=`<div${pl2_dir()} class="${pre?'p2big':''}">${pickModes(MODES.map(([id,n])=>({id,n,d:P2_MD[id]})),mode,{attr:'p2m'})}<div id="p2m"></div></div>`;
   $$('[data-p2m]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.p2m;ctx.p.p2Mode=mode;save();sfx('tap');start()});return $('#p2m',ctx.el)}
  function start(){const box=shell();mode==='target'?target(box):poe(box,mode)}
  // ---------- drawing ----------

@@ -70,12 +70,19 @@ G('rocket',{title:'Number Line Rocket',subj:'Math',desc:'Fly a rocket along the 
  const age=p.age!=null?p.age:(ctx.grade!=null?ctx.grade+5:7),gr=ctx.grade!=null?ctx.grade:Math.max(0,age-5);
  const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  const MODES=[['land','mLand',1],['hop','mHop',gr<=2],['fuel','mFuel',gr>=2&&gr<=5],['where','mWhere',gr>=1],['round','mRound',gr>=3&&gr<=4],['zoom','mZoom',gr>=5],['alt','mAlt',gr>=6]].filter(m=>m[2]);
- let mode='land';const recent=[];
+ let mode=(p.gm&&p.gm.rocket)||'land';if(!MODES.some(m=>m[0]===mode))mode='land';const recent=[];
  const fresh=k=>{k=String(k);if(recent.includes(k))return false;recent.push(k);if(recent.length>5)recent.shift();return true};
  const host=()=>$('.rkb',ctx.el);
  const auto=s=>{if(isPreReader(p)||age<=6)say(s,lang)};
- function shell(){ctx.el.innerHTML=`${MODES.length>1?`<div class="seg rkm" style="margin:0 auto 10px">${MODES.map(m=>`<button data-m="${m[0]}" class="${m[0]===mode?'on':''}">${W(RK[m[1]])}</button>`).join('')}</div>`:''}<div class="rkb"></div>`;
-  $$('.rkm button',ctx.el).forEach(b=>b.onclick=()=>{if(ctx.busy)return;mode=b.dataset.m;sfx('tap');shell()});next()}
+ const RKD={land:{en:'Find where a number lives on the number line, using the marks as clues.',uz:'Belgilarga qarab, son chiziqning qayerida turishini toping.',ru:'Найди, где число стоит на числовой прямой, по меткам-подсказкам.',ar:'اعثر على مكان الرقم على خط الأعداد مستعينًا بالعلامات.'},
+  hop:{en:'Start at a number and hop forward or back. Tap where the rocket ends up.',uz:'Bir sondan boshlab oldinga yoki orqaga sakrang. Raketa qayerda toʻxtashini bosing.',ru:'Начни с числа и прыгай вперёд или назад. Нажми, где окажется ракета.',ar:'ابدأ من رقم واقفز للأمام أو للخلف. اضغط حيث يتوقف الصاروخ.'},
+  fuel:{en:'Add fuel cells like +10 and +1 to reach the target in as few jumps as you can.',uz:'Nishonga iloji boricha kam sakrashda yetish uchun +10 va +1 kabi yoqilgʻi qoʻshing.',ru:'Добавляй топливо (+10, +1…), чтобы долететь до цели за наименьшее число прыжков.',ar:'أضف خلايا وقود مثل +10 و+1 لتصل إلى الهدف بأقل عدد من القفزات.'},
+  where:{en:'The rocket has landed. Read the number line and choose its number.',uz:'Raketa qoʻndi. Sonlar chizigʻini oʻqib, uning sonini tanlang.',ru:'Ракета села. Посмотри на числовую прямую и выбери её число.',ar:'هبط الصاروخ. اقرأ خط الأعداد واختر رقمه.'},
+  round:{en:'Dock the number at the nearest ten or hundred (rounding).',uz:'Sonni eng yaqin oʻnlik yoki yuzlikka joylang (yaxlitlash).',ru:'Причаль число к ближайшему десятку или сотне (округление).',ar:'أرسِ الرقم عند أقرب عشرة أو مئة (التقريب).'},
+  zoom:{en:'Zoom into the line step by step to find a decimal like 0.37.',uz:'0.37 kabi oʻnli kasrni topish uchun chiziqni bosqichma-bosqich kattalashtiring.',ru:'Приближай прямую шаг за шагом, чтобы найти десятичную дробь, например 0,37.',ar:'كبّر الخط خطوة بخطوة لتجد عددًا عشريًا مثل 0.37.'},
+  alt:{en:'A vertical line with negative numbers: temperatures and heights below sea level.',uz:'Manfiy sonli tik chiziq: harorat va dengiz sathidan pastdagi balandliklar.',ru:'Вертикальная прямая с отрицательными числами: температура и высота ниже уровня моря.',ar:'خط عمودي فيه أعداد سالبة: درجات الحرارة والارتفاع تحت سطح البحر.'}};
+ function shell(){ctx.el.innerHTML=`${mxModeBar(MODES.map(m=>[m[0],RK[m[1]],RKD[m[0]]]),mode)}<div class="rkb"></div>`;
+  mxBindModes(ctx.el,m=>{if(ctx.busy)return;mode=m;p.gm=p.gm||{};p.gm.rocket=m;save();shell()});next()}
  function next(){({land:landRound,hop:hopRound,fuel:fuelRound,where:whereRound,round:roundRound,zoom:zoomRound,alt:altRound})[mode]()}
 
  // ---- number formatting ----

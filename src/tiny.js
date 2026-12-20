@@ -45,7 +45,7 @@ css('tinycss',`.tz{position:fixed;inset:0;z-index:500;overflow:hidden;touch-acti
 .tz .xhint{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 50px);right:12px;background:rgb(0 0 0/.6);color:#fff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:10px;z-index:5;pointer-events:none}
 .tz .hint2{position:absolute;bottom:max(36px,calc(env(safe-area-inset-bottom) + 30px));left:50%;transform:translateX(-50%);color:rgb(0 0 0/.4);font-weight:800;font-size:13px;pointer-events:none;white-space:nowrap}
 .tz .edge{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));width:72px;height:72px;border-radius:50%;border:0;background:rgb(255 255 255/.55);color:#313B33;font-size:40px;font-weight:900;line-height:1;z-index:4;box-shadow:0 4px 10px rgb(0 0 0/.12)}.tz .edge.l{left:10px}.tz .edge.r{right:10px}
-.big{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:14px;width:min(92vw,640px)}.big button{aspect-ratio:1;min-height:72px;border:0;border-radius:28px;font-size:clamp(40px,11vw,76px);background:#fff;box-shadow:0 8px 0 rgb(0 0 0/.08);transition:transform .1s,opacity .2s}.big button.hit{transform:scale(1.1) rotate(-4deg)}.big button.done{opacity:.4}
+.big{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:14px;width:min(100%,640px)}.big button{aspect-ratio:1;min-height:72px;border:0;border-radius:28px;font-size:clamp(40px,11vw,76px);background:#fff;box-shadow:0 8px 0 rgb(0 0 0/.08);transition:transform .1s,opacity .2s}.big button.hit{transform:scale(1.1) rotate(-4deg)}.big button.done{opacity:.4}
 .big button small{display:block;font-size:13px;font-weight:800;color:#6E7268;margin-top:-6px}
 .say2{margin-top:18px;min-height:48px;font-size:34px;font-weight:900;color:#313B33;text-align:center;padding:0 12px}.say3{font-size:18px;font-weight:700;color:#6E7268;text-align:center;min-height:24px}
 .tnav{width:80px;height:80px;border-radius:50%;border:0;background:#fff;font-size:44px;font-weight:900;color:#9C7B45;box-shadow:0 6px 0 rgb(0 0 0/.08)}
@@ -137,7 +137,7 @@ function openTiny(ctx){const p=ctx.p,lang=p.lang||'en';const cards=TCARDS;let i=
  show();
 }
 const TRUN=T4('The screen locks while your little one plays. Swipe or use the big arrows to change cards. To leave, a grown-up holds ✕ for 3 seconds and answers a question.','Kichkintoyingiz oʻynayotganda ekran qulflanadi. Kartani almashtirish uchun suring yoki katta strelkalarni bosing. Chiqish uchun kattalar ✕ ni 3 soniya bosib turib, savolga javob beradi.','Пока малыш играет, экран заблокирован. Листайте или нажимайте большие стрелки, чтобы сменить карточку. Чтобы выйти, взрослый удерживает ✕ 3 секунды и отвечает на вопрос.','تُقفل الشاشة أثناء لعب طفلك. اسحب أو استخدم الأسهم الكبيرة لتغيير البطاقة. للخروج، يضغط أحد الكبار على ✕ ثلاث ثوانٍ ثم يجيب عن سؤال.');
-ACT.tiny={noLevel:true,kind:'game',subj:'Little ones',ages:[2,5],title:'Little Ones Play',desc:'Tap and listen: bubbles, first words, colours, shapes, animals and their sounds, counting to 5, big & small, food, good words, my day, my body, peek-a-boo, colour sorting, vehicles, family and Alif Ba Ta. No music. Locked full screen — only a grown-up can leave.',run(ctx){
+ACT.tiny={noLevel:true,kind:'game',subj:'Little ones',ages:[2,5],title:'Little Ones Play',desc:'Tap and listen: colours, shapes, counting, first words and more. The screen locks while your little one plays.',run(ctx){
  const AR=ctx.lang==='ar'?' dir="rtl" lang="ar"':'';
  ctx.el.innerHTML=`<div style="text-align:center;padding:20px"${AR}><p class="prompt">${esc(L4({en:'Ready to play?',uz:'Oʻynashga tayyormisan?',ru:'Готов играть?',ar:'هل أنت مستعد للعب؟'}))}</p><p class="hint">${esc(L4(TRUN))}</p><button class="btn pri" id="tgo" style="min-height:72px;font-size:22px;padding:0 40px">${esc(L4({en:'Start',uz:'Boshlash',ru:'Начать',ar:'ابدأ'}))}</button>
  <p class="small muted" style="margin-top:16px">${esc(L4({en:'For a full lock on iPad, turn on Guided Access (Settings › Accessibility › Guided Access).',uz:'iPadʼda toʻliq qulf uchun Guided Accessʼni yoqing (Settings › Accessibility › Guided Access).',ru:'Для полной блокировки на iPad включите «Гид-доступ» (Настройки › Универсальный доступ).',ar:'للقفل الكامل على iPad فعّل «الوصول الموجّه» (الإعدادات › تسهيلات الاستخدام).'}))}</p></div>`;$('#tgo').onclick=()=>openTiny(ctx)}};
@@ -157,7 +157,7 @@ const flLike=(lang,a)=>{for(const g of FLLIKE[lang]||[]){const xs=typeof g==='st
 const FLUI={q:T4('Which letter does it start with?','Bu soʻz qaysi harf bilan boshlanadi?','С какой буквы начинается слово?','بأيّ حرف تبدأ الكلمة؟'),hear:T4('Hear it','Eshitish','Послушать','استماع'),check:T4('Check','Tekshirish','Проверить','تحقّق'),
  good:T4('Great listening!','Barakalla, yaxshi eshitding!','Молодец, хорошо слушаешь!','ممتاز!'),again:T4('Listen again and try another letter.','Yana tinglang va boshqa harfni tanlang.','Послушай ещё раз и выбери другую букву.','لنستمع مرة أخرى ونختر حرفًا آخر.'),
  hamza:T4('أ is alif with a hamza on top — it counts as ا.','أ — ustida hamzasi bor alif, u ا hisoblanadi.','أ — это алиф с хамзой сверху, это буква ا.','أ هي ألف فوقها همزة، فهي من حرف ا.')};
-ACT.firstletter={kind:'game',subj:'Little ones',ages:[4,7],title:'First Letter',desc:'Look, listen and pick the letter each word starts with — dates, masjid, tasbih, falcon and more. Gets harder as levels go up.',langs:'EN · UZ · RU · AR',run(ctx){
+ACT.firstletter={kind:'game',subj:'Little ones',ages:[4,7],title:'First Letter',desc:'Look, listen and pick the letter each word starts with.',langs:'EN · UZ · RU · AR',run(ctx){
  const lang=FLPOOL[ctx.lang]?ctx.lang:'en',rtl=lang==='ar',AR=rtl?' dir="rtl" lang="ar"':'';const pool=FLPOOL[lang];const T=o=>o[lang]||o.en;
  const disp=o=>rtl?o:o.charAt(0).toUpperCase()+o.slice(1);
  // say the letter's SOUND (EN/UZ/RU), not its name; Arabic keeps the traditional letter name
@@ -289,7 +289,7 @@ const promptText=pe=>{const c=pe.cloneNode(true);c.querySelectorAll('.say,button
 function promptScan(){const st=document.getElementById('stage');if(!st)return;if(st!==PR_STAGE){PR_STAGE=st;PR_LAST=''}
  const p=P();if(!p||p.muted)return;
  $$('.prompt',st).forEach(pe=>{if(pe.closest('.win,.ov')||pe.offsetParent===null)return;const t=promptText(pe);if(!t||t.length>400)return;const l=optLang(pe,st);
-  const near=pe.querySelector('.say')||(pe.nextElementSibling&&(pe.nextElementSibling.matches('.say')||pe.nextElementSibling.querySelector(':scope>.say')))||(pe.parentElement&&pe.parentElement.querySelector(':scope>.say'));
+  const near=pe.closest('[data-nosay]')||pe.querySelector('.say,[data-say],button svg')||(pe.nextElementSibling&&pe.nextElementSibling.matches('button')&&pe.nextElementSibling.querySelector('svg'))||(pe.nextElementSibling&&(pe.nextElementSibling.matches('.say')||pe.nextElementSibling.querySelector(':scope>.say')))||(pe.parentElement&&pe.parentElement.querySelector(':scope>.say'));
   if(!near)pe.insertAdjacentHTML('beforeend',' '+sayBtn(t,l,''));
   if(isPreReader(p)&&t!==PR_LAST){PR_LAST=t;const n0=SAYN;setTimeout(()=>{if(SAYN===n0&&pe.isConnected&&!document.hidden)say(t,l)},700)}})}
 let PR_T=null;
