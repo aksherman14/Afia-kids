@@ -59,7 +59,8 @@ const P=()=>S&&S.profiles.find(p=>p.id===SES.pid);
 const byId=id=>S&&S.profiles.find(p=>p.id===id);
 
 // grade & level band
-const gradeName=g=>g===0?'Kindergarten':g>=13?'Adult':'Grade '+g;
+// ages 2–4 use the Kindergarten content track but are not kindergartners: label them by age (VA kindergarten entry is age 5)
+const gradeName=(g,age)=>g===0&&age!=null&&+age>0&&+age<5?(+age<=3?'Preschool':'Pre-K'):g===0?'Kindergarten':g>=13?'Adult':'Grade '+g;
 const suggestGrade=age=>age>=18?13:Math.max(0,Math.min(12,age-5));
 const bandOf=g=>g<=2?0:g<=5?1:g<=8?2:3;// ctx.L (kept for compatibility): 0 K–G2 · 1 G3–5 · 2 G6–8 · 3 G9+
 const BAND=['Ages 4–7','Ages 8–10','Ages 11–13','Ages 14+'];
@@ -460,7 +461,7 @@ VIEWS.who=app=>{
  .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brass);font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700}
  .kid small{font-size:14px;color:var(--mut);font-weight:700}.hero{display:grid;gap:6px;max-width:640px}</style>
  <div class="hero"><h1>Who’s learning today?</h1><p class="muted">Children tap their name to start. Parent Tools ask for the parent PIN.</p></div>
- <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
+ <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade,k.age)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
  <button class="kid par" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent · PIN</button></div>
  <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
  <div class="row" style="margin-top:6px"><button class="btn sm" id="fbk">Send feedback</button>${S.demo?'<button class="btn sm pri" id="own">Create my own family</button>':''}</div>`;

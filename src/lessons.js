@@ -23,6 +23,7 @@ const QT={fixed:{en:'You fixed it! It will come back soon.',uz:'Tuzatding! U tez
  read:{en:'Read it to me',uz:'Menga oʻqib ber',ru:'Прочитай мне',ar:'اقرأ لي'},submit:{en:'Submit',uz:'Javob berish',ru:'Ответить',ar:'إرسال'},
  next:{en:'Next question',uz:'Keyingi savol',ru:'Следующий вопрос',ar:'السؤال التالي'},res:{en:'See results',uz:'Natijalar',ru:'Результаты',ar:'النتائج'},
  qof:{en:'Question {i} of {n}',uz:'{i}/{n}-savol',ru:'Вопрос {i} из {n}',ar:'السؤال {i} من {n}'},ok:{en:'Correct!',uz:'Toʻgʻri!',ru:'Верно!',ar:'صحيح!'},
+ prev:{en:'(you learned this one just now — stars come from new questions)',uz:'(buni hozirgina oʻrgandingiz — yulduzlar yangi savollar uchun beriladi)',ru:'(ты только что это выучил — звёзды даются за новые вопросы)',ar:'(تعلّمتَ هذا للتوّ — النجوم تُعطى للأسئلة الجديدة)'},
  star:{en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'},seen:{en:'(you passed this one before — no new star)',uz:'(buni avval topgansiz — yangi yulduz yoʻq)',ru:'(это уже было — без новой звезды)',ar:'(أجبت عنه من قبل — لا نجمة جديدة)'},
  ans:{en:'The answer is:',uz:'Toʻgʻri javob:',ru:'Правильный ответ:',ar:'الجواب الصحيح:'},again:{en:'Not yet — try again.',uz:'Hali emas — yana urinib koʻr.',ru:'Пока нет — попробуй ещё.',ar:'ليس بعد — حاول مرة أخرى.'},
  hint:{en:'Hint:',uz:'Maslahat:',ru:'Подсказка:',ar:'تلميح:'},show:{en:'Show me',uz:'Koʻrsat',ru:'Покажи',ar:'أرني'},check:{en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقق'},
@@ -155,9 +156,9 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
  function draw(){if(st.practice)return drawPractice();if(st.i>=N())return results();
   const it=st.items[st.i],a=st.ans[st.i];
   el.innerHTML=`${head()}${qHTML(it,{graded:a,big:pre||it.big})}
-  ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?qt('ok')+(a.star?' '+qt('star'):(st.mode==='quiz'&&!it.gen&&stars?' '+qt('seen'):'')):qt('ans')+' '+esc(txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r])}</div>${it.ex?`<p class="hint">${esc(it.ex)}</p>${qSay(it.ex,it.lang||'en')}`:''}<div class="qsub"><button class="btn pri" id="nx">${single?qt('done'):st.i+1<N()?qt('next'):qt('res')}</button></div>`
+  ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?qt('ok')+(a.star?' '+qt('star'):a.pv&&stars?' '+qt('prev'):(st.mode==='quiz'&&!it.gen&&stars?' '+qt('seen'):'')):qt('ans')+' '+esc(txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r])}</div>${it.ex?`<p class="hint">${esc(it.ex)}</p>${qSay(it.ex,it.lang||'en')}`:''}<div class="qsub"><button class="btn pri" id="nx">${single?qt('done'):st.i+1<N()?qt('next'):qt('res')}</button></div>`
    :`<div class="qsub"><button class="btn pri" id="qsub" disabled>${qt('submit')}</button></div>`}`;
-  if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const pv=st.mode!=='review'&&wasPreviewed(it);const fresh=ok&&!pv&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh};if(fresh)st.stars++;
+  if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const pv=st.mode!=='review'&&wasPreviewed(it);const fresh=ok&&!pv&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh,pv:ok&&pv};if(fresh)st.stars++;
     sfx(ok?'good':'bad');logQ(p,{act:ctx.id,q:txtOf(it.q)||it.q,given:it.o[pk],correct:it.o[it.r],ok,first:true,quiz:true});
     logTask(p,ctx.id,{first:ok&&!pv,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});
     if(st.mode==='review')reviewMark(p,it.rk||qKey(it),ok);else if(!ok||pv)reviewAdd(p,it,ctx.id);else reviewLearned(p,it,ctx.id);save();draw();
@@ -318,6 +319,9 @@ function mathChoices(q){const g=q.g??5,a=q.ans,A=String(a);const d=[];const seen
  if(q.frac||(typeof a==='string'&&a.includes('/'))){const[n,dd]=A.split('/').map(Number);const D=dd||1;[[n+1,D],[n,D+1],[Math.max(1,n-1),D],[D,n],[n*2,D*2+1],[n+2,D+2],[n+1,D+2]].forEach(([x,y])=>{if(y>0&&x>0){const s=q.raw?x+'/'+y:fracStr(x,y);if(Math.abs(fracVal(s)-fracVal(A))>1e-9)add(s)}})}
  else if(q.ratio){const[x,y]=A.split(':').map(Number);[[y,x],[x+1,y],[x,y+1],[x*2,y*2+1]].forEach(([u,w])=>add(u+':'+w))}
  else if(typeof a==='number'){const steps=Number.isInteger(a)?(Math.abs(a)<10?[1,-1,2,-2,3,4,-3,5]:[1,-1,10,-10,2,-2,5,11]):[.1,-.1,1,-1,.5,-.5,.01,2];for(const k of steps)add(a+k);for(let k=6;d.length<3;k++)add(a+k)}
+ if(d.length<3&&typeof a==='string'){const tmm=A.match(/^(\d{1,2}):(\d{2})$/),iq=A.match(/^x ([<>≤≥]) (.+)$/);
+  if(tmm){const h=+tmm[1],m=+tmm[2];[[h,(m+10)%60],[h,(m+55)%60],[h===1?12:h-1,m],[h%12+1,(m+30)%60]].forEach(([x,y])=>add(tm(x,y)))}
+  else if(iq){['<','>','≤','≥'].filter(s=>s!==iq[1]).forEach(s=>add('x '+s+' '+iq[2]))}}
  const disp=shuffle([A,...d.slice(0,3)]).map(x=>typeof a==='number'?x.replace(/^-/,'−'):x);
  return{q:q.q,o:disp,r:disp.indexOf(typeof a==='number'?A.replace(/^-/,'−'):A),ex:q.hint||'',skill:q.skill,pre:q.pre,say:q.say,model:q.model,gen:true,os:q.ratio?disp.map(x=>x.replace(':',' to ')):undefined}}
 // interleaving: every 3rd question comes from an earlier grade (or another skill of this grade for K)

@@ -4784,7 +4784,8 @@ const P=()=>S&&S.profiles.find(p=>p.id===SES.pid);
 const byId=id=>S&&S.profiles.find(p=>p.id===id);
 
 // grade & level band
-const gradeName=g=>g===0?'Kindergarten':g>=13?'Adult':'Grade '+g;
+// ages 2–4 use the Kindergarten content track but are not kindergartners: label them by age (VA kindergarten entry is age 5)
+const gradeName=(g,age)=>g===0&&age!=null&&+age>0&&+age<5?(+age<=3?'Preschool':'Pre-K'):g===0?'Kindergarten':g>=13?'Adult':'Grade '+g;
 const suggestGrade=age=>age>=18?13:Math.max(0,Math.min(12,age-5));
 const bandOf=g=>g<=2?0:g<=5?1:g<=8?2:3;// ctx.L (kept for compatibility): 0 K–G2 · 1 G3–5 · 2 G6–8 · 3 G9+
 const BAND=['Ages 4–7','Ages 8–10','Ages 11–13','Ages 14+'];
@@ -5185,7 +5186,7 @@ VIEWS.who=app=>{
  .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brass);font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700}
  .kid small{font-size:14px;color:var(--mut);font-weight:700}.hero{display:grid;gap:6px;max-width:640px}</style>
  <div class="hero"><h1>Who’s learning today?</h1><p class="muted">Children tap their name to start. Parent Tools ask for the parent PIN.</p></div>
- <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
+ <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade,k.age)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
  <button class="kid par" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent · PIN</button></div>
  <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
  <div class="row" style="margin-top:6px"><button class="btn sm" id="fbk">Send feedback</button>${S.demo?'<button class="btn sm pri" id="own">Create my own family</button>':''}</div>`;
@@ -22967,6 +22968,7 @@ const QT={fixed:{en:'You fixed it! It will come back soon.',uz:'Tuzatding! U tez
  read:{en:'Read it to me',uz:'Menga oʻqib ber',ru:'Прочитай мне',ar:'اقرأ لي'},submit:{en:'Submit',uz:'Javob berish',ru:'Ответить',ar:'إرسال'},
  next:{en:'Next question',uz:'Keyingi savol',ru:'Следующий вопрос',ar:'السؤال التالي'},res:{en:'See results',uz:'Natijalar',ru:'Результаты',ar:'النتائج'},
  qof:{en:'Question {i} of {n}',uz:'{i}/{n}-savol',ru:'Вопрос {i} из {n}',ar:'السؤال {i} من {n}'},ok:{en:'Correct!',uz:'Toʻgʻri!',ru:'Верно!',ar:'صحيح!'},
+ prev:{en:'(you learned this one just now — stars come from new questions)',uz:'(buni hozirgina oʻrgandingiz — yulduzlar yangi savollar uchun beriladi)',ru:'(ты только что это выучил — звёзды даются за новые вопросы)',ar:'(تعلّمتَ هذا للتوّ — النجوم تُعطى للأسئلة الجديدة)'},
  star:{en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'},seen:{en:'(you passed this one before — no new star)',uz:'(buni avval topgansiz — yangi yulduz yoʻq)',ru:'(это уже было — без новой звезды)',ar:'(أجبت عنه من قبل — لا نجمة جديدة)'},
  ans:{en:'The answer is:',uz:'Toʻgʻri javob:',ru:'Правильный ответ:',ar:'الجواب الصحيح:'},again:{en:'Not yet — try again.',uz:'Hali emas — yana urinib koʻr.',ru:'Пока нет — попробуй ещё.',ar:'ليس بعد — حاول مرة أخرى.'},
  hint:{en:'Hint:',uz:'Maslahat:',ru:'Подсказка:',ar:'تلميح:'},show:{en:'Show me',uz:'Koʻrsat',ru:'Покажи',ar:'أرني'},check:{en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقق'},
@@ -23099,9 +23101,9 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
  function draw(){if(st.practice)return drawPractice();if(st.i>=N())return results();
   const it=st.items[st.i],a=st.ans[st.i];
   el.innerHTML=`${head()}${qHTML(it,{graded:a,big:pre||it.big})}
-  ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?qt('ok')+(a.star?' '+qt('star'):(st.mode==='quiz'&&!it.gen&&stars?' '+qt('seen'):'')):qt('ans')+' '+esc(txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r])}</div>${it.ex?`<p class="hint">${esc(it.ex)}</p>${qSay(it.ex,it.lang||'en')}`:''}<div class="qsub"><button class="btn pri" id="nx">${single?qt('done'):st.i+1<N()?qt('next'):qt('res')}</button></div>`
+  ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?qt('ok')+(a.star?' '+qt('star'):a.pv&&stars?' '+qt('prev'):(st.mode==='quiz'&&!it.gen&&stars?' '+qt('seen'):'')):qt('ans')+' '+esc(txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r])}</div>${it.ex?`<p class="hint">${esc(it.ex)}</p>${qSay(it.ex,it.lang||'en')}`:''}<div class="qsub"><button class="btn pri" id="nx">${single?qt('done'):st.i+1<N()?qt('next'):qt('res')}</button></div>`
    :`<div class="qsub"><button class="btn pri" id="qsub" disabled>${qt('submit')}</button></div>`}`;
-  if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const pv=st.mode!=='review'&&wasPreviewed(it);const fresh=ok&&!pv&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh};if(fresh)st.stars++;
+  if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const pv=st.mode!=='review'&&wasPreviewed(it);const fresh=ok&&!pv&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh,pv:ok&&pv};if(fresh)st.stars++;
     sfx(ok?'good':'bad');logQ(p,{act:ctx.id,q:txtOf(it.q)||it.q,given:it.o[pk],correct:it.o[it.r],ok,first:true,quiz:true});
     logTask(p,ctx.id,{first:ok&&!pv,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});
     if(st.mode==='review')reviewMark(p,it.rk||qKey(it),ok);else if(!ok||pv)reviewAdd(p,it,ctx.id);else reviewLearned(p,it,ctx.id);save();draw();
@@ -23262,6 +23264,9 @@ function mathChoices(q){const g=q.g??5,a=q.ans,A=String(a);const d=[];const seen
  if(q.frac||(typeof a==='string'&&a.includes('/'))){const[n,dd]=A.split('/').map(Number);const D=dd||1;[[n+1,D],[n,D+1],[Math.max(1,n-1),D],[D,n],[n*2,D*2+1],[n+2,D+2],[n+1,D+2]].forEach(([x,y])=>{if(y>0&&x>0){const s=q.raw?x+'/'+y:fracStr(x,y);if(Math.abs(fracVal(s)-fracVal(A))>1e-9)add(s)}})}
  else if(q.ratio){const[x,y]=A.split(':').map(Number);[[y,x],[x+1,y],[x,y+1],[x*2,y*2+1]].forEach(([u,w])=>add(u+':'+w))}
  else if(typeof a==='number'){const steps=Number.isInteger(a)?(Math.abs(a)<10?[1,-1,2,-2,3,4,-3,5]:[1,-1,10,-10,2,-2,5,11]):[.1,-.1,1,-1,.5,-.5,.01,2];for(const k of steps)add(a+k);for(let k=6;d.length<3;k++)add(a+k)}
+ if(d.length<3&&typeof a==='string'){const tmm=A.match(/^(\d{1,2}):(\d{2})$/),iq=A.match(/^x ([<>≤≥]) (.+)$/);
+  if(tmm){const h=+tmm[1],m=+tmm[2];[[h,(m+10)%60],[h,(m+55)%60],[h===1?12:h-1,m],[h%12+1,(m+30)%60]].forEach(([x,y])=>add(tm(x,y)))}
+  else if(iq){['<','>','≤','≥'].filter(s=>s!==iq[1]).forEach(s=>add('x '+s+' '+iq[2]))}}
  const disp=shuffle([A,...d.slice(0,3)]).map(x=>typeof a==='number'?x.replace(/^-/,'−'):x);
  return{q:q.q,o:disp,r:disp.indexOf(typeof a==='number'?A.replace(/^-/,'−'):A),ex:q.hint||'',skill:q.skill,pre:q.pre,say:q.say,model:q.model,gen:true,os:q.ratio?disp.map(x=>x.replace(':',' to ')):undefined}}
 // interleaving: every 3rd question comes from an earlier grade (or another skill of this grade for K)
@@ -23847,7 +23852,7 @@ VIEWS['p-profiles']=(app,prm={})=>{if(!guard(app))return;pvMigrate();
   let body='';
   if(ui.tab==='pf'||!child){const lo=child?2:18,hi=child?18:120;
    body=`<div class="card"><div class="two"><div><label for="nm">Name</label><input id="nm" type="text" value="${esc(k.name)}" maxlength="30"></div><div><label for="ag">Age</label><input id="ag" type="number" inputmode="numeric" min="${lo}" max="${hi}" value="${k.age}"></div>
-   <div><label for="gr">Grade <small class="muted" id="sug"></small></label><select id="gr">${[...Array(14).keys()].map(g=>`<option value="${g}" ${g===k.grade?'selected':''}>${gradeName(g)}</option>`).join('')}</select></div>
+   <div><label for="gr">Grade <small class="muted" id="sug"></small></label><select id="gr">${[...Array(14).keys()].map(g=>`<option value="${g}" ${g===k.grade?'selected':''}>${gradeName(g,k.age)}</option>`).join('')}</select></div>
    <div><label for="lg">Language</label><select id="lg">${Object.entries(LANGS).map(([c,n])=>`<option value="${c}" ${c===k.lang?'selected':''} ${c==='ar'?'lang="ar"':''}>${n}</option>`).join('')}</select></div>
    <div><label for="uzs">Uzbek letters</label><select id="uzs"><option value="2027" ${k.uzOld?'':'selected'}>New alphabet 2027 (Ö Ğ Ş Ç)</option><option value="1995" ${k.uzOld?'selected':''}>Old spelling 1995 (Oʻ Gʻ Sh Ch)</option></select></div>
    <div><label for="slv">Story reading level</label><select id="slv"><option value="">Match grade</option>${Object.entries(SLV).map(([c,v])=>`<option value="${c}" ${k.storyLevel===c?'selected':''}>${v.n} (${v.a})</option>`).join('')}</select></div>
@@ -23881,7 +23886,7 @@ VIEWS['p-profiles']=(app,prm={})=>{if(!guard(app))return;pvMigrate();
   $('#add').onclick=()=>addChildSheet(()=>{ui.tab='ap';draw()});
   if(ui.rm&&Date.now()-ui.rm.at<8000){$('#rmu').innerHTML=`<div class="backkid"><span>Removed ${esc(shortName(ui.rm.p))}.</span><button class="btn sm" id="rmun">Undo</button></div>`;$('#rmun').onclick=()=>{S.profiles.splice(ui.rm.i,0,ui.rm.p);SES.ui.pk=ui.rm.p.id;ui.rm=null;save();draw()};setTimeout(()=>{if($('#rmun'))$('#rmu').innerHTML=''},8000-(Date.now()-ui.rm.at))}
   if(ui.tab==='pf'||!child){
-   const upd=()=>{const sg=suggestGrade(+$('#ag').value||0);$('#sug').textContent=`(suggested: ${gradeName(sg)})`};upd();const m=$('#pfm');
+   const upd=()=>{const sg=suggestGrade(+$('#ag').value||0);$('#sug').textContent=`(suggested: ${gradeName(sg,+$('#ag').value||null)})`};upd();const m=$('#pfm');
    $('#nm').onchange=e=>{const v=e.target.value.trim();if(!v){m.textContent='The name can’t be blank.';e.target.value=k.name;return}m.textContent='';k.name=v;saved(app);$$(`[data-pk="${k.id}"]`,app).forEach(b=>b.firstChild.textContent=child?v:'Me ('+v+')')};
    $('#ag').oninput=upd;$('#ag').onchange=e=>{const v=+e.target.value,lo=+e.target.min,hi=+e.target.max;if(!(Number.isInteger(v)&&v>=lo&&v<=hi)){m.textContent=`Age must be a whole number from ${lo} to ${hi}.`;return}m.textContent='';k.age=v;saved(app)};
    $('#gr').onchange=e=>{k.grade=+e.target.value;saved(app)};$('#lg').onchange=e=>{k.lang=e.target.value;saved(app)};if($('#uzs'))$('#uzs').onchange=e=>{k.uzOld=e.target.value==='1995';saved(app)};$('#slv').onchange=e=>{k.storyLevel=e.target.value||null;saved(app)};
@@ -24112,7 +24117,7 @@ const isActive=(t)=>t.sec+t.qsec+t.tasks+t.stories+t.q.reviews>0;
 const qlKey=(pid,d,x)=>pid+'|'+d+'|'+x.at+'|'+String(x.q||'').slice(0,40);
 function weeklyText(keys){const lines=[`Little Language Club — family week ${fDate(keys[keys.length-1])} – ${fDate(keys[0])}`,''];
  S.profiles.forEach(p=>{const t=summarize(p,keys);if(p.role!=='child'&&!isActive(t))return;const q=typeof qStats==='function'?qStats(p):{mem:[],learning:[]};const{st,pn}=strongNext(skillsOf(t));const{sh,ak,pr}=salahOf(p,keys);let du=0;keys.forEach(d=>{const r=S.days[d]&&S.days[d][p.id];if(r&&r.duas)du+=r.duas.length});
-  lines.push(`${shortName(p)}${p.role==='parent'?' (parent)':''} — ${gradeName(p.grade)}`);
+  lines.push(`${shortName(p)}${p.role==='parent'?' (parent)':''} — ${gradeName(p.grade,p.age)}`);
   lines.push(`• Learning: ${mins(t.sec)} min, ${t.tasks} tasks, ${t.stars} stars, first-try ${accOf(t)}`);
   if(st||pn)lines.push(`• ${st?'Strongest: '+skLbl(st[0]):''}${st&&pn?' · ':''}${pn?'Practise next: '+skLbl(pn[0]):''}`);
   lines.push(`• Quran: ${q.mem.length}/114 surahs known (now), ${t.q.reviews} reviews, ${mins(t.qsec)} min practice this week`);
@@ -24135,11 +24140,11 @@ VIEWS['p-reports']=(app,prm={})=>{if(!guard(app))return;
     ${list.length>shown.length?`<button class="btn sm" id="qmore" style="margin-top:8px">Show more (${list.length-shown.length} left)</button>`:''}</details>`};
   const card=p=>{const t=summarize(p,keys);const nm=esc(shortName(p));const q=typeof qStats==='function'?qStats(p):null;
    const qline=`<div class="note" style="margin-top:10px"><b>Quran</b> <span class="muted small">· kept separate from school scores</span><br><span class="small">${mins(t.qsec)} min practice · ${t.q.sessions} sessions · ${t.q.reviews} reviews${t.q.surahs.size?` · reviewed: ${[...t.q.surahs].map(n=>SURAHS[n-1]?SURAHS[n-1].name:n).join(', ')}`:''}${q?`<br>Now: ${q.mem.length}/114 surahs known · ${q.learning.length} learning${q.due.length?` · <b>${q.due.length} review${q.due.length>1?'s':''} due</b>`:''}`:''}</span></div>`;
-   if(!isActive(t))return `<div class="card"><h2>${nm} <small class="muted" style="font-size:16px">${gradeName(p.grade)}</small></h2><p class="muted" style="margin:0">No activity ${ui.m==='day'?'on '+fDate(ui.d):'in these 7 days'}.</p>${p.role==='child'||q&&q.it.length?qline:''}</div>`;
+   if(!isActive(t))return `<div class="card"><h2>${nm} <small class="muted" style="font-size:16px">${gradeName(p.grade,p.age)}</small></h2><p class="muted" style="margin:0">No activity ${ui.m==='day'?'on '+fDate(ui.d):'in these 7 days'}.</p>${p.role==='child'||q&&q.it.length?qline:''}</div>`;
    const subj=Object.entries(t.subj).filter(([s])=>s!=='Action');const{st,pn}=strongNext(skillsOf(t));const{sh,ak,pr}=salahOf(p,keys);const gl=gameLines(p);
    const tot={};keys.forEach(d=>{const r=S.days[d]&&S.days[d][p.id];if(!r)return;Object.entries(r.actSec||{}).forEach(([k,s])=>{const n=ACT[k]?ACT[k].title:k;tot[n]=(tot[n]||0)+s});Object.entries(r.tiny||{}).forEach(([k,s])=>{const n='Little Ones: '+(((typeof TCARDS!=='undefined'?TCARDS:[]).find(c=>c.id===k)||{}).n||k);tot[n]=(tot[n]||0)+s})});const top=Object.entries(tot).sort((a,b)=>b[1]-a[1]).slice(0,5);
    const plan=ui.m==='day'&&p.mission&&p.mission.on?todayMission(p):null;
-   return `<div class="card"><h2>${nm} <small class="muted" style="font-size:16px">${gradeName(p.grade)}</small></h2>
+   return `<div class="card"><h2>${nm} <small class="muted" style="font-size:16px">${gradeName(p.grade,p.age)}</small></h2>
    <div class="kv4"><div><b>${mins(t.sec)} min</b><span>Active time</span></div><div><b>${t.tasks}</b><span>Tasks</span></div><div><b>${accOf(t)}</b><span>First-try accuracy</span></div><div><b>${t.stars}</b><span>Stars earned</span></div></div>
    ${subj.length?`<p class="small" style="font-weight:800;margin:12px 0 4px">By subject</p>${subj.map(([s,v])=>`<div style="display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:4px 0"><span>${esc(CAT_INFO[s]?CAT_INFO[s][0]:s)}</span><div class="bar"><i style="width:${v.a?Math.round(v.c/v.a*100):0}%"></i></div><span style="white-space:nowrap">${v.c}/${v.a} first try</span></div>`).join('')}`:''}
    ${st||pn?`<p class="small" style="margin-top:10px">${st?`<b>Strong:</b> ${esc(skLbl(st[0]))} (${st[1].c}/${st[1].a})`:''}${st&&pn?' · ':''}${pn?`<b>Practise next:</b> ${esc(skLbl(pn[0]))} (${pn[1].c}/${pn[1].a})`:''}</p>`:''}
@@ -24154,7 +24159,7 @@ VIEWS['p-reports']=(app,prm={})=>{if(!guard(app))return;
   const who=ui.who==='all'?null:byId(ui.who);const list=[...kids(),...S.profiles.filter(p=>p.role!=='child')];
   const allRows=()=>list.map(p=>{const t=summarize(p,keys);if(p.role!=='child'&&!isActive(t))return'';return `<button class="arow" data-who="${p.id}"><b>${esc(p.role==='parent'?'Me ('+shortName(p)+')':shortName(p))}</b>${isActive(t)?`<span>${mins(t.sec)} min</span><span>${t.tasks} tasks</span><span>${accOf(t)} first try</span><span>${t.stars} stars</span>${t.qsec||t.q.reviews?`<span>Quran ${mins(t.qsec)} min</span>`:''}`:'<span>No activity</span>'}</button>`}).join('');
   const csv=['date,profile,grade,active_min,quran_min,tasks,stars,first_try,graded,stories,quran_sessions,quran_reviews'];
-  keys.slice().reverse().forEach(k=>S.profiles.forEach(p=>{const t=summarize(p,[k]);csv.push([k,'"'+p.name.replace(/"/g,'""')+'"','"'+gradeName(p.grade)+'"',Math.round(t.sec/60),Math.round(t.qsec/60),t.tasks,t.stars,t.first,t.graded,t.stories,t.q.sessions,t.q.reviews].join(','))}));
+  keys.slice().reverse().forEach(k=>S.profiles.forEach(p=>{const t=summarize(p,[k]);csv.push([k,'"'+p.name.replace(/"/g,'""')+'"','"'+gradeName(p.grade,p.age)+'"',Math.round(t.sec/60),Math.round(t.qsec/60),t.tasks,t.stars,t.first,t.graded,t.stories,t.q.sessions,t.q.reviews].join(','))}));
   const qcsv=['date,time,profile,activity,question,answer_given,correct,first_try,quiz'];const cq=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
   keys.slice().reverse().forEach(d=>S.profiles.forEach(p=>((S.days[d]&&S.days[d][p.id]&&S.days[d][p.id].ql)||[]).forEach(x=>qcsv.push([d,x.at,cq(p.name),cq(ACT[x.act]?ACT[x.act].title:x.act),cq(x.q),cq(x.given),cq(x.correct),x.ok&&x.first?1:0,x.quiz?1:0].join(',')))));
   const wk=ui.m==='week'&&!who?weeklyText(keys):'';
@@ -24177,7 +24182,7 @@ VIEWS['p-reports']=(app,prm={})=>{if(!guard(app))return;
   $$('.flag',app).forEach(b=>b.onclick=()=>{const key=b.dataset.f,it=QL[key];if(!it||(S.flags||[]).some(f=>f.key===key))return;const{x,p}=it;
    const box=document.createElement('form');box.className='flagbox';box.innerHTML=`<label>What’s wrong with this question?</label><div class="row">${['Wrong answer marked correct','Question is unclear','Not right for this age','Typo or translation','Other'].map((t,j)=>`<label class="chk"><input type="radio" name="fr" value="${t}" ${j?'':'checked'}> ${t}</label>`).join('')}</div><textarea rows="2" placeholder="Add a note (optional)"></textarea><div class="row" style="margin-top:6px"><button class="btn sm pri">Send report</button><button type="button" class="btn sm" data-x>Cancel</button></div>`;
    b.replaceWith(box);box.querySelector('[data-x]').onclick=()=>box.replaceWith(b);
-   box.onsubmit=e=>{e.preventDefault();S.flags=S.flags||[];S.flags.push({key,date:x.d,child:p.name,grade:gradeName(p.grade),activity:ACT[x.act]?ACT[x.act].title:x.act,question:x.q,given:x.given,correct:x.correct,reason:box.querySelector('input:checked').value,note:box.querySelector('textarea').value.trim(),status:'open'});save();toast('Reported. Thank you!');
+   box.onsubmit=e=>{e.preventDefault();S.flags=S.flags||[];S.flags.push({key,date:x.d,child:p.name,grade:gradeName(p.grade,p.age),activity:ACT[x.act]?ACT[x.act].title:x.act,question:x.q,given:x.given,correct:x.correct,reason:box.querySelector('input:checked').value,note:box.querySelector('textarea').value.trim(),status:'open'});save();toast('Reported. Thank you!');
     b.textContent='Reported';b.disabled=true;box.replaceWith(b);const tb=$('[data-rt="p-flags"]',app);if(tb){const n=S.flags.filter(f=>f.status==='open').length;tb.textContent='Reported questions ('+n+')'}}});
   const copy=async(el,msg)=>{try{await navigator.clipboard.writeText(el.value);toast(msg)}catch(e){el.select();toast('Select all and copy')}};
   if($('#wkc'))$('#wkc').onclick=()=>copy($('#wk'),'Summary copied');
@@ -24680,7 +24685,7 @@ VIEWS.pman=(app,{pid,pin})=>{if(!guard(app))return;const k=byId(pid);if(!k)retur
  const nq=Object.keys(k.quran||{}).length,L=limitsFor(k);
  app.innerHTML=`<h1 class="ttl">Manage profile</h1><div class="phead"><span class="avt lg">${initial(k)}</span><h2>${nm}</h2></div>
  <button class="btn offb ${off?'on':''}" id="toff"><span class="bi">${AIC.lock}</span>${off?`Turn ${nm}’s screen back on`:`Turn off ${nm}’s screen now`}</button>
- <div class="lrows">${R('pencil','Edit profile','p-profiles','pf')}${R('layers','Learning level','p-profiles','pf',esc(gradeName(k.grade)))}${R('cal','Daily mission','p-mission')}
+ <div class="lrows">${R('pencil','Edit profile','p-profiles','pf')}${R('layers','Learning level','p-profiles','pf',esc(gradeName(k.grade,k.age)))}${R('cal','Daily mission','p-mission')}
  ${R('clock','Screen time','p-limits','',L.cap?`${L.cap} min a day`:'No daily limit')}${R('book','School','p-school','',(()=>{const s=k.school||{cls:[],hw:[]};return s.cls.length?s.cls.map(c=>c.cname).join(', ')+(s.hw.length?` · ${s.hw.filter(h=>h.done.some(x=>!x)).length} homework open`:''):'Join a class with a code from school'})())}${R('layers','Languages to learn','p-rooms','',(roomsOf(k).map(r=>roomOf(r).n.en).join(', '))||'None')}${lrow('quran','Quran surahs',k.qSet||nq?`${nq} approved`:'Al-Fatihah + last 10',`data-go="psurahs" data-prm='${JSON.stringify({pid:k.id})}'`)}
  ${lrow('lock','Child PIN',k.kpin?'Set · tap to reset':k.kpinNone?'No PIN':'Not set yet','id="kpinr"')}
  <label class="lrow" style="cursor:pointer"><span class="li">${AIC.voice}</span><span class="lt"><b>Game voice</b></span><input type="checkbox" id="gv" ${k.muted?'':'checked'} aria-label="Game voice"></label></div>
@@ -25056,7 +25061,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   if(st.v&&st.v!=='list'&&st.v!=='quiz')show(st.v);else list();
  }});
 ICO.careers='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg>';
-}</script><script>window.APPV="20261219-193742";
+}</script><script>window.APPV="20261221-130607";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}
