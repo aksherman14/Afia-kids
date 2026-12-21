@@ -1,0 +1,2147 @@
+{
+ "out": [
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.0[52]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 15 :: Al-Jazari was a Muslim inventor. What was he famous for building? => Clever machines and water clocks"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.1[18]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "25 vs 9 :: About how long does the Earth take to go once around the Sun? => One year (about 365 days)"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.1[30]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "39 vs 20 :: How do bees help plants? => They carry pollen from flower to flower"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.1[50]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 22 :: Ibn al-Haytham showed that we see things because… => Light travels from objects into our eyes"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.2[25]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "22 vs 5 :: Sound cannot travel through… => A vacuum (empty space)"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.2[31]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 10 :: Which living things break down dead plants and animals? => Decomposers such as fungi and bacteria"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.2[36]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "29 vs 12 :: What does the ozone layer protect us from? => Harmful ultraviolet (UV) rays"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.2[53]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 23 :: Ibn al-Nafis is famous for describing how blood… => Goes from the heart through the lungs and back"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.2[55]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 20 :: Ibn Sina wrote the \"Canon of Medicine\". What was it used for? => Teaching doctors for hundreds of years"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.3[6]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 11 :: What does pH measure? => How acidic or basic something is"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.3[25]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 28 :: Enzymes in the body act as… => Biological catalysts that speed up reactions"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.3[36]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 22 :: A catalyst… => Speeds up a reaction without being used up"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.3[52]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "33 vs 11 :: Ibn al-Nafis corrected the old idea that blood passes from one side of the heart to the other through… => Invisible holes in the heart wall"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.4[13]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "52 vs 18 :: Work done equals… => Force × distance moved in the direction of the force"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.4[22]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "37 vs 19 :: A convex (converging) lens… => Brings parallel light rays to a focus"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.4[32]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 21 :: Homeostasis means… => Keeping the body’s internal conditions stable"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.4[34]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "33 vs 15 :: Antibodies are made by… => White blood cells (B lymphocytes)"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.4[36]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 30 :: A vaccine protects you by… => Training the immune system to recognise a germ"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.4[40]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "61 vs 39 :: Hooke’s law says that the extension of a spring is… => Proportional to the force, up to the limit of proportionality"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.4[42]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "39 vs 17 :: Raising the temperature usually speeds up a reaction because particles… => Collide more often and with more energy"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.4[47]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "70 vs 16 :: Al-Jazari’s 1206 \"Book of Knowledge of Ingenious Mechanical Devices\" shows an early use of… => A crank and connecting rod to turn rotation into back-and-forth motion"
+  },
+  {
+   "bank": "SCIENCE",
+   "path": "SCIENCE.4[49]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "35 vs 14 :: Al-Khwarizmi’s books helped spread which number system to Europe? => The Hindu-Arabic numerals with zero"
+  },
+  {
+   "bank": "SCI_ISLAM",
+   "path": "SCI_ISLAM[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 15 :: Al-Jazari was a Muslim inventor. What was he famous for building? => Clever machines and water clocks"
+  },
+  {
+   "bank": "SCI_ISLAM",
+   "path": "SCI_ISLAM[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 22 :: Ibn al-Haytham showed that we see things because… => Light travels from objects into our eyes"
+  },
+  {
+   "bank": "SCI_ISLAM",
+   "path": "SCI_ISLAM[6]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 23 :: Ibn al-Nafis is famous for describing how blood… => Goes from the heart through the lungs and back"
+  },
+  {
+   "bank": "SCI_ISLAM",
+   "path": "SCI_ISLAM[8]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 20 :: Ibn Sina wrote the \"Canon of Medicine\". What was it used for? => Teaching doctors for hundreds of years"
+  },
+  {
+   "bank": "SCI_ISLAM",
+   "path": "SCI_ISLAM[11]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "33 vs 11 :: Ibn al-Nafis corrected the old idea that blood passes from one side of the heart to the other through… => Invisible holes in the heart wall"
+  },
+  {
+   "bank": "SCI_ISLAM",
+   "path": "SCI_ISLAM[13]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "70 vs 16 :: Al-Jazari’s 1206 \"Book of Knowledge of Ingenious Mechanical Devices\" shows an early use of… => A crank and connecting rod to turn rotation into back-and-forth motion"
+  },
+  {
+   "bank": "SCI_ISLAM",
+   "path": "SCI_ISLAM[15]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "35 vs 14 :: Al-Khwarizmi’s books helped spread which number system to Europe? => The Hindu-Arabic numerals with zero"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.0[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "39 vs 16 :: What do we say before we start reciting? => A‘udhu billahi min ash-shaytan ir-rajim"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.0[36]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 17 :: Did the Quran come down all in one day? => No, a little at a time over about 23 years"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.1[21]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "26 vs 10 :: What does the word “Quran” mean? => Recitation (reading aloud)"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.1[29]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 10 :: “Al-Kawthar” is the name of… => A river of great good given to the Prophet ﷺ"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.1[33]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "24 vs 7 :: “Al-An‘am” means… => Cattle (grazing animals)"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.1[40]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "29 vs 9 :: Surah Yasin is named after… => The two letters it opens with"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.3[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "41 vs 16 :: What is a \"hafiz\"? => Someone who has memorised the whole Quran"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.3[8]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 18 :: What is tafsir? => Explanation of the Quran’s meaning"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.3[14]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 25 :: The dots and vowel marks (harakat) in today’s Mushaf were… => Added later to help readers pronounce correctly"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.3[22]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "35 vs 13 :: A “hizb” is… => Half of a juz (a later reading aid)"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.3[29]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 19 :: Surah Ar-Rum opens by telling that the Romans would… => Win again after a defeat, within a few years"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.3[36]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "54 vs 24 :: What is “i‘jaz al-Quran”? => The Quran’s inimitability: no one can produce its like"
+  },
+  {
+   "bank": "QURANQ",
+   "path": "QURANQ.3[40]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "30 vs 14 :: What is a “qari”? => A skilled reciter of the Quran"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.0[2].qs[2]",
+   "issue": "\"of the above\"/\"both\" option (breaks when shuffled)",
+   "detail": "her right hand / her left hand / both hands / a big spoon only"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.0[9].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 16 :: Why does the camel drink so much? => It has not had a drink for many days"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[0].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 22 :: Why are bees important for food? => They carry pollen so plants make fruit"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[1].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 16 :: What does Aziz do at the stall? => Counts change and greets customers"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[2].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 17 :: Why do camels have wide, padded feet? => To walk on soft sand without sinking"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[2].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "58 vs 23 :: Why are camels called “ships of the desert”? => They carry goods across the desert, as ships cross the sea"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[3].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 23 :: Why is it night in some places? => That half of the Earth faces away from the sun"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[7].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 15 :: What is a caravan? => A group of merchants traveling together with camels"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[7].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 25 :: Why is it called the Silk Road? => Silk from China was one of the most wanted goods"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[7].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 20 :: Why did Samarkand and Bukhara grow rich? => Caravans stopped there to rest and trade"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[7].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 29 :: What is the main idea? => The Silk Road moved goods and ideas across Asia"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.1[9].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "49 vs 22 :: What is the main idea? => Ants survive by working together, each with a job"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[1].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 19 :: Why did al-Khwarizmi write his book? => To help people with real tasks like sharing inheritances"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[1].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "69 vs 24 :: What is the main idea? => Al-Khwarizmi’s work gave the world algebra and the idea of algorithms"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[2].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 12 :: What does a camera obscura make? => An upside-down picture on a wall"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[5].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "54 vs 31 :: What is the main idea? => Hexagons let bees use the least wax for the most space"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[6].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 17 :: What fed the Aral Sea with water? => The Amu Darya and Syr Darya rivers"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[6].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 18 :: Why did the sea begin to shrink? => River water was taken to grow cotton"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[6].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 19 :: What lesson does the author draw? => Using a resource carelessly can harm a whole region"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[7].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 14 :: Why does magma rise? => It is lighter than the solid rock around it"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[8].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 16 :: Who could be treated in these hospitals? => Rich and poor, local and foreign"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[8].qs[2]",
+   "issue": "\"of the above\"/\"both\" option (breaks when shuffled)",
+   "detail": "al-adudi in baghdad / al-mansuri in cairo / both at the same time / neither is dated"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.2[9].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "37 vs 20 :: What did Mansa Musa do after returning home? => Brought scholars and builders to Mali"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[0].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 31 :: What is the \"biological pump\"? => Carbon moving from surface life to the deep sea"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[0].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "57 vs 32 :: What trade-off does the passage describe? => Absorbing carbon helps the climate but acidifies seawater"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[1].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "55 vs 30 :: How did earlier scholars under al-Ma’mun measure the Earth? => By marching across a flat desert and watching the stars"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[1].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 24 :: What did al-Biruni do right after measuring the mountain’s height? => Climbed it and measured the dip of the horizon"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[1].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 26 :: In the passage, “dip” refers to… => How far below the level line the horizon appears"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[1].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 29 :: What is the author’s main point? => Clever mathematics can replace huge physical effort"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[2].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "70 vs 25 :: Why was the meridian arc built so large? => Larger instruments allow finer divisions and more precise measurements"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[2].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "52 vs 23 :: How was his catalogue different from many earlier ones? => His team observed the stars again instead of copying"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[3].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "57 vs 26 :: What makes a waqf different from most charity? => The property is kept and its income keeps funding a cause"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[3].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 23 :: What was Umar told to do with his land at Khaybar? => Keep the land and give its produce in charity"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[3].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "55 vs 23 :: What does “ongoing charity” mean in the context of the hadith? => Charity whose benefit continues after the giver’s death"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[3].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 21 :: What was the trustee’s role? => To manage the waqf according to the founder’s conditions"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[3].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 31 :: Why might communities today revive the waqf? => It provides lasting funding for education and healthcare"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[4].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "55 vs 20 :: Why can bacteria change so quickly? => They reproduce very fast, so small changes appear often"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[4].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 24 :: What is the passage mainly about? => How bacteria become resistant and how to slow it"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[5].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 24 :: What is the author’s overall view of desalination? => Necessary for dry regions but with real costs"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[5].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 22 :: Why does the author call saving water the cheapest source of “new” water? => Water not wasted does not need to be produced"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[6].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 26 :: Why did he include drawings of instruments? => So other surgeons could make and use them correctly"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[6].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "33 vs 15 :: In the passage, “encyclopedia” means… => A large work covering many topics"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[7].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 21 :: Why is little water lost in a qanat? => It flows underground, away from the hot sun"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[8].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 12 :: What is ‘asabiyyah, as used in the passage? => Group feeling or social solidarity"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[8].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "63 vs 26 :: According to Ibn Khaldun, why do rulers’ descendants lose strength? => Raised in comfort, they lose the hardship that built solidarity"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[8].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "60 vs 29 :: What did Ibn Khaldun criticize in other historians? => Repeating reports without testing whether they were possible"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[8].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "63 vs 38 :: Which statement best reflects the author’s balance in the last sentence? => He is admired as a forerunner, but his model’s reach is debated"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[9].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 26 :: Why might a reader of only one report be misled? => Each report shows only part of the picture"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[9].qs[0]",
+   "issue": "\"of the above\"/\"both\" option (breaks when shuffled)",
+   "detail": "each report shows only part of the picture / both reports are false / reports never use quotes / the factory does not exist"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[9].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "76 vs 35 :: According to the author, what does reading critically mean? => Asking who is speaking, what they can know and what evidence would settle it"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[9].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 26 :: What is the author’s main purpose? => To teach readers how to evaluate news reports"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[10].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "74 vs 43 :: Which sentence is an opinion rather than a fact? => “A ban is not a cure for every problem, but it gives students the chance…”"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[10].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 29 :: Why does the author mention that evidence on test scores is “still mixed”? => To be honest about the limits of the evidence"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[11].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 28 :: What question does the author want readers to ask about headlines? => Was this an experiment or only an observation?"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[12].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "52 vs 28 :: In the passage, a “half-life” is… => The time it takes for half of the carbon-14 to decay"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[12].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 27 :: Why can this method not date a 100,000-year-old bone? => Too little carbon-14 would be left to measure"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[12].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 30 :: Why are raw results calibrated with tree rings? => The amount of carbon-14 in the air has changed over time"
+  },
+  {
+   "bank": "READING",
+   "path": "READING.3[14].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "93 vs 39 :: What is the main idea of the passage? => Borrowed words follow patterns, change in their new language and must be traced with evidence"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.0[10].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 22 :: What happens at the end? => They give the last clean water to the plants"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.1[0].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 19 :: What happened after she founded the mosque? => It grew into a great place of learning"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.1[0].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 25 :: What can we infer about Fatima? => She cared about helping people for many years"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.1[2].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 24 :: Why did Tariq refuse the reward? => He did it because it was right, not for money"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.1[3].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 19 :: What does chlorophyll do? => Helps the leaf use sunlight to make food"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.1[4].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 19 :: What is the passage mostly about? => The steps that turn wheat into bread"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.1[5].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 25 :: Why is planting a tree a good deed? => Whatever people or animals eat from it counts as charity"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.1[7].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 19 :: What is a landfill? => A big hole in the ground where trash is buried"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.1[7].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "50 vs 22 :: Why does recycling paper save trees? => New paper comes from old paper instead of new wood"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.1[9].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "49 vs 23 :: What is a food bank? => A place that gives food to families who need help"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[0].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "27 vs 11 :: What did scholars at the House of Wisdom do with books from other lands? => Translated them into Arabic"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[0].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 24 :: Did the scholars only copy old ideas? => No, they checked, corrected and added to them"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[0].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 21 :: What is the main idea? => The House of Wisdom saved, improved and spread knowledge"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[1].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 6 :: What builds coral reefs? => Tiny animals called coral polyps"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[1].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 22 :: Why do reefs grow in sunny water? => The algae inside them need sunlight to make food"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[1].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 19 :: What is bleaching? => Corals pushing out their algae and turning white"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[1].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 22 :: Why are scientists interested in Red Sea corals? => Many seem able to survive warmer water"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[2].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 12 :: What did students study at Ulugh Beg’s madrasa? => The Quran, mathematics and astronomy"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[3].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 22 :: Who was Zubaydah? => The wife of the caliph Harun al-Rashid"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[3].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 18 :: Why does the author say “people say” about the warning? => It is a reported story, not a certain fact"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[4].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 19 :: What happens right after the blood picks up oxygen in the lungs? => It returns to the left side of the heart"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[4].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "37 vs 20 :: Why are valves compared to one-way doors? => They stop blood from flowing backward"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[5].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "39 vs 18 :: What was The Canon of Medicine? => A book that organized medical knowledge"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[5].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "52 vs 25 :: What shows that his book was important? => It was used to teach doctors in Europe for centuries"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[6].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "50 vs 16 :: What causes an earthquake? => Stuck rocks suddenly slipping and releasing energy"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[6].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "39 vs 15 :: What is a seismometer? => An instrument that measures earthquakes"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[6].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 21 :: Why do engineers design buildings that can bend? => Bending buildings are less likely to break and fall"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[7].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 20 :: What did he tell the seller to do? => Put the wet grain on top so people could see it"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[7].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 17 :: What was the job of a muhtasib? => Checking scales, weights and goods in markets"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[8].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 11 :: What are microplastics? => Tiny pieces of broken-down plastic"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[9].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 23 :: Why can screens make falling asleep harder? => Their bright light tells the brain it is daytime"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.2[9].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 23 :: What is the author’s purpose? => To explain why sleep matters and give tips"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[0].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "70 vs 35 :: What is the main idea? => Teen sleep problems have biological causes, and there are ways to help"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[1].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "63 vs 28 :: How did his military experience help him? => It taught him to manage materials, workers and difficult ground"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[2].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "69 vs 27 :: What is the main idea? => Desert life survives through special adaptations but is easily harmed"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[3].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "50 vs 29 :: Why did the new numerals eventually win over Roman numerals? => They made calculation easier for trade and science"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[3].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 28 :: Why are they called “Arabic numerals” in English? => Europeans learned them through the Arabic-speaking world"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[4].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 23 :: What are producers? => Organisms that capture sunlight to make sugars"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[4].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 22 :: Why are there far fewer large predators than plants? => Little energy reaches the top of the chain"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[4].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 24 :: What can you infer about growing crops for people to eat directly? => It uses land more efficiently for feeding people"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[4].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 22 :: Where does most energy go at each step? => Into living activities like moving and breathing"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[5].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "31 vs 15 :: What does each satellite broadcast? => Its position and the exact time"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[5].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "52 vs 28 :: Why are four or more satellites needed? => To find a single point and correct the phone’s clock"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[5].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 25 :: What is the main idea? => GPS finds location by precisely timing satellite signals"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[6].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "71 vs 22 :: What is the “tragedy of the commons”? => Overuse of a shared resource because each person gains from taking more"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[6].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "59 vs 28 :: What did Garrett Hardin argue? => Only private ownership or government control could solve it"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[6].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "77 vs 38 :: How did Elinor Ostrom’s research challenge Hardin? => She found communities that managed shared resources well with their own rules"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[6].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "54 vs 30 :: What is the author’s overall conclusion? => Cooperation is possible but needs trust and fair rules"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[7].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "80 vs 29 :: What is the placebo effect? => Feeling better after a treatment with no active medicine, because of expectation"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[7].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "59 vs 28 :: Why does a group reporting less pain prove little by itself? => They might have improved anyway or because they expected to"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[7].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "59 vs 36 :: Why are doctors also kept “blind” in a double-blind trial? => Their expectations could influence how results are recorded"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[7].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "74 vs 38 :: Why are some new drugs compared with an existing treatment instead of a placebo? => It would be unethical to withhold a proven treatment for a serious disease"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[7].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "70 vs 35 :: What is the main purpose of the passage? => To explain how fair tests separate real drug effects from expectations"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[8].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "64 vs 32 :: What is the author’s main claim? => City centers should be redesigned around people rather than cars"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[8].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 29 :: How does the author handle objections? => Acknowledges them and proposes ways to address them"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[9].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 26 :: Why might a headline prefer “doubles your risk”? => It sounds more alarming and attracts attention"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[9].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "49 vs 27 :: What does “number needed to treat” describe? => How many must take a treatment for one to benefit"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[9].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 26 :: What is the author’s main purpose? => To help readers interpret risk statistics wisely"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[10].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "49 vs 26 :: Why might some dates and details be unreliable? => The account was dictated years after the journeys"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[11].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "53 vs 31 :: In the passage, “self-selection” means… => People with strong opinions are more likely to answer"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[11].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 21 :: Why might the council’s followers not represent all students? => They may be unusually active in school life"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[11].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "49 vs 33 :: Which change would make the survey fairer? => Choosing students at random from the whole school"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[11].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "77 vs 41 :: What is the author’s main point? => A percentage can look precise but mislead if the sample or question is biased"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[12].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "67 vs 29 :: What did Galen teach about blood in the heart? => It passed through invisible pores in the wall between the two sides"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[12].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "59 vs 28 :: What reason did Ibn al-Nafis give for rejecting Galen’s idea? => The wall between the two sides is thick and has no passages"
+  },
+  {
+   "bank": "READING_QUIZ",
+   "path": "READING_QUIZ.3[12].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "76 vs 35 :: What lesson does the author draw? => An authority can be questioned when reasoning and evidence point another way"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.0[2].qs[2]",
+   "issue": "\"of the above\"/\"both\" option (breaks when shuffled)",
+   "detail": "her right hand / her left hand / both hands / a big spoon only"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.0[9].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 16 :: Why does the camel drink so much? => It has not had a drink for many days"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[0].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 22 :: Why are bees important for food? => They carry pollen so plants make fruit"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[1].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 16 :: What does Aziz do at the stall? => Counts change and greets customers"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[2].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 17 :: Why do camels have wide, padded feet? => To walk on soft sand without sinking"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[2].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "58 vs 23 :: Why are camels called “ships of the desert”? => They carry goods across the desert, as ships cross the sea"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[3].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 23 :: Why is it night in some places? => That half of the Earth faces away from the sun"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[7].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 15 :: What is a caravan? => A group of merchants traveling together with camels"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[7].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 25 :: Why is it called the Silk Road? => Silk from China was one of the most wanted goods"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[7].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 20 :: Why did Samarkand and Bukhara grow rich? => Caravans stopped there to rest and trade"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[7].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 29 :: What is the main idea? => The Silk Road moved goods and ideas across Asia"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.1[9].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "49 vs 22 :: What is the main idea? => Ants survive by working together, each with a job"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[1].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 19 :: Why did al-Khwarizmi write his book? => To help people with real tasks like sharing inheritances"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[1].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "69 vs 24 :: What is the main idea? => Al-Khwarizmi’s work gave the world algebra and the idea of algorithms"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[2].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 12 :: What does a camera obscura make? => An upside-down picture on a wall"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[5].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "54 vs 31 :: What is the main idea? => Hexagons let bees use the least wax for the most space"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[6].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 17 :: What fed the Aral Sea with water? => The Amu Darya and Syr Darya rivers"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[6].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 18 :: Why did the sea begin to shrink? => River water was taken to grow cotton"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[6].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 19 :: What lesson does the author draw? => Using a resource carelessly can harm a whole region"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[7].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 14 :: Why does magma rise? => It is lighter than the solid rock around it"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[8].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 16 :: Who could be treated in these hospitals? => Rich and poor, local and foreign"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[8].qs[2]",
+   "issue": "\"of the above\"/\"both\" option (breaks when shuffled)",
+   "detail": "al-adudi in baghdad / al-mansuri in cairo / both at the same time / neither is dated"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.2[9].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "37 vs 20 :: What did Mansa Musa do after returning home? => Brought scholars and builders to Mali"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[0].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 31 :: What is the \"biological pump\"? => Carbon moving from surface life to the deep sea"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[0].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "57 vs 32 :: What trade-off does the passage describe? => Absorbing carbon helps the climate but acidifies seawater"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[1].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "55 vs 30 :: How did earlier scholars under al-Ma’mun measure the Earth? => By marching across a flat desert and watching the stars"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[1].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 24 :: What did al-Biruni do right after measuring the mountain’s height? => Climbed it and measured the dip of the horizon"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[1].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 26 :: In the passage, “dip” refers to… => How far below the level line the horizon appears"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[1].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 29 :: What is the author’s main point? => Clever mathematics can replace huge physical effort"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[2].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "70 vs 25 :: Why was the meridian arc built so large? => Larger instruments allow finer divisions and more precise measurements"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[2].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "52 vs 23 :: How was his catalogue different from many earlier ones? => His team observed the stars again instead of copying"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[3].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "57 vs 26 :: What makes a waqf different from most charity? => The property is kept and its income keeps funding a cause"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[3].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 23 :: What was Umar told to do with his land at Khaybar? => Keep the land and give its produce in charity"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[3].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "55 vs 23 :: What does “ongoing charity” mean in the context of the hadith? => Charity whose benefit continues after the giver’s death"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[3].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 21 :: What was the trustee’s role? => To manage the waqf according to the founder’s conditions"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[3].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 31 :: Why might communities today revive the waqf? => It provides lasting funding for education and healthcare"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[4].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "55 vs 20 :: Why can bacteria change so quickly? => They reproduce very fast, so small changes appear often"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[4].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 24 :: What is the passage mainly about? => How bacteria become resistant and how to slow it"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[5].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 24 :: What is the author’s overall view of desalination? => Necessary for dry regions but with real costs"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[5].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 22 :: Why does the author call saving water the cheapest source of “new” water? => Water not wasted does not need to be produced"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[6].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 26 :: Why did he include drawings of instruments? => So other surgeons could make and use them correctly"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[6].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "33 vs 15 :: In the passage, “encyclopedia” means… => A large work covering many topics"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[7].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 21 :: Why is little water lost in a qanat? => It flows underground, away from the hot sun"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[8].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 12 :: What is ‘asabiyyah, as used in the passage? => Group feeling or social solidarity"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[8].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "63 vs 26 :: According to Ibn Khaldun, why do rulers’ descendants lose strength? => Raised in comfort, they lose the hardship that built solidarity"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[8].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "60 vs 29 :: What did Ibn Khaldun criticize in other historians? => Repeating reports without testing whether they were possible"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[8].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "63 vs 38 :: Which statement best reflects the author’s balance in the last sentence? => He is admired as a forerunner, but his model’s reach is debated"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[9].qs[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 26 :: Why might a reader of only one report be misled? => Each report shows only part of the picture"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[9].qs[0]",
+   "issue": "\"of the above\"/\"both\" option (breaks when shuffled)",
+   "detail": "each report shows only part of the picture / both reports are false / reports never use quotes / the factory does not exist"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[9].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "76 vs 35 :: According to the author, what does reading critically mean? => Asking who is speaking, what they can know and what evidence would settle it"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[9].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 26 :: What is the author’s main purpose? => To teach readers how to evaluate news reports"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[10].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "74 vs 43 :: Which sentence is an opinion rather than a fact? => “A ban is not a cure for every problem, but it gives students the chance…”"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[10].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 29 :: Why does the author mention that evidence on test scores is “still mixed”? => To be honest about the limits of the evidence"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[11].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 28 :: What question does the author want readers to ask about headlines? => Was this an experiment or only an observation?"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[12].qs[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "52 vs 28 :: In the passage, a “half-life” is… => The time it takes for half of the carbon-14 to decay"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[12].qs[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 27 :: Why can this method not date a 100,000-year-old bone? => Too little carbon-14 would be left to measure"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[12].qs[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 30 :: Why are raw results calibrated with tree rings? => The amount of carbon-14 in the air has changed over time"
+  },
+  {
+   "bank": "READING_PRACTICE",
+   "path": "READING_PRACTICE.3[14].qs[4]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "93 vs 39 :: What is the main idea of the passage? => Borrowed words follow patterns, change in their new language and must be traced with evidence"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.prophet.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "63 vs 21 :: How did he end the argument about the Black Stone? => He put it on a cloth and a leader from each tribe held a corner"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.prophet.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 22 :: What did he do when he returned to Makkah years later? => He forgave the people who had hurt him"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.khadijah.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 25 :: What did Khadijah do when he came home frightened? => She wrapped him in a cloak and comforted him"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.khadijah.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "39 vs 20 :: How did she help during the boycott of Banu Hashim? => Her wealth helped sustain the community"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.abubakr.little[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "37 vs 18 :: What does As-Siddiq mean? => The one who always believes the truth"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.abubakr.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 14 :: What did he return to the public treasury? => What he had received as a salary"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.umar.little[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "41 vs 17 :: What did Umar do at night? => Walked the streets to see who needed help"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.umar.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 14 :: What does Al-Faruq mean? => The one who separates right from wrong"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.umar.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 20 :: What did Umar organise to run the state? => A public treasury and registers for stipends"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.umar.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "58 vs 15 :: What did he give the people of Jerusalem? => Guarantees for their lives, property and places of worship"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.fatima-fihri.little[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "37 vs 8 :: What did she build with her money? => A big mosque for praying and learning"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.fatima-fihri.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "57 vs 14 :: What is special about that place today? => It is still open and one of the oldest places of learning"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.fatima-fihri.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 15 :: What is sadaqah jariyah? => Ongoing charity that keeps benefiting people"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.fatima-fihri.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 17 :: What do historians note about Fatima’s life? => Much is known only through later sources"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.khwarizmi.little[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 7 :: Where did al-Khwarizmi come from? => Khwarazm, now part of Uzbekistan"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.khwarizmi.little[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 9 :: Where did he work? => At a big library called the House of Wisdom"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.khwarizmi.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "37 vs 18 :: How did he solve problems with unknown numbers? => By balancing both sides, like a scale"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.khwarizmi.young[1]",
+   "issue": "\"of the above\"/\"both\" option (breaks when shuffled)",
+   "detail": "by balancing both sides, like a scale / by guessing / by asking a friend"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.khwarizmi.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 18 :: What did “al-muqabala” mean? => Cancelling equal terms on both sides"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.khwarizmi.older[0]",
+   "issue": "\"of the above\"/\"both\" option (breaks when shuffled)",
+   "detail": "cancelling equal terms on both sides / multiplying by ten / drawing a circle"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.bukhari.little[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "28 vs 8 :: What did he love learning as a boy? => The sayings of the Prophet ﷺ"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.bukhari.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "26 vs 10 :: What did he do with each saying for his book? => Checked it again and again"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.bukhari.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 24 :: What did he check about each report? => Who passed it on and whether they were honest"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.bukhari.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 20 :: What is an isnad? => The chain of people who passed on a report"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.bukhari.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "24 vs 7 :: Where did he die? => Khartank, near Samarkand"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ibnsina.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "28 vs 12 :: What reward did he get? => Reading in the royal library"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ibnsina.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "55 vs 25 :: How did he say a remedy should be tested? => On a simple case, checking if the effect was consistent"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ibnsina.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "68 vs 21 :: Why do Muslims honour him above all as a physician? => Later scholars criticised some of his ideas about Allah and the soul"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.salahuddin.little[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 14 :: What was Salahuddin famous for? => Being fair, even to people not on his side"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.salahuddin.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 17 :: Why was his funeral surprising? => He did not leave enough money to pay for it"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.salahuddin.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "67 vs 28 :: What did the truce of 1192 allow? => Jerusalem stayed in Muslim hands and Christian pilgrims could visit"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.battuta.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "49 vs 27 :: What do historians debate about the Rihla? => Some parts may be rebuilt from memory or borrowed"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.sinan.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "28 vs 11 :: What do the mosques he built have? => Huge domes and tall minarets"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.edhi.little[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 22 :: What did Edhi’s mother tell him to do with his money? => Spend half and give half to someone in need"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.edhi.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "41 vs 7 :: What did Edhi place outside his centres? => Cradles for babies who might be abandoned"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ali.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "49 vs 14 :: How did he spend his life? => Helping people in need and visiting sick children"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ali.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "85 vs 27 :: Why does this story focus on his faith and charity? => Many scholars discourage boxing because the Prophet ﷺ said to avoid striking the face"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ali.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "39 vs 14 :: What humanitarian work did he do? => Hunger relief and helping free hostages"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.aishah.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 16 :: Who came to learn from her? => Many people, even great Companions"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.nusaybah.little[2]",
+   "issue": "\"of the above\"/\"both\" option (breaks when shuffled)",
+   "detail": "a verse about both men and women / a storm / a letter from a king"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.nusaybah.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "48 vs 21 :: Who were the Ansar? => The people of Madinah who welcomed the Prophet ﷺ"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.nusaybah.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "26 vs 8 :: Where did the group from Madinah meet the Prophet ﷺ? => At al-‘Aqabah, near Makkah"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.nusaybah.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "60 vs 17 :: What is told about her at Uhud? => She brought water to the wounded and protected the Prophet ﷺ"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.nusaybah.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "66 vs 29 :: What does her question show? => A believer who took the Quran personally and asked with confidence"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ali-talib.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 19 :: What did the Prophet ﷺ teach them to say before sleeping? => SubhanAllah, Alhamdulillah and Allahu Akbar"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ali-talib.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "54 vs 17 :: Why did Ali stay behind in Makkah for a few days? => To give back things people had left with the Prophet ﷺ"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ali-talib.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 15 :: What did the Prophet ﷺ tell Ali at the time of Tabuk? => That Ali was to him as Harun was to Musa"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.four-imams.little[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 14 :: What did they study carefully? => The Quran and the sayings of the Prophet ﷺ"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.four-imams.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "46 vs 16 :: What is al-Risala known for? => Principles for deriving rulings (usul al-fiqh)"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.four-imams.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 14 :: What did Ahmad do during the Mihnah? => Stayed patient and firm through imprisonment"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.biruni.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "26 vs 8 :: What did he measure from the mountain? => How far the horizon dipped"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.tirmidhi.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 9 :: What did his second book tell about? => The Prophet’s ﷺ manners, clothes, food and life"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.tirmidhi.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "55 vs 18 :: What did he explain after many hadith? => How strong its chain was and which scholars acted on it"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.tirmidhi.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "55 vs 19 :: What is al-Shama’il about? => The Prophet’s ﷺ character, habits, clothing and manners"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.tirmidhi.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "35 vs 18 :: What is told about his later years? => He lost his sight but kept teaching"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.tirmidhi.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "45 vs 17 :: What did “hasan” mean in his grading? => Good reports a little below the highest grade"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.tirmidhi.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 16 :: Why do students read al-Shama’il? => To know the Prophet ﷺ through words rather than pictures"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.maturidi.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 10 :: What does the Quran ask us to think about? => The sky, the earth and ourselves"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.maturidi.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "63 vs 14 :: What is aqidah? => What Muslims believe about Allah, His prophets and the Last Day"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.maturidi.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 18 :: What is Transoxiana? => The land between the Amu Darya and Syr Darya rivers"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ulughbeg.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "20 vs 4 :: How many stars did his team list? => More than a thousand"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ulughbeg.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "37 vs 13 :: What was the observatory’s main instrument? => A huge curved arc set into the ground"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ulughbeg.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "51 vs 11 :: What was the Zij-i Sultani? => Astronomical tables with a catalogue of 1,018 stars"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.fatih.little[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 21 :: What clever plan did he make? => Pulling ships over a hill on wooden rollers"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.fatih.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 13 :: What did he build there? => A mosque, schools and a hospital"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.fatih.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 16 :: How did he treat the Christians and Jews of the city? => Promised them safety and let them keep their own leaders"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.fatih.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "58 vs 22 :: What did the Fatih complex include? => Eight madrasas, a hospital, a library and a public kitchen"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.adam.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 13 :: What did Adam and Hawwa do after their mistake? => Felt sorry and asked Allah to forgive them"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.adam.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 20 :: What did Iblis claim? => He was better because he was made from fire"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.adam.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "31 vs 14 :: What is the right response to a mistake, according to the story? => Humility and returning to Allah"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.idris.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 13 :: What do we learn mattered most about Idris? => He was truthful, patient and close to Allah"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.idris.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "28 vs 10 :: How does the Quran describe him? => A man of truth and a prophet"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.idris.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "54 vs 16 :: How do scholars treat later stories about Idris? => With caution, because they come from outside the Quran"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.idris.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 9 :: What is Idris remembered for? => His character: truthfulness and patience"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.nuh.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "39 vs 20 :: Who went inside the ark? => Nuh, the believers and pairs of animals"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.nuh.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 22 :: What did Allah teach Nuh about true family? => It is bound by faith and righteous deeds"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.nuh.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 17 :: What does the story teach? => Patience in calling to good, and trust in Allah"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.hud.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "29 vs 8 :: What does the story warn against? => Arrogance in power and wealth"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.salih.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 21 :: How was the water shared? => She drank one day and the people another"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.salih.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "68 vs 23 :: What does the story teach about a community? => It can share responsibility when it encourages or excuses wrongdoing"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ibrahim.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 16 :: What did his reflection on the star, moon and sun show? => Whatever sets and disappears cannot be God"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.lut.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 13 :: What did the angels tell Lut to do? => Leave at night and not look back"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ismail.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "27 vs 5 :: What did Ismail’s answer to his father show? => Patience and trust in Allah"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ishaq.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 7 :: What is the story about? => Hope and Allah’s power beyond what we expect"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yaqub.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "49 vs 14 :: What is “sabrun jamil”? => Beautiful patience, without complaining to people"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yusuf.little[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "34 vs 12 :: What did Yusuf see bowing in his dream? => The sun, the moon and eleven stars"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yusuf.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 18 :: What did the king’s dream mean? => Seven good harvests, then seven years of hunger"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yusuf.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "28 vs 12 :: What job did the king give Yusuf? => In charge of the food stores"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yusuf.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 8 :: What did Yusuf insist on before leaving prison? => That his innocence be shown publicly"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yusuf.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "50 vs 7 :: What does the story teach? => Patience, integrity, wise planning and forgiveness"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ayyub.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 15 :: What did Ayyub do during his long illness? => Called out to Allah gently, without blaming Him"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ayyub.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "41 vs 16 :: How did Ayyub act through all his trials? => He stayed patient and did not blame Allah"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ayyub.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "54 vs 30 :: What does patience mean in Ayyub’s story? => Turning to Allah with hope, not pretending not to hurt"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ayyub.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 9 :: How is his prayer described? => Gentle: he describes his state and praises Allah’s mercy"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.shuayb.little[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 18 :: How did the people of Madyan cheat? => They gave people less than they paid for"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.shuayb.little[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "25 vs 8 :: Who did Allah save? => Shu‘ayb and the believers"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.shuayb.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "57 vs 19 :: What did the people ask him mockingly? => “Does your prayer tell you to change how we do business?”"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.shuayb.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "30 vs 14 :: What did Shu‘ayb say he intended? => Reform, as much as he was able"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.shuayb.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "39 vs 23 :: What lesson is there for marketplaces today? => Be honest in work and trade, online too"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.musa.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 8 :: What did Pharaoh’s magicians do after seeing Musa’s staff? => Believed and refused to take it back"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.harun.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "33 vs 12 :: What did Harun fear? => Causing division among the people"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.dhulkifl.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "66 vs 17 :: What may his name mean? => “The one with a share” or “the one who fulfilled a responsibility”"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.dhulkifl.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "47 vs 20 :: What do scholars say about him? => Many say a prophet, others a very righteous man"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.dhulkifl.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "36 vs 17 :: Why did scholars differ about who he was? => The Quran gives no story of his life"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.dhulkifl.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "40 vs 6 :: In one view, what is the “kifl” he took on? => A responsibility he fulfilled faithfully"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.dhulkifl.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "82 vs 27 :: What lesson does his mention teach? => Allah honours patience and righteousness, even when people do not know the details"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.dawud.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "29 vs 10 :: How did Dawud earn his food? => By working with his own hands"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.dawud.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "78 vs 25 :: What did the faithful few say when facing a large army? => “How many a small company has overcome a large company by permission of Allah”"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.sulayman.little[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 17 :: What did the little ant tell the other ants? => Go into your homes so you are not stepped on"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.sulayman.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "56 vs 21 :: How did Sulayman’s letter begin? => “In the name of Allah, the Most Merciful, the Most Kind”"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.sulayman.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "53 vs 23 :: What does the story show? => Power used with gratitude, justice and wise diplomacy"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ilyas.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "30 vs 8 :: Who believed? => Some sincere servants of Allah"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ilyas.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "33 vs 10 :: How does the Quran describe Ilyas? => One of Allah’s believing servants"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ilyas.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "31 vs 10 :: Where was Ba‘l worshipped? => Widely in the ancient Near East"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ilyas.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "27 vs 9 :: What reward does the story mention? => Being remembered with peace"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.ilyas.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 14 :: What is the call of his story? => To return from created things to the Creator"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.alyasa.little[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 15 :: What does Allah tell us about him? => Allah guided him and he was among the best"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yunus.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "50 vs 21 :: What is special about his people in the Quran? => They turned back as a whole before punishment fell"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.zakariya.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "43 vs 19 :: What was Zakariya’s sign? => He could not speak to people for three days"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.zakariya.older[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "32 vs 9 :: What did he fear for? => The future of his family’s faith"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.zakariya.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "44 vs 28 :: What does the story teach? => Pray with hope even when it seems impossible"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yahya.young[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "33 vs 5 :: How does the Quran describe Yahya? => Gentle, pure and mindful of Allah"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yahya.young[1]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "23 vs 6 :: What was Yahya never? => Arrogant or disobedient"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yahya.young[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "68 vs 20 :: On which days does Allah send peace on Yahya? => The day he was born, the day he dies, and the day he is raised alive"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.yahya.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "53 vs 28 :: What does Yahya’s life show young people? => They can be strong in faith and kind to their parents"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.isa.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 16 :: Which miracle with clay is mentioned? => He made a bird from clay that became alive"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.isa.older[2]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "38 vs 9 :: How do Muslims honour Isa? => As one of the five greatest messengers"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "STORYQ.muhammad.older[0]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "60 vs 24 :: What did every earlier prophet teach? => Worship Allah alone and live with justice and good character"
+  },
+  {
+   "bank": "ORB_Q",
+   "path": "ORB_Q[3]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "42 vs 15 :: Space missions fly close to planets on purpose (a “gravity assist”). Why? => To change speed and direction without fuel"
+  },
+  {
+   "bank": "ORB_Q",
+   "path": "ORB_Q[7]",
+   "issue": "correct option is conspicuously longest",
+   "detail": "86 vs 45 :: What is the difference between astronomy and astrology? => Astronomy measures how the sky really moves; astrology claims stars decide your future"
+  },
+  {
+   "bank": "STORYQ",
+   "path": "*",
+   "issue": "info: correct-position distribution",
+   "detail": "147,147,147,0"
+  }
+ ],
+ "nItems": {
+  "SCIENCE": 268,
+  "SCI_ISLAM": 17,
+  "QURANQ": 166,
+  "READING": 210,
+  "READING_QUIZ": 201,
+  "READING_PRACTICE": 210,
+  "STORYQ": 441,
+  "ORB_Q": 8,
+  "WC_Q": 11,
+  "TL_order": 40,
+  "VOCAB": 179
+ }
+}

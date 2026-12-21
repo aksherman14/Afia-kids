@@ -1,0 +1,689 @@
+[
+{
+"id": "storycheck",
+"age": 5,
+"checks": [
+[
+"story list shows stories",
+true,
+49
+],
+[
+"story 0: 3 questions",
+true,
+3
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q3 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q3 feedback matches key",
+true,
+"fb ok"
+],
+[
+"results score = correct",
+true,
+"2 of 3 correct\n\nStars earned: 2\n\nReview what you missed\nWhat did people call Muhammad ﷺ?\n\nYour answe"
+],
+[
+"story 48: 3 questions",
+true,
+3
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q3 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q3 feedback matches key",
+true,
+"fb ok"
+],
+[
+"results score = correct",
+true,
+"2 of 3 correct\n\nStars earned: 2\n\nReview what you missed\nWhat does the Quran call Muhammad ﷺ?\n\nYour a"
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"leave mid-quiz and reopen keeps progress",
+true,
+"Khadijah bint Khuwaylid (may Allah be pleased with her)\nQuestion 2 of 3\n\nWhy did she choose Muhammad ﷺ to lead her trip?"
+],
+[
+"no JS errors",
+true,
+[]
+]
+],
+"errs": []
+},
+{
+"id": "review",
+"age": 5,
+"checks": [
+[
+"review queue seeded from earlier misses",
+true,
+8
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q3 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q3 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q4 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q4 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q5 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q5 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q6 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q6 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q7 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q7 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q8 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q8 feedback matches key",
+true,
+"fb ok"
+],
+[
+"results score = correct",
+true,
+"7 of 8 correct\n\nStars earned: 28\n\nReview what you missed\nWhat work did Khadijah do?\n\nYour answer: Sh"
+],
+[
+"after review, items answered right are no longer due today",
+true,
+0
+],
+[
+"no JS errors",
+true,
+[]
+]
+],
+"errs": []
+},
+{
+"id": "storycheck",
+"age": 9,
+"checks": [
+[
+"story list shows stories",
+true,
+49
+],
+[
+"story 0: 3 questions",
+true,
+3
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q3 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q3 feedback matches key",
+true,
+"fb ok"
+],
+[
+"results score = correct",
+true,
+"2 of 3 correct\n\nStars earned: 2\n\nReview what you missed\nHow did he end the argument about the Black "
+],
+[
+"story 48: 3 questions",
+true,
+3
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q3 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q3 feedback matches key",
+true,
+"fb ok"
+],
+[
+"results score = correct",
+true,
+"2 of 3 correct\n\nStars earned: 2\n\nReview what you missed\nOver how many years did he receive the Quran"
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"leave mid-quiz and reopen keeps progress",
+true,
+"Khadijah bint Khuwaylid (may Allah be pleased with her)\nQuestion 2 of 3\n\nWhat did Khadijah do when he came home frighten"
+],
+[
+"no JS errors",
+true,
+[]
+]
+],
+"errs": []
+},
+{
+"id": "review",
+"age": 9,
+"checks": [
+[
+"review queue seeded from earlier misses",
+true,
+8
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q3 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q3 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q4 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q4 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q5 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q5 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q6 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q6 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q7 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q7 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q8 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q8 feedback matches key",
+true,
+"fb ok"
+],
+[
+"results score = correct",
+true,
+"7 of 8 correct\n\nStars earned: 28\n\nReview what you missed\nWhat did Khadijah do when he came home frig"
+],
+[
+"after review, items answered right are no longer due today",
+true,
+0
+],
+[
+"no JS errors",
+true,
+[]
+]
+],
+"errs": []
+},
+{
+"id": "storycheck",
+"age": 15,
+"checks": [
+[
+"story list shows stories",
+true,
+49
+],
+[
+"story 0: 3 questions",
+true,
+3
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q3 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q3 feedback matches key",
+true,
+"fb ok"
+],
+[
+"results score = correct",
+true,
+"2 of 3 correct\n\nStars earned: 2\n\nReview what you missed\nWho was the first to believe him?\n\nYour answ"
+],
+[
+"story 48: 3 questions",
+true,
+3
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q3 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q3 feedback matches key",
+true,
+"fb ok"
+],
+[
+"results score = correct",
+true,
+"2 of 3 correct\n\nStars earned: 2\n\nReview what you missed\nWhat did every earlier prophet teach?\n\nYour "
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"leave mid-quiz and reopen keeps progress",
+true,
+"Khadijah bint Khuwaylid (may Allah be pleased with her)\nQuestion 2 of 3\n\nWho did she take him to after the first revelat"
+],
+[
+"no JS errors",
+true,
+[]
+]
+],
+"errs": []
+},
+{
+"id": "review",
+"age": 15,
+"checks": [
+[
+"review queue seeded from earlier misses",
+true,
+8
+],
+[
+"Q1 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q1 feedback matches key",
+true,
+"fb bad"
+],
+[
+"Q2 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q2 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q3 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q3 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q4 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q4 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q5 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q5 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q6 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q6 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q7 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q7 feedback matches key",
+true,
+"fb ok"
+],
+[
+"Q8 options rendered = key",
+true,
+"(3, 3)"
+],
+[
+"Q8 feedback matches key",
+true,
+"fb ok"
+],
+[
+"results score = correct",
+true,
+"7 of 8 correct\n\nStars earned: 28\n\nReview what you missed\nWho was the first to believe him?\n\nYour ans"
+],
+[
+"after review, items answered right are no longer due today",
+true,
+0
+],
+[
+"no JS errors",
+true,
+[]
+]
+],
+"errs": []
+}
+]

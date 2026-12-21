@@ -1,0 +1,2042 @@
+[
+{
+"id": "garage",
+"title": "Puzzle Garage",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "trails",
+"title": "Number Trails",
+"kind": "game",
+"subj": "Math",
+"ages": [
+3,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "memory",
+"title": "Memory",
+"kind": "game",
+"subj": "Language",
+"ages": [
+3,
+99
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,langs,ages"
+},
+{
+"id": "spelling",
+"title": "Spelling",
+"kind": "game",
+"subj": "Language",
+"ages": [
+4,
+12
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,langs,ages"
+},
+{
+"id": "balance",
+"title": "Balance Scale",
+"kind": "game",
+"subj": "Math",
+"ages": [
+5,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "bakery",
+"title": "Bakery Orders",
+"kind": "game",
+"subj": "Math",
+"ages": [
+6,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "rocket",
+"title": "Number Line Rocket",
+"kind": "game",
+"subj": "Math",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "market",
+"title": "Market Stall",
+"kind": "game",
+"subj": "Money",
+"ages": [
+5,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "camel",
+"title": "Camel to the Oasis",
+"kind": "game",
+"subj": "Coding",
+"ages": [
+4,
+16
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "sudoku",
+"title": "Sudoku",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+4,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "hanoi",
+"title": "Tower of Hanoi",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+6,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "patterns",
+"title": "Pattern Builder",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+3,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "timeline",
+"title": "Timeline",
+"kind": "game",
+"subj": "History",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "foodchain",
+"title": "Food Chain",
+"kind": "game",
+"subj": "Science",
+"ages": [
+5,
+12
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "circuit",
+"title": "Light the Lamp",
+"kind": "game",
+"subj": "Science",
+"ages": [
+6,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "plantlab",
+"title": "Plant Lab",
+"kind": "game",
+"subj": "Science",
+"ages": [
+6,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "snake",
+"title": "Snake",
+"kind": "game",
+"subj": "Action",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,ages"
+},
+{
+"id": "archery",
+"title": "Archery",
+"kind": "game",
+"subj": "Action",
+"ages": [
+4,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,ages"
+},
+{
+"id": "stack",
+"title": "Tower Stack",
+"kind": "game",
+"subj": "Action",
+"ages": [
+4,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,ages"
+},
+{
+"id": "merge",
+"title": "Fruit Merge",
+"kind": "game",
+"subj": "Action",
+"ages": [
+4,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,ages"
+},
+{
+"id": "gaterunner",
+"title": "Caravan Gate Runner",
+"kind": "game",
+"subj": "Action",
+"ages": [
+6,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,t4,d4,ages"
+},
+{
+"id": "lettercatch",
+"title": "Letter Catch",
+"kind": "game",
+"subj": "Action",
+"ages": [
+3,
+7
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,t4,d4,ages"
+},
+{
+"id": "redlantern",
+"title": "Red Lantern, Green Lantern",
+"kind": "game",
+"subj": "Action",
+"ages": [
+4,
+10
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,t4,d4,ages"
+},
+{
+"id": "orbitlab",
+"title": "Orbit Lab",
+"kind": "game",
+"subj": "Action",
+"ages": [
+10,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,t4,d4,ages"
+},
+{
+"id": "girihbreaker",
+"title": "Girih Breaker",
+"kind": "game",
+"subj": "Action",
+"ages": [
+8,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,t4,d4,ages"
+},
+{
+"id": "familypaddle",
+"title": "Family Paddle",
+"kind": "game",
+"subj": "Action",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,t4,d4,ages"
+},
+{
+"id": "patternturtle",
+"title": "Pattern Turtle",
+"kind": "game",
+"subj": "Coding",
+"ages": [
+9,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "cipherlab",
+"title": "Al-Kindi's Cipher Lab",
+"kind": "game",
+"subj": "Coding",
+"ages": [
+8,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "binarylanterns",
+"title": "Binary Lanterns",
+"kind": "game",
+"subj": "Coding",
+"ages": [
+7,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "algorithmbazaar",
+"title": "Algorithm Bazaar",
+"kind": "game",
+"subj": "Coding",
+"ages": [
+9,
+16
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "ibnbattuta",
+"title": "Ibn Battuta’s Journey",
+"kind": "game",
+"subj": "Geography",
+"ages": [
+8,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "treasuremap",
+"title": "Treasure Map: Compass & Grid",
+"kind": "game",
+"subj": "Geography",
+"ages": [
+5,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "countrypuzzle",
+"title": "Country Puzzle",
+"kind": "game",
+"subj": "Geography",
+"ages": [
+6,
+12
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "thennow",
+"title": "Then & Now",
+"kind": "game",
+"subj": "History",
+"ages": [
+4,
+7
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "whoami",
+"title": "Who Am I?",
+"kind": "game",
+"subj": "History",
+"ages": [
+8,
+15
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "historydetective",
+"title": "History Detective",
+"kind": "game",
+"subj": "History",
+"ages": [
+13,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "packtrip",
+"title": "Pack for the Trip",
+"kind": "game",
+"subj": "Geography",
+"ages": [
+6,
+10
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "sentencebuilder",
+"title": "Sentence Builder",
+"kind": "game",
+"subj": "Language",
+"ages": [
+6,
+14
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "wordsorter",
+"title": "Word Sorter",
+"kind": "game",
+"subj": "Language",
+"ages": [
+7,
+13
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "dailyword",
+"title": "Daily Word",
+"kind": "game",
+"subj": "Language",
+"ages": [
+9,
+18
+],
+"langs": "EN · UZ · RU",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "minicrossword",
+"title": "Mini Crossword",
+"kind": "game",
+"subj": "Language",
+"ages": [
+7,
+18
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "soundblender",
+"title": "Sound Blender",
+"kind": "game",
+"subj": "Language",
+"ages": [
+4,
+7
+],
+"langs": "EN · RU · UZ · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "syllablesteps",
+"title": "Syllable Steps & Rhyme",
+"kind": "game",
+"subj": "Language",
+"ages": [
+3,
+6
+],
+"langs": "EN · RU · UZ",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "wordroots",
+"title": "Word Roots Lab",
+"kind": "game",
+"subj": "Language",
+"ages": [
+9,
+18
+],
+"langs": "EN · RU · UZ · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "shadowmatch",
+"title": "Shadow Match",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+2,
+5
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "feedcamel",
+"title": "Feed the Camel",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+3,
+5
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "datepalmpath",
+"title": "Date Palm Path",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+4,
+6
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "tidybaskets",
+"title": "Tidy-Up Baskets",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+2,
+5
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "bigpuzzles",
+"title": "Big Piece Puzzles",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+2,
+5
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "beepaths",
+"title": "Bee Paths",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+2,
+4
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "whatnext",
+"title": "What Happens Next?",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+3,
+6
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "coinjars",
+"title": "Coin Jars",
+"kind": "game",
+"subj": "Money",
+"ages": [
+3,
+6
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "codebreaker",
+"title": "Code Breaker",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+6,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "picturegrid",
+"title": "Picture Grid",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+7,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "lanternswitch",
+"title": "Lantern Switch",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+7,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "sortit",
+"title": "Sort It!",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+2,
+6
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "cluedetective",
+"title": "Clue Detective",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+8,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "islandbridges",
+"title": "Island Bridges",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+9,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "tenframe",
+"title": "Ten-Frame Dates",
+"kind": "game",
+"subj": "Math",
+"ages": [
+2,
+7
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "makenumber",
+"title": "Make the Number",
+"kind": "game",
+"subj": "Math",
+"ages": [
+8,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "estimationjar",
+"title": "Estimation Jar",
+"kind": "game",
+"subj": "Math",
+"ages": [
+5,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "cagesums",
+"title": "Cage Sums",
+"kind": "game",
+"subj": "Math",
+"ages": [
+7,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "gardenplots",
+"title": "Garden Plots",
+"kind": "game",
+"subj": "Math",
+"ages": [
+7,
+12
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "datadetective",
+"title": "Data Detective",
+"kind": "game",
+"subj": "Math",
+"ages": [
+6,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "linerider",
+"title": "Line Rider Graphs",
+"kind": "game",
+"subj": "Math",
+"ages": [
+11,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "shapebuilder",
+"title": "Shape Builder",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+4,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "readmatch",
+"title": "Read & Match",
+"kind": "game",
+"subj": "Reading",
+"ages": [
+5,
+7
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,desc,subj,ages,t4,d4"
+},
+{
+"id": "gapreader",
+"title": "Gap Reader",
+"kind": "game",
+"subj": "Reading",
+"ages": [
+8,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,desc,subj,ages,t4,d4"
+},
+{
+"id": "evidencehunter",
+"title": "Evidence Hunter",
+"kind": "game",
+"subj": "Reading",
+"ages": [
+11,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,desc,subj,ages,t4,d4"
+},
+{
+"id": "speedladder",
+"title": "Reading Speed Ladder",
+"kind": "game",
+"subj": "Reading",
+"ages": [
+8,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,desc,subj,ages,t4,d4"
+},
+{
+"id": "sinkfloat",
+"title": "Sink or Float",
+"kind": "game",
+"subj": "Science",
+"ages": [
+2,
+6
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "moonwatch",
+"title": "Moon Watch",
+"kind": "game",
+"subj": "Science",
+"ages": [
+6,
+12
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "mirrors",
+"title": "Ibn al-Haytham’s Mirrors",
+"kind": "game",
+"subj": "Science",
+"ages": [
+8,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "watercycle",
+"title": "Water Cycle Sim",
+"kind": "game",
+"subj": "Science",
+"ages": [
+5,
+10
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "buildatom",
+"title": "Build an Atom",
+"kind": "game",
+"subj": "Science",
+"ages": [
+11,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "pendulumlab",
+"title": "Pendulum & Ramp Lab",
+"kind": "game",
+"subj": "Science",
+"ages": [
+10,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "bodybuilder",
+"title": "Body Builder",
+"kind": "game",
+"subj": "Science",
+"ages": [
+6,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "balanceequation",
+"title": "Balance the Equation",
+"kind": "game",
+"subj": "Science",
+"ages": [
+13,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "listentap",
+"title": "Listen & Tap",
+"kind": "game",
+"subj": "World languages",
+"ages": [
+2,
+6
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "wordgarden",
+"title": "Word Garden",
+"kind": "game",
+"subj": "World languages",
+"ages": [
+6,
+18
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "phrasebuilder",
+"title": "Phrase Builder",
+"kind": "game",
+"subj": "World languages",
+"ages": [
+8,
+15
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "loanword",
+"title": "Loanword Detective",
+"kind": "game",
+"subj": "World languages",
+"ages": [
+10,
+18
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "quranicwords",
+"title": "Quranic Words",
+"kind": "game",
+"subj": "World languages",
+"ages": [
+8,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "surahdetective",
+"title": "Surah Detective",
+"kind": "game",
+"subj": "World languages",
+"ages": [
+7,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "conversationcorner",
+"title": "Conversation Corner",
+"kind": "game",
+"subj": "World languages",
+"ages": [
+10,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4"
+},
+{
+"id": "languages",
+"title": "Language Explorer",
+"kind": "game",
+"subj": "World languages",
+"ages": [
+2,
+18
+],
+"langs": "10 languages",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "signs",
+"title": "Sign Language",
+"kind": "game",
+"subj": "World languages",
+"ages": [
+2,
+18
+],
+"langs": "ASL",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,langs,desc,t4,d4"
+},
+{
+"id": "soundgarden",
+"title": "Sound Garden",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+2,
+5
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "peekcount",
+"title": "Peek-and-Count Friends",
+"kind": "game",
+"subj": "Math",
+"ages": [
+2,
+5
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "guidedtoybox",
+"title": "Guided Toybox",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+2,
+5
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "huntogether",
+"title": "Word Hunt Together",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+2,
+6
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "teachfriend",
+"title": "Teach-a-Friend Reading Path",
+"kind": "game",
+"subj": "Language",
+"ages": [
+4,
+7
+],
+"langs": null,
+"hidden": false,
+"noLevel": true,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,noLevel,desc,t4,d4,how"
+},
+{
+"id": "beadsnakes",
+"title": "Bead Snakes",
+"kind": "game",
+"subj": "Math",
+"ages": [
+5,
+8
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "pathbuilder",
+"title": "Path Builder",
+"kind": "game",
+"subj": "Coding",
+"ages": [
+5,
+9
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "talkletters",
+"title": "Talking Letters Workshop",
+"kind": "game",
+"subj": "Language",
+"ages": [
+5,
+8
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "rollmazes",
+"title": "Roll & Reason Mazes",
+"kind": "game",
+"subj": "Logic",
+"ages": [
+5,
+9
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "littlelab",
+"title": "Little Lab",
+"kind": "game",
+"subj": "Science",
+"ages": [
+5,
+9
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "factstudio",
+"title": "Fact Studio",
+"kind": "game",
+"subj": "Math",
+"ages": [
+8,
+12
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "balancepuzzles",
+"title": "Balance Puzzles",
+"kind": "game",
+"subj": "Math",
+"ages": [
+8,
+13
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,desc,t4,d4,how"
+},
+{
+"id": "readexped",
+"title": "Reading Expeditions",
+"kind": "game",
+"subj": "Reading",
+"ages": [
+8,
+12
+],
+"langs": null,
+"hidden": false,
+"noLevel": true,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,enOnly,noLevel,desc,t4,d4,how"
+},
+{
+"id": "makerstudio",
+"title": "Maker Studio",
+"kind": "game",
+"subj": "Coding",
+"ages": [
+8,
+13
+],
+"langs": null,
+"hidden": false,
+"noLevel": true,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,ages,noLevel,desc,t4,d4,how"
+},
+{
+"id": "umar",
+"title": "Ibrahim’s Journey",
+"kind": "game",
+"subj": "Action",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": true,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,noLevel,title,desc,ages"
+},
+{
+"id": "letters",
+"title": "Letters & tracing",
+"kind": "lesson",
+"subj": "Language",
+"ages": [
+3,
+8
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,langs,ages"
+},
+{
+"id": "tables",
+"title": "Times Tables Challenge",
+"kind": "lesson",
+"subj": "Math",
+"ages": [
+7,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": true,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,noLevel,desc,ages"
+},
+{
+"id": "clock",
+"title": "What Time Is It?",
+"kind": "game",
+"subj": "Math",
+"ages": [
+5,
+14
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,ages"
+},
+{
+"id": "hijri",
+"title": "Islamic Months",
+"kind": "game",
+"subj": "History",
+"ages": [
+6,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,ages"
+},
+{
+"id": "worldmap",
+"title": "Map Explorer",
+"kind": "game",
+"subj": "Geography",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,title,desc,ages"
+},
+{
+"id": "tiny",
+"title": "Little Ones Play",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+2,
+5
+],
+"langs": null,
+"hidden": false,
+"noLevel": true,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "noLevel,kind,subj,ages,title,desc"
+},
+{
+"id": "firstletter",
+"title": "First Letter",
+"kind": "game",
+"subj": "Little ones",
+"ages": [
+3,
+7
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,subj,ages,title,desc,langs"
+},
+{
+"id": "mathpractice",
+"title": "Math Practice",
+"kind": "lesson",
+"subj": "Math",
+"ages": [
+4,
+99
+],
+"langs": "EN",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,langs,desc,ages"
+},
+{
+"id": "quizmath",
+"title": "Math Quiz",
+"kind": "quiz",
+"subj": "Math",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": true,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,hidden,title,subj,desc,ages"
+},
+{
+"id": "wordhunt",
+"title": "Word Hunt",
+"kind": "lesson",
+"subj": "Language",
+"ages": [
+3,
+12
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,langs,desc,ages"
+},
+{
+"id": "readpractice",
+"title": "Reading Practice",
+"kind": "lesson",
+"subj": "Reading",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "quizreading",
+"title": "Reading Quiz",
+"kind": "quiz",
+"subj": "Reading",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "quizscience",
+"title": "Science Quiz",
+"kind": "quiz",
+"subj": "Science",
+"ages": [
+4,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,enOnly,title,subj,desc,ages"
+},
+{
+"id": "quizquran",
+"title": "Quran Questions",
+"kind": "quiz",
+"subj": "Quran",
+"ages": [
+4,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,desc,ages"
+},
+{
+"id": "quizlang",
+"title": "Language Quiz",
+"kind": "quiz",
+"subj": "World languages",
+"ages": [
+6,
+99
+],
+"langs": "EN · UZ · RU · AR",
+"hidden": false,
+"noLevel": false,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,langs,desc,ages"
+},
+{
+"id": "review",
+"title": "Daily Review",
+"kind": "quiz",
+"subj": "Reading",
+"ages": [
+5,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": true,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,noLevel,desc,ages"
+},
+{
+"id": "storycheck",
+"title": "Story Check",
+"kind": "quiz",
+"subj": "Reading",
+"ages": [
+5,
+18
+],
+"langs": null,
+"hidden": false,
+"noLevel": true,
+"noGrade": false,
+"lv": null,
+"room": null,
+"keys": "kind,title,subj,noLevel,desc,ages"
+},
+{
+"id": "careers",
+"title": "Who do I want to be?",
+"kind": "game",
+"subj": "Reading",
+"ages": [
+6,
+99
+],
+"langs": null,
+"hidden": false,
+"noLevel": true,
+"noGrade": true,
+"lv": null,
+"room": null,
+"keys": "kind,title,t4,desc,d4,subj,ages,noLevel,noGrade,noHow"
+}
+]

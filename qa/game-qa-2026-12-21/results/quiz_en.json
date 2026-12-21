@@ -1,0 +1,2995 @@
+[
+{
+"id": "quizscience",
+"age": 4,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"8"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'A baby sheep is called a…', 'o': ['Foal', 'Kitten', 'Lamb', 'Puppy'], 'r': 2}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: Lamb"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'Al-Jazari was a Muslim inventor. What was he famous for building?', 'o': ['Sand castles', 'Clever machines and water clocks', 'Bridges of rope', 'Tall ships'], 'r': 1}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'Which animal has a very long neck?', 'o': ['A rabbit', 'A sheep', 'A duck', 'A giraffe'], 'r': 3}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('xukhalc:quizscience', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'What does a caterpillar turn into?', 'o': ['A butterfly', 'A frog', 'A bee', 'A spider'], 'r': 0}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: A butterfly"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'How many legs does a bird have?', 'o': ['4', '2', '8', '6'], 'r': 1}"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"Q6 key in range",
+true,
+"{'q': 'What do plants need to grow?', 'o': ['Ice cream', 'Only darkness', 'Water and sunlight', 'Sand and toys'], 'r': 2}"
+],
+[
+"Q6 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q6 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q6 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q6 one answer recorded after 4x submit",
+true,
+"6"
+],
+[
+"Q7 key in range",
+true,
+"{'q': 'What do fish use to breathe in water?', 'o': ['Gills', 'Lungs', 'Ears', 'Wings'], 'r': 0}"
+],
+[
+"Q7 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q7 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q7 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q7 one answer recorded after 4x submit",
+true,
+"7"
+],
+[
+"Q8 key in range",
+true,
+"{'q': 'How many legs does a cow have?', 'o': ['8', '6', '2', '4'], 'r': 3}"
+],
+[
+"Q8 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q8 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q8 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q8 one answer recorded after 4x submit",
+true,
+"8"
+],
+[
+"results screen score = correct answers",
+true,
+"(6, '6 of 8 correct\\n\\nStars earned: 6\\n\\nReview what you missed\\nA baby sheep is called a…\\n\\nYour answer: Puppy · Correct: Lamb\\n\\nA')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizscience",
+"age": 9,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"8"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'Which star is closest to the Earth?', 'o': ['The Sun', 'The Moon', 'Sirius', 'The North Star'], 'r': 0}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: The Sun"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'An animal that eats only plants is a…', 'o': ['Herbivore', 'Predator', 'Omnivore', 'Carnivore'], 'r': 0}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'From one new moon to the next takes about…', 'o': ['29½ days', '2 days', '7 days', '365 days'], 'r': 0}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('m4hmz0n:quizscience', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'Which gas do we breathe out more of than we breathe in?', 'o': ['Carbon dioxide', 'Hydrogen', 'Oxygen', 'Helium'], 'r': 0}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: Carbon dioxide"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'Which part of a plant makes its food?', 'o': ['The roots', 'The seeds', 'The leaves', 'The stem'], 'r': 2}"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"Q6 key in range",
+true,
+"{'q': 'How do bees help plants?', 'o': ['They give them shade', 'They eat the roots', 'They water them', 'They carry pollen from flower to flower'], 'r': 3}"
+],
+[
+"Q6 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q6 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q6 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q6 one answer recorded after 4x submit",
+true,
+"6"
+],
+[
+"Q7 key in range",
+true,
+"{'q': 'Rain, snow and hail are all called…', 'o': ['Erosion', 'Gravity', 'Precipitation', 'Evaporation'], 'r': 2}"
+],
+[
+"Q7 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q7 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q7 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q7 one answer recorded after 4x submit",
+true,
+"7"
+],
+[
+"Q8 key in range",
+true,
+"{'q': 'Which surface has the most friction?', 'o': ['Glass', 'Ice', 'Sandpaper', 'A polished floor'], 'r': 2}"
+],
+[
+"Q8 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q8 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q8 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q8 one answer recorded after 4x submit",
+true,
+"8"
+],
+[
+"results screen score = correct answers",
+true,
+"(6, '6 of 8 correct\\n\\nStars earned: 6\\n\\nReview what you missed\\nWhich star is closest to the Earth?\\n\\nYour answer: The Moon · Cor')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizscience",
+"age": 15,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"8"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'Diffusion is the spreading of particles from…', 'o': ['Cold places to hot places only', 'Low concentration to high concentration', 'High concentration to low concentration', 'Liquids into solid"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: High concentration to low concentration"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'DNA carries…', 'o': ['Genetic instructions', 'Oxygen to cells', 'Electric signals only', 'Digestive acids'], 'r': 0}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'Cell division that makes two identical cells is…', 'o': ['Diffusion', 'Mitosis', 'Meiosis', 'Osmosis'], 'r': 1}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('0k1sx4v:quizscience', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'Force = mass × acceleration is Newton’s…', 'o': ['Law of gravity', 'Second law', 'First law', 'Third law'], 'r': 1}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: Second law"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'Which particle in the atom has no charge?', 'o': ['Proton', 'Neutron', 'Ion', 'Electron'], 'r': 1}"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"Q6 key in range",
+true,
+"{'q': 'Aerobic respiration releases energy and produces…', 'o': ['Only oxygen', 'Carbon dioxide and water', 'Glucose and oxygen', 'Salt'], 'r': 1}"
+],
+[
+"Q6 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q6 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q6 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q6 one answer recorded after 4x submit",
+true,
+"6"
+],
+[
+"Q7 key in range",
+true,
+"{'q': 'Gravitational potential energy is calculated as…', 'o': ['mass × g × height', 'mass × acceleration', 'force × time', '½ × mass × speed²'], 'r': 0}"
+],
+[
+"Q7 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q7 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q7 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q7 one answer recorded after 4x submit",
+true,
+"7"
+],
+[
+"Q8 key in range",
+true,
+"{'q': 'The SI unit of electric current is the…', 'o': ['Ampere', 'Volt', 'Watt', 'Ohm'], 'r': 0}"
+],
+[
+"Q8 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q8 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q8 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q8 one answer recorded after 4x submit",
+true,
+"8"
+],
+[
+"results screen score = correct answers",
+true,
+"(6, '6 of 8 correct\\n\\nStars earned: 6\\n\\nReview what you missed\\nDiffusion is the spreading of particles from…\\n\\nYour answer: Liqu')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizreading",
+"age": 5,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"4"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'What does each ant carry?', 'o': ['A seed bag', 'A tiny crumb', 'A stone', 'A leaf'], 'r': 1}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: A tiny crumb"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'Where is the ants’ home?', 'o': ['In a house', 'Under a big rock', 'In the water', 'In a tree'], 'r': 1}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'How do the ants work?', 'o': ['Together', 'Not at all', 'Slowly', 'Alone'], 'r': 0}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('y7wtju9:quizreading', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'Why does Ibrahim step over them with care?', 'o': ['He is scared', 'He is in a hurry', 'He wants to catch them', 'He does not want to hurt them'], 'r': 3}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: He does not want to hurt them"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"results screen score = correct answers",
+true,
+"(2, '2 of 4 correct\\n\\nStars earned: 2\\n\\nReview what you missed\\nWhat does each ant carry?\\n\\nYour answer: A stone · Correct: A tin')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"2"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizreading",
+"age": 10,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"4"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'Why does the moon shine?', 'o': ['Sunlight bounces off it', 'It is made of glass', 'Stars light it up', 'It has its own fire'], 'r': 0}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: Sunlight bounces off it"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'What comes after the new moon?', 'o': ['A blue moon', 'A sunset', 'A thin crescent', 'A full moon'], 'r': 2}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'About how long does the moon take to go through all its shapes?', 'o': ['7 days', 'One year', '29 or 30 days', '24 hours'], 'r': 2}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('jwvh339:quizreading', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'How does the Islamic calendar use the moon?', 'o': ['It does not use the moon', 'Each year begins at the full moon', 'Each month begins when the new crescent is seen', 'Each week begins at suns"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: Each month begins when the new crescent is seen"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"results screen score = correct answers",
+true,
+"(2, '2 of 4 correct\\n\\nStars earned: 2\\n\\nReview what you missed\\nWhy does the moon shine?\\n\\nYour answer: It is made of glass · Cor')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"2"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizreading",
+"age": 16,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"5"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'What is the placebo effect?', 'o': ['A disease', 'Feeling better after a treatment with no active medicine, because of expectation', 'A kind of painkiller', 'A side effect of strong drugs'], 'r"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: Feeling better after a treatment with no active medicine, because"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'Why does a group reporting less pain prove little by itself?', 'o': ['There were too many patients', 'Pain cannot be measured', 'The drug was too strong', 'They might have improved anyway or be"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'Why are doctors also kept “blind” in a double-blind trial?', 'o': ['Patients ask them too many questions', 'Their expectations could influence how results are recorded', 'They are not trained',"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('55log7p:quizreading', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'Why are some new drugs compared with an existing treatment instead of a placebo?', 'o': ['Existing treatments are always useless', 'It is faster', 'Placebos are too expensive', 'It would be une"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: It would be unethical to withhold a proven treatment for a seriou"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'What is the main purpose of the passage?', 'o': ['To explain how fair tests separate real drug effects from expectations', 'To argue that medicines do not work', 'To advertise a painkiller', 'T"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"results screen score = correct answers",
+true,
+"(3, '3 of 5 correct\\n\\nStars earned: 3\\n\\nReview what you missed\\nWhat is the placebo effect?\\n\\nYour answer: A kind of painkiller ·')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizlang",
+"age": 6,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"8"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'Which picture is it?', 'o': ['rose', 'books', 'deer'], 'r': 0}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(3, 3)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: rose"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'Which picture is it?', 'o': ['hedgehog', 'deer', 'cow'], 'r': 1}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(3, 3)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'Which picture is it?', 'o': ['moon', 'book', 'monkey'], 'r': 1}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(3, 3)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('ejmsfr2:quizlang@ar', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'Which picture is it?', 'o': ['cheese', 'dress', 'house'], 'r': 2}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(3, 3)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: house"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'Which picture is it?', 'o': ['flower', 'apple', 'cheese'], 'r': 2}"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(3, 3)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"Q6 key in range",
+true,
+"{'q': 'Which picture is it?', 'o': ['lemon', 'kite', 'falcon'], 'r': 2}"
+],
+[
+"Q6 rendered options = key options",
+true,
+"(3, 3)"
+],
+[
+"Q6 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q6 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q6 one answer recorded after 4x submit",
+true,
+"6"
+],
+[
+"Q7 key in range",
+true,
+"{'q': 'Which picture is it?', 'o': ['cat', 'rooster', 'balloon'], 'r': 0}"
+],
+[
+"Q7 rendered options = key options",
+true,
+"(3, 3)"
+],
+[
+"Q7 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q7 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q7 one answer recorded after 4x submit",
+true,
+"7"
+],
+[
+"Q8 key in range",
+true,
+"{'q': 'Which picture is it?', 'o': ['envelope', 'moon', 'turkey'], 'r': 1}"
+],
+[
+"Q8 rendered options = key options",
+true,
+"(3, 3)"
+],
+[
+"Q8 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q8 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q8 one answer recorded after 4x submit",
+true,
+"8"
+],
+[
+"results screen score = correct answers",
+true,
+"(6, '6 of 8 correct\\n\\nStars earned: 6\\n\\nReview what you missed\\nWhich picture is it?\\n\\nYour answer: books · Correct: rose\\n\\nrose ·')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizlang",
+"age": 12,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"8"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'How do you say “cheese” in Arabic?', 'o': ['جُبْن', 'عِنَب', 'عَصِير', 'حَسَاء'], 'r': 0}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: جُبْن"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'How do you say “bear” in Arabic?', 'o': ['دِيك رُومِيّ', 'زَرَافَة', 'حِصَان', 'دُبّ'], 'r': 3}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'How do you say “bird” in Arabic?', 'o': ['طَائِر', 'سَمَكَة', 'زَرَافَة', 'قِطَّة'], 'r': 0}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('tamxtmn:quizlang@ar', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'How do you say “scarf” in Arabic?', 'o': ['شَوْكَة', 'مِظَلَّة', 'وِشَاح', 'ظَرْف'], 'r': 2}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: وِشَاح"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'How do you say “purple” in Arabic?', 'o': ['أَخْضَر', 'بَنَفْسَجِيّ', 'أَحْمَر', 'أَزْرَق'], 'r': 1}"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"Q6 key in range",
+true,
+"{'q': 'How do you say “sister” in Arabic?', 'o': ['أَخ', 'أُخْت', 'عَائِلَة', 'جَدّ'], 'r': 1}"
+],
+[
+"Q6 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q6 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q6 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q6 one answer recorded after 4x submit",
+true,
+"6"
+],
+[
+"Q7 key in range",
+true,
+"{'q': 'How do you say “eat” in Arabic?', 'o': ['بَيْت', 'بَالُون', 'يَأْكُل', 'حِذَاء'], 'r': 2}"
+],
+[
+"Q7 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q7 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q7 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q7 one answer recorded after 4x submit",
+true,
+"7"
+],
+[
+"Q8 key in range",
+true,
+"{'q': 'How do you say “cloud” in Arabic?', 'o': ['بَحْر', 'سَحَابَة', 'شَجَرَة', 'مَطَر'], 'r': 1}"
+],
+[
+"Q8 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q8 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q8 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q8 one answer recorded after 4x submit",
+true,
+"8"
+],
+[
+"results screen score = correct answers",
+true,
+"(6, '6 of 8 correct\\n\\nStars earned: 6\\n\\nReview what you missed\\nHow do you say “cheese” in Arabic?\\n\\nYour answer: عِنَب · Correct')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizlang",
+"age": 18,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"8"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'What does “عَظْم” mean?', 'o': ['bone', 'heart', 'head', 'tooth'], 'r': 0}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: bone"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'What does “عَائِلَة” mean?', 'o': ['daughter', 'baby', 'brother', 'family'], 'r': 3}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'What does “دَجَاجَة” mean?', 'o': ['elephant', 'hen', 'rabbit', 'zebra'], 'r': 1}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('anwd1xv:quizlang@ar', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'What does “أَرُزّ” mean?', 'o': ['melon', 'banana', 'honey', 'rice'], 'r': 3}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: rice"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'What does “آسِف” mean?', 'o': ['goodbye', 'sorry', 'no', 'hi'], 'r': 1}"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"Q6 key in range",
+true,
+"{'q': 'What does “جَبَل” mean?', 'o': ['sunset', 'sea', 'mountain', 'Earth'], 'r': 2}"
+],
+[
+"Q6 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q6 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q6 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q6 one answer recorded after 4x submit",
+true,
+"6"
+],
+[
+"Q7 key in range",
+true,
+"{'q': 'What does “صَقْر” mean?', 'o': ['bee', 'falcon', 'monkey', 'hen'], 'r': 1}"
+],
+[
+"Q7 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q7 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q7 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q7 one answer recorded after 4x submit",
+true,
+"7"
+],
+[
+"Q8 key in range",
+true,
+"{'q': 'What does “وِشَاح” mean?', 'o': ['spoon', 'chair', 'lamp', 'scarf'], 'r': 3}"
+],
+[
+"Q8 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q8 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q8 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q8 one answer recorded after 4x submit",
+true,
+"8"
+],
+[
+"results screen score = correct answers",
+true,
+"(6, '6 of 8 correct\\n\\nStars earned: 6\\n\\nReview what you missed\\nWhat does “عَظْم” mean?\\n\\nYour answer: heart · Correct: bone\\n\\nbon')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "review",
+"age": 9,
+"lang": "en",
+"checks": [
+[
+"quiz state found",
+false,
+"Nothing to review today. Questions you miss in quizzes come back here on the right day. \nStop"
+]
+],
+"errs": []
+},
+{
+"id": "storycheck",
+"age": 5,
+"lang": "en",
+"checks": [
+[
+"quiz state found",
+false,
+"Pick a story you have read: \nStop\n\nProphet Muhammad ﷺ\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nBilal ibn Rabah (may Allah be pleased wi"
+]
+],
+"errs": []
+},
+{
+"id": "storycheck",
+"age": 9,
+"lang": "en",
+"checks": [
+[
+"quiz state found",
+false,
+"Pick a story you have read: \nStop\n\nProphet Muhammad ﷺ\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nBilal ibn Rabah (may Allah be pleased wi"
+]
+],
+"errs": []
+},
+{
+"id": "storycheck",
+"age": 15,
+"lang": "en",
+"checks": [
+[
+"quiz state found",
+false,
+"Pick a story you have read: \nStop\n\nProphet Muhammad ﷺ\nKhadijah bint Khuwaylid (may Allah be pleased with her)\nBilal ibn Rabah (may Allah be pleased wi"
+]
+],
+"errs": []
+},
+{
+"id": "quizmath",
+"age": 5,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"8"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'What number comes one before 7?', 'o': ['5', '7', '6', '8'], 'r': 2}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: 6"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'What number comes one before 7?', 'o': ['7', '6', '8', '5'], 'r': 1}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'What number comes one before 3?', 'o': ['1', '3', '4', '2'], 'r': 3}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('y7wtju9:quizmath', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'How many stars?', 'o': ['4', '3', '6', '5'], 'r': 0}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: 4"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'How many balloons?', 'o': ['1', '2', '3', '4'], 'r': 1}"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"Q6 key in range",
+true,
+"{'q': 'What number comes one before 8?', 'o': ['7', '9', '6', '8'], 'r': 0}"
+],
+[
+"Q6 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q6 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q6 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q6 one answer recorded after 4x submit",
+true,
+"6"
+],
+[
+"Q7 key in range",
+true,
+"{'q': 'How many apples?', 'o': ['4', '2', '5', '3'], 'r': 3}"
+],
+[
+"Q7 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q7 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q7 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q7 one answer recorded after 4x submit",
+true,
+"7"
+],
+[
+"Q8 key in range",
+true,
+"{'q': 'Which number is bigger: 1 or 2?', 'o': ['2', '1'], 'r': 0}"
+],
+[
+"Q8 rendered options = key options",
+true,
+"(2, 2)"
+],
+[
+"Q8 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q8 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q8 one answer recorded after 4x submit",
+true,
+"8"
+],
+[
+"results screen score = correct answers",
+true,
+"(6, '6 of 8 correct\\n\\nStars earned: 24\\n\\nReview what you missed\\nWhat number comes one before 7?\\n\\nYour answer: 8 · Correct: 6\\n\\nR')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizmath",
+"age": 9,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"8"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'Which fraction is the biggest?', 'o': ['2/4', '2/8', '2/5', '7/10'], 'r': 3}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: 7/10"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'A garden bed is 7 m long and 6 m wide. What is its area in m²?', 'o': ['13', '42', '26', '44'], 'r': 1}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'Bilal puts 1 dime and 4 pennies in the sadaqah jar. How many cents is that?', 'o': ['15', '14', '13', '24'], 'r': 1}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('m4hmz0n:quizmath', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': '72 ÷ 3 = ?', 'o': ['25', '23', '34', '24'], 'r': 3}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: 24"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'Which fraction is the biggest?', 'o': ['4/8', '6/8', '3/12', '3/10'], 'r': 1}"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"Q6 key in range",
+true,
+"{'q': 'This rectangle is 3 squares long and 4 squares wide. What is its area in square units?', 'o': ['12', '14', '7', '15'], 'r': 0}"
+],
+[
+"Q6 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q6 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q6 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q6 one answer recorded after 4x submit",
+true,
+"6"
+],
+[
+"Q7 key in range",
+true,
+"{'q': 'What is the value of the digit 1 in 31,832?', 'o': ['10000', '100', '1000', '1'], 'r': 2}"
+],
+[
+"Q7 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q7 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q7 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q7 one answer recorded after 4x submit",
+true,
+"7"
+],
+[
+"Q8 key in range",
+true,
+"{'q': 'Which fraction is the biggest?', 'o': ['2/4', '4/5', '11/12', '4/6'], 'r': 2}"
+],
+[
+"Q8 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q8 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q8 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q8 one answer recorded after 4x submit",
+true,
+"8"
+],
+[
+"results screen score = correct answers",
+true,
+"(6, '6 of 8 correct\\n\\nStars earned: 24\\n\\nReview what you missed\\nWhich fraction is the biggest?\\n\\nYour answer: 2/4 · Correct: 7/1')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+},
+{
+"id": "quizmath",
+"age": 15,
+"lang": "en",
+"checks": [
+[
+"quiz has items",
+true,
+"8"
+],
+[
+"Q1 key in range",
+true,
+"{'q': 'What is the sum of the interior angles of a polygon with 8 sides?', 'o': ['360', '1080', '1440', '1260'], 'r': 1}"
+],
+[
+"Q1 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q1 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q1 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q1 wrong feedback names the right answer",
+true,
+"The answer is: 1080"
+],
+[
+"Q1 one answer recorded after 4x submit",
+true,
+"1"
+],
+[
+"Q2 key in range",
+true,
+"{'q': 'In a right triangle, the side opposite angle θ is 8, the adjacent side is 15 and the hypotenuse is 17. What is sin θ?', 'o': ['15/8', '8/17', '8/15', '15/17'], 'r': 1}"
+],
+[
+"Q2 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q2 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q2 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q2 one answer recorded after 4x submit",
+true,
+"2"
+],
+[
+"Q3 key in range",
+true,
+"{'q': 'Write 5000 in scientific notation: 5 × 10^?', 'o': ['2', '5', '3', '4'], 'r': 2}"
+],
+[
+"Q3 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q3 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q3 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q3 one answer recorded after 4x submit",
+true,
+"3"
+],
+[
+"leave mid-quiz and reopen resumes same question",
+true,
+"('0k1sx4v:quizmath', 2)"
+],
+[
+"Q4 key in range",
+true,
+"{'q': 'What is the sum of the interior angles of a polygon with 6 sides?', 'o': ['900', '1080', '360', '720'], 'r': 3}"
+],
+[
+"Q4 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q4 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q4 feedback matches key (wrong pick)",
+true,
+"fb bad"
+],
+[
+"Q4 wrong feedback names the right answer",
+true,
+"The answer is: 720"
+],
+[
+"Q4 one answer recorded after 4x submit",
+true,
+"4"
+],
+[
+"Q5 key in range",
+true,
+"{'q': 'In a right triangle, the side opposite angle θ is 3, the adjacent side is 4 and the hypotenuse is 5. What is tan θ?', 'o': ['3/4', '3/5', '4/5', '4/3'], 'r': 0}"
+],
+[
+"Q5 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q5 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q5 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q5 one answer recorded after 4x submit",
+true,
+"5"
+],
+[
+"Q6 key in range",
+true,
+"{'q': 'A fair coin is tossed once. What is the probability of heads?', 'o': ['1/4', '2/3', '1/3', '1/2'], 'r': 3}"
+],
+[
+"Q6 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q6 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q6 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q6 one answer recorded after 4x submit",
+true,
+"6"
+],
+[
+"Q7 key in range",
+true,
+"{'q': 'In a right triangle, the side opposite angle θ is 3, the adjacent side is 4 and the hypotenuse is 5. What is tan θ?', 'o': ['3/5', '4/3', '3/4', '4/5'], 'r': 2}"
+],
+[
+"Q7 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q7 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q7 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q7 one answer recorded after 4x submit",
+true,
+"7"
+],
+[
+"Q8 key in range",
+true,
+"{'q': 'What is the area of a circle with diameter 12? (Use π ≈ 3.14)', 'o': ['37.68', '18.84', '113.04', '452.16'], 'r': 2}"
+],
+[
+"Q8 rendered options = key options",
+true,
+"(4, 4)"
+],
+[
+"Q8 Submit disabled before a pick",
+true,
+""
+],
+[
+"Q8 feedback matches key (right pick)",
+true,
+"fb ok"
+],
+[
+"Q8 one answer recorded after 4x submit",
+true,
+"8"
+],
+[
+"results screen score = correct answers",
+true,
+"(6, '6 of 8 correct\\n\\nStars earned: 24\\n\\nReview what you missed\\nWhat is the sum of the interior angles of a polygon with 8 side')"
+],
+[
+"stars gained ≤ 3 (per-activity cap) and ≤ right answers",
+true,
+"3"
+],
+[
+"practice-missed has the 2 missed questions",
+true,
+"2"
+],
+[
+"practice 1: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice 2: wrong pick is locked after a miss",
+true,
+""
+],
+[
+"practice ends with done screen",
+true,
+""
+],
+[
+"New questions starts at Q1",
+true,
+""
+],
+[
+"no JS errors",
+true,
+"[]"
+]
+],
+"errs": []
+}
+]

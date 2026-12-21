@@ -458,7 +458,7 @@ ACT.review={kind:'quiz',title:'Daily Review',subj:'Reading',noLevel:true,desc:'Q
 // ================= STORY CHECK (needs STORYQ from content/storyq.js) =================
 function storyCheckRun(ctx,sid,lv){const p=ctx.p;const set=STORYQ[sid]&&STORYQ[sid][lv];if(!set||!set.length)return false;p.storyChk=p.storyChk||{};const k=sid+':'+lv,first=!p.storyChk[k];
  const items=set.map((x,i)=>{const o=x.o?[...x.o]:[...x.a];const ri=x.o?(x.r||0):0;const sh=shuffle(o.map((t,j)=>[t,j]));return{q:x.q,o:sh.map(y=>y[0]),r:sh.findIndex(y=>y[1]===ri),ex:x.ex,skill:x.skill||'comprehension',id:'sc:'+k+':'+i}});
- quizRun(ctx,{items,stars:first,title:storyName(sid),skill:'comprehension',onDone:()=>{p.storyChk[k]=1;save();back()}});return true}
+ quizRun(ctx,{items,stars:first,title:storyName(sid),skill:'comprehension',key:ctx.runKey+'|sc:'+k,onDone:()=>{p.storyChk[k]=1;save();back()}});return true}
 const storyName=sid=>{const s=[...(typeof STORIES!=='undefined'?STORIES:[]),...(typeof PROPHETS!=='undefined'?PROPHETS:[])].find(x=>x.id===sid);return s?s.name:sid};
 if(typeof STORYQ!=='undefined')ACT.storycheck={kind:'quiz',title:'Story Check',subj:'Reading',noLevel:true,desc:'Read a story yourself, then answer questions about it.',run(ctx){
  const p=ctx.p,sc=SES.storyCheck;if(sc){SES.storyCheck=null}const prm={...(sc?{story:sc.id,lv:sc.lv}:{}),...((CUR&&CUR.params)||{})};const lv=prm.lv||(typeof childLevel==='function'?childLevel(p):['little','young','older','older'][ctx.L]);

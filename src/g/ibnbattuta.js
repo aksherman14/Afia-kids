@@ -182,7 +182,8 @@ G('ibnbattuta',{title:'Ibn Battuta’s Journey',subj:'Geography',ages:[8,14],
   <p class="hint"${sea}>${esc(L4(d>=3?IBT.howTap:IBT.how))}</p><div class="row" style="justify-content:center"><button class="btn pri" id="ibgo">${esc(L4(IBT.setoff))}</button></div>`;
   if(pre)autoSay(txt);$('#ibgo',ctx.el).onclick=()=>{sfx('tap');leg()}}
  // ---- one leg: clues → tap the next stop ----
- function leg(){if(!alive())return;cur=route[st.i];tgt=route[st.i+1];legMiss=0;
+ let arrived=false;
+ function leg(){if(!alive())return;arrived=false;cur=route[st.i];tgt=route[st.i+1];legMiss=0;
   const T=IB_S[tgt],a=llOf(cur),b=llOf(tgt);const brg=ib_BRG(a,b),k8=Math.round(brg/45)%8,km=Math.round(ib_KM(a,b)/100)*100;
   const ks=d===0?[0,1,2]:d===1?[1,2]:d<=3?[0,1]:[0];clueN=ks.length;
   const allK=[...ks,...[0,1,2].filter(i=>!ks.includes(i))];
@@ -213,7 +214,7 @@ G('ibnbattuta',{title:'Ibn Battuta’s Journey',subj:'Geography',ages:[8,14],
   else{const rad=d===3?34:26;sv.onclick=e=>{if(ctx.busy)return;const[x,y]=svgPt(sv,e),[tx,ty]=xy(tgt);const dist=Math.hypot(x-tx,y-ty);
     $('#ibt',sv).innerHTML=`<circle cx="${x}" cy="${y}" r="${vb[2]/110}" fill="#C9665A" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
     if(dist<=rad)return arrive();const k=Math.round(((Math.atan2(tx-x,-(ty-y))*180/Math.PI+360)%360)/45)%8;miss(ib_F(IBT.further,ib_dirLow(k)))}}}
- function arrive(){sfx('good');st.i++;st.at=route[st.i];save();legsDone++;const T=IB_S[tgt];const sv=$('#ibm',ctx.el);
+ function arrive(){if(arrived)return;arrived=true;sfx('good');st.i++;st.at=route[st.i];save();legsDone++;const T=IB_S[tgt];const sv=$('#ibm',ctx.el);
   if(sv){const pts=route.slice(0,st.i+1).map(xy);$('#ibt',sv).innerHTML='';$('#ibx',sv).innerHTML=`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" class="ibn-rt"/><circle cx="${xy(tgt)[0]}" cy="${xy(tgt)[1]}" r="${vb[2]/70}" class="ibn-me"/>`;$$('.ibn-pin',sv).forEach(g=>{if(g.dataset.p!==tgt)g.style.opacity=.35})}
   const fact=L4(T.f),head=ib_F(IBT.arrive,nm(tgt));const fb=$('#fb',ctx.el);fb.className='';
   fb.innerHTML=`<div class="ibnf"><b${sea}>${esc(head)}</b><span${sea}>${esc(fact)}</span> ${sayBtn(head+' '+fact,lang,L4(IBT.listen))}</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" id="ibn">${esc(L4(IBT.cont))}</button></div>`;
