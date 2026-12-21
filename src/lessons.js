@@ -23,7 +23,7 @@ const QT={fixed:{en:'You fixed it! It will come back soon.',uz:'Tuzatding! U tez
  read:{en:'Read it to me',uz:'Menga oʻqib ber',ru:'Прочитай мне',ar:'اقرأ لي'},submit:{en:'Submit',uz:'Javob berish',ru:'Ответить',ar:'إرسال'},
  next:{en:'Next question',uz:'Keyingi savol',ru:'Следующий вопрос',ar:'السؤال التالي'},res:{en:'See results',uz:'Natijalar',ru:'Результаты',ar:'النتائج'},
  qof:{en:'Question {i} of {n}',uz:'{i}/{n}-savol',ru:'Вопрос {i} из {n}',ar:'السؤال {i} من {n}'},ok:{en:'Correct!',uz:'Toʻgʻri!',ru:'Верно!',ar:'صحيح!'},
- star:{en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'},seen:{en:'(you passed this one before — no new star)',uz:'(buni avval topgansiz — yangi yulduz yoʻq)',ru:'(это уже было — без новой звезды)',ar:'(أجبت عنه من قبل — لا نجمة جديدة)'},
+ star:{en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'},cap:{en:'(today’s stars here are collected — keep practising!)',uz:'(bugungi yulduzlar shu yerda yigʻildi — mashqni davom ettiring!)',ru:'(звёзды здесь на сегодня собраны — продолжай тренироваться!)',ar:'(جمعت نجوم اليوم هنا — واصل التدريب!)'},seen:{en:'(you passed this one before — no new star)',uz:'(buni avval topgansiz — yangi yulduz yoʻq)',ru:'(это уже было — без новой звезды)',ar:'(أجبت عنه من قبل — لا نجمة جديدة)'},
  ans:{en:'The answer is:',uz:'Toʻgʻri javob:',ru:'Правильный ответ:',ar:'الجواب الصحيح:'},again:{en:'Not yet — try again.',uz:'Hali emas — yana urinib koʻr.',ru:'Пока нет — попробуй ещё.',ar:'ليس بعد — حاول مرة أخرى.'},
  hint:{en:'Hint:',uz:'Maslahat:',ru:'Подсказка:',ar:'تلميح:'},show:{en:'Show me',uz:'Koʻrsat',ru:'Покажи',ar:'أرني'},check:{en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقق'},
  score:{en:'{r} of {n} correct',uz:'{n} tadan {r} tasi toʻgʻri',ru:'{r} из {n} верно',ar:'{r} من {n} صحيحة'},earned:{en:'Stars earned: {s}',uz:'Olingan yulduzlar: {s}',ru:'Получено звёзд: {s}',ar:'النجوم: {s}'},
@@ -155,11 +155,11 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
  function draw(){if(st.practice)return drawPractice();if(st.i>=N())return results();
   const it=st.items[st.i],a=st.ans[st.i];
   el.innerHTML=`${head()}${qHTML(it,{graded:a,big:pre||it.big})}
-  ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?qt('ok')+(a.star?' '+qt('star'):(st.mode==='quiz'&&!it.gen&&stars?' '+qt('seen'):'')):qt('ans')+' '+esc(txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r])}</div>${it.ex?`<p class="hint">${esc(it.ex)}</p>${qSay(it.ex,it.lang||'en')}`:''}<div class="qsub"><button class="btn pri" id="nx">${single?qt('done'):st.i+1<N()?qt('next'):qt('res')}</button></div>`
+  ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?qt('ok')+(a.star?' '+qt('star'):a.capped?' '+qt('cap'):(st.mode==='quiz'&&!it.gen&&stars?' '+qt('seen'):'')):qt('ans')+' '+esc(txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r])}</div>${it.ex?`<p class="hint">${esc(it.ex)}</p>${qSay(it.ex,it.lang||'en')}`:''}<div class="qsub"><button class="btn pri" id="nx">${single?qt('done'):st.i+1<N()?qt('next'):qt('res')}</button></div>`
    :`<div class="qsub"><button class="btn pri" id="qsub" disabled>${qt('submit')}</button></div>`}`;
   if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const pv=st.mode!=='review'&&wasPreviewed(it);const fresh=ok&&!pv&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh};if(fresh)st.stars++;
     sfx(ok?'good':'bad');logQ(p,{act:ctx.id,q:txtOf(it.q)||it.q,given:it.o[pk],correct:it.o[it.r],ok,first:true,quiz:true});
-    logTask(p,ctx.id,{first:ok&&!pv,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});
+    const got=logTask(p,ctx.id,{first:ok&&!pv,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});if(fresh&&!got){st.ans[st.i].star=false;st.ans[st.i].capped=true;st.stars--}// daily star cap reached: don't promise a star that wasn't given
     if(st.mode==='review')reviewMark(p,it.rk||qKey(it),ok);else if(!ok||pv)reviewAdd(p,it,ctx.id);else reviewLearned(p,it,ctx.id);save();draw();
     if(!ok&&pre)say(speakable(qt('ans')+' '+optSpoken(it,it.r),curLang()),curLang())}});
    if(pre)setTimeout(()=>say(speakable(it.say||it.q,it.lang||'en'),it.lang||'en'),250)}
