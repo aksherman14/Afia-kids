@@ -1,0 +1,139 @@
+Check ID,Finding ID,Area,Role,Age/grade,Language,Device/browser,Check,Status (live),Status (review branch),Tracker status,Severity,Expected,Actual (live),Evidence,Proposed fix
+SU-01,,Setup,new parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Setup screen opens on first visit,Passed,Passed,Passed,,setup,setup,qa/test_accounts.py → SU-01,
+SU-02uz,,Setup,new parent,-,uz,Headless Chromium 1024×768 (live build 20261219-193742),Setup form switches to uz (ltr),Passed,Passed,Passed,,"Til shown, dir=ltr",dir=ltr hasWord=True,qa/test_accounts.py → SU-02uz,
+SU-02ru,,Setup,new parent,-,ru,Headless Chromium 1024×768 (live build 20261219-193742),Setup form switches to ru (ltr),Passed,Passed,Passed,,"Язык shown, dir=ltr",dir=ltr hasWord=True,qa/test_accounts.py → SU-02ru,
+SU-02ar,,Setup,new parent,-,ar,Headless Chromium 1024×768 (live build 20261219-193742),Setup form switches to ar (rtl),Passed,Passed,Passed,,"اللغة shown, dir=rtl",dir=rtl hasWord=True,qa/test_accounts.py → SU-02ar,
+SU-03,,Setup,new parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),"Empty form: name error shown, no family created",Passed,Passed,Passed,,"error, S stays null",[native] pn: Please fill out this field.,qa/test_accounts.py → SU-03,
+SU-04,,Setup,new parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),5-digit PIN rejected,Passed,Passed,Passed,,6 digits required,[native] p1: Please match the requested format.,qa/test_accounts.py → SU-04,
+SU-05,,Setup,new parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Non-digit PIN rejected,Passed,Passed,Passed,,digits only,[native] p1: Please match the requested format.,qa/test_accounts.py → SU-05,
+SU-06,,Setup,new parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Mismatched PIN rejected,Passed,Passed,Passed,,PINs must match,The two PINs don’t match.,qa/test_accounts.py → SU-06,
+SU-07,,Setup,new parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),No children rejected,Passed,Passed,Passed,,at least one child,Add at least one child.,qa/test_accounts.py → SU-07,
+SU-080,,Setup,new parent,1,en,Headless Chromium 1024×768 (live build 20261219-193742),Invalid age 1 rejected,Passed,Passed,Passed,,2–18 whole years,Add at least one child.,qa/test_accounts.py → SU-080,
+SU-081,,Setup,new parent,19,en,Headless Chromium 1024×768 (live build 20261219-193742),Invalid age 19 rejected,Passed,Passed,Passed,,2–18 whole years,Add at least one child.,qa/test_accounts.py → SU-081,
+SU-082,,Setup,new parent,7.5,en,Headless Chromium 1024×768 (live build 20261219-193742),Invalid age 7.5 rejected,Passed,Passed,Passed,,2–18 whole years,Add at least one child.,qa/test_accounts.py → SU-082,
+SU-09,,Setup,new parent,7,en,Headless Chromium 1024×768 (live build 20261219-193742),Age without a name rejected,Passed,Passed,Passed,,name required,Each child with an age needs a name.,qa/test_accounts.py → SU-09,
+SU-10,,Setup,new parent,3,en,Headless Chromium 1024×768 (live build 20261219-193742),Under-6 child shows the 60-min limit option,Passed,Passed,Passed,,,True,qa/test_accounts.py → SU-10,
+SU-11,,Setup,new parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Reload mid-setup: no half family saved,Passed,Passed,Passed,,"nothing saved, setup again",setup,qa/test_accounts.py → SU-11,
+SU-12,,Setup,new parent,3/8/14,en,Headless Chromium 1024×768 (live build 20261219-193742),"Family created with parent + 3 children, Who’s learning opens",Passed,Passed,Passed,,,"[{'n': 'QA Parent', 'a': 35, 'g': 13, 'r': 'parent', 'q': True, 'c': 0, 'l': 'en'}, {'n': 'Kid Three', 'a': 3, 'g': 0, 'r': 'child', 'q': False, 'c': 60, 'l': 'en'}, {'n': 'Kid Eight', 'a': 8, 'g': 3, 'r': 'child', 'q': True, 'c': 0, 'l': 'en'}, {'n': 'Kid Fourteen', 'a': 14, 'g': 9, 'r': 'child', '",qa/test_accounts.py → SU-12,
+SU-13,,Setup,child,3,en,Headless Chromium 1024×768 (live build 20261219-193742),"Age 3: Quran off, 60-min cap",Passed,Passed,Passed,,,"{'n': 'Kid Three', 'a': 3, 'g': 0, 'r': 'child', 'q': False, 'c': 60, 'l': 'en'}",qa/test_accounts.py → SU-13,
+SU-14,,Setup,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),"Age 8: Quran on, no cap, grade suggested",Passed,Passed,Passed,,,"{'n': 'Kid Eight', 'a': 8, 'g': 3, 'r': 'child', 'q': True, 'c': 0, 'l': 'en'}",qa/test_accounts.py → SU-14,
+SU-15,,Setup,child,14,en,Headless Chromium 1024×768 (live build 20261219-193742),"Age 14: Quran on, grade suggested",Passed,Passed,Passed,,,"{'n': 'Kid Fourteen', 'a': 14, 'g': 9, 'r': 'child', 'q': True, 'c': 0, 'l': 'en'}",qa/test_accounts.py → SU-15,
+SU-16,,Setup,family,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Family persists after reload; opens on Who’s learning,Passed,Passed,Passed,,,who,qa/test_accounts.py → SU-16,
+PIN-01,,Parent PIN,child at device,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Wrong PIN refused with message,Passed,Passed,Passed,,,That PIN didn’t match.,qa/test_accounts.py → PIN-01,
+PIN-02,,Parent PIN,child at device,-,en,Headless Chromium 1024×768 (live build 20261219-193742),"5 wrong PINs → 30 s lockout, boxes disabled",Passed,Passed,Passed,,,Too many tries. Wait 29 s. disabled=True,qa/test_accounts.py → PIN-02,
+PIN-03,,Parent PIN,child at device,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Lockout survives reload,Passed,Passed,Passed,,,Too many tries. Wait 28 s.,qa/test_accounts.py → PIN-03,
+PIN-04,,Parent PIN,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Pasting the 6-digit PIN unlocks Parent Tools,Passed,Passed,Passed,,,hub,qa/test_accounts.py → PIN-04,
+PIN-05,,Parent PIN,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent Tools auto-lock after 5 min idle,Passed,Passed,Passed,,,False,qa/test_accounts.py → PIN-05,
+PIN-06,,Parent PIN,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent Tools lock when app was in background ≥20 s,Passed,Passed,Passed,,,False,qa/test_accounts.py → PIN-06,
+PIN-07-p-settings,,Parent PIN,child,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent view “p-settings” without PIN goes to PIN screen,Passed,Passed,Passed,,,pin,qa/test_accounts.py → PIN-07-p-settings,
+PIN-07-p-limits,,Parent PIN,child,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent view “p-limits” without PIN goes to PIN screen,Passed,Passed,Passed,,,pin,qa/test_accounts.py → PIN-07-p-limits,
+PIN-07-p-goals,,Parent PIN,child,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent view “p-goals” without PIN goes to PIN screen,Passed,Passed,Passed,,,pin,qa/test_accounts.py → PIN-07-p-goals,
+PIN-07-p-quran,,Parent PIN,child,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent view “p-quran” without PIN goes to PIN screen,Passed,Passed,Passed,,,pin,qa/test_accounts.py → PIN-07-p-quran,
+PIN-07-reports,,Parent PIN,child,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent view “reports” without PIN goes to PIN screen,Passed,Passed,Passed,,,pin,qa/test_accounts.py → PIN-07-reports,
+PIN-07-settings,,Parent PIN,child,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent view “settings” without PIN goes to PIN screen,Passed,Passed,Passed,,,pin,qa/test_accounts.py → PIN-07-settings,
+PIN-07-p-school,,Parent PIN,child,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent view “p-school” without PIN goes to PIN screen,Passed,Passed,Passed,,,pin,qa/test_accounts.py → PIN-07-p-school,
+PIN-07-shop,,Parent PIN,child,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent view “shop” without PIN goes to PIN screen,Passed,Passed,Passed,,,pin,qa/test_accounts.py → PIN-07-shop,
+PIN-08,AC-03,Parent PIN,child 10+,10+,en,Headless Chromium 1024×768 (live build 20261219-193742),PIN reset needs only parent name + one multiplication (child-solvable),Failed,Failed,Failed,High,"A reset a child cannot complete alone (e.g. backup code, longer delay, or account recovery)",Reached 60-s wait with name in lower case + arithmetic: True. Parent name shown on screen: False,qa/test_accounts.py → PIN-08,"Product decision: harden “Forgot PIN?” (e.g. backup code / recovery phrase shown once at setup, or 24 h delay + erase-only option)"
+KP-01,,Child PIN,parent,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent sets 4-digit PIN for 8-year-old; “No PIN” not offered over age 4,Passed,Passed,Passed,,,"kpin set, noPinBtn=0",qa/test_accounts.py → KP-01,
+KP-02,,Child PIN,parent,3,en,Headless Chromium 1024×768 (live build 20261219-193742),“No PIN” offered for age 3,Passed,Passed,Passed,,,1,qa/test_accounts.py → KP-02,
+KP-03,,Child PIN,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Tapping a child with a PIN opens the child PIN screen,Passed,Passed,Passed,,,kpin,qa/test_accounts.py → KP-03,
+KP-04,,Child PIN,sibling,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Wrong child PIN refused,Passed,Passed,Passed,,,That’s not your PIN.,qa/test_accounts.py → KP-04,
+KP-05,,Child PIN,sibling,8,en,Headless Chromium 1024×768 (live build 20261219-193742),5 wrong child PINs → 30 s wait,Passed,Passed,Passed,,,Wait 30 s,qa/test_accounts.py → KP-05,
+KP-06,AC-04,Child PIN,sibling,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Child-PIN wait survives reload,Failed,Passed,Fixed awaiting retest,Medium,wait kept after reload (like the parent lockout),"msg="""" disabled=False — reload clears the wait, so a sibling can retry 5 more at once",qa/test_accounts.py → KP-06,Keep the child-PIN wait in saved state (S.kf) so reload does not clear it (done on review branch)
+KP-07,,Child PIN,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Correct child PIN opens that child’s Play,Passed,Passed,Passed,,,play,qa/test_accounts.py → KP-07,
+SW-01,,Switching,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Top “switch person” button returns to Who’s learning (no PIN),Passed,Passed,Passed,,,who,qa/test_accounts.py → SW-01,
+SW-02,,Switching,child,3,en,Headless Chromium 1024×768 (live build 20261219-193742),Age 3 with “No PIN” opens directly,Passed,Passed,Passed,,,play,qa/test_accounts.py → SW-02,
+SW-03,,Switching,child,3/8,en,Headless Chromium 1024×768 (live build 20261219-193742),Stars earned by Kid Eight stay on Kid Eight; Kid Three shows own count,Passed,Passed,Passed,,,"stars=[0, 0, 2, 0] pill=0",qa/test_accounts.py → SW-03,
+SW-04,,Switching,child,3,en,Headless Chromium 1024×768 (live build 20261219-193742),"Reload returns to Who’s learning, not into a child (no silent sign-in)",Passed,Passed,Passed,,,who,qa/test_accounts.py → SW-04,
+SW-05,,Switching,family,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Stars per child persist after reload,Passed,Passed,Passed,,,"[0, 0, 2, 0]",qa/test_accounts.py → SW-05,
+LG-01,,Per-child language,child,14 / 8,ru / en,Headless Chromium 1024×768 (live build 20261219-193742),"Kid Fourteen in Russian, Kid Eight stays English after switching",Passed,Passed,Passed,,,"k14=ru nav=""Игры
+Чтение
+Коран
+Цели
+Родители"" k8=en",qa/test_accounts.py → LG-01,
+LG-02,,Per-child voice,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Game voice off saved only for Kid Eight,Passed,Passed,Passed,,,ok,qa/test_accounts.py → LG-02,
+LG-03,,Per-child language,child,14,ru,Headless Chromium 1024×768 (live build 20261219-193742),Language survives reload,Passed,Passed,Passed,,,ru,qa/test_accounts.py → LG-03,
+LG-04,,Per-child language,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent profile language unchanged,Passed,Passed,Passed,,,en,qa/test_accounts.py → LG-04,
+AP-01,,Approvals,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Turning every approval off hides activities from the child,Passed,Passed,Passed,,,73 → 0,qa/test_accounts.py → AP-01,
+AP-02,,Approvals,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Approving one activity shows exactly that one,Passed,Passed,Passed,,,trails,qa/test_accounts.py → AP-02,
+GR-01,,School grade,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Changing grade 3→7 changes the activity list or levels,Passed,Passed,Passed,,,grade 3→7; list changed=False,qa/test_accounts.py → GR-01,
+TL-01,,Time limit,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),"Over the daily cap, opening an activity shows Time to rest",Passed,Passed,Passed,,,overlay=1 view=play,qa/test_accounts.py → TL-01,
+TL-02,,Time limit,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Back does nothing while Time to rest shows,Passed,Passed,Passed,,,ok,qa/test_accounts.py → TL-02,
+TL-03,,Time limit,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Reload does not reset used time,Passed,Passed,Passed,,,overlays=1 view-after-pin=play used=61,qa/test_accounts.py → TL-03,
+TL-04,,Time limit,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Wrong PIN in Time-to-rest does not add time,Passed,Passed,Passed,,,That PIN didn’t match.,qa/test_accounts.py → TL-04,
+TL-05,,Time limit,parent,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent PIN adds +15 min for today,Passed,Passed,Passed,,,15,qa/test_accounts.py → TL-05,
+TL-06,,Time limit,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),"Outside allowed hours, play is blocked with hours message + “Allow until” parent options",Passed,Passed,Passed,,,"Time to restPlay time is 15:00–16:00. See you then!OK
+ Parent: allow more timeAllow until 14:00Allow until 14:30Allow until 15:00",qa/test_accounts.py → TL-06,
+TL-07,,Time limit,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),“Turn off screen now” covers the child’s screen within a second,Passed,Passed,Passed,,,1,qa/test_accounts.py → TL-07,
+TL-08,,Time limit,child,3 / 8,en,Headless Chromium 1024×768 (live build 20261219-193742),Kid Three’s used-up cap does not block Kid Eight,Passed,Passed,Passed,,,"[None, 'cap']",qa/test_accounts.py → TL-08,
+ST-01,,Stars,child,14,en,Headless Chromium 1024×768 (live build 20261219-193742),Max 3 stars per activity per day,Passed,Passed,Passed,,,3,qa/test_accounts.py → ST-01,
+ST-02,,Stars,child,14,en,Headless Chromium 1024×768 (live build 20261219-193742),Max 20 stars per child per day,Passed,Passed,Passed,,,17,qa/test_accounts.py → ST-02,
+ST-03,,Stars,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Kid Fourteen’s stars do not change Kid Eight,Passed,Passed,Passed,,,2,qa/test_accounts.py → ST-03,
+MI-01,,Daily mission,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Mission completes after all steps; +2 bonus once; repeat gives nothing,Passed,Passed,Passed,,,"{'ids': ['garage', 'trails'], 'mid': None, 'done': True, 'bonus': 2, 'again': 0}",qa/test_accounts.py → MI-01,
+MI-02,,Daily mission,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent profile never gets mission steps,Passed,Passed,Passed,,,0,qa/test_accounts.py → MI-02,
+GO-01,,Toy goals,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Child sees Toy Goal page with “parent says yes first”,Passed,Passed,Passed,,,"My Toy Goal
+
+Choose something you would like, and save stars for it. A parent says yes first.
+
+How t",qa/test_accounts.py → GO-01,
+GO-02,,Toy goals,parent,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Parent approves $10 toy at 10 stars/$ → 100 stars needed,Passed,Passed,Passed,,,approved need=100,qa/test_accounts.py → GO-02,
+GO-03,,Toy goals,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Child page shows stars now / needed / to go,Passed,Passed,Passed,,,"My Toy Goal
+
+Approved goal
+
+QA blocks
+
+$10.00
+
+You have 4 stars. You need 100. Only 96 more to go!
+
+4
+Stars now
+100
+Star",qa/test_accounts.py → GO-03,
+GO-04,,Toy goals,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Goals off hides the Goals tab,Passed,Passed,Passed,,,hidden,qa/test_accounts.py → GO-04,
+QA-01,,Quran approval,child,3,en,Headless Chromium 1024×768 (live build 20261219-193742),Under-5 child: Quran tab hidden by default,Passed,Passed,Passed,,,hidden,qa/test_accounts.py → QA-01,
+QA-02,,Quran approval,child,3,en,Headless Chromium 1024×768 (live build 20261219-193742),Under-5 child cannot open Quran by navigation,Passed,Passed,Passed,,,view=quran text=Quran practice isn’t turned on for this profile yet. Ask a parent.,qa/test_accounts.py → QA-02,
+QA-03,,Quran approval,child,8,en,Headless Chromium 1024×768 (live build 20261219-193742),"Child’s Quran list = approved surah 112 (+ Al-Fatihah, always on by design)",Passed,Passed,Passed,,,"['1', '112']",qa/test_accounts.py → QA-03,
+QA-04,AC-06,Quran approval,parent,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Unticking Al-Fatihah in Quran surahs removes it from the child’s reader,Failed,Failed,Failed,Low,the parent list and the child reader match (screen says “Only these show”),"['1', '112']",qa/test_accounts.py → QA-04,"Either let parents untick Al-Fatihah, or grey it out in Quran surahs with “always included” note"
+RE-01,AC-07,Reports,parent,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Summary counts the 2 completed activities (1 failed attempt not counted as complete),Failed,Failed,Failed,Low,,"Kid Eight’s report | Today | This week | Quran practice | 0 sessions • 0 min | 0 | Stories read | 0 stories | 0 | Activities completed | 3 activities | 3 | Full report | Time, accuracy, questions answered",qa/test_accounts.py → RE-01,"Rename “Activities completed” to “Activities played”, or count only ok=true results"
+RE-01b,,Reports,parent,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Full report shows ~10 min play time today,Passed,Passed,Passed,,,"Reports | Reports | Reported questions | All | Kid Three | Kid Eight | Kid Fourteen | Me | Daily | Last 7 days | ‹ | › |  | Monday, December 21. Idle and background time isn’t counted. |  | Kid Eight Grade 3 | 10 min | Active time | 3 | Tasks | 33% | First-try accuracy | 6 | Stars earned |  | By sub",qa/test_accounts.py → RE-01b,
+RE-02,,Reports,parent,3,en,Headless Chromium 1024×768 (live build 20261219-193742),Kid Three’s report does not contain Kid Eight’s time,Passed,Passed,Passed,,,"Kid Three’s report
+Today
+This week
+Quran practice
+0 sessions • 0 min
+0
+Stories read
+0 stories
+0
+Activities completed
+0 activities
+0
+Full report
+Time, accuracy, questions answered",qa/test_accounts.py → RE-02,
+BK-01,,Backup,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Backup code has no parent PIN or lockout state,Passed,Passed,Passed,,,"['days', 'profiles', 'savedAt', 'backupAt', 'flags']",qa/test_accounts.py → BK-01,
+BK-02,,Backup,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),"Backup keeps stars, languages, child PINs, goals",Passed,Passed,Passed,,,"[0, 0, 6, 20]",qa/test_accounts.py → BK-02,
+BK-03,,Backup,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Backup file downloads (LLC1 code),Passed,Passed,Passed,,,LLC1:eyJkYXl,qa/test_accounts.py → BK-03,
+BK-04,,Restore,parent,8,en,Headless Chromium 1024×768 (live build 20261219-193742),In-app restore (PIN) brings back the backed-up stars,Passed,Passed,Passed,,,"[6, 6]",qa/test_accounts.py → BK-04,
+BK-05,,Restore,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),"After restore, app returns to Who’s learning and Parent Tools are locked",Passed,Passed,Passed,,,who,qa/test_accounts.py → BK-05,
+BK-06,,Restore,family,8,en,Headless Chromium 1024×768 (live build 20261219-193742),Restored data survives reload; child PIN still set,Passed,Passed,Passed,,,"[6, '4321']",qa/test_accounts.py → BK-06,
+BK-07,,Restore,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Undo restore available for 24 h,Passed,Passed,Passed,,,True,qa/test_accounts.py → BK-07,
+BK-08a,AC-01,Restore,new device parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),"Fresh device, no PIN typed: restore explains that a new parent PIN is needed",Failed,Passed,Fixed awaiting retest,High,,That doesn’t look like a backup from this app.,qa/test_accounts.py → BK-08a,Setup-screen restore uses parseBackup() and asks for a new 6-digit PIN when the backup has none (done on review branch)
+BK-08,AC-01,Restore,new device parent,-,en,"Headless Chromium 1024×768 (live build 20261219-193742) + live site, Claude built-in browser",Fresh device: “I already have a family → restore from backup” accepts the app’s own backup,Failed,Passed,Fixed awaiting retest,High,family restored and a new parent PIN asked for (backup carries no PIN),"message=""That doesn’t look like a backup from this app."" family=None",qa/shots-accounts/fresh-restore.png; live confirmation in built-in browser 2026-12-21,same as AC-01
+BK-08b,AC-01,Restore,new device parent,8,en,Headless Chromium 1024×768 (live build 20261219-193742),"Fresh-device restore keeps stars and child PIN, uses the new parent PIN",Failed,Passed,Fixed awaiting retest,High,,"[None, None]",qa/test_accounts.py → BK-08b,same as AC-01
+BK-09,AC-01,Restore,new device parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Fresh device: restore from the downloaded backup file,Failed,Passed,Fixed awaiting retest,High,,"message=""That doesn’t look like a backup from this app.""",qa/test_accounts.py → BK-09,same as AC-01
+BK-10,,Restore,new device parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),"Invalid backup text shows an error, nothing saved",Passed,Passed,Passed,,,That doesn’t look like a backup from this app.,qa/test_accounts.py → BK-10,
+BK-11,AC-02,Restore,new device parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Restore rejects a family whose PIN is not 4–12 digits / profile without fields,Failed,Passed,Fixed awaiting retest,Low,,accepted pin='1'; errors=[],qa/test_accounts.py → BK-11,Validate PIN 4–12 digits and profiles array on setup restore (done on review branch)
+SC-01,,School entry,child at Who’s learning,any,en,Headless Chromium 1024×768 (live build 20261219-193742),School/teacher button is on the child-facing Who’s learning screen,Passed,Passed,Passed,,,1,qa/test_accounts.py → SC-01,
+SC-02b,AC-05,School entry,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),"With the parent PIN, school setup opens",Blocked,Passed,Fixed awaiting retest,Medium,,None,qa/test_accounts.py → SC-02b,same as AC-05
+SC-02,AC-05,School entry,child,any,en,"Headless Chromium 1024×768 (live build 20261219-193742) + live site, Claude built-in browser",A child can start “create school profile” on the family device without the parent PIN,Failed,Passed,Fixed awaiting retest,Medium,school setup on a family device should need the parent PIN (or be hidden once a family exists),view=school-setup,live confirmation in built-in browser 2026-12-21 (Create a school profile opened with no PIN),Ask the parent PIN before creating a school profile on a device that has a family (done on review branch)
+SH-01,,Shop link,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),Shop opens afiaon.com only from Parent Tools,Passed,Passed,Passed,,,https://afiaon.com,qa/test_accounts.py → SH-01,
+SH-02,,Shop link,child,14,en,Headless Chromium 1024×768 (live build 20261219-193742),Child tabs have no Shop and Play screen has no outside links,Passed,Passed,Passed,,,"nav=""Play
+Read
+Quran
+Goals
+Parent"" links=[]",qa/test_accounts.py → SH-02,
+SH-03,,Shop link,child,14,en,Headless Chromium 1024×768 (live build 20261219-193742),"No outside web links on child top screens (play, stories, goals, quran, rooms)",Passed,Passed,Passed,,,[],qa/test_accounts.py → SH-03,
+ER-01,,Erase,parent,-,en,Headless Chromium 1024×768 (live build 20261219-193742),No JS errors during the whole family run,Passed,Passed,Passed,,,[],qa/test_accounts.py → ER-01,
+TB-01,AC-08,Child-only tablet,child,any,en,Headless Chromium 1024×768 (live build 20261219-193742),App can pin a device to one child (no Who’s learning / sibling switching),Blocked,Blocked,Blocked,Product gap,a per-device “this tablet is for <child>” lock,No such setting in Parent Tools; README points to iPadOS Guided Access,qa/test_accounts.py → TB-01,Decide whether a per-device “this tablet is for <child>” lock is needed; today the README points to iPadOS Guided Access
