@@ -204,7 +204,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
     const mk=(c,v)=>({t:c+lLow(lang,v),s:lLow(lang,c)+lLow(lang,v)});const ans=mk(c,v);const set=[ans];
     shuffle(V.filter(x=>x!==v&&ok(c,x))).forEach(x=>{if(set.length<3)set.push(mk(c,x))});shuffle(C0.filter(x=>x.ch!==c&&ok(x.ch,v))).forEach(x=>{if(set.length<nOpt)set.push(mk(x.ch,v))});
     const opts=shuffle(set);return{prompt:esc(L4(LL_T.qs)),ps:[ans.s,lang],psl:L4(LR_T.sound),opts:opts.map(o=>({h:`<span class="lzz">${esc(o.t)}</span>`,s:[o.s,lang]})),r:opts.indexOf(ans),big:true}}
-   let t;do{t=pick(pool)}while(t===last&&pool.length>1);last=t;const others=shuffle((pool.length>=nOpt?pool:ord).filter(x=>x!==t)).slice(0,nOpt-1);const opts=shuffle([t,...others]);
+   let t;do{t=pick(pool)}while(t===last&&pool.length>1);last=t;const tS=lSnd(lang,t.ch);const others=shuffle((pool.length>=nOpt?pool:ord).filter(x=>x!==t&&lSnd(lang,x.ch)!==tS)).slice(0,nOpt-1);/*never two right answers: EN C and K both say "kuh"*/const opts=shuffle([t,...others]);
    return{prompt:esc(L4(LL_T.qh)),ps:[lSnd(lang,t.ch),lang],psl:L4(LR_T.sound),opts:opts.map(o=>({h:`<span class="${ar?'arw':'lzz'}">${esc(disp(o.ch))}</span>`,s:[lSnd(lang,o.ch),lang],rtl:ar})),r:opts.indexOf(t),big:true}}})}
  // ---- Upper ↔ lower match (drag, or tap then tap) ----
  function caseMatch(sc){const el=sc.el,ord=lOrder(lang),n=age<6?4:6,set=shuffle(ord.slice(0,Math.max(n,poolN(ord.length)))).slice(0,n);const tiles=shuffle(set.map((x,i)=>i));let wrong=0,placed=0,sel=null;
