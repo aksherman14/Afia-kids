@@ -1,0 +1,121 @@
+activity_id,title,subject,ages,kind,languages swept,ages swept,oracle play,Passed,Failed,Fixed awaiting retest,Verified,Pending,Blocked
+archery,Archery,Action,4-99,game,ar en,4 11 18,no,26,0,0,0,2,1
+familypaddle,Family Paddle,Action,5-99,game,ar en,5 11 18,no,26,0,0,0,2,1
+gaterunner,Caravan Gate Runner,Action,6-14,game,ar en,6 10 14,no,26,0,0,0,2,1
+girihbreaker,Girih Breaker,Action,8-14,game,ar en,8 11 14,no,26,0,0,0,2,1
+lettercatch,Letter Catch,Action,3-7,game,ar en,3 5 7,no,26,0,0,0,2,1
+merge,Fruit Merge,Action,4-99,game,ar en,4 11 18,no,26,0,0,0,2,1
+orbitlab,Orbit Lab,Action,10-18,game,ar en,10 14 18,no,27,0,0,0,2,1
+redlantern,"Red Lantern, Green Lantern",Action,4-10,game,ar en,4 7 10,no,26,0,0,0,2,1
+snake,Snake,Action,5-99,game,ar en,5 11 18,no,26,0,0,0,2,1
+stack,Tower Stack,Action,4-99,game,ar en,4 11 18,no,26,0,0,0,2,1
+umar,Ibrahim’s Journey,Action,5-99,game,ar en,5 11 18,no,26,0,0,0,2,1
+algorithmbazaar,Algorithm Bazaar,Coding,9-16,game,ar en,9 12 16,no,26,0,0,0,2,1
+binarylanterns,Binary Lanterns,Coding,7-14,game,ar en,7 10 14,no,26,0,0,0,2,1
+camel,Camel to the Oasis,Coding,4-16,game,ar en,4 10 16,no,26,0,0,0,2,1
+cipherlab,Al-Kindi's Cipher Lab,Coding,8-18,game,ar en,8 13 18,no,26,0,0,0,2,1
+makerstudio,Maker Studio,Coding,8-13,game,ar en,8 10 13,no,26,0,0,0,2,1
+pathbuilder,Path Builder,Coding,5-9,game,ar en,5 7 9,no,26,0,0,0,2,1
+patternturtle,Pattern Turtle,Coding,9-18,game,ar en,9 13 18,no,26,0,0,0,2,1
+countrypuzzle,Country Puzzle,Geography,6-12,game,ar en,6 9 12,no,26,0,0,0,2,1
+ibnbattuta,Ibn Battuta’s Journey,Geography,8-14,game,ar en,8 11 14,yes,22,1,1,0,4,1
+packtrip,Pack for the Trip,Geography,6-10,game,ar en,6 8 10,no,26,0,0,0,2,1
+treasuremap,Treasure Map: Compass & Grid,Geography,5-14,game,ar en,5 9 14,no,26,0,0,0,2,1
+worldmap,Map Explorer,Geography,5-99,game,ar en,5 11 18,no,26,0,0,0,2,1
+hijri,Islamic Months,History,6-99,game,ar en,6 12 18,no,26,0,0,0,2,1
+historydetective,History Detective,History,13-18,game,ar en,13 15 18,no,26,0,0,0,2,1
+thennow,Then & Now,History,4-7,game,ar en,4 5 7,no,26,0,0,0,2,1
+timeline,Timeline,History,5-99,game,ar en,5 11 18,no,27,0,0,0,2,1
+whoami,Who Am I?,History,8-15,game,ar en,8 11 15,no,26,0,0,0,2,1
+dailyword,Daily Word,Language,9-18,game,ar en ru uz,9 13 18,no,40,0,0,0,2,1
+letters,Letters & tracing,Language,3-8,lesson,ar en ru uz,3 5 8,yes,2876,36,0,0,1,1
+memory,Memory,Language,3-99,game,ar en ru uz,3 10 18,no,41,0,0,0,2,1
+minicrossword,Mini Crossword,Language,7-18,game,ar en ru uz,7 12 18,no,40,0,0,0,2,1
+sentencebuilder,Sentence Builder,Language,6-14,game,ar en ru uz,6 10 14,no,40,0,0,0,2,1
+soundblender,Sound Blender,Language,4-7,game,ar en ru uz,4 5 7,no,40,0,0,0,2,1
+spelling,Spelling,Language,4-12,game,ar en ru uz,4 8 12,no,40,0,0,0,2,1
+syllablesteps,Syllable Steps & Rhyme,Language,3-6,game,ar en ru uz,3 4 6,no,40,0,0,0,2,1
+talkletters,Talking Letters Workshop,Language,5-8,game,ar en ru uz,5 6 8,no,40,0,0,0,2,1
+teachfriend,Teach-a-Friend Reading Path,Language,4-7,game,ar en ru uz,4 5 7,no,40,0,0,0,2,1
+wordhunt,Word Hunt,Language,3-12,lesson,ar en ru uz,3 7 12,no,40,0,0,0,2,1
+wordroots,Word Roots Lab,Language,9-18,game,ar en ru uz,9 13 18,no,40,0,0,0,2,1
+wordsorter,Word Sorter,Language,7-13,game,ar en ru uz,7 10 13,no,40,0,0,0,2,1
+beepaths,Bee Paths,Little ones,2-4,game,ar en ru uz,2 3 4,no,40,0,0,0,2,1
+bigpuzzles,Big Piece Puzzles,Little ones,2-5,game,ar en ru uz,2 3 5,no,40,0,0,0,2,1
+datepalmpath,Date Palm Path,Little ones,4-6,game,ar en ru uz,4 5 6,no,40,0,0,0,2,1
+feedcamel,Feed the Camel,Little ones,3-5,game,ar en ru uz,3 4 5,no,40,0,0,0,2,1
+firstletter,First Letter,Little ones,3-7,game,ar en ru uz,3 5 7,no,40,0,0,0,2,1
+guidedtoybox,Guided Toybox,Little ones,2-5,game,ar en ru uz,2 3 5,no,40,0,0,0,2,1
+huntogether,Word Hunt Together,Little ones,2-6,game,ar en ru uz,2 4 6,no,40,0,0,0,2,1
+shadowmatch,Shadow Match,Little ones,2-5,game,ar en ru uz,2 3 5,no,40,0,0,0,2,1
+soundgarden,Sound Garden,Little ones,2-5,game,ar en ru uz,2 3 5,no,38,0,0,0,3,1
+tidybaskets,Tidy-Up Baskets,Little ones,2-5,game,ar en ru uz,2 3 5,no,40,0,0,0,2,1
+tiny,Little Ones Play,Little ones,2-5,game,ar en ru uz,2 3 5,no,26,0,0,0,7,1
+whatnext,What Happens Next?,Little ones,3-6,game,ar en ru uz,3 4 6,no,40,0,0,0,2,1
+cluedetective,Clue Detective,Logic,8-18,game,ar en,8 13 18,no,26,0,0,0,2,1
+codebreaker,Code Breaker,Logic,6-18,game,ar en,6 12 18,no,26,0,0,0,2,1
+garage,Puzzle Garage,Logic,5-99,game,ar en,5 11 18,no,26,0,0,0,2,1
+hanoi,Tower of Hanoi,Logic,6-99,game,ar en,6 12 18,no,26,0,0,0,2,1
+islandbridges,Island Bridges,Logic,9-18,game,ar en,9 13 18,no,26,0,0,0,2,1
+lanternswitch,Lantern Switch,Logic,7-18,game,ar en,7 12 18,no,26,0,0,0,2,1
+patterns,Pattern Builder,Logic,3-14,game,ar en,3 8 14,no,26,0,0,0,2,1
+picturegrid,Picture Grid,Logic,7-18,game,ar en,7 12 18,no,26,0,0,0,2,1
+rollmazes,Roll & Reason Mazes,Logic,5-9,game,ar en,5 7 9,no,26,0,0,0,2,1
+shapebuilder,Shape Builder,Logic,4-14,game,ar en,4 9 14,no,26,0,0,0,2,1
+sortit,Sort It!,Logic,2-6,game,ar en,2 4 6,no,26,0,0,0,2,1
+sudoku,Sudoku,Logic,4-99,game,ar en,4 11 18,no,26,0,0,0,2,1
+bakery,Bakery Orders,Math,6-14,game,ar en,6 10 14,no,26,0,0,0,2,1
+balance,Balance Scale,Math,5-18,game,ar en,5 11 18,no,26,0,0,0,2,1
+balancepuzzles,Balance Puzzles,Math,8-13,game,ar en,8 10 13,no,26,0,0,0,2,1
+beadsnakes,Bead Snakes,Math,5-8,game,ar en,5 6 8,no,26,0,0,0,2,1
+cagesums,Cage Sums,Math,7-18,game,ar en,7 12 18,no,26,0,0,0,2,1
+clock,What Time Is It?,Math,5-14,game,ar en,5 9 14,no,26,0,0,0,2,1
+datadetective,Data Detective,Math,6-14,game,ar en,6 10 14,yes,26,0,1,0,1,1
+estimationjar,Estimation Jar,Math,5-14,game,ar en,5 9 14,no,26,0,0,0,2,1
+factstudio,Fact Studio,Math,8-12,game,ar en,8 10 12,no,26,0,0,0,2,1
+gardenplots,Garden Plots,Math,7-12,game,ar en,7 9 12,no,26,0,0,0,2,1
+linerider,Line Rider Graphs,Math,11-18,game,ar en,11 14 18,no,26,0,0,0,2,1
+makenumber,Make the Number,Math,8-18,game,ar en,8 13 18,no,26,0,0,0,2,1
+mathpractice,Math Practice,Math,4-99,lesson,ar en,4 11 18,no,26,0,0,0,2,1
+peekcount,Peek-and-Count Friends,Math,2-5,game,ar en,2 3 5,no,26,0,0,0,2,1
+quizmath,Math Quiz,Math,5-99,quiz,ar en,5 11 18,yes,260,0,0,0,1,1
+rocket,Number Line Rocket,Math,5-99,game,ar en,5 11 18,no,26,0,0,0,2,1
+tables,Times Tables Challenge,Math,7-99,lesson,ar en,7 12 18,no,26,0,0,0,2,1
+tenframe,Ten-Frame Dates,Math,2-7,game,ar en,2 4 7,no,26,0,0,0,2,1
+trails,Number Trails,Math,3-18,game,ar en,3 10 18,no,26,0,0,0,2,1
+coinjars,Coin Jars,Money,3-6,game,ar en,3 4 6,no,26,0,0,0,2,1
+market,Market Stall,Money,5-18,game,ar en,5 11 18,no,26,0,0,0,2,1
+quizquran,Quran Questions,Quran,4-99,quiz,,,no,2,0,0,0,0,1
+careers,Who do I want to be?,Reading,6-99,game,ar en ru uz,6 12 18,no,40,0,0,0,2,1
+evidencehunter,Evidence Hunter,Reading,11-18,game,ar en ru uz,11 14 18,no,40,0,0,0,2,1
+gapreader,Gap Reader,Reading,8-14,game,ar en ru uz,8 11 14,no,40,0,0,0,2,1
+quizreading,Reading Quiz,Reading,5-99,quiz,ar en ru uz,5 11 18,yes,142,1,0,0,1,1
+readexped,Reading Expeditions,Reading,8-12,game,ar en ru uz,8 10 12,no,40,0,0,0,2,1
+readmatch,Read & Match,Reading,5-7,game,ar en ru uz,5 6 7,no,40,0,0,0,2,1
+readpractice,Reading Practice,Reading,5-99,lesson,ar en ru uz,5 11 18,no,42,1,0,0,2,1
+review,Daily Review,Reading,5-99,quiz,ar en ru uz,5 11 18,yes,100,0,0,0,1,1
+speedladder,Reading Speed Ladder,Reading,8-18,game,ar en ru uz,8 13 18,no,40,0,0,0,2,1
+storycheck,Story Check,Reading,5-18,quiz,ar en ru uz,5 11 18,yes,107,1,4,0,1,1
+balanceequation,Balance the Equation,Science,13-18,game,ar en,13 15 18,no,26,0,0,0,2,1
+bodybuilder,Body Builder,Science,6-14,game,ar en,6 10 14,no,26,0,0,0,2,1
+buildatom,Build an Atom,Science,11-18,game,ar en,11 14 18,no,26,0,0,0,2,1
+circuit,Light the Lamp,Science,6-99,game,ar en,6 12 18,no,26,0,0,0,2,1
+foodchain,Food Chain,Science,5-12,game,ar en,5 8 12,no,26,0,0,0,2,1
+littlelab,Little Lab,Science,5-9,game,ar en,5 7 9,no,26,0,0,0,2,1
+mirrors,Ibn al-Haytham’s Mirrors,Science,8-14,game,ar en,8 11 14,no,26,0,0,0,2,1
+moonwatch,Moon Watch,Science,6-12,game,ar en,6 9 12,no,23,0,4,0,2,1
+pendulumlab,Pendulum & Ramp Lab,Science,10-18,game,ar en,10 14 18,no,26,0,0,0,2,1
+plantlab,Plant Lab,Science,6-14,game,ar en,6 10 14,no,26,0,0,0,2,1
+quizscience,Science Quiz,Science,4-99,quiz,ar en,4 11 18,yes,185,0,0,0,1,1
+sinkfloat,Sink or Float,Science,2-6,game,ar en,2 4 6,no,26,0,0,0,2,1
+watercycle,Water Cycle Sim,Science,5-10,game,ar en,5 7 10,no,27,0,0,0,2,1
+conversationcorner,Conversation Corner,World languages,10-18,game,ar en ru uz,10 14 18,no,40,0,0,0,2,1
+languages,Language Explorer,World languages,2-18,game,ar en ru uz,2 10 18,no,40,0,0,0,2,1
+listentap,Listen & Tap,World languages,2-6,game,ar en ru uz,2 4 6,no,40,0,0,0,2,1
+loanword,Loanword Detective,World languages,10-18,game,ar en ru uz,10 14 18,no,40,0,0,0,2,1
+phrasebuilder,Phrase Builder,World languages,8-15,game,ar en ru uz,8 11 15,no,40,0,0,0,2,1
+quizlang,Language Quiz,World languages,6-99,quiz,ar en ru uz,6 12 18,yes,196,0,0,0,1,1
+quranicwords,Quranic Words,World languages,8-18,game,ar en ru uz,8 13 18,no,40,0,0,0,2,1
+signs,Sign Language,World languages,2-18,game,ar en ru uz,2 10 18,no,40,0,0,0,2,1
+surahdetective,Surah Detective,World languages,7-18,game,ar en ru uz,7 12 18,no,40,0,0,0,2,1
+wordgarden,Word Garden,World languages,6-18,game,ar en ru uz,6 12 18,no,40,0,0,0,2,1
