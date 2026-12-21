@@ -165,6 +165,6 @@ G('spelling',{title:'Spelling',subj:'Language',desc:'Build the word from letter 
   const pool=picPool(lg);const mw=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw&&pool.find(x=>x[lg]===mw))||drawFrom('b'+lg,gW(pool,lg),v=>v.en);const w=W[lg],t=toks(w,lg);
   const nx=st===0?1:st===1?(L===0?1:2):L===0?2:3;
   spell({word:w,lg,model:st===0?w:'',flash:st===1?w:'',speak:st===3,extra:extras(t,lg,nx,st>=2),skill:'spelling',
-   clue:st===3?`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`:`<div class="spic">${pic(W.p)}</div>${lg!=='en'&&L>=1&&st<3?`<p class="hint" style="text-align:center">English: ${esc(W.en)}</p>`:''}`})}
+   clue:st===3?`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`:`<div class="spic">${pic(W.p)}</div>${lg!=='en'&&L>=1&&st<3?`<p class="hint" lang="en" style="text-align:center">English: ${esc(W.en)}</p>`:''}`})}
  round();
 }});

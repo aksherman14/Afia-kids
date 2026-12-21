@@ -1,10 +1,10 @@
-# Little Language Club
+# AFIA Kids
 
 An ad-free learning app for Muslim families: games, school practice, Quran, duas, stories, and parent tools.
 It runs entirely on the device and works offline after the first open.
 
 ## Install on an iPad or iPhone
-1. Open **https://aksherman14.github.io/Afia-kids/** in **Safari**.
+1. Open **https://kids.afiaon.com/** in **Safari**.
 2. Tap **Share** → **Add to Home Screen** → **Add**.
 3. Open it from the new icon and create your family. Keep the iPad online for a minute the first time so everything is saved for offline use.
 
