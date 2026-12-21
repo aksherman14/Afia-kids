@@ -4,6 +4,9 @@
 // 10–18 read the script (sound↔letter decoding, word reading), listen & choose, phrase builder, spelling (Latin/Cyrillic), review.
 // Audio first: every letter, word and phrase is spoken with say(text, langCode) — recorded native clips (voice/clips-wl.json).
 G('languages',{title:'Language Explorer',subj:'World languages',ages:[2,18],langs:'10 languages',
+ rd4(r){if(r==='more')return {en:'Explore 6 more languages: letters, words and greetings.',uz:'Yana 6 ta til: harflar, soʻzlar va salomlashish.',ru:'Ещё 6 языков: буквы, слова и приветствия.',ar:'6 لغات أخرى: الحروف والكلمات والتحيات.'};
+  const R=typeof roomOf==='function'&&roomOf(r);if(!R||!R.n||r==='asl')return null;const n=R.n;
+  return {en:'Letters, words and greetings in '+n.en+'.',uz:n.uz+': harflar, soʻzlar va salomlashish.',ru:n.ru+': буквы, слова и приветствия.',ar:n.ar+': الحروف والكلمات والتحيات.'}},
  desc:'Explore 10 world languages: letters, words and greetings, all spoken by native voices.',
  t4:{en:'Language Explorer',uz:'Tillar sayohati',ru:'Исследуй языки',ar:'مستكشف اللغات'},
  d4:{en:'Explore 10 world languages: letters, words and greetings, all spoken by native voices.',uz:'10 ta jahon tili: harflar, soʻzlar va salomlashish — barchasi ona tilida soʻzlashuvchi ovozida.',ru:'10 языков мира: буквы, слова и приветствия — всё озвучено носителями языка.',ar:'استكشف 10 لغات عالمية: الحروف والكلمات والتحيات، بأصوات ناطقين أصليين.'},

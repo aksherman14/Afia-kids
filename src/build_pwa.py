@@ -5,7 +5,7 @@ V=time.strftime('%Y%m%d-%H%M%S')
 h=src
 h=h.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n','')
 h=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^"]*">','<link rel="stylesheet" href="fonts.css">',h)
-h=h.replace('<meta name="viewport" content="width=device-width,initial-scale=1">','<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="Little Club">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="icon" href="icons/icon-32.png">')
+h=h.replace('<meta name="viewport" content="width=device-width,initial-scale=1">','<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">\n<meta name="apple-mobile-web-app-title" content="AFIA Kids">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="icon" href="icons/icon-32.png">')
 h=h.replace('</style>\n</head>','.top{padding-top:max(10px,env(safe-area-inset-top))}\n.upd{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 80px);transform:translateX(-50%);z-index:95;display:flex;gap:10px;align-items:center;background:var(--pri);color:var(--onpri);padding:10px 12px 10px 16px;border-radius:18px;box-shadow:0 10px 30px rgb(0 0 0/.25);font-weight:800}.upd button{background:var(--onpri);color:var(--pri);border:0;border-radius:12px;min-height:40px;padding:0 14px;font-weight:900}\n</style>\n</head>',1)
 sw_reg="""<script>window.APPV="V_PLACEHOLDER";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
@@ -29,7 +29,7 @@ for sub,src in [('audio','/home/claude/voice/out'),('art','/home/claude/art/out'
     os.makedirs(f'{D}/{sub}',exist_ok=True)
     for f in glob.glob(f'{src}/*'): shutil.copy(f,f'{D}/{sub}/')
 media=[sub+'/'+os.path.basename(f) for sub in ['audio','art','art-signs'] for f in sorted(glob.glob(f'{D}/{sub}/*'))]
-man={"name":"Little Language Club","short_name":"Little Club","description":"Ad-free learning, Quran and games for Muslim families.","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#F8F5EE","theme_color":"#F8F5EE",
+man={"name":"AFIA Kids","short_name":"AFIA Kids","description":"Ad-free learning, Quran and games for Muslim families.","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#F8F5EE","theme_color":"#F8F5EE",
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 open(f'{D}/manifest.webmanifest','w').write(json.dumps(man,indent=1))
 pre=['./','index.html','fonts.css','manifest.webmanifest']+['fonts/'+os.path.basename(f) for f in glob.glob(f'{D}/fonts/*')]+['icons/'+os.path.basename(f) for f in glob.glob(f'{D}/icons/*') if '1024' not in f]

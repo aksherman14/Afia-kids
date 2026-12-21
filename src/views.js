@@ -217,7 +217,7 @@ VIEWS.goals=app=>{
 
 // ---------- Sign-up ----------
 const SETUP_T={
- hi:{en:'Welcome to Little Language Club',uz:'Little Language Clubga xush kelibsiz',ru:'Добро пожаловать в Little Language Club',ar:'مرحبًا بكم في Little Language Club'},
+ hi:{en:'Welcome to AFIA Kids',uz:'AFIA Kids ilovasiga xush kelibsiz',ru:'Добро пожаловать в AFIA Kids',ar:'مرحبًا بكم في AFIA Kids'},
  intro:{en:'Games, school practice, Quran memorization and stories for your children. Sign up in one minute: your name, a PIN, and your children. No email needed.',uz:'Farzandlaringiz uchun oʻyinlar, maktab mashqlari, Qurʼon yodlash va hikoyalar. Bir daqiqada roʻyxatdan oʻting: ismingiz, PIN va farzandlaringiz. Email kerak emas.',ru:'Игры, школьные занятия, заучивание Корана и рассказы для ваших детей. Регистрация за минуту: ваше имя, PIN и дети. Email не нужен.',ar:'ألعاب وتمارين مدرسية وحفظ القرآن وقصص لأطفالك. سجّل في دقيقة: اسمك ورمز PIN وأطفالك. لا حاجة لبريد إلكتروني.'},
  lang:{en:'Language',uz:'Til',ru:'Язык',ar:'اللغة'},
  langh:{en:'Used for you and your children. You can change it for each child later.',uz:'Siz va farzandlaringiz uchun. Keyin har bir farzand uchun oʻzgartirish mumkin.',ru:'Для вас и детей. Позже можно изменить для каждого ребёнка.',ar:'للغتك ولغة أطفالك. يمكن تغييرها لكل طفل لاحقًا.'},
@@ -308,7 +308,7 @@ VIEWS.feedback=app=>{
  let rating='';$$('#rt button',app).forEach(b=>b.onclick=()=>{rating=b.dataset.r;$$('#rt button',app).forEach(x=>x.classList.toggle('on',x===b))});
  $('#ff').onsubmit=e=>{e.preventDefault();const m=$('#fm');const entry={at:new Date().toISOString(),rating,area:$('#fa').value,text:$('#ft').value.trim(),kids:$('#fk').value.trim(),contact:$('#fn').value.trim(),ua:navigator.userAgent.slice(0,120)};
   if(!entry.text){m.className='fb bad';m.textContent='Please write a little feedback first.';return}
-  const t=`Little Language Club feedback\nRating: ${entry.rating||'-'}\nArea: ${entry.area}\nKids' ages: ${entry.kids||'-'}\nFrom: ${entry.contact||'-'}\n\n${entry.text}`;
+  const t=`AFIA Kids feedback\nRating: ${entry.rating||'-'}\nArea: ${entry.area}\nKids' ages: ${entry.kids||'-'}\nFrom: ${entry.contact||'-'}\n\n${entry.text}`;
   m.className='fb ok';m.textContent='Almost done — copy your feedback and send it to the person who shared this link with you (text, WhatsApp or email).';
   $('#fx').innerHTML=`<textarea id="fc" rows="7" readonly style="margin-top:10px">${esc(t)}</textarea><button class="btn pri" id="fcb" style="margin-top:8px">Copy feedback</button>`;
   $('#fcb').onclick=async()=>{try{await navigator.clipboard.writeText($('#fc').value);toast('Copied — now paste it in a message')}catch(e){$('#fc').select();toast('Select the text and copy it')}}};

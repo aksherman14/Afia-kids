@@ -385,7 +385,7 @@ const salahOf=(p,keys)=>{const sh=[],ak=[],pr=[];keys.forEach(d=>{const r=S.days
 const gameLines=p=>{const o=[],g=progR(p,'garage'),u=progR(p,'sudoku');if(g.daily&&g.daily.done)o.push(`Puzzle Garage daily board: best ${g.daily.best} moves (${fDate(g.daily.d)})`);if(u.sstreak)o.push(`Sudoku daily streak: ${u.sstreak} day${u.sstreak>1?'s':''}`);return o};
 const isActive=(t)=>t.sec+t.qsec+t.tasks+t.stories+t.q.reviews>0;
 const qlKey=(pid,d,x)=>pid+'|'+d+'|'+x.at+'|'+String(x.q||'').slice(0,40);
-function weeklyText(keys){const lines=[`Little Language Club — family week ${fDate(keys[keys.length-1])} – ${fDate(keys[0])}`,''];
+function weeklyText(keys){const lines=[`AFIA Kids — family week ${fDate(keys[keys.length-1])} – ${fDate(keys[0])}`,''];
  S.profiles.forEach(p=>{const t=summarize(p,keys);if(p.role!=='child'&&!isActive(t))return;const q=typeof qStats==='function'?qStats(p):{mem:[],learning:[]};const{st,pn}=strongNext(skillsOf(t));const{sh,ak,pr}=salahOf(p,keys);let du=0;keys.forEach(d=>{const r=S.days[d]&&S.days[d][p.id];if(r&&r.duas)du+=r.duas.length});
   lines.push(`${shortName(p)}${p.role==='parent'?' (parent)':''} — ${gradeName(p.grade,p.age)}`);
   lines.push(`• Learning: ${mins(t.sec)} min, ${t.tasks} tasks, ${t.stars} stars, first-try ${accOf(t)}`);

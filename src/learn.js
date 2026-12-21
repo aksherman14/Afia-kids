@@ -177,7 +177,10 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
   const font=ar?'Amiri, serif':'"Nunito Sans", Arial, sans-serif';let guide=[];
   const drawGuide=()=>{if(!c2.isConnected)return;g1.clearRect(0,0,S2,S2);let size=ar?190:210;g1.font=`700 ${size}px ${font}`;const w=g1.measureText(glyph).width;if(w>250){size=Math.floor(size*250/w);g1.font=`700 ${size}px ${font}`}
    g1.fillStyle='rgba(156,123,69,.22)';g1.textAlign='center';g1.textBaseline='middle';if(ar)g1.direction='rtl';g1.fillText(glyph,S2/2,S2/2+(ar?10:8));
-   g1.strokeStyle='rgba(156,123,69,.55)';g1.lineWidth=2;g1.setLineDash([6,6]);g1.strokeText(glyph,S2/2,S2/2+(ar?10:8));
+   /* DEF-001: strokeText outlines every contour of a composite glyph, so the dashes cut across the join (Ş, Ç cedilla, Й looked detached).
+      Stroke on a scratch canvas, then erase whatever falls inside the filled letter: only the outer edge stays. */
+   {const oc=document.createElement('canvas');oc.width=oc.height=S2;const o=oc.getContext('2d');o.font=g1.font;o.textAlign='center';o.textBaseline='middle';if(ar)o.direction='rtl';const isU=(()=>{try{const l=c2.closest('[lang]');return !!(l&&l.getAttribute('lang')==='uz'&&uzNew()&&!SES.parent)}catch(_){return false}})(),gl=isU?uzConv(glyph):glyph;
+    o.strokeStyle='rgba(156,123,69,.55)';o.lineWidth=3;o.setLineDash([6,6]);o.strokeText(gl,S2/2,S2/2+(ar?10:8));o.globalCompositeOperation='destination-out';o.setLineDash([]);o.fillStyle='#000';o.fillText(gl,S2/2,S2/2+(ar?10:8));g1.drawImage(oc,0,0)}
    const img=g1.getImageData(0,0,S2,S2).data;guide=[];for(let y=0;y<S2;y+=6)for(let x=0;x<S2;x+=6)if(img[(y*S2+x)*4+3]>40)guide.push([x,y])};
   drawGuide();// Arabic: redraw once Amiri is surely loaded (first offline open)
   if(ar&&document.fonts&&document.fonts.load)document.fonts.load(`700 190px Amiri`).then(drawGuide).catch(()=>{});
