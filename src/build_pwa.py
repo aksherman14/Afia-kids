@@ -28,7 +28,8 @@ for sub in ['fonts','icons']:
 for sub,src in [('audio','/home/claude/voice/out'),('art','/home/claude/art/out'),('art-signs','/home/claude/art/signs')]:
     os.makedirs(f'{D}/{sub}',exist_ok=True)
     for f in glob.glob(f'{src}/*'): shutil.copy(f,f'{D}/{sub}/')
-media=[sub+'/'+os.path.basename(f) for sub in ['audio','art','art-signs'] for f in sorted(glob.glob(f'{D}/{sub}/*'))]
+# pictures first: offline play needs the art before the 16,000+ voice clips (FX-01, release QA NEW-01)
+media=[sub+'/'+os.path.basename(f) for sub in ['art','art-signs','audio'] for f in sorted(glob.glob(f'{D}/{sub}/*'))]
 man={"name":"AFIA Kids","short_name":"AFIA Kids","description":"Ad-free learning, Quran and games for Muslim families.","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#F8F5EE","theme_color":"#F8F5EE",
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 open(f'{D}/manifest.webmanifest','w').write(json.dumps(man,indent=1))

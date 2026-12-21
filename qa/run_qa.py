@@ -86,7 +86,7 @@ BASM = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيم�
 
 def instrumented_html():
     h = (ROOT / 'index.html').read_text(encoding='utf-8')
-    sw = h.find("<script>\n(function(){if(!('serviceWorker'")
+    sw = h.find("<script>window.APPV")
     i = h.rfind('}</script>', 0, sw if sw > 0 else len(h))
     h = h[:i] + HOOK + h[i:]
     return h.replace(SAY_SIG, SAY_SIG + SAY_REC, 1)
@@ -808,7 +808,7 @@ def t_activities(browser, base, family, quick=False):
         a.q(f"go('act',{{id:'{i}'}})")
         pg.wait_for_timeout(450)
         tl0 = pg.evaluate('performance.now()')
-        st = pg.evaluate("()=>({stage:!!document.querySelector('#stage'),err:/Something went wrong/.test(document.body.innerText),exit:(()=>{const b=document.querySelector('#backBtn');return !!b&&!b.hidden&&/Exit/.test(b.textContent)})(),v:''})")
+        st = pg.evaluate("()=>({stage:!!document.querySelector('#stage'),err:/Something went wrong/.test(document.body.innerText),exit:(()=>{const b=document.querySelector('#backBtn');return !!b&&!b.hidden&&b.offsetParent!==null})(),v:''})")
         txt = pg.evaluate("document.body.innerText")
         bad_e = sorted(set(EMOJI_DENY.findall(txt)))
         if bad_e:

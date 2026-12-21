@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Little Club">
+<meta name="apple-mobile-web-app-title" content="AFIA Kids">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-32.png">
@@ -177,7 +177,7 @@ body.inact .toast{bottom:24px}
 </style>
 <main id="app"><p class="muted">Loading…</p></main>
 <nav class="nav" id="nav" hidden aria-label="Sections">
- <div class="set" id="navP">
+ <div class="set" id="navP" data-uzkeep>
  <button data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 6l1.5-3h15L21 6v1.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 7.5zM9.5 20v-5h5v5"/></svg>Shop</button>
  <button data-tab="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5"/></svg>Learn</button>
  <button data-tab="reader" class="mid"><span class="mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13M7 9h2.5M7 12h2.5M14.5 9H17M14.5 12H17"/></svg></span>Quran</button>
@@ -4819,7 +4819,7 @@ const MOT={
  Coding:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/></svg>',
  'World languages':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3.5 3.5 4.5 7 4.5 11s-1 7.5-4.5 11c-3.5-3.5-4.5-7-4.5-11s1-7.5 4.5-11z"/></svg>',
  Action:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/><path d="M27 5l-9 9M27 5h-4M27 5v4"/></svg>',
- 'Little ones':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="14" r="8"/><path d="M12.5 13h.01M19.5 13h.01M13 17c1.8 1.6 4.2 1.6 6 0M8 26c2-3 5-4 8-4s6 1 8 4"/></svg>',
+ 'Little ones':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="12" r="6"/><path d="M8 27c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg>',
  Geography:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3zM12 5v19M20 8v19"/></svg>',
  Quran:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M16 8c-3-2-7-2.5-11-2v18c4-.5 8 0 11 2 3-2 7-2.5 11-2V6c-4-.5-8 0-11 2zM16 8v18"/><path d="M9 12h3M20 12h3"/></svg>'
 };
@@ -4836,19 +4836,25 @@ function loadVoices(){try{VOICES=speechSynthesis.getVoices()}catch(e){}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 // Natural Claude voice when the viewer has it; otherwise the best voice installed on the device.
 let TTSP=null;const getTTS=()=>TTSP||(TTSP=(async()=>{try{return window.claude&&claude.use?await claude.use('tts'):null}catch(e){return null}})());
-let SPEAKING=null;// {btn}
+let SPEAKING=null;// {btn,t}
+// QA-AUD fix: every say()/stopSpeak() starts a new speech generation; callbacks from an older one (cancelled utterances,
+// a slow TTS lookup, an interrupted clip) never stop or replace the newer line.
+let SAYG=0;const STOP_GUARD=500;// a second tap on the same speaker within 500 ms is a fast double-tap, not Stop
 function setBtn(b,on){if(!b)return;b.classList.toggle('on',on);const l=b.querySelector('.lbl');if(l){if(!b.dataset.l0)b.dataset.l0=l.textContent;l.textContent=on?'Stop':b.dataset.l0}}
 function clipId(l,t){t=l+'|'+String(t).trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')+t.length.toString(16)}
 let CLIP=null;
 // iPad/iOS only lets audio play from a user gesture. Use ONE shared <audio> element for every voice clip, unlocked on the
 // first touch/pointer/key anywhere (muted silent play), and keep speechSynthesis primed, so say() from timers still speaks.
 const SILENT=(()=>{try{const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,x)=>{for(let i=0;i<x.length;i++)b[o+i]=x.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}catch(e){return ''}})();
-let VA=null,VUNL=false;const vEl=()=>VA||(VA=new Audio());
+let VA=null,VUNL=false;const vEl=()=>{if(VA)return VA;VA=new Audio();
+ // paused by the system (call, Siri, app switch, other audio): forget the line so the next tap plays it again
+ VA.addEventListener('pause',()=>{if(CLIP&&VA.paused&&!VA.ended){CLIP=null;if(SPEAKING){setBtn(SPEAKING.btn,false);SPEAKING=null}}});return VA};
+const speechActive=()=>(CLIP&&VA&&!VA.paused)||(!CLIP&&!!(TTSP&&window.__tts))||(()=>{try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){return false}})();
 function unlockVoice(){if(VUNL)return;VUNL=true;
  try{const a=vEl();if(!CLIP&&SILENT){a.muted=true;a.src=SILENT;const pr=a.play();if(pr&&pr.then)pr.then(()=>{if(!CLIP)a.pause();a.muted=false}).catch(()=>{a.muted=false;VUNL=false})}}catch(e){VUNL=false}
  try{if('speechSynthesis'in window&&!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
 ['touchstart','pointerdown','keydown'].forEach(t=>document.addEventListener(t,unlockVoice,{capture:true,passive:true}));
-function stopSpeak(){if(CLIP){try{VA&&VA.pause()}catch(e){}CLIP=null}const t=TTSP&&window.__tts;try{t&&t.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(SPEAKING)setBtn(SPEAKING.btn,false);SPEAKING=null}
+function stopSpeak(){SAYG++;if(CLIP){try{VA&&VA.pause()}catch(e){}CLIP=null}const t=TTSP&&window.__tts;try{t&&t.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(SPEAKING)setBtn(SPEAKING.btn,false);SPEAKING=null}
 const chunks=text=>{const out=[];text.split(/\n\n+/).forEach(par=>{let s=par.trim();while(s.length>1800){let k=s.lastIndexOf('. ',1800);if(k<200)k=1800;out.push(s.slice(0,k+1));s=s.slice(k+1).trim()}if(s)out.push(s)});return out};
 const BEST=/natural|neural|premium|enhanced|siri|google|samantha|ava|allison|zoe|evan|nicky|milena|yuri|maged|laila/i;
 function deviceSay(text,lang,btn){
@@ -4856,7 +4862,7 @@ function deviceSay(text,lang,btn){
  const vs=VOICES.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(lang));
  if(!vs.length&&lang!=='en'){SES.noVoice=SES.noVoice||{};if(!SES.noVoice[lang]){SES.noVoice[lang]=1;const nm=LANGS[lang]||{es:'Spanish',fr:'French',tr:'Turkish',ur:'Urdu',zh:'Chinese',hi:'Hindi'}[lang]||lang;toast(L4({en:'No '+nm+' voice on this device — read it with a grown-up.',uz:'Bu qurilmada '+nm+' ovozi yoʻq — kattalar bilan oʻqing.',ru:'На этом устройстве нет голоса: '+nm+'. Прочитайте вместе со взрослым.',ar:'لا يوجد صوت '+nm+' على هذا الجهاز — اقرأه مع شخص كبير.'}),curLang(),5000);const t=[...document.querySelectorAll('.toast')].pop();if(t){t.style.top='calc(env(safe-area-inset-top) + 70px)';t.style.bottom='auto';t.style.height='auto'}}setBtn(btn,false);SPEAKING=null;return}
  const pref=S&&S.voice&&S.voice[lang];const best=(pref&&vs.find(v=>v.name===pref))||vs.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>BEST.test(v.name))||vs.find(v=>v.localService)||vs[0];
- try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=(S&&S.rate&&+S.rate[lang])||.92;u.pitch=1.02;if(i===parts.length-1)u.onend=()=>{if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()};speechSynthesis.speak(u)})}catch(e){}
+ try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=(S&&S.rate&&+S.rate[lang])||.92;u.pitch=1.02;if(i===parts.length-1){const g=SAYG;u.onend=()=>{if(g===SAYG)stopSpeak()}};speechSynthesis.speak(u)})}catch(e){}
 }
 // ---------- Uzbek 2027 alphabet (law of 21 Oct 2026, in force 22 Apr 2027): Oʻ→Ö, Gʻ→Ğ, Sh→Ş, Ch→Ç ----------
 // Content stays in 1995 spelling (audio clips are keyed on it); the screen shows the new letters unless a parent picks the old spelling.
@@ -4866,9 +4872,19 @@ const uzNew=()=>{const p=P();return !(p&&p.uzOld)};
 function uz27(s){s=String(s??'');for(const [r,t] of UZ27)s=s.replace(r,t);return s}
 function uzBack(s){return String(s??'').replace(/[ÖöĞğŞşÇç]/g,c=>UZ27_OLD[c])}
 const uzOldOf=ch=>({'Oʻ':'Oʻ','Gʻ':'Gʻ','Sh':'Sh','Ch':'Ch'})[ch]||null;// letters that changed in 2027
-function uzFix(root){if(!uzNew()||SES.parent)return;try{const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const e=n.parentElement;if(!e||!n.nodeValue||!/[ʻ‘'`hH]/.test(n.nodeValue))return 2;if(e.closest('script,style,textarea,input,[data-uzkeep]'))return 2;const l=e.closest('[lang]');return l&&l.getAttribute('lang')==='uz'?1:2}});const a=[];while(w.nextNode())a.push(w.currentNode);for(const n of a){const v=uz27(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}catch(e){}}
+// DEF-002/LING-012: the activity stage carries lang="uz" in the Uzbek room, so UI strings in the child's own language (English "Check", "Show", "each")
+// sat under it and were converted ("Çeck", "Şow", "eaç"). L4/L4h record every non-Uzbek string they return that uz27 would change; uzConv leaves those alone.
+// DEF-001: the reverse case — an Uzbek child's own UI words ("Chizish") under an English or Arabic room stage kept the old letters. UI_UZ holds those; uzConv converts them wherever they sit.
+const UI_CONV=new Set(),UI_UZ=new Set();let UI_AT=null;// sets belong to one UI language: a profile switch starts them again
+const uiNote=(s,l)=>{const c=curLang();if(c!==UI_AT){UI_CONV.clear();UI_UZ.clear();UI_AT=c}if(s&&s.length>=2&&/[ʻ‘'`hH]/.test(s)){const B=l==='uz'?UI_UZ:UI_CONV;if(B.size<20000&&!B.has(s)&&uz27(s)!==s)B.add(s)}return s};
+// one cached regex per set (longest first, whole words only), rebuilt only when the set grows: cheap on every DOM change
+const RXC=new Map();function setRx(B){const c=RXC.get(B);if(c&&c.n===B.size&&c.at===UI_AT)return c.rx;const L='A-Za-z\u00C0-\u024F\u02BB\u02BC\u2018\'`';
+ const rx=B.size?new RegExp(`(?<![${L}])(?:${[...B].sort((a,b)=>b.length-a.length).map(u=>u.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')})(?![${L}])`,'g'):null;RXC.set(B,{n:B.size,at:UI_AT,rx});return rx}
+function uzConvOut(s){const rx=setRx(UI_UZ);return rx?s.replace(rx,m=>uz27(m)):s}
+function uzConv(s){s=String(s??'');const rx=setRx(UI_CONV);if(!rx)return uz27(s);let out='',at=0;rx.lastIndex=0;for(const m of s.matchAll(rx)){out+=uz27(s.slice(at,m.index))+m[0];at=m.index+m[0].length}return out+uz27(s.slice(at))}
+function uzFix(root){if(!uzNew()||SES.parent)return;try{const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode(n){const e=n.parentElement;if(!e||!n.nodeValue||!/[ʻ‘'`hH]/.test(n.nodeValue))return 2;if(e.closest('script,style,textarea,input,[data-uzkeep]'))return 2;const l=e.closest('[lang]');if(l?l.getAttribute('lang')==='uz':document.documentElement.lang==='uz')return 1;return UI_UZ.size&&curLang()==='uz'?1:2}});const a=[];while(w.nextNode())a.push(w.currentNode);for(const n of a){const l=n.parentElement.closest('[lang]'),inUz=l?l.getAttribute('lang')==='uz':document.documentElement.lang==='uz';const v=inUz?uzConv(n.nodeValue):(curLang()==='uz'?uzConvOut(n.nodeValue):n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}catch(e){}}
 // canvas text (tracing guides, game words) follows the same rule
-(function(){try{const P2=CanvasRenderingContext2D.prototype;const isUz=c=>{try{if(!uzNew()||SES.parent)return false;const e=c&&c.closest?c.closest('[lang]'):null;return (e?e.getAttribute('lang'):document.documentElement.lang)==='uz'}catch(e){return false}};for(const fn of ['fillText','strokeText','measureText']){const o=P2[fn];P2[fn]=function(t,...r){if(typeof t==='string'&&/[ʻ‘'`hH]/.test(t)&&isUz(this.canvas))t=uz27(t);return o.call(this,t,...r)}}}catch(e){}})();
+(function(){try{const P2=CanvasRenderingContext2D.prototype;const isUz=c=>{try{if(!uzNew()||SES.parent)return false;const e=c&&c.closest?c.closest('[lang]'):null;return (e?e.getAttribute('lang'):document.documentElement.lang)==='uz'}catch(e){return false}};for(const fn of ['fillText','strokeText','measureText']){const o=P2[fn];P2[fn]=function(t,...r){if(typeof t==='string'&&/[ʻ‘'`hH]/.test(t)&&isUz(this.canvas))t=uzConv(t);return o.call(this,t,...r)}}}catch(e){}})();
 // ---------- no open eyes, no faces: animal and people emoji always show our closed-eye / faceless art ----------
 const EMO_LIVE=new Set(['cat','dog','rabbit','horse','sheep','cow','hen','rooster','duck','lion','monkey','zebra','elephant','giraffe','bear','wolf','fox','deer','camel','fish','bird','bee','hedgehog','turkey','falcon','frog','chick','mother','father','grandma','grandpa','baby','family']);
 const EMO_RE=new RegExp('('+Object.keys(ART).filter(k=>EMO_LIVE.has(ART[k])).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\uFE0F?','gu');
@@ -4878,23 +4894,23 @@ const EMO_IMG={};function emoImg(k){const n=ART[k];if(!n||!EMO_LIVE.has(n))retur
 let _uzObs=null;function uzWatch(){if(_uzObs||typeof MutationObserver==='undefined')return;let q=false;_uzObs=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;emoFix(document.body);uzFix(document.body)})});_uzObs.observe(document.body,{childList:true,subtree:true,characterData:true})}
 async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  const p=P();if(p&&p.muted)return;
- if(SPEAKING&&SPEAKING.btn===btn&&btn){stopSpeak();return}
- stopSpeak();SPEAKING={btn};setBtn(btn,true);
- const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=vEl(),tok={};CLIP=tok;a.onended=()=>{if(CLIP===tok){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};a.muted=false;a.src='audio/'+id+'.mp3';try{await a.play();return}catch(e){if(CLIP!==tok)return;CLIP=null}}
+ if(SPEAKING&&SPEAKING.btn===btn&&btn&&speechActive()){if(performance.now()-SPEAKING.t<STOP_GUARD)return;stopSpeak();return}
+ stopSpeak();const g=SAYG;SPEAKING={btn,t:performance.now()};setBtn(btn,true);
+ const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=vEl(),tok={};CLIP=tok;a.onended=()=>{if(CLIP===tok){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};a.muted=false;a.src='audio/'+id+'.mp3';try{await a.play();return}catch(e){if(CLIP!==tok||g!==SAYG)return;CLIP=null}}
  const t=await Promise.race([getTTS(),new Promise(r=>setTimeout(()=>r(null),1200))]);
- if(SPEAKING&&SPEAKING.btn!==btn)return;
- if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(SPEAKING&&SPEAKING.btn===btn)stopSpeak();return}catch(e){if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
+ if(g!==SAYG)return;
+ if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(g===SAYG)stopSpeak();return}catch(e){if(g!==SAYG)return;if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
  deviceSay(text,lang,btn);
 }
-function sayBtn(text,lang='en',label){if(label==null)label=L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'});const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}">${SPK}<span class="lbl">${label}</span></button>`}
+function sayBtn(text,lang='en',label){if(label==null)label=L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'});const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.lang,b)});
 
 // ---------- shared contract (see reviews/BUILD.md) ----------
 const curLang=()=>{const p=P();return (p&&p.lang)||'en'};
-const L4=o=>o?(o[curLang()]||o.en||''):'';
+const L4=o=>{if(!o)return'';const l=curLang();return o[l]?uiNote(o[l],l):uiNote(o.en||'','en')};
 // L4 as HTML with the right lang/dir, for text that may be Arabic, Russian or Uzbek
 const langAttr=(l=curLang())=>l&&l!=='en'?` lang="${l}"${l==='ar'?' dir="rtl"':''}`:'';
-const L4h=o=>{const l=curLang(),t=o?(o[l]?l:'en'):'en';return `<span${langAttr(t)}>${esc(o?(o[t]||''):'')}</span>`};
+const L4h=o=>{const l=curLang(),t=o?(o[l]?l:'en'):'en';return `<span${langAttr(t)}>${esc(uiNote(o?(o[t]||''):'',t))}</span>`};
 const tier=(ctx,n)=>{const lv=Math.max(1,Math.min(30,(ctx&&ctx.lvl)||1));return Math.max(0,Math.min(n-1,Math.floor((lv-1)*n/30)))};
 // ---------- gradual word difficulty ----------
 // wlen: letters a child has to read/spell (Uzbek digraphs count once, Arabic vowel marks and spaces/hyphens don't count)
@@ -5013,7 +5029,7 @@ setInterval(()=>{
 },1000);
 // ---------- Parent Tools auto-lock: 5 min idle, or the app was in the background ≥20 s ----------
 let hiddenAt=0;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();save();try{dispatchEvent(new Event('llc-pause'))}catch(e){}}else{if(SES.parent&&hiddenAt&&Date.now()-hiddenAt>=20000)lockParent(true);hiddenAt=0}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();save();stopSpeak();/* QA-AUD: no voice in the background; iOS would pause it and leave stale state */try{dispatchEvent(new Event('llc-pause'))}catch(e){}}else{if(SES.parent&&hiddenAt&&Date.now()-hiddenAt>=20000)lockParent(true);hiddenAt=0}});
 setInterval(()=>{if(SES.parent&&Date.now()-lastInput>300000)lockParent(true)},5000);
 // lockParent(): leave Parent Tools. Returns to the child who was playing before the PIN, else to "Who's learning".
 function lockParent(auto){if(!SES.parent)return;SES.parent=false;const k=SES.prevPid&&byId(SES.prevPid);SES.prevPid=null;$$('.sheet,.pinask').forEach(x=>x.remove());
@@ -5239,7 +5255,9 @@ VIEWS.pinreset=(app,prm)=>{
 // activity titles/descriptions in 4 languages (en stays on ACT[id].title/desc); a game may also carry its own t4/d4
 const ACT_T4={letters:{t:{uz:'Harflar va yozish',ru:'Буквы и прописи',ar:'الحروف والكتابة'},d:{uz:'Harflarni yozing, nomi va tovushini eshiting, fonetika oʻyinlarini oʻynang.',ru:'Обводи буквы, слушай их названия и звуки, играй в звуки.',ar:'تتبّع الحروف واسمع أسماءها وأصواتها، والعب ألعاب الأصوات.'}},tables:{t:{uz:'Karra jadvali',ru:'Таблица умножения',ar:'تحدي جدول الضرب'},d:{uz:'Xotirjam mashq, 60 soniyalik raundlar va yetishmayotgan son jumboqlari.',ru:'Спокойная тренировка, раунды по 60 секунд и задачи с пропущенным числом.',ar:'تدريب هادئ وجولات من 60 ثانية وألغاز العدد الناقص.'}},clock:{t:{uz:'Soat necha?',ru:'Который час?',ar:'كم الساعة؟'},d:{uz:'Soatni oʻqing va qoʻying: butun, yarim, chorak, har qanday daqiqa.',ru:'Читай и ставь время: ровно, половина, четверть, любая минута.',ar:'اقرأ الساعة واضبطها: تمامًا، والنصف، والربع، وأي دقيقة.'}},hijri:{t:{uz:'Islomiy oylar',ru:'Исламские месяцы',ar:'الشهور الهجرية'},d:{uz:'Hijriy taqvim va oy: 12 oy tartibi va bugungi hijriy sana.',ru:'Календарь хиджры и луна: 12 месяцев по порядку и сегодняшняя дата.',ar:'التقويم الهجري والقمر: الشهور الاثنا عشر بالترتيب وتاريخ اليوم.'}},worldmap:{t:{uz:'Xarita kashfiyotchisi',ru:'Исследователь карты',ar:'مستكشف الخريطة'},d:{uz:'Xaritada mamlakatlar, poytaxtlar, daryolar va islomiy meros joylarini toping.',ru:'Найди на карте страны, столицы, реки и места исламского наследия.',ar:'اعثر على الدول والعواصم والأنهار ومواقع التراث الإسلامي على الخريطة.'}},mathpractice:{t:{uz:'Matematika mashqi',ru:'Тренировка по математике',ar:'تمارين الرياضيات'},d:{uz:'Sinfingizga mos matematika: mashq, aralash takror yoki test.',ru:'Математика по классу: тренировка, повторение или тест.',ar:'رياضيات تناسب صفك: تدريب أو مراجعة أو اختبار.'}},quizmath:{t:{uz:'Matematika testi',ru:'Тест по математике',ar:'اختبار الرياضيات'},d:{uz:'Sinfingizdan sakkiz savol.',ru:'Восемь вопросов по твоему классу.',ar:'ثمانية أسئلة من صفك.'}},wordhunt:{t:{uz:'Soʻz ovi',ru:'Охота за словами',ar:'صيد الكلمات'},d:{uz:'Soʻzlar, rasmlar va maʼnolarni moslang.',ru:'Соединяй слова, картинки и значения.',ar:'طابق الكلمات والصور والمعاني.'}},readpractice:{t:{uz:'Oʻqish mashqi',ru:'Тренировка чтения',ar:'تدريب القراءة'},d:{uz:'Avval qisqa matnni oʻqing, keyin savollarga javob bering.',ru:'Прочитай короткий текст, потом ответь на вопросы.',ar:'اقرأ نصًا قصيرًا ثم أجب عن الأسئلة.'}},quizreading:{t:{uz:'Oʻqish testi',ru:'Тест по чтению',ar:'اختبار القراءة'},d:{uz:'Matnni oʻqing va javob bering.',ru:'Прочитай текст и ответь.',ar:'اقرأ النص ثم أجب.'}},quizscience:{t:{uz:'Fan testi',ru:'Тест по науке',ar:'اختبار العلوم'},d:{uz:'Sinfingizga mos sakkiz savol.',ru:'Восемь вопросов для твоего класса.',ar:'ثمانية أسئلة تناسب صفك.'}},quizquran:{t:{uz:'Qurʼon savollari',ru:'Вопросы о Коране',ar:'أسئلة عن القرآن'},d:{uz:'Qurʼon, uning suralari va tarixi haqida savollar.',ru:'Вопросы о Коране, его сурах и истории.',ar:'أسئلة عن القرآن وسوره وتاريخه.'}},quizlang:{t:{uz:'Til testi',ru:'Тест по языку',ar:'اختبار اللغة'},d:{uz:'Qanday aytiladi? Har soʻzni eshiting va toʻgʻrisini tanlang.',ru:'Как это сказать? Послушай каждое слово и выбери верное.',ar:'كيف تقولها؟ استمع إلى كل كلمة واختر الصحيحة.'}},review:{t:{uz:'Kunlik takror',ru:'Ежедневное повторение',ar:'المراجعة اليومية'},d:{uz:'Xato qilgan savollaringiz kerakli kunda qaytadi.',ru:'Вопросы с ошибками возвращаются в нужный день.',ar:'الأسئلة التي أخطأت فيها تعود في اليوم المناسب.'}},storycheck:{t:{uz:'Hikoya savollari',ru:'Вопросы к рассказу',ar:'أسئلة القصة'},d:{uz:'Hikoyani oʻzingiz oʻqing, keyin savollarga javob bering.',ru:'Прочитай рассказ сам, потом ответь на вопросы.',ar:'اقرأ القصة بنفسك ثم أجب عن الأسئلة.'}},tiny:{t:{uz:'Kichkintoylar oʻyini',ru:'Игры для малышей',ar:'ألعاب الصغار'},d:{uz:'Bosing va tinglang: ranglar, shakllar, sanash va boshqalar.',ru:'Нажимай и слушай: цвета, фигуры, счёт и многое другое.',ar:'المس واستمع: ألوان وأشكال وعدّ والمزيد.'}},firstletter:{t:{uz:'Birinchi harf',ru:'Первая буква',ar:'الحرف الأول'},d:{uz:'Qarang, tinglang va soʻz qaysi harf bilan boshlanishini tanlang.',ru:'Смотри, слушай и выбери, с какой буквы начинается слово.',ar:'انظر واستمع واختر الحرف الذي تبدأ به الكلمة.'}},bakery:{t:{uz:'Novvoyxona buyurtmalari',ru:'Заказы в пекарне',ar:'طلبات المخبز'},d:{uz:'Pirog va laganlarni teng qismlarga boʻling: kasrlar.',ru:'Режь пироги на равные части: дроби.',ar:'قطّع الفطائر إلى أجزاء متساوية: الكسور.'}},camel:{t:{uz:'Tuya vohaga',ru:'Верблюд к оазису',ar:'الجمل إلى الواحة'},d:{uz:'Tuyani dasturlang: strelkalar, takrorlar, shartlar.',ru:'Запрограммируй верблюда: стрелки, циклы, условия.',ar:'برمج الجمل: أسهم وتكرار وشروط.'}},foodchain:{t:{uz:'Oziq zanjiri',ru:'Пищевая цепь',ar:'السلسلة الغذائية'},d:{uz:'Oziq zanjirlarini tuzing: kim nimani yeydi.',ru:'Строй пищевые цепи: кто кого ест.',ar:'ابنِ السلاسل الغذائية: من يأكل ماذا.'}},hanoi:{t:{uz:'Xanoy minorasi',ru:'Ханойская башня',ar:'برج هانوي'},d:{uz:'Minorani belgilangan qoziqqa oʻtkazing.',ru:'Перенеси башню на отмеченный стержень.',ar:'انقل البرج كله إلى الوتد المحدد.'}},memory:{t:{uz:'Xotira',ru:'Память',ar:'الذاكرة'},d:{uz:'Kartalarni oching va juftlarni toping.',ru:'Открывай карточки и находи пары.',ar:'اقلب البطاقات وجد الأزواج المتطابقة.'}},patterns:{t:{uz:'Naqsh quruvchi',ru:'Узоры',ar:'صانع الأنماط'},d:{uz:'Qoidani toping va naqshni davom ettiring.',ru:'Найди правило и продолжи узор.',ar:'اكتشف القاعدة وأكمل النمط.'}},rocket:{t:{uz:'Son oʻqi raketasi',ru:'Ракета на числовой прямой',ar:'صاروخ خط الأعداد'},d:{uz:'Raketani son oʻqi boʻylab uchiring.',ru:'Запусти ракету по числовой прямой.',ar:'طِر بالصاروخ على خط الأعداد.'}},spelling:{t:{uz:'Imlo',ru:'Правописание',ar:'التهجئة'},d:{uz:'Soʻzni harf kartalaridan tuzing.',ru:'Собери слово из букв.',ar:'ركّب الكلمة من بطاقات الحروف.'}},sudoku:{t:{uz:'Sudoku',ru:'Судоку',ar:'سودوكو'},d:{uz:'Har qator, ustun va qutida har belgi bir marta boʻlsin.',ru:'Заполни сетку: каждый символ по разу в строке, столбце и блоке.',ar:'املأ الشبكة: كل رمز مرة واحدة في كل صف وعمود ومربع.'}},trails:{t:{uz:'Son yoʻlakchalari',ru:'Числовые тропинки',ar:'مسارات الأعداد'},d:{uz:'Yoʻlakni toʻgʻri tartibda bosib tugating.',ru:'Нажимай плитки по порядку.',ar:'المس البلاطات بالترتيب الصحيح.'}},balance:{t:{uz:'Tarozi',ru:'Весы',ar:'الميزان'},d:{uz:'Ikki tomonni tenglashtiradigan nomaʼlum vaznni toping.',ru:'Найди неизвестный вес, чтобы весы уравновесились.',ar:'جد الوزن المجهول الذي يوازن الكفتين.'}},circuit:{t:{uz:'Chiroqni yoq',ru:'Зажги лампу',ar:'أضئ المصباح'},d:{uz:'Zanjirni yoping: batareya, simlar, kalitlar, chiroqlar.',ru:'Замкни цепь: батарейка, провода, выключатели, лампы.',ar:'أغلق الدائرة: بطارية وأسلاك ومفاتيح ومصابيح.'}},garage:{t:{uz:'Jumboq garaji',ru:'Гараж-головоломка',ar:'مرآب الألغاز'},d:{uz:'Qizil mashinaga yoʻl ochish uchun mashinalarni suring.',ru:'Двигай машины, чтобы освободить путь красной.',ar:'حرّك السيارات لتفتح الطريق للسيارة الحمراء.'}},market:{t:{uz:'Bozor rastasi',ru:'Торговая лавка',ar:'كشك السوق'},d:{uz:'Soting, byudjet bilan xarid qiling, jamgʻaring va ulashing.',ru:'Продавай, покупай по бюджету, копи и делись.',ar:'بِع واشترِ بميزانية وادّخر وتصدّق.'}},merge:{t:{uz:'Meva birlashtirish',ru:'Слияние фруктов',ar:'دمج الفواكه'},d:{uz:'Ikkita bir xil meva birlashib kattarogʻiga aylanadi.',ru:'Два одинаковых фрукта сливаются в больший.',ar:'ثمرتان متشابهتان تندمجان في ثمرة أكبر.'}},plantlab:{t:{uz:'Oʻsimlik laboratoriyasi',ru:'Лаборатория растений',ar:'مختبر النبات'},d:{uz:'Har bir oʻsimlikka nima kerakligini adolatli tajriba bilan toping.',ru:'Честные опыты: что нужно каждому растению.',ar:'أجرِ تجارب عادلة لتعرف ما يحتاجه كل نبات.'}},snake:{t:{uz:'Ilon',ru:'Змейка',ar:'الثعبان'},d:{uz:'Ilonni xurmolarga yoʻnaltiring.',ru:'Веди змейку к финикам.',ar:'وجّه الثعبان إلى التمر.'}},stack:{t:{uz:'Minora',ru:'Башня',ar:'برج المكعبات'},d:{uz:'Har bir blokni tushirish uchun bosing. Minoralar quring.',ru:'Нажимай, чтобы ронять блоки. Строй минареты.',ar:'المس لإسقاط كل مكعب. ابنِ المآذن.'}},timeline:{t:{uz:'Vaqt chizigʻi',ru:'Лента времени',ar:'الخط الزمني'},d:{uz:'Voqealarni tartibga qoʻying: Siyrat va islom tarixi.',ru:'Расставь события по порядку: Сира и история ислама.',ar:'رتّب الأحداث: السيرة والتاريخ الإسلامي.'}},archery:{t:{uz:'Kamondan otish',ru:'Стрельба из лука',ar:'الرماية'},d:{uz:'Torting, oltinni nishonga oling va shamolga eʼtibor bering.',ru:'Натягивай, целься в золото и учитывай ветер.',ar:'اسحب وصوّب نحو الذهبي وانتبه للريح.'}},umar:{t:{uz:'Ibrohimning sayohati',ru:'Путешествие Ибрахима',ar:'رحلة إبراهيم'},d:{uz:'Ibrohim bilan 99 bosqich boʻylab yuguring va sakrang.',ru:'Беги и прыгай с Ибрахимом через 99 уровней.',ar:'اركض واقفز مع إبراهيم عبر 99 مستوى.'}}};
 const aT=(id,a=ACT[id])=>a?(a.t4?L4({en:a.title,...a.t4}):ACT_T4[id]?L4({en:a.title,...ACT_T4[id].t}):a.title):id;
-const aD=(id,a=ACT[id])=>a?(a.d4?L4({en:a.desc,...a.d4}):ACT_T4[id]?L4({en:a.desc,...ACT_T4[id].d}):a.desc):'';
+// DEF-005: an activity may describe itself per room (rd4(room) → {en,uz,ru,ar}); room cards and the activity header pass the room.
+const aD=(id,a=ACT[id],room)=>{if(a&&room&&typeof a.rd4==='function'){try{const d=a.rd4(room);if(d)return L4(d)}catch(e){}}return aD0(id,a)};
+const aD0=(id,a=ACT[id])=>a?(a.d4?L4({en:a.desc,...a.d4}):ACT_T4[id]?L4({en:a.desc,...ACT_T4[id].d}):a.desc):'';
 // ---------- Play home: categories first ----------
 const CAT_INFO={'Little ones':['Little ones','Tap, listen and play — ages 2–4','#F6E3D6'],Action:['Action','Fast games for quick fingers','#E9DCC3'],Math:['Math','Numbers, fractions and equations','#E3E7D6'],Logic:['Puzzles & logic','Think it through','#E6DED3'],Language:['Words & spelling','Letters, words and spelling','#E8E1CC'],Reading:['Reading','Short passages and questions','#E1E6DF'],Science:['Science','Experiments, circuits, nature','#DCE6E0'],History:['History','Islamic history in order','#EADFD0'],Money:['Money','Earn, spend, save, give','#E4E3CF'],Coding:['Coding','Think like a programmer','#DFE2E6'],Geography:['Geography','Maps of the Muslim world','#DDE6DA'],'World languages':['World languages','English, Uzbek, Russian, Arabic','#E5DFE3']};
 // kid-facing category names and lines in the app language (CAT_INFO stays English for parent screens)
@@ -5353,7 +5371,7 @@ VIEWS.room=(app,{r})=>{const p=P();if(!p)return go('who',{},false,true);const v=
  app.innerHTML=`${crumbs(CR)}<h1${langAttr()}>${esc(L4(R.n))}</h1><p class="muted"${langAttr()}>${esc(L4(R.d))}</p><div class="grid${items.length>=10?' many':''}${SES.parent?'':' kidc'}">${items.map(([id,a])=>roomCard(v,id,a,r)).join('')||'<div class="empty">Nothing here for this age yet.</div>'}</div>`;
  $$('.act .go',app).forEach(b=>b.onclick=()=>openAct(b.dataset.id,{room:r}));bindCrumbs(app,CR)};
 function roomCard(v,id,a,r){const g=progR(v,id+'@'+r),kid=!SES.parent&&P()&&P().role!=='parent';
- return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv"${langAttr()}>${esc(lvlWord())} ${g.lvl}</span>`:''}</span></button></div>`}
+ return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a,r))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv"${langAttr()}>${esc(lvlWord())} ${g.lvl}</span>`:''}</span></button></div>`}
 VIEWS.cat=(app,{s})=>{
  const p=P();if(!p)return go('who',{},false,true);const v=viewer();const ui=SES.ui.play||{};
  const items=visibleFor(v).filter(([,a])=>a.subj===s);
@@ -5385,10 +5403,11 @@ VIEWS.act=(app,{id,room})=>{
  const g=prog(p,pk);const showLvl=a.kind!=='quiz'&&!a.noLevel&&!isPreReader(p);
  const lvlH=gg=>`${esc(lvlWord())} ${gg.lvl}/30&nbsp;${[0,1,2,3,4,5].map(i=>`<i class="${i<gg.n?'f':''}"></i>`).join('')}`;
  const ACR=(()=>{const st=[[L4(NAVN.play),'play']];if(a.subj==='Quran')return [[L4(NAVN.quran),'quran'],[aT(id,a),'act',{id}]];if(room&&roomOf(room)){st.push([L4(NAVN.rooms),'rooms'],[L4(roomOf(room).n),'room',{r:room}])}else if(CAT_INFO[a.subj])st.push([catN(a.subj),'cat',{s:a.subj}]);st.push([aT(id,a),'act',{id,...(room?{room}:{})}]);return st})();
- app.innerHTML=`${crumbs(ACR)}<div class="ahead"><div><h1${langAttr()}>${esc(aT(id,a))}${SES.parent&&a.subj!=='Quran'?` <button class="starb inl ${isStarred(id)?'on':''}" id="hst" aria-label="Add for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:''}</h1><p class="muted small" style="margin:0"${langAttr()}>${esc(aD(id,a))}${SES.parent?' · '+ageLabel(a):''}${room?` · <b${langAttr()}>${esc(L4(roomOf(room).n))}</b>`:''}</p></div>
+ app.innerHTML=`${crumbs(ACR)}<div class="ahead"><div><h1${langAttr()}>${esc(aT(id,a))}${SES.parent&&a.subj!=='Quran'?` <button class="starb inl ${isStarred(id)?'on':''}" id="hst" aria-label="Add for a child">${isStarred(id)?STAR_F:STAR_O}</button>`:''}</h1><p class="muted small" style="margin:0"${langAttr()}>${esc(aD(id,a,room))}${SES.parent?' · '+ageLabel(a):''}${room?` · <b${langAttr()}>${esc(L4(roomOf(room).n))}</b>`:''}</p></div>
  ${showLvl?`<div class="lvl" title="Six wins unlock the next level">${lvlH(g)}</div>`:''}</div><div class="stage" id="stage"></div>`;
  const el=$('#stage');bindCrumbs(app,ACR);if($('#hst'))$('#hst').onclick=()=>starSheet(id,()=>{const b=$('#hst');if(b){b.classList.toggle('on',isStarred(id));b.innerHTML=isStarred(id)?STAR_F:STAR_O}});
  const refresh=()=>{const lv=$('.lvl',app);if(lv)lv.innerHTML=lvlH(prog(p,pk));ctx.lvl=prog(p,pk).lvl};
+ const guard=()=>{el.style.pointerEvents='none';setTimeout(()=>{el.style.pointerEvents=''},400)};// a fast double tap on Next / Try again must not land on the new round
  const box=(inner)=>{const d=document.createElement('div');d.className='win';d.setAttribute('role','dialog');d.setAttribute('aria-live','polite');d.innerHTML=`<div class="winbox">${inner}</div>`;el.appendChild(d);return d};
  css('fixlang','.fixlang .cc-langs,.fixlang .ltl,.fixlang .pbl,.fixlang .rm-langs,.fixlang .sbl,.fixlang .sbtabs,.fixlang .sstabs .lg,.fixlang .qw-langs,.fixlang .wrbar:not(.m),.fixlang .dwtop [data-l],.fixlang .mctop [data-l],.fixlang .wgl:has([data-l]){display:none!important}');
  const wl=a.subj==='World languages',lng=room&&!wl&&['en','uz','ru','ar'].includes(room)?room:p.lang;el.classList.add('fixlang');try{const AL=actLangs(a);const cl=AL&&!AL.includes(lng)&&!wl?AL[0]:lng;el.dir=cl==='ar'?'rtl':'ltr';el.lang=cl}catch(e){}// stage follows the content language, not the app language
@@ -5400,13 +5419,13 @@ VIEWS.act=(app,{id,room})=>{
    const sub=got?L4h({en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'})+(first?' · '+L4h({en:'first try!',uz:'birinchi urinishda!',ru:'с первой попытки!',ar:'من أول محاولة!'}):'')
     :capped?L4h({en:'You’ve earned today’s stars here. Keep practising!',uz:'Bugungi yulduzlarni oldingiz. Mashq qilishda davom eting!',ru:'Звёзды здесь на сегодня собраны. Продолжай тренироваться!',ar:'حصلت على نجوم اليوم هنا. واصل التدريب!'}):first?L4h({en:'First try!',uz:'Birinchi urinishda!',ru:'С первой попытки!',ar:'من أول محاولة!'}):'';
    const d=box(`${got?STAR:''}${ns?`<p class="wstars" role="img" aria-label="${ns} of 3 stars">${[1,2,3].map(i=>`<span class="${i<=ns?'on':''}">${i<=ns?STAR_F:STAR_O}</span>`).join('')}</p>`:''}<p class="wt"${langAttr()}>${esc(msg)}</p><p class="muted">${sub}</p><button class="btn pri" data-n>${L4h({en:'Next round',uz:'Keyingi raund',ru:'Следующий раунд',ar:'الجولة التالية'})}</button>${nm?`<button class="btn" data-m style="margin-top:8px">${L4h({en:'Next mission step →',uz:'Keyingi vazifa →',ru:'Следующий шаг миссии →',ar:'خطوة المهمة التالية ←'})}: ${esc(actTitle(nm))}</button>`:''}${(()=>{const sib=sibNext(id,room);const up=ACR[ACR.length-2];return !SES.parent&&up?`<div class="wnav"><button class="btn sm" data-up>‹ ${esc(up[0])}</button>${sib?`<button class="btn sm" data-sib="${sib}"${langAttr()}>${esc(aT(sib))} ›</button>`:''}</div>`:''})()}`);
-   $('[data-n]',d).onclick=()=>{d.remove();ctx.busy=false;next&&next()};if($('[data-up]',d))$('[data-up]',d).onclick=()=>{d.remove();ctx.busy=false;back()};if($('[data-sib]',d))$('[data-sib]',d).onclick=()=>{const s=$('[data-sib]',d).dataset.sib;d.remove();ctx.busy=false;openAct(s,room?{room}:{});const t=HIST[HIST.length-1];if(t&&t.v==='act'&&t.params&&t.params.id===id)HIST.pop();};
+   $('[data-n]',d).onclick=e=>{e.preventDefault();e.stopPropagation();d.remove();ctx.busy=false;guard();next&&next()};if($('[data-up]',d))$('[data-up]',d).onclick=()=>{d.remove();ctx.busy=false;back()};if($('[data-sib]',d))$('[data-sib]',d).onclick=()=>{const s=$('[data-sib]',d).dataset.sib;d.remove();ctx.busy=false;openAct(s,room?{room}:{});const t=HIST[HIST.length-1];if(t&&t.v==='act'&&t.params&&t.params.id===id)HIST.pop();};
    if(nm)$('[data-m]',d).onclick=()=>{d.remove();ctx.busy=false;if(typeof PSEUDO!=='undefined'&&PSEUDO[nm])go(nm,{});else openAct(nm)};
    $('[data-n]',d).focus()},
   lose(msg,next){if(ctx.busy)return;ctx.busy=true;logTask(p,id,{ok:false,first:false,star:false,pk});refresh();if(!ctx.pre&&!ctx.gentle)sfx('bad');
    const t=msg||L4({en:'Nice try!',uz:'Yaxshi urinish!',ru:'Хорошая попытка!',ar:'محاولة جيدة!'});autoSay(t);
    const d=box(`<p class="wt"${langAttr()}>${esc(t)}</p><button class="btn pri">${L4h({en:'Try again',uz:'Yana urinib koʻring',ru:'Ещё раз',ar:'حاول مرة أخرى'})}</button>`);
-   $('button',d).onclick=()=>{d.remove();ctx.busy=false;next&&next()};$('button',d).focus()},
+   $('button',d).onclick=e=>{e.preventDefault();e.stopPropagation();d.remove();ctx.busy=false;guard();next&&next()};$('button',d).focus()},
   play(skill){const r=rec(p);r.acts[id]=(r.acts[id]||0)+1;r.plays=(r.plays||0)+1;save()},
   runKey:p.id+':'+pk};
  try{a.run(ctx)}catch(err){el.innerHTML='<p class="fb bad">Something went wrong loading this activity.</p>';console.error(err)}
@@ -6224,7 +6243,7 @@ G('spelling',{title:'Spelling',subj:'Language',desc:'Build the word from letter 
   const pool=picPool(lg);const mw=chooseMissed(lg,pool.map(v=>v[lg]));const W=(mw&&pool.find(x=>x[lg]===mw))||drawFrom('b'+lg,gW(pool,lg),v=>v.en);const w=W[lg],t=toks(w,lg);
   const nx=st===0?1:st===1?(L===0?1:2):L===0?2:3;
   spell({word:w,lg,model:st===0?w:'',flash:st===1?w:'',speak:st===3,extra:extras(t,lg,nx,st>=2),skill:'spelling',
-   clue:st===3?`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`:`<div class="spic">${pic(W.p)}</div>${lg!=='en'&&L>=1&&st<3?`<p class="hint" style="text-align:center">English: ${esc(W.en)}</p>`:''}`})}
+   clue:st===3?`<div class="sbig">${sayBtn(w,lg,T(TX.hear))}</div>`:`<div class="spic">${pic(W.p)}</div>${lg!=='en'&&L>=1&&st<3?`<p class="hint" lang="en" style="text-align:center">English: ${esc(W.en)}</p>`:''}`})}
  round();
 }});
 // ---------- Balance Scale ----------
@@ -19437,7 +19456,7 @@ const conversationcorner_BG={
  masjid:'<rect x="0" y="0" width="240" height="120" fill="#EEF3EF"/><path d="M100 120V50a22 22 0 0 1 44 0v70zM150 120V50a22 22 0 0 1 44 0v70zM200 120V50a22 22 0 0 1 40 0v70z" fill="#FFFFFF" stroke="#9FBFAE" stroke-width="3"/><path d="M110 120V56a12 12 0 0 1 24 0v64zM160 120V56a12 12 0 0 1 24 0v64z" fill="#CFE3D7"/><rect x="0" y="96" width="70" height="6" fill="#8C5A2B"/><rect x="0" y="110" width="70" height="6" fill="#8C5A2B"/><rect x="8" y="88" width="14" height="8" rx="3" fill="#5B6B7A"/><rect x="28" y="88" width="14" height="8" rx="3" fill="#B4683E"/><rect x="48" y="102" width="14" height="8" rx="3" fill="#3B6E5A"/><path d="M122 8v10" stroke="#8C7A62" stroke-width="2"/><rect x="116" y="18" width="12" height="16" rx="4" fill="#F2B233"/>',
  library:'<rect x="0" y="0" width="240" height="120" fill="#F3EBDD"/>'+[0,1,2].map(r=>`<rect x="110" y="${34+r*36}" width="130" height="4" fill="#8C5A2B"/>`+[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${114+i*12}" y="${12+r*36+(i%3)*2}" width="9" height="${22-(i%3)*2}" fill="${['#D2553F','#5B8BD0','#6FA67A','#F2B233','#8C6FA8'][(i+r)%5]}"/>`).join('')).join(''),
  doctor:'<rect x="0" y="0" width="240" height="120" fill="#EAF4F4"/><rect x="150" y="20" width="70" height="50" rx="6" fill="#fff" stroke="#9FBFC0" stroke-width="3"/><path d="M168 30v16a14 14 0 0 0 28 0V30" stroke="#3B6E8C" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M182 60v4" stroke="#3B6E8C" stroke-width="4"/><circle cx="182" cy="66" r="5" fill="#3B6E8C"/><rect x="0" y="96" width="240" height="24" fill="#D7E6E6"/>'};
-G('conversationcorner',{title:'Conversation Corner',subj:'World languages',ages:[10,18],
+G('conversationcorner',{title:'Conversation Corner',subj:'World languages',ages:[10,18],langs:'EN · UZ · RU · AR',// DEF-011: without langs it was in no room, so no child could reach it
  desc:'Everyday scenes: pick the polite, fitting reply — at the shop, at school, with guests and on the phone.',
  t4:{en:'Conversation Corner',uz:'Suhbat burchagi',ru:'Уголок разговора',ar:'ركن المحادثة'},
  d4:{en:'Everyday scenes: pick the polite, fitting reply — at the shop, at school, with guests and on the phone.',uz:'Kundalik vaziyatlar: doʻkonda, maktabda, mehmon bilan va telefonda odobli, mos javobni tanlang.',ru:'Повседневные сценки: выбери вежливый и подходящий ответ — в магазине, в школе, с гостями и по телефону.',ar:'مواقف يومية: اختر الردّ المهذّب المناسب — في المتجر وفي المدرسة ومع الضيوف وعلى الهاتف.'},
@@ -19490,6 +19509,9 @@ G('conversationcorner',{title:'Conversation Corner',subj:'World languages',ages:
 // 10–18 read the script (sound↔letter decoding, word reading), listen & choose, phrase builder, spelling (Latin/Cyrillic), review.
 // Audio first: every letter, word and phrase is spoken with say(text, langCode) — recorded native clips (voice/clips-wl.json).
 G('languages',{title:'Language Explorer',subj:'World languages',ages:[2,18],langs:'10 languages',
+ rd4(r){if(r==='more')return {en:'Explore 6 more languages: letters, words and greetings.',uz:'Yana 6 ta til: harflar, soʻzlar va salomlashish.',ru:'Ещё 6 языков: буквы, слова и приветствия.',ar:'6 لغات أخرى: الحروف والكلمات والتحيات.'};
+  const R=typeof roomOf==='function'&&roomOf(r);if(!R||!R.n||r==='asl')return null;const n=R.n;
+  return {en:'Letters, words and greetings in '+n.en+'.',uz:n.uz+': harflar, soʻzlar va salomlashish.',ru:n.ru+': буквы, слова и приветствия.',ar:n.ar+': الحروف والكلمات والتحيات.'}},
  desc:'Explore 10 world languages: letters, words and greetings, all spoken by native voices.',
  t4:{en:'Language Explorer',uz:'Tillar sayohati',ru:'Исследуй языки',ar:'مستكشف اللغات'},
  d4:{en:'Explore 10 world languages: letters, words and greetings, all spoken by native voices.',uz:'10 ta jahon tili: harflar, soʻzlar va salomlashish — barchasi ona tilida soʻzlashuvchi ovozida.',ru:'10 языков мира: буквы, слова и приветствия — всё озвучено носителями языка.',ar:'استكشف 10 لغات عالمية: الحروف والكلمات والتحيات، بأصوات ناطقين أصليين.'},
@@ -21988,7 +22010,10 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
   const font=ar?'Amiri, serif':'"Nunito Sans", Arial, sans-serif';let guide=[];
   const drawGuide=()=>{if(!c2.isConnected)return;g1.clearRect(0,0,S2,S2);let size=ar?190:210;g1.font=`700 ${size}px ${font}`;const w=g1.measureText(glyph).width;if(w>250){size=Math.floor(size*250/w);g1.font=`700 ${size}px ${font}`}
    g1.fillStyle='rgba(156,123,69,.22)';g1.textAlign='center';g1.textBaseline='middle';if(ar)g1.direction='rtl';g1.fillText(glyph,S2/2,S2/2+(ar?10:8));
-   g1.strokeStyle='rgba(156,123,69,.55)';g1.lineWidth=2;g1.setLineDash([6,6]);g1.strokeText(glyph,S2/2,S2/2+(ar?10:8));
+   /* DEF-001: strokeText outlines every contour of a composite glyph, so the dashes cut across the join (Ş, Ç cedilla, Й looked detached).
+      Stroke on a scratch canvas, then erase whatever falls inside the filled letter: only the outer edge stays. */
+   {const oc=document.createElement('canvas');oc.width=oc.height=S2;const o=oc.getContext('2d');o.font=g1.font;o.textAlign='center';o.textBaseline='middle';if(ar)o.direction='rtl';const isU=(()=>{try{const l=c2.closest('[lang]');return !!(l&&l.getAttribute('lang')==='uz'&&uzNew()&&!SES.parent)}catch(_){return false}})(),gl=isU?uzConv(glyph):glyph;
+    o.strokeStyle='rgba(156,123,69,.55)';o.lineWidth=3;o.setLineDash([6,6]);o.strokeText(gl,S2/2,S2/2+(ar?10:8));o.globalCompositeOperation='destination-out';o.setLineDash([]);o.fillStyle='#000';o.fillText(gl,S2/2,S2/2+(ar?10:8));g1.drawImage(oc,0,0)}
    const img=g1.getImageData(0,0,S2,S2).data;guide=[];for(let y=0;y<S2;y+=6)for(let x=0;x<S2;x+=6)if(img[(y*S2+x)*4+3]>40)guide.push([x,y])};
   drawGuide();// Arabic: redraw once Amiri is surely loaded (first offline open)
   if(ar&&document.fonts&&document.fonts.load)document.fonts.load(`700 190px Amiri`).then(drawGuide).catch(()=>{});
@@ -22625,7 +22650,9 @@ VIEWS.sport=(app,{id})=>{const p=P();if(!p)return go('who',{},false,true);const 
 // 2) Every .prompt inside an activity gets a speaker button (if it has none), and pre-readers hear each new prompt
 //    automatically when the activity itself did not speak within a moment.
 // All speech goes through say(), so recorded clips are used.
-let SAYN=0,SAYT=-1e9;{const say0=say;say=function(t,l,b){SAYN++;SAYT=performance.now();return say0(t,l,b)}}
+let SAYN=0,SAYT=-1e9,TAP0=-1e9;// TAP0: when the current tap began (QA-AUD fix: the net asks 'did THIS tap speak?', not 'did anything speak in the last 600 ms?')
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{TAP0=performance.now()},{capture:true,passive:true}));
+{const say0=say;say=function(t,l,b){SAYN++;SAYT=performance.now();return say0(t,l,b)}}
 const OPTSKIP='.say,[data-say],[role=tab],[role=tablist],[data-md],[data-lg],[data-l],[data-m],[data-lm],[data-mm],[data-trk],[data-mode],[data-tab],[data-as],[data-f],.seg,.hud,.sstabs,.sbtabs,.tabs,.modes,.win,.winbox,.ov,.mz,.lvl,.starb,#pz,#snd,#backBtn,input,select,textarea,summary,a';
 const optLang=(el,st)=>{const le=el.closest('[lang]');let l=le&&st.contains(le)?(le.getAttribute('lang')||'').slice(0,2):'';return ['en','uz','ru','ar'].includes(l)?l:curLang()};
 function optLabel(b,st){
@@ -22638,7 +22665,7 @@ function optLabel(b,st){
  return {t,l}}
 document.addEventListener('click',e=>{const st=document.getElementById('stage');if(!st||!e.target||!e.target.closest)return;
  const b=e.target.closest('button,[role=button],.opt,.tile,.card[data-i]');if(!b||!st.contains(b)||b.disabled||b.closest(OPTSKIP))return;
- if(performance.now()-SAYT<600)return;// already spoken by a pointer handler of this tap
+ if(SAYT>=TAP0)return;// already spoken by a pointer handler of this same tap
  const lab=optLabel(b,st);if(!lab)return;const n0=SAYN;setTimeout(()=>{if(SAYN===n0&&st.isConnected)say(lab.t,lab.l)},0)},true);
 // prompts: speaker button + auto-speech for pre-readers
 let PR_STAGE=null,PR_LAST='';
@@ -22970,7 +22997,7 @@ const QT={fixed:{en:'You fixed it! It will come back soon.',uz:'Tuzatding! U tez
  next:{en:'Next question',uz:'Keyingi savol',ru:'Следующий вопрос',ar:'السؤال التالي'},res:{en:'See results',uz:'Natijalar',ru:'Результаты',ar:'النتائج'},
  qof:{en:'Question {i} of {n}',uz:'{i}/{n}-savol',ru:'Вопрос {i} из {n}',ar:'السؤال {i} من {n}'},ok:{en:'Correct!',uz:'Toʻgʻri!',ru:'Верно!',ar:'صحيح!'},
  prev:{en:'(you learned this one just now — stars come from new questions)',uz:'(buni hozirgina oʻrgandingiz — yulduzlar yangi savollar uchun beriladi)',ru:'(ты только что это выучил — звёзды даются за новые вопросы)',ar:'(تعلّمتَ هذا للتوّ — النجوم تُعطى للأسئلة الجديدة)'},
- star:{en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'},seen:{en:'(you passed this one before — no new star)',uz:'(buni avval topgansiz — yangi yulduz yoʻq)',ru:'(это уже было — без новой звезды)',ar:'(أجبت عنه من قبل — لا نجمة جديدة)'},
+ star:{en:'+1 star',uz:'+1 yulduz',ru:'+1 звезда',ar:'+1 نجمة'},cap:{en:'(today’s stars here are collected — keep practising!)',uz:'(bugungi yulduzlar shu yerda yigʻildi — mashqni davom ettiring!)',ru:'(звёзды здесь на сегодня собраны — продолжай тренироваться!)',ar:'(جمعت نجوم اليوم هنا — واصل التدريب!)'},seen:{en:'(you passed this one before — no new star)',uz:'(buni avval topgansiz — yangi yulduz yoʻq)',ru:'(это уже было — без новой звезды)',ar:'(أجبت عنه من قبل — لا نجمة جديدة)'},
  ans:{en:'The answer is:',uz:'Toʻgʻri javob:',ru:'Правильный ответ:',ar:'الجواب الصحيح:'},again:{en:'Not yet — try again.',uz:'Hali emas — yana urinib koʻr.',ru:'Пока нет — попробуй ещё.',ar:'ليس بعد — حاول مرة أخرى.'},
  hint:{en:'Hint:',uz:'Maslahat:',ru:'Подсказка:',ar:'تلميح:'},show:{en:'Show me',uz:'Koʻrsat',ru:'Покажи',ar:'أرني'},check:{en:'Check',uz:'Tekshirish',ru:'Проверить',ar:'تحقق'},
  score:{en:'{r} of {n} correct',uz:'{n} tadan {r} tasi toʻgʻri',ru:'{r} из {n} верно',ar:'{r} من {n} صحيحة'},earned:{en:'Stars earned: {s}',uz:'Olingan yulduzlar: {s}',ru:'Получено звёзд: {s}',ar:'النجوم: {s}'},
@@ -23102,11 +23129,11 @@ function quizRun(ctx,{items,title,skill,onDone,again,key,mode='quiz',stars=true,
  function draw(){if(st.practice)return drawPractice();if(st.i>=N())return results();
   const it=st.items[st.i],a=st.ans[st.i];
   el.innerHTML=`${head()}${qHTML(it,{graded:a,big:pre||it.big})}
-  ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?qt('ok')+(a.star?' '+qt('star'):a.pv&&stars?' '+qt('prev'):(st.mode==='quiz'&&!it.gen&&stars?' '+qt('seen'):'')):qt('ans')+' '+esc(txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r])}</div>${it.ex?`<p class="hint">${esc(it.ex)}</p>${qSay(it.ex,it.lang||'en')}`:''}<div class="qsub"><button class="btn pri" id="nx">${single?qt('done'):st.i+1<N()?qt('next'):qt('res')}</button></div>`
+  ${a?`<div class="fb ${a.ok?'ok':'bad'}">${a.ok?qt('ok')+(a.star?' '+qt('star'):a.capped?' '+qt('cap'):a.pv&&stars?' '+qt('prev'):(st.mode==='quiz'&&!it.gen&&stars?' '+qt('seen'):'')):qt('ans')+' '+esc(txtOf(it.oh?it.oh[it.r]:it.o[it.r])||it.o[it.r])}</div>${it.ex?`<p class="hint">${esc(it.ex)}</p>${qSay(it.ex,it.lang||'en')}`:''}<div class="qsub"><button class="btn pri" id="nx">${single?qt('done'):st.i+1<N()?qt('next'):qt('res')}</button></div>`
    :`<div class="qsub"><button class="btn pri" id="qsub" disabled>${qt('submit')}</button></div>`}`;
   if(!a){bindQ(el,it,{onSubmit:(pk,ok)=>{const pv=st.mode!=='review'&&wasPreviewed(it);const fresh=ok&&!pv&&stars&&(st.mode==='review'||freshPass(p,it));st.ans[st.i]={pick:pk,ok,star:fresh,pv:ok&&pv};if(fresh)st.stars++;
     sfx(ok?'good':'bad');logQ(p,{act:ctx.id,q:txtOf(it.q)||it.q,given:it.o[pk],correct:it.o[it.r],ok,first:true,quiz:true});
-    logTask(p,ctx.id,{first:ok&&!pv,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});
+    const got=logTask(p,ctx.id,{first:ok&&!pv,graded:true,star:fresh,skill:it.skill||skill,subj:st.mode==='review'?it.subj:undefined});if(fresh&&!got){st.ans[st.i].star=false;st.ans[st.i].capped=true;st.stars--}// daily star cap reached: don't promise a star that wasn't given
     if(st.mode==='review')reviewMark(p,it.rk||qKey(it),ok);else if(!ok||pv)reviewAdd(p,it,ctx.id);else reviewLearned(p,it,ctx.id);save();draw();
     if(!ok&&pre)say(speakable(qt('ans')+' '+optSpoken(it,it.r),curLang()),curLang())}});
    if(pre)setTimeout(()=>say(speakable(it.say||it.q,it.lang||'en'),it.lang||'en'),250)}
@@ -23561,7 +23588,7 @@ VIEWS.story=(app,{id})=>{
   app.innerHTML=`<article class="stpage"><div class="sthead">${meta?`<p class="small muted" style="margin:0">${meta}</p>`:''}<h1 style="margin:2px 0">${saw(esc(s.name))}</h1>${s.years?`<p class="muted" style="margin:0">${esc(s.years)}</p>`:''}${rf?`<p class="small" style="margin:0"><b>${V4('In the Quran:','Qurʼonda:','В Коране:','في القرآن:')}</b> ${esc(rf)}</p>`:''}${covImg(s,'cvb')}</div>
   ${isLittle(p)?`<div class="note" style="margin:10px 0">${V4('Read together with a grown-up.','Kattalar bilan birga oʻqing.','Читайте вместе со взрослым.','اقرأ مع شخص كبير.')}</div>`:''}
   ${lvs.length>1?`<div class="seg" style="margin:10px 0 12px">${lvs.map(l=>`<button data-l="${l}" class="${l===lv?'on':''}">${LT(SLV[l].n4,curLang())}${storyReadLv(p,s.id).includes(l)?' ✓':''}</button>`).join('')}</div>`:''}
-  <div class="row" style="margin:10px 0 14px"><span class="tag lv">${words(txt)} ${V4('words','soʻz','слов','كلمة')} · ${readTime(txt,lv)}</span><span class="tag">${LT(SLV[lv].a4,curLang())}</span><button class="btn sm" id="fm" aria-label="smaller text">A−</button><button class="btn sm" id="fp" aria-label="larger text">A+</button></div>
+  <div class="row" style="margin:10px 0 14px"><span class="tag lv">${words(txt)} ${V4('words','soʻz','слов','كلمة')} · ${readTime(txt,lv)}</span><span class="tag">${LT(SLV[lv].a4,curLang())}</span><span class="fsz"><button class="btn sm" id="fm" aria-label="${V4('Smaller text','Kichikroq matn','Мельче текст','خط أصغر')}">A−</button><button class="btn sm" id="fp" aria-label="${V4('Larger text','Kattaroq matn','Крупнее текст','خط أكبر')}">A+</button></span></div>
   <div class="story card" style="--fs:${ui.fs}px">${txt.split('\n\n').map(x=>`<p>${saw(esc(x))}</p>`).join('')}</div><div id="endm" style="height:1px"></div>
   ${tk?`<div class="note" style="margin-top:16px"><b>${V4('Talk about it:','Gaplashib koʻring:','Обсудите:','تحدّثوا عنها:')}</b> ${saw(esc(tk))}</div>`:''}
   <div class="sbar"><button class="btn pri" id="fin" ${got?'':'aria-disabled="true"'}>${got?'✓ '+V4('Read — well done!','Oʻqildi — barakalla!','Прочитано — молодец!','قُرئت — أحسنت!'):V4('I finished reading','Oʻqib tugatdim','Я дочитал(а)','أنهيت القراءة')}</button>${p.role==='child'&&!SES.parent?`<button class="likeb" id="lk" aria-pressed="${(p.liked||[]).includes(s.id)}"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16 26s-10-6.2-10-13a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 26 13c0 6.8-10 13-10 13z"/></svg>${V4('I like it','Menga yoqdi','Мне нравится','أعجبتني')}</button>`:''}${ACT.storycheck?`<button class="btn" id="chk">${V4('Check yourself','Oʻzingizni tekshiring','Проверь себя','اختبر نفسك')}</button>`:''}</div>
@@ -23632,7 +23659,7 @@ VIEWS.goals=app=>{
 
 // ---------- Sign-up ----------
 const SETUP_T={
- hi:{en:'Welcome to Little Language Club',uz:'Little Language Clubga xush kelibsiz',ru:'Добро пожаловать в Little Language Club',ar:'مرحبًا بكم في Little Language Club'},
+ hi:{en:'Welcome to AFIA Kids',uz:'AFIA Kids ilovasiga xush kelibsiz',ru:'Добро пожаловать в AFIA Kids',ar:'مرحبًا بكم في AFIA Kids'},
  intro:{en:'Games, school practice, Quran memorization and stories for your children. Sign up in one minute: your name, a PIN, and your children. No email needed.',uz:'Farzandlaringiz uchun oʻyinlar, maktab mashqlari, Qurʼon yodlash va hikoyalar. Bir daqiqada roʻyxatdan oʻting: ismingiz, PIN va farzandlaringiz. Email kerak emas.',ru:'Игры, школьные занятия, заучивание Корана и рассказы для ваших детей. Регистрация за минуту: ваше имя, PIN и дети. Email не нужен.',ar:'ألعاب وتمارين مدرسية وحفظ القرآن وقصص لأطفالك. سجّل في دقيقة: اسمك ورمز PIN وأطفالك. لا حاجة لبريد إلكتروني.'},
  lang:{en:'Language',uz:'Til',ru:'Язык',ar:'اللغة'},
  langh:{en:'Used for you and your children. You can change it for each child later.',uz:'Siz va farzandlaringiz uchun. Keyin har bir farzand uchun oʻzgartirish mumkin.',ru:'Для вас и детей. Позже можно изменить для каждого ребёнка.',ar:'للغتك ولغة أطفالك. يمكن تغييرها لكل طفل لاحقًا.'},
@@ -23726,7 +23753,7 @@ VIEWS.feedback=app=>{
  let rating='';$$('#rt button',app).forEach(b=>b.onclick=()=>{rating=b.dataset.r;$$('#rt button',app).forEach(x=>x.classList.toggle('on',x===b))});
  $('#ff').onsubmit=e=>{e.preventDefault();const m=$('#fm');const entry={at:new Date().toISOString(),rating,area:$('#fa').value,text:$('#ft').value.trim(),kids:$('#fk').value.trim(),contact:$('#fn').value.trim(),ua:navigator.userAgent.slice(0,120)};
   if(!entry.text){m.className='fb bad';m.textContent='Please write a little feedback first.';return}
-  const t=`Little Language Club feedback\nRating: ${entry.rating||'-'}\nArea: ${entry.area}\nKids' ages: ${entry.kids||'-'}\nFrom: ${entry.contact||'-'}\n\n${entry.text}`;
+  const t=`AFIA Kids feedback\nRating: ${entry.rating||'-'}\nArea: ${entry.area}\nKids' ages: ${entry.kids||'-'}\nFrom: ${entry.contact||'-'}\n\n${entry.text}`;
   m.className='fb ok';m.textContent='Almost done — copy your feedback and send it to the person who shared this link with you (text, WhatsApp or email).';
   $('#fx').innerHTML=`<textarea id="fc" rows="7" readonly style="margin-top:10px">${esc(t)}</textarea><button class="btn pri" id="fcb" style="margin-top:8px">Copy feedback</button>`;
   $('#fcb').onclick=async()=>{try{await navigator.clipboard.writeText($('#fc').value);toast('Copied — now paste it in a message')}catch(e){$('#fc').select();toast('Select the text and copy it')}}};
@@ -24119,7 +24146,7 @@ const salahOf=(p,keys)=>{const sh=[],ak=[],pr=[];keys.forEach(d=>{const r=S.days
 const gameLines=p=>{const o=[],g=progR(p,'garage'),u=progR(p,'sudoku');if(g.daily&&g.daily.done)o.push(`Puzzle Garage daily board: best ${g.daily.best} moves (${fDate(g.daily.d)})`);if(u.sstreak)o.push(`Sudoku daily streak: ${u.sstreak} day${u.sstreak>1?'s':''}`);return o};
 const isActive=(t)=>t.sec+t.qsec+t.tasks+t.stories+t.q.reviews>0;
 const qlKey=(pid,d,x)=>pid+'|'+d+'|'+x.at+'|'+String(x.q||'').slice(0,40);
-function weeklyText(keys){const lines=[`Little Language Club — family week ${fDate(keys[keys.length-1])} – ${fDate(keys[0])}`,''];
+function weeklyText(keys){const lines=[`AFIA Kids — family week ${fDate(keys[keys.length-1])} – ${fDate(keys[0])}`,''];
  S.profiles.forEach(p=>{const t=summarize(p,keys);if(p.role!=='child'&&!isActive(t))return;const q=typeof qStats==='function'?qStats(p):{mem:[],learning:[]};const{st,pn}=strongNext(skillsOf(t));const{sh,ak,pr}=salahOf(p,keys);let du=0;keys.forEach(d=>{const r=S.days[d]&&S.days[d][p.id];if(r&&r.duas)du+=r.duas.length});
   lines.push(`${shortName(p)}${p.role==='parent'?' (parent)':''} — ${gradeName(p.grade,p.age)}`);
   lines.push(`• Learning: ${mins(t.sec)} min, ${t.tasks} tasks, ${t.stars} stars, first-try ${accOf(t)}`);
@@ -24895,7 +24922,7 @@ VIEWS['school-catalog']=(app,{pick,cid,hid})=>{if(!schGuard(app))return;const f=
  const stories=(typeof STORIES!=='undefined'?STORIES:[]).concat(typeof PROPHETS!=='undefined'?PROPHETS:[]).filter(s=>!f.q||s.name.toLowerCase().includes(f.q.toLowerCase()));
  app.innerHTML=`<h1>Afia Kids catalog</h1><p class="small muted">${pick?'Tap Add to put it in the homework.':'Everything families can be assigned.'} Language-room activities can be set to one language.</p>
  <div class="seg" style="margin:10px 0"><button data-t="act" class="${f.tab==='act'?'on':''}">Activities (${Object.values(ACT).filter(a=>!a.hidden&&a.subj!=='Quran').length})</button><button data-t="story" class="${f.tab==='story'?'on':''}">Stories (${stories.length})</button></div>
- <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px"><input id="cq" type="search" placeholder="Search" value="${esc(f.q)}" style="font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);flex:1 1 160px">${f.tab==='act'?`<select id="cs" style="font-size:16px;padding:8px;border-radius:10px"><option value="">All subjects</option>${subs.map(s=>`<option ${f.s===s?'selected':''}>${esc(s)}</option>`).join('')}</select><select id="ca" style="font-size:16px;padding:8px;border-radius:10px"><option value="">All ages</option>${Array.from({length:17},(_,i)=>i+2).map(a=>`<option ${+f.age===a?'selected':''}>${a}</option>`).join('')}</select>`:''}</div>
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px"><input id="cq" type="search" placeholder="Search" value="${esc(f.q)}" style="font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);flex:1 1 160px">${f.tab==='act'?`<select id="cs" aria-label="Subject" style="font-size:16px;padding:8px;border-radius:10px"><option value="">All subjects</option>${subs.map(s=>`<option ${f.s===s?'selected':''}>${esc(s)}</option>`).join('')}</select><select id="ca" aria-label="Age" style="font-size:16px;padding:8px;border-radius:10px"><option value="">All ages</option>${Array.from({length:17},(_,i)=>i+2).map(a=>`<option ${+f.age===a?'selected':''}>${a}</option>`).join('')}</select>`:''}</div>
  <div class="lrows">${f.tab==='act'?acts.slice(0,200).map(([id,a])=>{const L=(actLangs(a)||[]).filter(x=>['ar','en','uz','ru'].includes(x));return `<div class="lrow"><span class="li">${actIcon(id,a)}</span><span class="lt"><b>${esc(aT(id,a))}</b><small>${esc(a.subj)} · ages ${(a.ages||[3,99]).join('–')} · ${esc(a.desc||'')}</small></span>${pick?`${L.length>1?`<select data-rl="${id}" aria-label="Language" style="font-size:15px;padding:6px;border-radius:8px"><option value="">Child's own language</option>${L.map(l=>`<option value="${l}">${esc(roomOf(l).n.en)} room</option>`).join('')}</select>`:''}<button class="btn sm pri" data-a="${id}">Add</button>`:''}</div>`}).join('')||'<div class="empty">Nothing matches.</div>'
   :stories.map(s=>`<div class="lrow"><span class="li">📖</span><span class="lt"><b>${esc(s.name)}</b><small>${esc(s.years||'')}</small></span>${pick?`<button class="btn sm pri" data-s="${s.id}">Add</button>`:''}</div>`).join('')}</div>`;
  $$('[data-t]',app).forEach(b=>b.onclick=()=>{f.tab=b.dataset.t;f.q='';render()});
@@ -25065,7 +25092,57 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   if(st.v&&st.v!=='list'&&st.v!=='quiz')show(st.v);else list();
  }});
 ICO.careers='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg>';
-}</script><script>window.APPV="20261221-130607";
+// ================= DESIGN POLISH (review/design-2026-12-21) — shared fixes that load last =================
+// Each rule names the finding it fixes (D-xx in the design review). Theme-aware: text colours use --brasst / --mut,
+// which follow light/dark mode and the kid colour themes.
+css('polishcss',`
+/* D-01 text contrast: muted text reaches 4.5:1 on cards, chips and pills */
+:root{--afia-mut:#5E5E52}
+/* D-02 brass used as TEXT moves to the brass text token (icons and borders keep brass) */
+#app .kid .av,#app .av,#app .mot,#app .qchk .ar,#app .contb .mot,#hhow.starb{color:var(--brasst)}
+/* D-03 kid bottom-bar labels and level chips: 12-13px -> 14px */
+body:not(.par) .nav button{font-size:14px;font-weight:700}
+/* D-14 kid form controls and jump chips reach 56px (search, selects, goal inputs, Games/Practice chips, 4-digit PIN boxes) */
+body:not(.par) #app select,body:not(.par) #app input[type=search],body:not(.par) #app input[type=text],body:not(.par) #app input[type=number],body:not(.par) #app input:not([type]){min-height:56px}
+body:not(.par) .cjump a{min-height:56px;display:inline-flex;align-items:center}
+body:not(.par) .pinbx .pd{width:56px!important}
+body:not(.par) .lvl{font-size:14px}
+body:not(.par) .tag{font-size:14px}
+/* D-15 dark mode: the selected bottom-bar tab and the current breadcrumb stay readable */
+#nav button.on{background:light-dark(var(--afia-pill),#3A423B)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:var(--card)}}
+#app .crumbs .cr.now{color:var(--mut)}
+/* D-04 kid Back/Exit pill reaches the 56px kid target */
+body.kidnav .back{min-height:56px}
+/* D-05 breadcrumbs: 44px chips with a 56px hit area (the extra 6px above and below is invisible) */
+#app .crumbs .cr{position:relative;height:44px!important;padding:0 14px!important}
+body:not(.par) .crumbs .cr:not(.now)::after{content:"";position:absolute;inset:-6px 0}
+#app .crumbs{gap:6px 4px;margin-bottom:12px;position:relative;z-index:2}
+/* D-06 header controls reach 44px; brand shows keyboard focus */
+#brandBtn,#whoBtn{min-height:44px}
+#brandBtn:focus-visible,#whoBtn:focus-visible{outline:3px solid var(--brasst);outline-offset:2px}
+/* D-07 segmented controls: buttons keep their full label and the row scrolls sideways instead of squashing */
+.seg>button{flex:0 0 auto}
+.seg{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg>button{scroll-snap-align:start}
+/* D-08 Quran hero card in right-to-left: artwork moves to the left so it never covers the title */
+#app[dir=rtl] .hero img{right:auto;left:0}
+.hero h2{max-width:62%}
+.hero .btn{min-height:48px}
+/* D-09 story text-size buttons: kid-size and kept together */
+.fsz{display:inline-flex;gap:8px;margin-inline-start:auto}
+body:not(.par) #fm,body:not(.par) #fp{min-width:56px;min-height:56px;font-size:20px}
+/* D-10 activity-card descriptions: 3 lines before the cut instead of 2, so the instruction survives */
+#app .go small{-webkit-line-clamp:3}
+`);
+// D-11 every form field has a spoken name: fall back to its placeholder, or to the nearest heading text,
+// for fields that were rendered without a <label>.
+(function(){const nm=e=>{if(e.labels&&e.labels.length)return'';if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title)return'';
+ if(e.placeholder)return e.placeholder;const c=e.closest('.tog,.card,details,.row,label,.sec');const t=c&&(c.querySelector('b,summary,h2,h3,legend'));return t?t.textContent.trim().slice(0,60):''};
+ const fix=root=>{(root.querySelectorAll?root:document).querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea').forEach(e=>{const n=nm(e);if(n)e.setAttribute('aria-label',n)})};
+ let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;fix(document.body)})}).observe(document.body,{childList:true,subtree:true});fix(document.body)})();
+}</script><script>window.APPV="20261221-200705";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}
