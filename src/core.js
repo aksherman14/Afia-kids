@@ -111,19 +111,25 @@ function loadVoices(){try{VOICES=speechSynthesis.getVoices()}catch(e){}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 // Natural Claude voice when the viewer has it; otherwise the best voice installed on the device.
 let TTSP=null;const getTTS=()=>TTSP||(TTSP=(async()=>{try{return window.claude&&claude.use?await claude.use('tts'):null}catch(e){return null}})());
-let SPEAKING=null;// {btn}
+let SPEAKING=null;// {btn,t}
+// QA-AUD fix: every say()/stopSpeak() starts a new speech generation; callbacks from an older one (cancelled utterances,
+// a slow TTS lookup, an interrupted clip) never stop or replace the newer line.
+let SAYG=0;const STOP_GUARD=500;// a second tap on the same speaker within 500 ms is a fast double-tap, not Stop
 function setBtn(b,on){if(!b)return;b.classList.toggle('on',on);const l=b.querySelector('.lbl');if(l){if(!b.dataset.l0)b.dataset.l0=l.textContent;l.textContent=on?'Stop':b.dataset.l0}}
 function clipId(l,t){t=l+'|'+String(t).trim();let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')+t.length.toString(16)}
 let CLIP=null;
 // iPad/iOS only lets audio play from a user gesture. Use ONE shared <audio> element for every voice clip, unlocked on the
 // first touch/pointer/key anywhere (muted silent play), and keep speechSynthesis primed, so say() from timers still speaks.
 const SILENT=(()=>{try{const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,x)=>{for(let i=0;i<x.length;i++)b[o+i]=x.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}catch(e){return ''}})();
-let VA=null,VUNL=false;const vEl=()=>VA||(VA=new Audio());
+let VA=null,VUNL=false;const vEl=()=>{if(VA)return VA;VA=new Audio();
+ // paused by the system (call, Siri, app switch, other audio): forget the line so the next tap plays it again
+ VA.addEventListener('pause',()=>{if(CLIP&&VA.paused&&!VA.ended){CLIP=null;if(SPEAKING){setBtn(SPEAKING.btn,false);SPEAKING=null}}});return VA};
+const speechActive=()=>(CLIP&&VA&&!VA.paused)||(!CLIP&&!!(TTSP&&window.__tts))||(()=>{try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){return false}})();
 function unlockVoice(){if(VUNL)return;VUNL=true;
  try{const a=vEl();if(!CLIP&&SILENT){a.muted=true;a.src=SILENT;const pr=a.play();if(pr&&pr.then)pr.then(()=>{if(!CLIP)a.pause();a.muted=false}).catch(()=>{a.muted=false;VUNL=false})}}catch(e){VUNL=false}
  try{if('speechSynthesis'in window&&!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
 ['touchstart','pointerdown','keydown'].forEach(t=>document.addEventListener(t,unlockVoice,{capture:true,passive:true}));
-function stopSpeak(){if(CLIP){try{VA&&VA.pause()}catch(e){}CLIP=null}const t=TTSP&&window.__tts;try{t&&t.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(SPEAKING)setBtn(SPEAKING.btn,false);SPEAKING=null}
+function stopSpeak(){SAYG++;if(CLIP){try{VA&&VA.pause()}catch(e){}CLIP=null}const t=TTSP&&window.__tts;try{t&&t.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(SPEAKING)setBtn(SPEAKING.btn,false);SPEAKING=null}
 const chunks=text=>{const out=[];text.split(/\n\n+/).forEach(par=>{let s=par.trim();while(s.length>1800){let k=s.lastIndexOf('. ',1800);if(k<200)k=1800;out.push(s.slice(0,k+1));s=s.slice(k+1).trim()}if(s)out.push(s)});return out};
 const BEST=/natural|neural|premium|enhanced|siri|google|samantha|ava|allison|zoe|evan|nicky|milena|yuri|maged|laila/i;
 function deviceSay(text,lang,btn){
@@ -131,7 +137,7 @@ function deviceSay(text,lang,btn){
  const vs=VOICES.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(lang));
  if(!vs.length&&lang!=='en'){SES.noVoice=SES.noVoice||{};if(!SES.noVoice[lang]){SES.noVoice[lang]=1;const nm=LANGS[lang]||{es:'Spanish',fr:'French',tr:'Turkish',ur:'Urdu',zh:'Chinese',hi:'Hindi'}[lang]||lang;toast(L4({en:'No '+nm+' voice on this device — read it with a grown-up.',uz:'Bu qurilmada '+nm+' ovozi yoʻq — kattalar bilan oʻqing.',ru:'На этом устройстве нет голоса: '+nm+'. Прочитайте вместе со взрослым.',ar:'لا يوجد صوت '+nm+' على هذا الجهاز — اقرأه مع شخص كبير.'}),curLang(),5000);const t=[...document.querySelectorAll('.toast')].pop();if(t){t.style.top='calc(env(safe-area-inset-top) + 70px)';t.style.bottom='auto';t.style.height='auto'}}setBtn(btn,false);SPEAKING=null;return}
  const pref=S&&S.voice&&S.voice[lang];const best=(pref&&vs.find(v=>v.name===pref))||vs.find(v=>/natural|neural|premium|enhanced/i.test(v.name))||vs.find(v=>BEST.test(v.name))||vs.find(v=>v.localService)||vs[0];
- try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=(S&&S.rate&&+S.rate[lang])||.92;u.pitch=1.02;if(i===parts.length-1)u.onend=()=>{if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()};speechSynthesis.speak(u)})}catch(e){}
+ try{speechSynthesis.cancel();const parts=chunks(text);parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(best){u.voice=best;u.lang=best.lang}u.rate=(S&&S.rate&&+S.rate[lang])||.92;u.pitch=1.02;if(i===parts.length-1){const g=SAYG;u.onend=()=>{if(g===SAYG)stopSpeak()}};speechSynthesis.speak(u)})}catch(e){}
 }
 // ---------- Uzbek 2027 alphabet (law of 21 Oct 2026, in force 22 Apr 2027): Oʻ→Ö, Gʻ→Ğ, Sh→Ş, Ch→Ç ----------
 // Content stays in 1995 spelling (audio clips are keyed on it); the screen shows the new letters unless a parent picks the old spelling.
@@ -153,12 +159,12 @@ const EMO_IMG={};function emoImg(k){const n=ART[k];if(!n||!EMO_LIVE.has(n))retur
 let _uzObs=null;function uzWatch(){if(_uzObs||typeof MutationObserver==='undefined')return;let q=false;_uzObs=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;emoFix(document.body);uzFix(document.body)})});_uzObs.observe(document.body,{childList:true,subtree:true,characterData:true})}
 async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  const p=P();if(p&&p.muted)return;
- if(SPEAKING&&SPEAKING.btn===btn&&btn){stopSpeak();return}
- stopSpeak();SPEAKING={btn};setBtn(btn,true);
- const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=vEl(),tok={};CLIP=tok;a.onended=()=>{if(CLIP===tok){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};a.muted=false;a.src='audio/'+id+'.mp3';try{await a.play();return}catch(e){if(CLIP!==tok)return;CLIP=null}}
+ if(SPEAKING&&SPEAKING.btn===btn&&btn&&speechActive()){if(performance.now()-SPEAKING.t<STOP_GUARD)return;stopSpeak();return}
+ stopSpeak();const g=SAYG;SPEAKING={btn,t:performance.now()};setBtn(btn,true);
+ const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=vEl(),tok={};CLIP=tok;a.onended=()=>{if(CLIP===tok){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};a.muted=false;a.src='audio/'+id+'.mp3';try{await a.play();return}catch(e){if(CLIP!==tok||g!==SAYG)return;CLIP=null}}
  const t=await Promise.race([getTTS(),new Promise(r=>setTimeout(()=>r(null),1200))]);
- if(SPEAKING&&SPEAKING.btn!==btn)return;
- if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(SPEAKING&&SPEAKING.btn===btn)stopSpeak();return}catch(e){if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
+ if(g!==SAYG)return;
+ if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(g===SAYG)stopSpeak();return}catch(e){if(g!==SAYG)return;if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
  deviceSay(text,lang,btn);
 }
 function sayBtn(text,lang='en',label){if(label==null)label=L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'});const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}">${SPK}<span class="lbl">${label}</span></button>`}
@@ -288,7 +294,7 @@ setInterval(()=>{
 },1000);
 // ---------- Parent Tools auto-lock: 5 min idle, or the app was in the background ≥20 s ----------
 let hiddenAt=0;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();save();try{dispatchEvent(new Event('llc-pause'))}catch(e){}}else{if(SES.parent&&hiddenAt&&Date.now()-hiddenAt>=20000)lockParent(true);hiddenAt=0}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();save();stopSpeak();/* QA-AUD: no voice in the background; iOS would pause it and leave stale state */try{dispatchEvent(new Event('llc-pause'))}catch(e){}}else{if(SES.parent&&hiddenAt&&Date.now()-hiddenAt>=20000)lockParent(true);hiddenAt=0}});
 setInterval(()=>{if(SES.parent&&Date.now()-lastInput>300000)lockParent(true)},5000);
 // lockParent(): leave Parent Tools. Returns to the child who was playing before the PIN, else to "Who's learning".
 function lockParent(auto){if(!SES.parent)return;SES.parent=false;const k=SES.prevPid&&byId(SES.prevPid);SES.prevPid=null;$$('.sheet,.pinask').forEach(x=>x.remove());
