@@ -184,7 +184,7 @@ G('datadetective',{title:'Data Detective',subj:'Math',ages:[6,14],desc:'Read pic
   if(mode==='line'){const S=lineSet(t);const mx=Math.max(...S.vals),step=mx>20?5:mx>10?2:1,label=mx>20?10:step*(t?2:1);const pre=card(S.title,lineSVG(S,step,label));const it=lineQs(S,t);it.forEach(q=>q.pre=pre);return ask(it)}
   const S=avgSet(t);return ask(avgQs(S,t))}
  // build-the-chart step (tap/drag each column to the value in the table)
- function build(S,step,label,t){const cur=S.cats.map(()=>0);let first=true,wrong=[];
+ function build(S,step,label,t){const cur=S.cats.map(()=>0);let first=true,wrong=[],done=false;
   const max=niceMax(Math.max(...S.vals)+step,label);
   const table=`<table class="ddtb"${ar}><tr>${S.cats.map(c=>`<th>${S.th==='books'?'':pic(c.e)} ${esc(c.l)}</th>`).join('')}</tr><tr>${S.vals.map(v=>`<td class="${t===0?'tl':''}">${t===0?tallyStr(v):nm(v)}</td>`).join('')}</tr></table>`;
   function draw(){ctx.el.innerHTML=`${bar()}<div class="row" style="justify-content:center;gap:8px;align-items:center"><p class="prompt" style="margin:4px 0"${ar}>${esc(datadetective_t('build'))}</p>${sayBtn(datadetective_t('build'),lang,esc(datadetective_t('listen')))}</div>
@@ -201,7 +201,7 @@ G('datadetective',{title:'Data Detective',subj:'Math',ages:[6,14],desc:'Read pic
    box.onpointerup=box.onpointercancel=()=>{pid=null;dragI=null}}
   function check(){wrong=cur.map((v,i)=>v===S.vals[i]?-1:i).filter(i=>i>=0);
    if(wrong.length){first=false;sfx('bad');redraw();const f=$('#ddfb',ctx.el);f.className='fb bad';f.textContent=datadetective_t('bWrong');autoSay(datadetective_t('bWrong'),lang);return}
-   sfx('good');ctx.task(first,'bar charts',{star:false});const f=$('#ddfb',ctx.el);f.className='fb ok';f.textContent=datadetective_t('bOk');
+   if(done)return;done=true;const ck=$('#ddck',ctx.el);if(ck)ck.disabled=true;sfx('good');ctx.task(first,'bar charts',{star:false});const f=$('#ddfb',ctx.el);f.className='fb ok';f.textContent=datadetective_t('bOk');
    setTimeout(()=>{if(!ctx.el.isConnected)return;const pre=card(S.title,barSVG(S,{step,label}).svg);const it=catQs(S,t,datadetective_t('exVal'));it.forEach(q=>q.pre=pre);ask(it)},900)}
   draw();autoSay(datadetective_t('build'),lang)}
  function tallyStr(v){return Array(Math.floor(v/5)).fill('<s>||||</s>').join(' ')+(v%5?' '+'|'.repeat(v%5):'')}
