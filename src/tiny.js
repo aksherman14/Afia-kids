@@ -268,7 +268,9 @@ VIEWS.sport=(app,{id})=>{const p=P();if(!p)return go('who',{},false,true);const 
 // 2) Every .prompt inside an activity gets a speaker button (if it has none), and pre-readers hear each new prompt
 //    automatically when the activity itself did not speak within a moment.
 // All speech goes through say(), so recorded clips are used.
-let SAYN=0,SAYT=-1e9;{const say0=say;say=function(t,l,b){SAYN++;SAYT=performance.now();return say0(t,l,b)}}
+let SAYN=0,SAYT=-1e9,TAP0=-1e9;// TAP0: when the current tap began (QA-AUD fix: the net asks 'did THIS tap speak?', not 'did anything speak in the last 600 ms?')
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{TAP0=performance.now()},{capture:true,passive:true}));
+{const say0=say;say=function(t,l,b){SAYN++;SAYT=performance.now();return say0(t,l,b)}}
 const OPTSKIP='.say,[data-say],[role=tab],[role=tablist],[data-md],[data-lg],[data-l],[data-m],[data-lm],[data-mm],[data-trk],[data-mode],[data-tab],[data-as],[data-f],.seg,.hud,.sstabs,.sbtabs,.tabs,.modes,.win,.winbox,.ov,.mz,.lvl,.starb,#pz,#snd,#backBtn,input,select,textarea,summary,a';
 const optLang=(el,st)=>{const le=el.closest('[lang]');let l=le&&st.contains(le)?(le.getAttribute('lang')||'').slice(0,2):'';return ['en','uz','ru','ar'].includes(l)?l:curLang()};
 function optLabel(b,st){
@@ -281,7 +283,7 @@ function optLabel(b,st){
  return {t,l}}
 document.addEventListener('click',e=>{const st=document.getElementById('stage');if(!st||!e.target||!e.target.closest)return;
  const b=e.target.closest('button,[role=button],.opt,.tile,.card[data-i]');if(!b||!st.contains(b)||b.disabled||b.closest(OPTSKIP))return;
- if(performance.now()-SAYT<600)return;// already spoken by a pointer handler of this tap
+ if(SAYT>=TAP0)return;// already spoken by a pointer handler of this same tap
  const lab=optLabel(b,st);if(!lab)return;const n0=SAYN;setTimeout(()=>{if(SAYN===n0&&st.isConnected)say(lab.t,lab.l)},0)},true);
 // prompts: speaker button + auto-speech for pre-readers
 let PR_STAGE=null,PR_LAST='';
