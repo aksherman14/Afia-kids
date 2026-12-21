@@ -1,0 +1,50 @@
+// ================= DESIGN POLISH (review/design-2026-12-21) — shared fixes that load last =================
+// Each rule names the finding it fixes (D-xx in the design review). Theme-aware: text colours use --brasst / --mut,
+// which follow light/dark mode and the kid colour themes.
+css('polishcss',`
+/* D-01 text contrast: muted text reaches 4.5:1 on cards, chips and pills */
+:root{--afia-mut:#5E5E52}
+/* D-02 brass used as TEXT moves to the brass text token (icons and borders keep brass) */
+#app .kid .av,#app .av,#app .mot,#app .qchk .ar,#app .contb .mot,#hhow.starb{color:var(--brasst)}
+/* D-03 kid bottom-bar labels and level chips: 12-13px -> 14px */
+body:not(.par) .nav button{font-size:14px;font-weight:700}
+/* D-14 kid form controls and jump chips reach 56px (search, selects, goal inputs, Games/Practice chips, 4-digit PIN boxes) */
+body:not(.par) #app select,body:not(.par) #app input[type=search],body:not(.par) #app input[type=text],body:not(.par) #app input[type=number],body:not(.par) #app input:not([type]){min-height:56px}
+body:not(.par) .cjump a{min-height:56px;display:inline-flex;align-items:center}
+body:not(.par) .pinbx .pd{width:56px!important}
+body:not(.par) .lvl{font-size:14px}
+body:not(.par) .tag{font-size:14px}
+/* D-15 dark mode: the selected bottom-bar tab and the current breadcrumb stay readable */
+#nav button.on{background:light-dark(var(--afia-pill),#3A423B)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:var(--card)}}
+#app .crumbs .cr.now{color:var(--mut)}
+/* D-04 kid Back/Exit pill reaches the 56px kid target */
+body.kidnav .back{min-height:56px}
+/* D-05 breadcrumbs: 44px chips with a 56px hit area (the extra 6px above and below is invisible) */
+#app .crumbs .cr{position:relative;height:44px!important;padding:0 14px!important}
+body:not(.par) .crumbs .cr:not(.now)::after{content:"";position:absolute;inset:-6px 0}
+#app .crumbs{gap:6px 4px;margin-bottom:12px;position:relative;z-index:2}
+/* D-06 header controls reach 44px; brand shows keyboard focus */
+#brandBtn,#whoBtn{min-height:44px}
+#brandBtn:focus-visible,#whoBtn:focus-visible{outline:3px solid var(--brasst);outline-offset:2px}
+/* D-07 segmented controls: buttons keep their full label and the row scrolls sideways instead of squashing */
+.seg>button{flex:0 0 auto}
+.seg{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg>button{scroll-snap-align:start}
+/* D-08 Quran hero card in right-to-left: artwork moves to the left so it never covers the title */
+#app[dir=rtl] .hero img{right:auto;left:0}
+.hero h2{max-width:62%}
+.hero .btn{min-height:48px}
+/* D-09 story text-size buttons: kid-size and kept together */
+.fsz{display:inline-flex;gap:8px;margin-inline-start:auto}
+body:not(.par) #fm,body:not(.par) #fp{min-width:56px;min-height:56px;font-size:20px}
+/* D-10 activity-card descriptions: 3 lines before the cut instead of 2, so the instruction survives */
+#app .go small{-webkit-line-clamp:3}
+`);
+// D-11 every form field has a spoken name: fall back to its placeholder, or to the nearest heading text,
+// for fields that were rendered without a <label>.
+(function(){const nm=e=>{if(e.labels&&e.labels.length)return'';if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title)return'';
+ if(e.placeholder)return e.placeholder;const c=e.closest('.tog,.card,details,.row,label,.sec');const t=c&&(c.querySelector('b,summary,h2,h3,legend'));return t?t.textContent.trim().slice(0,60):''};
+ const fix=root=>{(root.querySelectorAll?root:document).querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea').forEach(e=>{const n=nm(e);if(n)e.setAttribute('aria-label',n)})};
+ let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;fix(document.body)})}).observe(document.body,{childList:true,subtree:true});fix(document.body)})();

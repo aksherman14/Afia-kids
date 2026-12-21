@@ -177,7 +177,7 @@ body.inact .toast{bottom:24px}
 </style>
 <main id="app"><p class="muted">Loading…</p></main>
 <nav class="nav" id="nav" hidden aria-label="Sections">
- <div class="set" id="navP">
+ <div class="set" id="navP" data-uzkeep>
  <button data-tab="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 6l1.5-3h15L21 6v1.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 7.5zM9.5 20v-5h5v5"/></svg>Shop</button>
  <button data-tab="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5"/></svg>Learn</button>
  <button data-tab="reader" class="mid"><span class="mc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13M7 9h2.5M7 12h2.5M14.5 9H17M14.5 12H17"/></svg></span>Quran</button>
@@ -4818,7 +4818,7 @@ const MOT={
  Coding:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 9l-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/></svg>',
  'World languages':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="16" r="11"/><path d="M5 16h22M16 5c3.5 3.5 4.5 7 4.5 11s-1 7.5-4.5 11c-3.5-3.5-4.5-7-4.5-11s1-7.5 4.5-11z"/></svg>',
  Action:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/><path d="M27 5l-9 9M27 5h-4M27 5v4"/></svg>',
- 'Little ones':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="14" r="8"/><path d="M12.5 13h.01M19.5 13h.01M13 17c1.8 1.6 4.2 1.6 6 0M8 26c2-3 5-4 8-4s6 1 8 4"/></svg>',
+ 'Little ones':'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="12" r="6"/><path d="M8 27c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5"/></svg>',
  Geography:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3zM12 5v19M20 8v19"/></svg>',
  Quran:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M16 8c-3-2-7-2.5-11-2v18c4-.5 8 0 11 2 3-2 7-2.5 11-2V6c-4-.5-8 0-11 2zM16 8v18"/><path d="M9 12h3M20 12h3"/></svg>'
 };
@@ -4885,7 +4885,7 @@ async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(SPEAKING&&SPEAKING.btn===btn)stopSpeak();return}catch(e){if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
  deviceSay(text,lang,btn);
 }
-function sayBtn(text,lang='en',label){if(label==null)label=L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'});const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}">${SPK}<span class="lbl">${label}</span></button>`}
+function sayBtn(text,lang='en',label){if(label==null)label=L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'});const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.lang,b)});
 
 // ---------- shared contract (see reviews/BUILD.md) ----------
@@ -23546,7 +23546,7 @@ VIEWS.story=(app,{id})=>{
   app.innerHTML=`<article class="stpage"><div class="sthead">${meta?`<p class="small muted" style="margin:0">${meta}</p>`:''}<h1 style="margin:2px 0">${saw(esc(s.name))}</h1>${s.years?`<p class="muted" style="margin:0">${esc(s.years)}</p>`:''}${rf?`<p class="small" style="margin:0"><b>${V4('In the Quran:','Qurʼonda:','В Коране:','في القرآن:')}</b> ${esc(rf)}</p>`:''}${covImg(s,'cvb')}</div>
   ${isLittle(p)?`<div class="note" style="margin:10px 0">${V4('Read together with a grown-up.','Kattalar bilan birga oʻqing.','Читайте вместе со взрослым.','اقرأ مع شخص كبير.')}</div>`:''}
   ${lvs.length>1?`<div class="seg" style="margin:10px 0 12px">${lvs.map(l=>`<button data-l="${l}" class="${l===lv?'on':''}">${LT(SLV[l].n4,curLang())}${storyReadLv(p,s.id).includes(l)?' ✓':''}</button>`).join('')}</div>`:''}
-  <div class="row" style="margin:10px 0 14px"><span class="tag lv">${words(txt)} ${V4('words','soʻz','слов','كلمة')} · ${readTime(txt,lv)}</span><span class="tag">${LT(SLV[lv].a4,curLang())}</span><button class="btn sm" id="fm" aria-label="smaller text">A−</button><button class="btn sm" id="fp" aria-label="larger text">A+</button></div>
+  <div class="row" style="margin:10px 0 14px"><span class="tag lv">${words(txt)} ${V4('words','soʻz','слов','كلمة')} · ${readTime(txt,lv)}</span><span class="tag">${LT(SLV[lv].a4,curLang())}</span><span class="fsz"><button class="btn sm" id="fm" aria-label="${V4('Smaller text','Kichikroq matn','Мельче текст','خط أصغر')}">A−</button><button class="btn sm" id="fp" aria-label="${V4('Larger text','Kattaroq matn','Крупнее текст','خط أكبر')}">A+</button></span></div>
   <div class="story card" style="--fs:${ui.fs}px">${txt.split('\n\n').map(x=>`<p>${saw(esc(x))}</p>`).join('')}</div><div id="endm" style="height:1px"></div>
   ${tk?`<div class="note" style="margin-top:16px"><b>${V4('Talk about it:','Gaplashib koʻring:','Обсудите:','تحدّثوا عنها:')}</b> ${saw(esc(tk))}</div>`:''}
   <div class="sbar"><button class="btn pri" id="fin" ${got?'':'aria-disabled="true"'}>${got?'✓ '+V4('Read — well done!','Oʻqildi — barakalla!','Прочитано — молодец!','قُرئت — أحسنت!'):V4('I finished reading','Oʻqib tugatdim','Я дочитал(а)','أنهيت القراءة')}</button>${p.role==='child'&&!SES.parent?`<button class="likeb" id="lk" aria-pressed="${(p.liked||[]).includes(s.id)}"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16 26s-10-6.2-10-13a5.5 5.5 0 0 1 10-3.1A5.5 5.5 0 0 1 26 13c0 6.8-10 13-10 13z"/></svg>${V4('I like it','Menga yoqdi','Мне нравится','أعجبتني')}</button>`:''}${ACT.storycheck?`<button class="btn" id="chk">${V4('Check yourself','Oʻzingizni tekshiring','Проверь себя','اختبر نفسك')}</button>`:''}</div>
@@ -24877,7 +24877,7 @@ VIEWS['school-catalog']=(app,{pick,cid,hid})=>{if(!schGuard(app))return;const f=
  const stories=(typeof STORIES!=='undefined'?STORIES:[]).concat(typeof PROPHETS!=='undefined'?PROPHETS:[]).filter(s=>!f.q||s.name.toLowerCase().includes(f.q.toLowerCase()));
  app.innerHTML=`<h1>Afia Kids catalog</h1><p class="small muted">${pick?'Tap Add to put it in the homework.':'Everything families can be assigned.'} Language-room activities can be set to one language.</p>
  <div class="seg" style="margin:10px 0"><button data-t="act" class="${f.tab==='act'?'on':''}">Activities (${Object.values(ACT).filter(a=>!a.hidden&&a.subj!=='Quran').length})</button><button data-t="story" class="${f.tab==='story'?'on':''}">Stories (${stories.length})</button></div>
- <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px"><input id="cq" type="search" placeholder="Search" value="${esc(f.q)}" style="font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);flex:1 1 160px">${f.tab==='act'?`<select id="cs" style="font-size:16px;padding:8px;border-radius:10px"><option value="">All subjects</option>${subs.map(s=>`<option ${f.s===s?'selected':''}>${esc(s)}</option>`).join('')}</select><select id="ca" style="font-size:16px;padding:8px;border-radius:10px"><option value="">All ages</option>${Array.from({length:17},(_,i)=>i+2).map(a=>`<option ${+f.age===a?'selected':''}>${a}</option>`).join('')}</select>`:''}</div>
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px"><input id="cq" type="search" placeholder="Search" value="${esc(f.q)}" style="font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);flex:1 1 160px">${f.tab==='act'?`<select id="cs" aria-label="Subject" style="font-size:16px;padding:8px;border-radius:10px"><option value="">All subjects</option>${subs.map(s=>`<option ${f.s===s?'selected':''}>${esc(s)}</option>`).join('')}</select><select id="ca" aria-label="Age" style="font-size:16px;padding:8px;border-radius:10px"><option value="">All ages</option>${Array.from({length:17},(_,i)=>i+2).map(a=>`<option ${+f.age===a?'selected':''}>${a}</option>`).join('')}</select>`:''}</div>
  <div class="lrows">${f.tab==='act'?acts.slice(0,200).map(([id,a])=>{const L=(actLangs(a)||[]).filter(x=>['ar','en','uz','ru'].includes(x));return `<div class="lrow"><span class="li">${actIcon(id,a)}</span><span class="lt"><b>${esc(aT(id,a))}</b><small>${esc(a.subj)} · ages ${(a.ages||[3,99]).join('–')} · ${esc(a.desc||'')}</small></span>${pick?`${L.length>1?`<select data-rl="${id}" aria-label="Language" style="font-size:15px;padding:6px;border-radius:8px"><option value="">Child's own language</option>${L.map(l=>`<option value="${l}">${esc(roomOf(l).n.en)} room</option>`).join('')}</select>`:''}<button class="btn sm pri" data-a="${id}">Add</button>`:''}</div>`}).join('')||'<div class="empty">Nothing matches.</div>'
   :stories.map(s=>`<div class="lrow"><span class="li">📖</span><span class="lt"><b>${esc(s.name)}</b><small>${esc(s.years||'')}</small></span>${pick?`<button class="btn sm pri" data-s="${s.id}">Add</button>`:''}</div>`).join('')}</div>`;
  $$('[data-t]',app).forEach(b=>b.onclick=()=>{f.tab=b.dataset.t;f.q='';render()});
@@ -25047,7 +25047,57 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
   if(st.v&&st.v!=='list'&&st.v!=='quiz')show(st.v);else list();
  }});
 ICO.careers='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="11"/><path d="M20.5 11.5l-2.8 6.2-6.2 2.8 2.8-6.2z"/></svg>';
-}</script><script>window.APPV="20261219-193742";
+// ================= DESIGN POLISH (review/design-2026-12-21) — shared fixes that load last =================
+// Each rule names the finding it fixes (D-xx in the design review). Theme-aware: text colours use --brasst / --mut,
+// which follow light/dark mode and the kid colour themes.
+css('polishcss',`
+/* D-01 text contrast: muted text reaches 4.5:1 on cards, chips and pills */
+:root{--afia-mut:#5E5E52}
+/* D-02 brass used as TEXT moves to the brass text token (icons and borders keep brass) */
+#app .kid .av,#app .av,#app .mot,#app .qchk .ar,#app .contb .mot,#hhow.starb{color:var(--brasst)}
+/* D-03 kid bottom-bar labels and level chips: 12-13px -> 14px */
+body:not(.par) .nav button{font-size:14px;font-weight:700}
+/* D-14 kid form controls and jump chips reach 56px (search, selects, goal inputs, Games/Practice chips, 4-digit PIN boxes) */
+body:not(.par) #app select,body:not(.par) #app input[type=search],body:not(.par) #app input[type=text],body:not(.par) #app input[type=number],body:not(.par) #app input:not([type]){min-height:56px}
+body:not(.par) .cjump a{min-height:56px;display:inline-flex;align-items:center}
+body:not(.par) .pinbx .pd{width:56px!important}
+body:not(.par) .lvl{font-size:14px}
+body:not(.par) .tag{font-size:14px}
+/* D-15 dark mode: the selected bottom-bar tab and the current breadcrumb stay readable */
+#nav button.on{background:light-dark(var(--afia-pill),#3A423B)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:var(--card)}}
+#app .crumbs .cr.now{color:var(--mut)}
+/* D-04 kid Back/Exit pill reaches the 56px kid target */
+body.kidnav .back{min-height:56px}
+/* D-05 breadcrumbs: 44px chips with a 56px hit area (the extra 6px above and below is invisible) */
+#app .crumbs .cr{position:relative;height:44px!important;padding:0 14px!important}
+body:not(.par) .crumbs .cr:not(.now)::after{content:"";position:absolute;inset:-6px 0}
+#app .crumbs{gap:6px 4px;margin-bottom:12px;position:relative;z-index:2}
+/* D-06 header controls reach 44px; brand shows keyboard focus */
+#brandBtn,#whoBtn{min-height:44px}
+#brandBtn:focus-visible,#whoBtn:focus-visible{outline:3px solid var(--brasst);outline-offset:2px}
+/* D-07 segmented controls: buttons keep their full label and the row scrolls sideways instead of squashing */
+.seg>button{flex:0 0 auto}
+.seg{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg>button{scroll-snap-align:start}
+/* D-08 Quran hero card in right-to-left: artwork moves to the left so it never covers the title */
+#app[dir=rtl] .hero img{right:auto;left:0}
+.hero h2{max-width:62%}
+.hero .btn{min-height:48px}
+/* D-09 story text-size buttons: kid-size and kept together */
+.fsz{display:inline-flex;gap:8px;margin-inline-start:auto}
+body:not(.par) #fm,body:not(.par) #fp{min-width:56px;min-height:56px;font-size:20px}
+/* D-10 activity-card descriptions: 3 lines before the cut instead of 2, so the instruction survives */
+#app .go small{-webkit-line-clamp:3}
+`);
+// D-11 every form field has a spoken name: fall back to its placeholder, or to the nearest heading text,
+// for fields that were rendered without a <label>.
+(function(){const nm=e=>{if(e.labels&&e.labels.length)return'';if(e.getAttribute('aria-label')||e.getAttribute('aria-labelledby')||e.title)return'';
+ if(e.placeholder)return e.placeholder;const c=e.closest('.tog,.card,details,.row,label,.sec');const t=c&&(c.querySelector('b,summary,h2,h3,legend'));return t?t.textContent.trim().slice(0,60):''};
+ const fix=root=>{(root.querySelectorAll?root:document).querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea').forEach(e=>{const n=nm(e);if(n)e.setAttribute('aria-label',n)})};
+ let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;fix(document.body)})}).observe(document.body,{childList:true,subtree:true});fix(document.body)})();
+}</script><script>window.APPV="20261221-133657";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

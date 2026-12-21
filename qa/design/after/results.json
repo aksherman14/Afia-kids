@@ -1,0 +1,12006 @@
+[
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 30,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Welcome to Little Language Club",
+"nCtl": 19,
+"id": "setup",
+"group": "Entry",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button English",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Özbekça",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Русский",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button العربية",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#pn ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "setup",
+"shot": "after/shots/setup-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 29,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "ltr",
+"title": "مرحبًا بكم في Little Language Club",
+"nCtl": 18,
+"id": "setup-ar",
+"group": "Entry",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button English",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Özbekça",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Русский",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button العربية",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#pn ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#p1 ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "setup",
+"shot": "after/shots/setup-ar-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Who’s learning today?",
+"nCtl": 9,
+"id": "who",
+"group": "Entry",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button TToddlerKindergarten",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button AAminaKindergarten ·",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button BBilalGrade 4 · 0 st",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button HHamzaGrade 10 · 0 s",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button EElderAdult · 0 star",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Parent · PIN",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "who",
+"shot": "after/shots/who-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 6,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Bilal",
+"nCtl": 6,
+"id": "kpin",
+"group": "Entry",
+"who": null,
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"input PIN 1/4",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input PIN 1/4",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input PIN 1/4",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input PIN 1/4",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input PIN 1/4",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input PIN 1/4",
+true,
+"none 3px rgb(31, 42, 29)"
+]
+],
+"errs": [],
+"view": "kpin",
+"shot": "after/shots/kpin-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 16,
+"nText": 6,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent PIN",
+"nCtl": 10,
+"id": "pin",
+"group": "Entry",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"input Parent PIN 1/6",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input Parent PIN 1/6",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input Parent PIN 1/6",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input Parent PIN 1/6",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input Parent PIN 1/6",
+true,
+"none 3px rgb(31, 42, 29)"
+],
+[
+"input Parent PIN 1/6",
+true,
+"none 3px rgb(31, 42, 29)"
+]
+],
+"errs": [],
+"view": "pin",
+"shot": "after/shots/pin-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 8,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Reset parent PIN",
+"nCtl": 6,
+"id": "pinreset",
+"group": "Entry",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"input#ra ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Continue",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#rcx Cancel",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+]
+],
+"errs": [],
+"view": "pinreset",
+"shot": "after/shots/pinreset-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 26,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Toddler!",
+"nCtl": 12,
+"id": "play-age2",
+"group": "Kids home",
+"who": "Toddler",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button#whoBtn Switch person (Toddl",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button Little onesTap, list",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MathNumbers, fractio",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Puzzles & logicThink",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ScienceExperiments, ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button LanguagesArabic1 roo",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age2-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 41,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Amina!",
+"nCtl": 17,
+"id": "play-age4",
+"group": "Kids home",
+"who": "Amina",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Little onesTap, list",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ActionFast games for",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MathNumbers, fractio",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Puzzles & logicThink",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Words & spellingLett",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ScienceExperiments, ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age4-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Bilal!",
+"nCtl": 19,
+"id": "play-age9",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button ActionFast games for",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MathNumbers, fractio",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Puzzles & logicThink",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Words & spellingLett",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ReadingShort passage",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ScienceExperiments, ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Hamza!",
+"nCtl": 19,
+"id": "play-age15",
+"group": "Kids home",
+"who": "Hamza",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button ActionFast games for",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MathNumbers, fractio",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Puzzles & logicThink",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Words & spellingLett",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ReadingShort passage",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ScienceExperiments, ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age15-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Elder!",
+"nCtl": 19,
+"id": "play-age18",
+"group": "Kids home",
+"who": "Elder",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button ActionFast games for",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MathNumbers, fractio",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Puzzles & logicThink",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Words & spellingLett",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ReadingShort passage",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ScienceExperiments, ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age18-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 44,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "السلام عليكم يا Bilal!",
+"nCtl": 18,
+"id": "play-age9-ar",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button حركةألعاب سريعة للأص",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الرياضياتالأعداد وال",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الألغاز والمنطقفكّر ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الكلمات والإملاءالحر",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button القراءةنصوص قصيرة وأ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button العلومتجارب ودوائر و",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-ar-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "uz",
+"dir": "ltr",
+"title": "Salom, Bilal!",
+"nCtl": 19,
+"id": "play-age9-uz",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button HarakatÇaqqon barmoq",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MatematikaSonlar, ka",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Boşqotirma va mantiq",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Sözlar va imloHarfla",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ÖqişQisqa matnlar va",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Tabiiy fanlarTajriba",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-uz-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ru",
+"dir": "ltr",
+"title": "Салам, Bilal!",
+"nCtl": 19,
+"id": "play-age9-ru",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button ДействиеБыстрые игры",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button МатематикаЧисла, дро",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Головоломки и логика",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Слова и правописание",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ЧтениеКороткие текст",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button НаукаОпыты, цепи, пр",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-ru-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 38,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "السلام عليكم يا Amina!",
+"nCtl": 16,
+"id": "play-age4-ar",
+"group": "Kids home",
+"who": "Amina",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button الصغارالمس واستمع وا",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button حركةألعاب سريعة للأص",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الرياضياتالأعداد وال",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الألغاز والمنطقفكّر ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الكلمات والإملاءالحر",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button العلومتجارب ودوائر و",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age4-ar-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 58,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Math",
+"nCtl": 25,
+"id": "cat-Math",
+"group": "Category",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"a Games (12)",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"a Practice (2)",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Number TrailsTap til",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Balance ScaleFind th",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bakery OrdersCut pie",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Math-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 35,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading",
+"nCtl": 17,
+"id": "cat-Reading",
+"group": "Category",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Gap ReaderRead a pas",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reading Speed Ladder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reading ExpeditionsR",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Who do I want to be?",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reading PracticeRead",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Reading-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 39,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Words & spelling",
+"nCtl": 17,
+"id": "cat-Language",
+"group": "Category",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MemoryFlip cards and",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button SpellingBuild the wo",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Sentence BuilderPut ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Word SorterSort word",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Daily WordGuess the ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Language-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 41,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Science",
+"nCtl": 18,
+"id": "cat-Science",
+"group": "Category",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Food ChainBuild food",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Light the LampClose ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Plant LabRun fair te",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Moon WatchWatch the ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Ibn al-Haytham’s Mir",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Science-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 46,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Puzzles & logic",
+"nCtl": 20,
+"id": "cat-Logic",
+"group": "Category",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Puzzle GarageSlide t",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button SudokuFill the grid ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Tower of HanoiMove t",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Pattern BuilderSpot ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Code BreakerFind the",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Logic-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 37,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Little ones",
+"nCtl": 21,
+"id": "cat-Littleones",
+"group": "Category",
+"who": "Amina",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Shadow MatchMatch ea",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Feed the CamelGive t",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Date Palm PathA stra",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Tidy-Up BasketsSort ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Big Piece PuzzlesDra",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Littleones-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 39,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Action",
+"nCtl": 18,
+"id": "cat-Action",
+"group": "Category",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button SnakeSteer the snake",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ArcheryPull back, ai",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Tower StackTap to dr",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Fruit MergeDrop frui",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Caravan Gate RunnerL",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Action-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 58,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"العب"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "الرياضيات",
+"nCtl": 25,
+"id": "cat-Math-ar",
+"group": "Category",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button العب",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"a ألعاب (12)",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"a تدريب (2)",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button مسارات الأعدادالمس ا",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الميزانجد الوزن المج",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button طلبات المخبزقطّع الف",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Math-ar-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Languages",
+"nCtl": 10,
+"id": "rooms",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button عArabicLetters, soun",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Read",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Goals",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "rooms",
+"shot": "after/shots/rooms-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 52,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Arabic",
+"nCtl": 23,
+"id": "room-ar",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Parent",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to Languages",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Switch person (Bilal",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-ar-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 33,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Languages",
+"nCtl": 14,
+"id": "room-en",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button عArabicLetters, soun",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button UZUzbekLetters, soun",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button RURussianLetters, so",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ASLSign Language (AS",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button +More languagesSpani",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "rooms",
+"shot": "after/shots/room-en-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 49,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Uzbek",
+"nCtl": 22,
+"id": "room-uz",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Languages",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MemoryFlip cards and",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button SpellingBuild the wo",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Sentence BuilderPut ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Word SorterSort word",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-uz-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 49,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Russian",
+"nCtl": 22,
+"id": "room-ru",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Languages",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MemoryFlip cards and",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button SpellingBuild the wo",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Sentence BuilderPut ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Word SorterSort word",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-ru-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sign Language (ASL)",
+"nCtl": 11,
+"id": "room-asl",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Languages",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Sign LanguageLearn A",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Read",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-asl-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "More languages",
+"nCtl": 11,
+"id": "room-more",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Goals",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Parent",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to Sign Languag",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Switch person (Bilal",
+true,
+"solid 3px rgb(126, 97, 42)"
+]
+],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-more-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 49,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"العب"
+],
+[
+"70x46",
+".cr button",
+"اللغات"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "الإنجليزية",
+"nCtl": 22,
+"id": "room-ar-ar",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button العب",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button اللغات",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الذاكرةاقلب البطاقات",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button التهجئةركّب الكلمة م",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button رتّب الجملةرتّب بطاق",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button فرز الكلماتضع الكلما",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-ar-ar-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 124,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Stories of great Muslims",
+"nCtl": 35,
+"id": "stories",
+"group": "Stories",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Great MuslimsMuslims",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Prophets",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Sports & HealthSport",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#sq Search by name, plac",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Prophet Muhammad ﷺc.",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Khadijah bint Khuway",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "stories",
+"shot": "after/shots/stories-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 125,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "قصص عظماء المسلمين",
+"nCtl": 35,
+"id": "stories-ar",
+"group": "Stories",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button عظماء المسلمينالمسلم",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الأنبياء",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الرياضة والصحةالرياض",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#sq ابحث بالاسم أو المكا",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Prophet Muhammad ﷺc.",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Khadijah bint Khuway",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "stories",
+"shot": "after/shots/stories-ar-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 29,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Adam (peace be upon him)",
+"nCtl": 17,
+"id": "story-prophet",
+"group": "Stories",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button First reader",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Young reader",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#fm Smaller text",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#fp Larger text",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#fin I finished reading",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#lk I like it",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "story",
+"shot": "after/shots/story-prophet-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Prophet Muhammad ﷺ",
+"nCtl": 17,
+"id": "story-muslim",
+"group": "Stories",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button First reader",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Young reader",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#fm Smaller text",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#fp Larger text",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#fin I finished reading",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#lk I like it",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "story",
+"shot": "after/shots/story-muslim-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13,
+"Builds a strong heart and lung"
+],
+[
+13,
+"Gentle exercise for the whole "
+],
+[
+13,
+"Works the whole body, builds s"
+],
+[
+13,
+"Trains focus, patience, steady"
+],
+[
+13,
+"Builds balance, core strength,"
+],
+[
+13,
+"Strength, balance and quick th"
+],
+[
+13,
+"Self-defence, flexibility, dis"
+],
+[
+13,
+"Self-defence, balance, strengt"
+],
+[
+13,
+"Running fitness, footwork and "
+],
+[
+13,
+"Jumping, coordination, quick d"
+],
+[
+13,
+"Strong legs, balance and stami"
+],
+[
+13,
+"Speed, quick starts and fair p"
+],
+[
+13,
+"Strong heart, bouncy legs, tim"
+],
+[
+13,
+"Strengthens the chest, arms, s"
+],
+[
+13,
+"Strengthens the back, arms and"
+],
+[
+13,
+"Washes away germs so you get i"
+],
+[
+13,
+"Keeps teeth strong and breath "
+],
+[
+13,
+"Gives you energy to play and l"
+],
+[
+13,
+"Keeps you cool, helps your bod"
+],
+[
+13,
+"Daylight helps your body make "
+],
+[
+13,
+"Keeps your back and neck comfo"
+],
+[
+13,
+"Rests your eyes, wakes up your"
+],
+[
+13,
+"Gets muscles ready, helps stop"
+],
+[
+13,
+"Lets your body recover after p"
+],
+[
+13,
+"Helps you grow, remember what "
+]
+],
+"minFont": 13,
+"nText": 64,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Sunnah sports",
+"nCtl": 33,
+"id": "sports",
+"group": "Stories",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button RunningBuilds a stro",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button WalkingGentle exerci",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button SwimmingWorks the wh",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ArcheryTrains focus,",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Horse ridingBuilds b",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Wrestling (kurash)St",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "sports",
+"shot": "after/shots/sports-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 23,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Running",
+"nCtl": 10,
+"id": "sport",
+"group": "Stories",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"summary For parents",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#spp ← Sleep",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#spn Walking →",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Read",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "sport",
+"shot": "after/shots/sport-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 134,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Duas & adhkar",
+"nCtl": 55,
+"id": "duas",
+"group": "Quran",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Goals",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Parent",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Switch person (Bilal",
+true,
+"solid 3px rgb(126, 97, 42)"
+]
+],
+"errs": [],
+"view": "duas",
+"shot": "after/shots/duas-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12,
+"surahs known"
+],
+[
+12,
+"ayahs"
+],
+[
+12,
+"learning now"
+],
+[
+13.3,
+"0 / 7 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 5 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 4 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 7 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 3 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 6 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 3 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 5 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 4 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 5 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 6 ayahs memorized (marked "
+]
+],
+"minFont": 12,
+"nText": 63,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran",
+"nCtl": 12,
+"id": "quran-kid",
+"group": "Quran",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button#grd Read & listen",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#gdu Duas & adhkar",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button My memorization",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran questions",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#ss Start session",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "quran",
+"shot": "after/shots/quran-kid-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12,
+"surahs known"
+],
+[
+12,
+"ayahs"
+],
+[
+12,
+"learning now"
+],
+[
+13.3,
+"0 / 7 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 5 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 4 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 7 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 3 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 6 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 3 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 5 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 4 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 5 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 6 آيات محفوظة (يحددها أحد "
+]
+],
+"minFont": 12,
+"nText": 63,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "القرآن",
+"nCtl": 12,
+"id": "quran-kid-ar",
+"group": "Quran",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button اقرأ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button القرآن",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الأهداف",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button الوالدان",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Switch person (Bilal",
+true,
+"solid 3px rgb(126, 97, 42)"
+]
+],
+"errs": [],
+"view": "quran",
+"shot": "after/shots/quran-kid-ar-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12,
+"0"
+],
+[
+12,
+"Repeat"
+],
+[
+12,
+"Previous"
+],
+[
+12,
+"Play"
+],
+[
+12,
+"Next"
+],
+[
+12,
+"Settings"
+]
+],
+"minFont": 12,
+"nText": 46,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Al-Fatihah",
+"nCtl": 24,
+"id": "reader-kid",
+"group": "Quran",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Read",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Listen",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"select#rr2 Reciter",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#rlist2 Surah list",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Next surah",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#st More",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "reader",
+"shot": "after/shots/reader-kid-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 11,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"39x56",
+"#qsRep .qsel select",
+"012345"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran Settings",
+"nCtl": 8,
+"id": "qset",
+"group": "Quran",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"select#qsRec Mishary AlafasyMahmo",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"select#qsPm Ayah by ayahFull sur",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"select#qsTrl EnglishРусскийOʻzbek",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#qsTr ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"select#qsRep 012345",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "qset",
+"shot": "after/shots/qset-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "My Toy Goal",
+"nCtl": 15,
+"id": "goals-kid",
+"group": "Goals",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Switch person (Bilal",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button Read it to me",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Read it to me",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Play & learn →",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Read a story →",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "goals",
+"shot": "after/shots/goals-kid-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "My Goals",
+"nCtl": 15,
+"id": "goals-empty",
+"group": "Goals",
+"who": "Hamza",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Read it to me",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Read it to me",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Play & learn →",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Read a story →",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran practice →",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#gt ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "goals",
+"shot": "after/shots/goals-empty-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 11,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Homework",
+"nCtl": 8,
+"id": "hw-empty",
+"group": "School (kid)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Read",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Goals",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Parent",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "hw",
+"shot": "after/shots/hw-empty-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13.3,
+"Finish 1 round"
+],
+[
+13.3,
+"A grown-up ticks this when you"
+]
+],
+"minFont": 13.3333,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Homework",
+"nCtl": 10,
+"id": "hw",
+"group": "School (kid)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Switch person (Bilal",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button ▶Puzzle GarageFinish",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ✓Offline taskA grown",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "hw",
+"shot": "after/shots/hw-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"66x46",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Math Quiz",
+"nCtl": 11,
+"id": "act-quiz",
+"group": "Activity",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Switch person (Bilal",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Math",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "act",
+"shot": "after/shots/act-quiz-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 43,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"154x46",
+".cr button",
+"Words & spelling"
+],
+[
+"54x56",
+".say button",
+"Listen"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Letters & tracing",
+"nCtl": 37,
+"id": "act-lesson",
+"group": "Activity",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Words & spelling",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Trace",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Sound Hunt",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Aa match",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Missing letter",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "act",
+"shot": "after/shots/act-lesson-phone.png"
+},
+{
+"contrast": [
+[
+3.21,
+12,
+"rgb(255, 255, 255)",
+"on 176,138,62",
+"›"
+]
+],
+"small": [
+[
+12,
+"›"
+]
+],
+"minFont": 12,
+"nText": 59,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"137x46",
+".cr button",
+"Puzzles & logic"
+],
+[
+"49x56",
+".btn button",
+"Board 1"
+],
+[
+"49x56",
+".btn button",
+"Board 2"
+],
+[
+"49x56",
+".btn button",
+"Board 3"
+],
+[
+"49x56",
+".btn button",
+"Board 4"
+],
+[
+"49x56",
+".btn button",
+"Board 5"
+],
+[
+"49x56",
+".btn button",
+"Board 6"
+],
+[
+"49x56",
+".btn button",
+"Board 7"
+],
+[
+"49x56",
+".btn button",
+"Board 8"
+],
+[
+"49x56",
+".btn button",
+"Board 9"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 6"
+],
+[
+"47x100",
+".gv button",
+"gold car, row 1 column"
+],
+[
+"47x100",
+".gv button",
+"blue car, row 1 column"
+],
+[
+"47x152",
+".gv button",
+"brown truck, row 1 col"
+],
+[
+"47x100",
+".gv button",
+"sand car, row 2 column"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Puzzle Garage?",
+"nCtl": 84,
+"id": "act-game",
+"group": "Activity",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button Play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Puzzles & logic",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#hhow How to play",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Worlds",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Daily",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Duo",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "act",
+"shot": "after/shots/act-game-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 55,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Bilal!",
+"nCtl": 24,
+"id": "locked-timesup",
+"group": "States",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button ActionFast games for",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MathNumbers, fractio",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Puzzles & logicThink",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Words & spellingLett",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ReadingShort passage",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ScienceExperiments, ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/locked-timesup-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Bilal!",
+"nCtl": 19,
+"id": "locked-pause",
+"group": "States",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [
+[
+"button ActionFast games for",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button MathNumbers, fractio",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Puzzles & logicThink",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Words & spellingLett",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ReadingShort passage",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button ScienceExperiments, ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "play",
+"shot": "after/shots/locked-pause-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 33,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent Hub",
+"nCtl": 28,
+"id": "P-hub",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"select#hk Choose a child",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#kmode Open Kids Mode",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#offall Turn off all kids’ s",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Set PIN for Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Set PIN for Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Set PIN for Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "hub",
+"shot": "after/shots/P-hub-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 16,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"147x33",
+".lnk button",
+"Liked Stories"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Learn",
+"nCtl": 15,
+"id": "P-learn",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Quran Learning",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Islamic Stories",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reading & Languages",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Activities & Games",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Family Activities",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Parent Guides",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "learn",
+"shot": "after/shots/P-learn-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 26,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent Guides",
+"nCtl": 8,
+"id": "P-guides",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Shop",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Learn",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reports",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Settings",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "guides",
+"shot": "after/shots/P-guides-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 10,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Liked Stories",
+"nCtl": 9,
+"id": "P-liked",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Lock Parent Tools",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"select#lk ToddlerAminaBilalHam",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Shop",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Learn",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "liked",
+"shot": "after/shots/P-liked-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 13,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "AFIA Shop",
+"nCtl": 9,
+"id": "P-shop",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Quran",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reports",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Settings",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Lock Parent Tools",
+true,
+"solid 3px rgb(126, 97, 42)"
+]
+],
+"errs": [],
+"view": "shop",
+"shot": "after/shots/P-shop-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reports",
+"nCtl": 14,
+"id": "P-reports",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button TToddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button AAmina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button BBilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button HHamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button EElder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Full family report",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "reports",
+"shot": "after/shots/P-reports-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 31,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Settings",
+"nCtl": 20,
+"id": "P-settings",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button TToddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button AAmina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button BBilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button HHamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button EElder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#addk Add child",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "settings",
+"shot": "after/shots/P-settings-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 54,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent Tools",
+"nCtl": 31,
+"id": "P-parent",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#lock Lock",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#bkk Back to Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Toddler has no missi",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Amina has no mission",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bilal has no mission",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Hamza has no mission",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "parent",
+"shot": "after/shots/P-parent-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 20,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Send feedback",
+"nCtl": 17,
+"id": "P-feedback",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Loved it",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Good",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Okay",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Needs work",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"select#fa GeneralGamesAction g",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"textarea#ft ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "feedback",
+"shot": "after/shots/P-feedback-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 164,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"40x40",
+".stb button",
+"Star Shadow Match"
+],
+[
+"40x40",
+".stb button",
+"Star Tidy-Up Baskets"
+],
+[
+"40x40",
+".stb button",
+"Star Big Piece Puzzles"
+],
+[
+"40x40",
+".stb button",
+"Star Bee Paths"
+],
+[
+"40x40",
+".stb button",
+"Star Sound Garden"
+],
+[
+"40x40",
+".stb button",
+"Star Guided Toybox"
+],
+[
+"40x40",
+".stb button",
+"Star Word Hunt Togethe"
+],
+[
+"40x40",
+".stb button",
+"Star Little Ones Play"
+],
+[
+"40x40",
+".stb button",
+"Star Ten-Frame Dates"
+],
+[
+"40x40",
+".stb button",
+"Star Peek-and-Count Fr"
+],
+[
+"40x40",
+".stb button",
+"Star Sort It!"
+],
+[
+"40x40",
+".stb button",
+"Star Sink or Float"
+],
+[
+"40x40",
+".stb button",
+"Star Listen & Tap"
+],
+[
+"40x40",
+".stb button",
+"Star Language Explorer"
+],
+[
+"40x40",
+".stb button",
+"Star Sign Language"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Children & approvals",
+"nCtl": 140,
+"id": "P-p-profiles",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Hamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Elder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Me (Test Parent)",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-profiles",
+"shot": "after/shots/P-p-profiles-phone.png"
+},
+{
+"contrast": [
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"ع"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"UZ"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"RU"
+],
+[
+3,
+13,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"ASL"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"+"
+]
+],
+"small": [],
+"minFont": 12,
+"nText": 33,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Languages to learn",
+"nCtl": 18,
+"id": "P-p-rooms",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Hamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Elder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input Arabic room",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-rooms",
+"shot": "after/shots/P-p-rooms-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 32,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Screen time",
+"nCtl": 22,
+"id": "P-p-limits",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Hamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Elder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#end End for today",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-limits",
+"shot": "after/shots/P-p-limits-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 65,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"87x40",
+".on button",
+"Every day"
+],
+[
+"48x40",
+". button",
+"Sun"
+],
+[
+"51x40",
+". button",
+"Mon"
+],
+[
+"48x40",
+". button",
+"Tue"
+],
+[
+"53x40",
+". button",
+"Wed"
+],
+[
+"48x40",
+". button",
+"Thu"
+],
+[
+"48x40",
+". button",
+"Fri"
+],
+[
+"48x40",
+". button",
+"Sat"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Today’s Mission",
+"nCtl": 46,
+"id": "P-p-mission",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Hamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Elder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#on ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-mission",
+"shot": "after/shots/P-p-mission-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 57,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Family Quran",
+"nCtl": 26,
+"id": "P-p-quran",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Family tracker",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Approvals & surahs",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#grd Read & listen",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Family",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Me",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-quran",
+"shot": "after/shots/P-p-quran-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 27,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Toy goals",
+"nCtl": 20,
+"id": "P-p-goals",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Hamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Elder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#on ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-goals",
+"shot": "after/shots/P-p-goals-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 13,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reports",
+"nCtl": 10,
+"id": "P-p-flags",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Reports",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reported questions",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Shop",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Learn",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reports",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-flags",
+"shot": "after/shots/P-p-flags-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 71,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"64x40",
+"button",
+"Backup"
+],
+[
+"68x40",
+"button",
+"Security"
+],
+[
+"60x40",
+"button",
+"Voices"
+],
+[
+"66x40",
+"button",
+"Profiles"
+],
+[
+"77x40",
+"button",
+"Start over"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Settings",
+"nCtl": 40,
+"id": "P-p-settings",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Settings",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Lock Parent Tools",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button Backup",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-settings",
+"shot": "after/shots/P-p-settings-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 54,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salah reminders",
+"nCtl": 36,
+"id": "P-p-salah",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Hamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Elder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#on ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-salah",
+"shot": "after/shots/P-p-salah-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 23,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "School",
+"nCtl": 15,
+"id": "P-p-school",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Hamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Elder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"textarea#sc-in Paste the code from ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-school",
+"shot": "after/shots/P-p-school-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 39,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reports",
+"nCtl": 31,
+"id": "P-p-reports",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Reports",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reported questions",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button All",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "p-reports",
+"shot": "after/shots/P-p-reports-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 15,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading & Languages",
+"nCtl": 11,
+"id": "P-learnsub-read",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button ReadingShort passage",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Words & spellingLett",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Language roomsArabic",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Shop",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Learn",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "learnsub",
+"shot": "after/shots/P-learnsub-read-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 15,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Family Activities",
+"nCtl": 11,
+"id": "P-learnsub-fam",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Reports",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Settings",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Lock Parent Tools",
+true,
+"solid 3px rgb(126, 97, 42)"
+]
+],
+"errs": [],
+"view": "learnsub",
+"shot": "after/shots/P-learnsub-fam-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 20,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Bilal’s report",
+"nCtl": 13,
+"id": "P-rep",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"select#rpm Period",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran practice0 sess",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Stories read0 storie",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Activities completed",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Full reportTime, acc",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Shop",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "rep",
+"shot": "after/shots/P-rep-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 33,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Manage profile",
+"nCtl": 22,
+"id": "P-pman",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Learn",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Quran",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Reports",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Settings",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "pman",
+"shot": "after/shots/P-pman-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 355,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran surahs",
+"nCtl": 123,
+"id": "P-psurahs",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#whoBtn Lock Parent Tools",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"input#psq Search: name, number",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "psurahs",
+"shot": "after/shots/P-psurahs-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 45,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Al-Fatihah",
+"nCtl": 24,
+"id": "P-reader",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Read",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Listen",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"select#rr2 Reciter",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#rlist2 Surah list",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Next surah",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#st More",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "reader",
+"shot": "after/shots/P-reader-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 33,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "Parent Hub",
+"nCtl": 28,
+"id": "P-hub-ar",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"select#hk Choose a child",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#kmode Open Kids Mode",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#offall Turn off all kids’ s",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Set PIN for Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Set PIN for Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Set PIN for Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "hub",
+"shot": "after/shots/P-hub-ar-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 33,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ru",
+"dir": "ltr",
+"title": "Parent Hub",
+"nCtl": 28,
+"id": "P-hub-ru",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"select#hk Choose a child",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#kmode Open Kids Mode",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#offall Turn off all kids’ s",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Set PIN for Toddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Set PIN for Amina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Set PIN for Bilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "hub",
+"shot": "after/shots/P-hub-ru-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 31,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "uz",
+"dir": "ltr",
+"title": "Settings",
+"nCtl": 20,
+"id": "P-settings-uz",
+"group": "Parent",
+"who": "P",
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button TToddler",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button AAmina",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button BBilal",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button HHamza",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button EElder",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#addk Add child",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "settings",
+"shot": "after/shots/P-settings-uz-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 8,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Create a school profile",
+"nCtl": 6,
+"id": "school-setup",
+"group": "School",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"input#sn ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#tn ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#sp ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#mk Create school profil",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "school-setup",
+"shot": "after/shots/school-setup-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 16,
+"nText": 4,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "🏫 Al-Noor Academy",
+"nCtl": 3,
+"id": "school-locked",
+"group": "School",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#su Unlock school profil",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#su Unlock school profil",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "school",
+"shot": "after/shots/school-locked-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 13.3333,
+"nText": 14,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "🏫 Al-Noor Academy",
+"nCtl": 9,
+"id": "school",
+"group": "School",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button#lk Lock",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#nc + New class",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#ib Inbox: paste a famil",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#lb My content",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "school",
+"shot": "after/shots/school-phone.png"
+},
+{
+"contrast": [
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"👤"
+]
+],
+"small": [],
+"minFont": 13.3333,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Grade 3 Blue",
+"nCtl": 7,
+"id": "school-class",
+"group": "School",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#inv Share invite",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#nh + New homework",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Week 1 practic…",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Remove",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#dc Delete class",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "school-class",
+"shot": "after/shots/school-class-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 13.3333,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"42x56",
+".btn button",
+"Remove task"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Week 1 practice",
+"nCtl": 11,
+"id": "school-hw",
+"group": "School",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"input#ht ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#hd ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#hd ",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#hd ",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "school-hw",
+"shot": "after/shots/school-hw-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 242,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Afia Kids catalog",
+"nCtl": 7,
+"id": "school-catalog",
+"group": "School",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button Activities (118)",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Stories (49)",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"input#cq Search",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"select#cs Subject",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"select#ca Age",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "school-catalog",
+"shot": "after/shots/school-catalog-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 11,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "My content",
+"nCtl": 5,
+"id": "school-lib",
+"group": "School",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"button + Quiz",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button + Reading",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button + Offline task",
+true,
+"solid 3px rgb(176, 138, 62)"
+]
+],
+"errs": [],
+"view": "school-lib",
+"shot": "after/shots/school-lib-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 6,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Inbox",
+"nCtl": 4,
+"id": "school-inbox",
+"group": "School",
+"who": null,
+"vp": "phone",
+"kid": false,
+"focus": [
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+],
+[
+"textarea#ib-in Paste one or more co",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button Open code",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#backBtn Back to",
+true,
+"solid 3px rgb(176, 138, 62)"
+],
+[
+"button#brandBtn AFIA Kids home",
+true,
+"solid 3px rgb(126, 97, 42)"
+]
+],
+"errs": [],
+"view": "school-inbox",
+"shot": "after/shots/school-inbox-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 31,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Welcome to Little Language Club",
+"nCtl": 19,
+"id": "setup",
+"group": "Entry",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "setup",
+"shot": "after/shots/setup-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 30,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "ltr",
+"title": "مرحبًا بكم في Little Language Club",
+"nCtl": 18,
+"id": "setup-ar",
+"group": "Entry",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "setup",
+"shot": "after/shots/setup-ar-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 23,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Who’s learning today?",
+"nCtl": 9,
+"id": "who",
+"group": "Entry",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "who",
+"shot": "after/shots/who-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 7,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Bilal",
+"nCtl": 6,
+"id": "kpin",
+"group": "Entry",
+"who": null,
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "kpin",
+"shot": "after/shots/kpin-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 16,
+"nText": 7,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent PIN",
+"nCtl": 10,
+"id": "pin",
+"group": "Entry",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "pin",
+"shot": "after/shots/pin-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 9,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Reset parent PIN",
+"nCtl": 6,
+"id": "pinreset",
+"group": "Entry",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "pinreset",
+"shot": "after/shots/pinreset-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 27,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Toddler!",
+"nCtl": 12,
+"id": "play-age2",
+"group": "Kids home",
+"who": "Toddler",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age2-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 42,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Amina!",
+"nCtl": 17,
+"id": "play-age4",
+"group": "Kids home",
+"who": "Amina",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age4-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Bilal!",
+"nCtl": 19,
+"id": "play-age9",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Hamza!",
+"nCtl": 19,
+"id": "play-age15",
+"group": "Kids home",
+"who": "Hamza",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age15-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Elder!",
+"nCtl": 19,
+"id": "play-age18",
+"group": "Kids home",
+"who": "Elder",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age18-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 45,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "السلام عليكم يا Bilal!",
+"nCtl": 18,
+"id": "play-age9-ar",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-ar-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "uz",
+"dir": "ltr",
+"title": "Salom, Bilal!",
+"nCtl": 19,
+"id": "play-age9-uz",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-uz-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ru",
+"dir": "ltr",
+"title": "Салам, Bilal!",
+"nCtl": 19,
+"id": "play-age9-ru",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-ru-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 39,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "السلام عليكم يا Amina!",
+"nCtl": 16,
+"id": "play-age4-ar",
+"group": "Kids home",
+"who": "Amina",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age4-ar-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 59,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Math",
+"nCtl": 25,
+"id": "cat-Math",
+"group": "Category",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Math-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 36,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading",
+"nCtl": 17,
+"id": "cat-Reading",
+"group": "Category",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Reading-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 40,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Words & spelling",
+"nCtl": 17,
+"id": "cat-Language",
+"group": "Category",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Language-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 42,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Science",
+"nCtl": 18,
+"id": "cat-Science",
+"group": "Category",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Science-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Puzzles & logic",
+"nCtl": 20,
+"id": "cat-Logic",
+"group": "Category",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Logic-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 38,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Little ones",
+"nCtl": 21,
+"id": "cat-Littleones",
+"group": "Category",
+"who": "Amina",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Littleones-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 40,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Action",
+"nCtl": 18,
+"id": "cat-Action",
+"group": "Category",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Action-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 59,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"العب"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "الرياضيات",
+"nCtl": 25,
+"id": "cat-Math-ar",
+"group": "Category",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Math-ar-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Languages",
+"nCtl": 10,
+"id": "rooms",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "rooms",
+"shot": "after/shots/rooms-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 53,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Arabic",
+"nCtl": 23,
+"id": "room-ar",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-ar-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Languages",
+"nCtl": 14,
+"id": "room-en",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "rooms",
+"shot": "after/shots/room-en-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 50,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Uzbek",
+"nCtl": 22,
+"id": "room-uz",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-uz-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 50,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Russian",
+"nCtl": 22,
+"id": "room-ru",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-ru-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sign Language (ASL)",
+"nCtl": 11,
+"id": "room-asl",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-asl-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "More languages",
+"nCtl": 11,
+"id": "room-more",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-more-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 50,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"العب"
+],
+[
+"70x46",
+".cr button",
+"اللغات"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "الإنجليزية",
+"nCtl": 22,
+"id": "room-ar-ar",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-ar-ar-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 125,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Stories of great Muslims",
+"nCtl": 35,
+"id": "stories",
+"group": "Stories",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "stories",
+"shot": "after/shots/stories-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 126,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "قصص عظماء المسلمين",
+"nCtl": 35,
+"id": "stories-ar",
+"group": "Stories",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "stories",
+"shot": "after/shots/stories-ar-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 29,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Adam (peace be upon him)",
+"nCtl": 17,
+"id": "story-prophet",
+"group": "Stories",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "story",
+"shot": "after/shots/story-prophet-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Prophet Muhammad ﷺ",
+"nCtl": 17,
+"id": "story-muslim",
+"group": "Stories",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "story",
+"shot": "after/shots/story-muslim-tablet.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13,
+"Builds a strong heart and lung"
+],
+[
+13,
+"Gentle exercise for the whole "
+],
+[
+13,
+"Works the whole body, builds s"
+],
+[
+13,
+"Trains focus, patience, steady"
+],
+[
+13,
+"Builds balance, core strength,"
+],
+[
+13,
+"Strength, balance and quick th"
+],
+[
+13,
+"Self-defence, flexibility, dis"
+],
+[
+13,
+"Self-defence, balance, strengt"
+],
+[
+13,
+"Running fitness, footwork and "
+],
+[
+13,
+"Jumping, coordination, quick d"
+],
+[
+13,
+"Strong legs, balance and stami"
+],
+[
+13,
+"Speed, quick starts and fair p"
+],
+[
+13,
+"Strong heart, bouncy legs, tim"
+],
+[
+13,
+"Strengthens the chest, arms, s"
+],
+[
+13,
+"Strengthens the back, arms and"
+],
+[
+13,
+"Washes away germs so you get i"
+],
+[
+13,
+"Keeps teeth strong and breath "
+],
+[
+13,
+"Gives you energy to play and l"
+],
+[
+13,
+"Keeps you cool, helps your bod"
+],
+[
+13,
+"Daylight helps your body make "
+],
+[
+13,
+"Keeps your back and neck comfo"
+],
+[
+13,
+"Rests your eyes, wakes up your"
+],
+[
+13,
+"Gets muscles ready, helps stop"
+],
+[
+13,
+"Lets your body recover after p"
+],
+[
+13,
+"Helps you grow, remember what "
+]
+],
+"minFont": 13,
+"nText": 65,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Sunnah sports",
+"nCtl": 33,
+"id": "sports",
+"group": "Stories",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "sports",
+"shot": "after/shots/sports-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Running",
+"nCtl": 10,
+"id": "sport",
+"group": "Stories",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "sport",
+"shot": "after/shots/sport-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 135,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Duas & adhkar",
+"nCtl": 55,
+"id": "duas",
+"group": "Quran",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "duas",
+"shot": "after/shots/duas-tablet.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12,
+"surahs known"
+],
+[
+12,
+"ayahs"
+],
+[
+12,
+"learning now"
+],
+[
+13.3,
+"0 / 7 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 5 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 4 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 7 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 3 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 6 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 3 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 5 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 4 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 5 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 6 ayahs memorized (marked "
+]
+],
+"minFont": 12,
+"nText": 64,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran",
+"nCtl": 12,
+"id": "quran-kid",
+"group": "Quran",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "quran",
+"shot": "after/shots/quran-kid-tablet.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12,
+"surahs known"
+],
+[
+12,
+"ayahs"
+],
+[
+12,
+"learning now"
+],
+[
+13.3,
+"0 / 7 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 5 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 4 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 7 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 3 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 6 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 3 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 5 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 4 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 5 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 6 آيات محفوظة (يحددها أحد "
+]
+],
+"minFont": 12,
+"nText": 64,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "القرآن",
+"nCtl": 12,
+"id": "quran-kid-ar",
+"group": "Quran",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "quran",
+"shot": "after/shots/quran-kid-ar-tablet.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12,
+"0"
+],
+[
+12,
+"Repeat"
+],
+[
+12,
+"Previous"
+],
+[
+12,
+"Play"
+],
+[
+12,
+"Next"
+],
+[
+12,
+"Settings"
+]
+],
+"minFont": 12,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Al-Fatihah",
+"nCtl": 24,
+"id": "reader-kid",
+"group": "Quran",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "reader",
+"shot": "after/shots/reader-kid-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 12,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"40x56",
+"#qsRep .qsel select",
+"012345"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran Settings",
+"nCtl": 8,
+"id": "qset",
+"group": "Quran",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "qset",
+"shot": "after/shots/qset-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "My Toy Goal",
+"nCtl": 15,
+"id": "goals-kid",
+"group": "Goals",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "goals",
+"shot": "after/shots/goals-kid-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "My Goals",
+"nCtl": 15,
+"id": "goals-empty",
+"group": "Goals",
+"who": "Hamza",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "goals",
+"shot": "after/shots/goals-empty-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 12,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Homework",
+"nCtl": 8,
+"id": "hw-empty",
+"group": "School (kid)",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "hw",
+"shot": "after/shots/hw-empty-tablet.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13.3,
+"Finish 1 round"
+],
+[
+13.3,
+"A grown-up ticks this when you"
+]
+],
+"minFont": 13.3333,
+"nText": 19,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Homework",
+"nCtl": 10,
+"id": "hw",
+"group": "School (kid)",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "hw",
+"shot": "after/shots/hw-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"66x46",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Math Quiz",
+"nCtl": 11,
+"id": "act-quiz",
+"group": "Activity",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "after/shots/act-quiz-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 44,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"154x46",
+".cr button",
+"Words & spelling"
+],
+[
+"54x56",
+".say button",
+"Listen"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Letters & tracing",
+"nCtl": 37,
+"id": "act-lesson",
+"group": "Activity",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "after/shots/act-lesson-tablet.png"
+},
+{
+"contrast": [
+[
+3.21,
+12,
+"rgb(255, 255, 255)",
+"on 176,138,62",
+"›"
+]
+],
+"small": [
+[
+12,
+"›"
+]
+],
+"minFont": 12,
+"nText": 60,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"137x46",
+".cr button",
+"Puzzles & logic"
+],
+[
+"49x56",
+".btn button",
+"Board 1"
+],
+[
+"49x56",
+".btn button",
+"Board 2"
+],
+[
+"49x56",
+".btn button",
+"Board 3"
+],
+[
+"49x56",
+".btn button",
+"Board 4"
+],
+[
+"49x56",
+".btn button",
+"Board 5"
+],
+[
+"49x56",
+".btn button",
+"Board 6"
+],
+[
+"49x56",
+".btn button",
+"Board 7"
+],
+[
+"49x56",
+".btn button",
+"Board 8"
+],
+[
+"49x56",
+".btn button",
+"Board 9"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Puzzle Garage?",
+"nCtl": 84,
+"id": "act-game",
+"group": "Activity",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "after/shots/act-game-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 49,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Bilal!",
+"nCtl": 19,
+"id": "locked-timesup",
+"group": "States",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/locked-timesup-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 56,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Bilal!",
+"nCtl": 24,
+"id": "locked-pause",
+"group": "States",
+"who": "Bilal",
+"vp": "tablet",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/locked-pause-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent Hub",
+"nCtl": 28,
+"id": "P-hub",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "hub",
+"shot": "after/shots/P-hub-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"147x33",
+".lnk button",
+"Liked Stories"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Learn",
+"nCtl": 15,
+"id": "P-learn",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "learn",
+"shot": "after/shots/P-learn-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 27,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent Guides",
+"nCtl": 8,
+"id": "P-guides",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "guides",
+"shot": "after/shots/P-guides-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 11,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Liked Stories",
+"nCtl": 9,
+"id": "P-liked",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "liked",
+"shot": "after/shots/P-liked-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 14,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "AFIA Shop",
+"nCtl": 9,
+"id": "P-shop",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "shop",
+"shot": "after/shots/P-shop-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reports",
+"nCtl": 14,
+"id": "P-reports",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "reports",
+"shot": "after/shots/P-reports-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 32,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Settings",
+"nCtl": 20,
+"id": "P-settings",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "settings",
+"shot": "after/shots/P-settings-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 63,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent Tools",
+"nCtl": 31,
+"id": "P-parent",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "parent",
+"shot": "after/shots/P-parent-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Send feedback",
+"nCtl": 17,
+"id": "P-feedback",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "feedback",
+"shot": "after/shots/P-feedback-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 165,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"40x40",
+".stb button",
+"Star Shadow Match"
+],
+[
+"40x40",
+".stb button",
+"Star Tidy-Up Baskets"
+],
+[
+"40x40",
+".stb button",
+"Star Big Piece Puzzles"
+],
+[
+"40x40",
+".stb button",
+"Star Bee Paths"
+],
+[
+"40x40",
+".stb button",
+"Star Sound Garden"
+],
+[
+"40x40",
+".stb button",
+"Star Guided Toybox"
+],
+[
+"40x40",
+".stb button",
+"Star Word Hunt Togethe"
+],
+[
+"40x40",
+".stb button",
+"Star Little Ones Play"
+],
+[
+"40x40",
+".stb button",
+"Star Ten-Frame Dates"
+],
+[
+"40x40",
+".stb button",
+"Star Peek-and-Count Fr"
+],
+[
+"40x40",
+".stb button",
+"Star Sort It!"
+],
+[
+"40x40",
+".stb button",
+"Star Sink or Float"
+],
+[
+"40x40",
+".stb button",
+"Star Listen & Tap"
+],
+[
+"40x40",
+".stb button",
+"Star Language Explorer"
+],
+[
+"40x40",
+".stb button",
+"Star Sign Language"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Children & approvals",
+"nCtl": 140,
+"id": "P-p-profiles",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-profiles",
+"shot": "after/shots/P-p-profiles-tablet.png"
+},
+{
+"contrast": [
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"ع"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"UZ"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"RU"
+],
+[
+3,
+13,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"ASL"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"+"
+]
+],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Languages to learn",
+"nCtl": 18,
+"id": "P-p-rooms",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-rooms",
+"shot": "after/shots/P-p-rooms-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 33,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Screen time",
+"nCtl": 22,
+"id": "P-p-limits",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-limits",
+"shot": "after/shots/P-p-limits-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 66,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"87x40",
+".on button",
+"Every day"
+],
+[
+"48x40",
+". button",
+"Sun"
+],
+[
+"51x40",
+". button",
+"Mon"
+],
+[
+"48x40",
+". button",
+"Tue"
+],
+[
+"53x40",
+". button",
+"Wed"
+],
+[
+"48x40",
+". button",
+"Thu"
+],
+[
+"48x40",
+". button",
+"Fri"
+],
+[
+"48x40",
+". button",
+"Sat"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Today’s Mission",
+"nCtl": 46,
+"id": "P-p-mission",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-mission",
+"shot": "after/shots/P-p-mission-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 58,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Family Quran",
+"nCtl": 26,
+"id": "P-p-quran",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-quran",
+"shot": "after/shots/P-p-quran-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 28,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Toy goals",
+"nCtl": 20,
+"id": "P-p-goals",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-goals",
+"shot": "after/shots/P-p-goals-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 14,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reports",
+"nCtl": 10,
+"id": "P-p-flags",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-flags",
+"shot": "after/shots/P-p-flags-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 72,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"79x40",
+"button",
+"Backup"
+],
+[
+"84x40",
+"button",
+"Security"
+],
+[
+"72x40",
+"button",
+"Voices"
+],
+[
+"81x40",
+"button",
+"Profiles"
+],
+[
+"97x40",
+"button",
+"Start over"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Settings",
+"nCtl": 40,
+"id": "P-p-settings",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-settings",
+"shot": "after/shots/P-p-settings-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 55,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salah reminders",
+"nCtl": 36,
+"id": "P-p-salah",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-salah",
+"shot": "after/shots/P-p-salah-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "School",
+"nCtl": 15,
+"id": "P-p-school",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-school",
+"shot": "after/shots/P-p-school-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 40,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reports",
+"nCtl": 31,
+"id": "P-p-reports",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-reports",
+"shot": "after/shots/P-p-reports-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 16,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading & Languages",
+"nCtl": 11,
+"id": "P-learnsub-read",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "learnsub",
+"shot": "after/shots/P-learnsub-read-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 16,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Family Activities",
+"nCtl": 11,
+"id": "P-learnsub-fam",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "learnsub",
+"shot": "after/shots/P-learnsub-fam-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Bilal’s report",
+"nCtl": 13,
+"id": "P-rep",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "rep",
+"shot": "after/shots/P-rep-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Manage profile",
+"nCtl": 22,
+"id": "P-pman",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "pman",
+"shot": "after/shots/P-pman-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 356,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran surahs",
+"nCtl": 123,
+"id": "P-psurahs",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "psurahs",
+"shot": "after/shots/P-psurahs-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 46,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Al-Fatihah",
+"nCtl": 24,
+"id": "P-reader",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "reader",
+"shot": "after/shots/P-reader-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "Parent Hub",
+"nCtl": 28,
+"id": "P-hub-ar",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "hub",
+"shot": "after/shots/P-hub-ar-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ru",
+"dir": "ltr",
+"title": "Parent Hub",
+"nCtl": 28,
+"id": "P-hub-ru",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "hub",
+"shot": "after/shots/P-hub-ru-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 32,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "uz",
+"dir": "ltr",
+"title": "Settings",
+"nCtl": 20,
+"id": "P-settings-uz",
+"group": "Parent",
+"who": "P",
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "settings",
+"shot": "after/shots/P-settings-uz-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 9,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Create a school profile",
+"nCtl": 6,
+"id": "school-setup",
+"group": "School",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-setup",
+"shot": "after/shots/school-setup-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 16,
+"nText": 5,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "🏫 Al-Noor Academy",
+"nCtl": 3,
+"id": "school-locked",
+"group": "School",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school",
+"shot": "after/shots/school-locked-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 13.3333,
+"nText": 15,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "🏫 Al-Noor Academy",
+"nCtl": 9,
+"id": "school",
+"group": "School",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school",
+"shot": "after/shots/school-tablet.png"
+},
+{
+"contrast": [
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"👤"
+]
+],
+"small": [],
+"minFont": 13.3333,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Grade 3 Blue",
+"nCtl": 7,
+"id": "school-class",
+"group": "School",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-class",
+"shot": "after/shots/school-class-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 13.3333,
+"nText": 19,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"42x56",
+".btn button",
+"Remove task"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Week 1 practice",
+"nCtl": 11,
+"id": "school-hw",
+"group": "School",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-hw",
+"shot": "after/shots/school-hw-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 243,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Afia Kids catalog",
+"nCtl": 7,
+"id": "school-catalog",
+"group": "School",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-catalog",
+"shot": "after/shots/school-catalog-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 12,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "My content",
+"nCtl": 5,
+"id": "school-lib",
+"group": "School",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-lib",
+"shot": "after/shots/school-lib-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 7,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Inbox",
+"nCtl": 4,
+"id": "school-inbox",
+"group": "School",
+"who": null,
+"vp": "tablet",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-inbox",
+"shot": "after/shots/school-inbox-tablet.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 31,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Welcome to Little Language Club",
+"nCtl": 19,
+"id": "setup",
+"group": "Entry",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "setup",
+"shot": "after/shots/setup-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 30,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "ltr",
+"title": "مرحبًا بكم في Little Language Club",
+"nCtl": 18,
+"id": "setup-ar",
+"group": "Entry",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "setup",
+"shot": "after/shots/setup-ar-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 23,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Who’s learning today?",
+"nCtl": 9,
+"id": "who",
+"group": "Entry",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "who",
+"shot": "after/shots/who-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 7,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Bilal",
+"nCtl": 6,
+"id": "kpin",
+"group": "Entry",
+"who": null,
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "kpin",
+"shot": "after/shots/kpin-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 16,
+"nText": 7,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent PIN",
+"nCtl": 10,
+"id": "pin",
+"group": "Entry",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "pin",
+"shot": "after/shots/pin-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 9,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Reset parent PIN",
+"nCtl": 6,
+"id": "pinreset",
+"group": "Entry",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "pinreset",
+"shot": "after/shots/pinreset-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 27,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Toddler!",
+"nCtl": 12,
+"id": "play-age2",
+"group": "Kids home",
+"who": "Toddler",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age2-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 42,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Amina!",
+"nCtl": 17,
+"id": "play-age4",
+"group": "Kids home",
+"who": "Amina",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age4-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Bilal!",
+"nCtl": 19,
+"id": "play-age9",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Hamza!",
+"nCtl": 19,
+"id": "play-age15",
+"group": "Kids home",
+"who": "Hamza",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age15-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Elder!",
+"nCtl": 19,
+"id": "play-age18",
+"group": "Kids home",
+"who": "Elder",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age18-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 45,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "السلام عليكم يا Bilal!",
+"nCtl": 18,
+"id": "play-age9-ar",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-ar-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "uz",
+"dir": "ltr",
+"title": "Salom, Bilal!",
+"nCtl": 19,
+"id": "play-age9-uz",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-uz-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 48,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ru",
+"dir": "ltr",
+"title": "Салам, Bilal!",
+"nCtl": 19,
+"id": "play-age9-ru",
+"group": "Kids home",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age9-ru-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 39,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "السلام عليكم يا Amina!",
+"nCtl": 16,
+"id": "play-age4-ar",
+"group": "Kids home",
+"who": "Amina",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/play-age4-ar-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 59,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Math",
+"nCtl": 25,
+"id": "cat-Math",
+"group": "Category",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Math-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 36,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading",
+"nCtl": 17,
+"id": "cat-Reading",
+"group": "Category",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Reading-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 40,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Words & spelling",
+"nCtl": 17,
+"id": "cat-Language",
+"group": "Category",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Language-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 42,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Science",
+"nCtl": 18,
+"id": "cat-Science",
+"group": "Category",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Science-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Puzzles & logic",
+"nCtl": 20,
+"id": "cat-Logic",
+"group": "Category",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Logic-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 38,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Little ones",
+"nCtl": 21,
+"id": "cat-Littleones",
+"group": "Category",
+"who": "Amina",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Littleones-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 40,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Action",
+"nCtl": 18,
+"id": "cat-Action",
+"group": "Category",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Action-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 59,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"العب"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "الرياضيات",
+"nCtl": 25,
+"id": "cat-Math-ar",
+"group": "Category",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "cat",
+"shot": "after/shots/cat-Math-ar-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Languages",
+"nCtl": 10,
+"id": "rooms",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "rooms",
+"shot": "after/shots/rooms-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 53,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Arabic",
+"nCtl": 23,
+"id": "room-ar",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-ar-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Languages",
+"nCtl": 14,
+"id": "room-en",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "rooms",
+"shot": "after/shots/room-en-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 50,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Uzbek",
+"nCtl": 22,
+"id": "room-uz",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-uz-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 50,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Russian",
+"nCtl": 22,
+"id": "room-ru",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-ru-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sign Language (ASL)",
+"nCtl": 11,
+"id": "room-asl",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-asl-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"107x46",
+".cr button",
+"Languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "More languages",
+"nCtl": 11,
+"id": "room-more",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-more-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 50,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"العب"
+],
+[
+"70x46",
+".cr button",
+"اللغات"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "الإنجليزية",
+"nCtl": 22,
+"id": "room-ar-ar",
+"group": "Language rooms",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "room",
+"shot": "after/shots/room-ar-ar-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 125,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Stories of great Muslims",
+"nCtl": 35,
+"id": "stories",
+"group": "Stories",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "stories",
+"shot": "after/shots/stories-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 126,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "قصص عظماء المسلمين",
+"nCtl": 35,
+"id": "stories-ar",
+"group": "Stories",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "stories",
+"shot": "after/shots/stories-ar-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 30,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Adam (peace be upon him)",
+"nCtl": 17,
+"id": "story-prophet",
+"group": "Stories",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "story",
+"shot": "after/shots/story-prophet-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 35,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Prophet Muhammad ﷺ",
+"nCtl": 17,
+"id": "story-muslim",
+"group": "Stories",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "story",
+"shot": "after/shots/story-muslim-desktop.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13,
+"Builds a strong heart and lung"
+],
+[
+13,
+"Gentle exercise for the whole "
+],
+[
+13,
+"Works the whole body, builds s"
+],
+[
+13,
+"Trains focus, patience, steady"
+],
+[
+13,
+"Builds balance, core strength,"
+],
+[
+13,
+"Strength, balance and quick th"
+],
+[
+13,
+"Self-defence, flexibility, dis"
+],
+[
+13,
+"Self-defence, balance, strengt"
+],
+[
+13,
+"Running fitness, footwork and "
+],
+[
+13,
+"Jumping, coordination, quick d"
+],
+[
+13,
+"Strong legs, balance and stami"
+],
+[
+13,
+"Speed, quick starts and fair p"
+],
+[
+13,
+"Strong heart, bouncy legs, tim"
+],
+[
+13,
+"Strengthens the chest, arms, s"
+],
+[
+13,
+"Strengthens the back, arms and"
+],
+[
+13,
+"Washes away germs so you get i"
+],
+[
+13,
+"Keeps teeth strong and breath "
+],
+[
+13,
+"Gives you energy to play and l"
+],
+[
+13,
+"Keeps you cool, helps your bod"
+],
+[
+13,
+"Daylight helps your body make "
+],
+[
+13,
+"Keeps your back and neck comfo"
+],
+[
+13,
+"Rests your eyes, wakes up your"
+],
+[
+13,
+"Gets muscles ready, helps stop"
+],
+[
+13,
+"Lets your body recover after p"
+],
+[
+13,
+"Helps you grow, remember what "
+]
+],
+"minFont": 13,
+"nText": 65,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "Sunnah sports",
+"nCtl": 33,
+"id": "sports",
+"group": "Stories",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "sports",
+"shot": "after/shots/sports-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Running",
+"nCtl": 10,
+"id": "sport",
+"group": "Stories",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "sport",
+"shot": "after/shots/sport-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 135,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Duas & adhkar",
+"nCtl": 55,
+"id": "duas",
+"group": "Quran",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "duas",
+"shot": "after/shots/duas-desktop.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12,
+"surahs known"
+],
+[
+12,
+"ayahs"
+],
+[
+12,
+"learning now"
+],
+[
+13.3,
+"0 / 7 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 5 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 4 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 7 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 3 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 6 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 3 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 5 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 4 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 5 ayahs memorized (marked "
+],
+[
+13.3,
+"0 / 6 ayahs memorized (marked "
+]
+],
+"minFont": 12,
+"nText": 64,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran",
+"nCtl": 12,
+"id": "quran-kid",
+"group": "Quran",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "quran",
+"shot": "after/shots/quran-kid-desktop.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12,
+"surahs known"
+],
+[
+12,
+"ayahs"
+],
+[
+12,
+"learning now"
+],
+[
+13.3,
+"0 / 7 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 5 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 4 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 7 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 3 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 6 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 3 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 5 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 4 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 5 آيات محفوظة (يحددها أحد "
+],
+[
+13.3,
+"0 / 6 آيات محفوظة (يحددها أحد "
+]
+],
+"minFont": 12,
+"nText": 64,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "القرآن",
+"nCtl": 12,
+"id": "quran-kid-ar",
+"group": "Quran",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "quran",
+"shot": "after/shots/quran-kid-ar-desktop.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12,
+"0"
+],
+[
+12,
+"Repeat"
+],
+[
+12,
+"Previous"
+],
+[
+12,
+"Play"
+],
+[
+12,
+"Next"
+],
+[
+12,
+"Settings"
+]
+],
+"minFont": 12,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Al-Fatihah",
+"nCtl": 24,
+"id": "reader-kid",
+"group": "Quran",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "reader",
+"shot": "after/shots/reader-kid-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 12,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"40x56",
+"#qsRep .qsel select",
+"012345"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran Settings",
+"nCtl": 8,
+"id": "qset",
+"group": "Quran",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "qset",
+"shot": "after/shots/qset-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "My Toy Goal",
+"nCtl": 15,
+"id": "goals-kid",
+"group": "Goals",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "goals",
+"shot": "after/shots/goals-kid-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "My Goals",
+"nCtl": 15,
+"id": "goals-empty",
+"group": "Goals",
+"who": "Hamza",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "goals",
+"shot": "after/shots/goals-empty-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 12,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Homework",
+"nCtl": 8,
+"id": "hw-empty",
+"group": "School (kid)",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "hw",
+"shot": "after/shots/hw-empty-desktop.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13.3,
+"Finish 1 round"
+],
+[
+13.3,
+"A grown-up ticks this when you"
+]
+],
+"minFont": 13.3333,
+"nText": 19,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Homework",
+"nCtl": 10,
+"id": "hw",
+"group": "School (kid)",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "hw",
+"shot": "after/shots/hw-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"66x46",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Math Quiz",
+"nCtl": 11,
+"id": "act-quiz",
+"group": "Activity",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "after/shots/act-quiz-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 44,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"154x46",
+".cr button",
+"Words & spelling"
+],
+[
+"54x56",
+".say button",
+"Listen"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Letters & tracing",
+"nCtl": 37,
+"id": "act-lesson",
+"group": "Activity",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "after/shots/act-lesson-desktop.png"
+},
+{
+"contrast": [
+[
+3.21,
+12,
+"rgb(255, 255, 255)",
+"on 176,138,62",
+"›"
+]
+],
+"small": [
+[
+12,
+"›"
+]
+],
+"minFont": 12,
+"nText": 60,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"61x46",
+".cr button",
+"Play"
+],
+[
+"137x46",
+".cr button",
+"Puzzles & logic"
+],
+[
+"49x56",
+".btn button",
+"Board 1"
+],
+[
+"49x56",
+".btn button",
+"Board 2"
+],
+[
+"49x56",
+".btn button",
+"Board 3"
+],
+[
+"49x56",
+".btn button",
+"Board 4"
+],
+[
+"49x56",
+".btn button",
+"Board 5"
+],
+[
+"49x56",
+".btn button",
+"Board 6"
+],
+[
+"49x56",
+".btn button",
+"Board 7"
+],
+[
+"49x56",
+".btn button",
+"Board 8"
+],
+[
+"49x56",
+".btn button",
+"Board 9"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Puzzle Garage?",
+"nCtl": 84,
+"id": "act-game",
+"group": "Activity",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "after/shots/act-game-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 56,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Bilal!",
+"nCtl": 24,
+"id": "locked-timesup",
+"group": "States",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/locked-timesup-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 49,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salaam, Bilal!",
+"nCtl": 19,
+"id": "locked-pause",
+"group": "States",
+"who": "Bilal",
+"vp": "desktop",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "play",
+"shot": "after/shots/locked-pause-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent Hub",
+"nCtl": 28,
+"id": "P-hub",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "hub",
+"shot": "after/shots/P-hub-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"147x33",
+".lnk button",
+"Liked Stories"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Learn",
+"nCtl": 15,
+"id": "P-learn",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "learn",
+"shot": "after/shots/P-learn-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 27,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent Guides",
+"nCtl": 8,
+"id": "P-guides",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "guides",
+"shot": "after/shots/P-guides-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 11,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Liked Stories",
+"nCtl": 9,
+"id": "P-liked",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "liked",
+"shot": "after/shots/P-liked-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 14,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "AFIA Shop",
+"nCtl": 9,
+"id": "P-shop",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "shop",
+"shot": "after/shots/P-shop-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reports",
+"nCtl": 14,
+"id": "P-reports",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "reports",
+"shot": "after/shots/P-reports-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 32,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Settings",
+"nCtl": 20,
+"id": "P-settings",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "settings",
+"shot": "after/shots/P-settings-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 63,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Parent Tools",
+"nCtl": 31,
+"id": "P-parent",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "parent",
+"shot": "after/shots/P-parent-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Send feedback",
+"nCtl": 17,
+"id": "P-feedback",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "feedback",
+"shot": "after/shots/P-feedback-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 165,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"40x40",
+".stb button",
+"Star Shadow Match"
+],
+[
+"40x40",
+".stb button",
+"Star Tidy-Up Baskets"
+],
+[
+"40x40",
+".stb button",
+"Star Big Piece Puzzles"
+],
+[
+"40x40",
+".stb button",
+"Star Bee Paths"
+],
+[
+"40x40",
+".stb button",
+"Star Sound Garden"
+],
+[
+"40x40",
+".stb button",
+"Star Guided Toybox"
+],
+[
+"40x40",
+".stb button",
+"Star Word Hunt Togethe"
+],
+[
+"40x40",
+".stb button",
+"Star Little Ones Play"
+],
+[
+"40x40",
+".stb button",
+"Star Ten-Frame Dates"
+],
+[
+"40x40",
+".stb button",
+"Star Peek-and-Count Fr"
+],
+[
+"40x40",
+".stb button",
+"Star Sort It!"
+],
+[
+"40x40",
+".stb button",
+"Star Sink or Float"
+],
+[
+"40x40",
+".stb button",
+"Star Listen & Tap"
+],
+[
+"40x40",
+".stb button",
+"Star Language Explorer"
+],
+[
+"40x40",
+".stb button",
+"Star Sign Language"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Children & approvals",
+"nCtl": 140,
+"id": "P-p-profiles",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-profiles",
+"shot": "after/shots/P-p-profiles-desktop.png"
+},
+{
+"contrast": [
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"ع"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"UZ"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"RU"
+],
+[
+3,
+13,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"ASL"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"+"
+]
+],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Languages to learn",
+"nCtl": 18,
+"id": "P-p-rooms",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-rooms",
+"shot": "after/shots/P-p-rooms-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 33,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Screen time",
+"nCtl": 22,
+"id": "P-p-limits",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-limits",
+"shot": "after/shots/P-p-limits-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 66,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"87x40",
+".on button",
+"Every day"
+],
+[
+"48x40",
+". button",
+"Sun"
+],
+[
+"51x40",
+". button",
+"Mon"
+],
+[
+"48x40",
+". button",
+"Tue"
+],
+[
+"53x40",
+". button",
+"Wed"
+],
+[
+"48x40",
+". button",
+"Thu"
+],
+[
+"48x40",
+". button",
+"Fri"
+],
+[
+"48x40",
+". button",
+"Sat"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Today’s Mission",
+"nCtl": 46,
+"id": "P-p-mission",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-mission",
+"shot": "after/shots/P-p-mission-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 58,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Family Quran",
+"nCtl": 26,
+"id": "P-p-quran",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-quran",
+"shot": "after/shots/P-p-quran-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 28,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Toy goals",
+"nCtl": 20,
+"id": "P-p-goals",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-goals",
+"shot": "after/shots/P-p-goals-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 14,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reports",
+"nCtl": 10,
+"id": "P-p-flags",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-flags",
+"shot": "after/shots/P-p-flags-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 72,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"79x40",
+"button",
+"Backup"
+],
+[
+"84x40",
+"button",
+"Security"
+],
+[
+"72x40",
+"button",
+"Voices"
+],
+[
+"81x40",
+"button",
+"Profiles"
+],
+[
+"97x40",
+"button",
+"Start over"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Settings",
+"nCtl": 40,
+"id": "P-p-settings",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-settings",
+"shot": "after/shots/P-p-settings-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 55,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Salah reminders",
+"nCtl": 36,
+"id": "P-p-salah",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-salah",
+"shot": "after/shots/P-p-salah-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "School",
+"nCtl": 15,
+"id": "P-p-school",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-school",
+"shot": "after/shots/P-p-school-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 40,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reports",
+"nCtl": 31,
+"id": "P-p-reports",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "p-reports",
+"shot": "after/shots/P-p-reports-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 16,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading & Languages",
+"nCtl": 11,
+"id": "P-learnsub-read",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "learnsub",
+"shot": "after/shots/P-learnsub-read-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 16,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Family Activities",
+"nCtl": 11,
+"id": "P-learnsub-fam",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "learnsub",
+"shot": "after/shots/P-learnsub-fam-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Bilal’s report",
+"nCtl": 13,
+"id": "P-rep",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "rep",
+"shot": "after/shots/P-rep-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Manage profile",
+"nCtl": 22,
+"id": "P-pman",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "pman",
+"shot": "after/shots/P-pman-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 356,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran surahs",
+"nCtl": 123,
+"id": "P-psurahs",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "psurahs",
+"shot": "after/shots/P-psurahs-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 46,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Al-Fatihah",
+"nCtl": 24,
+"id": "P-reader",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "reader",
+"shot": "after/shots/P-reader-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ar",
+"dir": "rtl",
+"title": "Parent Hub",
+"nCtl": 28,
+"id": "P-hub-ar",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "hub",
+"shot": "after/shots/P-hub-ar-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "ru",
+"dir": "ltr",
+"title": "Parent Hub",
+"nCtl": 28,
+"id": "P-hub-ru",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "hub",
+"shot": "after/shots/P-hub-ru-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 12,
+"nText": 32,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "uz",
+"dir": "ltr",
+"title": "Settings",
+"nCtl": 20,
+"id": "P-settings-uz",
+"group": "Parent",
+"who": "P",
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "settings",
+"shot": "after/shots/P-settings-uz-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 9,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Create a school profile",
+"nCtl": 6,
+"id": "school-setup",
+"group": "School",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-setup",
+"shot": "after/shots/school-setup-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 16,
+"nText": 5,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 0,
+"lang": "en",
+"dir": "ltr",
+"title": "🏫 Al-Noor Academy",
+"nCtl": 3,
+"id": "school-locked",
+"group": "School",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school",
+"shot": "after/shots/school-locked-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 13.3333,
+"nText": 15,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "🏫 Al-Noor Academy",
+"nCtl": 9,
+"id": "school",
+"group": "School",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school",
+"shot": "after/shots/school-desktop.png"
+},
+{
+"contrast": [
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"👤"
+]
+],
+"small": [],
+"minFont": 13.3333,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Grade 3 Blue",
+"nCtl": 7,
+"id": "school-class",
+"group": "School",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-class",
+"shot": "after/shots/school-class-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 13.3333,
+"nText": 19,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"42x56",
+".btn button",
+"Remove task"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Week 1 practice",
+"nCtl": 11,
+"id": "school-hw",
+"group": "School",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-hw",
+"shot": "after/shots/school-hw-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 243,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Afia Kids catalog",
+"nCtl": 7,
+"id": "school-catalog",
+"group": "School",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-catalog",
+"shot": "after/shots/school-catalog-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 12,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "My content",
+"nCtl": 5,
+"id": "school-lib",
+"group": "School",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-lib",
+"shot": "after/shots/school-lib-desktop.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 7,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Inbox",
+"nCtl": 4,
+"id": "school-inbox",
+"group": "School",
+"who": null,
+"vp": "desktop",
+"kid": false,
+"focus": [],
+"errs": [],
+"view": "school-inbox",
+"shot": "after/shots/school-inbox-desktop.png"
+}
+]

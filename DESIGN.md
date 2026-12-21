@@ -45,3 +45,13 @@ Legacy names (`--bg --card --pri --brass --line`) map to these.
 | Child PIN (4 boxes) | `kpin {id}` from `who` |
 
 Parent views call `guard()` (PIN). Screen locks: `rec(child).ended` (+`endAt/unlockAt`) and `S.pauseAll {on,at,day}`; newer locks win in sync (`mergeLocks`). Demo family: one item per category (`demoLim()`); tests set `localStorage.llcTestFull='1'`.
+
+## Design polish layer (review/design-2026-12-21)
+`src/polish.js` loads last (see `build.sh`) and holds shared fixes from the 2026-12-21 design review, each tagged with its finding ID (D-01 … D-16).
+- Text in brass uses `--brasst` (theme-aware `--afia-gold-text`); `--afia-gold`/`--brass` stays for icons and borders.
+- `--afia-mut` is #5E5E52 (4.5:1 on `--afia-soft`).
+- Kid targets: Back pill, form controls, jump chips and 4-digit PIN boxes are 56px; breadcrumb chips are 44px with a 56px hit area.
+- `.seg` buttons never shrink; the row scrolls sideways.
+- Parent bottom bar carries `data-uzkeep` (English-only; keeps the 2027 Uzbek converter away).
+- Any field without a `<label>` gets an `aria-label` from its placeholder or row heading.
+- Audit: `python3 qa/design/audit.py --tag after` (add `--acts` for all activities, `--dark` for dark mode).

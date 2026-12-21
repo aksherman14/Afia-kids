@@ -1,0 +1,9834 @@
+[
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3.21,
+12,
+"rgb(255, 255, 255)",
+"on 176,138,62",
+"›"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+12,
+"›"
+]
+],
+"minFont": 12,
+"nText": 59,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+],
+[
+"49x56",
+".btn button",
+"Board 1"
+],
+[
+"49x56",
+".btn button",
+"Board 2"
+],
+[
+"49x56",
+".btn button",
+"Board 3"
+],
+[
+"49x56",
+".btn button",
+"Board 4"
+],
+[
+"49x56",
+".btn button",
+"Board 5"
+],
+[
+"49x56",
+".btn button",
+"Board 6"
+],
+[
+"49x56",
+".btn button",
+"Board 7"
+],
+[
+"49x56",
+".btn button",
+"Board 8"
+],
+[
+"49x56",
+".btn button",
+"Board 9"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 1 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 2 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 3 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 4 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 5 column 6"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 1"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 2"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 3"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 4"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 5"
+],
+[
+"49x56",
+".gc button",
+"row 6 column 6"
+],
+[
+"47x100",
+".gv button",
+"gold car, row 1 column"
+],
+[
+"47x100",
+".gv button",
+"blue car, row 1 column"
+],
+[
+"47x152",
+".gv button",
+"brown truck, row 1 col"
+],
+[
+"47x100",
+".gv button",
+"sand car, row 2 column"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Puzzle Garage?",
+"nCtl": 84,
+"id": "act-garage",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-garage-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 32,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Number Trails?",
+"nCtl": 26,
+"id": "act-trails",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-trails-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Memory?",
+"nCtl": 19,
+"id": "act-memory",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-memory-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 26,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"48x56",
+".sl button",
+"1"
+],
+[
+"48x56",
+".sl button",
+"2"
+],
+[
+"48x56",
+".sl button",
+"3"
+],
+[
+"48x56",
+".ti button",
+"t"
+],
+[
+"48x56",
+".ti button",
+"d"
+],
+[
+"48x56",
+".ti button",
+"a"
+],
+[
+"48x56",
+".ti button",
+"e"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Spelling?",
+"nCtl": 23,
+"id": "act-spelling",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-spelling-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 27,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Balance Scale?",
+"nCtl": 20,
+"id": "act-balance",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-balance-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 28,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Bakery Orders?",
+"nCtl": 17,
+"id": "act-bakery",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-bakery-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"0"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"10"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"20"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"30"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"40"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"50"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"60"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"70"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"80"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"90"
+],
+[
+1.23,
+13,
+"rgb(255, 255, 255)",
+"on 242,231,207",
+"100"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"0"
+],
+[
+13,
+"10"
+],
+[
+13,
+"20"
+],
+[
+13,
+"30"
+],
+[
+13,
+"40"
+],
+[
+13,
+"50"
+],
+[
+13,
+"60"
+],
+[
+13,
+"70"
+],
+[
+13,
+"80"
+],
+[
+13,
+"90"
+],
+[
+13,
+"100"
+]
+],
+"minFont": 13,
+"nText": 31,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+],
+[
+"34x48",
+".rk div",
+"Land"
+],
+[
+"309x44",
+".rng input",
+"Land"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Number Line Rocket?",
+"nCtl": 14,
+"id": "act-rocket",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-rocket-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+12,
+"Take money, give change"
+],
+[
+12,
+"Fill the basket, don’t go over"
+],
+[
+12,
+"Spend, save, give"
+],
+[
+12,
+"Share what you earned"
+],
+[
+12,
+"Do the right thing"
+],
+[
+12,
+"Coins of early Islamic markets"
+]
+],
+"minFont": 12,
+"nText": 27,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"73x38",
+".cr button",
+"Money"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Market Stall?",
+"nCtl": 13,
+"id": "act-market",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-market-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+13,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"Caravan journey: Makkah →"
+],
+[
+3,
+13,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"Madinah"
+],
+[
+4.32,
+14,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"Tap blocks below to add them"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"Caravan journey: Makkah →"
+],
+[
+13,
+"Madinah"
+]
+],
+"minFont": 13,
+"nText": 29,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"76x38",
+".cr button",
+"Coding"
+],
+[
+"61x52",
+".btn button",
+"up"
+],
+[
+"61x52",
+".btn button",
+"down"
+],
+[
+"61x52",
+".btn button",
+"left"
+],
+[
+"61x52",
+".btn button",
+"right"
+],
+[
+"67x52",
+".btn button",
+"repeat"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Camel to the Oasis?",
+"nCtl": 19,
+"id": "act-camel",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-camel-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 40,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sudoku?",
+"nCtl": 42,
+"id": "act-sudoku",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-sudoku-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+11,
+"3"
+],
+[
+11,
+"2"
+],
+[
+11,
+"1"
+]
+],
+"minFont": 11,
+"nText": 32,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+]
+],
+"overflowX": false,
+"clip": [
+"Start Anywhere"
+],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Tower of Hanoi?",
+"nCtl": 23,
+"id": "act-hanoi",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-hanoi-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 24,
+"unnamed": [
+".popt button",
+".popt button",
+".popt button",
+".popt button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+],
+[
+"50x56",
+".chip button",
+"Mix"
+],
+[
+"54x56",
+".chip button",
+"Grid"
+],
+[
+"140x48",
+"#pck .btn button",
+"Check"
+]
+],
+"overflowX": false,
+"clip": [
+"Pattern maker"
+],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Pattern Builder?",
+"nCtl": 21,
+"id": "act-patterns",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-patterns-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"The four rightly guided caliph"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"1"
+],
+[
+13,
+"2"
+],
+[
+13,
+"3"
+]
+],
+"minFont": 13,
+"nText": 33,
+"unnamed": [
+".say button",
+".say button",
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"78x38",
+".cr button",
+"History"
+],
+[
+"40x56",
+".say button",
+""
+],
+[
+"44x56",
+".mv button",
+"Move up"
+],
+[
+"44x56",
+".mv button",
+"Move down"
+],
+[
+"40x56",
+".say button",
+""
+],
+[
+"44x56",
+".mv button",
+"Move up"
+],
+[
+"44x56",
+".mv button",
+"Move down"
+],
+[
+"40x56",
+".say button",
+""
+],
+[
+"44x56",
+".mv button",
+"Move up"
+],
+[
+"44x56",
+".mv button",
+"Move down"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Timeline?",
+"nCtl": 24,
+"id": "act-timeline",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-timeline-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"Field"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"1"
+],
+[
+12,
+"Energy source (not alive)"
+],
+[
+13,
+"2"
+],
+[
+13,
+"3"
+],
+[
+13,
+"4"
+]
+],
+"minFont": 12,
+"nText": 36,
+"unnamed": [
+".say button",
+".say button",
+".say button",
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+],
+[
+"50x56",
+".chip button",
+"Mix"
+],
+[
+"40x56",
+".say button",
+""
+],
+[
+"40x56",
+".say button",
+""
+],
+[
+"44x56",
+".mv button",
+"Move up"
+],
+[
+"44x56",
+".mv button",
+"Move down"
+],
+[
+"40x56",
+".say button",
+""
+],
+[
+"44x56",
+".mv button",
+"Move up"
+],
+[
+"44x56",
+".mv button",
+"Move down"
+],
+[
+"40x56",
+".say button",
+""
+],
+[
+"44x56",
+".mv button",
+"Move up"
+],
+[
+"44x56",
+".mv button",
+"Move down"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Food Chain?",
+"nCtl": 26,
+"id": "act-foodchain",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-foodchain-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Light the Lamp?",
+"nCtl": 22,
+"id": "act-circuit",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-circuit-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 29,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Plant Lab?",
+"nCtl": 21,
+"id": "act-plantlab",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-plantlab-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 35,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Snake?",
+"nCtl": 24,
+"id": "act-snake",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-snake-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 29,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Archery?",
+"nCtl": 14,
+"id": "act-archery",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-archery-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 26,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+],
+[
+"41x56",
+".on button",
+"Tower"
+],
+[
+"55x56",
+"button",
+"Minaret Builder"
+],
+[
+"50x56",
+"button",
+"Daily Tower"
+],
+[
+"49x56",
+"button",
+"Calm mode"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Tower Stack?",
+"nCtl": 14,
+"id": "act-stack",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-stack-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 28,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Fruit Merge?",
+"nCtl": 17,
+"id": "act-merge",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-merge-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Caravan Gate Runner?",
+"nCtl": 11,
+"id": "act-gaterunner",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-gaterunner-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Letter Catch?",
+"nCtl": 11,
+"id": "act-lettercatch",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-lettercatch-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 23,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Red Lantern, Green Lantern?",
+"nCtl": 10,
+"id": "act-redlantern",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-redlantern-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 25,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Orbit Lab?",
+"nCtl": 11,
+"id": "act-orbitlab",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-orbitlab-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Girih Breaker?",
+"nCtl": 9,
+"id": "act-girihbreaker",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-girihbreaker-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 41,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+],
+[
+"106x44",
+".btn button",
+"Test Parent"
+],
+[
+"81x44",
+".btn button",
+"Toddler"
+],
+[
+"73x44",
+".btn button",
+"Amina"
+],
+[
+"76x44",
+".btn button",
+"Hamza"
+],
+[
+"65x44",
+".btn button",
+"Elder"
+],
+[
+"44x44",
+".btn button",
+"-"
+],
+[
+"44x44",
+".btn button",
+"+"
+],
+[
+"44x44",
+".btn button",
+"-"
+],
+[
+"44x44",
+".btn button",
+"+"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Family Paddle?",
+"nCtl": 19,
+"id": "act-familypaddle",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-familypaddle-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"Level 1 · 🎯 Can you do it in "
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 30,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"76x38",
+".cr button",
+"Coding"
+],
+[
+"129x48",
+".btn button",
+"⬆ Forward"
+],
+[
+"96x48",
+".btn button",
+"⬇ Back"
+],
+[
+"137x48",
+".btn button",
+"↻ Turn right"
+],
+[
+"127x48",
+".btn button",
+"↺ Turn left"
+],
+[
+"120x48",
+".btn button",
+"🔁 Repeat"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Pattern Turtle?",
+"nCtl": 20,
+"id": "act-patternturtle",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-patternturtle-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+4.32,
+13,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"Drag the wheel or use the arro"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"Drag the wheel or use the arro"
+]
+],
+"minFont": 13,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [
+"#an .ans input "
+],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"76x38",
+".cr button",
+"Coding"
+],
+[
+"63x52",
+"#kl .btn button",
+"Turn back"
+],
+[
+"63x52",
+"#kr .btn button",
+"Turn forward"
+],
+[
+"329x52",
+"#an .ans input",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Al-Kindi's Cipher Lab?",
+"nCtl": 13,
+"id": "act-cipherlab",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-cipherlab-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+47,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"1"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"8"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"4"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"2"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"1"
+],
+[
+3,
+22,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"0"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 23,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"76x38",
+".cr button",
+"Coding"
+],
+[
+"51x77",
+".ln button",
+"Lantern 8"
+],
+[
+"51x77",
+".ln button",
+"Lantern 4"
+],
+[
+"51x77",
+".ln button",
+"Lantern 2"
+],
+[
+"51x77",
+".ln button",
+"Lantern 1"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Binary Lanterns?",
+"nCtl": 12,
+"id": "act-binarylanterns",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-binarylanterns-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+16,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"Questions left: 7 · Still poss"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 33,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"76x38",
+".cr button",
+"Coding"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Algorithm Bazaar?",
+"nCtl": 26,
+"id": "act-algorithmbazaar",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-algorithmbazaar-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"104x38",
+".cr button",
+"Geography"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Ibn Battuta’s Journey?",
+"nCtl": 8,
+"id": "act-ibnbattuta",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-ibnbattuta-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"5"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"4"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"3"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"2"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"1"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"A"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"B"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"C"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"D"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"E"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"104x38",
+".cr button",
+"Geography"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Treasure Map: Compass & Grid?",
+"nCtl": 32,
+"id": "act-treasuremap",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-treasuremap-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+12,
+"Uzbekistan"
+],
+[
+12,
+"Afghanistan"
+],
+[
+12,
+"Kyrgyzstan"
+],
+[
+12,
+"Tajikistan"
+],
+[
+12,
+"Turkmenistan"
+],
+[
+12,
+"Kazakhstan"
+]
+],
+"minFont": 12,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"104x38",
+".cr button",
+"Geography"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Country Puzzle?",
+"nCtl": 13,
+"id": "act-countrypuzzle",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-countrypuzzle-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"78x38",
+".cr button",
+"History"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Then & Now?",
+"nCtl": 11,
+"id": "act-thennow",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-thennow-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+14,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"0"
+],
+[
+3.69,
+16,
+"rgb(176, 138, 62)",
+"on 46,59,42",
+"4"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"78x38",
+".cr button",
+"History"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Who Am I??",
+"nCtl": 9,
+"id": "act-whoami",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-whoami-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3.81,
+12,
+"rgb(140, 122, 98)",
+"on 251,245,232",
+"Source (summarised in our word"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+12,
+"Source (summarised in our word"
+],
+[
+13,
+"🔎 Who is speaking?"
+],
+[
+13,
+"🔎 Which places and people are"
+]
+],
+"minFont": 12,
+"nText": 19,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"78x38",
+".cr button",
+"History"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "History Detective?",
+"nCtl": 8,
+"id": "act-historydetective",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-historydetective-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 23,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"104x38",
+".cr button",
+"Geography"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Pack for the Trip?",
+"nCtl": 10,
+"id": "act-packtrip",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-packtrip-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 20,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sentence Builder?",
+"nCtl": 14,
+"id": "act-sentencebuilder",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-sentencebuilder-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Word Sorter?",
+"nCtl": 13,
+"id": "act-wordsorter",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-wordsorter-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"Enter"
+],
+[
+13,
+"⌫"
+]
+],
+"minFont": 13,
+"nText": 42,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"29x56",
+".dwk button",
+"q"
+],
+[
+"29x56",
+".dwk button",
+"w"
+],
+[
+"29x56",
+".dwk button",
+"e"
+],
+[
+"29x56",
+".dwk button",
+"r"
+],
+[
+"29x56",
+".dwk button",
+"t"
+],
+[
+"29x56",
+".dwk button",
+"y"
+],
+[
+"29x56",
+".dwk button",
+"u"
+],
+[
+"29x56",
+".dwk button",
+"i"
+],
+[
+"29x56",
+".dwk button",
+"o"
+],
+[
+"29x56",
+".dwk button",
+"p"
+],
+[
+"33x56",
+".dwk button",
+"a"
+],
+[
+"33x56",
+".dwk button",
+"s"
+],
+[
+"33x56",
+".dwk button",
+"d"
+],
+[
+"33x56",
+".dwk button",
+"f"
+],
+[
+"33x56",
+".dwk button",
+"g"
+],
+[
+"33x56",
+".dwk button",
+"h"
+],
+[
+"33x56",
+".dwk button",
+"j"
+],
+[
+"33x56",
+".dwk button",
+"k"
+],
+[
+"33x56",
+".dwk button",
+"l"
+],
+[
+"47x56",
+".dwk button",
+"Enter"
+],
+[
+"29x56",
+".dwk button",
+"z"
+],
+[
+"29x56",
+".dwk button",
+"x"
+],
+[
+"29x56",
+".dwk button",
+"c"
+],
+[
+"29x56",
+".dwk button",
+"v"
+],
+[
+"29x56",
+".dwk button",
+"b"
+],
+[
+"29x56",
+".dwk button",
+"n"
+],
+[
+"29x56",
+".dwk button",
+"m"
+],
+[
+"47x56",
+".dwk button",
+"Delete"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Daily Word?",
+"nCtl": 36,
+"id": "act-dailyword",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-dailyword-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 40,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"31x56",
+".mcc button",
+"2-5"
+],
+[
+"39x56",
+".mcc button",
+"3-1"
+],
+[
+"16x56",
+".mcc button",
+"3-2"
+],
+[
+"16x56",
+".mcc button",
+"3-3"
+],
+[
+"16x56",
+".mcc button",
+"3-4"
+],
+[
+"16x56",
+".mcc button",
+"3-5"
+],
+[
+"16x56",
+".mcc button",
+"4-5"
+],
+[
+"29x56",
+".mcc button",
+"5-1"
+],
+[
+"16x56",
+".mcc button",
+"5-2"
+],
+[
+"16x56",
+".mcc button",
+"5-3"
+],
+[
+"16x56",
+".mcc button",
+"5-4"
+],
+[
+"16x56",
+".mcc button",
+"5-5"
+],
+[
+"20x56",
+".mck button",
+"j"
+],
+[
+"24x56",
+".mck button",
+"a"
+],
+[
+"20x56",
+".mck button",
+"i"
+],
+[
+"29x56",
+".mck button",
+"w"
+],
+[
+"22x56",
+".mck button",
+"r"
+],
+[
+"23x56",
+".mck button",
+"c"
+],
+[
+"22x56",
+".mck button",
+"t"
+],
+[
+"25x56",
+".mck button",
+"e"
+],
+[
+"25x56",
+".mck button",
+"u"
+],
+[
+"35x56",
+".mck button",
+"Delete"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Mini Crossword?",
+"nCtl": 33,
+"id": "act-minicrossword",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-minicrossword-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 19,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"54x56",
+".say button",
+""
+],
+[
+"41x56",
+".sbt button",
+"h"
+],
+[
+"40x56",
+".sbt button",
+"e"
+],
+[
+"41x56",
+".sbt button",
+"n"
+],
+[
+"129x16",
+"#sbr input",
+"Blend"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sound Blender?",
+"nCtl": 12,
+"id": "act-soundblender",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-soundblender-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 19,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Syllable Steps & Rhyme?",
+"nCtl": 16,
+"id": "act-syllablesteps",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-syllablesteps-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3.21,
+14,
+"rgb(255, 255, 255)",
+"on 176,138,62",
+"Build"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+11,
+"root"
+],
+[
+11,
+"suffix"
+]
+],
+"minFont": 11,
+"nText": 25,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"54x56",
+".say button",
+""
+],
+[
+"54x56",
+".wrti button",
+"er"
+],
+[
+"54x56",
+".wrti button",
+"ed"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Word Roots Lab?",
+"nCtl": 18,
+"id": "act-wordroots",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-wordroots-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 13,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+],
+[
+"54x56",
+".say button",
+""
+],
+[
+"54x56",
+"#shmSay .btn button",
+"Hear it again"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Shadow Match?",
+"nCtl": 10,
+"id": "act-shadowmatch",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-shadowmatch-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+44,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"3"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 16,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+],
+[
+"54x56",
+".say button",
+""
+],
+[
+"54x56",
+"#fcSay .btn button",
+"Hear it again"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Feed the Camel?",
+"nCtl": 14,
+"id": "act-feedcamel",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-feedcamel-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+40,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"1"
+],
+[
+3,
+40,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"2"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 27,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+],
+[
+"54x56",
+".say button",
+""
+],
+[
+"54x56",
+"#dpSay .btn button",
+"Hear it again"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Date Palm Path?",
+"nCtl": 21,
+"id": "act-datepalmpath",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-datepalmpath-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 15,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+],
+[
+"54x56",
+".say button",
+""
+],
+[
+"54x56",
+"#tdSay .btn button",
+"Hear it again"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Tidy-Up Baskets?",
+"nCtl": 11,
+"id": "act-tidybaskets",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-tidybaskets-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 14,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Big Piece Puzzles?",
+"nCtl": 9,
+"id": "act-bigpuzzles",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-bigpuzzles-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 14,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Bee Paths?",
+"nCtl": 7,
+"id": "act-beepaths",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-beepaths-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3.21,
+14,
+"rgb(255, 255, 255)",
+"on 176,138,62",
+"1"
+],
+[
+3.21,
+14,
+"rgb(255, 255, 255)",
+"on 176,138,62",
+"2"
+],
+[
+3.21,
+14,
+"rgb(255, 255, 255)",
+"on 176,138,62",
+"3"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 19,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "What Happens Next??",
+"nCtl": 12,
+"id": "act-whatnext",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-whatnext-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+12,
+"Spend jar"
+],
+[
+12,
+"Save jar"
+],
+[
+12,
+"Give jar"
+]
+],
+"minFont": 12,
+"nText": 16,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"73x38",
+".cr button",
+"Money"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Coin Jars?",
+"nCtl": 10,
+"id": "act-coinjars",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-coinjars-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"1"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+]
+],
+"overflowX": false,
+"clip": [
+"Break the code",
+"You hide, I guess"
+],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Code Breaker?",
+"nCtl": 14,
+"id": "act-codebreaker",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-codebreaker-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 34,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+],
+[
+"52x56",
+".pgc button",
+"Row 1, column 1"
+],
+[
+"52x56",
+".pgc button",
+"Row 1, column 2"
+],
+[
+"52x56",
+".pgc button",
+"Row 1, column 3"
+],
+[
+"52x56",
+".pgc button",
+"Row 1, column 4"
+],
+[
+"52x56",
+".pgc button",
+"Row 1, column 5"
+],
+[
+"52x56",
+".pgc button",
+"Row 2, column 1"
+],
+[
+"52x56",
+".pgc button",
+"Row 2, column 2"
+],
+[
+"52x56",
+".pgc button",
+"Row 2, column 3"
+],
+[
+"52x56",
+".pgc button",
+"Row 2, column 4"
+],
+[
+"52x56",
+".pgc button",
+"Row 2, column 5"
+],
+[
+"52x56",
+".pgc button",
+"Row 3, column 1"
+],
+[
+"52x56",
+".pgc button",
+"Row 3, column 2"
+],
+[
+"52x56",
+".pgc button",
+"Row 3, column 3"
+],
+[
+"52x56",
+".pgc button",
+"Row 3, column 4"
+],
+[
+"52x56",
+".pgc button",
+"Row 3, column 5"
+],
+[
+"52x56",
+".pgc button",
+"Row 4, column 1"
+],
+[
+"52x56",
+".pgc button",
+"Row 4, column 2"
+],
+[
+"52x56",
+".pgc button",
+"Row 4, column 3"
+],
+[
+"52x56",
+".pgc button",
+"Row 4, column 4"
+],
+[
+"52x56",
+".pgc button",
+"Row 4, column 5"
+],
+[
+"52x56",
+".pgc button",
+"Row 5, column 1"
+],
+[
+"52x56",
+".pgc button",
+"Row 5, column 2"
+],
+[
+"52x56",
+".pgc button",
+"Row 5, column 3"
+],
+[
+"52x56",
+".pgc button",
+"Row 5, column 4"
+],
+[
+"52x56",
+".pgc button",
+"Row 5, column 5"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Picture Grid?",
+"nCtl": 40,
+"id": "act-picturegrid",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-picturegrid-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Lantern Switch?",
+"nCtl": 21,
+"id": "act-lanternswitch",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-lanternswitch-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 16,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sort It!?",
+"nCtl": 15,
+"id": "act-sortit",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-sortit-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+12,
+"1"
+],
+[
+12,
+"2"
+],
+[
+12,
+"3"
+],
+[
+13,
+"Name × Toy"
+],
+[
+12,
+"puzzle"
+],
+[
+12,
+"ball"
+],
+[
+12,
+"rope"
+],
+[
+12,
+"Rania"
+],
+[
+12,
+"Lina"
+],
+[
+12,
+"Sardor"
+],
+[
+13,
+"Read each clue. In the grids, "
+]
+],
+"minFont": 12,
+"nText": 34,
+"unnamed": [
+".say button",
+".say button",
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+],
+[
+"36x56",
+".say button",
+""
+],
+[
+"36x56",
+".say button",
+""
+],
+[
+"36x56",
+".say button",
+""
+],
+[
+"42x56",
+". button",
+"Rania – puzzle"
+],
+[
+"42x56",
+". button",
+"Rania – ball"
+],
+[
+"42x56",
+". button",
+"Rania – rope"
+],
+[
+"42x56",
+". button",
+"Lina – puzzle"
+],
+[
+"42x56",
+". button",
+"Lina – ball"
+],
+[
+"42x56",
+". button",
+"Lina – rope"
+],
+[
+"42x56",
+". button",
+"Sardor – puzzle"
+],
+[
+"42x56",
+". button",
+"Sardor – ball"
+],
+[
+"42x56",
+". button",
+"Sardor – rope"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Clue Detective?",
+"nCtl": 24,
+"id": "act-cluedetective",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-cluedetective-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Island Bridges?",
+"nCtl": 12,
+"id": "act-islandbridges",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-islandbridges-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 15,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Ten-Frame Dates?",
+"nCtl": 18,
+"id": "act-tenframe",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-tenframe-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 28,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Make the Number?",
+"nCtl": 20,
+"id": "act-makenumber",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-makenumber-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 19,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+],
+[
+"45x56",
+"#ejm button",
+"minus"
+],
+[
+"215x44",
+"#ejr input",
+"estimate"
+],
+[
+"45x56",
+"#ejp button",
+"plus"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Estimation Jar?",
+"nCtl": 11,
+"id": "act-estimationjar",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-estimationjar-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+10.5,
+"3+"
+],
+[
+10.5,
+"4+"
+],
+[
+10.5,
+"5+"
+],
+[
+10.5,
+"3"
+],
+[
+10.5,
+"3+"
+]
+],
+"minFont": 10.53,
+"nText": 28,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Cage Sums?",
+"nCtl": 24,
+"id": "act-cagesums",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-cagesums-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"Tap or drag across the soil to"
+]
+],
+"minFont": 13,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Garden Plots?",
+"nCtl": 13,
+"id": "act-gardenplots",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-gardenplots-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 29,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Data Detective?",
+"nCtl": 11,
+"id": "act-datadetective",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-datadetective-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3,
+20,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"1"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"Change the numbers in the equa"
+]
+],
+"minFont": 13,
+"nText": 26,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+],
+[
+"48x56",
+".btn button",
+"b less"
+],
+[
+"187x32",
+"input",
+"b"
+],
+[
+"48x56",
+".btn button",
+"b more"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Line Rider Graphs?",
+"nCtl": 12,
+"id": "act-linerider",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-linerider-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Shape Builder?",
+"nCtl": 14,
+"id": "act-shapebuilder",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-shapebuilder-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+],
+[
+"50x56",
+"button",
+"The"
+],
+[
+"24x56",
+"button",
+"is"
+],
+[
+"30x56",
+"button",
+"to"
+],
+[
+"44x56",
+"button",
+"the"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Read & Match?",
+"nCtl": 17,
+"id": "act-readmatch",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-readmatch-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+4.32,
+12,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"1"
+],
+[
+4.32,
+12,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"2"
+],
+[
+4.32,
+12,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"3"
+],
+[
+4.32,
+12,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"4"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+12,
+"1"
+],
+[
+12,
+"2"
+],
+[
+12,
+"3"
+],
+[
+12,
+"4"
+]
+],
+"minFont": 12,
+"nText": 25,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Gap Reader?",
+"nCtl": 14,
+"id": "act-gapreader",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-gapreader-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 32,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Evidence Hunter?",
+"nCtl": 18,
+"id": "act-evidencehunter",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-evidencehunter-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading Speed Ladder?",
+"nCtl": 7,
+"id": "act-speedladder",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-speedladder-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sink or Float?",
+"nCtl": 10,
+"id": "act-sinkfloat",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-sinkfloat-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+11,
+"Evening, after sunset"
+],
+[
+11,
+"Growing gibbous"
+],
+[
+11,
+"Evening, after sunset"
+],
+[
+11,
+"New crescent (hilal)"
+],
+[
+11,
+"Evening, after sunset"
+],
+[
+11,
+"First quarter (half moon)"
+],
+[
+11,
+"Evening, after sunset"
+],
+[
+11,
+"Full moon"
+]
+],
+"minFont": 11,
+"nText": 28,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Moon Watch?",
+"nCtl": 14,
+"id": "act-moonwatch",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-moonwatch-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 18,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Ibn al-Haytham’s Mirrors?",
+"nCtl": 10,
+"id": "act-mirrors",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-mirrors-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"Evaporation"
+],
+[
+13,
+"Condensation"
+],
+[
+13,
+"Precipitation"
+],
+[
+13,
+"Collection"
+]
+],
+"minFont": 13,
+"nText": 20,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+],
+[
+"281x36",
+"#wcsun input",
+"0"
+],
+[
+"281x36",
+"#wcwind input",
+"0"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Water Cycle Sim?",
+"nCtl": 9,
+"id": "act-watercycle",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-watercycle-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13.3,
+"Element"
+],
+[
+13.3,
+"Charge"
+],
+[
+13.3,
+"Mass number"
+]
+],
+"minFont": 13,
+"nText": 38,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+],
+[
+"52x56",
+".btn button",
+"− Protons"
+],
+[
+"52x56",
+".btn button",
+"+ Protons"
+],
+[
+"52x56",
+".btn button",
+"− Neutrons"
+],
+[
+"52x56",
+".btn button",
+"+ Neutrons"
+],
+[
+"52x56",
+".btn button",
+"− Electrons"
+],
+[
+"52x56",
+".btn button",
+"+ Electrons"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Build an Atom?",
+"nCtl": 18,
+"id": "act-buildatom",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-buildatom-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 20,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Pendulum & Ramp Lab?",
+"nCtl": 13,
+"id": "act-pendulumlab",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-pendulumlab-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"Lungs"
+],
+[
+13,
+"Stomach"
+],
+[
+13,
+"Brain"
+],
+[
+13,
+"Heart"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Body Builder?",
+"nCtl": 15,
+"id": "act-bodybuilder",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-bodybuilder-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"1 = 1"
+],
+[
+13,
+"2 ≠ 1"
+]
+],
+"minFont": 13,
+"nText": 47,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+],
+[
+"40x56",
+"button",
+"+1"
+],
+[
+"40x56",
+"button",
+"−1"
+],
+[
+"40x56",
+"button",
+"+1"
+],
+[
+"40x56",
+"button",
+"−1"
+],
+[
+"40x56",
+"button",
+"+1"
+],
+[
+"40x56",
+"button",
+"−1"
+],
+[
+"48x56",
+"button",
+"1"
+],
+[
+"48x56",
+"button",
+"2"
+],
+[
+"48x56",
+"button",
+"3"
+],
+[
+"48x56",
+"button",
+"4"
+],
+[
+"48x56",
+"button",
+"5"
+],
+[
+"48x56",
+"button",
+"6"
+],
+[
+"48x56",
+"button",
+"7"
+],
+[
+"48x56",
+"button",
+"8"
+],
+[
+"48x56",
+"button",
+"9"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Balance the Equation?",
+"nCtl": 26,
+"id": "act-balanceequation",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-balanceequation-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 14,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"103x38",
+".cr button",
+"Languages"
+],
+[
+"72x38",
+".cr button",
+"Arabic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Listen & Tap?",
+"nCtl": 10,
+"id": "act-listentap",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-listentap-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13.3,
+"seeds"
+],
+[
+13.3,
+"sprouts"
+],
+[
+13.3,
+"bushes"
+],
+[
+13.3,
+"trees"
+]
+],
+"minFont": 13,
+"nText": 24,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"103x38",
+".cr button",
+"Languages"
+],
+[
+"72x38",
+".cr button",
+"Arabic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Word Garden?",
+"nCtl": 8,
+"id": "act-wordgarden",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-wordgarden-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"Family & school"
+]
+],
+"minFont": 13,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"103x38",
+".cr button",
+"Languages"
+],
+[
+"72x38",
+".cr button",
+"Arabic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Phrase Builder?",
+"nCtl": 12,
+"id": "act-phrasebuilder",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-phrasebuilder-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"103x38",
+".cr button",
+"Languages"
+],
+[
+"72x38",
+".cr button",
+"Arabic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Loanword Detective?",
+"nCtl": 9,
+"id": "act-loanword",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-loanword-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 35,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"103x38",
+".cr button",
+"Languages"
+],
+[
+"72x38",
+".cr button",
+"Arabic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quranic Words?",
+"nCtl": 12,
+"id": "act-quranicwords",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-quranicwords-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 20,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"103x38",
+".cr button",
+"Languages"
+],
+[
+"72x38",
+".cr button",
+"Arabic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Surah Detective?",
+"nCtl": 8,
+"id": "act-surahdetective",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-surahdetective-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13.3,
+"5 replies"
+],
+[
+13.3,
+"5 replies"
+],
+[
+13.3,
+"opens at a higher level"
+],
+[
+13.3,
+"opens at a higher level"
+],
+[
+13.3,
+"opens at a higher level"
+],
+[
+13.3,
+"opens at a higher level"
+],
+[
+13.3,
+"opens at a higher level"
+],
+[
+13.3,
+"opens at a higher level"
+]
+],
+"minFont": 13,
+"nText": 31,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"149x38",
+".cr button",
+"World languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Conversation Corner?",
+"nCtl": 15,
+"id": "act-conversationcorner",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-conversationcorner-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"103x38",
+".cr button",
+"Languages"
+],
+[
+"72x38",
+".cr button",
+"Arabic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Language Explorer?",
+"nCtl": 14,
+"id": "act-languages",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-languages-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+11,
+"Hand pictures drawn for Afia K"
+]
+],
+"minFont": 11,
+"nText": 22,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"149x38",
+".cr button",
+"World languages"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sign Language?",
+"nCtl": 13,
+"id": "act-signs",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-signs-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 14,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Sound Garden?",
+"nCtl": 11,
+"id": "act-soundgarden",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-soundgarden-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 13,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Peek-and-Count Friends?",
+"nCtl": 7,
+"id": "act-peekcount",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-peekcount-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 16,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Guided Toybox?",
+"nCtl": 11,
+"id": "act-guidedtoybox",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-guidedtoybox-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 17,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Word Hunt Together?",
+"nCtl": 10,
+"id": "act-huntogether",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-huntogether-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [],
+"minFont": 14,
+"nText": 11,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Teach-a-Friend Reading Path?",
+"nCtl": 15,
+"id": "act-teachfriend",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-teachfriend-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+12,
+"0"
+],
+[
+12,
+"1"
+],
+[
+12,
+"2"
+],
+[
+12,
+"3"
+],
+[
+12,
+"4"
+],
+[
+12,
+"5"
+],
+[
+12,
+"6"
+],
+[
+12,
+"7"
+],
+[
+12,
+"8"
+],
+[
+12,
+"9"
+],
+[
+12,
+"10"
+]
+],
+"minFont": 12,
+"nText": 25,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Bead Snakes?",
+"nCtl": 7,
+"id": "act-beadsnakes",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-beadsnakes-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 25,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"76x38",
+".cr button",
+"Coding"
+],
+[
+"54x56",
+".say button",
+""
+],
+[
+"33x56",
+".tl button",
+"Step"
+],
+[
+"33x56",
+".tl button",
+"Step"
+],
+[
+"29x56",
+".tl button",
+"Turn left"
+],
+[
+"33x56",
+".tl button",
+"Step"
+],
+[
+"33x56",
+".tl button",
+"Step"
+],
+[
+"33x56",
+".tl button",
+"Step"
+],
+[
+"33x56",
+".tl button",
+"Step"
+],
+[
+"29x56",
+".tl button",
+"Turn left"
+],
+[
+"29x56",
+".tl button",
+"Turn right"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Path Builder?",
+"nCtl": 18,
+"id": "act-pathbuilder",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-pathbuilder-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+1.5,
+32,
+"rgb(216, 203, 176)",
+"on 251,247,239",
+"f"
+],
+[
+1.5,
+32,
+"rgb(216, 203, 176)",
+"on 251,247,239",
+"o"
+],
+[
+1.5,
+32,
+"rgb(216, 203, 176)",
+"on 251,247,239",
+"x"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 21,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Talking Letters Workshop?",
+"nCtl": 12,
+"id": "act-talkletters",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-talkletters-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 20,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"133x38",
+".cr button",
+"Puzzles & logic"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": true,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Roll & Reason Mazes?",
+"nCtl": 14,
+"id": "act-rollmazes",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-rollmazes-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 17,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Little Lab?",
+"nCtl": 11,
+"id": "act-littlelab",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-littlelab-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 20,
+"unnamed": [
+".say button",
+".on button",
+"button",
+"button",
+"button",
+"button",
+"button"
+],
+"symbolOnly": [
+".on button \"●\"",
+"button \"■\"",
+"button \"▲\"",
+"button \"◆\"",
+"button \"★\"",
+"button \"⬢\""
+],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+],
+[
+"54x56",
+".say button",
+""
+],
+[
+"179x28",
+"#fsn input",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Fact Studio?",
+"nCtl": 21,
+"id": "act-factstudio",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-factstudio-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 15,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": true,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Balance Puzzles?",
+"nCtl": 9,
+"id": "act-balancepuzzles",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-balancepuzzles-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Madinah"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Damascus"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Baghdad"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Cairo"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Fez"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Cordoba"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Samarkand"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Bukhara"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Istanbul"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Isfahan"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Timbuktu"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Kairouan"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Tashkent"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Delhi"
+],
+[
+3.98,
+12,
+"rgb(107, 107, 94)",
+"on 230,220,203",
+"Jakarta"
+]
+],
+"small": [
+[
+12,
+"Makkah"
+],
+[
+12,
+"Madinah"
+],
+[
+12,
+"Damascus"
+],
+[
+12,
+"Baghdad"
+],
+[
+12,
+"Cairo"
+],
+[
+12,
+"Fez"
+],
+[
+12,
+"Cordoba"
+],
+[
+12,
+"Samarkand"
+],
+[
+12,
+"Bukhara"
+],
+[
+12,
+"Istanbul"
+],
+[
+12,
+"Isfahan"
+],
+[
+12,
+"Timbuktu"
+],
+[
+12,
+"Kairouan"
+],
+[
+12,
+"Tashkent"
+],
+[
+12,
+"Delhi"
+],
+[
+12,
+"Jakarta"
+]
+],
+"minFont": 12,
+"nText": 126,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading Expeditions?",
+"nCtl": 8,
+"id": "act-readexped",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-readexped-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [],
+"minFont": 14,
+"nText": 16,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"76x38",
+".cr button",
+"Coding"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Maker Studio?",
+"nCtl": 11,
+"id": "act-makerstudio",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-makerstudio-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [],
+"minFont": 14,
+"nText": 130,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"72x38",
+".cr button",
+"Action"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Ibrahim’s Journey?",
+"nCtl": 106,
+"id": "act-umar",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-umar-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 43,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Letters & tracing",
+"nCtl": 37,
+"id": "act-letters",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-letters-phone.png"
+},
+{
+"contrast": [
+[
+3.67,
+13,
+"rgb(255, 255, 255)",
+"on 176,122,74",
+"Bronze ×2 ×5 ×10"
+],
+[
+4.32,
+13,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"Silver ×3 ×4 · locked"
+],
+[
+4.32,
+13,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"Gold ×6 ×7 ×8 ×9 · locked"
+],
+[
+4.32,
+13,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"Platinum ×11 ×12 · locked"
+],
+[
+4.32,
+13,
+"rgb(107, 107, 94)",
+"on 239,229,210",
+"Diamond ÷ · locked"
+]
+],
+"small": [
+[
+13,
+"Bronze ×2 ×5 ×10"
+],
+[
+13,
+"Silver ×3 ×4 · locked"
+],
+[
+13,
+"Gold ×6 ×7 ×8 ×9 · locked"
+],
+[
+13,
+"Platinum ×11 ×12 · locked"
+],
+[
+13,
+"Diamond ÷ · locked"
+],
+[
+11,
+"×"
+],
+[
+11,
+"2"
+],
+[
+11,
+"3"
+],
+[
+11,
+"4"
+],
+[
+11,
+"5"
+],
+[
+11,
+"6"
+],
+[
+11,
+"7"
+],
+[
+11,
+"8"
+],
+[
+11,
+"9"
+],
+[
+11,
+"10"
+],
+[
+11,
+"11"
+],
+[
+11,
+"12"
+],
+[
+11,
+"2"
+],
+[
+11,
+"4"
+],
+[
+11,
+"6"
+],
+[
+11,
+"8"
+],
+[
+11,
+"10"
+],
+[
+11,
+"12"
+],
+[
+11,
+"14"
+],
+[
+11,
+"16"
+],
+[
+11,
+"18"
+],
+[
+11,
+"20"
+],
+[
+11,
+"22"
+],
+[
+11,
+"24"
+],
+[
+11,
+"3"
+],
+[
+11,
+"6"
+],
+[
+11,
+"9"
+],
+[
+11,
+"12"
+],
+[
+11,
+"15"
+],
+[
+11,
+"18"
+],
+[
+11,
+"21"
+],
+[
+11,
+"24"
+],
+[
+11,
+"27"
+],
+[
+11,
+"30"
+],
+[
+11,
+"33"
+],
+[
+11,
+"36"
+],
+[
+11,
+"4"
+],
+[
+11,
+"8"
+],
+[
+11,
+"12"
+],
+[
+11,
+"16"
+],
+[
+11,
+"20"
+],
+[
+11,
+"24"
+],
+[
+11,
+"28"
+],
+[
+11,
+"32"
+],
+[
+11,
+"36"
+],
+[
+11,
+"40"
+],
+[
+11,
+"44"
+],
+[
+11,
+"48"
+],
+[
+11,
+"5"
+],
+[
+11,
+"10"
+],
+[
+11,
+"15"
+],
+[
+11,
+"20"
+],
+[
+11,
+"25"
+],
+[
+11,
+"30"
+],
+[
+11,
+"35"
+],
+[
+11,
+"40"
+],
+[
+11,
+"45"
+],
+[
+11,
+"50"
+],
+[
+11,
+"55"
+],
+[
+11,
+"60"
+],
+[
+11,
+"6"
+],
+[
+11,
+"12"
+],
+[
+11,
+"18"
+],
+[
+11,
+"24"
+],
+[
+11,
+"30"
+],
+[
+11,
+"36"
+],
+[
+11,
+"42"
+],
+[
+11,
+"48"
+],
+[
+11,
+"54"
+],
+[
+11,
+"60"
+],
+[
+11,
+"66"
+],
+[
+11,
+"72"
+],
+[
+11,
+"7"
+],
+[
+11,
+"14"
+],
+[
+11,
+"21"
+],
+[
+11,
+"28"
+],
+[
+11,
+"35"
+],
+[
+11,
+"42"
+],
+[
+11,
+"49"
+],
+[
+11,
+"56"
+],
+[
+11,
+"63"
+],
+[
+11,
+"70"
+],
+[
+11,
+"77"
+],
+[
+11,
+"84"
+],
+[
+11,
+"8"
+],
+[
+11,
+"16"
+],
+[
+11,
+"24"
+],
+[
+11,
+"32"
+],
+[
+11,
+"40"
+],
+[
+11,
+"48"
+],
+[
+11,
+"56"
+],
+[
+11,
+"64"
+],
+[
+11,
+"72"
+],
+[
+11,
+"80"
+],
+[
+11,
+"88"
+],
+[
+11,
+"96"
+],
+[
+11,
+"9"
+],
+[
+11,
+"18"
+],
+[
+11,
+"27"
+],
+[
+11,
+"36"
+],
+[
+11,
+"45"
+],
+[
+11,
+"54"
+],
+[
+11,
+"63"
+],
+[
+11,
+"72"
+],
+[
+11,
+"81"
+],
+[
+11,
+"90"
+],
+[
+11,
+"99"
+],
+[
+11,
+"108"
+],
+[
+11,
+"10"
+],
+[
+11,
+"20"
+],
+[
+11,
+"30"
+],
+[
+11,
+"40"
+],
+[
+11,
+"50"
+],
+[
+11,
+"60"
+],
+[
+11,
+"70"
+],
+[
+11,
+"80"
+],
+[
+11,
+"90"
+],
+[
+11,
+"100"
+],
+[
+11,
+"110"
+],
+[
+11,
+"120"
+],
+[
+11,
+"11"
+],
+[
+11,
+"22"
+],
+[
+11,
+"33"
+],
+[
+11,
+"44"
+],
+[
+11,
+"55"
+],
+[
+11,
+"66"
+],
+[
+11,
+"77"
+],
+[
+11,
+"88"
+],
+[
+11,
+"99"
+],
+[
+11,
+"110"
+],
+[
+11,
+"121"
+],
+[
+11,
+"132"
+],
+[
+11,
+"12"
+],
+[
+11,
+"24"
+],
+[
+11,
+"36"
+],
+[
+11,
+"48"
+],
+[
+11,
+"60"
+],
+[
+11,
+"72"
+],
+[
+11,
+"84"
+],
+[
+11,
+"96"
+],
+[
+11,
+"108"
+],
+[
+11,
+"120"
+],
+[
+11,
+"132"
+],
+[
+11,
+"144"
+]
+],
+"minFont": 11,
+"nText": 163,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Times Tables Challenge",
+"nCtl": 9,
+"id": "act-tables",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-tables-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"half past 12"
+],
+[
+13,
+"half past 10"
+],
+[
+13,
+"5 minutes to 7"
+],
+[
+13,
+"half past 11"
+]
+],
+"minFont": 13,
+"nText": 25,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "What Time Is It??",
+"nCtl": 15,
+"id": "act-clock",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-clock-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+],
+[
+13,
+"1"
+],
+[
+13,
+"2"
+],
+[
+13,
+"3"
+],
+[
+13,
+"4"
+],
+[
+13,
+"5"
+],
+[
+13,
+"6"
+]
+],
+"minFont": 13,
+"nText": 45,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"78x38",
+".cr button",
+"History"
+],
+[
+"54x56",
+".say button",
+""
+],
+[
+"40x56",
+".mv button",
+"move up"
+],
+[
+"40x56",
+".mv button",
+"move down"
+],
+[
+"40x56",
+".mv button",
+"move up"
+],
+[
+"40x56",
+".mv button",
+"move down"
+],
+[
+"40x56",
+".mv button",
+"move up"
+],
+[
+"40x56",
+".mv button",
+"move down"
+],
+[
+"40x56",
+".mv button",
+"move up"
+],
+[
+"40x56",
+".mv button",
+"move down"
+],
+[
+"40x56",
+".mv button",
+"move up"
+],
+[
+"40x56",
+".mv button",
+"move down"
+],
+[
+"40x56",
+".mv button",
+"move up"
+],
+[
+"40x56",
+".mv button",
+"move down"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Islamic Months?",
+"nCtl": 23,
+"id": "act-hijri",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-hijri-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 23,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"104x38",
+".cr button",
+"Geography"
+],
+[
+"43x56",
+".on button",
+"Countries"
+],
+[
+"45x56",
+"button",
+"Continents"
+],
+[
+"39x56",
+"button",
+"Cities"
+],
+[
+"42x56",
+"button",
+"Capitals"
+],
+[
+"48x56",
+"button",
+"Heritage trail"
+],
+[
+"48x56",
+"button",
+"Rivers & seas"
+],
+[
+"44x56",
+"button",
+"Mountains"
+],
+[
+"40x56",
+"#zi .btn button",
+"Zoom in"
+],
+[
+"40x56",
+"#zo .btn button",
+"Zoom out"
+],
+[
+"40x56",
+"#zr .btn button",
+"Reset map"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Map Explorer?",
+"nCtl": 17,
+"id": "act-worldmap",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-worldmap-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [],
+"minFont": 14,
+"nText": 14,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Little Ones Play?",
+"nCtl": 8,
+"id": "act-tiny",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-tiny-phone.png"
+},
+{
+"contrast": [
+[
+3,
+18,
+"rgb(176, 138, 62)",
+"on 251,247,239",
+"?"
+]
+],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 20,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"101x38",
+".cr button",
+"Little ones"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "First Letter?",
+"nCtl": 13,
+"id": "act-firstletter",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-firstletter-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 29,
+"unnamed": [],
+"symbolOnly": [
+"button \"⌫\"",
+"button \"−\"",
+"button \".\""
+],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Math Practice",
+"nCtl": 24,
+"id": "act-mathpractice",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-mathpractice-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"62x38",
+".cr button",
+"Math"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Math Quiz",
+"nCtl": 11,
+"id": "act-quizmath",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-quizmath-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 27,
+"unnamed": [
+".opt button",
+".opt button",
+".opt button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"150x38",
+".cr button",
+"Words & spelling"
+],
+[
+"46x56",
+".chip button",
+"All"
+]
+],
+"overflowX": false,
+"clip": [
+"Masjid & deen"
+],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Word Hunt",
+"nCtl": 23,
+"id": "act-wordhunt",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-wordhunt-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+13,
+"Level 1/30"
+]
+],
+"minFont": 13,
+"nText": 20,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading Practice",
+"nCtl": 11,
+"id": "act-readpractice",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-readpractice-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 19,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Reading Quiz",
+"nCtl": 11,
+"id": "act-quizreading",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-quizreading-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 17,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"79x38",
+".cr button",
+"Science"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Science Quiz",
+"nCtl": 11,
+"id": "act-quizscience",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-quizscience-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 16,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"70x38",
+".cr button",
+"Quran"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Quran Questions",
+"nCtl": 10,
+"id": "act-quizquran",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-quizquran-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 19,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"103x38",
+".cr button",
+"Languages"
+],
+[
+"72x38",
+".cr button",
+"Arabic"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Language Quiz",
+"nCtl": 12,
+"id": "act-quizlang",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-quizlang-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 10,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Daily Review",
+"nCtl": 6,
+"id": "act-review",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-review-phone.png"
+},
+{
+"contrast": [],
+"small": [],
+"minFont": 14,
+"nText": 59,
+"unnamed": [
+".say button"
+],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+],
+[
+"54x56",
+".say button",
+""
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Story Check",
+"nCtl": 55,
+"id": "act-storycheck",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-storycheck-phone.png"
+},
+{
+"contrast": [],
+"small": [
+[
+12.5,
+"Health"
+],
+[
+12.5,
+"Health"
+],
+[
+12.5,
+"Health"
+],
+[
+12.5,
+"Health"
+],
+[
+12.5,
+"Health"
+],
+[
+12.5,
+"Health"
+],
+[
+12.5,
+"Health"
+],
+[
+12.5,
+"Health"
+],
+[
+12.5,
+"Health"
+],
+[
+12.5,
+"Nature & animals"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Science & space"
+],
+[
+12.5,
+"Technology"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Technology"
+],
+[
+12.5,
+"Technology"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Technology"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Technology"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Technology"
+],
+[
+12.5,
+"Technology"
+],
+[
+12.5,
+"Technology"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Technology"
+],
+[
+12.5,
+"Technology"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Technology"
+],
+[
+12.5,
+"Technology"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Building & making"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Building & making"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Building & making"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Building & making"
+],
+[
+12.5,
+"Nature & animals"
+],
+[
+12.5,
+"Nature & animals"
+],
+[
+12.5,
+"Nature & animals"
+],
+[
+12.5,
+"Nature & animals"
+],
+[
+12.5,
+"Nature & animals"
+],
+[
+12.5,
+"Nature & animals"
+],
+[
+12.5,
+"Art & design"
+],
+[
+12.5,
+"Art & design"
+],
+[
+12.5,
+"Art & design"
+],
+[
+12.5,
+"Art & design"
+],
+[
+12.5,
+"Art & design"
+],
+[
+12.5,
+"Art & design"
+],
+[
+12.5,
+"Art & design"
+],
+[
+12.5,
+"Art & design"
+],
+[
+12.5,
+"Art & design"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+12.5,
+"Media & stories"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Business & money"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Food"
+],
+[
+12.5,
+"Food"
+],
+[
+12.5,
+"Food"
+],
+[
+12.5,
+"Food"
+],
+[
+12.5,
+"Faith & community"
+],
+[
+12.5,
+"Faith & community"
+],
+[
+12.5,
+"Faith & community"
+],
+[
+12.5,
+"Faith & community"
+],
+[
+12.5,
+"Faith & community"
+],
+[
+12.5,
+"Faith & community"
+],
+[
+12.5,
+"Safety & law"
+],
+[
+12.5,
+"Safety & law"
+],
+[
+12.5,
+"Safety & law"
+],
+[
+12.5,
+"Safety & law"
+],
+[
+12.5,
+"Safety & law"
+],
+[
+12.5,
+"Safety & law"
+],
+[
+12.5,
+"Safety & law"
+],
+[
+12.5,
+"Transport & travel"
+],
+[
+12.5,
+"Transport & travel"
+],
+[
+12.5,
+"Transport & travel"
+],
+[
+12.5,
+"Transport & travel"
+],
+[
+12.5,
+"Transport & travel"
+],
+[
+12.5,
+"Transport & travel"
+],
+[
+12.5,
+"Transport & travel"
+],
+[
+12.5,
+"Transport & travel"
+],
+[
+12.5,
+"Sports"
+],
+[
+12.5,
+"Sports"
+],
+[
+12.5,
+"Sports"
+],
+[
+12.5,
+"Sports"
+],
+[
+11,
+"New job"
+],
+[
+12.5,
+"Sports"
+],
+[
+12.5,
+"Sports"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Transport & travel"
+],
+[
+12.5,
+"Business & money"
+],
+[
+12.5,
+"Business & money"
+]
+],
+"minFont": 11,
+"nText": 279,
+"unnamed": [],
+"symbolOnly": [],
+"imgNoAlt": [],
+"inputNoLabel": [],
+"targets": [
+[
+"57x38",
+".cr button",
+"Play"
+],
+[
+"84x38",
+".cr button",
+"Reading"
+],
+[
+"329x48",
+"#jbq input",
+"Search jobs…"
+]
+],
+"overflowX": false,
+"clip": [],
+"h1": 1,
+"lang": "en",
+"dir": "ltr",
+"title": "Who do I want to be?",
+"nCtl": 141,
+"id": "act-careers",
+"group": "Activity (all)",
+"who": "Bilal",
+"vp": "phone",
+"kid": true,
+"focus": [],
+"errs": [],
+"view": "act",
+"shot": "before/shots/act-careers-phone.png"
+}
+]
