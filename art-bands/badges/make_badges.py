@@ -1,98 +1,130 @@
+"""Afia Kids badges, one look per age band, drawn in code. No text, no numbers, no faces; crescent horns up.
+Usage: python3 bandbadges.py <out-dir>  ->  <out-dir>/<band>/<badge>.svg"""
 import math,os,sys
-OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
-GREEN='#2E3B2A';GOLD='#B08A3E';GOLDL='#D9B866';CREAM='#F6EFE3';CARD='#FBF7EF';INK='#1F2A1D'
-GREY='#B9B5AA';GREYD='#8E8A80';GREYL='#E4E1D9'
-NAVY='#0E1A2B';CYAN='#5FD4E0'
+OUT=sys.argv[1]
 def P(pts):return 'M'+' L'.join(f'{x:.2f},{y:.2f}' for x,y in pts)+'Z'
 def star(n,R,r,rot=0,c=(100,100)):
-  pts=[]
-  for i in range(2*n):
-    a=math.radians(rot-90+i*180/n);rr=R if i%2==0 else r
-    pts.append((c[0]+rr*math.cos(a),c[1]+rr*math.sin(a)))
-  return P(pts)
+  return P([(c[0]+(R if i%2==0 else r)*math.cos(math.radians(rot-90+i*180/n)),c[1]+(R if i%2==0 else r)*math.sin(math.radians(rot-90+i*180/n))) for i in range(2*n)])
 def star8(R,c=(100,100)):return star(8,R,R*math.cos(math.radians(45))/math.cos(math.radians(22.5)),0,c)
-def star12(R,c=(100,100)):return star(12,R,R*0.86,0,c)
-def arcseg(r1,r2,a0,a1,c=(100,100)):
-  def pt(r,a):a=math.radians(a-90);return (c[0]+r*math.cos(a),c[1]+r*math.sin(a))
-  l=1 if a1-a0>180 else 0
+def star12(R):return star(12,R,R*0.86)
+def octa(R):return P([(100+R*math.cos(math.radians(22.5+i*45)),100+R*math.sin(math.radians(22.5+i*45))) for i in range(8)])
+def seg(r1,r2,a0,a1):
+  pt=lambda r,a:(100+r*math.cos(math.radians(a-90)),100+r*math.sin(math.radians(a-90)))
   p0,p1,p2,p3=pt(r2,a0),pt(r2,a1),pt(r1,a1),pt(r1,a0)
-  return f'M{p0[0]:.2f},{p0[1]:.2f} A{r2},{r2} 0 {l} 1 {p1[0]:.2f},{p1[1]:.2f} L{p2[0]:.2f},{p2[1]:.2f} A{r1},{r1} 0 {l} 0 {p3[0]:.2f},{p3[1]:.2f}Z'
-def ring(n,lit,r1,r2,on,off,gap=None):
-  gap=gap if gap is not None else (3 if n<12 else 1.6);s=360/n;o=''
-  for i in range(n):o+=f'<path d="{arcseg(r1,r2,i*s+gap/2,(i+1)*s-gap/2)}" fill="{on if i<lit else off}"/>'
-  return o
-def lattice(c,col,op):  # fine girih lattice inside the centre
-  o=''
-  for k in range(8):
-    a=math.radians(k*22.5);x=40*math.cos(a);y=40*math.sin(a)
-    o+=f'<line x1="{100-x:.1f}" y1="{100-y:.1f}" x2="{100+x:.1f}" y2="{100+y:.1f}" stroke="{col}" stroke-opacity="{op}" stroke-width="0.8"/>'
-  return o
-def num(t,col,size=44,y=116):return f'<text x="100" y="{y}" text-anchor="middle" font-family="Cormorant Garamond, DejaVu Serif, serif" font-weight="700" font-size="{size}" fill="{col}">{t}</text>'
-def theme(locked,night=False):
-  if locked:return dict(frame=GREYD,body=GREY,face=GREYL,acc=GREYD,accl=GREYD,ink=GREYD,off='#CFCBC2',bg=None)
-  if night:return dict(frame=GOLD,body=NAVY,face='#13243A',acc=GOLDL,accl=CYAN,ink=GOLDL,off='#24364F',bg=None)
-  return dict(frame=GOLD,body=GREEN,face=CARD,acc=GOLD,accl=GOLDL,ink=INK,off='#4A5A45',bg=None)
-def wrap(inner,size=200):return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" width="{size}" height="{size}">{inner}</svg>'
-# --- glyphs (no faces, no figures)
-def g_lamp(c):  # lantern (fanous)
-  return (f'<path d="M100 66 L112 78 L112 112 L100 126 L88 112 L88 78Z" fill="{c["acc"]}"/>'
-          f'<path d="M100 74 L106 81 L106 109 L100 117 L94 109 L94 81Z" fill="{c["face"]}"/>'
-          f'<path d="M100 88 C104 94 104 100 100 106 C96 100 96 94 100 88Z" fill="{c["accl"]}"/>'
-          f'<rect x="97" y="58" width="6" height="8" rx="2" fill="{c["acc"]}"/><rect x="92" y="126" width="16" height="5" rx="2" fill="{c["acc"]}"/>')
-def g_book(c):
-  return (f'<path d="M100 84 C88 76 74 76 64 80 L64 120 C74 116 88 116 100 124Z" fill="{c["acc"]}"/>'
-          f'<path d="M100 84 C112 76 126 76 136 80 L136 120 C126 116 112 116 100 124Z" fill="{c["accl"]}"/>'
-          f'<path d="M100 84 L100 124" stroke="{c["face"]}" stroke-width="2"/>'
-          + ''.join(f'<path d="M{70+0} {90+i*8} C78 {87+i*8} 88 {87+i*8} 95 {91+i*8}" stroke="{c["face"]}" stroke-width="1.6" fill="none"/>' for i in range(3)))
-def g_qalam(c):  # pen nib + three dots for letters
-  return (f'<path d="M100 62 L114 96 L104 128 L100 134 L96 128 L86 96Z" fill="{c["acc"]}"/>'
-          f'<path d="M100 98 L100 132" stroke="{c["face"]}" stroke-width="2.2"/><circle cx="100" cy="96" r="4" fill="{c["face"]}"/>'
-          f'<circle cx="70" cy="122" r="4" fill="{c["accl"]}"/><circle cx="130" cy="122" r="4" fill="{c["accl"]}"/><circle cx="130" cy="108" r="4" fill="{c["accl"]}"/>')
-def g_mushaf(c):  # closed mushaf on a stand (rahle), geometric
-  return (f'<path d="M70 118 L100 102 L130 118 L124 122 L100 110 L76 122Z" fill="{c["acc"]}"/>'
-          f'<path d="M78 80 L100 92 L122 80 L122 106 L100 118 L78 106Z" fill="{c["accl"]}"/>'
-          f'<path d="M100 92 L100 118" stroke="{c["face"]}" stroke-width="2"/>'
-          f'<path d="{star(8,7,4.2,0,(89,98))}" fill="{c["face"]}"/>')
-def g_crescent(c,cx=100,cy=100,R=26):  # horns UP: big circle minus circle shifted upward
-  return (f'<path d="M{cx-R} {cy} A{R} {R} 0 0 0 {cx+R} {cy} A{R*0.86:.2f} {R*0.86:.2f} 0 0 1 {cx-R} {cy}Z" fill="{c["acc"]}"/>'
-          f'<path d="{star(8,6,3.4,0,(cx,cy-14))}" fill="{c["accl"]}"/>')
-# --- badge shapes
-def streak(n,lit,locked=False,night=False,glyph=True):
-  c=theme(locked,night);segs=n if n<=30 else 30
-  b=(f'<path d="{star8(97)}" fill="{c["frame"]}"/><path d="{star8(91)}" fill="{c["body"]}"/>'
-     f'<circle cx="100" cy="100" r="70" fill="{c["frame"]}"/><circle cx="100" cy="100" r="67" fill="{c["body"]}"/>'
-     + ring(segs,lit,56,64,c["acc"],c["off"]) +
-     f'<circle cx="100" cy="100" r="50" fill="{c["face"]}"/>' + lattice(100,c["acc"],0.18) +
-     num(str(n),c["ink"],46,112) + f'<path d="{star(8,5,3,0,(100,128))}" fill="{c["acc"]}"/>')
-  return b
-def surah(no,locked=False,night=False):
-  c=theme(locked,night)
-  b=(f'<path d="{star12(97)}" fill="{c["frame"]}"/><path d="{star12(91)}" fill="{c["body"]}"/>'
-     f'<circle cx="100" cy="100" r="68" fill="none" stroke="{c["acc"]}" stroke-width="1.5"/>'
-     f'<path d="{star8(64)}" fill="{c["frame"]}"/><path d="{star8(60)}" fill="{c["face"]}"/>'
-     + lattice(100,c["acc"],0.15) + num(str(no),c["ink"],38 if no<100 else 32,103) +
-     f'<path d="M84 116 L116 116" stroke="{c["acc"]}" stroke-width="2"/>'
-     + f'<path d="{star(8,4,2.4,0,(100,124))}" fill="{c["acc"]}"/>')
-  return b
-def lesson(glyph,locked=False,night=False):
-  c=theme(locked,night)
-  octa=P([(100+97*math.cos(math.radians(22.5+i*45)),100+97*math.sin(math.radians(22.5+i*45))) for i in range(8)])
-  octb=P([(100+90*math.cos(math.radians(22.5+i*45)),100+90*math.sin(math.radians(22.5+i*45))) for i in range(8)])
-  return (f'<path d="{octa}" fill="{c["frame"]}"/><path d="{octb}" fill="{c["body"]}"/>'
-          f'<path d="{star8(80)}" fill="none" stroke="{c["acc"]}" stroke-width="1.4" stroke-opacity="0.7"/>'
-          f'<circle cx="100" cy="100" r="54" fill="{c["face"]}"/>' + glyph(c))
-def parent(child_svg_inner,locked=False):
-  c=theme(locked)
-  bumps=f'<path d="{star(16,99,90)}" fill="{c["frame"]}"/>'
-  heart=f'<path d="M100 196 C84 184 76 176 80 168 C84 161 94 162 100 170 C106 162 116 161 120 168 C124 176 116 184 100 196Z" fill="{c["acc"] if not locked else GREYD}" stroke="{CARD}" stroke-width="3"/>'
-  return (bumps+f'<circle cx="100" cy="100" r="92" fill="{c["frame"]}"/><circle cx="100" cy="100" r="86" fill="{CARD if not locked else GREYL}"/>'
-          f'<g transform="translate(100 100) scale(0.8) translate(-100 -100)">{child_svg_inner}</g>'+heart)
-S={
- 'streak-5':streak(5,5),'streak-7':streak(7,7),'streak-30':streak(30,30),'streak-7-locked':streak(7,3,locked=True),
- 'surah-1':surah(1),'surah-112':surah(112),'surah-114-locked':surah(114,locked=True),
- 'lesson-qaida':lesson(g_qalam),'lesson-reading':lesson(g_book),'lesson-first-surah':lesson(g_mushaf),'lesson-ramadan':lesson(g_lamp),
- 'parent-streak-7':parent(streak(7,7)),'parent-surah-112':parent(surah(112)),
- 'night-streak-7':streak(7,7,night=True),'night-surah-112':surah(112,night=True),'night-lesson-qaida':lesson(g_qalam,night=True),
+  return f'M{p0[0]:.2f},{p0[1]:.2f} A{r2},{r2} 0 0 1 {p1[0]:.2f},{p1[1]:.2f} L{p2[0]:.2f},{p2[1]:.2f} A{r1},{r1} 0 0 0 {p3[0]:.2f},{p3[1]:.2f}Z'
+# shapes as paths (the band decides how they are painted)
+def sh_lamp():return ['M100 62 L114 76 L114 114 L100 130 L86 114 L86 76Z','M100 72 L107 80 L107 110 L100 119 L93 110 L93 80Z','M100 86 C105 93 105 101 100 108 C95 101 95 93 100 86Z']
+def sh_qalam():return ['M100 60 L115 96 L104 130 L100 136 L96 130 L85 96Z','M68 124 a5 5 0 1 0 0.1 0Z','M132 124 a5 5 0 1 0 0.1 0Z','M132 108 a5 5 0 1 0 0.1 0Z']
+def sh_rosette(n):  # unique per surah: petal count and turn come from the surah number
+  k=6+(n%7);rot=(n*13)%45;r=[]
+  for i in range(k):
+    a=math.radians(rot+i*360/k-90);b=math.radians(rot+(i+0.5)*360/k-90);c2=math.radians(rot+(i-0.5)*360/k-90)
+    r.append(f'M100 100 L{100+20*math.cos(c2):.2f},{100+20*math.sin(c2):.2f} L{100+40*math.cos(a):.2f},{100+40*math.sin(a):.2f} L{100+20*math.cos(b):.2f},{100+20*math.sin(b):.2f}Z')
+  return r
+def sh_heart():return 'M100 194 C84 182 76 174 80 166 C84 159 94 160 100 168 C106 160 116 159 120 166 C124 174 116 182 100 194Z'
+BANDS={
+ '4-6':  dict(name='Ages 4–6',look='Classic medallion',fx='classic',frame='#B08A3E',body='#2E3B2A',face='#FBF7EF',a='#B08A3E',b='#D9B866',off='#4A5A45',line='none',lw=0,bg=None),
+ '6-8':  dict(name='Ages 6–8',look='Bright flat',fx='flat',frame='#E8A33D',body='#2F6B4F',face='#FFF6E6',a='#E8734A',b='#F2C14E',off='#4F8A6C',line='#1F2A1D',lw=4,bg=None),
+ '8-12': dict(name='Ages 8–12',look='Explorer, shaded',fx='shade',frame=('#F0B54A','#B86E1E'),body=('#1E7A7A','#0F4B4F'),face=('#FDF3DD','#E9D3A6'),a=('#F6C25B','#C47A1F'),b=('#5FC7C0','#1E7A7A'),off='#2E6467',line='#123638',lw=2,bg=None),
+ '12-14':dict(name='Ages 12–14',look='Matte 3D',fx='clay',frame=('#D8C9A8','#B7A57F'),body=('#A9BBA4','#879C82'),face=('#F1ECE3','#DCD4C6'),a=('#C9A24A','#A07E31'),b=('#7D8A93','#5F6B73'),off='#C3CCBF',line='none',lw=0,bg=None),
+ '14-16':dict(name='Ages 14–16',look='Frosted glass on navy',fx='glass',frame='#FFFFFF',body='#FFFFFF',face='#FFFFFF',a='#5FD4E0',b='#A78BFA',off='#2A3A5A',line=('#5FD4E0','#A78BFA'),lw=2.2,bg='#0E1A2B'),
+ '16-18':dict(name='Ages 16–18',look='Single symbol on black',fx='line',frame='none',body='none',face='none',a='#D9B866',b='#5FD4E0',off='#26303A',line='#D9B866',lw=1.6,bg='#0A0A0B'),
 }
-for k,v in S.items():open(f'{OUT}/{k}.svg','w').write(wrap(v))
-print(len(S))
+class Painter:
+  def __init__(s,k,uid):s.c=BANDS[k];s.fx=s.c['fx'];s.uid=uid;s.defs=[];s.n=0
+  def fill(s,key):
+    v=s.c[key]
+    if isinstance(v,tuple):
+      s.n+=1;gid=f'{s.uid}-g{s.n}'
+      if s.fx=='clay':s.defs.append(f'<radialGradient id="{gid}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="{v[0]}"/><stop offset="1" stop-color="{v[1]}"/></radialGradient>')
+      else:s.defs.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{v[0]}"/><stop offset="1" stop-color="{v[1]}"/></linearGradient>')
+      return f'url(#{gid})'
+    return v
+  def stroke(s):
+    v=s.c['line']
+    if isinstance(v,tuple):
+      s.n+=1;gid=f'{s.uid}-s{s.n}';s.defs.append(f'<linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{v[0]}"/><stop offset="1" stop-color="{v[1]}"/></linearGradient>');return f'url(#{gid})'
+    return v
+  def shape(s,d,role):
+    fx=s.fx;st=s.stroke() if s.c['lw'] else 'none';lw=s.c['lw']
+    if fx=='line':
+      col=s.c['a'] if role in('frame','glyph') else s.c['b']
+      if role=='body':return ''
+      if role=='glyph2':col=s.c['b']
+      return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{1.6 if role!="frame" else 1.2}" stroke-linejoin="round"/>'
+    if fx=='glass':
+      if role in('frame','body','face'):
+        op={'frame':0.10,'body':0.06,'face':0.12}[role]
+        glow=f'<path d="{d}" fill="none" stroke="{st}" stroke-width="6" stroke-opacity="0.18"/>' if role=='frame' else ''
+        return glow+f'<path d="{d}" fill="#FFFFFF" fill-opacity="{op}" stroke="{st}" stroke-width="{lw if role=="frame" else 1}" stroke-opacity="{0.9 if role=="frame" else 0.45}"/>'
+      col=s.c['a'] if role=='glyph' else s.c['b']
+      return f'<path d="{d}" fill="{col}" fill-opacity="0.85"/><path d="{d}" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.8"/>'
+    key={'frame':'frame','body':'body','face':'face','glyph':'a','glyph2':'b'}[role]
+    out=f'<path d="{d}" fill="{s.fill(key)}"'
+    if fx=='flat':out+=f' stroke="{st}" stroke-width="{lw if role in ("frame","face") else 3}" stroke-linejoin="round"'
+    if fx=='shade' and role in('frame','glyph'):out+=f' stroke="{st}" stroke-width="{lw}" stroke-linejoin="round"'
+    out+='/>'
+    if fx=='shade' and role in('frame','face'):out+=f'<path d="{d}" fill="#FFFFFF" fill-opacity="0.10" transform="translate(-2 -3)"/>'
+    return out
+  def ring(s,n,lit,r1,r2):
+    o='';sz=360/n;gap=3 if n<12 else 1.5
+    for i in range(n):
+      d=seg(r1,r2,i*sz+gap/2,(i+1)*sz-gap/2)
+      if s.fx=='line':o+=f'<path d="{d}" fill="{"#D9B866" if i<lit else "none"}" fill-opacity="{0.9 if i<lit else 0}" stroke="{s.c["b"] if i>=lit else "#D9B866"}" stroke-width="0.8" stroke-opacity="{0.5 if i>=lit else 1}"/>'
+      elif s.fx=='glass':o+=f'<path d="{d}" fill="{s.c["a"] if i<lit else s.c["off"]}" fill-opacity="{0.9 if i<lit else 0.6}"/>'
+      else:o+=f'<path d="{d}" fill="{s.fill("glyph" if False else "a") if i<lit else s.c["off"]}"/>'
+    return o
+  def base(s):
+    o=''
+    if s.c['bg']:o+=f'<rect x="0" y="0" width="200" height="200" rx="44" fill="{s.c["bg"]}"/>'
+    if s.fx=='clay':o+='<ellipse cx="104" cy="188" rx="70" ry="8" fill="#000" fill-opacity="0.12"/>'
+    return o
+  def svg(s,body):return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><defs>{"".join(s.defs)}</defs>{body}</svg>'
+def frame_star8(p,R=96):return p.shape(star8(R),'frame')+p.shape(star8(R-7),'body')
+def badge_streak(k,days,lit,uid):
+  p=Painter(k,uid);b=p.base()
+  if p.fx=='line':  # one symbol: a lantern inside a thin ring of day marks
+    b+=f'<circle cx="100" cy="100" r="74" fill="none" stroke="#D9B866" stroke-opacity="0.35" stroke-width="0.8"/>'+p.ring(days if days<=30 else 30,lit,78,84)
+    for i,d in enumerate(sh_lamp()):b+=p.shape(d,'glyph' if i!=2 else 'glyph2')
+    return p.svg(b)
+  b+=frame_star8(p)+p.ring(days if days<=30 else 30,lit,58,68)+p.shape('M100 50 A50 50 0 1 0 100.1 50Z','face')
+  for i,d in enumerate(sh_lamp()):b+=p.shape(d,['glyph','face','glyph2'][i])
+  return p.svg(b)
+def badge_surah(k,n,uid):
+  p=Painter(k,uid);b=p.base()
+  if p.fx=='line':
+    b+=f'<path d="{star8(70)}" fill="none" stroke="#D9B866" stroke-width="1" stroke-opacity="0.6"/>'
+    for d in sh_rosette(n):b+=p.shape(d,'glyph2')
+    return p.svg(b)
+  b+=p.shape(star12(96),'frame')+p.shape(star12(89),'body')+p.shape(star8(64),'frame')+p.shape(star8(58),'face')
+  for i,d in enumerate(sh_rosette(n)):b+=p.shape(d,'glyph' if i%2==0 else 'glyph2')
+  return p.svg(b)
+def badge_lesson(k,uid):
+  p=Painter(k,uid);b=p.base()
+  if p.fx=='line':
+    b+=f'<path d="{octa(72)}" fill="none" stroke="#D9B866" stroke-opacity="0.45" stroke-width="1"/>'
+    for i,d in enumerate(sh_qalam()):b+=p.shape(d,'glyph' if i==0 else 'glyph2')
+    return p.svg(b)
+  b+=p.shape(octa(96),'frame')+p.shape(octa(89),'body')+p.shape('M100 46 A54 54 0 1 0 100.1 46Z','face')
+  for i,d in enumerate(sh_qalam()):b+=p.shape(d,'glyph' if i==0 else 'glyph2')
+  return p.svg(b)
+def badge_parent(k,child_svg,uid):
+  p=Painter(k,uid);inner=child_svg.split('<defs>',1)[1];defs,body=inner.split('</defs>',1);body=body.rsplit('</svg>',1)[0]
+  b=p.base() if p.c['bg'] else ''
+  if p.fx=='line':b+=f'<circle cx="100" cy="100" r="92" fill="none" stroke="#5FD4E0" stroke-opacity="0.5" stroke-width="0.8"/>'
+  elif p.fx=='glass':b+=f'<circle cx="100" cy="100" r="92" fill="#FFFFFF" fill-opacity="0.05" stroke="#5FD4E0" stroke-opacity="0.6" stroke-width="1.2"/>'
+  else:b+=p.shape(star(16,99,91),'frame')+p.shape('M100 12 A88 88 0 1 0 100.1 12Z','face')
+  b+=f'<g transform="translate(100 96) scale(0.76) translate(-100 -100)">{body}</g>'
+  b+=p.shape(sh_heart(),'glyph') if p.fx!='line' else f'<path d="{sh_heart()}" fill="none" stroke="#D9B866" stroke-width="1.4"/>'
+  p.defs.insert(0,defs);return p.svg(b)
+BADGES={}
+for k in BANDS:
+  BADGES[(k,'streak-7')]=badge_streak(k,7,7,f'b{k}s7')
+  BADGES[(k,'streak-30-progress')]=badge_streak(k,30,12,f'b{k}s30')
+  BADGES[(k,'surah-112')]=badge_surah(k,112,f'b{k}q112')
+  BADGES[(k,'surah-1')]=badge_surah(k,1,f'b{k}q1')
+  BADGES[(k,'lesson-qaida')]=badge_lesson(k,f'b{k}lq')
+  BADGES[(k,'parent-streak-7')]=badge_parent(k,badge_streak(k,7,7,f'b{k}ps7c'),f'b{k}ps7')
+for (k,n),v in BADGES.items():
+  os.makedirs(f'{OUT}/{k}',exist_ok=True);open(f'{OUT}/{k}/{n}.svg','w').write(v)
+print(len(BADGES))

@@ -1,5 +1,27 @@
-# Badge samples (Dec 22 2026, for owner approval; not wired into the app)
-- Drawn in code by `make_badges.py` (run: `python3 make_badges.py <out-dir>`), so any surah number, streak length or lock state can be produced without image credits.
-- Families: streak (5, 7, 30 days; ring fills per day; grey with progress when locked), surah (one per surah, number in a 12-point medallion, name written by the app as HTML text), lesson milestones (qaida, first book, first surah, Ramadan), parent (child's badge in a gold star frame with a heart), night look for 12+.
-- Rules: no faces or characters, no leaderboard, nothing comparing children, no sound; crescent horns up.
-- Page for the owner: `badges-page.html` (same as the published page). The streak and wiring belong to the audit/integration thread.
+# Afia Kids badges: one look per age band (samples for owner approval, not wired into the app)
+
+Owner (Dec 22, relayed): "I don't want the childish badge for 18 years old." Each band has its own badge look,
+matching its art style. Rules: no faces, no characters, no numbers or words inside the art (the app writes the label
+under the badge), crescent horns up, no leaderboard, nothing paid.
+
+| Band | Look |
+|---|---|
+| 4-6 | Classic green and gold medallion (current app look) |
+| 6-8 | Bright flat: bold outlines, coral, yellow, green |
+| 8-12 | Explorer: shaded teal and amber, light bevel |
+| 12-14 | Matte 3D: sage and sand clay, soft shadow |
+| 14-16 | Frosted glass on navy, teal to violet edge glow |
+| 16-18 | Single symbol in thin gold and cyan lines on black |
+
+## Files and drop-in rule (for the integrator)
+- Drawn badges: `bands/<band>/<badge-id>.svg`, made by `python3 make_badges.py <out-dir>`.
+- Owner's own pictures (made in ChatGPT): put them at `bands/<band>/<badge-id>.webp` (or .png), square, 512 px,
+  centred, no text. Lookup order for a badge: band picture (.webp/.png) -> band SVG -> 4-6 SVG.
+- Locked badges are not separate files: the app shows the earned picture with CSS `filter:grayscale(1);opacity:.55`
+  plus its progress, so the owner's pictures need no grey copy.
+- Badge ids: `streak-5`, `streak-7`, `streak-30`, `surah-<1..114>`, `lesson-qaida`, `lesson-first-book`,
+  `lesson-first-surah`, `lesson-ramadan`; parent badges are `parent-<badge-id>` (the child's badge in a framed version).
+- Surah badges are generated: the centre star's points and turn come from the surah number, so all 114 differ
+  without 570 hand-made pictures. Samples here: `surah-1`, `surah-112`.
+- Bands come from the child's age: to 6 -> 4-6, 6-8, 8-12, 12-14, 14-16, 16-18 (same as polish.js AGE_FIT).
+- Page shown to the owner: `badges-page.html`.
