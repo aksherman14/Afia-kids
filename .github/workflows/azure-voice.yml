@@ -1,0 +1,29 @@
+# Makes Azure neural-voice clips for the app and the Qaida path (owner's decision, Dec 22 2026). Free tier (F0) only.
+# Runs only when the azure-voice branch is pushed. The key lives in the repository secret AZURE_SPEECH_KEY, which the
+# owner adds himself; nobody else sees it. Clips are committed back to the azure-voice branch, never to main.
+name: Azure voice clips
+on:
+  push:
+    branches: [azure-voice]
+permissions:
+  contents: write
+concurrency: azure-voice
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make clips (free tier)
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: eastus
+        run: python3 tools/azure_tts.py sources/recording-list.tsv reviews/qaida/recordings.md --pace=3.2 --max-chars=450000
+      - name: Save the clips to the branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio src/aud.js
+          git commit -m "Azure voice clips (free tier)" || exit 0
+          git push origin HEAD:azure-voice

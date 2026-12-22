@@ -1,39 +1,57 @@
 lang	text
+ar	1 عشرات و2 أخرى = 12
 ar	A يحدّد ارتفاع الموجة وD يرفع خط المنتصف. أصب كل نجمة.
 ar	Great Mosque of Kairouan في مدينة Kairouan. اضغط على دولتها.
 ar	Masjid al-Haram في مدينة Makkah. اضغط على دولتها.
 ar	Masjid an-Nabawi في مدينة Madinah. اضغط على دولتها.
 ar	Sankore Mosque في مدينة Timbuktu. اضغط على دولتها.
 ar	al-Qarawiyyin في مدينة Fez. اضغط على دولتها.
+ar	зебра
 ar	лошадь
+ar	малыш. رَضِيع. رَضِيع · малыш
+ar	медведь. دُبّ. دُبّ · медведь
 ar	обезьяна. قِرْد. قِرْد · обезьяна
 ar	соль. مِلْح. مِلْح · соль
+ar	آسف، لقد تأخرت.
 ar	آسف، هذا خطئي.
 ar	أب. أَب
 ar	أجب عن كل مسألة بلوحة الأرقام. من عمر 9 فما فوق اضغط أولًا «متأكد» أو «غير متأكد». المؤقت اختياري: اضغطه لإخفائه. رسمك البياني يقارنك بنفسك فقط.
 ar	أريد ماء من فضلك.
 ar	أساعدك على إيجاد العدد المجهول.
+ar	أسد. أَسَد
+ar	أضئ فوانيس مجموعها 5.
 ar	أضئ فوانيس مجموعها 6.
 ar	أكمل النقش ليصبح الخط المتقطع محور تماثل (مرآة).
 ar	أم. أُمّ
 ar	أول شهر في السنة الهجرية هو…
 ar	أي عنصر فيه 10 بروتونًا؟
+ar	أي عنصر فيه 4 بروتونًا؟
 ar	أيل. أَيِّل
 ar	أين يذهب الحدث الجديد؟ اضغط على فراغ في الخط.
 ar	أيّ شهر سُمّي باسم الربيع؟
+ar	أيّ منحدر سيدحرج الكرة أبعد؟ جرّبها!
 ar	أيّهما أولًا: الاثْنَيْن أم الأَرْبِعَاء؟
 ar	أيّهما أولًا: الخَمِيس أم الثُّلَاثَاء؟
+ar	أيّهما أولًا: الظُّهْر أم العِشَاء؟
 ar	أيّهما أولًا: العِشَاء أم الظُّهْر؟
 ar	أيّهما أولًا: اللَّيْل أم الظَّهِيرَة؟
+ar	أيّهما أولًا: بُرْعُم أم شَجَرَة؟
+ar	أيّهما أولًا: بِذْرَة أم شَتْلَة؟
+ar	أيّهما أولًا: تُفَّاحَة حَمْرَاء كَبِيرَة أم زَهْرَة؟
 ar	أيّهما أولًا: تُفَّاحَة خَضْرَاء صَغِيرَة أم تُفَّاحَة حَمْرَاء كَبِيرَة؟
 ar	أيّهما أولًا: حَصَاد القَمْح أم خَبْز الخُبْز؟
 ar	أيّهما أولًا: حِصَان أم نَمْلَة؟
+ar	أيّهما أولًا: خَادِرَة أم بَيْضَة؟
+ar	أيّهما أولًا: طِفْل أم رَضِيع؟
 ar	ابدأ من 4. طِر إلى الأمام 4. أين سيهبط؟
 ar	ابدأ من 6. طِر إلى الأمام 1. أين سيهبط؟
+ar	ابدأ من 7. طِر إلى الأمام 1. أين سيهبط؟
+ar	ابدأ من 8. طِر إلى الأمام 2. أين سيهبط؟
 ar	ابنِ السهم بالقطع. اسحب كل قطعة إلى مكانها.
 ar	ابنِ الصاروخ بالقطع. اسحب كل قطعة إلى مكانها.
 ar	ابنِ المسجد بالقطع. اسحب كل قطعة إلى مكانها.
 ar	ابنِ ذرّة متعادلة من البورون-11.
+ar	ابنِ ذرّة متعادلة من الفلور-19.
 ar	ابنِ ذرّة متعادلة من النيون-20.
 ar	اتبع رحلة ابن بطوطة الحقيقية. اقرأ الأدلة ثم المس المحطة التالية على الخريطة. استخدم + و− للتكبير. صِل إلى كل المحطات لتكمل الرحلة.
 ar	اختار التاجر سعرًا سريًا من 1 إلى 32 دينار. اسأل عن سعر فيقول «أعلى» أو «أقل». جِده في 8 أسئلة أو أقل.
@@ -89,7 +107,9 @@ ar	استمع إلى الكلمة، ثم المس صورتها. المس الس�
 ar	استمع إلى كل مهمة واضغط على المربع الصحيح في الخريطة. يُسمّى المربع بحرفه أولًا ثم برقمه، مثل B3. اتبع خطوات البوصلة لتستخرج الكنز!
 ar	استمع مرة أخرى: الصوت التالي ليس «ب». جرّب حرفًا آخر.
 ar	استمع مرة أخرى: الصوت التالي ليس «ك». جرّب حرفًا آخر.
+ar	استمع مرة أخرى: الصوت التالي ليس «م». جرّب حرفًا آخر.
 ar	استمع واضغط
+ar	استمع: قُنْفُذ. تبدأ بصوت آخر. لننظر مرة أخرى.
 ar	اسحب الأشكال إلى الصورة حتى تمتلئ.
 ar	اسحب القطع الكبيرة إلى الصورة. اضغط على قطعة لترى مكانها. أكمل الصورة كلها!
 ar	اسحب كل دولة إلى مكانها على الخريطة، أو اضغط الدولة ثم الخريطة. أكمل الخريطة كلها لتفوز!
@@ -98,6 +118,7 @@ ar	اسحب للخلف من أي مكان، وصوّب، ثم اترك لإطل�
 ar	اسحب من جزيرة إلى أخرى (أو المس جزيرتين) لتبني جسرًا، والمسه مرة أخرى لجسر مزدوج. تحتاج كل جزيرة جسورًا بعدد رقمها، ويجب أن تتصل كلها.
 ar	اصنع المطر! حرّك منزلق الشمس لتدفئ البحر، ثم منزلق الريح لتدفع السحابة فوق المزرعة. بعد ذلك رتّب بطاقات دورة الماء.
 ar	اصنع حوضًا مساحته 4 ومحيطه (السياج) 10.
+ar	اصنع حوضًا مساحته 5 ومحيطه (السياج) 12.
 ar	اضغط «ابدأ القراءة» واقرأ النص بصمت بسرعتك المعتادة، ثم اضغط «انتهيت من القراءة». استمع، واقرأه مرة أخرى، ثم أجب عن 3 أسئلة دون الرجوع إليه.
 ar	اضغط «ابدأ» ثم المس الصور لتسمع وتلعب. اسحب أو اضغط الأسهم الكبيرة لترى بطاقات أخرى. للخروج، يضغط شخص كبير مطوّلًا على ✕.
 ar	اضغط «افتح قضية جديدة». اقرأ القضية وانظر إلى الكلمة. قرّر من أين جاءت: المس إجابة لتسمعها، ثم اضغط «إرسال».
@@ -105,16 +126,20 @@ ar	اضغط الرموز لتملأ الصف، ثم اضغط «تحقّق». ا�
 ar	اضغط القطع لتبني خطة: خطوة، انعطف يسارًا، انعطف يمينًا، اقفز. ثم اضغط «تشغيل» وشاهد. إذا ذهب الجمل في الاتجاه الخطأ، اضغط قطعة في خطتك لتزيلها وحاول مرة أخرى.
 ar	اضغط المربع D3.
 ar	اضغط سهمًا لتدحرج الكرة. تتدحرج حتى تصطدم بشيء. صِل إلى النجمة. الرمل يوقف الكرة، والصندوق الثقيل يتحرك مربعًا واحدًا، والبالون ينفجر.
+ar	اضغط على إندونيسيا في الخريطة.
 ar	اضغط على الأسهم ليمشي الجمل إلى الماء. ابتعد عن الصخور!
 ar	اضغط على الدولة التي عاصمتها Doha.
 ar	اضغط على الدولة التي عاصمتها Riyadh.
+ar	اضغط على الدولة التي عاصمتها Tehran.
 ar	اضغط على السعودية في الخريطة.
 ar	اضغط على السلة الصحيحة لكل صورة، أو اسحب الصورة إليها. ثم ابحث عن الشيء المختلف.
 ar	اضغط على الفراغ ثم على الكلمة المناسبة. اقرأ الجملة كلها قبل أن تختار. املأ كل الفراغات ثم اضغط «إرسال».
 ar	اضغط على الفوانيس لتضيئها. اجعل مجموع أعداد الفوانيس المضيئة يساوي العدد المطلوب، أو اختر العدد الذي تُظهره. ثم اضغط «إرسال».
 ar	اضغط على المرآة لتديرها. وجّه شعاع الشمس إلى الفانوس!
 ar	اضغط على المسجد.
+ar	اضغط على بستان النخيل.
 ar	اضغط على بطاقات الحروف بالترتيب الصحيح لتركيب الكلمة، ثم اضغط «تحقق». استخدم «تلميح» إذا احترت. اختر وضعًا من الأعلى لطرق أخرى في التهجئة.
+ar	اضغط على دولة في أوروبا.
 ar	اضغط على رقم ثم على إشارة ثم على رقم آخر لتربط بينهما. واصل حتى تصل إلى العدد المطلوب مستخدمًا كل بطاقة مرة واحدة. احترت؟ جرّب «تراجع» أو «تلميح».
 ar	اضغط على كازاخستان في الخريطة.
 ar	اضغط لتختار الضوء والماء والتربة والحرارة، ثم اضغط «تجربة 7 أيام». غيّر شيئًا واحدًا فقط كل مرة لتعرف ما يُبقي النبات بصحة جيدة.
@@ -130,16 +155,22 @@ ar	اقرأ سؤال التعجّب. خمّن ماذا سيحدث. ثم جرّب
 ar	الأرنب يأكل الجزر.
 ar	الأسد قوي.
 ar	البئر
+ar	البريليوم (Be)
+ar	التقى ريان وفريد ورستم في المكتبة. اعرف لكل طفل: الكتاب. لا يتكرر شيء عند طفلين.
 ar	الثعبان الأول على الطريق. اختر الثعبان الذي يتصل به ليصل إلى الفاكهة تمامًا. إذا كان الثعبان طويلًا جدًا، اختر كم خرزة تقص. اضغط «تلميح» إن احترت.
 ar	الثُّلَاثَاء
 ar	الرضيع ينام بهدوء.
 ar	السلام عليكم! أرسلتني أمي إلى السوق. عنقود عنب بسعر $2. عُدّ $2 بالضبط.
+ar	السلام عليكم! ثلاث ليمونات بسعر $5. عُدّ $5 بالضبط.
+ar	السلام عليكم! كيس ملح بسعر $3. عُدّ $3 بالضبط.
 ar	السلام عليكم، هل يمكنني أخذ هذا من فضلك؟ وعاء تمر بسعر $4. عُدّ $4 بالضبط.
 ar	الظَّهِيرَة
 ar	الظُّهْر
 ar	العصير إمّا مع رانيا وإمّا مع كاملة.
 ar	الفِيل
+ar	القطة تشرب الحليب.
 ar	المرسم: ارسم ما تحب — نجومًا وزهورًا وبلاطات، واحفظ أفضلها.
+ar	المزيد
 ar	المس التمرات أو اسحبها إلى الوعاء، وتُعدّ كل واحدة. المس تمرة في الوعاء لتعيدها. ثم اضغط «أعطِ» لتطعم الجمل العدد الصحيح.
 ar	المس الكلمات أو اسحبها إلى السطر لتكوّن جملة تناسب الصورة. المس كلمة في السطر لإرجاعها، ثم اضغط «تحقّق».
 ar	المس صيغة ثم بلاطة معامل (أو استخدم ▲ ▼) حتى تتساوى الذرات في الطرفين. اضغط «تحقّق من الموازنة». لا تغيّر الأرقام الصغيرة داخل الصيغة أبدًا.
@@ -148,6 +179,8 @@ ar	المس مربعًا ثم رقمًا. استعمل كل رقم مرة واح
 ar	المس مربعًا ثم رمزًا (أو اسحب الرمز إلى المربع). املأ الشبكة بحيث يظهر كل رمز مرة واحدة في كل صف وعمود ومربع.
 ar	المغنيسيوم (Mg)
 ar	المفتاح 1. ابحث عن كل حرف سري في الحلقة الداخلية الداكنة واقرأ الحرف الذي فوقه، ثم اكتب الرسالة.
+ar	المفتاح 2. ابحث عن كل حرف سري في الحلقة الداخلية الداكنة واقرأ الحرف الذي فوقه، ثم اكتب الرسالة.
+ar	المفتاح 3. ابحث عن كل حرف سري في الحلقة الداخلية الداكنة واقرأ الحرف الذي فوقه، ثم اكتب الرسالة.
 ar	المفتاح 4. ابحث عن كل حرف سري في الحلقة الداخلية الداكنة واقرأ الحرف الذي فوقه، ثم اكتب الرسالة.
 ar	الميل صحيح. حرّك المستقيم لأعلى أو لأسفل (غيّر b) لتصيب كل النجوم.
 ar	انظر إلى الجرار. عُدَّ النقود، ثم اضغط على الجرة التي فيها أكثر.
@@ -161,20 +194,34 @@ ar	انظر وخمّن كم العدد. حرّك المؤشر أو اضغط − 
 ar	انظر! كم عددها؟
 ar	انقل البرج إلى المكان المُعلَّم. الكبير في الأسفل!
 ar	باب. بَاب
+ar	بكم التفاح؟
 ar	بناء حر: حاول بناء كل العناصر من 1 إلى 20. أيها مستقر؟
+ar	بنيتُ مدرسة في ساحة ريجستان.
 ar	بيت. بَيْت
+ar	تاج! نعم!
+ar	تاج. تَاج
+ar	تخمينك كان: أحمر + أصفر.
 ar	تخمينك كان: في الشمس.
 ar	تزداد
 ar	تعلّم كلمات تتكرر كثيرًا في القرآن الكريم. اقرأ كل كلمة ومعناها، والمس «استمع» لتسمعها، ثم ابدأ الاختبار واختر المعنى الصحيح.
+ar	تعلّمتُ السنسكريتية وكتبتُ كتابًا كبيرًا عن الهند.
+ar	جبن. جُبْن
+ar	جدتي تخبز الخبز.
+ar	جمل! نظرٌ رائع!
+ar	جمل. ابحث عن الظل!
+ar	جهّز الحقيبة: دبي في يوليو. نحو 41 °C (106 °F) نهارًا و31 °C (88 °F) ليلًا. جاف في الغالب.
 ar	جهّز الحقيبة: مكة المكرمة في أغسطس. نحو 43 °C (109 °F) نهارًا و30 °C (86 °F) ليلًا. جاف في الغالب.
 ar	حرّك القطع المكافئ: h يحرّكه يمينًا ويسارًا وk لأعلى ولأسفل.
 ar	حرّك المضرب بإصبعك أو بمفاتيح الأسهم. اضغط لإطلاق الكرة. اكسر كل البلاطات قبل أن تنفد كراتك الثلاث!
+ar	حفظتُ القرآن وكثيرًا من الأدب وأنا في العاشرة. ثم درستُ المنطق والرياضيات والطب، وفي السادسة عشرة صار الأطباء يأتون ليقرؤوا الطب عليّ. قرأتُ كتابًا في الفلسفة أربعين مرة ولم أفهمه، حتى باعني ورّاق في السوق شرحًا قصيرًا بثلاثة دراهم، فاتّضح لي كل شيء. ولمّا مرض حاكم بخارى شاركتُ في علاجه، فأذن لي مكافأةً باستعمال مكتبته الكبيرة، وفيها لكل علم غرفة.
 ar	حَصَاد القَمْح
+ar	خبز — طعام!
 ar	خبز. خُبْز
 ar	خمّن الكلمة المكوّنة من 5 أحرف في ست محاولات. اكتب كلمة واضغط «إدخال». الأخضر: حرف صحيح في مكانه. الذهبي: في الكلمة لكن في مكان آخر. الرمادي: ليس في الكلمة.
 ar	دب. دُبّ
 ar	دحرج الكرة إلى النجمة.
 ar	ذئب. ذِئْب
+ar	ذرة. ذُرَة
 ar	ذهب جاسور ورانيا ولينا في رحلة مدرسية. اعرف لكل طفل: الحقيبة والعمر. لا يتكرر شيء عند طفلين.
 ar	ذهب سردار ومليكة ونادر في رحلة مدرسية. اعرف لكل طفل: الحقيبة والعمر. لا يتكرر شيء عند طفلين.
 ar	ذهب فريد وكاملة ورانيا في رحلة مدرسية. اعرف لكل طفل: المشروب. لا يتكرر شيء عند طفلين.
@@ -182,6 +229,11 @@ ar	رتّب أشكال القمر خلال الشهر بدءًا بالهلال 
 ar	رتّب الأكياس من الأخف (يسارًا) إلى الأثقل (يمينًا). اختر كيسين وزِنهما وبدّلهما إن لزم. الهدف: 10 وزنات أو أقل.
 ar	رتّب القصة أولًا واختر ملخصها. ثم ابنِ قصتك: اختر مكانًا وحيوانًا لكل مشهد، وأضف كتلًا مثل «قل» و«تحرّك» و«اقفز». اضغط «الكود النصي» لترى الكود وتعدّله. اضغط «شغّل» لتشاهد.
 ar	ركّب خريطة آسيا الوسطى.
+ar	ركّبت «جبن»! أُضيفت إلى مجموعتك.
+ar	رِ
+ar	زَهْرَة
+ar	ساعد السرخس على النمو بصحة. غيّر شيئًا واحدًا ثم أجرِ تجربة لسبعة أيام.
+ar	ساعد الصبّار على النمو بصحة. غيّر شيئًا واحدًا ثم أجرِ تجربة لسبعة أيام.
 ar	ساعد الفاصولياء على النمو بصحة. غيّر شيئًا واحدًا ثم أجرِ تجربة لسبعة أيام.
 ar	ساعدتُ الناس قديمًا على قسمة الميراث وقياس الأرض بالعدل.
 ar	سردار أصغر من صاحب الحقيبة الصفراء.
@@ -194,10 +246,12 @@ ar	صقر. صَقْر
 ar	صورة! نظرٌ رائع!
 ar	صورة. ابحث عن الظل!
 ar	صُورَة
+ar	ضع 4 في الإطار.
 ar	ضع إصبعك على النحلة واتبع المسار حتى الزهرة. تتبّع الخطوط والمنحنيات واللوالب، ثم الأرقام.
 ar	ضع الصغيرة في هذه السلة والكبيرة في تلك السلة.
 ar	ضع الكبيرة في هذه السلة والصغيرة في تلك السلة.
 ar	ضع كل صورة في السلة الصحيحة! حصان
+ar	ضع كل صورة في السلة الصحيحة! خبز
 ar	ضع كل صورة في السلة الصحيحة! مثلجات
 ar	طابق كلمات العربية وEnglish
 ar	ظرف. ظَرْف
@@ -209,78 +263,131 @@ ar	عمر صاحب الحقيبة الزرقاء 10 سنوات.
 ar	عيد الفطر في أول يوم من أيّ شهر؟
 ar	عُدّ معي
 ar	غسّالة
+ar	في أيّ دولة تقع Istanbul؟ اضغط عليها.
 ar	في أيّ دولة تقع Madinah؟ اضغط عليها.
 ar	في أيّ دولة تقع Makkah؟ اضغط عليها.
+ar	في أيّ شهر الحج وعيد الأضحى؟
 ar	في يوم فراغي أفضّل أن…
 ar	فُكَّ الرسالة السرية بعجلة التشفير. ابحث عن كل حرف سري في الحلقة الداخلية، واقرأ الحرف الذي فوقه، ثم اكتب الرسالة واضغط «إرسال». اسحب العجلة أو اضغط الأسهم لتدويرها.
 ar	قديمًا استخدم الناس هذا: طست ولوح غسيل. ماذا نستخدم اليوم للعمل نفسه؟
 ar	قدّم 3 أرباع من الكعكة.
 ar	قدّم نصف من فطيرة التمر.
+ar	قطة. قِطَّة
 ar	كرة. كُرَة
 ar	كل صورة أو تلميح كلمة. اضغط على مربع، ثم اضغط الحروف أو اكتبها. املأ كل المربعات ثم اضغط «تحقق»!
 ar	كل لعبة تطرح سؤالًا. الأشكال: اضغط قطعة ثم مكانها. الخرز: اضغط الخرزة التالية. المنحدرات: جرّب المنحدرات ثم قل أيّها دحرج الكرة أبعد.
 ar	كم بروتونًا في ذرّة الفلور؟
+ar	كم ذرّة C في 3 CaCO3؟
+ar	كم ذرّة Cl في 2 NaCl؟
 ar	كم ذرّة Cl في 4 Cl2؟
 ar	كم ذرّة H في 3 C3H8؟
+ar	كم ذرّة H في 3 H2O؟
+ar	كم ذرّة H في H2؟
 ar	كم ذرّة O في 3 O2؟
 ar	كم ذرّة O في 4 CO2؟
+ar	كم كانت القيمة في أ1؟
 ar	كم كانت القيمة في الخميس؟
+ar	كم نيوترونًا في B-11؟
 ar	كم نيوترونًا في C-12؟
+ar	كم نيوترونًا في F-19؟
 ar	كم نيوترونًا في N-14؟
+ar	كم نيوترونًا في Ne-22؟
+ar	كنتُ حاكمًا وفلكيًا معًا.
+ar	لم أكتب هذا الكتاب حتى طفتُ بلاد الإسلام ولقيتُ العلماء والتجار وعامّة الناس. أصف كل إقليم: مدنه ومسافاته، وماءه، وطعامه وثماره، ونقوده ومكاييله وموازينه، وعادات أهله. فما رأيتُه بنفسي ذكرتُ ذلك، وما سمعتُه فقط بيّنتُه، ولم أُبقِ إلا ما اتفق عليه الثقات. وكلّفتني أسفاري كثيرًا: مرضتُ أحيانًا، وافتقرتُ أحيانًا، واتُّهمتُ مرةً بأني جاسوس.
 ar	لوّن المربعات حسب الأرقام. كل رقم هو عدد مربعات ملوّنة متتالية، بالترتيب.
 ar	ليس تمامًا: «الثُّلَاثَاء» يأتي أولًا.
+ar	ليس تمامًا: «زَهْرَة» يأتي أولًا.
 ar	ليس مع رانيا العصير.
 ar	ليس مع فريد الحليب.
 ar	ليس هذا بعد. ماذا يجب أن يحدث أولًا؟
+ar	ليس هناك. ابحث عن الحرف C في الأسفل، ثم الرقم 1 على الجانب.
 ar	ليس هناك. ابحث عن الحرف D في الأسفل، ثم الرقم 3 على الجانب.
+ar	ليلة القدر في العشر الأواخر من أيّ شهر؟
 ar	لينا أصغر من رانيا.
 ar	ما أنا؟
 ar	ما اسم هذا؟
 ar	ما تفعله في جهة افعله في الأخرى، فيبقى الميزان متوازنًا. أزل الأوزان نفسها من الجهتين، أو قسّم الجهتين إلى مجموعات متساوية، حتى يبقى كيس واحد وحده.
 ar	مثلجات — طعام!
+ar	مع رستم كتاب الطيور.
 ar	مع سردار إمّا الحقيبة الصفراء وإمّا الحقيبة الزرقاء.
+ar	مع فريد كتاب المخترعين.
+ar	معك $6. تحتاج العائلة: بيض، تفاح. املأ السلة دون أن تتجاوز.
+ar	معك $6. تحتاج العائلة: تفاح، حليب. املأ السلة دون أن تتجاوز.
 ar	معك $6. تحتاج العائلة: تفاح، زبادي. املأ السلة دون أن تتجاوز.
+ar	معك 5 تمرات. تعطي جارك 2. كم يتبقى؟
 ar	معك 6 تمرات. تعطي جارك 1. كم يتبقى؟
 ar	معك 7 تمرات. تعطي جارك 2. كم يتبقى؟
+ar	معك 7 تمرات. تعطي جارك 3. كم يتبقى؟
 ar	مليكة أصغر من سردار.
 ar	من الأرجح أنه كتب هذا المصدر؟
 ar	من طنجة، إلى أين بعد ذلك؟ فيها الأزهر، منارة العلم التي أُسّست سنة 970. هي اليوم عاصمة مصر. اتّجه نحو الشرق.
+ar	من فضلك أعطني الخبز.
+ar	موز. مَوْز
 ar	مِصْبَاح
 ar	نعم! كُرَة تبدأ بهذا الصوت.
+ar	نعم! مَاء تبدأ بهذا الصوت.
+ar	نعم! نَجْمَة تبدأ بهذا الصوت.
 ar	نعم! نَحْلَة تبدأ بهذا الصوت.
+ar	هبطتَ عند 1. أبعد إلى اليمين.
+ar	هذا 7 — أكثر من اللازم. أطفئ واحدًا.
+ar	هذا أبي.
+ar	هذا البالون أحمر.
 ar	هذا الحوض 3 × 4. قسّمه إلى حوضين أحدهما 3 × 2.
+ar	هذا الحوض 4 × 4. قسّمه إلى حوضين أحدهما 4 × 1.
+ar	هذا الفيل كبير.
 ar	هذا غال جدا.
 ar	هذه خطة تعمل. اضغط «تشغيل» وراقب كل قطعة.
 ar	هل تتكلم الإنجليزية؟
 ar	هل تستطيع أن تذيب الجليد أسرع؟
+ar	هل تستطيع أن تصنع طلاءً أخضر؟
 ar	هل تستطيع أن تصنع مربعًا من هذه القطع؟
 ar	هل يضيء المصباح إذا وضعنا عملة معدنية في الفجوة؟
+ar	هل يضيء المصباح إذا وضعنا كوب بلاستيكي في الفجوة؟
+ar	هل يضيء المصباح إذا وضعنا ورق ألمنيوم في الفجوة؟
 ar	هل يطفو أم يغرق؟ المس «يطفو» أو «يغرق» لتخمّن، ثم المس «أسقطه في الماء!» وراقب الماء. ثم اعرف السبب.
+ar	هل يطفو هذا الشيء (عوّامة) أم يغرق؟
+ar	هل يطفو هذا الشيء (قارب ورقي) أم يغرق؟
 ar	هل يطفو هذا الشيء (كرة سلة) أم يغرق؟
 ar	هل يمكنني الدخول؟
 ar	هيا نلعب معا!
+ar	وازن: البوتاسيوم والكلور. ضع معاملًا أمام كل صيغة لتتساوى الذرّات في الطرفين.
 ar	وازن: النحاس يسودّ عند تسخينه. ضع معاملًا أمام كل صيغة لتتساوى الذرّات في الطرفين.
 ar	وازن: تكوّن الماء. ضع معاملًا أمام كل صيغة لتتساوى الذرّات في الطرفين.
 ar	وصلتُ إلى بلاد مالي بعد أن عبرتُ الصحراء مع قافلة الملح. وأكثر ما أعجبني أمن الطرق: فالمسافر يذهب حيث شاء دون خوف من اللصوص، وإذا مات غريب هناك حُفظ ماله حتى يأتي وارثه الحق. وكان الناس يعتنون بصلاة الجمعة عناية كبيرة، فمن لم يبكّر لم يجد مكانًا. وكانوا يحرصون على أن يحفظ أولادهم القرآن. لكنني خاب ظني في الهدية الصغيرة من الطعام التي أرسلها السلطان إليّ ضيفًا.
 ar	وطني فرغانة بلد صغير تحيط به الجبال، ويجري فيه نهر سيحون. وثماره عجيبة: بطيخ أخسي مشهور، والرمان والمشمش ممتازان. صرتُ حاكمه في الثانية عشرة حين مات أبي. ثم فقدتُ وطني، وبعد سنين من الكفاح ملكتُ أراضي في هندستان. وما زلتُ هنا أشتاق إلى بطيخ بلادي وعنبها.
 ar	وعليكم السلام! تشرفت بمعرفتك.
 ar	وَاحِد
+ar	وُلدتُ سنة 973 في خوارزم.
+ar	يد. يَد
 ar	يريد زبون 300 g من التمر. ضع الأوزان على الكفة اليمنى لتساويها.
+ar	يريد زبون 600 g من التمر. ضع الأوزان على الكفة اليمنى لتساويها.
 ar	ينام
+en	1 flowers and 1 more. How many flowers now?
+en	2 stars and 1 more. How many stars now?
 en	A chick grows up into a…. Hen or rooster. A chick hatches from a hen’s egg and grows into a hen or a rooster.
+en	A customer wants 700 g of dates. Put weights on the right pan to match.
 en	A flower with thorns on its stem
 en	A green fruit, wide at the bottom
 en	A king or queen wears it
 en	A mystery shape! Fill it with all 7 pieces. Drag each piece into its place.
+en	A particle has 5 protons and 6 electrons. What is its charge?
 en	A piece of clothing, a long top and skirt in one
 en	A sweet baked treat for a party
 en	Answer each fact with the number pad. Ages 9 and up first tap “Sure” or “Not sure”. The timer is optional: tap it to hide it. Your chart only compares you with yourself.
+en	Ashura, the 10th day, is in…
 en	Assalamu alaikum! A bag of apples costs $5. Count out exactly $5.
 en	Assalamu alaikum! My mother sent me to the market. A bag of dates costs $4. Count out exactly $4.
+en	Assalamu alaikum! My mother sent me to the market. A box of mint tea costs $5. Count out exactly $5.
+en	Assalamu alaikum! My mother sent me to the market. A pack of salt costs $5. Count out exactly $5.
+en	Balance it: Making sulfur trioxide. Put a coefficient tile in front of each formula so both sides have the same atoms.
+en	Balance it: Making water. Put a coefficient tile in front of each formula so both sides have the same atoms.
 en	Build a neutral atom of Carbon-12.
+en	Build a neutral atom of Helium-4.
+en	Build a neutral atom of Neon-20.
 en	Build the map of the Arabian Peninsula.
 en	Build the masjid with the pieces. Drag each piece into its place.
 en	Build the tower with the pieces. Drag each piece into its place.
+en	Can you make a square from these pieces?
 en	Can you make green paint?
 en	Choose a language, then pick an activity. Tap to listen, then tap the right picture, word or letter.
 en	Choose a level. Tap ◀ ▶ to run and the jump button to jump — or use the arrow keys and Space. Collect dates and three golden stars, then reach the gate. Bumps cost a heart.
@@ -295,6 +402,7 @@ en	Each picture or clue is a word. Tap a square, then tap or type the letters. F
 en	Each toy asks a question. Shapes: tap a piece, then tap where it goes. Beads: tap the bead that comes next. Ramps: try the ramps, then say which one rolled the ball farthest.
 en	Eat breakfast
 en	Eid al-Fitr is on the 1st day of…
+en	Either Karim or Rayan has the cheese.
 en	Fill squares to match the numbers. Each number is a run of filled squares, in order.
 en	Finish the pattern so the dashed line is a line of symmetry (a mirror).
 en	First look and listen: “This is…”. Then tap the right picture. Then pick the right word. At the end, a grown-up helps you find something at home.
@@ -302,27 +410,38 @@ en	First put the fable in order and pick its summary. Then build your story: pic
 en	Follow Ibn Battuta’s real journey. Read the clues, then tap the next stop on the map. Use + and − to zoom. Reach every stop to finish the journey.
 en	Greetings
 en	Guess the 5-letter word in six tries. Type a word and press Enter. Green: right letter, right place. Gold: in the word, other place. Grey: not in the word.
+en	Help the Olive tree grow healthy. Change one thing, then run a 7-day test.
 en	Help the bee fly to the flower. Follow a line going down with your finger.
 en	Here is a plan that works. Tap Run and watch each tile.
 en	Hot food you eat with a spoon
+en	How many C atoms are in CH3COOH?
+en	How many Cl atoms are in 3 Cl2?
 en	How many H atoms are in H2?
 en	How many Mg atoms are in 2 MgO?
 en	How many O atoms are in 2 O2?. 4. O2 has 2 O; times 2 equals 4.
+en	How many S atoms are in 3 SO2?. 3. SO2 has 1 S; times 3 equals 3.
 en	How many balls?. 5
+en	How many legs does a cow have?. 4. Cows, camels and horses walk on four legs.
 en	How many neutrons are in H-2?. 1. Neutrons equals mass number minus protons equals 2 minus 1 equals 1.
 en	How many protons does an atom of Lithium have?
+en	How many protons does an atom of Lithium have?. 3. Lithium is element number 3, so it has 3 protons.
 en	How many protons does an atom of Neon have?
+en	How many stars?. 4
 en	I have tried to describe the sciences and beliefs of the people of India as they themselves describe them, not as their opponents tell it. This was hard work. Their language, Sanskrit, is rich and difficult, and one thing can have many names. Their scholars were not eager to share their books with a foreigner, so I had to learn the language, collect books and find teachers. I quote their own writings so that readers can judge for themselves, and I compare their ideas with those of the Greeks.
+en	I reached the land of Mali after crossing the desert with a salt caravan. What I admired most was how safe the roads were: a traveller could go anywhere without fear of thieves, and if a stranger died there, his goods were kept safe until the rightful heir came for them. People took great care over the Friday prayer — if you did not come early, you could not find a place. They made sure their children learned the Quran by heart. But I was disappointed by the small gift of food the sultan sent me as his guest.
 en	I wrote about medicine, philosophy and mathematics.
+en	I wrote this as the introduction to my history of the world. Many historians copy reports without asking whether they are even possible, so I explain how to test a report against what we know about how societies work. People of the desert are tough and share a strong group feeling, which I call ʿasabiyya. That feeling helps them win power and found a state. But after a few generations of easy city life, rulers grow used to luxury, the group feeling weakens and the state declines — often within about three generations.
 en	It is hot and burns
 en	Jasur has either the yellow bag or the red bag.
 en	Jasur is older than Lina.
 en	Jasur is younger than the child with the green bag.
 en	Jasur, Laylo and Farid went on a picnic in the park. Find each child’s bag and age. No two children share the same one.
 en	Jasur, Lina and Rayan went on a picnic in the park. Find each child’s bag and age. No two children share the same one.
+en	Karim, Rayan and Malika met at the library. Find each child’s snack. No two children share the same one.
 en	Lantern
 en	Learn words that appear often in the Quran. Read each Arabic word and its meaning, tap Listen to hear it, then start the quiz and pick the right meaning.
 en	Lina does not have the green bag.
+en	Listen again: the next sound is not “a”. Try another letter.
 en	Listen again: the next sound is not “o”. Try another letter.
 en	Listen again: the next sound is not “x”. Try another letter.
 en	Listen to each task and tap the right square on the map. Squares are named letter first, then number, like B3. Follow the compass steps to dig up the treasure!
@@ -330,6 +449,8 @@ en	Listen to the question. Tap the squares to put dates in the frame or to count
 en	Listen to the sound. Tap the picture that starts with that sound. Older children then trace the letter with a finger. Each right answer plants a flower.
 en	Listen to the word, then tap its picture. Tap the speaker to hear it again. You can pick the language at the top.
 en	Listen to the word. Tap the letters in order to fill the boxes. Each letter says its sound. When the word is built, its picture appears. Words you build come back later to build from memory.
+en	Listen: deer. It starts with a different sound. Let’s look again.
+en	Long ago, people used this: Washtub and washboard. What do we use today for the same job?
 en	Look and guess how many. Move the slider or tap − and + (or tap a number), then tap Lock it in. Get close to win a star!
 en	Look at how the pattern repeats, then tap what comes next to fill the empty spaces. Use the buttons at the top to try numbers, grids, mosque tiles and more.
 en	Look at the jars. Count the coins, then tap the jar that has more.
@@ -338,15 +459,20 @@ en	Look at the picture and listen. Tap the letter the word starts with, then tap
 en	Look at the picture, then tap the shadow that matches it!
 en	Look fast: some friends peek out, then hide. Tap the group with the same number. Tap “Peek again” if you need another look.
 en	Look! How many?
+en	Make a bed with area 5 and perimeter (fence) 12.
 en	Make a bed with area 8 and perimeter (fence) 12.
 en	Make it rain! Slide the Sun to warm the sea, then slide the wind to push the cloud over the farm. Then put the water cycle cards in order.
 en	Masjid al-Haram is in Makkah. Tap its country.
 en	Move all 3 discs to the marked peg in 11 moves or fewer.
 en	Move the paddle with your finger or the arrow keys. Tap to launch the ball. Break every tile before your 3 balls run out!
 en	Move the stack to the marked spot. Big ones go at the bottom!
+en	Noon
+en	Not quite: “Baby” comes first.
 en	Not quite: “Harvest the wheat” comes first.
 en	Not that one yet. What has to happen first?
+en	Not there. Find letter B along the bottom, then number 5 up the side.
 en	Not there. Find letter E along the bottom, then number 2 up the side.
+en	Not this one — this is how we do it today. Look again!
 en	On a free day I would rather…
 en	Pick Challenge or Studio. Build a program from blocks like Forward, Turn and Repeat (tap a block to change its number), then press Run. In Challenge, draw over the faint pattern.
 en	Pick Letters or Dates. Drag the basket (or use the arrow keys) to catch the letters of the word in order, or catch the dates and skip the stones.
@@ -391,13 +517,17 @@ en	Pick a puzzle: find the secret price with few guesses, sort the sacks with th
 en	Pick a trip and read the weather. Tap or drag the right clothes and things into the suitcase, then tap Ready to go!
 en	Pick fruits, numbers or letters, then press Start. Move your finger to aim and lift it to drop. Two of the same join into a bigger one — keep them below the line!
 en	Pick the language you want to grow, then tap Water today’s garden. Choose what each word means. Every word you remember grows from a seed into a tree. Come back each day!
+en	Please give me four dates.
 en	Please give me one date.
 en	Press Start, then tap the pictures to hear and play. Swipe or tap the big arrows for more cards. To leave, a grown-up holds ✕.
 en	Pull back anywhere, aim and let go to launch the probe. Gravity bends its path — fly through the gold gate before your probes run out. Keys: ↑↓ aim, ←→ speed, Space launches.
 en	Put each picture in the right basket! pencil
 en	Put the moons in order through the month, starting with the new crescent. Tap a card to place it; tap it again to take it back. Then answer the questions.
+en	Put them in order, smallest first.
 en	Put your finger on the bee and follow the path to the flower. Trace lines, curves and spirals, then the numbers.
+en	Rayan does not have the apples.
 en	Rayan does not have the blue bag.
+en	Rayan does not have the cheese.
 en	Rayan is not 10 years old.
 en	Read the clue and guess the scholar, place or invention. Tap Another clue for help, or tap I know! and pick the answer. Fewer clues give more points.
 en	Read the clue and pick the surah it describes, then press Check. Need help? Open another clue — fewer clues earn more points.
@@ -412,13 +542,18 @@ en	Roll the ball to the star.
 en	Sankore Mosque is in Timbuktu. Tap its country.
 en	Say the pattern out loud from the start, then try again.
 en	Serve one half of the vegetable pizza.
+en	Serve one quarter of the apple pie.
+en	Start at 2. Fly forward 2. Where will it land?
 en	Start at 3. Fly forward 4. Where will it land?
+en	Start at 6. Fly forward 2. Where will it land?
 en	Tap Algeria on the map.
 en	Tap India on the map.
 en	Tap Iran on the map.
+en	Tap Kazakhstan on the map.
 en	Tap Open a new case. Read the case and look at the word. Decide where it came from: tap an answer to hear it, then press Submit.
 en	Tap Pakistan on the map.
 en	Tap Start reading and read the passage silently at your normal speed. Then tap “I finished reading”. Listen, read it again, and answer 3 questions without looking back.
+en	Tap Uzbekistan on the map.
 en	Tap a country in Africa.
 en	Tap a formula, then a coefficient tile (or use ▲ ▼), so both sides have the same atoms. Tap Check balance. Never change the small numbers inside a formula.
 en	Tap a gap, then tap the word that fits. Read the whole sentence before you choose. Fill every gap, then press Submit.
@@ -431,9 +566,12 @@ en	Tap each sound tile and listen. Slide your finger along the line to blend the
 en	Tap lanterns to light them. Make the numbers on the lit lanterns add up to the target, or pick the number they show. Then tap Submit.
 en	Tap or drag dates into the bowl; each one is counted. Tap a date in the bowl to take it back, then tap Give.
 en	Tap or drag the words into the line to make a sentence for the picture. Tap a word in the line to send it back, then tap Check.
+en	Tap square B5.
 en	Tap square E2.
 en	Tap symbols to fill the row, then tap Check. A gold dot means right thing, right place; a ring means right thing, wrong place. Find the secret code!
 en	Tap the arrows to walk the camel to the water. Go around the rocks!
+en	Tap the country whose capital is Abu Dhabi.
+en	Tap the country whose capital is Islamabad.
 en	Tap the country whose capital is Riyadh.
 en	Tap the country whose capital is Tehran.
 en	Tap the letter tiles in the right order to build the word, then press Check. Use Hint if you are stuck. Pick a mode at the top for more ways to spell.
@@ -441,6 +579,10 @@ en	Tap the masjid.
 en	Tap the right basket for each picture, or drag the picture into it. Later, find the one that does not belong.
 en	Tap the tiles to build a plan: step, turn left, turn right, jump. Then tap Run and watch. If the camel goes the wrong way, tap a tile in your plan to remove it and try again.
 en	Tap to set the light, water, soil and warmth, then press Run 7-day test. Change only one thing each time to find what keeps the plant healthy.
+en	The Prophet ﷺ fasted most, outside Ramadan, in…
+en	The Quran is a book that…. Guides us. The Quran calls itself guidance for people.
+en	The answer is: 4
+en	The answer is: Arabic
 en	The cat drinks milk.
 en	The child with the blue bag is younger than Jasur.
 en	The child with the green bag is older than Farid.
@@ -451,6 +593,7 @@ en	The key is 1. Find each secret letter on the dark inner ring and read the let
 en	The number after eight
 en	The number after five
 en	This balloon is red.
+en	This bed is 2 × 5. Cut it into two beds so one of them is 2 × 1.
 en	This bed is 4 × 6. Cut it into two beds so one of them is 4 × 2.
 en	This circle is for red things, that one for fruit. Both? Put it in the middle. Neither? Put it outside.
 en	This house is big.
@@ -461,89 +604,142 @@ en	Watch how the sounds make a word. Then tap the circles to put each sound in i
 en	Watch me first
 en	Water falling from clouds
 en	What comes first: Baby, or Grown-up?
+en	What comes first: Blossom, or Big red apple?
 en	What comes first: Child, or Baby?
+en	What comes first: Elephant, or Cat?
+en	What comes first: Fajr, or Isha?
+en	What comes first: Friday (Jumuʻah), or Tuesday?
 en	What comes first: Grind it into flour, or Plant the wheat?
+en	What comes first: Harvest the wheat, or Bake the bread?
 en	What comes first: Maghrib, or Dhuhr?
 en	What comes first: Pray Fajr, or Go to school?
+en	What comes first: Seed, or Young plant?
+en	What comes first: Sunrise, or Sunset?
 en	What comes first: Wake up and say the dua, or Go to school?
+en	What comes first: Wednesday, or Monday?
 en	What comes next in the pattern?
+en	What do bees make?. Honey. Bees turn nectar from flowers into honey.
 en	What do we call one chapter of the Quran?. Surah. Each chapter is a surah. The Quran has 114 surahs.
+en	What do we call the Quran written down as a book?. Mushaf. A written copy of the Quran is called a Mushaf.
 en	What was the value on 18:00?
+en	What was the value on Mon?
 en	What will a magnet pick up?
 en	Whatever you do to one side, do to the other, and the scale stays level. Take the same weights off both sides, or split both sides into equal groups, until one bag is alone.
+en	Where does the Uzbek word «fikr» come from?
 en	Where does the Uzbek word «hisob» come from?
 en	Where does the Uzbek word «kun» come from?
+en	Where does the Uzbek word «olma» come from?
 en	Where does the Uzbek word «raqam» come from?
 en	Which animal can fly?. A bird. Birds have wings and light, hollow bones.
 en	Which country is Istanbul in? Tap it.
+en	Which country is Madinah in? Tap it.
 en	Which country is Makkah in? Tap it.
 en	Which number is bigger: 1 or 0?. 1
+en	Which number is bigger: 1 or 3?
 en	Which number is bigger: 1 or 4?
 en	Which number is bigger: 2 or 1?
 en	Which number is bigger: 2 or 4?
+en	Which number is bigger: 4 or 1?
 en	Which number is bigger: 5 or 0?
+en	Which number is bigger: 5 or 2?
 en	Which number is bigger: 5 or 3?
+en	Which of these is one of the four sacred months?
 en	Which one rhymes with boat?
+en	Which one rhymes with book?
+en	Which one rhymes with frog?
 en	Which one rhymes with hat?
 en	Which one rhymes with light?
+en	Which one rhymes with nose?
 en	Which surah is named after Prophet Yusuf?. Yusuf. Surah Yusuf (12) tells his story.
 en	Which word comes from the root غ - س - ل?
 en	Will it float or sink? Tap Float or Sink to guess, then tap Drop it in! and watch the water. Then find out why.
+en	Will the basketball float or sink?
 en	Will the glass marble float or sink?
+en	Will the wooden blocks float or sink?
 en	Yes! The pattern repeats.
 en	Yes! hen starts with that sound.
+en	Yes! kite starts with that sound.
+en	Yes! milk starts with that sound.
 en	Yes! papa starts with that sound.
 en	You built “egg”! It goes in your collection.
 en	You found the masjid!
+en	You have $6. The family needs: apples, eggs. Fill the basket without going over.
+en	You have $6. The family needs: milk, lemons. Fill the basket without going over.
 en	You have $6. The family needs: non bread, dates. Fill the basket without going over.
 en	You have $6. The family needs: salt, lemons. Fill the basket without going over.
+en	You landed at 0. Go further right.
 en	Your guess was: Paper clip.
 en	Your guess was: Red + yellow.
 en	al-Azhar is in Cairo. Tap its country.
+en	al-Qarawiyyin is in Fez. Tap its country.
 en	aw
 en	ball. ball
+en	bee. bee
 en	box. box
+en	cake. cake
 en	cat. cat
 en	corn. corn
 en	cow. cow
 en	dog! Yes!
 en	dog. dog
 en	door. door
+en	egg! Well done!
+en	egg. Find the shadow!
 en	egg. egg
 en	fork. fork
+en	fox. fox
+en	gift — Not food!
 en	gift. gift
 en	giving help; useful
+en	hen! Yes!
 en	hen. hen
 en	honey! Well done!
 en	honey. Find the shadow!
 en	it hurts
+en	kite. kite
 en	pain
 en	pencil — Not food!
+en	salt. salt
 en	sea. sea
+en	sun. sun
 en	tea. tea
 en	without a home
 en	without care
 en	without fear
+en	«fikr» comes from Arabic فكر (fikr), “thought”.
 en	«hisob» comes from Arabic حساب (ḥisāb), “counting”.
 en	«kun» comes from the Turkic family: it is Uzbek’s own old word.
+en	«olma» comes from the Turkic family: it is Uzbek’s own old word.
 en	«raqam» comes from Arabic رقم (raqm), “number, digit”.
+en	باب. door. door · بَاب
 en	خروف. sheep. sheep · خَرُوف
 en	طائرة. plane. plane · طَائِرَة
+en	كتكوت
+en	محفظة. purse. purse · مِحْفَظَة
 en	وردة
+ru	10 умножить на сколько будет 100?
+ru	10 умножить на сколько будет 80?
 ru	2 умножить на сколько будет 2?
 ru	3 минус
 ru	9 умножить на сколько будет 90?
 ru	A задаёт высоту волны, D поднимает среднюю линию. Задень все звёзды.
 ru	Masjid al-Haram находится в городе Makkah. Нажми на эту страну.
+ru	Masjid an-Nabawi находится в городе Madinah. Нажми на эту страну.
 ru	Sankore Mosque находится в городе Timbuktu. Нажми на эту страну.
+ru	al-Azhar находится в городе Cairo. Нажми на эту страну.
 ru	al-Qarawiyyin находится в городе Fez. Нажми на эту страну.
+ru	Ассаляму алейкум! Миска фиников стоит $3. Отсчитай ровно $3.
+ru	Ассаляму алейкум, можно вот это? Бутылка молока стоит $3. Отсчитай ровно $3.
 ru	Ассаляму алейкум, можно вот это? Стакан йогурта стоит $2. Отсчитай ровно $2.
+ru	Бабушка печёт хлеб.
 ru	Большое спасибо!
 ru	В каждом ряду и столбце числа от 1 до 4 по разу. Сумма чисел в каждой области равна подсказке.
 ru	В какой стране Istanbul? Нажми на неё.
 ru	В свободный день я лучше…
 ru	Вот план, который работает. Нажми «Пуск» и следи за каждой плиткой.
+ru	Вы сели на 6. Дальше влево.
 ru	Вы сели на 7. Дальше влево.
+ru	Вы сели на 8. Дальше влево.
 ru	Выбери «Буквы» или «Финики». Двигай корзину (или стрелками), лови буквы слова по порядку или лови финики и пропускай камни.
 ru	Выбери «Два игрока» или «Я против компьютера». Двигай ракетку, чтобы отбить мяч (можно стрелками), нажми для подачи. Кто первым наберёт 7 очков — победил!
 ru	Выбери «Задание» или «Студию». Собери программу из блоков «Вперёд», «Направо», «Налево» и «Повторить», нажми на блок, чтобы изменить число, затем «Запуск». В задании перо должно пройти по бледному узору.
@@ -590,8 +786,12 @@ ru	Выбери язык, потом занятие. Нажми, чтобы по
 ru	Выбери язык. Нажимай на слова в правильном порядке, чтобы собрать фразу. Нажми на слово в строке, чтобы вернуть его; золотые слова уже на месте.
 ru	Вызови дождь! Двигай ползунок Солнца, чтобы нагреть море, потом ползунок ветра, чтобы пригнать тучу к ферме. Затем расставь карточки круговорота воды по порядку.
 ru	Где автобусная остановка?
+ru	Где туалет?
 ru	Да! «картина» начинается с этого звука.
+ru	Да! «кошка» начинается с этого звука.
 ru	Да! «мяч» начинается с этого звука.
+ru	Да! «обезьяна» начинается с этого звука.
+ru	Да! Узор повторяется.
 ru	Дай мне, пожалуйста, четыре финика.
 ru	Двигай параболу: h сдвигает влево-вправо, k — вверх-вниз.
 ru	Двигай ракетку пальцем или стрелками. Нажми, чтобы запустить мяч. Разбей все плитки, пока не кончились 3 мяча!
@@ -602,26 +802,35 @@ ru	Доставь посылку со склада 🏠 в лавку 📦. На
 ru	Загадочная фигура! Заполни её всеми 7 деталями. Перетащи каждую деталь на её место.
 ru	Загорится ли лампа, если в промежутке деревянная линейка?
 ru	Загорится ли лампа, если в промежутке пластиковый стакан?
+ru	Загорится ли лампа, если в промежутке фольга?
 ru	Зажги фонарики, которые в сумме дают 7.
 ru	Закончи узор так, чтобы пунктир стал осью симметрии (зеркалом).
 ru	Закрашивай клетки по числам. Каждое число — это ряд закрашенных клеток подряд, по порядку.
+ru	Здесь на холме стояла обсерватория Улугбека.
 ru	Из пункта «Танжер» — куда дальше? Здесь находится аль-Азхар — центр знаний, основанный в 970 году. Сегодня это столица Египта. Направление: восток.
 ru	Иншаллах, увидимся завтра.
+ru	К десяти годам я выучил Коран и многое из литературы. Потом я изучал логику, математику и медицину, и к шестнадцати годам другие врачи приходили читать медицину со мной. Одну книгу по философии я прочитал сорок раз и всё равно не понял, пока книготорговец на рынке не продал мне за три дирхама короткий комментарий — и тогда всё стало ясно. Когда правитель Бухары заболел, я помог его лечить, и в награду он открыл мне свою большую библиотеку, где для каждой науки была своя комната.
 ru	Каждая игрушка задаёт вопрос. Фигуры: нажми на кусочек, потом на место, куда он идёт. Бусины: нажми на следующую бусину. Горки: попробуй горки и скажи, с какой мяч укатился дальше всех.
 ru	Каждая картинка или подсказка — это слово. Нажми на клетку, потом нажимай или печатай буквы. Заполни все клетки и нажми «Проверить»!
+ru	Какое значение было в 18:00?
 ru	Какое значение было в 21:00?
 ru	Какое значение было в Вс?
+ru	Какое значение было в Пт?
 ru	Какой месяц идёт сразу после Рамадана?
 ru	Какой месяц назван в честь весны?
 ru	Карим младше, чем тот, у кого морковь.
 ru	Карим, Камила и Рустам пошли на пикник в парк. Узнай для каждого ребёнка: еда и возраст. У двух детей не бывает одинаковых.
 ru	Ключ — 1. Найди каждую тайную букву на тёмном внутреннем кольце и прочитай букву над ней. Напиши сообщение.
+ru	Ключ — 3. Найди каждую тайную букву на тёмном внутреннем кольце и прочитай букву над ней. Напиши сообщение.
+ru	Ключ — 4. Найди каждую тайную букву на тёмном внутреннем кольце и прочитай букву над ней. Напиши сообщение.
 ru	Кто я?
 ru	Кто, скорее всего, написал этот источник?
 ru	Куда поставить новое событие? Нажми на промежуток в линии.
 ru	Купец загадал цену от 1 до 32 динаров. Назови цену, и он скажет «больше» или «меньше». Найди её не более чем за 8 вопросов.
 ru	Можно войти?
 ru	Можно ли получить зелёную краску?
+ru	Можно ли растопить лёд быстрее?
+ru	Моя родина, Фергана, — небольшая страна в кольце гор, через которую течёт река Сыр. Её плоды чудесны: дыни Ахси славятся, а гранаты и абрикосы превосходны. Я стал её правителем в двенадцать лет, когда умер мой отец. Позже я потерял родину и после многих лет борьбы завоевал земли в Индостане. Здесь я до сих пор скучаю по дыням и винограду родного края.
 ru	Моё имя указывает на Хорезм — землю вокруг Хивы в нынешнем Узбекистане.
 ru	Мы играем в футбол.
 ru	Нажимай или перетаскивай слова в строку, чтобы составить предложение к картинке. Нажми слово в строке, чтобы убрать его, потом нажми «Проверить».
@@ -637,8 +846,10 @@ ru	Нажми «Начать чтение» и прочитай текст пр�
 ru	Нажми «Начать», потом нажимай на картинки, чтобы слушать и играть. Листай или нажимай большие стрелки, чтобы увидеть другие карточки. Чтобы выйти, взрослый удерживает ✕.
 ru	Нажми «Открыть новое дело». Прочитай задание и посмотри на слово. Реши, откуда оно пришло: нажми ответ, чтобы услышать его, потом нажми «Ответить».
 ru	Нажми клетку C4.
+ru	Нажми клетку E2.
 ru	Нажми на зеркало, чтобы повернуть его. Направь солнечный луч к фонарю!
 ru	Нажми на карте: Иран.
+ru	Нажми на карте: Саудовская Аравия.
 ru	Нажми на карте: Узбекистан.
 ru	Нажми на клетку, потом на символ (или перетащи символ в клетку). Заполни сетку: каждый символ по разу в каждой строке, столбце и блоке.
 ru	Нажми на клетку, потом на число. В каждой строке и столбце каждое число встречается один раз, а числа в каждой выделенной группе дают её подсказку.
@@ -646,45 +857,64 @@ ru	Нажми на нужную корзину для каждой картин�
 ru	Нажми на пропуск, потом на подходящее слово. Прочитай всё предложение, прежде чем выбрать. Заполни все пропуски и нажми «Отправить».
 ru	Нажми на страну в Азия.
 ru	Нажми на страну, столица которой — Abu Dhabi.
+ru	Нажми на страну, столица которой — Ankara.
 ru	Нажми на страну, столица которой — Kuwait City.
 ru	Нажми на страну, столица которой — Riyadh.
+ru	Нажми на страну, столица которой — Tehran.
 ru	Нажми на стрелку, чтобы покатить мяч. Он катится, пока во что-то не упрётся. Доберись до звезды. Песок останавливает мяч, тяжёлый ящик сдвигается на одну клетку, а шарик лопается.
 ru	Нажми на формулу, потом на плитку-коэффициент (или ▲ ▼), чтобы атомов с обеих сторон было поровну. Нажми «Проверить». Не меняй маленькие индексы внутри формулы.
 ru	Нажми число, потом знак, потом другое число, чтобы их соединить. Продолжай, пока не получишь нужное число, используя каждую карточку один раз. Застрял? Нажми «Отменить» или «Подсказка».
+ru	Нажми: колодец.
 ru	Нажми: пальмовая роща.
 ru	Наклон верный. Сдвинь прямую вверх или вниз (измени b), чтобы задеть все звёзды.
 ru	Не совсем: «Вторник» — раньше.
 ru	Не совсем: «Маленькое зелёное яблоко» — раньше.
+ru	Не совсем: «Младенец» — раньше.
 ru	Не там. Найди букву C внизу, потом цифру 4 сбоку.
+ru	Не там. Найди букву E внизу, потом цифру 2 сбоку.
 ru	Нодир старше, чем Лайло.
 ru	Нодир, Лайло и Раян пошли на пикник в парк. Узнай для каждого ребёнка: рюкзак и возраст. У двух детей не бывает одинаковых.
+ru	Нодир, Рания и Нилуфар поехали на школьную экскурсию. Узнай для каждого ребёнка: игрушка. У двух детей не бывает одинаковых.
+ru	Ночь предопределения — в последние десять ночей какого месяца?
+ru	Одна из первых моих мастерских в Багдаде открылась около 794 года.
 ru	Отвечай на каждый пример с помощью цифровой клавиатуры. С 9 лет сначала нажми «Уверен» или «Не уверен». Таймер по желанию: нажми, чтобы скрыть его. Твой график сравнивает тебя только с тобой.
 ru	Первая змейка уже на дорожке. Выбери змейку, которая присоединится к ней и дотянется ровно до фрукта. Если змейка слишком длинная, выбери, сколько бусин отрезать. Застрял — нажми «Подсказка».
+ru	Первый месяц года по хиджре —
+ru	Передай, пожалуйста, хлеб.
 ru	Перенеси 3 дисков на отмеченный стержень не больше чем за 11 ходов.
 ru	Перетаскивай большие кусочки в картинку. Нажми на кусочек, чтобы увидеть, куда он идёт. Собери всю картинку!
 ru	Перетаскивай фигуры в картинку, пока она не заполнится.
 ru	Перетащи каждую картинку в нужную корзину или нажми на картинку, а потом на корзину. Вверху можно выбрать режим «Что лишнее».
 ru	Перетащи каждую страну на её место на карте или нажми на страну, а потом на карту. Собери всю карту, чтобы победить!
 ru	Повтори настоящее путешествие Ибн Баттуты. Читай подсказки и нажимай на карте следующую остановку. Кнопки + и − меняют масштаб. Пройди все остановки до конца.
+ru	Подайте 3 четвёртых торта.
 ru	Подайте одна вторая лепёшки.
 ru	Подайте одна вторая финикового пирога.
 ru	Подайте одна четвёртая овощной пиццы.
 ru	Подайте одна четвёртая торта.
 ru	Пока не эта. Что должно случиться раньше?
 ru	Покупатель просит 400 g фиников. Поставь гири на правую чашу.
+ru	Положи каждую картинку в нужную корзинку! апельсин
 ru	Положи каждую картинку в нужную корзинку! карандаш
 ru	Положи каждую картинку в нужную корзинку! лимон
+ru	Помоги растению «Мята» вырасти здоровым. Измени одно условие и проведи опыт на 7 дней.
 ru	Помоги растению «Рис» вырасти здоровым. Измени одно условие и проведи опыт на 7 дней.
 ru	Поплывёт или утонет? Нажми «Плавает» или «Тонет», потом «Бросай в воду!» и смотри. Потом узнай, почему.
+ru	Последний месяц года по хиджре —
 ru	Послушай вопрос. Нажимай на клетки, чтобы положить финики в рамку или посчитать их, или выбери верное число. Потом нажми «Проверить» или «Готово».
+ru	Послушай ещё: следующий звук не «д». Попробуй другую букву.
+ru	Послушай ещё: следующий звук не «й». Попробуй другую букву.
 ru	Послушай ещё: следующий звук не «к». Попробуй другую букву.
 ru	Послушай ещё: следующий звук не «м». Попробуй другую букву.
 ru	Послушай ещё: следующий звук не «о». Попробуй другую букву.
+ru	Послушай ещё: следующий звук не «ё». Попробуй другую букву.
 ru	Послушай звук. Нажми на картинку, которая начинается с этого звука. Дети постарше потом обводят букву пальцем. Каждый верный ответ сажает цветок.
 ru	Послушай слово и нажми на его картинку. Нажми на динамик, чтобы услышать ещё раз. Язык можно выбрать вверху.
 ru	Послушай слово. Нажимай на буквы по порядку, чтобы заполнить окошки. Каждая буква говорит свой звук. Когда слово собрано, появляется картинка. Собранные слова потом вернутся, чтобы собрать их по памяти.
 ru	Послушай: «кошка». Это слово начинается с другого звука. Посмотрим ещё раз.
 ru	Послушай: «лошадь». Это слово начинается с другого звука. Посмотрим ещё раз.
+ru	Послушай: «мяч». Это слово начинается с другого звука. Посмотрим ещё раз.
+ru	Послушай: «яблоко». Это слово начинается с другого звука. Посмотрим ещё раз.
 ru	Посмотри и угадай, сколько. Двигай ползунок или нажимай − и + (или выбери число), потом нажми «Готово». Угадаешь близко — получишь звезду!
 ru	Посмотри на баночки. Посчитай монетки и нажми на баночку, где их больше.
 ru	Посмотри на картинку и впиши слово.
@@ -696,6 +926,7 @@ ru	Поставь палец на пчёлку и веди её по дорож�
 ru	Построй свою головоломку. Выбери деталь и нажми на клетку. Ластиком убери деталь.
 ru	Потяни назад в любом месте, прицелься и отпусти, чтобы запустить зонд. Гравитация изгибает путь — пролети через золотые ворота, пока не кончились зонды. Клавиши: ↑↓ угол, ←→ скорость, пробел — запуск.
 ru	Проведи от одного острова к другому (или нажми два острова), чтобы построить мост; нажми ещё раз для двойного моста. У каждого острова столько мостов, сколько его число, и все должны быть связаны.
+ru	Проговори узор с начала вслух и попробуй снова.
 ru	Прочитай вопрос. Угадай, что будет. Потом попробуй хотя бы два способа и понаблюдай. Ответь на вопрос, и результат попадёт в твой дневник природы.
 ru	Прочитай источник как историк и найди подсказки. Затем нажми «Ответить на вопросы»: кто написал, когда, зачем и чего может не хватать. Выбери ответ и нажми «Ответить».
 ru	Прочитай подсказку и выбери суру, о которой она говорит, затем нажми «Проверить». Нужна помощь? Открой ещё одну подсказку — чем меньше подсказок, тем больше очков.
@@ -713,15 +944,25 @@ ru	Рыба медленно плывёт.
 ru	С какой горки мяч укатится дальше всех? Попробуй!
 ru	Свободная сборка: попробуй собрать все элементы от 1 до 20. Какие из них стабильны?
 ru	Сделай грядку площадью 12 и периметром (забором) 14.
+ru	Сделай грядку площадью 4 и периметром (забором) 8.
 ru	Сделай одну грядку площадью 3 клеток.
+ru	Сделай одну грядку площадью 4 клеток.
 ru	Сделай одну грядку площадью 5 клеток.
 ru	Сделай прямоугольник площадью 12 клеток.
 ru	Сделай прямоугольник площадью 4 клеток.
+ru	Сделай прямоугольник площадью 8 клеток.
 ru	Сколько атомов Cl в 3 NaCl?
+ru	Сколько атомов Cl в Cl2?
 ru	Сколько атомов Cl в HCl?
+ru	Сколько атомов Cu в 3 Cu?
+ru	Сколько атомов H в H2?
 ru	Сколько атомов K в K?
 ru	Сколько атомов O в 3 MgO?
+ru	Сколько атомов S в 4 SO3?
+ru	Сколько нейтронов в F-19?
+ru	Сколько протонов в атоме элемента Кислород?
 ru	Сколько протонов в атоме элемента Фтор?
+ru	Сколько стоят яблоки?
 ru	Слушай и нажимай
 ru	Слушай каждое задание и нажимай нужную клетку на карте. Клетка называется сначала буквой, потом цифрой, например B3. Иди по шагам компаса и откопай клад!
 ru	Смотри быстро: друзья выглядывают и прячутся. Нажми на группу с таким же числом. Нажми «Ещё взгляд», если нужно посмотреть снова.
@@ -731,16 +972,21 @@ ru	Сначала прочитай вопрос вверху, потом чит�
 ru	Сначала расставь басню по порядку и выбери её краткий пересказ. Потом собери свою историю: выбери место и животное для каждой сцены, добавь блоки «сказать», «идти», «прыгнуть». Нажми «Текст кода», чтобы увидеть и изменить код. Нажми «Показать», чтобы посмотреть.
 ru	Сначала сделай грядку: нажми на клетки земли.
 ru	Сначала смотри и слушай: «Это…». Потом нажми на нужную картинку. Потом выбери нужное слово. В конце взрослый поможет найти что-нибудь дома.
+ru	Собери вещи: Ташкент, январь. Днём около 6 °C (43 °F), ночью −3 °C (27 °F). В основном сухо. Часто бывает снег.
 ru	Собери из деталей: башня. Перетащи каждую деталь на её место.
 ru	Собери из деталей: квадрат. Перетащи каждую деталь на её место.
 ru	Собери из деталей: лодка. Перетащи каждую деталь на её место.
+ru	Собери нейтральный атом Бериллий-9.
 ru	Собери нейтральный атом Бор-11.
 ru	Собери нейтральный атом Углерод-12.
 ru	Соедини слова: Русский и English
 ru	Старт с 2. Лети вперёд на 1. Где ракета сядет?
 ru	Старт с 2. Лети вперёд на 4. Где ракета сядет?
+ru	Старт с 4. Лети вперёд на 1. Где ракета сядет?
 ru	Старт с 6. Лети вперёд на 4. Где ракета сядет?
 ru	Твоя догадка: Красная + жёлтая.
+ru	Твоя догадка: На солнце.
+ru	Твоя догадка: Скрепка.
 ru	Тому, у кого зелёный рюкзак, 13 лет.
 ru	Тому, у кого сыр, не 9 лет.
 ru	Тот, у кого морковь, старше, чем Рустам.
@@ -749,52 +995,84 @@ ru	У Камилы — не чай.
 ru	У Карима — либо морковь, либо мёд.
 ru	У Малики — либо компот, либо сок.
 ru	У Малики — не компот.
+ru	У Нилуфар — пазл.
 ru	У Нодира — не зелёный рюкзак.
+ru	У Нодира — не кубики.
 ru	У Нодира — не оранжевый рюкзак.
 ru	У какого элемента 4 протонов?
+ru	У тебя $6. Семье нужно: йогурт, лепёшка. Наполни корзину и не превысь бюджет.
 ru	У тебя $6. Семье нужно: йогурт, яйца. Наполни корзину и не превысь бюджет.
 ru	У тебя $6. Семье нужно: лепёшка, лимоны. Наполни корзину и не превысь бюджет.
+ru	У тебя $6. Семье нужно: яблоки, лимоны. Наполни корзину и не превысь бюджет.
+ru	У тебя 6 фиников. Ты даёшь 2 соседу. Сколько осталось?
 ru	У тебя 8 фиников. Ты даёшь 2 соседу. Сколько осталось?
 ru	У тебя 8 фиников. Ты даёшь 3 соседу. Сколько осталось?
 ru	У частицы 10 протонов и 13 электронов. Каков её заряд?
 ru	У частицы 10 протонов и 7 электронов. Каков её заряд?
+ru	У частицы 4 протонов и 3 электронов. Каков её заряд?
 ru	Угадай слово из 5 букв за шесть попыток. Набери слово и нажми «Ввод». Зелёная — буква на своём месте. Золотая — есть в слове, но в другом месте. Серая — такой буквы нет.
+ru	Уравняй: Калий и хлор. Поставь коэффициент перед каждой формулой, чтобы атомов слева и справа было поровну.
 ru	Уравняй: Нагревание известняка (уже уравнено?). Поставь коэффициент перед каждой формулой, чтобы атомов слева и справа было поровну.
+ru	Уравняй: Получение оксида серы(VI). Поставь коэффициент перед каждой формулой, чтобы атомов слева и справа было поровну.
 ru	Уравняй: Разложение пероксида водорода. Поставь коэффициент перед каждой формулой, чтобы атомов слева и справа было поровну.
 ru	Учи слова, которые часто встречаются в Коране. Прочитай каждое арабское слово и его значение, нажми «Слушать», затем начни тест и выбери верное значение.
 ru	Через меня проходит пролив Босфор.
 ru	Читай подсказки. В таблицах нажми на клетку один раз — ✕ (нет), два раза — ✓ (да). Когда у каждого имени есть ✓, нажми «Отправить». У тебя 3 попытки.
 ru	Что было раньше: Аср или Иша?
+ru	Что было раньше: Бабочка или Гусеница?
 ru	Что было раньше: Большое красное яблоко или Маленькое зелёное яблоко?
+ru	Что было раньше: Вода или Лёд?
+ru	Что было раньше: Завтракаю или Просыпаюсь и читаю дуа?
 ru	Что было раньше: Иду в школу или Просыпаюсь и читаю дуа?
 ru	Что было раньше: Куколка или Яйцо?
 ru	Что было раньше: Маленькое зелёное яблоко или Большое красное яблоко?
 ru	Что было раньше: Пятница (Джума) или Вторник?
+ru	Что было раньше: Ребёнок или Младенец?
+ru	Что было раньше: Сеют пшеницу или Мелют муку?
+ru	Что было раньше: Сеют пшеницу или Пекут хлеб?
+ru	Что дальше в узоре?
 ru	Что делаешь с одной стороной, делай и с другой — тогда весы останутся ровными. Снимай одинаковые гири с обеих сторон или дели обе стороны на равные группы, пока один мешок не останется один.
+ru	Что притянет магнит?
 ru	Что рифмуется со словом вода?
+ru	Что рифмуется со словом гайка?
 ru	Что рифмуется со словом мишка?
 ru	Что рифмуется со словом телефон?
 ru	Что рифмуется со словом тучка?
 ru	Что рифмуется со словом цветок?
 ru	Что рифмуется со словом шкаф?
+ru	Что рифмуется со словом ёлка?
+ru	Что я такое?
 ru	Шаг 1 из 4: перенеси диски (1) на отмеченный стержень за наименьшее число ходов.
+ru	Эта грядка 2 × 5. Разрежь её на две так, чтобы одна была 2 × 2.
 ru	Это мой папа.
+ru	Это слишком дорого.
+ru	Этот арбуз сладкий.
+ru	Этот круг — для зелёных, тот — для растений. Подходит в оба? Клади в середину. Ни в один? Клади снаружи.
 ru	Этот круг — для коричневых, тот — для фруктов. Подходит в оба? Клади в середину. Ни в один? Клади снаружи.
 ru	Этот предмет (деревянные кубики) поплывёт или утонет?
+ru	Этот предмет (палочка) поплывёт или утонет?
 ru	Этот предмет (шарик для пинг-понга) поплывёт или утонет?
+ru	Я был большой остановкой на Великом шёлковом пути.
 ru	Я ем яблоко.
 ru	Я написал это как введение к своей истории мира. Многие историки переписывают сообщения, даже не спрашивая, возможны ли они, поэтому я объясняю, как проверять сообщение тем, что мы знаем об устройстве общества. Жители пустыни выносливы и связаны сильным чувством сплочённости — я называю его «асабийя». Оно помогает им прийти к власти и основать государство. Но через несколько поколений лёгкой городской жизни правители привыкают к роскоши, сплочённость слабеет, и государство приходит в упадок — часто примерно за три поколения.
 ru	Я не писал эту книгу, пока не объехал земли ислама и не встретился с учёными, купцами и простыми людьми. Я описываю каждую область: её города и расстояния, воду, пищу и плоды, деньги, меры и весы, обычаи её жителей. Если я видел что-то сам, я так и говорю; если только слышал — отмечаю это и оставляю лишь то, в чём сходились надёжные люди. Путешествия дорого мне обошлись: я бывал болен, бывал беден, а однажды меня даже заподозрили в шпионаже.
+ru	Я пришло в мусульманский мир из Китая.
 ru	Я работал в Доме мудрости — большом центре науки.
+ru	апельсин — Большое!
+ru	воздушный змей! Да!
 ru	волк. волк
+ru	гайка
 ru	дверь. дверь
 ru	дом. дом
 ru	здание! Молодец!
 ru	здание. Найди тень!
 ru	зонт. зонт
+ru	им покрывают дерево, чтобы оно блестело
 ru	карандаш — Не еда!
+ru	картина. картина
 ru	кирпич. кирпич
 ru	когда кто-то приходит
+ru	лак
 ru	лев. лев
 ru	лимон — Жёлтое!
 ru	маленький город
@@ -809,26 +1087,39 @@ ru	сок. сок
 ru	соль. соль
 ru	соревнование по плаванию
 ru	сыр. сыр
+ru	утка! Да!
+ru	утка. Найди тень!
 ru	флаг. флаг
 ru	чай. чай
 ru	чашка
 ru	человек, который ловит рыбу
+ru	ёж. ёж
 uz	0 dan boshlang. oldinga 2 uching. Qayerga qoʻnadi?
 uz	0 dan boshlang. oldinga 3 uching. Qayerga qoʻnadi?
+uz	1+
+uz	1-h. kuni qiymat qancha edi?
 uz	1/4-qadam: 1 ta diskni eng kam yurishda belgilangan qoziqqa oʻtkaz.
 uz	2 HCl da nechta Cl atomi bor?
 uz	2 MgO da nechta O atomi bor?
+uz	2 NO da nechta N atomi bor?
+uz	2 Na2SO4 da nechta Na atomi bor?
+uz	2 karra nechchi 16 boʻladi?
 uz	2 karra nechchi 4 boʻladi?
 uz	3 Mg(OH)2 da nechta Mg atomi bor?
+uz	3 O2 da nechta O atomi bor?
 uz	3 dan boshlang. oldinga 3 uching. Qayerga qoʻnadi?
+uz	3 dan boshlang. oldinga 4 uching. Qayerga qoʻnadi?
 uz	3 ta diskni belgilangan qoziqqa 11 yoki undan kam yurishda oʻtkaz.
 uz	4 K da nechta K atomi bor?
+uz	4 dan boshlang. oldinga 4 uching. Qayerga qoʻnadi?
 uz	5 harfli soʻzni oltita urinishda top. Soʻz yoz va «Kiritish»ni bos. Yashil — toʻgʻri harf, toʻgʻri joyda. Sariq — soʻzda bor, boshqa joyda. Kulrang — soʻzda yoʻq.
 uz	A toʻlqin balandligini, D oʻrta chiziqni belgilaydi. Har bir yulduzga tekkizing.
 uz	Anjir sogʻlom oʻsishiga yordam bering. Bitta narsani oʻzgartiring va 7 kunlik sinovni boshlang.
 uz	Ariga gulga uchishga yordam ber. Barmogʻing bilan yuqoriga chiquvchi chiziq boʻylab yur.
 uz	Assalomu alaykum! Bir bosh uzum narxi $5. Aniq $5 sanab bering.
 uz	Assalomu alaykum! Meni onam bozorga yubordi. Bitta tarvuz narxi $5. Aniq $5 sanab bering.
+uz	Assalomu alaykum! Uchta limon narxi $3. Aniq $3 sanab bering.
+uz	Assalomu alaykum, shuni olsam boʻladimi? Bitta tarvuz narxi $3. Aniq $3 sanab bering.
 uz	Avtobus bekati qayerda?
 uz	Avval masalni tartibga keltiring va qisqa mazmunini tanlang. Soʻng hikoyangizni yarating: har bir sahna uchun joy va hayvon tanlang, «ayt», «yur», «sakra» kabi bloklarni qoʻshing. Kodni koʻrish va tahrirlash uchun «Matnli kod»ni bosing. Tomosha qilish uchun «Koʻrsatish»ni bosing.
 uz	Avval meni kuzating
@@ -844,6 +1135,7 @@ uz	Barmogʻingizni ariga qoʻying va yoʻl boʻylab gulgacha yuring. Chiziqlar, 
 uz	Basketbol toʻpi suzadimi yoki choʻkadimi?
 uz	Be-9 da nechta neytron bor?
 uz	Berilliy (Be)
+uz	Berilliy atomida nechta proton bor?
 uz	Binafsha sumkasi bor bola toʻq sariq sumkasi bor boladan kichik.
 uz	Bir tomonga nima qilsangiz, ikkinchisiga ham shuni qiling, shunda tarozi teng qoladi. Ikkala tomondan bir xil toshlarni oling yoki ikkala tomonni teng guruhlarga boʻling, toki bitta xalta yolgʻiz qolguncha.
 uz	Birinchi ilon yoʻlda turibdi. Unga ulanib, aynan mevaga yetadigan ilonni tanlang. Ilon juda uzun boʻlsa, nechta munchoqni kesishni tanlang. Qiynalsangiz «Yordam»ni bosing.
@@ -856,12 +1148,18 @@ uz	Boʻlaklardan tuya yasang. Har bir boʻlakni oʻz joyiga suring.
 uz	Boʻsh joyni bosing, keyin unga mos soʻzni bosing. Tanlashdan oldin butun gapni oʻqing. Hamma boʻsh joylarni toʻldirib, «Topshirish»ni bosing.
 uz	Boʻsh kunimda men…
 uz	Boʻshliqda folga boʻlsa, chiroq yonadimi?
+uz	Boʻshliqda oʻchirgʻich boʻlsa, chiroq yonadimi?
 uz	Boʻshliqda qogʻoz boʻlsa, chiroq yonadimi?
+uz	Boʻshliqda qoshiq boʻlsa, chiroq yonadimi?
 uz	Boʻshliqda yogʻoch chizgʻich boʻlsa, chiroq yonadimi?
 uz	Bu boʻlaklardan kvadrat yasay olasizmi?
+uz	Bu doira yashillar uchun, u doira oʻyinchoqlar uchun. Ikkalasi hammi? Oʻrtaga qoʻy. Hech biri emasmi? Tashqariga.
 uz	Bu gul pushti.
 uz	Bu manbani kim yozgan boʻlishi ehtimoli koʻproq?
+uz	Bu mening otam.
 uz	Bu poliz 2 × 5. Uni ikkiga boʻling: biri 2 × 3 boʻlsin.
+uz	Bu poliz 3 × 5. Uni ikkiga boʻling: biri 3 × 4 boʻlsin.
+uz	Buvim non yopyapti.
 uz	Dilnoza Nodirdan katta.
 uz	Dilnozada toʻq sariq sumka yoʻq.
 uz	Dilnozada yo toʻq sariq sumka, yo binafsha sumka bor.
@@ -871,8 +1169,12 @@ uz	Faridda yo-yo bor.
 uz	Fonarlarni yoqish uchun ularni bosing. Yoniq fonarlardagi sonlar yigʻindisi kerakli songa teng boʻlsin yoki ular koʻrsatgan sonni tanlang. Soʻng «Javob berish»ni bosing.
 uz	Formulani bosing, keyin koeffitsiyent plitkasini bosing (yoki ▲ ▼), toki ikki tomonda atomlar bir xil boʻlsin. «Tenglikni tekshirish»ni bosing. Formuladagi kichik raqamlarni oʻzgartirmang.
 uz	Gapni oʻqing, keyin unga mos rasmni bosing va «Tekshirish»ni bosing. Soʻzni oʻqiy olmayapsizmi? Uni bosib eshiting.
+uz	Great Mosque of Kairouan — Kairouan shahrida. Uning davlatini bosing.
+uz	H2O da nechta H atomi bor?
+uz	Ha! baliq shu tovush bilan boshlanadi.
 uz	Ha! olma shu tovush bilan boshlanadi.
 uz	Ha! qoʻl shu tovush bilan boshlanadi.
+uz	Ha! toj shu tovush bilan boshlanadi.
 uz	Hali bu emas. Avval nima boʻlishi kerak?
 uz	Har bir davlatni xaritadagi oʻrniga suring yoki davlatni, soʻng xaritani bosing. Yutish uchun butun xaritani toʻldiring!
 uz	Har bir misolga raqamlar paneli bilan javob bering. 9 yoshdan kattalar avval «Ishonchim komil» yoki «Ishonchim yoʻq»ni bosadi. Taymer ixtiyoriy: yashirish uchun bosing. Jadvalingiz sizni faqat oʻzingiz bilan solishtiradi.
@@ -884,15 +1186,20 @@ uz	Har bir rasmni toʻgʻri savatga sur yoki avval rasmni, keyin savatni bos. Or
 uz	Har bir topshiriqni tingla va xaritadagi toʻgʻri katakni bos. Katak avval harfi, keyin raqami bilan ataladi, masalan B3. Xazinani qazib olish uchun kompas qadamlari boʻyicha yur!
 uz	Har bir tovush plitkasini bosing va tinglang. Tovushlarni soʻzga qoʻshish uchun barmogʻingizni chiziq boʻylab suring, keyin toʻgʻri rasmni bosing.
 uz	Harfni bosing: uni eshiting va chizing.
+uz	Hijriy yilning birinchi oyi qaysi?
 uz	Ibn Battutaning haqiqiy sayohatini kuzating. Ishoralarni oʻqing, keyin xaritada keyingi bekatni bosing. Kattalashtirish uchun + va − dan foydalaning. Sayohatni tugatish uchun har bir bekatga yeting.
 uz	Ishoralarni oʻqing. Jadvalda katakni bir marta bossangiz ✕ (yoʻq), ikki marta bossangiz ✓ (ha). Har bir ismda ✓ boʻlgach, «Yuborish»ni bosing. 3 ta urinish bor.
 uz	Ishorani oʻqing va olim, joy yoki ixtironi toping. Yordam uchun «Yana ishora»ni bosing yoki «Bilaman!»ni bosib javobni tanlang. Ishora qancha kam boʻlsa, ball shuncha koʻp.
 uz	Ishorani oʻqing va u qaysi surani bildirishini tanlang, soʻng «Tekshirish»ni bosing. Yordam kerakmi? Yana bir ishorani oching — ishora qancha kam boʻlsa, ball shuncha koʻp.
 uz	Istalgan joydan orqaga torting, moʻljal oling va zondni uchirish uchun qoʻyib yuboring. Tortishish yoʻlni egadi — zondlar tugamasidan oltin darvozadan oʻting. Tugmalar: ↑↓ yoʻnalish, ←→ tezlik, Space uchirish.
+uz	Istanbul qaysi davlatda? Uni bosing.
+uz	Jasur, Rustam va Lina bogʻda piknikka chiqishdi. Har bir bolaning sumka toping. Ikki bolada bir xil narsa boʻlmaydi.
+uz	Jasurda binafsha sumka bor.
 uz	Jumboqni tanlang: yashirin narxni kam taxmin bilan toping, qoplarni tarozida saralang yoki eng tez yetkazish yoʻlini topish uchun yoʻllarni bosing. Maqsaddan oshib keting!
 uz	Kalit — 1. Har bir maxfiy harfni ichki qora halqadan toping va ustidagi harfni oʻqing. Xabarni yozing.
 uz	Kalit — 2. Har bir maxfiy harfni ichki qora halqadan toping va ustidagi harfni oʻqing. Xabarni yozing.
 uz	Kalit — 3. Har bir maxfiy harfni ichki qora halqadan toping va ustidagi harfni oʻqing. Xabarni yozing.
+uz	Kalit — 5. Har bir maxfiy harfni ichki qora halqadan toping va ustidagi harfni oʻqing. Xabarni yozing.
 uz	Kamila, Dilnoza va Nodir kutubxonada uchrashishdi. Har bir bolaning sumka va yosh toping. Ikki bolada bir xil narsa boʻlmaydi.
 uz	Kamilada non bor.
 uz	Karimda pishloq yoʻq.
@@ -908,6 +1215,7 @@ uz	Kutubxona
 uz	Limonad va yo-yo bitta bolada.
 uz	Lina, Farid va Sabina shanba kunini buvisi va bobosinikida oʻtkazishdi. Har bir bolaning ichimlik va oʻyinchoq toping. Ikki bolada bir xil narsa boʻlmaydi.
 uz	Linada yo sharbat, yo limonad bor.
+uz	Loviya sogʻlom oʻsishiga yordam bering. Bitta narsani oʻzgartiring va 7 kunlik sinovni boshlang.
 uz	Madinah qaysi davlatda? Uni bosing.
 uz	Makkah qaysi davlatda? Uni bosing.
 uz	Mana ishlaydigan reja. «Boshlash»ni bosing va har bir plitkani kuzating.
@@ -918,7 +1226,10 @@ uz	Matematika yoki Soʻzlarni tanlang. Karvonni toʻgʻri javobli darvozaga kiri
 uz	Matnni oʻqing va savolga toʻgʻri javobni bosing. Soʻng buni isbotlovchi gapni bosing va «Topshirish»ni bosing.
 uz	Men 1304-yilda Marokashning Tanja shahrida tugʻilganman.
 uz	Men 21 yoshimda hajga yoʻl oldim va qariyb 30 yil sayohat qildim.
+uz	Men 870-yilda Samarqand yaqinidagi qishloqda vafot etganman.
 uz	Men 973-yilda Xorazmda tugʻilganman.
+uz	Men Hindiston xalqining ilmlari va eʼtiqodlarini raqiblari aytganidek emas, balki ularning oʻzlari qanday taʼriflasa, shunday tasvirlashga harakat qildim. Bu oson ish emas edi. Ularning tili — sanskrit boy va qiyin, bir narsaning koʻp nomi boʻlishi mumkin. Ularning olimlari oʻz kitoblarini begona odamga berishni xohlamasdi, shuning uchun men tilni oʻrganishim, kitob toʻplashim va ustoz topishim kerak boʻldi. Men oʻquvchilar oʻzlari hukm chiqarishi uchun ularning oʻz yozuvlaridan iqtibos keltiraman va gʻoyalarini yunonlarniki bilan solishtiraman.
+uz	Men Islom yurtlarini kezib, olimlar, savdogarlar va oddiy odamlar bilan uchrashmaguncha bu kitobni yozmadim. Har bir oʻlkani tasvirlayman: shaharlari va masofalari, suvi, taomi va mevalari, pullari, oʻlchov va tarozilari, odamlarining odatlari. Biror narsani oʻzim koʻrgan boʻlsam, shuni aytaman; faqat eshitgan boʻlsam, buni ham qayd etaman va faqat ishonchli odamlar kelishgan narsalarni qoldirdim. Safarlarim menga qimmatga tushdi: goh kasal, goh kambagʻal boʻldim, bir marta hatto josus degan gumonga ham qoldim.
 uz	Men olma yeyapman.
 uz	Men sanskrit tilini oʻrganib, Hindiston haqida katta kitob yozganman.
 uz	Men tuz karvoni bilan choʻlni kesib oʻtib, Mali yurtiga yetib keldim. Meni eng koʻp hayratga solgani yoʻllarning xavfsizligi boʻldi: yoʻlovchi oʻgʻridan qoʻrqmay istalgan joyga borishi mumkin edi, agar u yerda musofir vafot etsa, uning mol-mulki haqiqiy merosxoʻri kelguncha omonat saqlanardi. Odamlar juma namoziga katta eʼtibor berishardi — erta kelmasangiz, joy topolmasdingiz. Ular bolalariga Qurʼonni yod oldirishga harakat qilishardi. Biroq sulton mehmoni sifatida menga yuborgan kichik taom hadyasidan koʻnglim toʻlmadi.
@@ -929,37 +1240,59 @@ uz	Muzni tezroq eritish mumkinmi?
 uz	Naqsh qanday takrorlanishiga qara, soʻng boʻsh joylarni toʻldirish uchun keyingisini bos. Sonlar, kataklar, masjid koshinlari va boshqalarni tepadagi tugmalardan tanla.
 uz	Naqshni shunday tugatingki, uzuq chiziq simmetriya oʻqi (koʻzgu) boʻlsin.
 uz	Neytral Bor-11 atomini yasang.
+uz	Neytral Ftor-19 atomini yasang.
+uz	Neytral Kislorod-16 atomini yasang.
 uz	Neytral Uglerod-12 atomini yasang.
 uz	Ogʻish toʻgʻri. Barcha yulduzlarga tegishi uchun chiziqni yuqoriga yoki pastga suring (b ni oʻzgartiring).
+uz	Olma necha pul?
 uz	Otam choy ichyapti.
 uz	Oy koʻrinishlarini bir oy davomidagi tartibda qoʻying, yangi hilol bilan boshlang. Kartani joylash uchun bosing, qaytarish uchun yana bosing. Keyin savollarga javob bering.
 uz	Oʻn yoshimda Qurʼonni va adabiyotning koʻp qismini oʻrganib boʻlgan edim. Keyin mantiq, matematika va tibbiyotni oʻrgandim, oʻn olti yoshimda boshqa tabiblar men bilan tibbiyot oʻqishga kela boshladi. Bir falsafa kitobini qirq marta oʻqib, baribir tushunmadim, toki bozordagi kitobfurush menga uch dirhamga qisqa sharh sotmaguncha — shundan keyin hammasi ravshan boʻldi. Buxoro hukmdori kasal boʻlganda, uni davolashga yordam berdim va mukofot sifatida u menga har bir ilm uchun alohida xonasi bor katta kutubxonasidan foydalanishga ruxsat berdi.
 uz	Oʻstirmoqchi boʻlgan tilni tanla, soʻng «Bugungi bogʻni sugʻorish»ni bos. Har bir soʻz maʼnosini tanla. Eslagan har bir soʻzing urugʻdan daraxtga aylanadi. Har kuni qaytib kel!
 uz	Parabolani suring: h chap-oʻngga, k yuqori-pastga siljitadi.
+uz	Peshin
 uz	Poytaxti Abu Dhabi boʻlgan davlatni bosing.
+uz	Poytaxti Kuwait City boʻlgan davlatni bosing.
 uz	Poytaxti Riyadh boʻlgan davlatni bosing.
+uz	Poytaxti Tehran boʻlgan davlatni bosing.
 uz	Qarang va nechta ekanini taxmin qiling. Surgichni suring yoki − va + ni bosing (yoki sonni bosing), soʻng «Tasdiqlash»ni bosing. Yaqin topsangiz — yulduz!
 uz	Qarang! Nechta?
 uz	Qatorni toʻldirish uchun belgilarni bosing, soʻng «Tekshirish»ni bosing. Tilla nuqta — toʻgʻri narsa, toʻgʻri joy; halqa — toʻgʻri narsa, boshqa joy. Yashirin kodni toping!
 uz	Qaysi biri bilan qofiyadosh: osh?
+uz	Qaysi biri bilan qofiyadosh: oy?
+uz	Qaysi biri bilan qofiyadosh: sher?
 uz	Qaysi biri bilan qofiyadosh: tish?
+uz	Qaysi biri bilan qofiyadosh: tuya?
 uz	Qaysi biri bilan qofiyadosh: tuz?
 uz	Qaysi biri oldin: Bola yoki Chaqaloq?
 uz	Qaysi biri oldin: Bugʻ yoki Suv?
+uz	Qaysi biri oldin: Chumoli yoki Ot?
+uz	Qaysi biri oldin: Daraxt yoki Maysa?
+uz	Qaysi biri oldin: Gul yoki Kichik yashil olma?
 uz	Qaysi biri oldin: Kapalak yoki Qurtcha?
+uz	Qaysi biri oldin: Katta odam yoki Chaqaloq?
 uz	Qaysi biri oldin: Muz yoki Suv?
 uz	Qaysi biri oldin: Non yopiladi yoki Hosil yigʻiladi?
+uz	Qaysi biri oldin: Payshanba yoki Dushanba?
+uz	Qaysi biri oldin: Peshin yoki Xufton?
 uz	Qaysi biri oldin: Qurtcha yoki Kapalak?
+uz	Qaysi biri oldin: Shom yoki Peshin?
+uz	Qaysi biri oldin: Suv yoki Muz?
 uz	Qaysi biri oldin: Tush yoki Tun?
+uz	Qaysi biri oldin: Tuxum yoki Gʻumbak?
+uz	Qaysi elementda 10 ta proton bor?
 uz	Qaysi elementda 3 ta proton bor?
 uz	Qaysi elementda 4 ta proton bor?
+uz	Qaysi qiyalik toʻpni eng uzoqqa dumalatadi? Sinab koʻring!
 uz	Qiziqarli savolni oʻqing. Nima boʻlishini taxmin qiling. Soʻng kamida ikki usulni sinab, kuzating. Savolga javob bering, natija tabiat daftaringizga yoziladi.
+uz	Qogʻoz qayiq suzadimi yoki choʻkadimi?
 uz	Qoidani oʻqing, masalan: «YASHILni bos, QIZILda qot». BOS fonusida katta tugmani (yoki istalgan joyni) bosing. QOT fonusida qimirlamang. Ehtiyot boʻling, qoida oʻzgarishi mumkin!
 uz	Qoplarni eng yengilidan (chapda) eng ogʻirigacha (oʻngda) tering. Ikkita qopni tanlang, torting, kerak boʻlsa almashtiring. Maqsad: 10 ta tortish yoki kamroq.
 uz	Qoplarni eng yengilidan (chapda) eng ogʻirigacha (oʻngda) tering. Ikkita qopni tanlang, torting, kerak boʻlsa almashtiring. Maqsad: 6 ta tortish yoki kamroq.
 uz	Qurtcha
 uz	Qurʼonda koʻp uchraydigan soʻzlarni oʻrganing. Har bir arabcha soʻz va maʼnosini oʻqing, eshitish uchun «Tinglash»ni bosing, soʻng testni boshlab toʻgʻri maʼnoni tanlang.
 uz	Raketkani barmoq yoki strelka tugmalari bilan suring. Toʻpni uchirish uchun bosing. 3 ta toʻp tugamasdan barcha koshinlarni sindiring!
+uz	Ramazon hayiti qaysi oyning 1-kuni?
 uz	Raqamli kartani tanlang. Keyin kataklarni birma-bir bosib, tuya yurganda sanang. Xurmoni olish uchun uning ustiga qoʻning va xurmo daraxtiga yeting!
 uz	Rasmga mos gap tuzish uchun soʻzlarni qatorga bosing yoki suring. Qatordagi soʻzni qaytarish uchun uni bosing, keyin «Tekshirish»ni bosing.
 uz	Rasmga qara, soʻng unga mos soyani bos!
@@ -992,6 +1325,7 @@ uz	Rejimni tanlang. Soʻzni bosib eshiting, keyin u tegishli savatni bosing yoki
 uz	Rejimni tanlang. Zanjir tuzish uchun kartalarni tartibga suring yoki bosing: avval oʻsimlik, keyin uni kim yeydi. Soʻng «Tartibni tekshirish»ni bosing.
 uz	Rejimni tanlang. «Oylar tartibi»da hijriy oylarni birinchidan oxirgisigacha tartibga suring (yoki strelkalardan foydalaning), keyin «Tartibni tekshirish»ni bosing.
 uz	Rejimni tanlang. «Soatni oʻqi»: koʻrsatilgan vaqtni bosing. «Soatni qoʻy»: uzun milni suring, soat tugmalaridan foydalaning, soʻng tekshiring.
+uz	Rustamda toʻq sariq sumka yoʻq.
 uz	Sabinada sakrash arqoni yoʻq.
 uz	Safarni tanlang va obi-havoni oʻqing. Toʻgʻri kiyim va narsalarni chamadonga bosing yoki suring, soʻng «Tayyor!»ni bosing.
 uz	Salomlashish
@@ -1001,10 +1335,15 @@ uz	Savolni tinglang. Ramkaga xurmo qoʻyish yoki sanash uchun kataklarni bosing 
 uz	Se kuni qiymat qancha edi?
 uz	Shakllarni rasmga surib qoʻying, toʻlguncha davom eting.
 uz	Shifr gʻildiragi bilan maxfiy xabarni oching. Har bir maxfiy harfni ichki halqadan toping, ustidagi harfni oʻqing, xabarni yozing va «Javob berish»ni bosing. Gʻildirakni suring yoki strelkalarni bosib aylantiring.
+uz	Sholi sogʻlom oʻsishiga yordam bering. Bitta narsani oʻzgartiring va 7 kunlik sinovni boshlang.
+uz	Shom
 uz	Shomgacha 6 ta buyurtma bering. Shoshilmang: 5 tasini birinchi urinishda toʻgʻri qilsangiz, yulduz olasiz.
 uz	Sirli shakl! Uni 7 ta boʻlakning hammasi bilan toʻldiring. Har bir boʻlakni oʻz joyiga suring.
+uz	Siz 3 ga qoʻndingiz. Koʻproq oʻngga.
 uz	Siz 5 ga qoʻndingiz. Koʻproq chapga.
 uz	Sizda $6 bor. Oilaga kerak: limon, qatiq. Pulingizdan oshirmasdan savatni toʻldiring.
+uz	Sizda $6 bor. Oilaga kerak: olma, tuz. Pulingizdan oshirmasdan savatni toʻldiring.
+uz	Sizda $6 bor. Oilaga kerak: qatiq, limon. Pulingizdan oshirmasdan savatni toʻldiring.
 uz	Sizda $6 bor. Oilaga kerak: xurmo, non. Pulingizdan oshirmasdan savatni toʻldiring.
 uz	Sizda 4 ta xurmo bor. Qoʻshningizga 3 ta berasiz. Nechta qoladi?
 uz	Sonlarga mos kataklarni boʻyang. Har bir son ketma-ket boʻyalgan kataklar soni, tartib bilan.
@@ -1014,25 +1353,33 @@ uz	Soʻzni tinglang. Kataklarni toʻldirish uchun harflarni tartib bilan bosing.
 uz	Soʻzni yasash uchun harf kartalarini toʻgʻri tartibda bos, soʻng «Tekshirish»ni bos. Qiynalsang, «Yordam»ni bos. Boshqa usullar uchun tepadan rejim tanla.
 uz	Suzish chambaragi suzadimi yoki choʻkadimi?
 uz	Tanja dan keyin qayerga? 970-yilda asos solingan ilm maskani al-Azhar shu yerda. Bugun u Misrning poytaxti. sharq tomonga yoʻl oling.
+uz	Taxminingiz: Qizil + sariq.
 uz	Taxminingiz: Quyoshda.
+uz	Temir sanchqi suzadimi yoki choʻkadimi?
+uz	Tenglashtiring: Chaqmoq azot oksidini hosil qiladi. Har bir formula oldiga koeffitsiyent qoʻying, shunda ikki tomonda atomlar teng boʻladi.
 uz	Tenglashtiring: Kaliy va xlor. Har bir formula oldiga koeffitsiyent qoʻying, shunda ikki tomonda atomlar teng boʻladi.
 uz	Tenglashtiring: Qizdirilgan misning qorayishi. Har bir formula oldiga koeffitsiyent qoʻying, shunda ikki tomonda atomlar teng boʻladi.
+uz	Tenglashtiring: Vodorod xlorid hosil boʻlishi. Har bir formula oldiga koeffitsiyent qoʻying, shunda ikki tomonda atomlar teng boʻladi.
 uz	Tepadan diagramma turini tanla. Diagramma yoki jadvalni oʻqi va har bir savolga javob ber. Ustunli diagrammada avval har bir ustunni jadvalga moslab bos yoki sur, soʻng «Diagrammani tekshir»ni bos.
 uz	Tepadan til va rejimni tanla. «Yasash» rejimida topishmoqqa mos soʻzni hosil qilish uchun soʻz qismlarini tartib bilan bos, soʻng «Tekshirish»ni bos. Qismni qaytarish uchun toʻlgan katakni bos.
 uz	Tez qarang: doʻstlar koʻrinib, yashirinadi. Xuddi shuncha boʻlgan guruhni bosing. Yana koʻrish kerak boʻlsa, «Yana qarash»ni bosing.
 uz	Tilni tanlang va «Yangi vaziyatni boshlash»ni bosing. Aytilgan gapni oʻqing yoki tinglang, javobni bosib eshiting, odobli javobni tanlang va yuboring.
 uz	Tilni tanlang, keyin mashgʻulotni tanlang. Tinglash uchun bosing, keyin toʻgʻri rasm, soʻz yoki harfni bosing.
 uz	Tilni tanlang. Iborani tuzish uchun soʻzlarni toʻgʻri tartibda bosing. Qaytarish uchun chiziqdagi soʻzni bosing; oltin rangli soʻzlar oʻz joyida turibdi.
+uz	Tinglang: sut. U boshqa tovush bilan boshlanadi. Yana qaraymiz.
 uz	Topshiriq yoki Studiyani tanlang. Oldinga, Burilish va Takrorla kabi bloklardan dastur tuzing, sonini oʻzgartirish uchun blokni bosing, soʻng «Ishga tushirish»ni bosing. Topshiriqda qalam xira naqsh ustidan chizsin.
+uz	Toshkent, iyul safari uchun yigʻining. Kunduzi taxminan 36 °C (97 °F), kechasi 20 °C (68 °F). Asosan quruq.
 uz	Tovushlar qanday soʻz hosil qilishini kuzating. Keyin har bir tovushni qutisiga qoʻyish uchun doirachalarni bosing. Soʻng boʻlaklardan soʻz yasang. Oxirida soʻzlarni doʻstingizga oʻqing: tekshirish uchun soʻzni bosing.
 uz	Tovushni tinglang. Shu tovush bilan boshlanadigan rasmni bosing. Kattaroq bolalar keyin harfni barmoq bilan chizadi. Har bir toʻgʻri javob bitta gul ekadi.
 uz	Toʻgʻri javob: Arabic
 uz	Toʻpni dumalatish uchun strelkani bosing. U biror narsaga urilguncha dumalaydi. Yulduzga yeting. Qum toʻpni toʻxtatadi, ogʻir quti bir katak siljiydi, shar esa yorilib ketadi.
 uz	Toʻpni yulduzgacha dumalating.
 uz	Tush
+uz	Tuya suv tashiyapti.
 uz	Tuyani suvga olib borish uchun strelkalarni bosing. Toshlarni aylanib oʻting!
 uz	U suzadimi yoki choʻkadimi? Taxmin qilish uchun «Suzadi» yoki «Choʻkadi»ni bosing, soʻng «Suvga tashla!»ni bosib kuzating. Keyin sababini bilib oling.
 uz	U yerda emas. Pastdan B harfini, keyin yondan 1 raqamini toping.
+uz	U yerda emas. Pastdan E harfini, keyin yondan 4 raqamini toping.
 uz	Ularni birlashtirish uchun sonni, keyin belgini, keyin boshqa sonni bos. Har bir kartani bir marta ishlatib, maqsadli sonni hosil qilguncha davom et. Qiynalsang, «Orqaga» yoki «Yordam»ni bos.
 uz	Unchalik emas: “Kichkintoy” oldin keladi.
 uz	Uyimizga xush kelibsiz!
@@ -1041,27 +1388,37 @@ uz	Xaritada Jazoir ni bosing.
 uz	Xaritada Misr ni bosing.
 uz	Xaritani yigʻing: Shimoliy Afrika.
 uz	Xaritani yigʻing: Yaqin Sharq.
+uz	Xayrli tun, dadajon.
 uz	Xurmolarni kosaga bosing yoki suring, har biri sanaladi. Qaytarib olish uchun kosadagi xurmoni bosing. Keyin tuyaga toʻgʻri sonni berish uchun «Berish»ni bosing.
 uz	Yak kuni qiymat qancha edi?
+uz	Yana tinglang: keyingi tovush «a» emas. Boshqa harfni sinang.
 uz	Yana tinglang: keyingi tovush «l» emas. Boshqa harfni sinang.
 uz	Yana tinglang: keyingi tovush «oʻ» emas. Boshqa harfni sinang.
 uz	Yana tinglang: keyingi tovush «sh» emas. Boshqa harfni sinang.
 uz	Yana tinglang: keyingi tovush «u» emas. Boshqa harfni sinang.
 uz	Yangi voqea qayerga tushadi? Chiziqdagi boʻshliqni bosing.
+uz	Yashil boʻyoq yasay olasizmi?
 uz	Yigʻindisi 5 boʻladigan fonarlarni yoqing.
 uz	Yigʻindisi 7 boʻladigan fonarlarni yoqing.
 uz	Yomgʻir yogʻdiring! Dengizni isitish uchun Quyosh surgichini suring, keyin bulutni ferma ustiga surish uchun shamol surgichini suring. Soʻng suv aylanishi kartalarini tartiblang.
 uz	Yorugʻlik, suv, tuproq va issiqlikni tanlash uchun bos, soʻng «7 kunlik sinov»ni bos. Oʻsimlikni nima sogʻlom qilishini bilish uchun har safar faqat bitta narsani oʻzgartir.
+uz	Yuzasi 12 katak boʻlgan toʻrtburchak yasang.
+uz	Yuzasi 6 va perimetri (panjarasi) 10 boʻlgan poliz yasang.
 uz	Yuzasi 8 katak boʻlgan toʻrtburchak yasang.
 uz	Yuzasi 9 katak boʻlgan toʻrtburchak yasang.
 uz	Yuzasi 9 va perimetri (panjarasi) 12 boʻlgan poliz yasang.
+uz	Zarrachada 2 ta proton va 0 ta elektron bor. Uning zaryadi qanday?
+uz	Zarrachada 6 ta proton va 5 ta elektron bor. Uning zaryadi qanday?
 uz	adolat
+uz	al-Azhar — Cairo shahrida. Uning davlatini bosing.
 uz	al-Qarawiyyin — Fez shahrida. Uning davlatini bosing.
 uz	aql
 uz	aqli bor
 uz	ari. ari
+uz	asal. asal
 uz	baxti bor
 uz	bilimi bor
+uz	bir nechta kitob
 uz	choy. choy
 uz	dars beradigan odam
 uz	davlat
@@ -1069,6 +1426,7 @@ uz	doʻst boʻlish
 uz	dunyo
 uz	eshik. eshik
 uz	fikr
+uz	gul oʻstiradigan odam
 uz	gul. gul
 uz	gʻisht. gʻisht
 uz	haqiqat
@@ -1080,10 +1438,14 @@ uz	ilm
 uz	inson
 uz	ish qiladigan odam
 uz	javob
+uz	joʻja! Zoʻr qarading!
 uz	kattalarini bu savatga, kichiklarini u savatga qoʻy.
 uz	kichik
+uz	koʻylak! Zoʻr qarading!
+uz	koʻylak. Soyasini top!
 uz	kun
 uz	lugʻat
+uz	maktab ichida
 uz	maktabdan chiqib
 uz	mamlakat
 uz	mavsum
@@ -1091,29 +1453,37 @@ uz	maʼno
 uz	non. non
 uz	olma pirogining 4 dan 3 qismini bering.
 uz	olma pirogining yarim qismini bering.
+uz	olma — Ovqat!
 uz	ona. ona
 uz	ot! Zoʻr qarading!
 uz	qoʻy. qoʻy
 uz	qush. qush
 uz	quvvat
 uz	raqam
+uz	rasm. rasm
 uz	sabr
 uz	savol
 uz	shar — Ovqat emas!
 uz	shar. shar
+uz	sher. sher
 uz	shoir
 uz	sigir beradi
 uz	sut. sut
+uz	suv. suv
 uz	tabiat
 uz	temir
 uz	toj. toj
+uz	tortning 4 dan 3 qismini bering.
 uz	toʻp. toʻp
 uz	tuz. tuz
 uz	tuzi yoʻq
+uz	uy. uy
 uz	vaqt
 uz	viloyat
 uz	xabar
 uz	xizmat
+uz	xurmo pirogining 4 dan 1 qismini bering.
+uz	xurmo pirogining yarim qismini bering.
 uz	yaxshi
 uz	«Boshlash»ni bosing, keyin eshitish va oʻynash uchun rasmlarni bosing. Yana kartalar uchun suring yoki katta strelkalarni bosing. Chiqish uchun kattalar ✕ ni bosib turadi.
 uz	«Boʻgʻin qadamlari» yoki «Qofiya»ni tanlang. Soʻzni tinglang va har bir boʻgʻin uchun bir marta «Sakra»ni bosing, soʻng «Tayyor». «Qofiya»da qofiyadosh rasmni bosing, keyin «Tekshirish».
