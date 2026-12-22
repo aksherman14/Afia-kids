@@ -1,0 +1,11 @@
+{
+ "band_style": {
+  "6-8": "Flat vector illustration for a children's learning app, ages 6 to 8: bold simple shapes, clean confident outlines, warm palette of deep green, soft gold, cream and coral, subtle paper grain, friendly and bright but not babyish, no cute faces.",
+  "8-12": "Semi-flat vector illustration for a learning app, ages 8 to 12: explorer and maker-lab feel, soft cel shading with real depth, slight three-quarter angle, saturated teal, amber and deep green with crisp edges, adventurous and clever, not cute.",
+  "12-14": "Clean isometric 3D render for a teen learning app: smooth matte clay materials, soft studio lighting, muted modern palette of sage, sand, slate grey with one gold accent, minimal, generous negative space, calm and smart.",
+  "14-16": "Sleek glassmorphism 3D render for a teen app: frosted translucent glass objects with soft inner glow, vivid gradient lighting from teal to violet with a small gold accent, dark navy background, futuristic interface aesthetic, polished and modern.",
+  "16-18": "Premium minimal 3D render in a high-end tech brand aesthetic for young adults: matte black background, one hero object, thin glowing gold and cyan wireframe and hologram lines, rim lighting, cinematic, restrained, sophisticated."
+ },
+ "rule": " Strict rules: no people, no human figures, no faces, no hands, no animals, no text, no letters, no numbers, no logos, no pork, no alcohol.",
+ "model": "Higgsfield auto (nano_banana_3), Dec 22 2026"
+}
