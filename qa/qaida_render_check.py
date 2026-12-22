@@ -15,6 +15,8 @@ S=json.load(open(os.path.join(R,'qa/qaida_strings.json')))
 fails=[];ok=lambda c,m:None if c else fails.append(m)
 ok(hashlib.sha256(open(FONT,'rb').read()).hexdigest()==SRC['font']['sha256'],'font file changed: re-check the text encoding before shipping a new font')
 cmap=TTFont(FONT).getBestCmap()
+# the lone letter Yā is drawn with dots in Amiri (owner's choice); the Madinah font has no dotted lone Yā
+ok(0x64A in TTFont(os.path.join(R,'fonts/amiri-arabic-400-normal.woff2')).getBestCmap(),'Amiri has no Yā')
 face=hb.Face(hb.Blob.from_file_path(FONT));font=hb.Font(face)
 def shape(t):
     b=hb.Buffer();b.add_str(t);b.guess_segment_properties();hb.shape(font,b,{});return b.glyph_infos,b.glyph_positions

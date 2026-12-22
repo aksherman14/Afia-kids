@@ -25,7 +25,7 @@ lessons. Please compare these titles with your book's contents page and note any
 | 18 | Where letters come from (makhārij) | |
 
 Also check:
-1. Lesson 1: is Yā printed on its own with two dots (ي) or without (ى)? The Madinah font prints it without dots.
+1. ~~Lesson 1: Yā with or without dots~~ Decided Dec 22: with dots (ي) in the letter chart; Quran words keep the Mushaf spelling.
 2. Does your book put a lesson on tajweed rules (nūn sākinah, mīm sākinah, stopping) that the app is missing? Lesson 18 is
    the least certain title.
 3. The book's 29-letter chart order: ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن و ه ء ي.

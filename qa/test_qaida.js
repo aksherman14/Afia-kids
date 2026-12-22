@@ -53,6 +53,8 @@ for(const lang of ['en','uz','ru','ar']){par.lang=lang;par.qd=null;setP(par);
  ok(app.querySelectorAll('[data-l]').length===18,`${lang}: lesson list shows 18 lessons`);
  const T=w.__llcTest.qaida;for(let n=1;n<=18;n++){T.lesson(n);ok(app.querySelector('h2')&&app.querySelector('h2').textContent.length>2,`${lang}: lesson ${n} renders`);
   ok(!app.querySelector('[data-say]'),`${lang}: lesson ${n} has no device-voice button`);
+  if(n<=2){const ya=[...app.querySelectorAll('.qd-ya')];ok(ya.length>=1&&ya.every(e=>e.textContent==='ي'),`${lang}: lesson ${n} shows Yā with dots (Amiri), owner's choice`);
+   ok(/Yā|yo|йа|الياء/.test(app.textContent),`${lang}: lesson ${n} explains the Mushaf's dotless final Yā`)}
   if(QD_L[n-1].k.includes('words'))ok(app.querySelectorAll('.qd-w').length===(QD_WORDS[n]||[]).length,`${lang}: lesson ${n} shows its Quran words`);
   for(let r=0;r<(lang==='en'?150:20);r++){const items=T.build(n);ok(items.length===6,`lesson ${n}: 6 questions`);
    for(const it of items){ok(it.r>=0&&it.r<it.o.length,`lesson ${n}: answer index valid`);ok(new Set(it.o).size===it.o.length,`lesson ${n}: no repeated options (${it.o.join(' | ')})`);

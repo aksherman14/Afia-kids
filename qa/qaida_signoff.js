@@ -15,7 +15,7 @@ reading only; no quiz or game is made from Quran text. Quizzes use Afia Kids’ 
 
 ## A. Decisions for the scholar
 ${box()} Single Quran words are read on their own in the recordings. Read them as written (continuing, with tanween and final vowels), or with the stopping form?
-${box()} The Madinah script prints Yā at the end of a word, and on its own, without dots (ى). The app’s letter chart follows the font and shows it that way. Is that right for a children’s letter chart, or should the chart show ي with dots?
+${box()} Owner’s choice (Dec 22): a letter shown on its own (letter chart, joined-letter table, quizzes) uses Yā with dots (ي). Quran words keep the Mushaf’s own spelling, where final Yā is often without dots (ى), and lessons 1–2 say so in a short note. Please confirm.
 ${box()} Tanween is shown in the plain form (ـٌ ـٍ ـً) on single words, not the staggered form the mushaf uses before certain letters. Acceptable for single words?
 ${box()} The Arabic, Uzbek and Russian wording of each rule (below in English) is a translation by Afia Kids. Please check the Arabic; a native speaker checks Uzbek and Russian.
 

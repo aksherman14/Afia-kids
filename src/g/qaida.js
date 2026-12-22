@@ -54,8 +54,13 @@ G('qaida',{title:'Noorani Qaida',subj:'World languages',langs:'AR',ages:[5,18],n
   .qd-o{min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:18px;padding:4px 8px}
   .qd-o .ar{font-size:38px;line-height:1.8}.qd-o.ok{border-color:var(--ok);background:#E7F6EE}.qd-o.bad{border-color:var(--bad);background:#FBECEC}
   .qd-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}.qd-bar .btn{min-height:52px;min-width:160px}
-  .qd h3{margin:14px 0 6px}`);
+  .qd h3{margin:14px 0 6px}.qd .qd-ya{font-family:'Amiri','Noto Naskh Arabic',serif}`);
   const ar=(s,cls='')=>`<span class="ar ${cls}" lang="ar" dir="rtl">${esc(s)}</span>`;
+  // owner's choice (Dec 22): a letter shown on its own uses Yā WITH dots (ي). The Madinah font always prints a lone or final
+  // Yā without dots, so that one letter is drawn in Amiri. Quran words keep the Mushaf's own spelling.
+  const arL=l=>l==='ي'?`<span class="ar qd-ya" lang="ar" dir="rtl">${esc(l)}</span>`:ar(l);
+  const arLs=s=>`<span class="ar" lang="ar" dir="rtl">${s.split(' ').map(l=>l==='ي'?`<span class="qd-ya">ي</span>`:esc(l)).join(' ')}</span>`;
+  const yaNote=()=>`<p class="small muted"${langAttr()}>${esc(T({en:'In the Quran (the Madinah Mushaf), Yā at the end of a word is often written without its dots:',uz:'Qurʼonda (Madina mushafida) soʻz oxiridagi yo koʻpincha nuqtasiz yoziladi:',ru:'В Коране (Мединском мусхафе) йа в конце слова часто пишется без точек:',ar:'في المصحف (مصحف المدينة) تُكتب الياء في آخر الكلمة غالبًا بلا نقط:'}))} ${ar('ى')}</p>`;
   // a speaker button only where an approved clip exists; otherwise nothing (never the phone's own voice)
   const snd=id=>QD_REC.has(id)&&!p.muted?`<button class="say qd-snd" data-qd="${id}" aria-label="${esc(T({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}">${SPK}</button>`:'';
   let AUDIO=null;
@@ -74,11 +79,11 @@ G('qaida',{title:'Noorani Qaida',subj:'World languages',langs:'AR',ages:[5,18],n
   // ---------- one lesson ----------
   function lesson(n){const L=QD_L[n-1];Q.at=n;save();let h=`<div class="qd">${preview()}<div class="row" style="justify-content:space-between;align-items:center"><button class="btn sm" id="qdh">‹ ${esc(T({en:'All lessons',uz:'Barcha darslar',ru:'Все уроки',ar:'كل الدروس'}))}</button><span class="pill">${n} / 18</span></div>
    <h2${langAttr()}>${esc(T(L.t))}</h2><p${langAttr()}>${esc(T(L.d))}</p>`;
-   if(L.k.includes('letters')){const ids=QD_LET.map(x=>qdId.n(x[0]));h+=recNote(ids)+`<div class="qd-grid">${QD_LET.map(x=>`<div class="qd-c">${ar(x[0])}<small>${esc(x[1])}</small>${snd(qdId.n(x[0]))}</div>`).join('')}</div>`}
+   if(L.k.includes('letters')){const ids=QD_LET.map(x=>qdId.n(x[0]));h+=recNote(ids)+`<div class="qd-grid">${QD_LET.map(x=>`<div class="qd-c">${arL(x[0])}<small>${esc(x[1])}</small>${snd(qdId.n(x[0]))}</div>`).join('')}</div>`+yaNote()}
    if(L.k.includes('forms')){h+=`<div class="qd-rows">${QD_LET.map(x=>{const l=x[0],f=l==='ء'?[[l,'']]:x[2]?[[l,'·'],[l+QD_V.T,'1'],[QD_V.T+l+QD_V.T,'2'],[QD_V.T+l,'3']]:[[l,'·'],[QD_V.T+l,'3']];
-     return `<div class="qd-row">${f.map(([s,k])=>`<div class="qd-c">${ar(s)}<small>${esc(k==='·'?x[1]:k==='1'?T({en:'start',uz:'boshi',ru:'начало',ar:'أول'}):k==='2'?T({en:'middle',uz:'oʻrtasi',ru:'середина',ar:'وسط'}):k==='3'?T({en:'end',uz:'oxiri',ru:'конец',ar:'آخر'}):x[1])}</small></div>`).join('')}</div>`}).join('')}</div>`}
+     return `<div class="qd-row">${f.map(([s,k])=>`<div class="qd-c">${k==='·'?arL(s):ar(s)}<small>${esc(k==='·'?x[1]:k==='1'?T({en:'start',uz:'boshi',ru:'начало',ar:'أول'}):k==='2'?T({en:'middle',uz:'oʻrtasi',ru:'середина',ar:'وسط'}):k==='3'?T({en:'end',uz:'oxiri',ru:'конец',ar:'آخر'}):x[1])}</small></div>`).join('')}</div>`}).join('')}</div>`+yaNote()}
    if(L.k.includes('muq')){const ids=QD_MUQ.map(qdId.m);h+=recNote(ids)+`<div class="qd-words qd-muq">${QD_MUQ.map(m=>`<div class="qd-w">${ar(m[0])}<small>${esc(loc(m[1],m[2]))}</small>${snd(qdId.m(m))}</div>`).join('')}</div>
-    <h3${langAttr()}>${esc(T({en:'The 14 letters',uz:'14 ta harf',ru:'14 букв',ar:'الحروف الأربعة عشر'}))}</h3><div class="qd-grid">${QD_MUQL.map(l=>`<div class="qd-c">${ar(l)}<small>${esc(QD_LET.find(x=>x[0]===l)[1])}</small></div>`).join('')}</div>`}
+    <h3${langAttr()}>${esc(T({en:'The 14 letters',uz:'14 ta harf',ru:'14 букв',ar:'الحروف الأربعة عشر'}))}</h3><div class="qd-grid">${QD_MUQL.map(l=>`<div class="qd-c">${arL(l)}<small>${esc(QD_LET.find(x=>x[0]===l)[1])}</small></div>`).join('')}</div>`}
    if(L.k.includes('drill')&&L.dr){const rows=QD_DL.map(x=>[x[0],[...L.dr].flatMap(k=>qdSyl[k](x[0]))]).filter(r=>r[1].length);const ids=rows.flatMap(r=>r[1].map(s=>qdId.s(s[0])));
     h+=`<h3${langAttr()}>${esc(T({en:'Drill',uz:'Mashq',ru:'Тренировка',ar:'تمرين'}))}</h3>`+recNote(ids)+(L.dr.includes('s')?`<p class="small"${langAttr()}>${esc(T({en:'Small yā and small wāw come after the letter hā, as in',uz:'Kichik yo va kichik vov ha harfidan keyin keladi, masalan',ru:'Маленькие йа и вав стоят после буквы ха, например',ar:'الياء الصغيرة والواو الصغيرة تأتيان بعد الهاء، مثل'}))} ${ar('هِۦ')} ${ar('هُۥ')}</p>`:'')
      +`<div class="qd-rows">${rows.map(([l,ss])=>`<div class="qd-row">${ss.map(([s,pat])=>`<div class="qd-c">${ar(s)}<small>${esc(qdSay(l,pat))}</small>${snd(qdId.s(s))}</div>`).join('')}</div>`).join('')}</div>`}
@@ -86,7 +91,7 @@ G('qaida',{title:'Noorani Qaida',subj:'World languages',langs:'AR',ages:[5,18],n
     if(p.role==='child'&&!p.quranOK)h+=`<p class="small muted"${langAttr()}>${esc(T({en:'These appear when a parent turns on Quran activities.',uz:'Bular ota-ona Qurʼon mashgʻulotlarini yoqqanda koʻrinadi.',ru:'Они появятся, когда родитель включит занятия по Корану.',ar:'تظهر عندما يفعّل أحد الوالدين أنشطة القرآن.'}))}</p>`;
     else h+=`<p class="small"${langAttr()}>${esc(T({en:'Single words from Juz ʿAmma, for reading practice only. Read each one to your teacher.',uz:'Amma poradan alohida soʻzlar, faqat oʻqish mashqi uchun. Har birini ustozingizga oʻqib bering.',ru:'Отдельные слова из джуза ‘Амма, только для практики чтения. Прочитай каждое учителю.',ar:'كلمات مفردة من جزء عمّ للتدرّب على القراءة فقط، فاقرأ كل كلمة على معلّمك.'}))}</p>`+recNote(ws.map(qdId.w))
      +`<div class="qd-words">${ws.map(w=>`<div class="qd-w">${ar(w[0])}<small>${esc(loc(w[1],w[2]))}</small>${snd(qdId.w(w))}</div>`).join('')}</div>`}
-   if(L.k.includes('makh'))h+=QD_MAKH.map(([id,ls])=>`<div class="qd-mk"><b${langAttr()}>${esc(T(QD_MAKH_N[id]))}</b>${ar(ls)}<p class="small" style="margin:2px 0"${langAttr()}>${esc(T(QD_MAKH_D[id]))}</p></div>`).join('');
+   if(L.k.includes('makh'))h+=QD_MAKH.map(([id,ls])=>`<div class="qd-mk"><b${langAttr()}>${esc(T(QD_MAKH_N[id]))}</b>${arLs(ls)}<p class="small" style="margin:2px 0"${langAttr()}>${esc(T(QD_MAKH_D[id]))}</p></div>`).join('');
    h+=`<p class="small muted"${langAttr()}>${esc(T({en:'Waiting for scholar review.',uz:'Olim tekshiruvi kutilmoqda.',ru:'Ожидает проверки учёного.',ar:'بانتظار مراجعة عالم.'}))}</p>
    <div class="qd-bar">${n>1?`<button class="btn" id="qdp">‹ ${esc(T({en:'Lesson',uz:'Dars',ru:'Урок',ar:'الدرس'}))} ${n-1}</button>`:''}<button class="btn pri" id="qdq"${langAttr()}>${esc(T({en:'Check yourself: 6 questions',uz:'Oʻzingizni tekshiring: 6 savol',ru:'Проверь себя: 6 вопросов',ar:'اختبر نفسك: 6 أسئلة'}))}</button>${n<18?`<button class="btn" id="qdn">${esc(T({en:'Lesson',uz:'Dars',ru:'Урок',ar:'الدرس'}))} ${n+1} ›</button>`:''}</div></div>`;
    el.innerHTML=h;bindSnd();$('#qdh',el).onclick=home;if($('#qdp',el))$('#qdp',el).onclick=()=>lesson(n-1);if($('#qdn',el))$('#qdn',el).onclick=()=>lesson(n+1);
@@ -123,11 +128,11 @@ G('qaida',{title:'Noorani Qaida',subj:'World languages',langs:'AR',ages:[5,18],n
   function quiz(n){const items=build(n);let i=0,right=0,first=true;
    function draw(){const it=items[i];
     el.innerHTML=`<div class="qd"><div class="row" style="justify-content:space-between;align-items:center"><b${langAttr()}>${esc(T(QD_L[n-1].t))}</b><span class="pill">${i+1} / ${items.length}</span></div>
-     <p class="qd-q" style="font-weight:800;font-size:20px;text-align:center"${langAttr()}>${esc(it.q)}</p>${it.big?`<div class="qd-big">${ar(it.big)}</div>`:''}
-     <div class="qd-opts">${it.o.map((t,k)=>`<button class="qd-o" data-k="${k}">${it.oar?ar(t):`<span${langAttr()}>${esc(t)}</span>`}</button>`).join('')}</div><div id="qdfb"></div></div>`;
+     <p class="qd-q" style="font-weight:800;font-size:20px;text-align:center"${langAttr()}>${esc(it.q)}</p>${it.big?`<div class="qd-big">${it.big.length===1?arL(it.big):ar(it.big)}</div>`:''}
+     <div class="qd-opts">${it.o.map((t,k)=>`<button class="qd-o" data-k="${k}">${it.oar?(t.length===1?arL(t):ar(t)):`<span${langAttr()}>${esc(t)}</span>`}</button>`).join('')}</div><div id="qdfb"></div></div>`;
     $$('.qd-o',el).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,ok=k===it.r;if($('.qd-o.ok',el))return;
      if(ok){b.classList.add('ok');sfx('good');if(first)right++;
-      $('#qdfb',el).innerHTML=`${it.ex?`<p class="small" style="text-align:center"><span lang="ar" dir="rtl" style="font-family:${QD_FONT}">${esc(it.ex)}</span></p>`:''}<div class="qd-bar"><button class="btn pri" id="qdnx"${langAttr()}>${esc(T({en:'Next',uz:'Keyingisi',ru:'Дальше',ar:'التالي'}))}</button></div>`;
+      $('#qdfb',el).innerHTML=`${it.ex?`<p class="small" style="text-align:center"><span lang="ar" dir="rtl" style="font-family:${QD_FONT}">${esc(it.ex).replace(/(^|\s)ي(?=\s|$)/g,'$1<span class="qd-ya">ي</span>')}</span></p>`:''}<div class="qd-bar"><button class="btn pri" id="qdnx"${langAttr()}>${esc(T({en:'Next',uz:'Keyingisi',ru:'Дальше',ar:'التالي'}))}</button></div>`;
       $('#qdnx',el).onclick=()=>{i++;first=true;if(i<items.length)draw();else done()}}
      else{b.classList.add('bad');b.disabled=true;sfx('bad');first=false}})}
    function done(){const n6=items.length,pass=right>=n6-1;if(pass){Q.done[n]=true;Q.at=Math.min(18,n+1)}save();
