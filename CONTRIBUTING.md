@@ -48,18 +48,18 @@ Vocabulary (194 English headwords across the lists below). Reviewed = a dictiona
 | Activity | Language | Found | Reviewed | Matches | Differs (kept) | Corrected | Pending |
 |---|---|---|---|---|---|---|---|
 | Word games (VOCAB: Daily Word, Memory, Spelling, Word Garden, Letter Catch and others) | Uzbek | 179 | 170 | 160 | 10 | 0 | 9 |
-| Word games (VOCAB) | Russian | 179 | 2 | 2 | 0 | 0 | 177 |
-| Word games (VOCAB) | Arabic | 179 | 1 | 0 | 1 | 0 | 178 |
+| Word games (VOCAB: Daily Word, Memory, Spelling, Word Garden, Letter Catch and others) | Russian | 179 | 173 | 159 | 14 | 0 | 6 |
+| Word games (VOCAB: Daily Word, Memory, Spelling, Word Garden, Letter Catch and others) | Arabic | 179 | 169 | 153 | 16 | 0 | 10 |
 | Little ones word cards (IWORDS) | Uzbek | 45 | 38 | 36 | 2 | 0 | 7 |
-| Little ones word cards (IWORDS) | Russian | 45 | 0 | 0 | 0 | 0 | 45 |
-| Little ones word cards (IWORDS) | Arabic | 45 | 0 | 0 | 0 | 0 | 45 |
+| Little ones word cards (IWORDS) | Russian | 45 | 37 | 35 | 2 | 0 | 8 |
+| Little ones word cards (IWORDS) | Arabic | 45 | 36 | 34 | 2 | 0 | 9 |
 | Language Explorer | Uzbek | 46 | 45 | 44 | 1 | 0 | 1 |
-| Language Explorer | Russian | 46 | 1 | 1 | 0 | 0 | 45 |
-| Language Explorer | Arabic | 46 | 1 | 0 | 1 | 0 | 45 |
-| Language Explorer | Chinese | 46 | 1 | 1 | 0 | 0 | 45 |
+| Language Explorer | Russian | 46 | 46 | 42 | 4 | 0 | 0 |
+| Language Explorer | Arabic | 46 | 45 | 43 | 2 | 0 | 1 |
+| Language Explorer | Chinese | 46 | 44 | 39 | 5 | 0 | 2 |
 | Sign Language room (letters, numbers, baby signs, everyday signs, culture facts) | ASL | 90 | 81 | 70 | 8 | 3 | 9 |
 
-Russian, Arabic and Chinese are pending because dictionary.cambridge.org blocked the automated browser with a repeating
-human check; they need a Cambridge lookup from a normal browser. Not yet in the manifest: Sound Blender word lists,
+Russian, Arabic and Chinese were read on Cambridge in the owner's Chrome. Most pending words are Islamic terms or phrases
+with no Cambridge entry. Russian ё: Cambridge prints е; the app keeps ё, as Russian children's books do. Not yet in the manifest: Sound Blender word lists,
 letter example words, and game-specific word lists (Picture Grid, Word Roots, Phrase Builder and others); UI wording is
 not dictionary vocabulary and is out of scope.
