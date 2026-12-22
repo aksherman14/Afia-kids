@@ -1,0 +1,220 @@
+{
+ "note": "Careers explorer items waiting for the scholar sign-off (Dec 22 2026). whole_career: the whole entry is Islamic content. refs: Quran and hadith references quoted or summarized in the career texts; check wording and citation.",
+ "read_on": "2026-12-22",
+ "items": [
+  {
+   "id": "imam",
+   "title": "Imam",
+   "whole_career": true,
+   "refs": [
+    "mentions: Quran",
+    "mentions: Prophet ﷺ",
+    "mentions: quran",
+    "mentions: hadith",
+    "Sahih Muslim 673",
+    "Sahih al-Bukhari 920",
+    "mentions: Hadith",
+    "Sahih al-Bukhari 678",
+    "Sunan Abi Dawud 595",
+    "Quran 62:9",
+    "Sahih al-Bukhari 1245",
+    "Sahih Muslim 673a",
+    "Sahih al-Bukhari 3925"
+   ]
+  },
+  {
+   "id": "scholar",
+   "title": "Islamic scholar",
+   "whole_career": true,
+   "refs": [
+    "mentions: Quran",
+    "mentions: quran",
+    "Sunan Abi Dawud 3641",
+    "Jami' at-Tirmidhi 3883",
+    "mentions: hadith",
+    "Quran 20:114",
+    "mentions: Hadith",
+    "mentions: Prophet ﷺ"
+   ]
+  },
+  {
+   "id": "qurant",
+   "title": "Quran teacher",
+   "whole_career": true,
+   "refs": [
+    "mentions: Quran",
+    "mentions: quran",
+    "mentions: surah",
+    "Sahih al-Bukhari 5027",
+    "Sahih Muslim 798",
+    "Sahih al-Bukhari 3925",
+    "Quran 73:4",
+    "Quran 54:17",
+    "Sahih al-Bukhari 756",
+    "mentions: hadith",
+    "Sahih Muslim 798a"
+   ]
+  },
+  {
+   "id": "hafiz",
+   "title": "Hafiz of the Quran",
+   "whole_career": true,
+   "refs": [
+    "mentions: Quran",
+    "mentions: quran",
+    "(54:17)",
+    "Sahih Muslim 673",
+    "Sahih al-Bukhari 5003",
+    "Sahih al-Bukhari 4986",
+    "Quran 54:17",
+    "Sunan Abi Dawud 1464",
+    "Sahih Muslim 798",
+    "Sahih Muslim 798a",
+    "Sahih Muslim 673a"
+   ]
+  },
+  {
+   "id": "muezzin",
+   "title": "Muezzin",
+   "whole_career": true,
+   "refs": [
+    "mentions: Prophet ﷺ",
+    "Sahih al-Bukhari 604",
+    "Sunan Abi Dawud 499",
+    "Sahih al-Bukhari 609",
+    "Quran 4:103",
+    "Sahih al-Bukhari 617",
+    "Sahih al-Bukhari 3754",
+    "Sunan an-Nasa'i 632",
+    "Sahih Muslim 379",
+    "Sahih Muslim 387",
+    "Quran 62:9",
+    "mentions: quran"
+   ]
+  },
+  {
+   "id": "arabic_translator",
+   "title": "Arabic translator / interpreter",
+   "whole_career": true,
+   "refs": [
+    "mentions: Quran",
+    "(30:22)",
+    "Jami' at-Tirmidhi 2715",
+    "Quran 30:22",
+    "mentions: Prophet ﷺ",
+    "mentions: quran"
+   ]
+  },
+  {
+   "id": "calligrapher",
+   "title": "Calligrapher",
+   "whole_career": true,
+   "refs": [
+    "mentions: Quran",
+    "Quran 96:4",
+    "Quran 96:1-5",
+    "mentions: quran"
+   ]
+  },
+  {
+   "id": "banker",
+   "title": "Islamic finance expert",
+   "whole_career": true,
+   "refs": [
+    "Quran 2:275",
+    "Quran 2:282",
+    "mentions: quran"
+   ]
+  },
+  {
+   "id": "carpenter",
+   "title": "Carpenter",
+   "whole_career": false,
+   "refs": [
+    "Sahih Muslim 2379"
+   ]
+  },
+  {
+   "id": "construction",
+   "title": "Construction worker",
+   "whole_career": false,
+   "refs": [
+    "Sahih al-Bukhari 3932"
+   ]
+  },
+  {
+   "id": "beekeeper",
+   "title": "Beekeeper",
+   "whole_career": false,
+   "refs": [
+    "Quran 16:68-69",
+    "mentions: Surah",
+    "mentions: quran"
+   ]
+  },
+  {
+   "id": "journalist",
+   "title": "Journalist",
+   "whole_career": false,
+   "refs": [
+    "Quran 49:6",
+    "mentions: Surah",
+    "mentions: quran"
+   ]
+  },
+  {
+   "id": "halalinspector",
+   "title": "Halal food inspector",
+   "whole_career": true,
+   "refs": [
+    "Quran 2:168",
+    "Sahih al-Bukhari 52",
+    "mentions: quran"
+   ]
+  },
+  {
+   "id": "teacher",
+   "title": "Teacher",
+   "whole_career": false,
+   "refs": [
+    "Sahih al-Bukhari 5027",
+    "mentions: Quran"
+   ]
+  },
+  {
+   "id": "socialworker",
+   "title": "Social worker",
+   "whole_career": false,
+   "refs": [
+    "Sahih Muslim 2586a"
+   ]
+  },
+  {
+   "id": "aidworker",
+   "title": "Humanitarian aid worker",
+   "whole_career": false,
+   "refs": [
+    "Sahih Muslim 2586a"
+   ]
+  },
+  {
+   "id": "judge",
+   "title": "Judge",
+   "whole_career": false,
+   "refs": [
+    "Quran 4:135",
+    "mentions: quran"
+   ]
+  },
+  {
+   "id": "cleaner",
+   "title": "Cleaner / custodian",
+   "whole_career": false,
+   "refs": [
+    "mentions: hadith",
+    "mentions: Sahih",
+    "Sahih al-Bukhari 458"
+   ]
+  }
+ ]
+}

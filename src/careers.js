@@ -35,6 +35,9 @@ const jobBand=p=>{const a=+(p&&p.age)||8;return a<6?'b6':a<8?'b68':a<12?'b812':a
 const jxMin=id=>(typeof JOBX!=='undefined'&&JOBX[id]&&JOBX[id].min)||0;
 const paras=t=>String(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<p class="jb-p">${esc(x)}</p>`).join('');
 const srcList=a=>(a||[]).length?`<details class="jb-box"><summary><b>Sources</b></summary><ul class="small">${a.map(([t,u])=>`<li>${esc(t)}${u?` <span class="muted">${esc(u)}</span>`:''}</li>`).join('')}</ul></details>`:'';
+const US_ST={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'Washington, D.C.',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming',UK:'United Kingdom'};
+const stateName=k=>US_ST[k]||k||'';
+const jbNm=x=>String(x||'').replace(/\s*\(.*?\)/g,'').replace(/,.*$/,'').trim().toLowerCase();
 function jobXHtml(id,band,p){const x=JOBX[id];if(!x)return null;const order=['b6','b68','b812','b1214','b1416','b1618'];let b=x[band];
  if(!b){const i=order.indexOf(band);for(let k=i;k<order.length&&!b;k++)b=x[order[k]];if(!b)return null}
  const age=+(p&&p.age)||8,L=v=>Array.isArray(v)?v.join(', '):String(v||'');let h=paras(b.text);
@@ -44,6 +47,7 @@ function jobXHtml(id,band,p){const x=JOBX[id];if(!x)return null;const order=['b6
  if(b.subjects)h+=`<div class="jb-box"><h3>School subjects</h3>${esc(L(b.subjects))}</div>`;
  if(b.skills)h+=`<div class="jb-box"><h3>Skills</h3>${esc(L(b.skills))}</div>`;
  if(b.specialties)h+=`<div class="jb-box"><h3>Specialties</h3><ul>${b.specialties.map(s=>`<li><b>${esc(s.name||s)}</b>${s.line?' — '+esc(s.line):''}</li>`).join('')}</ul></div>`;
+ if(b.top_colleges||b.college_note){const tc=b.top_colleges||[];h+=`<div class="jb-box"><h3>Top colleges for this career</h3>${tc.length?`<ol>${tc.map(c=>{const k=typeof COLLEGES!=='undefined'&&COLLEGES[c.state]?COLLEGES[c.state].schools.findIndex(s=>jbNm(s.name)===jbNm(c.name)):-1;return `<li>${k>=0?`<button class="linkish" style="background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit" data-tcol="${esc(c.state)}:${k}"><b>${esc(c.name)}</b></button>`:`<b>${esc(c.name)}</b>`} <span class="muted">(${esc(stateName(c.state))})</span>${c.why?' — '+esc(c.why):''}</li>`}).join('')}</ol><p class="small muted">${esc([...new Set(tc.map(c=>c.list+(c.edition?', '+c.edition:'')))].join('; '))}. Read ${esc(tc[0].read_on||'')}.</p>`:''}${b.college_note?`<p class="small">${esc(b.college_note)}</p>`:''}</div>`}
  const st=x.stories||(x.story?[{person:x.story.person,text:x.story.text,src:[[x.story.source_title||'',x.story.source_url||'']]}]:[]);
  if(st.length&&age>=6)h+=`<h3>True stories</h3>${st.map(s=>`<div class="jb-box"><h3>${esc(s.person||'')}</h3>${paras(s.text)}</div>`).join('')}`;
  if(age>=12)h+=srcList(x.src);return h}
@@ -110,22 +114,29 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
    $$('[data-j]',el).forEach(b=>b.onclick=()=>show(b.dataset.j));$('#jbquiz',el).onclick=()=>quiz(0,{});if($('#jbcol',el))$('#jbcol',el).onclick=()=>colleges();
   };
   // colleges by state (12-14: what college is; 14-18: colleges by rank with founding year, alumni and majors; 17-18: more facts)
-  const colleges=(state,i)=>{st.v='col';const age=+p.age||14,C=COLLEGES[state||st.state||'VA'];st.state=C.state;
+  const colleges=(state,i)=>{st.v='col';const age=+p.age||14,C=COLLEGES[state||st.state||'VA'];st.state=C.state;const SN=stateName(C.state);
+   const rkT=r=>!r?'':r.number!=null?'#'+r.number+(r.tied?' (tie)':''):(r.range?esc(r.range):'');
+   const from=st.from;st.from=null;
    const back=`<div class="jb-row" style="margin-top:0"><button class="btn" id="jbback">${AL} ${esc(T('back'))}</button></div>`;
-   if(i==null){const intro=(C.intro.what_is_college||{})[age<14?'b1214':'b1416']||'';
-    el.innerHTML=back+`<h2>🎓 Colleges</h2><label class="small" for="jbst">Which state do you want to study in?</label> <select id="jbst">${Object.keys(COLLEGES).map(k=>`<option value="${k}"${k===C.state?' selected':''}>${k==='VA'?'Virginia':k}</option>`).join('')}</select>
+   if(i==null){const intro=(C.intro.what_is_college||{})[age<14?'b1214':'b1416']||'';const G=C.groups||[{id:'',name:'Colleges',list:C.ranking.name}];
+    const grp=(g,gi)=>{const sc=C.schools.map((c,k)=>[c,k]).filter(([c])=>(c.group||'')===g.id);
+     const body=g.id==='hbcu'&&g.ranked?`<ol>${g.ranked.map(r=>{const k=C.schools.findIndex(c=>c.name===r.name);return `<li>${k>=0?`<button class="linkish" style="background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit" data-col="${k}"><b>${esc(r.name)}</b></button>`:`<b>${esc(r.name)}</b>`} #${esc(String(r.number))}${r.tied?' (tie)':''}</li>`}).join('')}</ol>`:
+      `<div class="jb-grid">${sc.map(([c,k])=>`<button class="jb-card" data-col="${k}"><b>${esc(c.name)}</b><small>${esc(c.city)}${c.rank&&(c.rank.number!=null||c.rank.range)?' · '+rkT(c.rank):''}</small><small>Founded ${esc(String(c.founded))}</small></button>`).join('')}</div>`;
+     const n=g.id==='hbcu'&&g.ranked?g.ranked.length:sc.length;if(!n)return'';
+     return `<details class="jb-box"${gi===0?' open':''}><summary><b>${esc(g.name)}</b> <span class="small muted">· ${n}</span></summary>${g.list?`<p class="small muted">${esc(g.list)}${g.edition?', '+esc(g.edition):''}${g.id==='cc'||g.id==='other'?' (not ranked)':''}</p>`:''}${body}</details>`};
+    el.innerHTML=back+`<h2>🎓 Colleges</h2><label class="small" for="jbst">Which state do you want to study in?</label> <select id="jbst">${Object.keys(COLLEGES).map(k=>`<option value="${k}"${k===C.state?' selected':''}>${esc(stateName(k))}</option>`).join('')}</select>
     <details class="jb-box"${age<14?' open':''}><summary><b>What is college?</b></summary>${paras(intro)}</details>
-    ${age>=14||p.role==='parent'?`<p class="small muted">${esc(C.ranking.name)}, ${esc(C.ranking.edition)}. ${esc(C.ranking.order_note||'')}</p><div class="jb-grid">${C.schools.map((c,k)=>`<button class="jb-card" data-col="${k}"><b>${esc(c.name)}</b><small>${esc(c.city)} · ${c.rank&&c.rank.number?'#'+c.rank.number+(c.rank.tied?' (tie)':''):esc((c.rank&&c.rank.range)||'')} ${esc(c.rank?c.rank.list.replace('Best ',''):'')}</small><small>Founded ${esc(String(c.founded))}</small></button>`).join('')}</div>`:'<p class="small muted">At 14 you can see the colleges in this state by rank.</p>'}`;
+    ${age>=14||p.role==='parent'?`<p class="small muted">${esc(C.ranking.name)}, ${esc(C.ranking.edition)}. ${esc(C.ranking.order_note||'')}</p>${G.map(grp).join('')}${srcList([...new Map(G.filter(g=>g.source_url).map(g=>[g.source_url,[g.source_title,g.source_url]])).values()])}`:'<p class="small muted">At 14 you can see the colleges in this state by rank.</p>'}`;
     $('#jbback',el).onclick=list;$('#jbst',el).onchange=e=>colleges(e.target.value);$$('[data-col]',el).forEach(b=>b.onclick=()=>colleges(C.state,+b.dataset.col));try{scrollTo({top:0})}catch(e){}return}
-   const c=C.schools[i];
-   el.innerHTML=back+`<h2>${esc(c.name)}</h2><p class="muted">${esc(c.city)}, Virginia · ${esc(c.type)} · founded ${esc(String(c.founded))}</p>${c.founded_note?`<p class="small">${esc(c.founded_note)}</p>`:''}
-    <div class="jb-box"><h3>Rank</h3>${c.rank&&c.rank.number?'#'+c.rank.number+(c.rank.tied?' (tie)':''):esc((c.rank&&c.rank.range)||'')} · ${esc(c.rank?c.rank.list+', '+c.rank.edition:'')}</div>
-    <div class="jb-box"><h3>Famous people who studied here</h3><ul>${(c.famous_alumni||[]).map(a=>`<li><b>${esc(a.name)}</b> — ${esc(a.line)}</li>`).join('')}</ul></div>
-    <div class="jb-box"><h3>What you can study (one example each)</h3><ul>${Object.entries(c.majors||{}).map(([g,m])=>`<li><b>${esc(g)}:</b> ${esc(m)}</li>`).join('')}</ul></div>
-    ${age>=17||p.role==='parent'?`<div class="jb-box"><h3>More facts</h3><ul>${(c.more||[]).map(f=>`<li>${esc(f.fact)} <span class="small muted">(${esc(f.source)})</span></li>`).join('')}</ul></div>`:''}
-    ${srcList([[c.alumni_source&&c.alumni_source.title,c.alumni_source&&c.alumni_source.url],[c.majors_source&&c.majors_source.title,c.majors_source&&c.majors_source.url]].filter(x=>x[0]))}
-    <p class="small muted">Website: ${esc(c.website||'')}. Facts read ${esc(C.read_on)}.</p>`;
-   $('#jbback',el).onclick=()=>colleges(C.state);try{scrollTo({top:0})}catch(e){}};
+   const c=C.schools[i],g=(C.groups||[]).find(x=>x.id===c.group);const al=c.rank&&c.rank.also_ranked;
+   el.innerHTML=back+`<h2>${esc(c.name)}</h2><p class="muted">${esc(c.city)}, ${esc(SN)} · ${esc(c.type)} · founded ${esc(String(c.founded))}</p>${c.founded_note?`<p class="small">${esc(c.founded_note)}</p>`:''}
+    <div class="jb-box"><h3>Rank</h3>${c.rank&&(c.rank.number!=null||c.rank.range)?`${rkT(c.rank)} · ${esc(c.rank.list+', '+c.rank.edition)}`:esc((c.rank&&c.rank.note)||'Not ranked')}${al?[].concat(al).map(a=>`<br>${a.number!=null?'#'+esc(String(a.number))+(a.tied?' (tie)':'')+' · ':''}${esc((a.list||'')+(a.edition?', '+a.edition:''))}`).join(''):''}</div>
+    ${(c.famous_alumni||[]).length?`<div class="jb-box"><h3>Famous people who studied here</h3><ul>${c.famous_alumni.map(a=>`<li><b>${esc(a.name)}</b> — ${esc(a.line)}</li>`).join('')}</ul></div>`:''}
+    ${Object.keys(c.majors||{}).length?`<div class="jb-box"><h3>What you can study (one example each)</h3><ul>${Object.entries(c.majors).map(([gn,m])=>`<li><b>${esc(gn)}:</b> ${esc(m)}</li>`).join('')}</ul>${c.majors_note&&age>=17?`<p class="small muted">${esc(c.majors_note)}</p>`:''}</div>`:''}
+    ${(age>=17||p.role==='parent')&&(c.more||[]).length?`<div class="jb-box"><h3>More facts</h3><ul>${c.more.map(f=>`<li>${esc(f.fact)} <span class="small muted">(${esc(f.source)}, ${esc(String(f.year||''))})</span></li>`).join('')}</ul></div>`:''}
+    ${srcList([[c.alumni_source&&c.alumni_source.title,c.alumni_source&&c.alumni_source.url],[c.majors_source&&c.majors_source.title,c.majors_source&&c.majors_source.url],[g&&g.source_title,g&&g.source_url],[c.general_source&&c.general_source.title,c.general_source&&c.general_source.url]].filter(x=>x[0]))}
+    <p class="small muted">Website: ${esc(c.website||'')}. Facts read ${esc(c.facts_read_on||C.read_on)}.</p>`;
+   $('#jbback',el).onclick=()=>from?show(from):colleges(C.state);try{scrollTo({top:0})}catch(e){}};
   const show=id=>{const j=JOBS.find(x=>x.id===id);if(!j)return list();st.v=id;let xh=null;
    const line=jobLine(j,l),long=l==='en'&&tier>=1?(tier===1?j.m:j.o):'';const jx=l==='en'&&typeof JOBX!=='undefined'&&JOBX[id]?(JOBX[id][jobBand(p)]||{}).text:'';const speak=jx||long||line;
    const acts=j.a.filter(a=>ACT[a]&&(p.role==='parent'||(allowed(p,a)&&fitsAge(p,ACT[a])&&mainOK(p,ACT[a]))));
@@ -144,6 +155,7 @@ G('careers',{title:JOB_T.title.en,t4:{uz:JOB_T.title.uz,ru:JOB_T.title.ru,ar:JOB
    $('#jbnext',el).onclick=()=>show((pool[(i+1)%pool.length]||JOBS[0]).id);
    if($('#jbsay',el))$('#jbsay',el).onclick=e=>say(speak,l,e.currentTarget);
    $$('[data-a]',el).forEach(b=>b.onclick=()=>openAct(b.dataset.a));
+   $$('[data-tcol]',el).forEach(b=>b.onclick=()=>{const[k,n]=b.dataset.tcol.split(':');st.from=j.id;colleges(k,+n)});
    if(ctx.pre||tier===0)ctx.say(line,l);
    try{scrollTo({top:0})}catch(e){scrollTo(0,0)}const bk=$('#jbback',el);if(bk)bk.focus({preventScroll:true});
   };
