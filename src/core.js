@@ -72,7 +72,10 @@ function dayKey(p,d=new Date()){try{return new Intl.DateTimeFormat('en-CA',{time
 function hhmm(p){try{return new Intl.DateTimeFormat('en-GB',{timeZone:p.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(/^24/,'00')}catch(e){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}}
 function addDays(key,n){const[y,m,d]=key.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
 // quiet daily streak (owner review, Dec 22 2026): days in a row with any learning, counted on this device only. No sound, no mascot.
-function learnStreak(p){const act=d=>{const r=S.days[d]&&S.days[d][p.id];return !!r&&((r.sec||0)+(r.qsec||0)>=60||(r.tasks||0)>0||(r.stories||0)>0||((r.duas||[]).length>0))};let d=dayKey(p),n=0;if(!act(d))d=addDays(d,-1);for(let i=0;i<4000&&act(d);i++){n++;d=addDays(d,-1)}return n}
+function learnStreak(p){const act=d=>{const r=S.days[d]&&S.days[d][p.id];return !!r&&((r.sec||0)+(r.qsec||0)>=60||(r.tasks||0)>0||(r.stories||0)>0||((r.duas||[]).length>0))};let d=dayKey(p),n=0,gap=99;if(!act(d))d=addDays(d,-1);// one rest day allowed in any 7 days (owner, Dec 22); rest days don't add to the count
+ for(let i=0;i<4000;i++){if(act(d)){n++;gap++}else if(n&&gap>=6&&act(addDays(d,-1))){gap=0}else break;d=addDays(d,-1)}return n}
+const STREAK_STEPS=[3,7,30];// badge steps from the owner's badge grid; the art thread draws the badges
+const streakStep=n=>STREAK_STEPS.filter(x=>n>=x).pop()||0
 const streakTag=p=>{const n=learnStreak(p);return n>=2?`<span class="streak" title="${n} days in a row">${n} ${L4({en:'days in a row',uz:'kun ketma-ket',ru:'дн. подряд',ar:'أيام متتالية'})}</span>`:''};
 function rec(p,key=dayKey(p)){S.days[key]=S.days[key]||{};const r=S.days[key][p.id]=S.days[key][p.id]||{sec:0,qsec:0,tasks:0,stars:0,first:0,graded:0,subj:{},skills:{},acts:{},quran:{sessions:0,reviews:0,surahs:[]},stories:0,mission:[]};return r}
 
