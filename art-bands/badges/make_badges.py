@@ -118,13 +118,14 @@ def badge_parent(k,child_svg,uid):
   b+=p.shape(sh_heart(),'glyph') if p.fx!='line' else f'<path d="{sh_heart()}" fill="none" stroke="#D9B866" stroke-width="1.4"/>'
   p.defs.insert(0,defs);return p.svg(b)
 BADGES={}
-for k in BANDS:
-  BADGES[(k,'streak-7')]=badge_streak(k,7,7,f'b{k}s7')
-  BADGES[(k,'streak-30-progress')]=badge_streak(k,30,12,f'b{k}s30')
-  BADGES[(k,'surah-112')]=badge_surah(k,112,f'b{k}q112')
+for k in BANDS:  # per-surah badges are drawn for every band (114 differ by their centre star)
   BADGES[(k,'surah-1')]=badge_surah(k,1,f'b{k}q1')
-  BADGES[(k,'lesson-qaida')]=badge_lesson(k,f'b{k}lq')
-  BADGES[(k,'parent-streak-7')]=badge_parent(k,badge_streak(k,7,7,f'b{k}ps7c'),f'b{k}ps7')
+  BADGES[(k,'surah-112')]=badge_surah(k,112,f'b{k}q112')
+# ages 4-6 have no owner picture yet, so their streak, lesson and parent badges stay drawn
+k='4-6'
+for d in (3,7,30):BADGES[(k,f'streak-{d}')]=badge_streak(k,d,d,f'b{k}s{d}')
+BADGES[(k,'lesson-qaida')]=badge_lesson(k,f'b{k}lq')
+BADGES[(k,'parent-helped')]=badge_parent(k,badge_streak(k,7,7,f'b{k}phc'),f'b{k}ph')
 for (k,n),v in BADGES.items():
   os.makedirs(f'{OUT}/{k}',exist_ok=True);open(f'{OUT}/{k}/{n}.svg','w').write(v)
 print(len(BADGES))

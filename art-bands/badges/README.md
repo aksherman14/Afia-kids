@@ -1,4 +1,4 @@
-# Afia Kids badges: one look per age band (samples for owner approval, not wired into the app)
+# Afia Kids badges: one look per age band (not wired into the app yet)
 
 Owner (Dec 22, relayed): "I don't want the childish badge for 18 years old." Each band has its own badge look,
 matching its art style. Rules: no faces, no characters, no numbers or words inside the art (the app writes the label
@@ -19,9 +19,19 @@ under the badge), crescent horns up, no leaderboard, nothing paid.
   centred, no text. Lookup order for a badge: band picture (.webp/.png) -> band SVG -> 4-6 SVG.
 - Locked badges are not separate files: the app shows the earned picture with CSS `filter:grayscale(1);opacity:.55`
   plus its progress, so the owner's pictures need no grey copy.
-- Badge ids: `streak-5`, `streak-7`, `streak-30`, `surah-<1..114>`, `lesson-qaida`, `lesson-first-book`,
+- Badge ids: `streak-3`, `streak-7`, `streak-30`, `surah-learned`, `surah-<1..114>`, `lesson-qaida`, `lesson-first-book`,
   `lesson-first-surah`, `lesson-ramadan`; parent badges are `parent-<badge-id>` (the child's badge in a framed version).
 - Surah badges are generated: the centre star's points and turn come from the surah number, so all 114 differ
   without 570 hand-made pictures. Samples here: `surah-1`, `surah-112`.
 - Bands come from the child's age: to 6 -> 4-6, 6-8, 8-12, 12-14, 14-16, 16-18 (same as polish.js AGE_FIT).
 - Page shown to the owner: `badges-page.html`.
+
+## Decided by the owner (Dec 22 2026)
+- Owner's own badge designs (his ChatGPT grid) are used for ages 6-8, 8-12, 12-14, 14-16 and 16-18:
+  `bands/<band>/{streak-3,streak-7,streak-30,surah-learned,lesson-qaida,parent-helped}.webp` (256 px, transparent).
+  Cut from the grid; column labels left out. Checked: no faces, no crescents, no words in the art.
+- Ages 4-6: no row in his grid, so the drawn medallions stay (`bands/4-6/*.svg`).
+- Streak steps: 3, 7 and 30 days. Rest day: one missed day in any 7 keeps a streak going (owner: "Allow one rest day").
+- The 114 per-surah badges stay drawn in code (`surah-<n>.svg`, centre star varies by surah), in each band's look;
+  `surah-learned.webp` is the general "surah learned" badge.
+- Parent badge id is now `parent-helped` (owner's "Parent helped my child"), shown in the parents area.
