@@ -9,6 +9,9 @@
 - Run `node qa/check_sources.js` and the browser suites in `qa/` before proposing a merge. `main` deploys live to
   families through GitHub Pages; never merge without the owner's go-ahead and passing tests.
 - Art rule: no faces; animals have closed eyes. The Islamic crescent faces up.
+- Age bands: every activity needs a row in `src/content/agebands.js` (`ACT_AGE`: type and ages), or children won't see it.
+  From 12 up keep at most two play games. Write stories, chapters and passages to `AGE_BANDS[].read` limits
+  (`readLimitsFor(profile)`); sources and the full table are in `sources/age-bands.md`. Run `node qa/check_age_bands.js`.
 
 ## Content standard
 

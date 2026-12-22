@@ -91,7 +91,7 @@ const SLV={little:{n:'First reader',a:'ages 4–7',wpm:70,n4:{en:'First reader',
  young:{n:'Young reader',a:'ages 8–11',wpm:120,n4:{en:'Young reader',uz:'Yosh oʻquvchi',ru:'Юный читатель',ar:'القارئ الصغير'},a4:{en:'ages 8–11',uz:'8–11 yosh',ru:'8–11 лет',ar:'٨–١١ سنة'}},
  older:{n:'Older reader',a:'ages 12+',wpm:170,n4:{en:'Older reader',uz:'Katta oʻquvchi',ru:'Старший читатель',ar:'القارئ الكبير'},a4:{en:'ages 12+',uz:'12+ yosh',ru:'12+ лет',ar:'١٢+ سنة'}}};
 const childLevel=p=>p.storyLevel||(['little','young','older','older'][bandOf(p.grade)]);
-const levelsFor=p=>SES.parent||p.role==='parent'?['little','young','older']:['little','young','older'].slice(0,['little','young','older'].indexOf(childLevel(p))+1);
+const levelsFor=p=>SES.parent||p.role==='parent'?['little','young','older']:(!p.storyLevel&&+p.age>=12)?['older']:['little','young','older'].slice(0,['little','young','older'].indexOf(childLevel(p))+1);// age bands: from 12 up only the older level
 const words=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
 // realistic reading time for that level's reader, to the half minute
 function readTime(t,lv){const m=words(t)/SLV[lv].wpm;if(m<.75)return V4('under 1 min','1 daqiqadan kam','меньше 1 мин','أقل من دقيقة');const n=Math.round(m*2)/2,x=n%1?(Math.floor(n)||'')+'½':n;return V4(`about ${x} min`,`taxminan ${x} daqiqa`,`около ${x} мин`,`نحو ${x} دقيقة`)}
