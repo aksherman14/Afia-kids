@@ -3125,6 +3125,10 @@
     {
      "file": "job-zookeeper.webp",
      "label": "Zookeeper"
+    },
+    {
+     "file": "_spare.webp",
+     "label": "spare"
     }
    ]
   }
