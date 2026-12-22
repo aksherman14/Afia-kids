@@ -1,0 +1,15 @@
+{
+ "policy": "Story, biography, career and lesson text length and difficulty per age band (owner request, Dec 22 2026). Word counts come from children's-publishing category norms; difficulty from the Common Core grade Lexile ranges. One 'page' is about 250 words.",
+ "sources": [
+  {"name": "Brian A. Klems, 'Defining Picture Books, Middle Grade, and Young Adult', Writer's Digest, Dec 15 2009", "url": "https://writersdigest.com/writing-for-kids/defining-picture-books-middle-grade-and-young-adult", "says": "Board books (3 and under) up to about 300 words; picture books (4-8) about 1,000 words; easy readers (5-8) up to 2,000 words; middle grade (9-11) 100-150 pages; young adult (12+) 45,000-80,000 words."},
+  {"name": "MetaMetrics, 'Lexile Measures and Grade Levels' (2012 CCSS text measures)", "url": "https://lexile.com/wp-content/uploads/2017/08/T1.4.FAQ_LM-and-Grade-Levels.pdf", "says": "Grade 1 190L-530L; 2 420L-650L; 3 520L-820L; 4 740L-940L; 5 830L-1010L; 6 925L-1070L; 7 970L-1120L; 8 1010L-1185L; 9 1050L-1260L; 10 1080L-1335L; 11-12 1185L-1385L."}
+ ],
+ "bands": [
+  {"band": "up to 6", "model": "board book (2-3) / picture book (4-6), read with a grown-up", "words_per_story": [100, 500], "words_per_chapter": [80, 250], "lexile": "BR-530L (pre-K to grade 1)", "tools": 1},
+  {"band": "6-8", "model": "easy reader", "words_per_story": [500, 2000], "words_per_chapter": [250, 600], "lexile": "420L-820L (grades 2-3)", "tools": 2},
+  {"band": "8-12", "model": "early chapter book / middle grade", "words_per_story": [1500, 5000], "words_per_chapter": [600, 1500], "lexile": "740L-1070L (grades 4-6)", "tools": 3},
+  {"band": "12-14", "model": "middle grade / young adult chapters", "words_per_story": [2500, 7500], "words_per_chapter": [1000, 2000], "lexile": "970L-1185L (grades 7-8)", "tools": 4},
+  {"band": "14-16", "model": "young adult chapters", "words_per_story": [3500, 10000], "words_per_chapter": [1500, 2500], "lexile": "1050L-1335L (grades 9-10)", "tools": 5},
+  {"band": "16-18", "model": "young adult / adult nonfiction chapters (5-10 pages)", "words_per_story": [5000, 15000], "words_per_chapter": [1250, 3000], "lexile": "1185L-1385L (grades 11-12)", "tools": 6}
+ ]
+}

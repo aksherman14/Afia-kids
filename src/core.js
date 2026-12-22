@@ -76,6 +76,8 @@ function rec(p,key=dayKey(p)){S.days[key]=S.days[key]||{};const r=S.days[key][p.
 // ---------- activity registry ----------
 const ACT={};// id -> {title,kind,subj,desc,langs,run}
 const SUBJ_ORDER=['Little ones','Action','Math','Logic','Language','Reading','Science','History','Geography','Money','Coding','World languages'];
+// older children see reading, language and math first (owner review, Dec 22 2026)
+const subjOrderFor=p=>{const g=p&&+p.age;return g>=12?['Reading','Language','Math','World languages','Science','History','Geography','Coding','Logic','Money','Action','Little ones']:g>=8?['Reading','Math','Language','Science','World languages','History','Geography','Coding','Logic','Money','Action','Little ones']:SUBJ_ORDER};
 const ageLabel=a=>{const[lo,hi]=a.ages||[3,99];return hi>=99?`Ages ${lo}+`:`Ages ${lo}–${hi}`};
 const CORE_SUBJ=['Math','Reading','Language','Science'];
 function allowed(p,id){if(p.role==='parent')return true;if(!p.apInit)return true;return !!p.ap[id]}
@@ -635,7 +637,7 @@ VIEWS.play=app=>{
   ${why?'':nxt?`<button class="btn" data-go="${nxt}">${done?'Continue mission':'Start mission'}</button>`:'<b>Mission complete! Masha’Allah.</b>'}</section>`}
  const pool=visibleFor(v);const poolIds=pool.map(([id])=>id);const starred=(v.starred||[]).filter(id=>ACT[id]&&ACT[id].subj!=='Quran');
  const cont=kid?recentActs(p).filter(id=>poolIds.includes(id)):[];
- const cats=SUBJ_ORDER.map(s=>[s,pool.filter(([,a])=>a.subj===s)]).filter(([,x])=>x.length);
+ const cats=subjOrderFor(v).map(s=>[s,pool.filter(([,a])=>a.subj===s)]).filter(([,x])=>x.length);
  const rms=roomsOf(v).filter(r=>roomItems(v,r).length);
  const hi=L4({en:'Salaam, '+p.name+'!',uz:'Salom, '+p.name+'!',ru:'Салам, '+p.name+'!',ar:'السلام عليكم يا '+p.name+'!'}),pickT=L4({en:'Pick a category to start.',uz:'Boshlash uchun boʻlimni tanlang.',ru:'Выбери раздел.',ar:'اختر قسمًا للبدء.'});
  app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>${kid?hwCard(p):''}
