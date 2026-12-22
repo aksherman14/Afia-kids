@@ -7,119 +7,119 @@
    "m100": 66,
    "name": "Hasan al-Banna",
    "years": "1906–1949",
-   "status": "held: contested modern political figure, waiting for owner decision"
+   "status": "left out for now: contested figure (decided Dec 22 on Ali’s say-so to decide non-critical choices)"
   },
   {
    "m100": 70,
    "name": "Muhammad Ali Jinnah",
    "years": "1876–1948",
-   "status": "written (batch 2)",
+   "status": "written (batch 2); lengthened to age-band word counts Dec 22",
    "id": "jinnah"
   },
   {
    "m100": 72,
    "name": "Abd al-Aziz ibn Saud",
    "years": "1875–1953",
-   "status": "held: contested modern political figure, waiting for owner decision"
+   "status": "left out for now: contested figure (decided Dec 22 on Ali’s say-so to decide non-critical choices)"
   },
   {
    "m100": 73,
    "name": "Mustafa Kemal Atatürk",
    "years": "1881–1938",
-   "status": "held: contested modern political figure, waiting for owner decision"
+   "status": "left out for now: contested figure (decided Dec 22 on Ali’s say-so to decide non-critical choices)"
   },
   {
    "m100": 78,
    "name": "Ayatullah Khomeini",
    "years": "1902–1989",
-   "status": "held: contested modern political figure, waiting for owner decision"
+   "status": "left out for now: contested figure (decided Dec 22 on Ali’s say-so to decide non-critical choices)"
   },
   {
    "m100": 81,
    "name": "Muhammad Ilyas",
    "years": "1885–1944",
-   "status": "written (batch 1)",
+   "status": "written (batch 1); lengthened to age-band word counts Dec 22",
    "id": "muhammad-ilyas"
   },
   {
    "m100": 82,
    "name": "Sayyid Qutb",
    "years": "1906–1966",
-   "status": "held: contested modern political figure, waiting for owner decision"
+   "status": "left out for now: contested figure (decided Dec 22 on Ali’s say-so to decide non-critical choices)"
   },
   {
    "m100": 84,
    "name": "Muhammad Abduh",
    "years": "1849–1905",
-   "status": "written (batch 2)",
+   "status": "written (batch 2); lengthened to age-band word counts Dec 22",
    "id": "muhammad-abduh"
   },
   {
    "m100": 85,
    "name": "Muhammad Iqbal",
    "years": "1877–1938",
-   "status": "written (batch 1)",
+   "status": "written (batch 1); lengthened to age-band word counts Dec 22",
    "id": "iqbal"
   },
   {
    "m100": 87,
    "name": "Shah Waliullah",
    "years": "1703–1762",
-   "status": "written (batch 1)",
+   "status": "written (batch 1); lengthened to age-band word counts Dec 22",
    "id": "shah-waliullah"
   },
   {
    "m100": 88,
    "name": "Imam Shamil of Daghestan",
    "years": "1797–1871",
-   "status": "written (batch 1)",
+   "status": "written (batch 1); lengthened to age-band word counts Dec 22",
    "id": "imam-shamil"
   },
   {
    "m100": 89,
    "name": "Abul A'la Mawdudi",
    "years": "1903–1979",
-   "status": "held: contested modern political figure, waiting for owner decision"
+   "status": "left out for now: contested figure (decided Dec 22 on Ali’s say-so to decide non-critical choices)"
   },
   {
    "m100": 91,
    "name": "Muhammad Yunus",
    "years": "born 1940",
-   "status": "written (batch 1)",
+   "status": "written (batch 1); lengthened to age-band word counts Dec 22",
    "id": "muhammad-yunus"
   },
   {
    "m100": 93,
    "name": "Sir Sayyid Ahmad Khan",
    "years": "1817–1898",
-   "status": "written (batch 1)",
+   "status": "written (batch 1); lengthened to age-band word counts Dec 22",
    "id": "sir-sayyid"
   },
   {
    "m100": 94,
    "name": "The Mahdi of Sudan (Muhammad Ahmad)",
    "years": "1844–1885",
-   "status": "held: claimed to be the Mahdi; scholar and owner should decide"
+   "status": "left out for now: contested figure (decided Dec 22 on Ali’s say-so to decide non-critical choices)"
   },
   {
    "m100": 96,
    "name": "Uthman dan Fodio",
    "years": "1754–1817",
-   "status": "written (batch 1)",
+   "status": "written (batch 1); lengthened to age-band word counts Dec 22",
    "id": "dan-fodio"
   },
   {
    "m100": 98,
    "name": "Malcolm X",
    "years": "1925–1965",
-   "status": "written (batch 1)",
+   "status": "written (batch 1); lengthened to age-band word counts Dec 22",
    "id": "malcolm-x"
   },
   {
    "m100": 99,
    "name": "Said Nursi",
    "years": "1877–1960",
-   "status": "written (batch 1)",
+   "status": "written (batch 1); lengthened to age-band word counts Dec 22",
    "id": "said-nursi"
   },
   {
@@ -139,5 +139,6 @@
    "name": "unreadable in the contents",
    "status": "not identified; check the printed book"
   }
- ]
+ ],
+ "lengths": "Each text sized to /mnt/project-files/afia-kids-sources/age-bands.md: little (ages 2–8) 150–280 words, young (8–12) 850–1,200, older (12–18) 2,000–2,600, per chapter; 4 chapters each (biography + 3 stories)."
 }
