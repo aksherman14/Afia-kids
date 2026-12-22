@@ -15,4 +15,10 @@ if mode=='sw':
     seg=re.sub(r"open\(f'\{D\}/manifest.webmanifest','w'\).write\(json.dumps\(man,indent=1\)\)\n","",seg)
     ns2={'os':os,'json':json,'glob':glob,'D':D,'V':V}
     exec(seg,ns2); open(R+'/sw.js','w').write(ns2['sw'])
+# content standard: refresh src/content/zpending.js from this build; if it changed, build once more so the app hides the right items
+if os.environ.get('AFIA_REBUILT')!='1':
+    F=R+'/src/content/zpending.js'; old=open(F).read() if os.path.exists(F) else ''
+    subprocess.run(['node',R+'/qa/check_content.js','--write'],check=True,stdout=subprocess.DEVNULL)
+    if open(F).read()!=old:
+        subprocess.run([sys.executable,os.path.abspath(__file__)]+sys.argv[1:],check=True,env={**os.environ,'AFIA_REBUILT':'1'}); sys.exit(0)
 print('ok',os.path.getsize(R+'/index.html'))

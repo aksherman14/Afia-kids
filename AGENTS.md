@@ -9,3 +9,7 @@
 - Run `node qa/check_sources.js` and the browser suites in `qa/` before proposing a merge. `main` deploys live to
   families through GitHub Pages; never merge without the owner's go-ahead and passing tests.
 - Art rule: no faces; animals have closed eyes. The Islamic crescent faces up.
+
+## Content standard
+
+Every new item must meet the content standard in CONTRIBUTING.md and be declared in `sources/content-items.json`. Run `node qa/check_content.js` before you push. Items that fail stay hidden from children and are listed as pending; do not remove items from the pending list by hand, and do not add new items to `baseline`.

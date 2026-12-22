@@ -53,3 +53,13 @@ hWrap('feedback',app=>{const L=(S&&S.kfb)||[];if(!L.length||!SES.parent)return;c
 css('hrtcss',`.hrt{display:inline-flex;align-items:center;gap:3px;border:0;background:none;color:var(--mut);cursor:pointer;padding:4px 6px;border-radius:999px;font:inherit;font-size:14px;vertical-align:middle;line-height:1}.hrt svg{width:22px;height:22px}.hrt.on{color:#c93d55}.hrt.on svg path{fill:currentColor}.hrt:focus-visible{outline:2px solid var(--ink)}.hn{font-size:13px;color:var(--mut);min-width:1ch}.hlk{margin-left:4px}
 .kfbl{text-align:center;margin:28px 0 8px}.kfbl .lnk{color:var(--mut);font-size:14px}
 .kfb{max-width:520px;margin:0 auto}.kfm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}.kfmb{padding:16px 10px;border:1.5px solid var(--line,#ddd);border-radius:14px;background:var(--card,#fff);font:inherit;font-size:16px;cursor:pointer;color:var(--ink)}.kfmb.on{border-color:var(--ink);font-weight:600}.kfb select,.kfb textarea{width:100%;margin:6px 0 12px}.kfb .btn{width:100%}.kfbp ul{margin:8px 0 10px;padding-left:18px}.kfbp li{font-size:14px;margin:3px 0}`);
+// ================= CONTENT STANDARD: hide pending items from children =================
+// CONTENT_PENDING comes from src/content/zpending.js, written by qa/check_content.js. Items there do not meet the standard in CONTRIBUTING.md yet.
+const CPEND=typeof CONTENT_PENDING!=='undefined'?CONTENT_PENDING:{};
+Object.keys(CPEND).forEach(k=>{const i=k.indexOf(':'),kind=k.slice(0,i),id=k.slice(i+1);const cut=arr=>{const j=arr.findIndex(x=>x.id===id);if(j>=0)arr.splice(j,1)};
+ try{if(kind==='act'&&ACT[id])ACT[id].hidden=true;else if(kind==='story')cut(STORIES);else if(kind==='prophet')cut(PROPHETS);else if(kind==='job')cut(JOBS);else if(kind==='sport')cut(SPORTS);else if(kind==='dua')cut(DUAS)}catch(e){}});
+VIEWS.pending=app=>{if(!SES.parent)return go('who',{},false,true);const L=Object.entries(CPEND),Sc=typeof CONTENT_SCHOLAR!=='undefined'?CONTENT_SCHOLAR:[];
+ app.innerHTML=`<div style="max-width:680px;margin:0 auto"><h1>Pending content</h1><p class="muted">These items are hidden from children until they meet the content standard (art and text for each age, a Read me recording, the right place in the app, sources, and an Islamic flag).</p>
+ ${L.length?`<ul class="pendl">${L.map(([k,w])=>`<li><b>${esc(k)}</b><br><span class="small muted">${esc(w.join('; '))}</span></li>`).join('')}</ul>`:'<div class="empty">Nothing is pending.</div>'}
+ ${Sc.length?`<h2 class="sub2">Shown, scholar check before launch</h2><ul class="pendl">${Sc.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>`:''}</div>`};
+css('pendcss','.pendl{padding-left:18px}.pendl li{margin:8px 0}');

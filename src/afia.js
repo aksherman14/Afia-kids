@@ -159,7 +159,8 @@ VIEWS.settings=app=>{if(!guard(app))return;pvMigrate();const ks=kids();
  ${lrow('quran','Family Quran','Surahs and Quran approval','data-go="p-quran"')}
  ${lrow('flag','Reported questions','','data-go="p-flags"')}
  ${lrow('gear','Backup & settings','Backup, voices, PIN, time zones','data-go="p-settings"')}
- ${lrow('pencil','Send feedback','','data-go="feedback"')}
+ ${lrow('pencil','Send feedback',(S.kfb||[]).length?(S.kfb.length+' from your children'):'','data-go="feedback"')}
+ ${typeof CONTENT_PENDING!=='undefined'&&Object.keys(CONTENT_PENDING).length?lrow('layers','Pending content',Object.keys(CONTENT_PENDING).length+' items hidden from children','data-go="pending"'):''}
  ${lrow('lock','Lock parent tools','','id="lockp"','')}</div>`;
  bindGo(app);$('#addk').onclick=()=>addChildSheet(()=>VIEWS.settings(app));$('#lockp').onclick=lockNow};
 // set / reset a child's 4-digit PIN (parent area only); "No PIN" allowed for ages 4 and under
