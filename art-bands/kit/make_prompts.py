@@ -10,9 +10,10 @@ def prompt(s,band):
   pre={'covers':'scene for the story of ','careers':'workplace of a ','tiles':'','stickers':'','game':'','worlds':'background scene: '}[s['section']]
   cells='; '.join(f"{i+1}. {pre}{c['label']}" for i,c in enumerate(s['cells']))
   shape='square' if s['cell'][0]==s['cell'][1] else f"{s['cell'][0]}:{s['cell'][1]} wide"
-  return (f"Redraw every picture in the attached reference sheet in a new style. Keep exactly the same grid: "
+  extra=("Do not copy the cartoon shapes or colours of the reference: reinterpret each subject for the age, with realistic premium materials such as brushed metal, smoked glass and matte ceramic, and no toy blocks, beads or bright primary colours. " if band in ("12-14","14-16","16-18") else "")
+  return (f"Create an image. Redraw every picture in the attached reference sheet in a new style. Keep exactly the same grid: "
           f"{s['cols']} columns and {s['rows']} rows, the same order, the same subject in each cell, each cell {shape}, "
-          f"with pure white gaps between cells and around the edge. {P[band].replace('for a children','for a children')} "
+          f"with pure white gaps between cells and around the edge. {extra}{P[band].replace('for a children','for a children')} "
           f"Each cell shows only places and objects, like the reference; nobody appears in any cell. {RULES} Cells, left to right, top to bottom: {cells}.")
 out={'order':[],'prompts':{}}
 for b in ORDER:
