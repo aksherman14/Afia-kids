@@ -252,11 +252,15 @@ css('spcss',`.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min
 VIEWS.sports=app=>{const p=P();const vis=spVisible(p),AR=curLang()==='ar'?' dir="rtl" lang="ar"':'';
  app.innerHTML=`<p class="muted" style="max-width:640px"${AR}>${esc(L4(SPUI.intro))}</p>${SPSEC.map(([k,t])=>{const xs=vis.filter(s=>s.sec===k);return xs.length?`<div class="sec"><h2${AR}>${esc(L4(t))}</h2></div><div class="spg">${xs.map(s=>`<button class="spc" data-sp="${s.id}"><span class="ic">${spIc(s)}</span><span><b${AR}>${esc(L4(s.n))}</b><small>${esc(s.good.split('.')[0])}.</small></span></button>`).join('')}</div>`:''}).join('')}`;
  $$('[data-sp]',app).forEach(b=>b.onclick=()=>go('sport',{id:b.dataset.sp}))};
+// full lesson per sport (owner review, Dec 22 2026): kid version 6-8, full 9-18; English for now, sources listed
+function spLesson(id,p){if(typeof SPORTX==='undefined'||!SPORTX[id]||curLang()!=='en')return '';const age=+(p&&p.age)||8;if(age<6)return '';const x=SPORTX[id][age<9?'kid':'full'],L=a=>(a||[]).map(v=>typeof v==='string'?`<li>${esc(v)}</li>`:`<li><b>${esc(v.name||'')}</b>${v.text?' — '+esc(v.text):''}</li>`).join('');
+ const r=x.rules||{};return `<h3>Where it comes from</h3><p>${esc(x.origin||'')}</p>${(x.stories||[]).length?`<h3>True stories</h3><ul>${L(x.stories)}</ul>`:''}${(x.muslim_athletes||[]).length?`<h3>Muslim athletes</h3><ul>${L(x.muslim_athletes)}</ul>`:''}${(x.tournaments||[]).length?`<h3>Big competitions</h3><ul>${L(x.tournaments)}</ul>`:''}<h3>How it's played</h3><p>${esc(r.summary||'')}</p>${(r.list||[]).length?`<ol>${(r.list||[]).map(v=>`<li>${esc(typeof v==='string'?v:(v.text||v.rule||''))}</li>`).join('')}</ol>`:''}<h3>How to start</h3><p>${esc(x.start||'')}</p>${age>=12&&(SPORTX[id].src||[]).length?`<details><summary class="small"><b>Sources</b></summary><ul class="small">${SPORTX[id].src.map(([t,u])=>`<li>${esc(t)} <span class="muted">${esc(u)}</span></li>`).join('')}</ul></details>`:''}`}
 VIEWS.sport=(app,{id})=>{const p=P();if(!p)return go('who',{},false,true);const vis=spVisible(p),k=vis.findIndex(x=>x.id===id),s=vis[k];if(!s)return back();
  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab==='stories'));const AR=curLang()==='ar'?' dir="rtl" lang="ar"':'';
  const pv=vis[(k+vis.length-1)%vis.length],nx=vis[(k+1)%vis.length],sec=SPSEC.find(x=>x[0]===s.sec);
  app.innerHTML=`<article class="card spd"><p class="small muted"${AR}>${esc(L4(sec[1]))}</p><div class="ic">${spIc(s)}</div><h1${AR}>${esc(L4(s.n))}</h1>${curLang()!=='en'?`<p class="muted small">${esc(s.n.en)}</p>`:''}
   <h3${AR}>${esc(L4(SPUI.what))}</h3><p>${esc(s.what)}</p><h3${AR}>${esc(L4(SPUI.good))}</h3><p>${esc(s.good)}</p><h3${AR}>${esc(L4(SPUI.age))}</h3><p>${esc(s.age)}</p>${s.note?`<p class="note">${esc(s.note)}</p>`:''}
+  ${spLesson(s.id,p)}
   <details style="margin-top:12px"${s.pn?' open':''}><summary class="small" style="font-weight:800;cursor:pointer"${AR}>${esc(L4(SPUI.par))}</summary>${s.pn?`<p class="small">${esc(s.pn)}</p>`:''}<p class="small muted"${AR}>${esc(L4(SPUI.typ))}</p></details></article>
   ${vis.length>1?`<div class="spnav"><button class="btn" id="spp">← ${esc(L4(pv.n))}</button><button class="btn" id="spn">${esc(L4(nx.n))} →</button></div>`:''}`;
  if($('#spp'))$('#spp').onclick=()=>go('sport',{id:pv.id},false);if($('#spn'))$('#spn').onclick=()=>go('sport',{id:nx.id},false)};
@@ -281,7 +285,9 @@ function optLabel(b,st){
  if(!t||!/[\p{L}\p{N}]/u.test(t)||t.length>28||t.split(' ').length>4)return null;
  if(b.matches('.btn')&&!(/\p{N}/u.test(t)||Array.from(t).length<=2))return null;// action buttons stay quiet
  return {t,l}}
-document.addEventListener('click',e=>{const st=document.getElementById('stage');if(!st||!e.target||!e.target.closest)return;
+// Owner rule (Dec 22 2026) replaces this net: tapping an answer never speaks. Kept off; voice only on Read me.
+const TAP_SPEAK=false;
+document.addEventListener('click',e=>{if(!TAP_SPEAK)return;const st=document.getElementById('stage');if(!st||!e.target||!e.target.closest)return;
  const b=e.target.closest('button,[role=button],.opt,.tile,.card[data-i]');if(!b||!st.contains(b)||b.disabled||b.closest(OPTSKIP))return;
  if(SAYT>=TAP0)return;// already spoken by a pointer handler of this same tap
  const lab=optLabel(b,st);if(!lab)return;const n0=SAYN;setTimeout(()=>{if(SAYN===n0&&st.isConnected)say(lab.t,lab.l)},0)},true);
@@ -293,6 +299,6 @@ function promptScan(){const st=document.getElementById('stage');if(!st)return;if
  $$('.prompt',st).forEach(pe=>{if(pe.closest('.win,.ov')||pe.offsetParent===null)return;const t=promptText(pe);if(!t||t.length>400)return;const l=optLang(pe,st);
   const near=pe.querySelector('.say')||(pe.nextElementSibling&&(pe.nextElementSibling.matches('.say')||pe.nextElementSibling.querySelector(':scope>.say')))||(pe.parentElement&&pe.parentElement.querySelector(':scope>.say'));
   if(!near)pe.insertAdjacentHTML('beforeend',' '+sayBtn(t,l,''));
-  if(isPreReader(p)&&t!==PR_LAST){PR_LAST=t;const n0=SAYN;setTimeout(()=>{if(SAYN===n0&&pe.isConnected&&!document.hidden)say(t,l)},700)}})}
+  if(TAP_SPEAK&&isPreReader(p)&&t!==PR_LAST){PR_LAST=t;const n0=SAYN;setTimeout(()=>{if(SAYN===n0&&pe.isConnected&&!document.hidden)say(t,l)},700)}})}
 let PR_T=null;
 try{new MutationObserver(()=>{if(PR_T)return;PR_T=setTimeout(()=>{PR_T=null;try{promptScan()}catch(e){}},60)}).observe(document.getElementById('app')||document.body,{childList:true,subtree:true})}catch(e){}
