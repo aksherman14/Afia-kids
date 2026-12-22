@@ -1,0 +1,2379 @@
+{
+ "sheets": [
+  {
+   "id": "tiles-01",
+   "section": "tiles",
+   "cols": 4,
+   "rows": 3,
+   "cell": [
+    400,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1720,
+    996
+   ],
+   "target": [
+    360,
+    281
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "cat-action.webp",
+     "label": "Action (subject tile)"
+    },
+    {
+     "file": "cat-careers.webp",
+     "label": "Careers (subject tile)"
+    },
+    {
+     "file": "cat-coding.webp",
+     "label": "Coding (subject tile)"
+    },
+    {
+     "file": "cat-geography.webp",
+     "label": "Geography (subject tile)"
+    },
+    {
+     "file": "cat-history.webp",
+     "label": "History (subject tile)"
+    },
+    {
+     "file": "cat-language.webp",
+     "label": "Language (subject tile)"
+    },
+    {
+     "file": "cat-logic.webp",
+     "label": "Logic (subject tile)"
+    },
+    {
+     "file": "cat-math.webp",
+     "label": "Math (subject tile)"
+    },
+    {
+     "file": "cat-money.webp",
+     "label": "Money (subject tile)"
+    },
+    {
+     "file": "cat-reading.webp",
+     "label": "Reading (subject tile)"
+    },
+    {
+     "file": "cat-science.webp",
+     "label": "Science (subject tile)"
+    },
+    {
+     "file": "cat-worldlang.webp",
+     "label": "World languages (subject tile)"
+    }
+   ],
+   "reference": "afia-kids-art/kit/tiles-01.jpg (project folder)"
+  },
+  {
+   "id": "covers-01",
+   "section": "covers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    720,
+    720
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "cv-abubakr.webp",
+     "label": "Abu Bakr as-Siddiq (may Allah be pleased with him)"
+    },
+    {
+     "file": "cv-adam.webp",
+     "label": "Prophet Adam (peace be upon him)"
+    },
+    {
+     "file": "cv-aishah.webp",
+     "label": "Aishah bint Abi Bakr (may Allah be pleased with her)"
+    },
+    {
+     "file": "cv-ali-talib.webp",
+     "label": "Ali ibn Abi Talib (may Allah be pleased with him)"
+    },
+    {
+     "file": "cv-ali.webp",
+     "label": "Muhammad Ali"
+    },
+    {
+     "file": "cv-alyasa.webp",
+     "label": "Prophet Alyasa (peace be upon him)"
+    },
+    {
+     "file": "cv-ayyub.webp",
+     "label": "Prophet Ayyub (peace be upon him)"
+    },
+    {
+     "file": "cv-battuta.webp",
+     "label": "Ibn Battuta"
+    },
+    {
+     "file": "cv-bilal.webp",
+     "label": "Bilal ibn Rabah (may Allah be pleased with him)"
+    }
+   ],
+   "reference": "afia-kids-art/kit/covers-01.jpg (project folder)"
+  },
+  {
+   "id": "covers-02",
+   "section": "covers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    720,
+    720
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "cv-biruni.webp",
+     "label": "Al-Biruni"
+    },
+    {
+     "file": "cv-bukhari.webp",
+     "label": "Imam al-Bukhari"
+    },
+    {
+     "file": "cv-dawud.webp",
+     "label": "Prophet Dawud (peace be upon him)"
+    },
+    {
+     "file": "cv-dhulkifl.webp",
+     "label": "Prophet Dhulkifl (peace be upon him)"
+    },
+    {
+     "file": "cv-edhi.webp",
+     "label": "Abdul Sattar Edhi"
+    },
+    {
+     "file": "cv-fatih.webp",
+     "label": "Sultan Muhammad al-Fatih"
+    },
+    {
+     "file": "cv-fatima-fihri.webp",
+     "label": "Fatima al-Fihri"
+    },
+    {
+     "file": "cv-four-imams.webp",
+     "label": "The Four Imams"
+    },
+    {
+     "file": "cv-harun.webp",
+     "label": "Prophet Harun (peace be upon him)"
+    }
+   ],
+   "reference": "afia-kids-art/kit/covers-02.jpg (project folder)"
+  },
+  {
+   "id": "covers-03",
+   "section": "covers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    720,
+    720
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "cv-hud.webp",
+     "label": "Prophet Hud (peace be upon him)"
+    },
+    {
+     "file": "cv-ibnsina.webp",
+     "label": "Ibn Sina (Avicenna)"
+    },
+    {
+     "file": "cv-ibrahim.webp",
+     "label": "Prophet Ibrahim (peace be upon him)"
+    },
+    {
+     "file": "cv-idris.webp",
+     "label": "Prophet Idris (peace be upon him)"
+    },
+    {
+     "file": "cv-ilyas.webp",
+     "label": "Prophet Ilyas (peace be upon him)"
+    },
+    {
+     "file": "cv-isa.webp",
+     "label": "Prophet Isa (peace be upon him)"
+    },
+    {
+     "file": "cv-ishaq.webp",
+     "label": "Prophet Ishaq (peace be upon him)"
+    },
+    {
+     "file": "cv-ismail.webp",
+     "label": "Prophet Ismail (peace be upon him)"
+    },
+    {
+     "file": "cv-khadijah.webp",
+     "label": "Khadijah bint Khuwaylid (may Allah be pleased with her)"
+    }
+   ],
+   "reference": "afia-kids-art/kit/covers-03.jpg (project folder)"
+  },
+  {
+   "id": "covers-04",
+   "section": "covers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    720,
+    720
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "cv-khwarizmi.webp",
+     "label": "Al-Khwarizmi"
+    },
+    {
+     "file": "cv-lut.webp",
+     "label": "Prophet Lut (peace be upon him)"
+    },
+    {
+     "file": "cv-maturidi.webp",
+     "label": "Imam Abu Mansur al-Maturidi"
+    },
+    {
+     "file": "cv-muhammad.webp",
+     "label": "Prophet Muhammad (peace be upon him)"
+    },
+    {
+     "file": "cv-musa.webp",
+     "label": "Prophet Musa (peace be upon him)"
+    },
+    {
+     "file": "cv-nuh.webp",
+     "label": "Prophet Nuh (peace be upon him)"
+    },
+    {
+     "file": "cv-nusaybah.webp",
+     "label": "Nusaybah bint Ka‘b (may Allah be pleased with her)"
+    },
+    {
+     "file": "cv-prophet.webp",
+     "label": "Prophet Muhammad ﷺ"
+    },
+    {
+     "file": "cv-salahuddin.webp",
+     "label": "Salahuddin al-Ayyubi"
+    }
+   ],
+   "reference": "afia-kids-art/kit/covers-04.jpg (project folder)"
+  },
+  {
+   "id": "covers-05",
+   "section": "covers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    720,
+    720
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "cv-salih.webp",
+     "label": "Prophet Salih (peace be upon him)"
+    },
+    {
+     "file": "cv-shuayb.webp",
+     "label": "Prophet Shuayb (peace be upon him)"
+    },
+    {
+     "file": "cv-sinan.webp",
+     "label": "Mimar Sinan"
+    },
+    {
+     "file": "cv-sulayman.webp",
+     "label": "Prophet Sulayman (peace be upon him)"
+    },
+    {
+     "file": "cv-tirmidhi.webp",
+     "label": "Imam al-Tirmidhi"
+    },
+    {
+     "file": "cv-ulughbeg.webp",
+     "label": "Ulugh Beg"
+    },
+    {
+     "file": "cv-umar.webp",
+     "label": "Umar ibn al-Khattab (may Allah be pleased with him)"
+    },
+    {
+     "file": "cv-uthman.webp",
+     "label": "Uthman ibn Affan (may Allah be pleased with him)"
+    },
+    {
+     "file": "cv-yahya.webp",
+     "label": "Prophet Yahya (peace be upon him)"
+    }
+   ],
+   "reference": "afia-kids-art/kit/covers-05.jpg (project folder)"
+  },
+  {
+   "id": "covers-06",
+   "section": "covers",
+   "cols": 3,
+   "rows": 2,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    872
+   ],
+   "target": [
+    720,
+    720
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "cv-yaqub.webp",
+     "label": "Prophet Yaqub (peace be upon him)"
+    },
+    {
+     "file": "cv-yunus.webp",
+     "label": "Prophet Yunus (peace be upon him)"
+    },
+    {
+     "file": "cv-yusuf.webp",
+     "label": "Prophet Yusuf (peace be upon him)"
+    },
+    {
+     "file": "cv-zakariya.webp",
+     "label": "Prophet Zakariya (peace be upon him)"
+    }
+   ],
+   "reference": "afia-kids-art/kit/covers-06.jpg (project folder)"
+  },
+  {
+   "id": "careers-01",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-accountant.webp",
+     "label": "Accountant"
+    },
+    {
+     "file": "job-aerospace.webp",
+     "label": "Aerospace engineer"
+    },
+    {
+     "file": "job-ai.webp",
+     "label": "AI engineer"
+    },
+    {
+     "file": "job-aidworker.webp",
+     "label": "Humanitarian aid worker"
+    },
+    {
+     "file": "job-animator.webp",
+     "label": "Animator"
+    },
+    {
+     "file": "job-appdev.webp",
+     "label": "App developer"
+    },
+    {
+     "file": "job-archaeologist.webp",
+     "label": "Archaeologist"
+    },
+    {
+     "file": "job-architect.webp",
+     "label": "Architect"
+    },
+    {
+     "file": "job-artist.webp",
+     "label": "Artist / illustrator"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-01.jpg (project folder)"
+  },
+  {
+   "id": "careers-02",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-astronaut.webp",
+     "label": "Astronaut"
+    },
+    {
+     "file": "job-astronomer.webp",
+     "label": "Astronomer"
+    },
+    {
+     "file": "job-atc.webp",
+     "label": "Air traffic controller"
+    },
+    {
+     "file": "job-athlete.webp",
+     "label": "Professional athlete"
+    },
+    {
+     "file": "job-author.webp",
+     "label": "Author"
+    },
+    {
+     "file": "job-baker.webp",
+     "label": "Baker"
+    },
+    {
+     "file": "job-banker.webp",
+     "label": "Islamic finance expert"
+    },
+    {
+     "file": "job-barber.webp",
+     "label": "Barber"
+    },
+    {
+     "file": "job-beekeeper.webp",
+     "label": "Beekeeper"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-02.jpg (project folder)"
+  },
+  {
+   "id": "careers-03",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-botanist.webp",
+     "label": "Plant scientist (botanist)"
+    },
+    {
+     "file": "job-busdriver.webp",
+     "label": "Bus driver"
+    },
+    {
+     "file": "job-calligrapher.webp",
+     "label": "Calligrapher"
+    },
+    {
+     "file": "job-captain.webp",
+     "label": "Ship captain"
+    },
+    {
+     "file": "job-carpenter.webp",
+     "label": "Carpenter"
+    },
+    {
+     "file": "job-chef.webp",
+     "label": "Chef"
+    },
+    {
+     "file": "job-chemist.webp",
+     "label": "Chemist"
+    },
+    {
+     "file": "job-cityleader.webp",
+     "label": "Mayor / city leader"
+    },
+    {
+     "file": "job-civileng.webp",
+     "label": "Civil engineer"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-03.jpg (project folder)"
+  },
+  {
+   "id": "careers-04",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-cleaner.webp",
+     "label": "Cleaner / custodian"
+    },
+    {
+     "file": "job-coach.webp",
+     "label": "Coach"
+    },
+    {
+     "file": "job-comic.webp",
+     "label": "Comic artist"
+    },
+    {
+     "file": "job-construction.webp",
+     "label": "Construction worker"
+    },
+    {
+     "file": "job-cyber.webp",
+     "label": "Cybersecurity expert"
+    },
+    {
+     "file": "job-datasci.webp",
+     "label": "Data scientist"
+    },
+    {
+     "file": "job-dentist.webp",
+     "label": "Dentist"
+    },
+    {
+     "file": "job-diplomat.webp",
+     "label": "Diplomat"
+    },
+    {
+     "file": "job-doctor.webp",
+     "label": "Doctor"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-04.jpg (project folder)"
+  },
+  {
+   "id": "careers-05",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-dronepilot.webp",
+     "label": "Drone pilot"
+    },
+    {
+     "file": "job-ecommerce.webp",
+     "label": "Online seller"
+    },
+    {
+     "file": "job-economist.webp",
+     "label": "Economist"
+    },
+    {
+     "file": "job-editor.webp",
+     "label": "Video editor"
+    },
+    {
+     "file": "job-electeng.webp",
+     "label": "Electrical engineer"
+    },
+    {
+     "file": "job-electrician.webp",
+     "label": "Electrician"
+    },
+    {
+     "file": "job-entrepreneur.webp",
+     "label": "Entrepreneur"
+    },
+    {
+     "file": "job-envscientist.webp",
+     "label": "Environmental scientist"
+    },
+    {
+     "file": "job-esports.webp",
+     "label": "Esports player"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-05.jpg (project folder)"
+  },
+  {
+   "id": "careers-06",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-eventplanner.webp",
+     "label": "Event planner"
+    },
+    {
+     "file": "job-evtech.webp",
+     "label": "Electric car technician"
+    },
+    {
+     "file": "job-farmer.webp",
+     "label": "Farmer"
+    },
+    {
+     "file": "job-fashion.webp",
+     "label": "Fashion designer"
+    },
+    {
+     "file": "job-firefighter.webp",
+     "label": "Firefighter"
+    },
+    {
+     "file": "job-flightattend.webp",
+     "label": "Flight attendant"
+    },
+    {
+     "file": "job-foodsci.webp",
+     "label": "Food scientist"
+    },
+    {
+     "file": "job-gamedesign.webp",
+     "label": "Game designer"
+    },
+    {
+     "file": "job-gardener.webp",
+     "label": "Gardener / landscaper"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-06.jpg (project folder)"
+  },
+  {
+   "id": "careers-07",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-geologist.webp",
+     "label": "Geologist"
+    },
+    {
+     "file": "job-graphic.webp",
+     "label": "Graphic designer"
+    },
+    {
+     "file": "job-halalinspector.webp",
+     "label": "Halal food inspector"
+    },
+    {
+     "file": "job-imam.webp",
+     "label": "Imam"
+    },
+    {
+     "file": "job-influencer.webp",
+     "label": "Social media creator (influencer)"
+    },
+    {
+     "file": "job-interior.webp",
+     "label": "Interior designer"
+    },
+    {
+     "file": "job-itsupport.webp",
+     "label": "IT support specialist"
+    },
+    {
+     "file": "job-jeweler.webp",
+     "label": "Jewelry maker"
+    },
+    {
+     "file": "job-journalist.webp",
+     "label": "Journalist"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-07.jpg (project folder)"
+  },
+  {
+   "id": "careers-08",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-judge.webp",
+     "label": "Judge"
+    },
+    {
+     "file": "job-lawyer.webp",
+     "label": "Lawyer"
+    },
+    {
+     "file": "job-librarian.webp",
+     "label": "Librarian"
+    },
+    {
+     "file": "job-lifeguard.webp",
+     "label": "Lifeguard"
+    },
+    {
+     "file": "job-logistics.webp",
+     "label": "Logistics manager"
+    },
+    {
+     "file": "job-mailcarrier.webp",
+     "label": "Mail carrier"
+    },
+    {
+     "file": "job-marinebio.webp",
+     "label": "Marine biologist"
+    },
+    {
+     "file": "job-marketing.webp",
+     "label": "Marketing manager"
+    },
+    {
+     "file": "job-martial.webp",
+     "label": "Martial arts instructor"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-08.jpg (project folder)"
+  },
+  {
+   "id": "careers-09",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-mechanic.webp",
+     "label": "Car mechanic"
+    },
+    {
+     "file": "job-mecheng.webp",
+     "label": "Mechanical engineer"
+    },
+    {
+     "file": "job-meteorologist.webp",
+     "label": "Weather scientist"
+    },
+    {
+     "file": "job-network.webp",
+     "label": "Network engineer"
+    },
+    {
+     "file": "job-nurse.webp",
+     "label": "Nurse"
+    },
+    {
+     "file": "job-optometrist.webp",
+     "label": "Eye doctor"
+    },
+    {
+     "file": "job-paleontologist.webp",
+     "label": "Fossil hunter (paleontologist)"
+    },
+    {
+     "file": "job-paramedic.webp",
+     "label": "Paramedic"
+    },
+    {
+     "file": "job-pharmacist.webp",
+     "label": "Pharmacist"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-09.jpg (project folder)"
+  },
+  {
+   "id": "careers-10",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-photographer.webp",
+     "label": "Photographer"
+    },
+    {
+     "file": "job-physicist.webp",
+     "label": "Physicist"
+    },
+    {
+     "file": "job-pilot.webp",
+     "label": "Airline pilot"
+    },
+    {
+     "file": "job-plumber.webp",
+     "label": "Plumber"
+    },
+    {
+     "file": "job-podcaster.webp",
+     "label": "Podcaster"
+    },
+    {
+     "file": "job-police.webp",
+     "label": "Police officer"
+    },
+    {
+     "file": "job-potter.webp",
+     "label": "Potter"
+    },
+    {
+     "file": "job-psychologist.webp",
+     "label": "Psychologist"
+    },
+    {
+     "file": "job-qurant.webp",
+     "label": "Quran teacher"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-10.jpg (project folder)"
+  },
+  {
+   "id": "careers-11",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-ranger.webp",
+     "label": "Park ranger"
+    },
+    {
+     "file": "job-realestate.webp",
+     "label": "Real estate agent"
+    },
+    {
+     "file": "job-referee.webp",
+     "label": "Referee"
+    },
+    {
+     "file": "job-researcher.webp",
+     "label": "Medical researcher"
+    },
+    {
+     "file": "job-robotics.webp",
+     "label": "Robotics engineer"
+    },
+    {
+     "file": "job-scholar.webp",
+     "label": "Islamic scholar"
+    },
+    {
+     "file": "job-shopkeeper.webp",
+     "label": "Shop owner"
+    },
+    {
+     "file": "job-socialmgr.webp",
+     "label": "Social media manager"
+    },
+    {
+     "file": "job-socialworker.webp",
+     "label": "Social worker"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-11.jpg (project folder)"
+  },
+  {
+   "id": "careers-12",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-softeng.webp",
+     "label": "Software engineer"
+    },
+    {
+     "file": "job-solar.webp",
+     "label": "Solar panel installer"
+    },
+    {
+     "file": "job-streamer.webp",
+     "label": "Game streamer"
+    },
+    {
+     "file": "job-surgeon.webp",
+     "label": "Surgeon"
+    },
+    {
+     "file": "job-tailor.webp",
+     "label": "Tailor"
+    },
+    {
+     "file": "job-teacher.webp",
+     "label": "Teacher"
+    },
+    {
+     "file": "job-therapist.webp",
+     "label": "Physical therapist"
+    },
+    {
+     "file": "job-tourguide.webp",
+     "label": "Tour guide"
+    },
+    {
+     "file": "job-traindriver.webp",
+     "label": "Train driver"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-12.jpg (project folder)"
+  },
+  {
+   "id": "careers-13",
+   "section": "careers",
+   "cols": 3,
+   "rows": 3,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    1296
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-trainer.webp",
+     "label": "Fitness trainer"
+    },
+    {
+     "file": "job-translator.webp",
+     "label": "Translator / interpreter"
+    },
+    {
+     "file": "job-trucker.webp",
+     "label": "Truck driver"
+    },
+    {
+     "file": "job-uxdesign.webp",
+     "label": "UX designer"
+    },
+    {
+     "file": "job-vet.webp",
+     "label": "Veterinarian"
+    },
+    {
+     "file": "job-webdesign.webp",
+     "label": "Web designer"
+    },
+    {
+     "file": "job-welder.webp",
+     "label": "Welder"
+    },
+    {
+     "file": "job-wildphoto.webp",
+     "label": "Wildlife photographer"
+    },
+    {
+     "file": "job-windtech.webp",
+     "label": "Wind turbine technician"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-13.jpg (project folder)"
+  },
+  {
+   "id": "careers-14",
+   "section": "careers",
+   "cols": 3,
+   "rows": 1,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    448
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-youtuber.webp",
+     "label": "YouTuber / video creator"
+    },
+    {
+     "file": "job-zookeeper.webp",
+     "label": "Zookeeper"
+    }
+   ],
+   "reference": "afia-kids-art/kit/careers-14.jpg (project folder)"
+  },
+  {
+   "id": "stickers-01",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    1320
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-algae.webp",
+     "label": "algae"
+    },
+    {
+     "file": "stk-apple.webp",
+     "label": "apple"
+    },
+    {
+     "file": "stk-applepie.webp",
+     "label": "applepie"
+    },
+    {
+     "file": "stk-archery.webp",
+     "label": "archery"
+    },
+    {
+     "file": "stk-baby.webp",
+     "label": "baby"
+    },
+    {
+     "file": "stk-badminton.webp",
+     "label": "badminton"
+    },
+    {
+     "file": "stk-baklava.webp",
+     "label": "baklava"
+    },
+    {
+     "file": "stk-ball.webp",
+     "label": "ball"
+    },
+    {
+     "file": "stk-balloon.webp",
+     "label": "balloon"
+    },
+    {
+     "file": "stk-banana.webp",
+     "label": "banana"
+    },
+    {
+     "file": "stk-basketball.webp",
+     "label": "basketball"
+    },
+    {
+     "file": "stk-battery.webp",
+     "label": "battery"
+    },
+    {
+     "file": "stk-bear.webp",
+     "label": "bear"
+    },
+    {
+     "file": "stk-bed.webp",
+     "label": "bed"
+    },
+    {
+     "file": "stk-bee.webp",
+     "label": "bee"
+    },
+    {
+     "file": "stk-belt.webp",
+     "label": "belt"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-01.jpg (project folder)"
+  },
+  {
+   "id": "stickers-02",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    1320
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-bicycle.webp",
+     "label": "bicycle"
+    },
+    {
+     "file": "stk-bird.webp",
+     "label": "bird"
+    },
+    {
+     "file": "stk-blocks.webp",
+     "label": "blocks"
+    },
+    {
+     "file": "stk-boat.webp",
+     "label": "boat"
+    },
+    {
+     "file": "stk-book.webp",
+     "label": "book"
+    },
+    {
+     "file": "stk-books.webp",
+     "label": "books"
+    },
+    {
+     "file": "stk-box.webp",
+     "label": "box"
+    },
+    {
+     "file": "stk-brick.webp",
+     "label": "brick"
+    },
+    {
+     "file": "stk-building.webp",
+     "label": "building"
+    },
+    {
+     "file": "stk-bulb.webp",
+     "label": "bulb"
+    },
+    {
+     "file": "stk-bus.webp",
+     "label": "bus"
+    },
+    {
+     "file": "stk-cactus.webp",
+     "label": "cactus"
+    },
+    {
+     "file": "stk-cake.webp",
+     "label": "cake"
+    },
+    {
+     "file": "stk-camel.webp",
+     "label": "camel"
+    },
+    {
+     "file": "stk-car.webp",
+     "label": "car"
+    },
+    {
+     "file": "stk-carrot.webp",
+     "label": "carrot"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-02.jpg (project folder)"
+  },
+  {
+   "id": "stickers-03",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    1320
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-cat.webp",
+     "label": "cat"
+    },
+    {
+     "file": "stk-chair.webp",
+     "label": "chair"
+    },
+    {
+     "file": "stk-cheese.webp",
+     "label": "cheese"
+    },
+    {
+     "file": "stk-chick.webp",
+     "label": "chick"
+    },
+    {
+     "file": "stk-climbing.webp",
+     "label": "climbing"
+    },
+    {
+     "file": "stk-clock.webp",
+     "label": "clock"
+    },
+    {
+     "file": "stk-cloud.webp",
+     "label": "cloud"
+    },
+    {
+     "file": "stk-coin.webp",
+     "label": "coin"
+    },
+    {
+     "file": "stk-corn.webp",
+     "label": "corn"
+    },
+    {
+     "file": "stk-cow.webp",
+     "label": "cow"
+    },
+    {
+     "file": "stk-crescent.webp",
+     "label": "crescent"
+    },
+    {
+     "file": "stk-crown.webp",
+     "label": "crown"
+    },
+    {
+     "file": "stk-datebowl.webp",
+     "label": "datebowl"
+    },
+    {
+     "file": "stk-datepie.webp",
+     "label": "datepie"
+    },
+    {
+     "file": "stk-dates.webp",
+     "label": "dates"
+    },
+    {
+     "file": "stk-decomposer.webp",
+     "label": "decomposer"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-03.jpg (project folder)"
+  },
+  {
+   "id": "stickers-04",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    1320
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-deer.webp",
+     "label": "deer"
+    },
+    {
+     "file": "stk-dog.webp",
+     "label": "dog"
+    },
+    {
+     "file": "stk-door.webp",
+     "label": "door"
+    },
+    {
+     "file": "stk-dress.webp",
+     "label": "dress"
+    },
+    {
+     "file": "stk-drop.webp",
+     "label": "drop"
+    },
+    {
+     "file": "stk-duck.webp",
+     "label": "duck"
+    },
+    {
+     "file": "stk-egg.webp",
+     "label": "egg"
+    },
+    {
+     "file": "stk-elephant.webp",
+     "label": "elephant"
+    },
+    {
+     "file": "stk-envelope.webp",
+     "label": "envelope"
+    },
+    {
+     "file": "stk-eye.webp",
+     "label": "eye"
+    },
+    {
+     "file": "stk-falcon.webp",
+     "label": "falcon"
+    },
+    {
+     "file": "stk-family.webp",
+     "label": "family"
+    },
+    {
+     "file": "stk-fan.webp",
+     "label": "fan"
+    },
+    {
+     "file": "stk-father.webp",
+     "label": "father"
+    },
+    {
+     "file": "stk-firtree.webp",
+     "label": "firtree"
+    },
+    {
+     "file": "stk-fish.webp",
+     "label": "fish"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-04.jpg (project folder)"
+  },
+  {
+   "id": "stickers-05",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    1320
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-flag.webp",
+     "label": "flag"
+    },
+    {
+     "file": "stk-flower.webp",
+     "label": "flower"
+    },
+    {
+     "file": "stk-fork.webp",
+     "label": "fork"
+    },
+    {
+     "file": "stk-fox.webp",
+     "label": "fox"
+    },
+    {
+     "file": "stk-frog.webp",
+     "label": "frog"
+    },
+    {
+     "file": "stk-gazelle.webp",
+     "label": "gazelle"
+    },
+    {
+     "file": "stk-gift.webp",
+     "label": "gift"
+    },
+    {
+     "file": "stk-giraffe.webp",
+     "label": "giraffe"
+    },
+    {
+     "file": "stk-goggles.webp",
+     "label": "goggles"
+    },
+    {
+     "file": "stk-grandma.webp",
+     "label": "grandma"
+    },
+    {
+     "file": "stk-grandpa.webp",
+     "label": "grandpa"
+    },
+    {
+     "file": "stk-grapes.webp",
+     "label": "grapes"
+    },
+    {
+     "file": "stk-grass.webp",
+     "label": "grass"
+    },
+    {
+     "file": "stk-hand.webp",
+     "label": "hand"
+    },
+    {
+     "file": "stk-hedgehog.webp",
+     "label": "hedgehog"
+    },
+    {
+     "file": "stk-helmet.webp",
+     "label": "helmet"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-05.jpg (project folder)"
+  },
+  {
+   "id": "stickers-06",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    1320
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-hen.webp",
+     "label": "hen"
+    },
+    {
+     "file": "stk-honey.webp",
+     "label": "honey"
+    },
+    {
+     "file": "stk-horse.webp",
+     "label": "horse"
+    },
+    {
+     "file": "stk-house.webp",
+     "label": "house"
+    },
+    {
+     "file": "stk-ibrik.webp",
+     "label": "ibrik"
+    },
+    {
+     "file": "stk-icecream.webp",
+     "label": "icecream"
+    },
+    {
+     "file": "stk-iftar.webp",
+     "label": "iftar"
+    },
+    {
+     "file": "stk-juice.webp",
+     "label": "juice"
+    },
+    {
+     "file": "stk-jumprope.webp",
+     "label": "jumprope"
+    },
+    {
+     "file": "stk-kaaba.webp",
+     "label": "kaaba"
+    },
+    {
+     "file": "stk-kite.webp",
+     "label": "kite"
+    },
+    {
+     "file": "stk-lantern.webp",
+     "label": "lantern"
+    },
+    {
+     "file": "stk-lantern2.webp",
+     "label": "lantern2"
+    },
+    {
+     "file": "stk-lemon.webp",
+     "label": "lemon"
+    },
+    {
+     "file": "stk-lion.webp",
+     "label": "lion"
+    },
+    {
+     "file": "stk-masjid.webp",
+     "label": "masjid"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-06.jpg (project folder)"
+  },
+  {
+   "id": "stickers-07",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    1320
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-milk.webp",
+     "label": "milk"
+    },
+    {
+     "file": "stk-minaret.webp",
+     "label": "minaret"
+    },
+    {
+     "file": "stk-miswak.webp",
+     "label": "miswak"
+    },
+    {
+     "file": "stk-monkey.webp",
+     "label": "monkey"
+    },
+    {
+     "file": "stk-mother.webp",
+     "label": "mother"
+    },
+    {
+     "file": "stk-mountain.webp",
+     "label": "mountain"
+    },
+    {
+     "file": "stk-mushroom.webp",
+     "label": "mushroom"
+    },
+    {
+     "file": "stk-non.webp",
+     "label": "non"
+    },
+    {
+     "file": "stk-nose.webp",
+     "label": "nose"
+    },
+    {
+     "file": "stk-olive.webp",
+     "label": "olive"
+    },
+    {
+     "file": "stk-orange.webp",
+     "label": "orange"
+    },
+    {
+     "file": "stk-pencil.webp",
+     "label": "pencil"
+    },
+    {
+     "file": "stk-persimmon.webp",
+     "label": "persimmon"
+    },
+    {
+     "file": "stk-picture.webp",
+     "label": "picture"
+    },
+    {
+     "file": "stk-pingpong.webp",
+     "label": "pingpong"
+    },
+    {
+     "file": "stk-plane.webp",
+     "label": "plane"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-07.jpg (project folder)"
+  },
+  {
+   "id": "stickers-08",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    1320
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-porcini.webp",
+     "label": "porcini"
+    },
+    {
+     "file": "stk-purse.webp",
+     "label": "purse"
+    },
+    {
+     "file": "stk-quince.webp",
+     "label": "quince"
+    },
+    {
+     "file": "stk-quran.webp",
+     "label": "quran"
+    },
+    {
+     "file": "stk-rabbit.webp",
+     "label": "rabbit"
+    },
+    {
+     "file": "stk-rain.webp",
+     "label": "rain"
+    },
+    {
+     "file": "stk-redball.webp",
+     "label": "redball"
+    },
+    {
+     "file": "stk-rice.webp",
+     "label": "rice"
+    },
+    {
+     "file": "stk-rings.webp",
+     "label": "rings"
+    },
+    {
+     "file": "stk-robot.webp",
+     "label": "robot"
+    },
+    {
+     "file": "stk-rooster.webp",
+     "label": "rooster"
+    },
+    {
+     "file": "stk-rose.webp",
+     "label": "rose"
+    },
+    {
+     "file": "stk-rug.webp",
+     "label": "rug"
+    },
+    {
+     "file": "stk-saddle.webp",
+     "label": "saddle"
+    },
+    {
+     "file": "stk-salt.webp",
+     "label": "salt"
+    },
+    {
+     "file": "stk-school.webp",
+     "label": "school"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-08.jpg (project folder)"
+  },
+  {
+   "id": "stickers-09",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    1320
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-sea.webp",
+     "label": "sea"
+    },
+    {
+     "file": "stk-sheep.webp",
+     "label": "sheep"
+    },
+    {
+     "file": "stk-shoes.webp",
+     "label": "shoes"
+    },
+    {
+     "file": "stk-snow.webp",
+     "label": "snow"
+    },
+    {
+     "file": "stk-soccer.webp",
+     "label": "soccer"
+    },
+    {
+     "file": "stk-star.webp",
+     "label": "star"
+    },
+    {
+     "file": "stk-sun.webp",
+     "label": "sun"
+    },
+    {
+     "file": "stk-sunset.webp",
+     "label": "sunset"
+    },
+    {
+     "file": "stk-tasbih.webp",
+     "label": "tasbih"
+    },
+    {
+     "file": "stk-tea.webp",
+     "label": "tea"
+    },
+    {
+     "file": "stk-tomato.webp",
+     "label": "tomato"
+    },
+    {
+     "file": "stk-top.webp",
+     "label": "top"
+    },
+    {
+     "file": "stk-train.webp",
+     "label": "train"
+    },
+    {
+     "file": "stk-tree.webp",
+     "label": "tree"
+    },
+    {
+     "file": "stk-turkey.webp",
+     "label": "turkey"
+    },
+    {
+     "file": "stk-umbrella.webp",
+     "label": "umbrella"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-09.jpg (project folder)"
+  },
+  {
+   "id": "stickers-10",
+   "section": "stickers",
+   "cols": 4,
+   "rows": 2,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1320,
+    672
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "stk-van.webp",
+     "label": "van"
+    },
+    {
+     "file": "stk-watermelon.webp",
+     "label": "watermelon"
+    },
+    {
+     "file": "stk-wolf.webp",
+     "label": "wolf"
+    },
+    {
+     "file": "stk-wrestling.webp",
+     "label": "wrestling"
+    },
+    {
+     "file": "stk-yogurt.webp",
+     "label": "yogurt"
+    },
+    {
+     "file": "stk-yoyo.webp",
+     "label": "yoyo"
+    },
+    {
+     "file": "stk-zamzam.webp",
+     "label": "zamzam"
+    },
+    {
+     "file": "stk-zebra.webp",
+     "label": "zebra"
+    }
+   ],
+   "reference": "afia-kids-art/kit/stickers-10.jpg (project folder)"
+  },
+  {
+   "id": "game-01",
+   "section": "game",
+   "cols": 6,
+   "rows": 3,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    1968,
+    996
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12"
+   ],
+   "cells": [
+    {
+     "file": "g-amphora.webp",
+     "label": "amphora"
+    },
+    {
+     "file": "g-apricot.webp",
+     "label": "apricot"
+    },
+    {
+     "file": "g-cinnamon.webp",
+     "label": "cinnamon"
+    },
+    {
+     "file": "g-coin-dinar.webp",
+     "label": "coin dinar"
+    },
+    {
+     "file": "g-date.webp",
+     "label": "date"
+    },
+    {
+     "file": "g-fig.webp",
+     "label": "fig"
+    },
+    {
+     "file": "g-gate.webp",
+     "label": "gate"
+    },
+    {
+     "file": "g-glider.webp",
+     "label": "glider"
+    },
+    {
+     "file": "g-heart.webp",
+     "label": "heart"
+    },
+    {
+     "file": "g-key.webp",
+     "label": "key"
+    },
+    {
+     "file": "g-lamp.webp",
+     "label": "lamp"
+    },
+    {
+     "file": "g-oasis.webp",
+     "label": "oasis"
+    },
+    {
+     "file": "g-pomegranate.webp",
+     "label": "pomegranate"
+    },
+    {
+     "file": "g-rock.webp",
+     "label": "rock"
+    },
+    {
+     "file": "g-rocket.webp",
+     "label": "rocket"
+    },
+    {
+     "file": "g-spring.webp",
+     "label": "spring"
+    },
+    {
+     "file": "g-star.webp",
+     "label": "star"
+    },
+    {
+     "file": "g-well.webp",
+     "label": "well"
+    }
+   ],
+   "reference": "afia-kids-art/kit/game-01.jpg (project folder)"
+  },
+  {
+   "id": "worlds-01",
+   "section": "worlds",
+   "cols": 2,
+   "rows": 3,
+   "cell": [
+    700,
+    288
+   ],
+   "gap": 24,
+   "size": [
+    1472,
+    960
+   ],
+   "target": [
+    1400,
+    575
+   ],
+   "bands": [
+    "6-8",
+    "8-12"
+   ],
+   "cells": [
+    {
+     "file": "bg-world1.webp",
+     "label": "world1"
+    },
+    {
+     "file": "bg-world2.webp",
+     "label": "world2"
+    },
+    {
+     "file": "bg-world3.webp",
+     "label": "world3"
+    },
+    {
+     "file": "bg-world4.webp",
+     "label": "world4"
+    },
+    {
+     "file": "bg-world5.webp",
+     "label": "world5"
+    },
+    {
+     "file": "bg-world6.webp",
+     "label": "world6"
+    }
+   ],
+   "reference": "afia-kids-art/kit/worlds-01.jpg (project folder)"
+  }
+ ]
+}
