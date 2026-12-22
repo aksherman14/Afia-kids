@@ -167,8 +167,21 @@ function emoFix(root){try{const w=document.createTreeWalker(root||document.body,
 const EMO_IMG={};function emoImg(k){const n=ART[k];if(!n||!EMO_LIVE.has(n))return null;if(!EMO_IMG[n]){const i=new Image();i.src='art/stk-'+n+'.webp';EMO_IMG[n]=i}return EMO_IMG[n]}
 (function(){try{const P2=CanvasRenderingContext2D.prototype,o=P2.fillText;P2.fillText=function(t,x,y,...r){if(typeof t==='string'&&t.length<=4){const im=emoImg(t.replace(/\uFE0F/g,'').trim());if(im){if(im.complete&&im.naturalWidth){const px=parseFloat((this.font.match(/(\d+(?:\.\d+)?)px/)||[])[1]||16)*1.15;const al=this.textAlign,bl=this.textBaseline;const dx=al==='center'?-px/2:(al==='right'||al==='end')?-px:0;const dy=bl==='middle'?-px/2:(bl==='top'||bl==='hanging')?0:-px*.85;this.drawImage(im,x+dx,y+dy,px,px)}return}}return o.call(this,t,x,y,...r)}}catch(e){}})();
 let _uzObs=null;function uzWatch(){if(_uzObs||typeof MutationObserver==='undefined')return;let q=false;_uzObs=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;emoFix(document.body);uzFix(document.body)})});_uzObs.observe(document.body,{childList:true,subtree:true,characterData:true})}
+// Owner rule (Dec 22 2026): no voice plays by itself, not on opening a screen, not on picking an answer.
+// say() speaks only right after the child taps a Read me / speaker button. Any other say() is held, and a
+// floating "Read me" button offers the latest held line instead.
+let READ_TAP=0,HELD_SAY=null;
+const READ_ME=()=>L4({en:'Read me',uz:'Oʻqib ber',ru:'Прочитай',ar:'اقرأ لي'});
+const isReadBtn=el=>{const b=el&&el.closest&&el.closest('button,[role=button],a,.say,[data-say],[data-readme]');return !!b&&(b.matches('[data-say],.say,.snd,.ltspk,[data-readme],#readme')||/M4 10v4h4l5 4V6L8 10z/.test(b.innerHTML))};
+['pointerdown','click','keydown'].forEach(t=>document.addEventListener(t,e=>{if(t==='keydown'&&!/^(Enter| )$/.test(e.key))return;if(isReadBtn(e.target))READ_TAP=Date.now()},true));
+function hideReadMe(){HELD_SAY=null;const b=document.getElementById('readme');if(b)b.remove()}
+function showReadMe(){let b=document.getElementById('readme');if(!b){b=document.createElement('button');b.id='readme';b.className='say';b.type='button';
+ b.style.cssText='position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;box-shadow:var(--sh)';
+ b.onclick=()=>{READ_TAP=Date.now();if(HELD_SAY)say(HELD_SAY.text,HELD_SAY.lang,b)};document.body.appendChild(b)}
+ b.innerHTML=SPK+'<span class="lbl">'+esc(READ_ME())+'</span>'}
 async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  const p=P();if(p&&p.muted)return;
+ if(!btn&&Date.now()-READ_TAP>1500){if(String(text||'').trim()){HELD_SAY={text,lang};showReadMe()}return}
  if(SPEAKING&&SPEAKING.btn===btn&&btn&&speechActive()){if(performance.now()-SPEAKING.t<STOP_GUARD)return;stopSpeak();return}
  stopSpeak();const g=SAYG;SPEAKING={btn,t:performance.now()};setBtn(btn,true);
  const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=vEl(),tok={};CLIP=tok;a.onended=()=>{if(CLIP===tok){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};a.muted=false;a.src='audio/'+id+'.mp3';try{await a.play();return}catch(e){if(CLIP!==tok||g!==SAYG)return;CLIP=null}}
@@ -177,7 +190,7 @@ async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(g===SAYG)stopSpeak();return}catch(e){if(g!==SAYG)return;if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
  deviceSay(text,lang,btn);
 }
-function sayBtn(text,lang='en',label){if(label==null)label=L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'});const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
+function sayBtn(text,lang='en',label){if(label==null)label=READ_ME();const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.lang,b)});
 
 // ---------- shared contract (see reviews/BUILD.md) ----------
@@ -202,7 +215,8 @@ const isTeen=p=>!!p&&(p.role==='parent'||(+p.age||0)>=12);// wording: "My Goals"
 const isGentle=p=>!!p&&p.role!=='parent'&&(+p.age||0)<8&&p.gentle!==false;// under-8 Gentle mode (no instant fail, slower)
 // speaks automatically for pre-readers (respects mute inside say)
 function autoSay(text,lang){const p=P();if(!isPreReader(p)||!text)return;try{say(plain(String(text)),lang||curLang())}catch(e){}}
-function sfx(kind){try{const p=P();if(p&&(p.muted||p.sfxOff))return;if(typeof SFX!=='undefined'&&SFX.noise)SFX.noise(kind)}catch(e){}}
+function sfx(kind){try{// owner rule (Dec 22): no sound by itself; effects only if a parent turns them on (SFX.on)
+ if(typeof SFX!=='undefined'&&SFX.noise)SFX.noise(kind)}catch(e){}}
 
 // ---------- media: track every <audio>/Audio so limits and the Salah banner can stop it ----------
 const MEDIA=new Set();let MEDIA_HOLD=false;
@@ -387,7 +401,7 @@ const HIST=[];let CUR=null;
 const TOPS=['play','quran','stories','goals','parent','hub','learn','shop','reports','settings'];
 function go(v,params={},push=true,reset=false){
  if(reset)HIST.length=0;else if(push&&CUR){CUR.params={...(CUR.params||{}),y:scrollY};HIST.push(CUR);if(HIST.length>20)HIST.shift()}
- CUR={v,params};render();
+ CUR={v,params};hideReadMe();render();
 }
 // ---------- navigation: every screen says where Back goes, and shows the path (Play › Math › Game) ----------
 const NAVN={play:{en:'Play',uz:'Oʻyin',ru:'Игры',ar:'العب'},stories:{en:'Read',uz:'Oʻqish',ru:'Чтение',ar:'اقرأ'},quran:{en:'Quran',uz:'Qurʼon',ru:'Коран',ar:'القرآن'},goals:{en:'Goals',uz:'Maqsadlar',ru:'Цели',ar:'الأهداف'},rooms:{en:'Languages',uz:'Tillar',ru:'Языки',ar:'اللغات'},who:{en:'Who’s learning',uz:'Kim oʻqiydi',ru:'Кто учится',ar:'من يتعلم'}};

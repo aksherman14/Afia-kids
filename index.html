@@ -4893,8 +4893,21 @@ function emoFix(root){try{const w=document.createTreeWalker(root||document.body,
 const EMO_IMG={};function emoImg(k){const n=ART[k];if(!n||!EMO_LIVE.has(n))return null;if(!EMO_IMG[n]){const i=new Image();i.src='art/stk-'+n+'.webp';EMO_IMG[n]=i}return EMO_IMG[n]}
 (function(){try{const P2=CanvasRenderingContext2D.prototype,o=P2.fillText;P2.fillText=function(t,x,y,...r){if(typeof t==='string'&&t.length<=4){const im=emoImg(t.replace(/\uFE0F/g,'').trim());if(im){if(im.complete&&im.naturalWidth){const px=parseFloat((this.font.match(/(\d+(?:\.\d+)?)px/)||[])[1]||16)*1.15;const al=this.textAlign,bl=this.textBaseline;const dx=al==='center'?-px/2:(al==='right'||al==='end')?-px:0;const dy=bl==='middle'?-px/2:(bl==='top'||bl==='hanging')?0:-px*.85;this.drawImage(im,x+dx,y+dy,px,px)}return}}return o.call(this,t,x,y,...r)}}catch(e){}})();
 let _uzObs=null;function uzWatch(){if(_uzObs||typeof MutationObserver==='undefined')return;let q=false;_uzObs=new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;emoFix(document.body);uzFix(document.body)})});_uzObs.observe(document.body,{childList:true,subtree:true,characterData:true})}
+// Owner rule (Dec 22 2026): no voice plays by itself, not on opening a screen, not on picking an answer.
+// say() speaks only right after the child taps a Read me / speaker button. Any other say() is held, and a
+// floating "Read me" button offers the latest held line instead.
+let READ_TAP=0,HELD_SAY=null;
+const READ_ME=()=>L4({en:'Read me',uz:'Oʻqib ber',ru:'Прочитай',ar:'اقرأ لي'});
+const isReadBtn=el=>{const b=el&&el.closest&&el.closest('button,[role=button],a,.say,[data-say],[data-readme]');return !!b&&(b.matches('[data-say],.say,.snd,.ltspk,[data-readme],#readme')||/M4 10v4h4l5 4V6L8 10z/.test(b.innerHTML))};
+['pointerdown','click','keydown'].forEach(t=>document.addEventListener(t,e=>{if(t==='keydown'&&!/^(Enter| )$/.test(e.key))return;if(isReadBtn(e.target))READ_TAP=Date.now()},true));
+function hideReadMe(){HELD_SAY=null;const b=document.getElementById('readme');if(b)b.remove()}
+function showReadMe(){let b=document.getElementById('readme');if(!b){b=document.createElement('button');b.id='readme';b.className='say';b.type='button';
+ b.style.cssText='position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:60;box-shadow:var(--sh)';
+ b.onclick=()=>{READ_TAP=Date.now();if(HELD_SAY)say(HELD_SAY.text,HELD_SAY.lang,b)};document.body.appendChild(b)}
+ b.innerHTML=SPK+'<span class="lbl">'+esc(READ_ME())+'</span>'}
 async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  const p=P();if(p&&p.muted)return;
+ if(!btn&&Date.now()-READ_TAP>1500){if(String(text||'').trim()){HELD_SAY={text,lang};showReadMe()}return}
  if(SPEAKING&&SPEAKING.btn===btn&&btn&&speechActive()){if(performance.now()-SPEAKING.t<STOP_GUARD)return;stopSpeak();return}
  stopSpeak();const g=SAYG;SPEAKING={btn,t:performance.now()};setBtn(btn,true);
  const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=vEl(),tok={};CLIP=tok;a.onended=()=>{if(CLIP===tok){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};a.muted=false;a.src='audio/'+id+'.mp3';try{await a.play();return}catch(e){if(CLIP!==tok||g!==SAYG)return;CLIP=null}}
@@ -4903,7 +4916,7 @@ async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(g===SAYG)stopSpeak();return}catch(e){if(g!==SAYG)return;if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
  deviceSay(text,lang,btn);
 }
-function sayBtn(text,lang='en',label){if(label==null)label=L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'});const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
+function sayBtn(text,lang='en',label){if(label==null)label=READ_ME();const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.lang,b)});
 
 // ---------- shared contract (see reviews/BUILD.md) ----------
@@ -4928,7 +4941,8 @@ const isTeen=p=>!!p&&(p.role==='parent'||(+p.age||0)>=12);// wording: "My Goals"
 const isGentle=p=>!!p&&p.role!=='parent'&&(+p.age||0)<8&&p.gentle!==false;// under-8 Gentle mode (no instant fail, slower)
 // speaks automatically for pre-readers (respects mute inside say)
 function autoSay(text,lang){const p=P();if(!isPreReader(p)||!text)return;try{say(plain(String(text)),lang||curLang())}catch(e){}}
-function sfx(kind){try{const p=P();if(p&&(p.muted||p.sfxOff))return;if(typeof SFX!=='undefined'&&SFX.noise)SFX.noise(kind)}catch(e){}}
+function sfx(kind){try{// owner rule (Dec 22): no sound by itself; effects only if a parent turns them on (SFX.on)
+ if(typeof SFX!=='undefined'&&SFX.noise)SFX.noise(kind)}catch(e){}}
 
 // ---------- media: track every <audio>/Audio so limits and the Salah banner can stop it ----------
 const MEDIA=new Set();let MEDIA_HOLD=false;
@@ -5113,7 +5127,7 @@ const HIST=[];let CUR=null;
 const TOPS=['play','quran','stories','goals','parent','hub','learn','shop','reports','settings'];
 function go(v,params={},push=true,reset=false){
  if(reset)HIST.length=0;else if(push&&CUR){CUR.params={...(CUR.params||{}),y:scrollY};HIST.push(CUR);if(HIST.length>20)HIST.shift()}
- CUR={v,params};render();
+ CUR={v,params};hideReadMe();render();
 }
 // ---------- navigation: every screen says where Back goes, and shows the path (Play › Math › Game) ----------
 const NAVN={play:{en:'Play',uz:'Oʻyin',ru:'Игры',ar:'العب'},stories:{en:'Read',uz:'Oʻqish',ru:'Чтение',ar:'اقرأ'},quran:{en:'Quran',uz:'Qurʼon',ru:'Коран',ar:'القرآن'},goals:{en:'Goals',uz:'Maqsadlar',ru:'Цели',ar:'الأهداف'},rooms:{en:'Languages',uz:'Tillar',ru:'Языки',ar:'اللغات'},who:{en:'Who’s learning',uz:'Kim oʻqiydi',ru:'Кто учится',ar:'من يتعلم'}};
@@ -5472,8 +5486,8 @@ function orderGame(ctx,getSet,prompt,winMsg,skill,reveal,kind='list'){
 // SFX: unpitched effects only (filtered noise), per-profile on/off (p.sfxOff) and respects p.muted.
 // SFX.tone() is kept only for old callers: it plays an unpitched click, never a note, so no melody can be formed.
 const SFX={ac:null,
- get on(){const p=P();return !(p&&(p.muted||p.sfxOff))},
- set on(v){const p=P();if(p){p.sfxOff=!v;save()}},
+ get on(){const p=P();return !!(p&&!p.muted&&p.sfxOn)},// owner rule (Dec 22): off unless a parent turns effects on
+ set on(v){const p=P();if(p){p.sfxOn=!!v;p.sfxOff=!v;save()}},
  noise(kind='tap'){if(!this.on)return;try{this.ac=this.ac||new (window.AudioContext||window.webkitAudioContext)();const a=this.ac,t=a.currentTime;if(a.state==='suspended')a.resume().catch(()=>{});
   const P={tap:[.035,.10,2200],pop:[.06,.14,1400],good:[.09,.12,3000],win:[.22,.10,2600],bad:[.12,.10,500],whoosh:[.25,.08,1200]}[kind]||[.04,.1,2000];
   const len=Math.ceil(a.sampleRate*P[0]),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,kind==='whoosh'?1:3);
@@ -9309,7 +9323,7 @@ const SKT={best:{en:'Best',uz:'Rekord',ru:'Рекорд',ar:'الأفضل'},paus
 const skAr=()=>curLang()==='ar'?' dir="rtl" lang="ar"':'';
 const skSay=(ctx,o)=>{try{if(isPreReader(ctx.p))say(typeof o==='string'?o:L4(o),curLang())}catch(e){}};
 function skArena(ctx,{W,H,mw,modes,mode,onMode,key}){
- const p=ctx.p,el=ctx.el,pre=isPreReader(p);p.best=p.best||{};SFX.on=p.gsnd!==false;ctx.busy=false;
+ const p=ctx.p,el=ctx.el,pre=isPreReader(p);p.best=p.best||{};SFX.on=p.gsnd===true;ctx.busy=false;
  el.innerHTML=`${modes.length>1?`<div class="seg skm" style="margin-bottom:8px"${skAr()}>${modes.map(m=>`<button data-m="${m.id}" class="${m.id===mode?'on':''}"${pre?' style="min-height:72px;font-size:18px"':''}>${esc(L4(m.t))}</button>`).join('')}</div>`:''}
  <div class="hud"${skAr()}><span class="pill"><span id="scl"></span> <b id="sc">0</b></span><span class="pill">${esc(L4(SKT.best))} <b id="bs">${p.best[key]||0}</b></span><span class="small muted" id="gl"></span><span style="display:flex;gap:6px"><button class="btn sm" id="pz">${esc(L4(SKT.pause))}</button>${p.muted?'':'<button class="btn sm" id="snd"></button>'}</span></div>
  <div id="tsk"${skAr()}></div><div class="arena" style="--mw:${mw}px"><canvas></canvas><div class="ov" id="ov"></div></div><div id="extra" style="margin-top:10px"${skAr()}></div>`;
@@ -25154,7 +25168,7 @@ body:not(.par) #fm,body:not(.par) #fp{min-width:56px;min-height:56px;font-size:2
  if(e.placeholder)return e.placeholder;const c=e.closest('.tog,.card,details,.row,label,.sec');const t=c&&(c.querySelector('b,summary,h2,h3,legend'));return t?t.textContent.trim().slice(0,60):''};
  const fix=root=>{(root.querySelectorAll?root:document).querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea').forEach(e=>{const n=nm(e);if(n)e.setAttribute('aria-label',n)})};
  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;fix(document.body)})}).observe(document.body,{childList:true,subtree:true});fix(document.body)})();
-}</script><script>window.APPV="20261222-160559";
+}</script><script>window.APPV="20261222-172911";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

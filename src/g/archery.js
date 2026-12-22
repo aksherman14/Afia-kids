@@ -11,7 +11,7 @@ const SKT={best:{en:'Best',uz:'Rekord',ru:'Рекорд',ar:'الأفضل'},paus
 const skAr=()=>curLang()==='ar'?' dir="rtl" lang="ar"':'';
 const skSay=(ctx,o)=>{try{if(isPreReader(ctx.p))say(typeof o==='string'?o:L4(o),curLang())}catch(e){}};
 function skArena(ctx,{W,H,mw,modes,mode,onMode,key}){
- const p=ctx.p,el=ctx.el,pre=isPreReader(p);p.best=p.best||{};SFX.on=p.gsnd!==false;ctx.busy=false;
+ const p=ctx.p,el=ctx.el,pre=isPreReader(p);p.best=p.best||{};SFX.on=p.gsnd===true;ctx.busy=false;
  el.innerHTML=`${modes.length>1?`<div class="seg skm" style="margin-bottom:8px"${skAr()}>${modes.map(m=>`<button data-m="${m.id}" class="${m.id===mode?'on':''}"${pre?' style="min-height:72px;font-size:18px"':''}>${esc(L4(m.t))}</button>`).join('')}</div>`:''}
  <div class="hud"${skAr()}><span class="pill"><span id="scl"></span> <b id="sc">0</b></span><span class="pill">${esc(L4(SKT.best))} <b id="bs">${p.best[key]||0}</b></span><span class="small muted" id="gl"></span><span style="display:flex;gap:6px"><button class="btn sm" id="pz">${esc(L4(SKT.pause))}</button>${p.muted?'':'<button class="btn sm" id="snd"></button>'}</span></div>
  <div id="tsk"${skAr()}></div><div class="arena" style="--mw:${mw}px"><canvas></canvas><div class="ov" id="ov"></div></div><div id="extra" style="margin-top:10px"${skAr()}></div>`;

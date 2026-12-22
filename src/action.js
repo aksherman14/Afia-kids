@@ -2,8 +2,8 @@
 // SFX: unpitched effects only (filtered noise), per-profile on/off (p.sfxOff) and respects p.muted.
 // SFX.tone() is kept only for old callers: it plays an unpitched click, never a note, so no melody can be formed.
 const SFX={ac:null,
- get on(){const p=P();return !(p&&(p.muted||p.sfxOff))},
- set on(v){const p=P();if(p){p.sfxOff=!v;save()}},
+ get on(){const p=P();return !!(p&&!p.muted&&p.sfxOn)},// owner rule (Dec 22): off unless a parent turns effects on
+ set on(v){const p=P();if(p){p.sfxOn=!!v;p.sfxOff=!v;save()}},
  noise(kind='tap'){if(!this.on)return;try{this.ac=this.ac||new (window.AudioContext||window.webkitAudioContext)();const a=this.ac,t=a.currentTime;if(a.state==='suspended')a.resume().catch(()=>{});
   const P={tap:[.035,.10,2200],pop:[.06,.14,1400],good:[.09,.12,3000],win:[.22,.10,2600],bad:[.12,.10,500],whoosh:[.25,.08,1200]}[kind]||[.04,.1,2000];
   const len=Math.ceil(a.sampleRate*P[0]),buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,kind==='whoosh'?1:3);

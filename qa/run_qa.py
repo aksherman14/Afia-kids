@@ -844,8 +844,8 @@ def t_activities(browser, base, family, quick=False):
                     pg.wait_for_timeout(300)
                     if pg.evaluate(SIG_JS) == sig0:
                         quizbad.append((n, i, 'Submit did not grade', st2))
-                if sp1 == sp0:
-                    quizbad.append((n, i, 'tap on an option did not speak', ''))
+                if sp1 != sp0:  # owner rule (Dec 22 2026): selecting an answer never speaks; voice only on Read me
+                    quizbad.append((n, i, 'tap on an option spoke without Read me', ''))
                 stepped = True
             except Exception as ex:
                 quizbad.append((n, i, 'click failed', str(ex)[:80]))
@@ -909,10 +909,10 @@ def t_activities(browser, base, family, quick=False):
     if nostep:
         finding('Low', 'Kids', f'{len(nostep)} activity opens showed no state change after the first tap (manual check)', 'Open each listed activity and tap the first control',
                 'Visible response to the first tap', '; '.join(f'{n}/{i}' for n, i, _ in nostep[:25]), '', 'per activity (may be a harness limit: drag-only or timed games)')
-    check('Kids', 'Quiz flow: tap speaks + selects, Submit grades, Read-it-to-me present', not quizbad, quizbad[:5])
+    check('Kids', 'Quiz flow: tap selects silently, Submit grades, Read me present', not quizbad, quizbad[:5])
     if quizbad:
         finding('Medium', 'Kids', f'Quiz flow rule broken in {len(set(x[1] for x in quizbad))} quiz(zes)', 'Open the quiz, tap an option, then Submit',
-                'Tap = speak + select (no grading); Submit grades; "Read it to me" on every question', str(quizbad[:6]), '', 'lessons.js quizRun/bindQ or the activity')
+                'Tap = select silently (no grading); Submit grades; Read me on every question', str(quizbad[:6]), '', 'lessons.js quizRun/bindQ or the activity')
     check('Compliance', 'No raw animal/person/face emoji or pig words inside activities', not deny, {k: ''.join(sorted(v)) for k, v in deny.items()})
     if deny:
         finding('High', 'Compliance', f'Raw animal/person emoji rendered in {len(deny)} activit{"y" if len(deny) == 1 else "ies"}', 'Open the listed activities and look at the content',
