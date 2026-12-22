@@ -2782,7 +2782,7 @@ const SIGN_LETTERS=[
  ['J','Make the letter I, then draw a J in the air with your little finger.',1],
  ['K','Hold your pointer finger up and your middle finger out at an angle. Put your thumb between them.'],
  ['L','Hold your pointer finger up and your thumb out to the side, like the letter L.'],
- ['M','Fold three fingers down over your thumb.'],
+ ['M','Tuck your thumb under your first three fingers. Fold those three fingers down over your thumb so the tip of your thumb peeks out by your little finger.'],
  ['N','Fold two fingers down over your thumb.'],
  ['O','Curve all your fingertips to touch your thumb, making an O.'],
  ['P','Make the letter K, then point it down.'],
@@ -2816,7 +2816,7 @@ const SIGN_BABY=[
  {k:'more',w:'more',e:'➕',s:'Put the fingertips of each hand together, then tap your two hands together.'},
  {k:'eat',w:'eat',e:'🍴',s:'Put your fingertips together and tap them on your lips.'},
  {k:'milk',w:'milk',e:'🥛',s:'Make a fist, then open and squeeze it, open and squeeze.'},
- {k:'water',w:'water',e:'💧',s:'Hold up three fingers to make a W, and tap your pointer finger on your chin.',hs:'W'},
+ {k:'water',w:'water',e:'💧',s:'Make a W with three fingers. Tap your pointer finger on your lips two times.',hs:'W'},
  {k:'alldone',w:'all done',e:'🏁',s:'Hold up both open hands, palms facing you, then twist them so your palms face out.',hs:'5'},
  {k:'please',w:'please',e:'💛',s:'Put your flat hand on your chest and rub it in a circle.'},
  {k:'thanks',w:'thank you',e:'🎁',s:'Touch your fingertips to your chin, then move your hand forward and down.'},
@@ -2833,7 +2833,7 @@ const SIGN_BABY=[
 const SIGN_PHRASES=[
  {k:'hello',w:'hello',d:'Touch your flat hand to your forehead and move it out, like a salute.',hs:'B'},
  {k:'goodbye',w:'goodbye',d:'Hold up your open hand and fold your fingers down and up a few times, like waving.'},
- {k:'goodmorning',w:'good morning',d:'Good: touch your fingertips to your chin and bring the hand down into your other palm. Morning: rest your other hand in the bend of your elbow and raise your forearm, like the sun coming up.'},
+ {k:'goodmorning',w:'good morning',d:'Good: touch your fingertips to your chin and bring your hand down into your other palm. Morning: lay your other arm flat in front of you like the ground, put that hand near your wrist, and raise your flat hand up a little, like the sun coming up.'},
  {k:'myname',w:'my name is',d:'My: put your flat hand on your chest. Name: tap two fingers of one H hand across two fingers of the other, twice. Then fingerspell your name.',hs:'H'},
  {k:'howareyou',w:'how are you',d:'How: hold both bent hands back to back, then roll them forward and up. You: point at the person.'},
  {k:'nicetomeet',w:'nice to meet you',d:'Nice: slide your flat hand across your other palm. Meet: bring two pointer fingers together. You: point at the person.'},
@@ -25142,7 +25142,7 @@ body:not(.par) #fm,body:not(.par) #fp{min-width:56px;min-height:56px;font-size:2
  if(e.placeholder)return e.placeholder;const c=e.closest('.tog,.card,details,.row,label,.sec');const t=c&&(c.querySelector('b,summary,h2,h3,legend'));return t?t.textContent.trim().slice(0,60):''};
  const fix=root=>{(root.querySelectorAll?root:document).querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea').forEach(e=>{const n=nm(e);if(n)e.setAttribute('aria-label',n)})};
  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;fix(document.body)})}).observe(document.body,{childList:true,subtree:true});fix(document.body)})();
-}</script><script>window.APPV="20261221-200705";
+}</script><script>window.APPV="20261222-050424";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

@@ -1,0 +1,11 @@
+# Notes for AI agents working on Afia Kids
+
+- Read `CONTRIBUTING.md` → "Vocabulary and sign-language sources" before adding or changing any word, translation,
+  sign description or sign picture. Use only the approved dictionaries and ASL sources listed there.
+- Every new or changed word needs an entry in `sources/vocab-sources.json` (dictionary, exact entry URL or page, sense).
+  If you cannot inspect the entry, mark it `pending` and keep the current word. Never guess a translation.
+- Islamic content (Quran, duas, Islamic stories and vocabulary) needs a scholar's sign-off; do not change it on
+  dictionary evidence alone.
+- Run `node qa/check_sources.js` and the browser suites in `qa/` before proposing a merge. `main` deploys live to
+  families through GitHub Pages; never merge without the owner's go-ahead and passing tests.
+- Art rule: no faces; animals have closed eyes. The Islamic crescent faces up.

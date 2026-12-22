@@ -1,0 +1,65 @@
+# Contributing to Afia Kids
+
+## Vocabulary and sign-language sources (owner's policy, December 22, 2026)
+
+Only Islamic content (Quran questions, Islamic stories, surahs, duas, Islamic vocabulary such as masjid, Kaaba, wudu)
+needs a scholar's sign-off. Everything else is checked against these approved sources and nothing else.
+
+### Approved dictionaries
+
+| Language pair | First choice | Cross-check |
+|---|---|---|
+| English → Uzbek | Butayev, *English–Uzbek, Uzbek–English Dictionary* (80,000 words, 2013): https://tsue.uz/media/uploads/2022/04/13/80-000-dictionary.pdf | Zangori Kema: https://ceeres.uchicago.edu/resources/zangori-kema-online-uzbek-english-dictionary |
+| English → Russian | Cambridge English–Russian: https://dictionary.cambridge.org/us/dictionary/english-russian/ | Oxford Russian Dictionary, 4th ed. (only when the entry itself can be inspected) |
+| English → Chinese | Cambridge English–Chinese Simplified / Traditional | Oxford Chinese Dictionary |
+| English → Arabic | Cambridge English–Arabic: https://dictionary.cambridge.org/dictionary/english-arabic/ | Oxford Arabic Dictionary |
+
+### Approved ASL sources
+
+- Gallaudet Children's Dictionary of ASL: https://gcdasl.com/
+- ASL Signbank: https://aslsignbank.haskins.yale.edu/
+- Lifeprint fingerspelling: https://www.lifeprint.com/asl101/fingerspelling/
+- Lifeprint numbers 1–10: https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm
+
+### Rules for every new or changed word or sign
+
+1. Check the **sense and part of speech** against the picture, lesson, sentence and answer options (an animal bat is not a sports bat).
+2. Record the dictionary, the **exact entry URL or book page**, and the sense in `sources/vocab-sources.json`
+   (keyed by the English vocabulary word in lower case) or `sources/asl-sources.json` (keyed by item ID).
+3. If the entry cannot be inspected, set `"status": "pending"` and **keep the current word**. Never guess.
+4. Fix at the canonical source (`src/data.js`, `src/content/vocab.js`, `src/tiny.js`, `src/content/worldlangs.js`,
+   `src/content/signs.js`), and update answers, accepted alternatives, examples and audio text together.
+   Keep IDs stable so children's progress is kept. A changed spoken text gets a new audio clip id: list the clips to re-record.
+5. Write child definitions in our own words. Check reuse terms before importing any dictionary text, picture or audio.
+6. Language checks: Uzbek oʻ/gʻ (U+02BB) and apostrophe variants must not reject correct typed answers; Russian е/ё and
+   dictionary headword form; Chinese script (Simplified), pinyin and tones, no mixed scripts; Arabic MSA, vowel marks, RTL.
+   Quran passages and recitation are not part of the dictionary audit.
+7. ASL: verify meaning, handshape, palm orientation, location, movement and one or two hands. Letters and signs with
+   movement (J, Z, 10, word signs) need motion or a clear word description. Use only our own drawings or media with
+   verified reuse permission.
+8. Run `node qa/check_sources.js`. It fails when a word has no source entry, names an unapproved dictionary, has no
+   URL/page while not pending, or when the app word no longer matches the word the source was recorded for.
+
+### Status on December 22, 2026
+
+Vocabulary (194 English headwords across the lists below). Reviewed = a dictionary entry was inspected.
+"Differs" = the dictionary lists another word for that sense; the app word is kept until a native speaker decides.
+
+| Activity | Language | Found | Reviewed | Matches | Differs (kept) | Corrected | Pending |
+|---|---|---|---|---|---|---|---|
+| Word games (VOCAB: Daily Word, Memory, Spelling, Word Garden, Letter Catch and others) | Uzbek | 179 | 170 | 160 | 10 | 0 | 9 |
+| Word games (VOCAB) | Russian | 179 | 2 | 2 | 0 | 0 | 177 |
+| Word games (VOCAB) | Arabic | 179 | 1 | 0 | 1 | 0 | 178 |
+| Little ones word cards (IWORDS) | Uzbek | 45 | 38 | 36 | 2 | 0 | 7 |
+| Little ones word cards (IWORDS) | Russian | 45 | 0 | 0 | 0 | 0 | 45 |
+| Little ones word cards (IWORDS) | Arabic | 45 | 0 | 0 | 0 | 0 | 45 |
+| Language Explorer | Uzbek | 46 | 45 | 44 | 1 | 0 | 1 |
+| Language Explorer | Russian | 46 | 1 | 1 | 0 | 0 | 45 |
+| Language Explorer | Arabic | 46 | 1 | 0 | 1 | 0 | 45 |
+| Language Explorer | Chinese | 46 | 1 | 1 | 0 | 0 | 45 |
+| Sign Language room (letters, numbers, baby signs, everyday signs, culture facts) | ASL | 90 | 81 | 70 | 8 | 3 | 9 |
+
+Russian, Arabic and Chinese are pending because dictionary.cambridge.org blocked the automated browser with a repeating
+human check; they need a Cambridge lookup from a normal browser. Not yet in the manifest: Sound Blender word lists,
+letter example words, and game-specific word lists (Picture Grid, Word Roots, Phrase Builder and others); UI wording is
+not dictionary vocabulary and is out of scope.

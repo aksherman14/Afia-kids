@@ -1,0 +1,816 @@
+{
+ "policy": "ASL items checked against Lifeprint (approved source). status as in vocab-sources.json. Drawings marked art_fix need a redraw before the status can change.",
+ "checked": "2026-12-22",
+ "items": {
+  "ASL-A": {
+   "item": "A",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Closed fist, fingers curled into the palm; thumb straight up against the side of the index finger; palm faces forward; one hand, no movement.",
+   "note": "Drawing and description match: fist with thumb at the side, not across the front. Audit concern (looks like other fist letters at small size) is a display-size issue, not an error; keep the thumb clearly beside the index finger.",
+   "suggest": ""
+  },
+  "ASL-B": {
+   "item": "B",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Four fingers straight up and together; thumb bent across the palm; palm forward; one hand, held still.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-C": {
+   "item": "C",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Fingers and thumb curved into a C shape, seen from the side; one hand, held still.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-D": {
+   "item": "D",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Index finger straight up; middle, ring and little fingertips touch the thumb tip forming a circle; palm forward; held still.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-E": {
+   "item": "E",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "All four fingers bent at the knuckles with fingertips resting on the thumb, which is folded across the palm; palm forward; held still.",
+   "note": "Drawing shows fingertips curled down onto a thumb tucked across the palm, as in the source. Lifeprint notes other E variants exist; the textbook form is shown.",
+   "suggest": ""
+  },
+  "ASL-F": {
+   "item": "F",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+   "status": "differs",
+   "source_says": "Index fingertip and thumb tip touch to make a clear circle; middle, ring and little fingers stand straight up and spread apart; palm forward.",
+   "note": "Description is right, but the drawing does not match it: the three raised fingers are drawn pressed together (not apart) and the pointer finger and thumb do not show an open circle, so it reads close to B. Redraw with a visible circle and spread fingers.",
+   "suggest": "Touch the tip of your pointer finger to the tip of your thumb to make a small circle. Hold your other three fingers straight up and spread them apart."
+  },
+  "ASL-G": {
+   "item": "G",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+   "status": "differs",
+   "source_says": "Index finger and thumb both straight out, parallel, pointing sideways across the body with a small gap between them; other fingers closed; palm faces the signer.",
+   "note": "Drawing shows a sideways pointing finger with the thumb folded flat against the side of the pointer finger, not stretched out parallel to it; it reads as a sideways 1. Also drawn palm side toward the viewer with fingers pointing to the viewer's left, the mirror of Lifeprint's photo (back of hand toward viewer, palm toward signer). Description is mostly right but should say the palm faces you.",
+   "suggest": "Point your pointer finger and thumb sideways, straight and side by side, with a little space between them. Close your other fingers. Your palm faces you."
+  },
+  "ASL-H": {
+   "item": "H",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+   "status": "differs",
+   "source_says": "Index and middle fingers straight out together, pointing sideways across the body; ring and little fingers closed under the thumb; palm faces the signer.",
+   "note": "Handshape is right (two fingers together, sideways). Orientation is the issue: drawing shows the palm side and fingernails of the closed fingers, fingers pointing to the viewer's left, so it reads as palm facing out, the mirror of Lifeprint's photo (palm toward signer). Description does not give palm direction. G/H differ by one vs two fingers and the G thumb; fixing G's thumb will separate them.",
+   "suggest": "Point your pointer and middle fingers sideways, held together. Close your other fingers with your thumb. Your palm faces you."
+  },
+  "ASL-I": {
+   "item": "I",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Little finger straight up; other fingers closed with thumb across them; palm forward; held still.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-J": {
+   "item": "J",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Start in the I handshape; the little finger traces a J: moves down and curves while the wrist turns; chart uses a hooked arrow to show the motion.",
+   "note": "Handshape and description match; the description teaches the motion. A still picture is not enough by itself for a movement letter: the arrow helps, but the app's arrow is a plain downward arc without the J hook at the end. A short animation (or a hooked arrow like Lifeprint's) would teach it better.",
+   "suggest": ""
+  },
+  "ASL-K": {
+   "item": "K",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Index finger up, middle finger angled forward/out, thumb tip placed between them touching the middle finger; palm forward.",
+   "note": "Matches: thumb drawn between index and middle fingers.",
+   "suggest": ""
+  },
+  "ASL-L": {
+   "item": "L",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Index finger straight up, thumb straight out to the side, making an L; other fingers closed; palm forward.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-M": {
+   "item": "M",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+   "status": "differs",
+   "source_says": "Thumb tucked under the index, middle and ring fingers, which fold down over it; thumb tip peeks out between ring and little finger; little finger folded into the palm; palm forward.",
+   "note": "Description is correct but too short to separate M from E/S. Drawing shows all four fingers folded to the same level with nails showing and only a tiny bit of thumb; the three fingers draped over the thumb are not clear, so it reads like E (as the audit says). Redraw so the three fingers clearly cover the thumb and the little finger sits lower.",
+   "suggest": "Tuck your thumb under your first three fingers. Fold those three fingers down over your thumb so the tip of your thumb peeks out by your little finger."
+  },
+  "ASL-N": {
+   "item": "N",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+   "status": "verified",
+   "source_says": "Thumb tucked under the index and middle fingers, which fold over it; thumb tip shows between middle and ring fingers; ring and little fingers folded into the palm; palm forward.",
+   "note": "Drawing does show the thumb tip peeking out between the middle and ring fingers with two fingers over it, as in the source. It is small at kid size; consider making the thumb tip larger. Description is correct (could add: the tip of your thumb peeks out after two fingers).",
+   "suggest": ""
+  },
+  "ASL-O": {
+   "item": "O",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "All fingertips curved to meet the thumb tip, forming an O; seen from the side; held still.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-P": {
+   "item": "P",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "K handshape turned to point downward: index forward, middle finger pointing down, thumb touching the middle finger.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-Q": {
+   "item": "Q",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "G handshape turned to point downward: index finger and thumb both point down, parallel.",
+   "note": "Drawing shows index and thumb pointing down, parallel; matches the source.",
+   "suggest": ""
+  },
+  "ASL-R": {
+   "item": "R",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Index and middle fingers up and crossed (middle over index); other fingers closed with the thumb; palm forward.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-S": {
+   "item": "S",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Closed fist with the thumb wrapped across the front of the fingers; palm forward.",
+   "note": "Matches: thumb lies across the front of the fingers.",
+   "suggest": ""
+  },
+  "ASL-T": {
+   "item": "T",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/abc.htm",
+   "status": "verified",
+   "source_says": "Fist with the thumb tucked up between the index and middle fingers, thumb tip showing; palm forward.",
+   "note": "Drawing shows the thumb tip poking up between the pointer and middle fingers, as in the source. Small at kid size.",
+   "suggest": ""
+  },
+  "ASL-U": {
+   "item": "U",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Index and middle fingers straight up and together; others closed with the thumb; palm forward.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-V": {
+   "item": "V",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Index and middle fingers up and spread in a V; others closed with the thumb; palm forward.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-W": {
+   "item": "W",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Index, middle and ring fingers up and spread; thumb holds the little finger down; palm forward.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-X": {
+   "item": "X",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Index finger raised and bent into a hook; other fingers closed with the thumb; held still.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-Y": {
+   "item": "Y",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Thumb and little finger stretched out; middle three fingers closed; palm forward.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-Z": {
+   "item": "Z",
+   "source": "Lifeprint (ASL University) fingerspelling chart",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/fingerspelling.htm",
+   "status": "verified",
+   "source_says": "Index finger extended; the fingertip traces a Z in the air (chart shows a Z arrow).",
+   "note": "Matches. Movement letter: the still drawing works only with the Z arrow and the written instruction; an animation would teach it better.",
+   "suggest": ""
+  },
+  "ASL-N1": {
+   "item": "1 (one)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "differs",
+   "source_says": "Index finger up, other fingers closed with the thumb over them; isolated form palm back (toward the signer).",
+   "note": "Handshape is right. Drawing shows the palm side toward the viewer (same view as the letters), i.e. palm forward. Lifeprint says isolated 1-5 are normally signed palm back (palm toward the signer) and treats that as the citation/default form; palm forward is also used (phone numbers, multi-digit numbers) and is not wrong. Minor: redraw with the back of the hand toward the viewer and add the palm direction to the text.",
+   "suggest": "Hold up your pointer finger. Your palm faces you."
+  },
+  "ASL-N2": {
+   "item": "2 (two)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "differs",
+   "source_says": "Index and middle fingers up and apart; thumb holds the other fingers; isolated form palm back.",
+   "note": "Handshape is right. Drawing shows the palm side toward the viewer (same view as the letters), i.e. palm forward. Lifeprint says isolated 1-5 are normally signed palm back (palm toward the signer) and treats that as the citation/default form; palm forward is also used (phone numbers, multi-digit numbers) and is not wrong. Minor: redraw with the back of the hand toward the viewer and add the palm direction to the text.",
+   "suggest": "Hold up your pointer and middle fingers. Your palm faces you."
+  },
+  "ASL-N3": {
+   "item": "3 (three)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "differs",
+   "source_says": "Thumb, index and middle fingers extended; ring and little fingers closed; isolated form palm back.",
+   "note": "Handshape is right. Drawing shows the palm side toward the viewer (same view as the letters), i.e. palm forward. Lifeprint says isolated 1-5 are normally signed palm back (palm toward the signer) and treats that as the citation/default form; palm forward is also used (phone numbers, multi-digit numbers) and is not wrong. Minor: redraw with the back of the hand toward the viewer and add the palm direction to the text. Thumb-index-middle handshape is correct for ASL 3.",
+   "suggest": "Hold up your thumb, pointer and middle fingers. Your palm faces you."
+  },
+  "ASL-N4": {
+   "item": "4 (four)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "differs",
+   "source_says": "Four fingers up and spread, thumb folded into the palm; isolated form palm back.",
+   "note": "Handshape is right. Drawing shows the palm side toward the viewer (same view as the letters), i.e. palm forward. Lifeprint says isolated 1-5 are normally signed palm back (palm toward the signer) and treats that as the citation/default form; palm forward is also used (phone numbers, multi-digit numbers) and is not wrong. Minor: redraw with the back of the hand toward the viewer and add the palm direction to the text.",
+   "suggest": "Hold up four fingers and fold your thumb in. Your palm faces you."
+  },
+  "ASL-N5": {
+   "item": "5 (five)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "differs",
+   "source_says": "All five fingers spread; isolated form palm back.",
+   "note": "Handshape is right. Drawing shows the palm side toward the viewer (same view as the letters), i.e. palm forward. Lifeprint says isolated 1-5 are normally signed palm back (palm toward the signer) and treats that as the citation/default form; palm forward is also used (phone numbers, multi-digit numbers) and is not wrong. Minor: redraw with the back of the hand toward the viewer and add the palm direction to the text.",
+   "suggest": "Hold up all five fingers, spread apart. Your palm faces you."
+  },
+  "ASL-N6": {
+   "item": "6 (six)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "verified",
+   "source_says": "Thumb tip touches the little fingertip; index, middle and ring fingers up and spread; palm forward.",
+   "note": "Matches: thumb to little finger, palm forward.",
+   "suggest": ""
+  },
+  "ASL-N7": {
+   "item": "7 (seven)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "verified",
+   "source_says": "Thumb tip touches the ring fingertip; index, middle and little fingers up; palm forward.",
+   "note": "Matches: thumb to ring finger.",
+   "suggest": ""
+  },
+  "ASL-N8": {
+   "item": "8 (eight)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "verified",
+   "source_says": "Thumb tip touches the middle fingertip; index, ring and little fingers up; palm forward.",
+   "note": "Matches: thumb to middle finger.",
+   "suggest": ""
+  },
+  "ASL-N9": {
+   "item": "9 (nine)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "verified",
+   "source_says": "Thumb tip touches the index fingertip; middle, ring and little fingers up; palm forward.",
+   "note": "Matches: thumb to pointer finger.",
+   "suggest": ""
+  },
+  "ASL-N10": {
+   "item": "10 (ten)",
+   "source": "Lifeprint (ASL University) Numbers 1-10",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/numbers1-10.htm",
+   "status": "verified",
+   "source_says": "Fist with thumb pointing up (A handshape), given a small shake/twist.",
+   "note": "Matches. Taught in words only (no picture); the motion is described.",
+   "suggest": ""
+  },
+  "ASL-P21": {
+   "item": "again",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/a/again.htm",
+   "status": "verified",
+   "source_says": "Two hands. Dominant hand bent at the big knuckles, starts palm up/angled; moves in a small arc so its fingertips land on the palm of the flat non-dominant hand. Neutral space in front of the body; neutral face.",
+   "note": "Matches: bent hand arcs over and fingertips land in the other palm. Two hands (app implies it with \"your other palm\").",
+   "suggest": ""
+  },
+  "ASL-P30": {
+   "item": "deaf",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/d/deaf.htm",
+   "status": "verified",
+   "source_says": "One hand, index finger. Touch the cheek near the ear, then move in a small arc and touch the cheek near the mouth (the reverse direction is also common). Palm faces sideways or slightly forward. Touch the cheek, not the ear or lips.",
+   "note": "Matches. Optional improvement: say \"touch your cheek near your ear, then your cheek near your mouth\" (Lifeprint says not to touch the ear or lips themselves).",
+   "suggest": ""
+  },
+  "ASL-P18": {
+   "item": "learn",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/l/learn.htm",
+   "status": "verified",
+   "source_says": "Two hands. Non-dominant hand flat, palm up. Dominant fingertips and thumb touch that palm, close as if picking up information, and lift it toward the forehead (a casual version stops partway). Done once for the verb; twice can mean learning/noun.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-P06": {
+   "item": "nice to meet you",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/01/nice-to-meet-you.htm",
+   "status": "verified",
+   "source_says": "NICE: two hands; non-dominant flat palm up, dominant flat palm slides across it. MEET: two upright index-finger hands (palms facing each other) come together in the middle; fingertips do not touch. MEET is directional (me-MEET-you: dominant hand moves out toward the other hand), so Lifeprint says no separate YOU is needed.",
+   "note": "NICE and MEET match. Lifeprint glosses the phrase as NICE MEET-you and says the YOU point is not needed because MEET moves toward the person; adding YOU is extra, not wrong. Optional: say the two pointer fingers meet side by side (tips do not touch), and drop the separate YOU.",
+   "suggest": ""
+  },
+  "ASL-B01": {
+   "item": "more",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/m/more.htm",
+   "status": "verified",
+   "source_says": "Two hands in flattened O shape (fingertips together on the thumb), brought together so the fingertips of both hands meet in front of the body.",
+   "note": "Matches (flattened-O hands tapping together). Baby-sign use often repeats the tap, which is fine.",
+   "suggest": ""
+  },
+  "ASL-B03": {
+   "item": "milk",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/m/milk.htm",
+   "status": "verified",
+   "source_says": "One hand at the side, in front of the body: a C shape squeezes closed into an S (fist), done twice, like milking.",
+   "note": "Matches (squeeze open-closed twice). Optional: say \"open your hand into a C, then squeeze it into a fist\" so the open shape is clear.",
+   "suggest": ""
+  },
+  "ASL-B10": {
+   "item": "mama",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/m/mom.htm",
+   "status": "verified",
+   "source_says": "One hand, open 5 hand (fingers spread). Thumb tip touches the chin. Basic form is a single touch; a double tap or wiggling fingers are common variants.",
+   "note": "Matches (5 hand, thumb taps chin; tapping is an accepted variant).",
+   "suggest": ""
+  },
+  "ASL-P14": {
+   "item": "mother",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/m/mom.htm",
+   "status": "verified",
+   "source_says": "One hand, open 5 hand (fingers spread). Thumb tip touches the chin. Basic form is a single touch; a double tap or wiggling fingers are common variants.",
+   "note": "Matches (5 hand, thumb taps chin; tapping is an accepted variant).",
+   "suggest": ""
+  },
+  "ASL-B11": {
+   "item": "papa",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/d/dad.htm",
+   "status": "verified",
+   "source_says": "One hand, open 5 hand. Thumb tip on or near the forehead; a light tap (or double tap) is optional; some wiggle the fingers.",
+   "note": "Matches (5 hand, thumb taps forehead).",
+   "suggest": ""
+  },
+  "ASL-P15": {
+   "item": "father",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/d/dad.htm",
+   "status": "verified",
+   "source_says": "One hand, open 5 hand. Thumb tip on or near the forehead; a light tap (or double tap) is optional; some wiggle the fingers.",
+   "note": "Matches (5 hand, thumb taps forehead).",
+   "suggest": ""
+  },
+  "ASL-P27": {
+   "item": "drink",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/d/drink.htm",
+   "status": "verified",
+   "source_says": "One hand in a C shape, as if holding a cup; moves to the mouth in a short arc, tipping as if drinking.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-B02": {
+   "item": "eat",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/e/eat.htm",
+   "status": "verified",
+   "source_says": "One hand in a squished (flattened) O shape, fingertips together on the thumb; brought to the lips as if putting food in the mouth (single movement for EAT, repeated for FOOD/eating).",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-B04": {
+   "item": "water",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/w/water.htm",
+   "status": "differs",
+   "source_says": "One hand in the W handshape (three fingers up). The index finger taps the mouth/lips twice.",
+   "note": "Minor, location only: Lifeprint says the index finger touches the mouth (\"taps the W on your lips\"), the app says chin. Photo shows the fingertip at the lower lip. Handshape (W) and double tap match; handshape picture sign-w.png is right.",
+   "suggest": "Make a W with three fingers. Tap your pointer finger on your lips two times."
+  },
+  "ASL-P24": {
+   "item": "where",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/w/where.htm",
+   "status": "verified",
+   "source_says": "One hand, index finger up (1 handshape), in front of the body; the hand pivots side to side a couple of times from the wrist/elbow (not bending the finger). Furrowed eyebrows are part of the sign as a wh-question.",
+   "note": "Matches. Facial grammar matters: Lifeprint says the lowered (furrowed) eyebrows are part of WHERE; the app does not mention it. Optional: add \"Squeeze your eyebrows down, like asking a question.\"",
+   "suggest": ""
+  },
+  "ASL-P25": {
+   "item": "what",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/w/what.htm",
+   "status": "verified",
+   "source_says": "Two relaxed open 5 hands, palms up, in front of the body; hands move slightly forward and out to the sides (small shake); shoulders slightly hunched, head forward. The wh-question face (furrowed eyebrows) carries much of the meaning.",
+   "note": "Matches the hands. Facial grammar matters a lot here: Lifeprint says WHAT is carried more by the furrowed-eyebrow question face than by the hands; the app does not mention the face. Optional: add \"Squeeze your eyebrows down, like asking a question.\"",
+   "suggest": ""
+  },
+  "ASL-P20": {
+   "item": "happy",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/h/happy.htm",
+   "status": "verified",
+   "source_says": "One or two flat hands, palms toward the body; circle forward-down-back-up repeatedly, brushing up close to (or lightly touching) the chest on the upward swing. Two hands for citation, one hand common casually. A happy face goes with it.",
+   "note": "Matches (flat hand brushing up the chest in circles; one-hand form is accepted). Facial expression: Lifeprint says to show happiness on the face.",
+   "suggest": ""
+  },
+  "ASL-B14": {
+   "item": "hello",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/h/hello.htm",
+   "status": "pending",
+   "source_says": "Page text (Q&A by Dr. Bill): HELLO/HI is a natural wave of the hand, a sideways sweep (HEY is an up-and-down flutter). The page also has a 1-second HELLO video that could not be played in this browser.",
+   "note": "Could not confirm. The app teaches the salute form (flat hand from the forehead outward); the only written description on Lifeprint is a natural side-to-side wave, and the HELLO video (likely the citation form) would not play. Not marked wrong: the salute HELLO is widely used, but this source page does not state it in text. Recheck by watching the video on the page.",
+   "suggest": ""
+  },
+  "ASL-P01": {
+   "item": "hello",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/h/hello.htm",
+   "status": "pending",
+   "source_says": "Page text (Q&A by Dr. Bill): HELLO/HI is a natural wave of the hand, a sideways sweep (HEY is an up-and-down flutter). The page also has a 1-second HELLO video that could not be played in this browser.",
+   "note": "Could not confirm. The app teaches the salute form (flat hand from the forehead outward); the only written description on Lifeprint is a natural side-to-side wave, and the HELLO video (likely the citation form) would not play. Not marked wrong: the salute HELLO is widely used, but this source page does not state it in text. Recheck by watching the video on the page.",
+   "suggest": ""
+  },
+  "ASL-B08": {
+   "item": "help",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/h/help.htm",
+   "status": "verified",
+   "source_says": "Two hands. A loose-thumb A hand (thumb up; some use an S hand) rests on the flat palm of the other hand, and the flat hand lifts it up. Directional: moving it from the signer toward someone means I help you, and the reverse means you help me.",
+   "note": "Matches (thumbs-up A hand resting on the flat palm, both lifted together). The A-hand picture (sign-a.png) is the right handshape. Lifeprint notes that which hand holds the A varies between sources.",
+   "suggest": ""
+  },
+  "ASL-P26": {
+   "item": "help",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/h/help.htm",
+   "status": "verified",
+   "source_says": "Two hands. A loose-thumb A hand (thumb up; some use an S hand) rests on the flat palm of the other hand, and the flat hand lifts it up. Directional: moving it from the signer toward someone means I help you, and the reverse means you help me.",
+   "note": "Matches (thumbs-up A hand resting on the flat palm, both lifted together). The A-hand picture (sign-a.png) is the right handshape. Lifeprint notes that which hand holds the A varies between sources.",
+   "suggest": ""
+  },
+  "ASL-P28": {
+   "item": "home",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/h/home.htm",
+   "status": "verified",
+   "source_says": "One hand, fingertips and thumb together (flattened O). Touch the cheek near the side of the mouth, then move an inch or two toward the ear and touch the cheek again (reverse direction also used). Done on the cheek, not on the mouth.",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-P05": {
+   "item": "how are you",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/h/how.htm",
+   "status": "verified",
+   "source_says": "HOW: two curved hands, palms down/slightly back, knuckles (backs of fingers) touching; roll the hands forward until they end palm up in cupped shapes (single roll in HOW YOU). YOU: point at the person. As a friendly greeting use raised eyebrows or a friendly face, not the lowered wh-question brows.",
+   "note": "Matches. Facial grammar matters: Lifeprint says the greeting uses raised eyebrows/friendly face; lowered brows turn it into a serious inquiry. Optional: add \"Raise your eyebrows and smile.\"",
+   "suggest": ""
+  },
+  "ASL-P12": {
+   "item": "family",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/f/family.htm",
+   "status": "verified",
+   "source_says": "Two F hands, starting together in front of the body (palms out), trace a horizontal circle outward and around until the little-finger sides come together, like people around a table.",
+   "note": "Description matches. The linked handshape picture is sign-f.png, which has its own problem (see ASL-F: fingers drawn together, circle not visible).",
+   "suggest": ""
+  },
+  "ASL-B05": {
+   "item": "all done",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/f/finish.htm",
+   "status": "verified",
+   "source_says": "Two open 5 hands in front of the body, palms facing the signer, fingers up; twist both hands quickly (usually a couple of times) so they end with palms facing somewhat forward. A single twist is also used and feels more final.",
+   "note": "Matches (both open hands, palms toward you, twist to face out). Lifeprint lists \"all done\" as a meaning of FINISH.",
+   "suggest": ""
+  },
+  "ASL-P22": {
+   "item": "finish",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/f/finish.htm",
+   "status": "verified",
+   "source_says": "Two open 5 hands in front of the body, palms facing the signer, fingers up; twist both hands quickly (usually a couple of times) so they end with palms facing somewhat forward. A single twist is also used and feels more final.",
+   "note": "Matches (both open hands, palms toward you, twist to face out). Lifeprint lists \"all done\" as a meaning of FINISH.",
+   "suggest": ""
+  },
+  "ASL-P13": {
+   "item": "friend",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/f/friend.htm",
+   "status": "verified",
+   "source_says": "Two hands, index fingers hooked (X-like). Hook the index fingers together, then switch which hand is on top and hook again (interlocks twice).",
+   "note": "Matches. Handshape picture sign-x.png (hooked index) is a reasonable hint.",
+   "suggest": ""
+  },
+  "ASL-P16": {
+   "item": "school",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/s/school.htm",
+   "status": "verified",
+   "source_says": "Two loose flat hands in neutral space; non-dominant palm up, dominant palm down. The dominant hand claps down onto the base hand twice (quietly).",
+   "note": "Matches.",
+   "suggest": ""
+  },
+  "ASL-P31": {
+   "item": "sign",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/s/sign.htm",
+   "status": "verified",
+   "source_says": "Version A (index fingers): two 1 hands circle in the same direction, one half a circle ahead of the other, like pedalling; backward or forward rotation both used. Version B: both hands go from fists (S) open to loose 5 hands and back, repeated. Lifeprint (page updated Nov 2026) now teaches version B as the main form and says version A is becoming the older or basic form.",
+   "note": "The app teaches the index-finger version, which Lifeprint still lists as a valid sign for signing/sign language, so it matches. Note: Lifeprint now treats the S-to-5 (open-and-close fists) version as the main current form; consider teaching both.",
+   "suggest": ""
+  },
+  "ASL-B09": {
+   "item": "sleep",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/s/sleep.htm",
+   "status": "verified",
+   "source_says": "One hand. Open hand in front of the face, palm toward you; move it down toward the chin while the fingers close onto the thumb (flattened O, not a fist), ending in front of the chin without touching. The photos show the eyes closing.",
+   "note": "Matches (open hand down past the face, fingers close, eyes close). Optional: say the fingers close onto the thumb (not a fist) and stop in front of the chin.",
+   "suggest": ""
+  },
+  "ASL-P29": {
+   "item": "slow",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/s/slow.htm",
+   "status": "verified",
+   "source_says": "Two hands. The dominant flat hand slides a few inches up the back of the non-dominant hand toward the wrist/forearm. Doing it very fast intensifies it to mean very slow.",
+   "note": "Matches (slide up the back of the other hand toward the wrist).",
+   "suggest": ""
+  },
+  "ASL-P09": {
+   "item": "sorry",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/s/sorry.htm",
+   "status": "verified",
+   "source_says": "One hand in an A handshape (fist, thumb at the side), rubbed in a couple of circles on the chest. Use a sorry facial expression. An S hand is sometimes seen but the A hand is recommended.",
+   "note": "Matches; the A-hand picture (sign-a.png) is the recommended handshape. Facial expression matters: Lifeprint says to show a sorry face; the app could add \"Make a sorry face.\"",
+   "suggest": ""
+  },
+  "ASL-B06": {
+   "item": "please",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/p/please.htm",
+   "status": "verified",
+   "source_says": "One flat hand placed on the center of the chest, moved in a circle a few times. Doing it with two hands means ENJOY instead. A pleading face often goes with it.",
+   "note": "Matches (one flat hand circling on the chest). Keep it one hand: Lifeprint notes two hands means ENJOY.",
+   "suggest": ""
+  },
+  "ASL-P07": {
+   "item": "please",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/p/please.htm",
+   "status": "verified",
+   "source_says": "One flat hand placed on the center of the chest, moved in a circle a few times. Doing it with two hands means ENJOY instead. A pleading face often goes with it.",
+   "note": "Matches (one flat hand circling on the chest). Keep it one hand: Lifeprint notes two hands means ENJOY.",
+   "suggest": ""
+  },
+  "ASL-P04": {
+   "item": "my name is",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/name.htm",
+   "status": "verified",
+   "source_says": "MY: flat palm aimed at the possessor, so for MY the flat hand is placed on your own chest. NAME: both hands in H shape; the dominant H fingers tap across the non-dominant H fingers, usually twice (one tap is also common; one tap can mean the verb named). Then fingerspell the name.",
+   "note": "Matches. Note from Lifeprint: when answering \"What is your name?\" many teachers advise just fingerspelling the name (Dr. Bill calls signing MY NAME every time unnecessary), but MY NAME + fingerspelling is understood. The H-hand picture (sign-h.png) has the orientation issue noted under ASL-H.",
+   "suggest": ""
+  },
+  "ASL-B07": {
+   "item": "thank you",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/t/thankyou.htm",
+   "status": "verified",
+   "source_says": "One flat hand; fingertips start near the lips, then the hand moves forward and a bit down toward the person being thanked. Smile. Two hands means very grateful.",
+   "note": "Matches. The app says chin and the THANK YOU page says lips, but the GOOD page (https://www.lifeprint.com/asl101/pages-signs/g/good.htm) says starting from the chin or the lips are both seen and mean the same thing, so chin is acceptable. Lifeprint also says to smile; the app could add that.",
+   "suggest": ""
+  },
+  "ASL-P08": {
+   "item": "thank you",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/t/thankyou.htm",
+   "status": "verified",
+   "source_says": "One flat hand; fingertips start near the lips, then the hand moves forward and a bit down toward the person being thanked. Smile. Two hands means very grateful.",
+   "note": "Matches. The app says chin and the THANK YOU page says lips, but the GOOD page (https://www.lifeprint.com/asl101/pages-signs/g/good.htm) says starting from the chin or the lips are both seen and mean the same thing, so chin is acceptable. Lifeprint also says to smile; the app could add that.",
+   "suggest": ""
+  },
+  "ASL-P17": {
+   "item": "teacher",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/t/teacher.htm",
+   "status": "verified",
+   "source_says": "Both hands in flattened O shapes near the head (forehead for the formal form) move forward about six inches (one quick movement in TEACHER), then open into flat hands, palms facing each other, and move down the sides of the body (PERSON ending).",
+   "note": "Matches the two parts. Small point: Lifeprint says TEACHER uses one quick forward movement of TEACH; the app says twice (the double movement is more like \"teaching\"). Lifeprint says both are seen, so not marked wrong; consider \"move them forward once\".",
+   "suggest": ""
+  },
+  "ASL-P03": {
+   "item": "good morning",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/m/morning.htm",
+   "status": "differs",
+   "source_says": "GOOD: flat hand from chin/lips down into the other upturned palm. MORNING: dominant flat (or slightly bent) hand rises like the sun over the horizon of the other arm; the other hand is near the dominant wrist, not at the elbow/bicep; small, single movement for 'good morning'; one-handed form also common.",
+   "note": "Minor. GOOD part matches. For MORNING, Lifeprint's notes say the other palm should usually be near the dominant wrist, not grabbing the arm near the elbow/bicep, and label the elbow version 'NOT recommended' (while admitting it is seen in very enthusiastic greetings). App puts the other hand in the elbow bend.",
+   "suggest": "Good: touch your fingertips to your chin and bring your hand down into your other palm. Morning: lay your other arm flat in front of you like the ground, put that hand near your wrist, and raise your flat hand up a little, like the sun coming up."
+  },
+  "ASL-P10": {
+   "item": "yes",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/y/yes.htm",
+   "status": "verified",
+   "source_says": "S hand (fist); raise and lower the fist by bending at the wrist, like a head nodding yes. One hand.",
+   "note": "Lifeprint: 'The sign for yes uses an S hand' and the memory aid of the fist as a nodding head. App picture S handshape matches.",
+   "suggest": ""
+  },
+  "ASL-B12": {
+   "item": "yes",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/y/yes.htm",
+   "status": "verified",
+   "source_says": "S hand (fist); raise and lower the fist by bending at the wrist, like a head nodding yes. One hand.",
+   "note": "Lifeprint: 'The sign for yes uses an S hand' and the memory aid of the fist as a nodding head. App picture S handshape matches.",
+   "suggest": ""
+  },
+  "ASL-P11": {
+   "item": "no",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/no.htm",
+   "status": "verified",
+   "source_says": "One hand: index and middle fingers close down onto the thumb (seen in the photos; the text does not name the handshape). Double motion with a small negative headshake is the normal/dictionary form; a single forceful motion means a firm NO!",
+   "note": "Handshape and movement match the Lifeprint photos. Optional: add 'twice, and shake your head' since Lifeprint calls the double motion with a headshake the normal version.",
+   "suggest": ""
+  },
+  "ASL-B13": {
+   "item": "no",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/n/no.htm",
+   "status": "verified",
+   "source_says": "One hand: index and middle fingers close down onto the thumb (seen in the photos; the text does not name the handshape). Double motion with a small negative headshake is the normal/dictionary form; a single forceful motion means a firm NO!",
+   "note": "Handshape and movement match the Lifeprint photos. Optional: add 'twice, and shake your head' since Lifeprint calls the double motion with a headshake the normal version.",
+   "suggest": ""
+  },
+  "ASL-P19": {
+   "item": "book",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/b/book.htm",
+   "status": "verified",
+   "source_says": "Two flat hands, palms together, open out like a book. Double motion = BOOK (noun); single motion = open-book; reverse (open to closed) = close-book. Lifeprint adds that most of the time opening once is understood.",
+   "note": "Matches. Optional: say open them twice, since Lifeprint gives the double motion for the noun BOOK.",
+   "suggest": ""
+  },
+  "ASL-P23": {
+   "item": "understand",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/u/understand.htm",
+   "status": "verified",
+   "source_says": "One hand near the forehead; index finger bent with its tip held against the pad of the thumb; flick the index finger so it points up (a light bulb turning on).",
+   "note": "Matches in location and movement. Lifeprint adds that the bent index fingertip rests on the thumb pad before the flick; the app says just a fist. Optional wording: Hold your hand by your forehead with your pointer finger tucked against your thumb, then flick it up.",
+   "suggest": ""
+  },
+  "ASL-B15": {
+   "item": "love",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/l/love.htm",
+   "status": "verified",
+   "source_says": "Both hands, made into fists (S hands, seen in the photo and drawing), cross at the wrists over the middle of the chest.",
+   "note": "Matches: Lifeprint text says crossing both hands over the middle of the chest; photo shows fists. App S handshape picture fits.",
+   "suggest": ""
+  },
+  "ASL-P02": {
+   "item": "goodbye",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/pages-signs/g/goodbye.htm",
+   "status": "verified",
+   "source_says": "Dr. Bill (Q&A on the page): use the same wave as in the hearing world; wave hello with a side-to-side movement; \"Wave good bye with a bending of the large knuckles or at the wrist.\" Open hand, one hand.",
+   "note": "App (open hand, fingers fold down and up, like waving) matches the bend-at-the-big-knuckles wave Lifeprint describes.",
+   "suggest": ""
+  },
+  "ASL-C06": {
+   "item": "When do signers usually fingerspell?",
+   "source": "Lifeprint (ASL University)",
+   "ref": "https://www.lifeprint.com/asl101/fingerspelling/",
+   "status": "verified",
+   "source_says": "Page lists what is fingerspelled: names of people and pets until their name sign is known; places without signs (states, cities, restaurants, stores); titles; things and ideas without signs yet (most flowers, many foods).",
+   "note": "Lifeprint states the fact directly, in the notes section lower on the fingerspelling page (marked as being developed). Matches the app fact.",
+   "suggest": ""
+  },
+  "ASL-C01": {
+   "item": "How do you politely get a Deaf person’s attention?",
+   "source": "",
+   "ref": "",
+   "status": "pending",
+   "source_says": "",
+   "note": "culture fact, not a dictionary item",
+   "suggest": ""
+  },
+  "ASL-C02": {
+   "item": "What should you do while someone signs to you?",
+   "source": "",
+   "ref": "",
+   "status": "pending",
+   "source_says": "",
+   "note": "culture fact, not a dictionary item",
+   "suggest": ""
+  },
+  "ASL-C03": {
+   "item": "Is ASL just English made with hands?",
+   "source": "",
+   "ref": "",
+   "status": "pending",
+   "source_says": "",
+   "note": "culture fact, not a dictionary item",
+   "suggest": ""
+  },
+  "ASL-C04": {
+   "item": "What can raised eyebrows show in ASL?",
+   "source": "",
+   "ref": "",
+   "status": "pending",
+   "source_says": "",
+   "note": "culture fact, not a dictionary item",
+   "suggest": ""
+  },
+  "ASL-C05": {
+   "item": "Is there one sign language for the whole world?",
+   "source": "",
+   "ref": "",
+   "status": "pending",
+   "source_says": "",
+   "note": "culture fact, not a dictionary item",
+   "suggest": ""
+  },
+  "ASL-C07": {
+   "item": "Which hand should a left-handed person sign with?",
+   "source": "",
+   "ref": "",
+   "status": "pending",
+   "source_says": "",
+   "note": "culture fact, not a dictionary item",
+   "suggest": ""
+  },
+  "ASL-C08": {
+   "item": "What does Deaf with a capital D usually mean?",
+   "source": "",
+   "ref": "",
+   "status": "pending",
+   "source_says": "",
+   "note": "culture fact, not a dictionary item",
+   "suggest": ""
+  }
+ }
+}

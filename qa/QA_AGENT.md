@@ -3,6 +3,8 @@
 Test the deployed build of AFIA Kids. Never edit app code; write only in `qa/`.
 
 ## 1. Run
+
+First: `node qa/check_sources.js` (vocabulary source evidence, see CONTRIBUTING.md). It must pass.
 ```
 cd <repo>                 # git HEAD = what is live on GitHub Pages
 git log -1 --oneline
