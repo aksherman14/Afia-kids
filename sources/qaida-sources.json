@@ -1,0 +1,1660 @@
+{
+ "_about": "Sources for the Noorani Qaida path (src/content/qaida.js, src/content/qaida_words.js, src/g/qaida.js). Generated parts: words, muqattaat (qa/qaida_build_data.py).",
+ "method": {
+  "name": "Noorani Qaida (al-Qāʿidah an-Nūrāniyyah)",
+  "originator": "Shaykh Noor Muhammad Haqqani Ludhianvi (d. 1343 AH)",
+  "owners_copy": "Al-Qawaid an-Nooraniyyah / Noorani Qa'idah, Arabic-English, Uthmani script, compiled by Prof. Muhammad ar-Ra'ee, Noorani Publishing (US), ISBN 9780979461903",
+  "used": "lesson order and the rules taught only; all wording, drills, quizzes, colours, layout and audio are Afia Kids' own",
+  "lesson_titles_status": "kept as the standard Noorani Qaida order; lesson 18 (makharij) pending scholar confirmation"
+ },
+ "quran_text": {
+  "shown": "Tanzil Uthmani text (Tanzil Project, tanzil.net), as packaged in npm quran@0.0.9 (data/qurandb)",
+  "cross_check": "Uthmani text from The Noble Qur'an Encyclopedia (quranenc.com, King Fahd Complex encoding), as packaged in npm quran-json@3.1.2",
+  "rule": "a word is used only when both texts agree letter by letter and mark by mark",
+  "credit_needed": "Tanzil text terms ask for a credit and an unchanged text; the app shows single words unchanged with surah:ayah"
+ },
+ "font": {
+  "file": "fonts/KFGQPC-Uthmanic-Script-HAFS.otf",
+  "name": "KFGQPC Uthmanic Script HAFS, Version 0.09 (2011), King Fahd Glorious Quran Printing Complex",
+  "sha256": "59e20b2403687a67854fd199861abed3528068c035d2689898465d5faf39bb31",
+  "licence": "KFGQPC end-user licence embedded in the font: free to use, copy and distribute; must not be sold or modified (the file is shipped unchanged)",
+  "obtained_from": "npm kfgqpc-uthmanic-script-hafs-regular@1.0.0 (a copy of the King Fahd Complex font); the official site fonts.qurancomplex.gov.sa could not be reached from the build machine",
+  "to_do": "replace with the official current King Fahd Complex Hafs font only together with a re-check by qa/qaida_render_check.py: newer versions expect the King Fahd text encoding, where U+0652 is the silent-letter circle, not sukun"
+ },
+ "rules": [
+  {
+   "lesson": 1,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 2,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 3,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 4,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 12,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 13,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 14,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 15,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 18,
+   "status": "pending scholar sign-off"
+  }
+ ],
+ "recordings": {
+  "status": "none yet",
+  "how": "Azure text-to-speech, ar-SA, free tier only (owner's choice, Dec 22 2026); each clip approved by the scholar or a qualified reciter before it is listed in QD_REC",
+  "list": "reviews/qaida/recordings.md"
+ },
+ "words": [
+  {
+   "lesson": 4,
+   "w": "رَفَعَ",
+   "s": 79,
+   "a": 28,
+   "i": 1,
+   "quranenc_text": "رَفَعَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 4,
+   "w": "خَلَقَ",
+   "s": 87,
+   "a": 2,
+   "i": 2,
+   "quranenc_text": "خَلَقَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 4,
+   "w": "خُلِقَ",
+   "s": 86,
+   "a": 5,
+   "i": 4,
+   "quranenc_text": "خُلِقَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 4,
+   "w": "وَلَدَ",
+   "s": 90,
+   "a": 3,
+   "i": 3,
+   "quranenc_text": "وَلَدَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 4,
+   "w": "جَمَعَ",
+   "s": 104,
+   "a": 2,
+   "i": 2,
+   "quranenc_text": "جَمَعَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 4,
+   "w": "حَسَدَ",
+   "s": 113,
+   "a": 5,
+   "i": 5,
+   "quranenc_text": "حَسَدَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 4,
+   "w": "أَمَرَ",
+   "s": 96,
+   "a": 12,
+   "i": 2,
+   "quranenc_text": "أَمَرَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 4,
+   "w": "خَلَقَكَ",
+   "s": 82,
+   "a": 7,
+   "i": 2,
+   "quranenc_text": "خَلَقَكَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "سَفَرَةٍ",
+   "s": 80,
+   "a": 15,
+   "i": 2,
+   "quranenc_text": "سَفَرَةٖ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "بَرَرَةٍ",
+   "s": 80,
+   "a": 16,
+   "i": 2,
+   "quranenc_text": "بَرَرَةٖ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "عَلَقٍ",
+   "s": 96,
+   "a": 2,
+   "i": 4,
+   "quranenc_text": "عَلَقٍ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "كَبَدٍ",
+   "s": 90,
+   "a": 4,
+   "i": 5,
+   "quranenc_text": "كَبَدٍ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "سُرُرٌ",
+   "s": 88,
+   "a": 13,
+   "i": 2,
+   "quranenc_text": "سُرُرٞ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "كُتُبٌ",
+   "s": 98,
+   "a": 3,
+   "i": 2,
+   "quranenc_text": "كُتُبٞ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "أَحَدٌ",
+   "s": 112,
+   "a": 1,
+   "i": 4,
+   "quranenc_text": "أَحَدٌ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "طَبَقًا",
+   "s": 84,
+   "a": 19,
+   "i": 2,
+   "quranenc_text": "طَبَقًا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "أَبَدًا",
+   "s": 98,
+   "a": 8,
+   "i": 12,
+   "quranenc_text": "أَبَدٗاۖ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 5,
+   "w": "صُحُفًا",
+   "s": 98,
+   "a": 2,
+   "i": 5,
+   "quranenc_text": "صُحُفٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "فَعَدَلَكَ",
+   "s": 82,
+   "a": 7,
+   "i": 4,
+   "quranenc_text": "فَعَدَلَكَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "وَوَجَدَكَ",
+   "s": 93,
+   "a": 7,
+   "i": 1,
+   "quranenc_text": "وَوَجَدَكَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "كَسَبَ",
+   "s": 111,
+   "a": 2,
+   "i": 6,
+   "quranenc_text": "كَسَبَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "وَقَبَ",
+   "s": 113,
+   "a": 3,
+   "i": 5,
+   "quranenc_text": "وَقَبَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "قَسَمٌ",
+   "s": 89,
+   "a": 5,
+   "i": 4,
+   "quranenc_text": "قَسَمٞ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "رَقَبَةٍ",
+   "s": 90,
+   "a": 13,
+   "i": 2,
+   "quranenc_text": "رَقَبَةٍ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "عَمَدٍ",
+   "s": 104,
+   "a": 9,
+   "i": 2,
+   "quranenc_text": "عَمَدٖ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "طَبَقٍ",
+   "s": 84,
+   "a": 19,
+   "i": 4,
+   "quranenc_text": "طَبَقٖ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "وَعِنَبًا",
+   "s": 80,
+   "a": 28,
+   "i": 1,
+   "quranenc_text": "وَعِنَبٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 6,
+   "w": "فَعَلَ",
+   "s": 89,
+   "a": 6,
+   "i": 4,
+   "quranenc_text": "فَعَلَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "ذَٰلِكَ",
+   "s": 78,
+   "a": 39,
+   "i": 1,
+   "quranenc_text": "ذَٰلِكَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "كِتَٰبَ",
+   "s": 83,
+   "a": 7,
+   "i": 3,
+   "quranenc_text": "كِتَٰبَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "كِتَٰبَهُۥ",
+   "s": 84,
+   "a": 7,
+   "i": 4,
+   "quranenc_text": "كِتَٰبَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "خِتَٰمُهُۥ",
+   "s": 83,
+   "a": 26,
+   "i": 1,
+   "quranenc_text": "خِتَٰمُهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "لَهُۥ",
+   "s": 80,
+   "a": 6,
+   "i": 2,
+   "quranenc_text": "لَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "خَلَقَهُۥ",
+   "s": 80,
+   "a": 18,
+   "i": 4,
+   "quranenc_text": "خَلَقَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "بِهِۦ",
+   "s": 78,
+   "a": 15,
+   "i": 2,
+   "quranenc_text": "بِهِۦ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "يَرَىٰ",
+   "s": 79,
+   "a": 36,
+   "i": 4,
+   "quranenc_text": "يَرَىٰ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "سَعَىٰ",
+   "s": 79,
+   "a": 35,
+   "i": 5,
+   "quranenc_text": "سَعَىٰ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 7,
+   "w": "عَلَىٰ",
+   "s": 83,
+   "a": 14,
+   "i": 4,
+   "quranenc_text": "عَلَىٰ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "قَالَ",
+   "s": 83,
+   "a": 13,
+   "i": 5,
+   "quranenc_text": "قَالَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "كَانَ",
+   "s": 78,
+   "a": 17,
+   "i": 4,
+   "quranenc_text": "كَانَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "خَافَ",
+   "s": 79,
+   "a": 40,
+   "i": 3,
+   "quranenc_text": "خَافَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "يَقُومُ",
+   "s": 78,
+   "a": 38,
+   "i": 2,
+   "quranenc_text": "يَقُومُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "حَدِيثُ",
+   "s": 79,
+   "a": 15,
+   "i": 3,
+   "quranenc_text": "حَدِيثُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "يُرِيدُ",
+   "s": 85,
+   "a": 16,
+   "i": 3,
+   "quranenc_text": "يُرِيدُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "فِيهَا",
+   "s": 78,
+   "a": 24,
+   "i": 3,
+   "quranenc_text": "فِيهَا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "يَوْمَ",
+   "s": 78,
+   "a": 17,
+   "i": 2,
+   "quranenc_text": "يَوۡمَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "كَيْفَ",
+   "s": 88,
+   "a": 17,
+   "i": 5,
+   "quranenc_text": "كَيۡفَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "سَوْفَ",
+   "s": 102,
+   "a": 3,
+   "i": 2,
+   "quranenc_text": "سَوۡفَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "لَيْلَةِ",
+   "s": 97,
+   "a": 1,
+   "i": 4,
+   "quranenc_text": "لَيۡلَةِ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 8,
+   "w": "خَيْرُ",
+   "s": 98,
+   "a": 7,
+   "i": 8,
+   "quranenc_text": "خَيۡرُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "يَقُولُونَ",
+   "s": 79,
+   "a": 10,
+   "i": 1,
+   "quranenc_text": "يَقُولُونَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "مَالَهُۥ",
+   "s": 92,
+   "a": 18,
+   "i": 3,
+   "quranenc_text": "مَالَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "نَادِيَهُۥ",
+   "s": 96,
+   "a": 17,
+   "i": 2,
+   "quranenc_text": "نَادِيَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "أَمَاتَهُۥ",
+   "s": 80,
+   "a": 21,
+   "i": 2,
+   "quranenc_text": "أَمَاتَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "كِرَامًا",
+   "s": 82,
+   "a": 11,
+   "i": 1,
+   "quranenc_text": "كِرَامٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "نَارًا",
+   "s": 88,
+   "a": 4,
+   "i": 2,
+   "quranenc_text": "نَارًا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "يَتِيمًا",
+   "s": 90,
+   "a": 15,
+   "i": 1,
+   "quranenc_text": "يَتِيمٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "بَصِيرًا",
+   "s": 84,
+   "a": 15,
+   "i": 6,
+   "quranenc_text": "بَصِيرٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "قَرِيبًا",
+   "s": 78,
+   "a": 40,
+   "i": 4,
+   "quranenc_text": "قَرِيبٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 9,
+   "w": "عَيْنَ",
+   "s": 102,
+   "a": 7,
+   "i": 3,
+   "quranenc_text": "عَيۡنَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "هَلْ",
+   "s": 79,
+   "a": 15,
+   "i": 1,
+   "quranenc_text": "هَلۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "بَلْ",
+   "s": 82,
+   "a": 9,
+   "i": 2,
+   "quranenc_text": "بَلۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "لَمْ",
+   "s": 79,
+   "a": 46,
+   "i": 4,
+   "quranenc_text": "لَمۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "مِنْ",
+   "s": 80,
+   "a": 18,
+   "i": 1,
+   "quranenc_text": "مِنۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "تِلْكَ",
+   "s": 79,
+   "a": 12,
+   "i": 2,
+   "quranenc_text": "تِلۡكَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "بَعْدَ",
+   "s": 79,
+   "a": 30,
+   "i": 2,
+   "quranenc_text": "بَعۡدَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "أَخْرَجَ",
+   "s": 79,
+   "a": 31,
+   "i": 1,
+   "quranenc_text": "أَخۡرَجَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "يَشْرَبُ",
+   "s": 83,
+   "a": 28,
+   "i": 2,
+   "quranenc_text": "يَشۡرَبُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "تَعْرِفُ",
+   "s": 83,
+   "a": 24,
+   "i": 1,
+   "quranenc_text": "تَعۡرِفُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 10,
+   "w": "عَسْعَسَ",
+   "s": 81,
+   "a": 17,
+   "i": 3,
+   "quranenc_text": "عَسۡعَسَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "نَضْرَةَ",
+   "s": 83,
+   "a": 24,
+   "i": 4,
+   "quranenc_text": "نَضۡرَةَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "أَدْبَرَ",
+   "s": 79,
+   "a": 22,
+   "i": 2,
+   "quranenc_text": "أَدۡبَرَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "عَلِمَتْ",
+   "s": 81,
+   "a": 14,
+   "i": 1,
+   "quranenc_text": "عَلِمَتۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "نُشِرَتْ",
+   "s": 81,
+   "a": 10,
+   "i": 3,
+   "quranenc_text": "نُشِرَتۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "أُقْسِمُ",
+   "s": 81,
+   "a": 15,
+   "i": 2,
+   "quranenc_text": "أُقۡسِمُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "يَشْهَدُهُ",
+   "s": 83,
+   "a": 21,
+   "i": 1,
+   "quranenc_text": "يَشۡهَدُهُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "عَلَيْكُمْ",
+   "s": 82,
+   "a": 10,
+   "i": 2,
+   "quranenc_text": "عَلَيۡكُمۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "رِزْقَهُۥ",
+   "s": 89,
+   "a": 16,
+   "i": 7,
+   "quranenc_text": "رِزۡقَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "أَخْلَدَهُۥ",
+   "s": 104,
+   "a": 3,
+   "i": 4,
+   "quranenc_text": "أَخۡلَدَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 11,
+   "w": "تَمْلِكُ",
+   "s": 82,
+   "a": 19,
+   "i": 3,
+   "quranenc_text": "تَمۡلِكُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 12,
+   "w": "ثُمَّ",
+   "s": 78,
+   "a": 5,
+   "i": 1,
+   "quranenc_text": "ثُمَّ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 12,
+   "w": "إِنَّ",
+   "s": 78,
+   "a": 17,
+   "i": 1,
+   "quranenc_text": "إِنَّ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 12,
+   "w": "عَلَّمَ",
+   "s": 96,
+   "a": 4,
+   "i": 2,
+   "quranenc_text": "عَلَّمَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 12,
+   "w": "قَدَّرَ",
+   "s": 87,
+   "a": 3,
+   "i": 2,
+   "quranenc_text": "قَدَّرَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 12,
+   "w": "وَصَدَّقَ",
+   "s": 92,
+   "a": 6,
+   "i": 1,
+   "quranenc_text": "وَصَدَّقَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 12,
+   "w": "كُلُّ",
+   "s": 83,
+   "a": 12,
+   "i": 5,
+   "quranenc_text": "كُلُّ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 12,
+   "w": "تَنَفَّسَ",
+   "s": 81,
+   "a": 18,
+   "i": 3,
+   "quranenc_text": "تَنَفَّسَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 12,
+   "w": "يَتَذَكَّرُ",
+   "s": 79,
+   "a": 35,
+   "i": 2,
+   "quranenc_text": "يَتَذَكَّرُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 13,
+   "w": "رَكَّبَكَ",
+   "s": 82,
+   "a": 8,
+   "i": 6,
+   "quranenc_text": "رَكَّبَكَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 13,
+   "w": "فَقَدَّرَهُۥ",
+   "s": 80,
+   "a": 19,
+   "i": 4,
+   "quranenc_text": "فَقَدَّرَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 13,
+   "w": "يَسَّرَهُۥ",
+   "s": 80,
+   "a": 20,
+   "i": 3,
+   "quranenc_text": "يَسَّرَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 13,
+   "w": "وَنَعَّمَهُۥ",
+   "s": 89,
+   "a": 15,
+   "i": 8,
+   "quranenc_text": "وَنَعَّمَهُۥ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 13,
+   "w": "يَظُنُّ",
+   "s": 83,
+   "a": 4,
+   "i": 2,
+   "quranenc_text": "يَظُنُّ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 13,
+   "w": "غَرَّكَ",
+   "s": 82,
+   "a": 6,
+   "i": 4,
+   "quranenc_text": "غَرَّكَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 13,
+   "w": "ظَنَّ",
+   "s": 84,
+   "a": 14,
+   "i": 2,
+   "quranenc_text": "ظَنَّ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 13,
+   "w": "يَفِرُّ",
+   "s": 80,
+   "a": 34,
+   "i": 2,
+   "quranenc_text": "يَفِرُّ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 14,
+   "w": "فَذَكِّرْ",
+   "s": 87,
+   "a": 9,
+   "i": 1,
+   "quranenc_text": "فَذَكِّرۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 14,
+   "w": "فَحَدِّثْ",
+   "s": 93,
+   "a": 11,
+   "i": 4,
+   "quranenc_text": "فَحَدِّثۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 14,
+   "w": "فَسَبِّحْ",
+   "s": 110,
+   "a": 3,
+   "i": 1,
+   "quranenc_text": "فَسَبِّحۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 14,
+   "w": "كُوِّرَتْ",
+   "s": 81,
+   "a": 1,
+   "i": 3,
+   "quranenc_text": "كُوِّرَتۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 14,
+   "w": "مُدَّتْ",
+   "s": 84,
+   "a": 3,
+   "i": 3,
+   "quranenc_text": "مُدَّتۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 14,
+   "w": "قَدَّمَتْ",
+   "s": 78,
+   "a": 40,
+   "i": 9,
+   "quranenc_text": "قَدَّمَتۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 14,
+   "w": "إِنَّهُمْ",
+   "s": 78,
+   "a": 27,
+   "i": 1,
+   "quranenc_text": "إِنَّهُمۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 14,
+   "w": "فُجِّرَتْ",
+   "s": 82,
+   "a": 3,
+   "i": 3,
+   "quranenc_text": "فُجِّرَتۡ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 15,
+   "w": "يَذَّكَّرُ",
+   "s": 80,
+   "a": 4,
+   "i": 2,
+   "quranenc_text": "يَذَّكَّرُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 15,
+   "w": "يَزَّكَّىٰ",
+   "s": 80,
+   "a": 7,
+   "i": 4,
+   "quranenc_text": "يَزَّكَّىٰ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 15,
+   "w": "عِلِّيِّينَ",
+   "s": 83,
+   "a": 18,
+   "i": 6,
+   "quranenc_text": "عِلِّيِّينَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 15,
+   "w": "عِلِّيُّونَ",
+   "s": 83,
+   "a": 19,
+   "i": 4,
+   "quranenc_text": "عِلِّيُّونَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 15,
+   "w": "سَيَذَّكَّرُ",
+   "s": 87,
+   "a": 10,
+   "i": 1,
+   "quranenc_text": "سَيَذَّكَّرُ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "لِلْمُتَّقِينَ",
+   "s": 78,
+   "a": 31,
+   "i": 2,
+   "quranenc_text": "لِلۡمُتَّقِينَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "كَلَّا",
+   "s": 78,
+   "a": 4,
+   "i": 1,
+   "quranenc_text": "كَلَّا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "وَهَّاجًا",
+   "s": 78,
+   "a": 13,
+   "i": 3,
+   "quranenc_text": "وَهَّاجٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "ثَجَّاجًا",
+   "s": 78,
+   "a": 14,
+   "i": 5,
+   "quranenc_text": "ثَجَّاجٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "يَتَكَلَّمُونَ",
+   "s": 78,
+   "a": 38,
+   "i": 7,
+   "quranenc_text": "يَتَكَلَّمُونَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "تُكَذِّبُونَ",
+   "s": 82,
+   "a": 9,
+   "i": 3,
+   "quranenc_text": "تُكَذِّبُونَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "وَتُحِبُّونَ",
+   "s": 89,
+   "a": 20,
+   "i": 1,
+   "quranenc_text": "وَتُحِبُّونَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "فَعَّالٌ",
+   "s": 85,
+   "a": 16,
+   "i": 1,
+   "quranenc_text": "فَعَّالٞ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "جَنَّتِى",
+   "s": 89,
+   "a": 30,
+   "i": 2,
+   "quranenc_text": "جَنَّتِي",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 16,
+   "w": "مُنفَكِّينَ",
+   "s": 98,
+   "a": 1,
+   "i": 9,
+   "quranenc_text": "مُنفَكِّينَ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "لِبَاسًا",
+   "s": 78,
+   "a": 10,
+   "i": 3,
+   "quranenc_text": "لِبَاسٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "مَعَاشًا",
+   "s": 78,
+   "a": 11,
+   "i": 3,
+   "quranenc_text": "مَعَاشٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "سِرَاجًا",
+   "s": 78,
+   "a": 13,
+   "i": 2,
+   "quranenc_text": "سِرَاجٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "وَنَبَاتًا",
+   "s": 78,
+   "a": 15,
+   "i": 4,
+   "quranenc_text": "وَنَبَاتٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "مَفَازًا",
+   "s": 78,
+   "a": 31,
+   "i": 3,
+   "quranenc_text": "مَفَازًا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "صَوَابًا",
+   "s": 78,
+   "a": 38,
+   "i": 14,
+   "quranenc_text": "صَوَابٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "رَاضِيَةً",
+   "s": 89,
+   "a": 28,
+   "i": 4,
+   "quranenc_text": "رَاضِيَةٗ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "وَلِسَانًا",
+   "s": 90,
+   "a": 9,
+   "i": 1,
+   "quranenc_text": "وَلِسَانٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "أَلْفَافًا",
+   "s": 78,
+   "a": 16,
+   "i": 2,
+   "quranenc_text": "أَلۡفَافًا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "مِهَٰدًا",
+   "s": 78,
+   "a": 6,
+   "i": 4,
+   "quranenc_text": "مِهَٰدٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "وَشَفَتَيْنِ",
+   "s": 90,
+   "a": 9,
+   "i": 2,
+   "quranenc_text": "وَشَفَتَيۡنِ",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "lesson": 17,
+   "w": "أَزْوَٰجًا",
+   "s": 78,
+   "a": 8,
+   "i": 2,
+   "quranenc_text": "أَزۡوَٰجٗا",
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  }
+ ],
+ "muqattaat": [
+  {
+   "text": "الٓمٓ",
+   "s": 2,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "الٓمٓصٓ",
+   "s": 7,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "الٓر",
+   "s": 10,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "الٓمٓر",
+   "s": 13,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "كٓهيعٓصٓ",
+   "s": 19,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "طه",
+   "s": 20,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "طسٓمٓ",
+   "s": 26,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "طسٓ",
+   "s": 27,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "يسٓ",
+   "s": 36,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "صٓ",
+   "s": 38,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "حمٓ",
+   "s": 40,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "عٓسٓقٓ",
+   "s": 42,
+   "a": 2,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "قٓ",
+   "s": 50,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  },
+  {
+   "text": "نٓ",
+   "s": 68,
+   "a": 1,
+   "tanzil": true,
+   "quranenc": true,
+   "status": "pending scholar sign-off"
+  }
+ ]
+}
