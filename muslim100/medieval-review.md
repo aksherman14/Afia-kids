@@ -113,7 +113,7 @@ Not in the book's list: Ulugh Beg (already in the app). Imam al-Bukhari and al-K
 
 ## Open points for the editor
 
-- **Suhrawardi (rank 90):** both the philosopher Yahya al-Suhrawardi (d. 1191) and the Sufi Abu Hafs Umar al-Suhrawardi (d. 1234) were called Shihab al-Din. Written as the philosopher; check against the book's chapter heading and swap if it means Abu Hafs Umar.
+- **Suhrawardi (rank 90):** settled. The book means the Illuminationist philosopher Shihab al-Din Yahya Habash Suhrawardi (d. 1191): the publisher's own excerpt of the Mulla Sadra chapter (Kube Publishing blog, 'Who was Mulla Sadra?', https://www.kubepublishing.com/blogs/news/who-was-mulla-sadra) refers to 'Shihab al-Din Yahya Habash Suhrawardi (see chapter 90)'. That is who the entry covers.
 - **Khayyam** is now marked for scholar review (his Hajj and his treatise on prayer are mentioned).
 - **Held out:** al-Jilani's forty-coins story has only a modern retelling as its source, so it is in `held_out`, not in the chapters.
 - **Lengths (age-bands.md):** every little text is 150–217 words and no sentence breaks the band limit. 87 of 120 young texts reach 800 words; the other 33 (mostly the five South Asian figures and some al-Zahrawi, Ibn al-Arabi and al-Shadhili chapters) are 440–800. 92 of 120 older texts are under 1,500 words (590–1,490), because the sources that could be opened ran out; each says why in `short_because`. Full translations of classical biographies (Ibn Khallikan, Ibn al-Athir, Sarkar vol. 1 beyond chapter 1, the Ain-i Akbari) would let them grow.
