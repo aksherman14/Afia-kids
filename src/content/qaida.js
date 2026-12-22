@@ -6,12 +6,15 @@
 // Practice words come only from the Quran (Juz ʿAmma, surahs 78–114) and are in src/content/qaida_words.js (generated,
 // checked against two Quran texts). Quran words are for reading and listening only: no quiz or game is built from them.
 // Quizzes use our own letter drills (بَ بِ بُ …), never Quran text.
-// 🎓 Every rule, example and recording here is PENDING scholar and qualified-reciter sign-off (reviews/qaida/scholar-signoff.md).
+// 🎓 Every rule, example and audio clip here is PENDING sign-off (reviews/qaida/scholar-signoff.md). Owner's choice (Dec 22 2026):
+// all audio is made with Azure's voice, then the scholar (or a qualified reciter) listens to every clip before children get it.
 // Children see the path only after both sign-offs are recorded below; parents and teachers can preview it now.
 
 // Sign-off record. Set a field to the reviewer's name and date ONLY after their written sign-off. Never fill this in for them.
+// scholar = the rules and words; reciter = the person who listened to and approved every audio clip.
 const QD_REVIEW={scholar:'',reciter:''};
-// Recorded clips (audio/<id>.mp3) by a qualified reciter. Empty until recordings arrive: no device voice is ever used instead.
+// Audio clips (audio/<id>.mp3), made with Azure's voice and approved by the scholar or a reciter. Empty until they arrive:
+// the phone's own voice is never used instead.
 // Add each id from reviews/qaida/recordings.md once its mp3 is in audio/.
 const QD_REC=new Set([]);
 
@@ -19,6 +22,9 @@ const QD_REC=new Set([]);
 const QD_LET=[['ا','Alif',0],['ب','Bā',1],['ت','Tā',1],['ث','Thā',1],['ج','Jīm',1],['ح','Ḥā',1],['خ','Khā',1],['د','Dāl',0],['ذ','Dhāl',0],
  ['ر','Rā',0],['ز','Zāy',0],['س','Sīn',1],['ش','Shīn',1],['ص','Ṣād',1],['ض','Ḍād',1],['ط','Ṭā',1],['ظ','Ẓā',1],['ع','ʿAyn',1],['غ','Ghayn',1],
  ['ف','Fā',1],['ق','Qāf',1],['ك','Kāf',1],['ل','Lām',1],['م','Mīm',1],['ن','Nūn',1],['و','Wāw',0],['ه','Hā',1],['ء','Hamzah',0],['ي','Yā',1]];
+// each letter's name in Arabic, as spoken in the audio clips (lesson 1); in the opening letters of surahs some are said shorter (QD_MUQN)
+const QD_LETN={'ا':'أَلِف','ب':'بَاء','ت':'تَاء','ث':'ثَاء','ج':'جِيم','ح':'حَاء','خ':'خَاء','د':'دَال','ذ':'ذَال','ر':'رَاء','ز':'زَاي','س':'سِين','ش':'شِين','ص':'صَاد','ض':'ضَاد','ط':'طَاء','ظ':'ظَاء','ع':'عَيْن','غ':'غَيْن','ف':'فَاء','ق':'قَاف','ك':'كَاف','ل':'لَام','م':'مِيم','ن':'نُون','و':'وَاو','ه':'هَاء','ء':'هَمْزَة','ي':'يَاء'};
+const QD_MUQN={'ا':'أَلِف','ل':'لَام','م':'مِيم','ص':'صَاد','ر':'رَا','ك':'كَاف','ه':'هَا','ي':'يَا','ع':'عَيْن','ط':'طَا','س':'سِين','ح':'حَا','ق':'قَاف','ن':'نُون'};
 // sound of each letter for the drill transliteration (b in "ba")
 const QD_SND={'ب':'b','ت':'t','ث':'th','ج':'j','ح':'ḥ','خ':'kh','د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'ṣ','ض':'ḍ','ط':'ṭ','ظ':'ẓ',
  'ع':'ʿ','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','و':'w','ه':'h','ي':'y'};

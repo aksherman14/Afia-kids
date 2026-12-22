@@ -1,6 +1,6 @@
 // ================= NOORANI QAIDA (Arabic room, ages 5–18) — data and lesson text in src/content/qaida.js =================
 // Owner's rules (Dec 22 2026): no microphone; the app is a source for the child and teacher, never a replacement for a teacher;
-// audio ONLY from recordings by a qualified reciter (QD_REC), never the device voice; letters must look exactly right
+// audio ONLY from approved clips in QD_REC (made with Azure's voice, checked by the scholar), never the phone's own voice; letters must look exactly right
 // (Madinah-script font, checked by qa/qaida_render_check.py); no quiz or game is built from Quran text (quizzes use our own
 // letter drills); everything waits for scholar and reciter sign-off (QD_REVIEW) before children can see it.
 // Progress: p.qd = {done:{lessonNo:true}, at:lessonNo}.
@@ -27,7 +27,7 @@ G('qaida',{title:'Noorani Qaida',subj:'World languages',langs:'AR',ages:[5,18],n
  t4:{en:'Noorani Qaida',uz:'Nuroniy qoida',ru:'Нурания каида',ar:'القاعدة النورانية'},
  d4:{en:'Learn to read the Quran step by step: letters, joined letters, vowels, tanween, madd, sukūn and shaddah, with practice words from Juz ʿAmma.',uz:'Qurʼonni bosqichma-bosqich oʻqishni oʻrganing: harflar, qoʻshilgan harflar, harakatlar, tanvin, madd, sukun va shadda, Amma pora soʻzlari bilan mashq.',ru:'Учись читать Коран шаг за шагом: буквы, соединения, огласовки, танвин, мадд, сукун и шадда, со словами для практики из джуза ‘Амма.',ar:'تعلّم قراءة القرآن خطوة خطوة: الحروف والتركيب والحركات والتنوين والمد والسكون والشدة، مع كلمات للتدريب من جزء عمّ.'},
  // content standard: section, ages, sources and the scholar flag travel with the activity
- meta:{section:'Languages › Arabic room',islamic:true,scholar:'pending',reciter:'pending',sources:'sources/qaida-sources.json',recordings:'reviews/qaida/recordings.md'},
+ meta:{section:'Languages › Arabic room',islamic:true,scholar:'pending',audio:'Azure voice, pending scholar check',sources:'sources/qaida-sources.json',recordings:'reviews/qaida/recordings.md'},
  run(ctx){
   const T=o=>L4(o),p=ctx.p,el=ctx.el;
   p.qd=p.qd||{done:{}};const Q=p.qd;
@@ -56,14 +56,14 @@ G('qaida',{title:'Noorani Qaida',subj:'World languages',langs:'AR',ages:[5,18],n
   .qd-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}.qd-bar .btn{min-height:52px;min-width:160px}
   .qd h3{margin:14px 0 6px}`);
   const ar=(s,cls='')=>`<span class="ar ${cls}" lang="ar" dir="rtl">${esc(s)}</span>`;
-  // a speaker button only where a reciter's recording exists; otherwise nothing (no device voice)
+  // a speaker button only where an approved clip exists; otherwise nothing (never the phone's own voice)
   const snd=id=>QD_REC.has(id)&&!p.muted?`<button class="say qd-snd" data-qd="${id}" aria-label="${esc(T({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}">${SPK}</button>`:'';
   let AUDIO=null;
   function bindSnd(){$$('[data-qd]',el).forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.qd;if(!QD_REC.has(id)||p.muted)return;
    try{if(AUDIO){AUDIO.pause();AUDIO=null}const a=new Audio('audio/'+id+'.mp3');AUDIO=a;a.play().catch(()=>{})}catch(err){}})}
   const anyRec=ids=>ids.some(id=>QD_REC.has(id));
-  const recNote=ids=>anyRec(ids)?'':`<p class="small muted"${langAttr()}>${esc(T({en:'Recordings by a qualified reciter are on the way. Until then, read these with your teacher.',uz:'Malakali qori yozuvlari tayyorlanmoqda. Ungacha bularni ustozingiz bilan oʻqing.',ru:'Записи квалифицированного чтеца готовятся. Пока читай это с учителем.',ar:'تسجيلات قارئ مُجاز قادمة قريبًا، وإلى ذلك الحين اقرأها مع معلّمك.'}))}</p>`;
-  const preview=()=>qdReady()?'':`<div class="qd-note"${langAttr()}>${esc(T({en:'Preview for parents and teachers. This path is waiting for a scholar’s and a qualified reciter’s sign-off. Children will see it after that.',uz:'Ota-onalar va ustozlar uchun koʻrinish. Bu yoʻl olim va malakali qorining tasdigʻini kutmoqda. Bolalar uni shundan keyin koʻradi.',ru:'Просмотр для родителей и учителей. Этот курс ждёт проверки учёного и квалифицированного чтеца. Дети увидят его после этого.',ar:'معاينة للوالدين والمعلّمين. هذا المسار ينتظر مراجعة عالم وقارئ مُجاز، وسيراه الأطفال بعد ذلك.'}))}</div>`;
+  const recNote=ids=>anyRec(ids)?'':`<p class="small muted"${langAttr()}>${esc(T({en:'Audio is on the way. Until then, read these with your teacher.',uz:'Ovozli yozuvlar tayyorlanmoqda. Ungacha bularni ustozingiz bilan oʻqing.',ru:'Аудио готовится. Пока читай это с учителем.',ar:'التسجيلات الصوتية قادمة قريبًا، وإلى ذلك الحين اقرأها مع معلّمك.'}))}</p>`;
+  const preview=()=>qdReady()?'':`<div class="qd-note"${langAttr()}>${esc(T({en:'Preview for parents and teachers. This path is waiting for a scholar to check its lessons and audio. Children will see it after that.',uz:'Ota-onalar va ustozlar uchun koʻrinish. Bu yoʻl darslari va ovozini olim tekshirishini kutmoqda. Bolalar uni shundan keyin koʻradi.',ru:'Просмотр для родителей и учителей. Этот курс ждёт, пока учёный проверит уроки и аудио. Дети увидят его после этого.',ar:'معاينة للوالدين والمعلّمين. هذا المسار ينتظر مراجعة عالم لدروسه وتسجيلاته، وسيراه الأطفال بعد ذلك.'}))}</div>`;
   const nextNo=()=>{for(const L of QD_L)if(!Q.done[L.n])return L.n;return 18};
   const loc=(s,a)=>`${QD_SURAH[s]||''} ${s}:${a}`;
   // ---------- lesson list ----------

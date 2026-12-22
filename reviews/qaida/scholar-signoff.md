@@ -1,7 +1,7 @@
 # Noorani Qaida path: scholar and reciter sign-off list
 
-Afia Kids, Arabic room. Status: **everything below is pending.** Children cannot open the path until the scholar and a
-qualified reciter have signed off (`QD_REVIEW` in `src/content/qaida.js`). Tick each item, or write the correction next to it.
+Afia Kids, Arabic room. Status: **everything below is pending.** Children cannot open the path until the scholar has signed off the
+lessons and someone qualified has approved every audio clip (`QD_REVIEW` in `src/content/qaida.js`). Tick each item, or write the correction next to it.
 
 Method: the lesson order of the Noorani Qaida (Shaykh Noor Muhammad Haqqani), as in the owner’s copy (Noorani Publishing,
 Arabic-English, Uthmani script). All explanations below are Afia Kids’ own wording. Quran words come from Juz ʿAmma, in the
@@ -64,9 +64,8 @@ reading only; no quiz or game is made from Quran text. Quizzes use Afia Kids’ 
 ☐ 43. **Lesson 17** (General practice): لِبَاسًا (An-Naba 78:10) · مَعَاشًا (An-Naba 78:11) · سِرَاجًا (An-Naba 78:13) · وَنَبَاتًا (An-Naba 78:15) · مَفَازًا (An-Naba 78:31) · صَوَابًا (An-Naba 78:38) · رَاضِيَةً (Al-Fajr 89:28) · وَلِسَانًا (Al-Balad 90:9) · أَلْفَافًا (An-Naba 78:16) · مِهَٰدًا (An-Naba 78:6) · وَشَفَتَيْنِ (Al-Balad 90:9) · أَزْوَٰجًا (An-Naba 78:8)
 
 ## G. Recordings
-☐ 44. A qualified reciter (ijazah, Hafs ʿan ʿĀṣim) records the clips in `reviews/qaida/recordings.md` and signs a release for offline use.
-☐ 45. The scholar or reciter listens to every clip before it is added.
+☐ 44. The audio is made with Azure's voice (owner's choice). The scholar, or a qualified reciter, listens to every clip in `reviews/qaida/recordings.md` and approves or rejects it before it is added.
 
 Signed (scholar): ____________________  Date: ________
 
-Signed (reciter): ____________________  Date: ________
+Audio approved by: ____________________  Date: ________

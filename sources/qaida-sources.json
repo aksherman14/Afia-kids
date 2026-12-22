@@ -96,7 +96,8 @@
   }
  ],
  "recordings": {
-  "status": "none yet; qualified reciter (ijazah, Hafs 'an 'Asim) with a signed release",
+  "status": "none yet",
+  "how": "Azure text-to-speech, ar-SA, free tier only (owner's choice, Dec 22 2026); each clip approved by the scholar or a qualified reciter before it is listed in QD_REC",
   "list": "reviews/qaida/recordings.md"
  },
  "words": [

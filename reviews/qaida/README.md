@@ -6,8 +6,8 @@
   The integrator must add it to the service worker's precache list (build_pwa.py picks up `fonts/*`).
 - Sources and status: `sources/qaida-sources.json`. Sign-off list: `scholar-signoff.md`. Recordings: `recordings.md`.
   Book check for the owner: `confirm-with-book.md`. Font proof pictures: `proof/`.
-- Children see the path only after `QD_REVIEW.scholar` and `QD_REVIEW.reciter` are filled in; parents can preview it now.
-- No device voice and no microphone: a speaker button appears only for clips listed in `QD_REC`.
+- Children see the path only after `QD_REVIEW.scholar` (lessons) and `QD_REVIEW.reciter` (audio approved) are filled in; parents can preview it now.
+- Audio: made with Azure's voice (owner's choice), each clip approved by the scholar before it goes in `QD_REC`; a speaker button appears only for those. Never the phone's own voice, no microphone.
 
 Checks (run before merging):
 ```

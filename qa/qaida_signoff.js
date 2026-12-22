@@ -5,8 +5,8 @@ const w=new JSDOM('<!doctype html><body></body>',{runScripts:'outside-only'}).wi
 w.eval(`var ACT={};const G=(id,o)=>ACT[id]={...o};const P=()=>null,SES={};const L4=o=>o&&o.en||'';`+rd('src/content/qaida.js')+rd('src/content/qaida_words.js')+rd('src/g/qaida.js')+`;window.X={QD_L,QD_LET,QD_WORDS,QD_MUQ,QD_SURAH,QD_MAKH,QD_MAKH_N,QD_MAKH_D}`);
 const X=w.X;let n=0;const box=()=>`☐ ${++n}.`;let md=`# Noorani Qaida path: scholar and reciter sign-off list
 
-Afia Kids, Arabic room. Status: **everything below is pending.** Children cannot open the path until the scholar and a
-qualified reciter have signed off (\`QD_REVIEW\` in \`src/content/qaida.js\`). Tick each item, or write the correction next to it.
+Afia Kids, Arabic room. Status: **everything below is pending.** Children cannot open the path until the scholar has signed off the
+lessons and someone qualified has approved every audio clip (\`QD_REVIEW\` in \`src/content/qaida.js\`). Tick each item, or write the correction next to it.
 
 Method: the lesson order of the Noorani Qaida (Shaykh Noor Muhammad Haqqani), as in the owner’s copy (Noorani Publishing,
 Arabic-English, Uthmani script). All explanations below are Afia Kids’ own wording. Quran words come from Juz ʿAmma, in the
@@ -26,5 +26,5 @@ md+=`\n## C. Letter names (lesson 1)\n${box()} ${X.QD_LET.map(x=>`${x[0]} ${x[1]
 for(const [id,ls] of X.QD_MAKH)md+=`${box()} **${X.QD_MAKH_N[id].en}**: ${ls}. ${X.QD_MAKH_D[id].en}\n`;
 md+=`\n## E. Opening letters of surahs (lesson 3)\n${box()} ${X.QD_MUQ.map(m=>`${m[0]} (${m[1]}:${m[2]})`).join(' · ')}\n\n## F. Quran practice words (${Object.values(X.QD_WORDS).flat().length})\n`;
 for(const [L,ws] of Object.entries(X.QD_WORDS))md+=`${box()} **Lesson ${L}** (${X.QD_L[L-1].t.en}): ${ws.map(q=>`${q[0]} (${X.QD_SURAH[q[1]]} ${q[1]}:${q[2]})`).join(' · ')}\n`;
-md+=`\n## G. Recordings\n${box()} A qualified reciter (ijazah, Hafs ʿan ʿĀṣim) records the clips in \`reviews/qaida/recordings.md\` and signs a release for offline use.\n${box()} The scholar or reciter listens to every clip before it is added.\n\nSigned (scholar): ____________________  Date: ________\n\nSigned (reciter): ____________________  Date: ________\n`;
+md+=`\n## G. Recordings\n${box()} The audio is made with Azure's voice (owner's choice). The scholar, or a qualified reciter, listens to every clip in \`reviews/qaida/recordings.md\` and approves or rejects it before it is added.\n\nSigned (scholar): ____________________  Date: ________\n\nAudio approved by: ____________________  Date: ________\n`;
 fs.writeFileSync(path.join(R,'reviews/qaida/scholar-signoff.md'),md);console.log('items',n);
