@@ -2374,6 +2374,59 @@
     }
    ],
    "reference": "afia-kids-art/kit/worlds-01.jpg (project folder)"
+  },
+  {
+   "id": "covers-06b",
+   "section": "covers",
+   "cols": 3,
+   "rows": 2,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    872
+   ],
+   "target": [
+    720,
+    720
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "cv-yaqub.webp",
+     "label": "Prophet Yaqub (peace be upon him)"
+    },
+    {
+     "file": "cv-yunus.webp",
+     "label": "Prophet Yunus (peace be upon him)"
+    },
+    {
+     "file": "cv-yusuf.webp",
+     "label": "Prophet Yusuf (peace be upon him)"
+    },
+    {
+     "file": "cv-zakariya.webp",
+     "label": "Prophet Zakariya (peace be upon him)"
+    },
+    {
+     "file": "cv-ismail.webp",
+     "label": "Prophet Ismail"
+    },
+    {
+     "file": "cv-khadijah.webp",
+     "label": "Khadijah bint Khuwaylid"
+    }
+   ],
+   "reference": "afia-kids-art/kit/covers-06.jpg (project folder)"
   }
  ]
 }
