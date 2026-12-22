@@ -4922,16 +4922,15 @@ function showReadMe(){let b=document.getElementById('readme');if(!b){b=document.
  b.innerHTML=SPK+'<span class="lbl">'+esc(READ_ME())+'</span>'}
 async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  const p=P();if(p&&p.muted)return;
- if(!btn&&Date.now()-READ_TAP>1500){if(String(text||'').trim()){HELD_SAY={text,lang};showReadMe()}return}
+ if(!btn&&Date.now()-READ_TAP>1500){if(String(text||'').trim()){if(hasClip(text,lang)){HELD_SAY={text,lang};showReadMe()}else(window.__noClip=window.__noClip||new Set()).add(lang+'|'+text)}return}
  if(SPEAKING&&SPEAKING.btn===btn&&btn&&speechActive()){if(performance.now()-SPEAKING.t<STOP_GUARD)return;stopSpeak();return}
  stopSpeak();const g=SAYG;SPEAKING={btn,t:performance.now()};setBtn(btn,true);
  const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=vEl(),tok={};CLIP=tok;a.onended=()=>{if(CLIP===tok){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};a.muted=false;a.src='audio/'+id+'.mp3';try{await a.play();return}catch(e){if(CLIP!==tok||g!==SAYG)return;CLIP=null}}
- const t=await Promise.race([getTTS(),new Promise(r=>setTimeout(()=>r(null),1200))]);
- if(g!==SAYG)return;
- if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(g===SAYG)stopSpeak();return}catch(e){if(g!==SAYG)return;if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
- deviceSay(text,lang,btn);
+ // owner rule (Dec 22 2026): no device or AI voice. A line with no recorded clip stays silent and is listed for recording.
+ (window.__noClip=window.__noClip||new Set()).add(lang+'|'+text);stopSpeak();
 }
-function sayBtn(text,lang='en',label){if(label==null)label=READ_ME();const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
+const hasClip=(text,lang)=>{if(lang==='uz')text=uzBack(text);return typeof AUD!=='undefined'&&AUD.has(clipId(lang,text))};
+function sayBtn(text,lang='en',label){if(label==null)label=READ_ME();const p=P();if(p&&p.muted)return'';if(!hasClip(text,lang)){(window.__noClip=window.__noClip||new Set()).add(lang+'|'+text);return''}return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.lang,b)});
 
 // ---------- shared contract (see reviews/BUILD.md) ----------
@@ -24322,7 +24321,8 @@ VIEWS['p-settings']=app=>{if(!guard(app))return;
   $$('[data-vc]',vl).forEach(s=>s.onchange=()=>{S.voice[s.dataset.vc]=s.value;saved($('#sv'))});
   $$('[data-rt]',vl).forEach(s=>s.onchange=()=>{S.rate[s.dataset.rt]=+s.value;saved($('#sv'))});
   $$('[data-vt]',vl).forEach(b=>b.onclick=()=>{stopSpeak();deviceSay(VT[b.dataset.vt],b.dataset.vt,null)})};
- drawV();setTimeout(drawV,800);try{speechSynthesis.addEventListener('voiceschanged',drawV)}catch(e){}
+ // owner rule (Dec 22 2026): no device voice anywhere, so no voice picker; only recorded audio plays.
+ vl.innerHTML='<p class="small muted">The app uses recorded voices only. Lines without a recording stay silent until one is added.</p>';
  // profiles
  $$('[data-mu]',app).forEach(c=>c.onchange=()=>{byId(c.dataset.mu).muted=c.checked;saved($('#sp'))});
  $$('[data-tz]',app).forEach(s=>s.onchange=()=>{byId(s.dataset.tz).tz=s.value;saved($('#sp'))});
@@ -25245,7 +25245,7 @@ const AGE_FIT={
  balanceequation:[13,18],bodybuilder:[6,12],buildatom:[11,18],circuit:[7,13],foodchain:[6,11],littlelab:[5,9],mirrors:[8,14],moonwatch:[6,12],pendulumlab:[10,18],plantlab:[6,11],quizscience:[5,18],sinkfloat:[2,6],watercycle:[5,10],
  conversationcorner:[10,18],languages:[4,18],listentap:[2,6],loanword:[10,18],phrasebuilder:[8,15],quizlang:[6,18],quranicwords:[8,18],signs:[4,18],surahdetective:[7,18],wordgarden:[6,14]};
 Object.entries(AGE_FIT).forEach(([id,r])=>{if(ACT[id])ACT[id].ages=r});
-}</script><script>window.APPV="20261222-181857";
+}</script><script>window.APPV="20261222-192620";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

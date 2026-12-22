@@ -183,16 +183,15 @@ function showReadMe(){let b=document.getElementById('readme');if(!b){b=document.
  b.innerHTML=SPK+'<span class="lbl">'+esc(READ_ME())+'</span>'}
 async function say(text,lang='en',btn=null){if(lang==='uz')text=uzBack(text);
  const p=P();if(p&&p.muted)return;
- if(!btn&&Date.now()-READ_TAP>1500){if(String(text||'').trim()){HELD_SAY={text,lang};showReadMe()}return}
+ if(!btn&&Date.now()-READ_TAP>1500){if(String(text||'').trim()){if(hasClip(text,lang)){HELD_SAY={text,lang};showReadMe()}else(window.__noClip=window.__noClip||new Set()).add(lang+'|'+text)}return}
  if(SPEAKING&&SPEAKING.btn===btn&&btn&&speechActive()){if(performance.now()-SPEAKING.t<STOP_GUARD)return;stopSpeak();return}
  stopSpeak();const g=SAYG;SPEAKING={btn,t:performance.now()};setBtn(btn,true);
  const id=clipId(lang,text);if(typeof AUD!=='undefined'&&AUD.has(id)){const a=vEl(),tok={};CLIP=tok;a.onended=()=>{if(CLIP===tok){CLIP=null;if(SPEAKING&&SPEAKING.btn===btn)stopSpeak()}};a.muted=false;a.src='audio/'+id+'.mp3';try{await a.play();return}catch(e){if(CLIP!==tok||g!==SAYG)return;CLIP=null}}
- const t=await Promise.race([getTTS(),new Promise(r=>setTimeout(()=>r(null),1200))]);
- if(g!==SAYG)return;
- if(t){window.__tts=t;try{await t.speak(chunks(text).map(x=>({text:x,voice:'rounded',language:lang,rate:lang==='en'?.95:.9})));if(g===SAYG)stopSpeak();return}catch(e){if(g!==SAYG)return;if(e&&e.code==='viewer_stopped'||e&&e.code==='not_granted'){stopSpeak();return}}}
- deviceSay(text,lang,btn);
+ // owner rule (Dec 22 2026): no device or AI voice. A line with no recorded clip stays silent and is listed for recording.
+ (window.__noClip=window.__noClip||new Set()).add(lang+'|'+text);stopSpeak();
 }
-function sayBtn(text,lang='en',label){if(label==null)label=READ_ME();const p=P();if(p&&p.muted)return'';return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
+const hasClip=(text,lang)=>{if(lang==='uz')text=uzBack(text);return typeof AUD!=='undefined'&&AUD.has(clipId(lang,text))};
+function sayBtn(text,lang='en',label){if(label==null)label=READ_ME();const p=P();if(p&&p.muted)return'';if(!hasClip(text,lang)){(window.__noClip=window.__noClip||new Set()).add(lang+'|'+text);return''}return `<button class="say" data-say="${esc(text)}" data-lang="${lang}"${label?'':` aria-label="${esc(L4({en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}))}"`}>${SPK}<span class="lbl">${label}</span></button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.lang,b)});
 
 // ---------- shared contract (see reviews/BUILD.md) ----------

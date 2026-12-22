@@ -1,0 +1,18 @@
+# Rebuild index.html (and optionally sw.js) from src, using build.sh + build_pwa.py's html transforms, without copying media.
+import re,sys,subprocess,os,json,glob
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); V=sys.argv[1]; mode=sys.argv[2] if len(sys.argv)>2 else 'html'
+b=open(R+'/src/build.sh').read().replace('cd /home/claude/llc','cd '+R+'/src').replace('> index.html','> /tmp/raw.html')
+open('/tmp/b.sh','w').write(b); subprocess.run(['bash','/tmp/b.sh'],check=True)
+py=open(R+'/src/build_pwa.py').read()
+start=py.index('h=src'); end=py.index("os.makedirs(D,exist_ok=True)")
+ns={'re':re,'src':open('/tmp/raw.html').read(),'V':V}
+exec(py[start:end],ns)
+open(R+'/index.html','w').write(ns['h'])
+if mode=='sw':
+    # regenerate sw.js from build_pwa.py's template using the media already in the repo
+    D=R; s2=py.index("media=["); e2=py.index("open(f'{D}/sw.js','w').write(sw)")
+    seg=py[s2:e2]
+    seg=re.sub(r"open\(f'\{D\}/manifest.webmanifest','w'\).write\(json.dumps\(man,indent=1\)\)\n","",seg)
+    ns2={'os':os,'json':json,'glob':glob,'D':D,'V':V}
+    exec(seg,ns2); open(R+'/sw.js','w').write(ns2['sw'])
+print('ok',os.path.getsize(R+'/index.html'))

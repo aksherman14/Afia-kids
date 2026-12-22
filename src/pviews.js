@@ -510,7 +510,8 @@ VIEWS['p-settings']=app=>{if(!guard(app))return;
   $$('[data-vc]',vl).forEach(s=>s.onchange=()=>{S.voice[s.dataset.vc]=s.value;saved($('#sv'))});
   $$('[data-rt]',vl).forEach(s=>s.onchange=()=>{S.rate[s.dataset.rt]=+s.value;saved($('#sv'))});
   $$('[data-vt]',vl).forEach(b=>b.onclick=()=>{stopSpeak();deviceSay(VT[b.dataset.vt],b.dataset.vt,null)})};
- drawV();setTimeout(drawV,800);try{speechSynthesis.addEventListener('voiceschanged',drawV)}catch(e){}
+ // owner rule (Dec 22 2026): no device voice anywhere, so no voice picker; only recorded audio plays.
+ vl.innerHTML='<p class="small muted">The app uses recorded voices only. Lines without a recording stay silent until one is added.</p>';
  // profiles
  $$('[data-mu]',app).forEach(c=>c.onchange=()=>{byId(c.dataset.mu).muted=c.checked;saved($('#sp'))});
  $$('[data-tz]',app).forEach(s=>s.onchange=()=>{byId(s.dataset.tz).tz=s.value;saved($('#sp'))});

@@ -67,11 +67,12 @@ with sync_playwright() as p:
     cat, dog = q("clipId('en','cat')"), q("clipId('en','dog')")
     # owner rule (Dec 22 2026): picking an answer or an automatic prompt never speaks; a Read me button appears instead
     L = run(lambda: (tap(pg.locator('#qo1')), pg.wait_for_timeout(250), tap(pg.locator('#qo2')))); check('A9 tapping answers speaks nothing (voice only on Read me)', not [x for x in L if x[1] == 'a.playing'], L)
-    L = run(lambda: (q("setTimeout(()=>say('Tap the cat','en'),0);1"), pg.wait_for_timeout(300))); check('A10 an automatic prompt is held and a Read me button appears', not [x for x in L if x[1] == 'a.playing'] and pg.locator('#readme').count() == 1, L)
-    L = run(lambda: (tap(pg.locator('#readme')), pg.wait_for_timeout(200))); check('A10b tapping Read me speaks the held line', any(x[1] == 'a.playing' or x[1] == 'tts.start' for x in L), L)
+    L = run(lambda: (q("setTimeout(()=>say('cat','en'),0);1"), pg.wait_for_timeout(300))); check('A10 an automatic prompt is held and a Read me button appears', not [x for x in L if x[1] == 'a.playing'] and pg.locator('#readme').count() == 1, L)
+    L = run(lambda: (tap(pg.locator('#readme')), pg.wait_for_timeout(200))); check('A10b tapping Read me speaks the held line', any(x[1] == 'a.playing' for x in L), L)
     # TTS fallback race (line without a recorded clip followed by a clip line), as after a Read me tap
-    L = run(lambda: q("READ_TAP=Date.now();say('qa line without clip','en');setTimeout(()=>{READ_TAP=Date.now();say('cat','en')},30);1")); check(f'A11 [{ENGINE}] a cancelled device-voice line does not silence the next clip', ended(L) == [cat], L)
-    L = run(lambda: q("READ_TAP=Date.now();say('qa line one','en');setTimeout(()=>{READ_TAP=Date.now();say('qa line two','en')},30);1")); check(f'A12 [{ENGINE}] two device-voice lines: the second is spoken to the end', any(x[1] == 'tts.end' and x[2] == 'qa line two' for x in L), L)
+    # owner rule (Dec 22 2026): no device/AI voice. A line without a recorded clip stays silent and is listed; a clip line still plays.
+    L = run(lambda: q("READ_TAP=Date.now();say('qa line without clip','en');setTimeout(()=>{READ_TAP=Date.now();say('cat','en')},30);1")); check('A11 a line without a clip is silent and does not block the next clip', ended(L) == [cat] and not [x for x in L if x[1].startswith('tts')], L)
+    check('A12 lines without a clip are listed for recording', q("window.__noClip&&window.__noClip.has('en|qa line without clip')"))
     # per-child mute
     q("const k=S.profiles.find(p=>p.role!=='parent'&&+p.age===9);k.muted=true;k.lang='en';save();SES.pid=k.id;1"); act('letters'); tap(pg.locator('.lg').nth(2)); pg.wait_for_timeout(1200)
     L = pg.evaluate('window.__L.slice()'); check('A13 muted child: no speaker buttons and no voice', pg.locator('.lhead .say').count() == 0 and not [x for x in L if x[1] == 'a.playing'], L[-5:])
