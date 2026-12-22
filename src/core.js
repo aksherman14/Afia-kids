@@ -71,6 +71,9 @@ const BAND5=['Ages 4–6','Ages 7–9','Ages 10–12','Ages 13–14','Ages 15–
 function dayKey(p,d=new Date()){try{return new Intl.DateTimeFormat('en-CA',{timeZone:p.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){const x=d;return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}}
 function hhmm(p){try{return new Intl.DateTimeFormat('en-GB',{timeZone:p.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(/^24/,'00')}catch(e){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}}
 function addDays(key,n){const[y,m,d]=key.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+// quiet daily streak (owner review, Dec 22 2026): days in a row with any learning, counted on this device only. No sound, no mascot.
+function learnStreak(p){const act=d=>{const r=S.days[d]&&S.days[d][p.id];return !!r&&((r.sec||0)+(r.qsec||0)>=60||(r.tasks||0)>0||(r.stories||0)>0||((r.duas||[]).length>0))};let d=dayKey(p),n=0;if(!act(d))d=addDays(d,-1);for(let i=0;i<4000&&act(d);i++){n++;d=addDays(d,-1)}return n}
+const streakTag=p=>{const n=learnStreak(p);return n>=2?`<span class="streak" title="${n} days in a row">${n} ${L4({en:'days in a row',uz:'kun ketma-ket',ru:'дн. подряд',ar:'أيام متتالية'})}</span>`:''};
 function rec(p,key=dayKey(p)){S.days[key]=S.days[key]||{};const r=S.days[key][p.id]=S.days[key][p.id]||{sec:0,qsec:0,tasks:0,stars:0,first:0,graded:0,subj:{},skills:{},acts:{},quran:{sessions:0,reviews:0,surahs:[]},stories:0,mission:[]};return r}
 
 // ---------- activity registry ----------
@@ -490,8 +493,8 @@ VIEWS.who=app=>{
  .kid{min-height:140px;border-radius:24px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;padding:10px}
  .kid.par{min-height:64px;flex-direction:row;font-size:16px;grid-column:1/-1;justify-self:start;padding:0 18px;border-radius:32px}.kid.par .av{width:40px;height:40px}.kid.par .av svg{width:22px;height:22px}
  .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brass);font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700}
- .kid small{font-size:14px;color:var(--mut);font-weight:700}.hero{display:grid;gap:6px;max-width:640px}</style>
- <div class="hero"><h1>Who’s learning today?</h1><p class="muted">Children tap their name to start. Parent Tools ask for the parent PIN.</p></div>
+ .kid small{font-size:14px;color:var(--mut);font-weight:700}.whohero{max-width:640px;padding:4px 2px}.whohero h1{margin:0;color:var(--ink);font-size:clamp(26px,5vw,36px);letter-spacing:-.01em}</style>
+ <div class="whohero"><h1>Who’s learning today?</h1></div>
  <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade,k.age)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
  <button class="kid par" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent · PIN</button></div>
  ${S.pinReset?`<p class="small" style="margin-top:14px">A parent PIN reset was started on ${esc(new Date(S.pinReset.at).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}))}. Parents: if you didn’t start it, tap Parent · PIN and enter your PIN to cancel it.</p>`:''}<p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
@@ -639,7 +642,7 @@ VIEWS.play=app=>{
  const cats=subjOrderFor(v).map(s=>[s,pool.filter(([,a])=>a.subj===s)]).filter(([,x])=>x.length);
  const rms=roomsOf(v).filter(r=>roomItems(v,r).length);
  const hi=L4({en:'Salaam, '+p.name+'!',uz:'Salom, '+p.name+'!',ru:'Салам, '+p.name+'!',ar:'السلام عليكم يا '+p.name+'!'}),pickT=L4({en:'Pick a category to start.',uz:'Boshlash uchun boʻlimni tanlang.',ru:'Выбери раздел.',ar:'اختر قسمًا للبدء.'});
- app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>${kid?hwCard(p):''}
+ app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>${kid?streakTag(p):''}${kid?hwCard(p):''}
  ${p.role==='parent'?`<div class="row" style="margin:4px 0 6px"><span class="small muted">Showing what this person sees:</span></div><div class="seg" style="margin-bottom:6px">${kids().length?`<button data-as="kids" class="${ui.as==='kids'?'on':''}">My children’s ages</button>`:''}<button data-as="" class="${!ui.as?'on':''}">Everything</button>${kids().map(k=>`<button data-as="${k.id}" class="${ui.as===k.id?'on':''}">${esc(k.name)} (${k.age})</button>`).join('')}</div>${SES.parent?'<p class="small muted">Tap ☆ on any activity to add it for a child or yourself.</p>':''}`:`<p class="muted" style="margin:-4px 0 10px"${langAttr()}>${esc(pickT)}</p>`}
  ${demoLim()?DEMO_NOTE():''}${mission}
  ${why?`<div class="card note-block" style="margin:10px 0"${langAttr()}>${esc(why)}</div>`:''}

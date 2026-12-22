@@ -216,6 +216,7 @@ body.inact .toast{bottom:24px}
 .opt.bad{border-color:var(--bad);background:var(--badbg)}
 .shake{animation:shk .35s}
 @keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.streak{display:inline-block;font-size:13px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:2px 0 8px}
 .say{display:inline-flex;align-items:center;gap:6px;min-height:var(--tap);padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--soft);font-weight:800;font-size:14px}
 .say svg{width:18px;height:18px}.say.on{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
 .kbd{display:flex;gap:8px;flex-wrap:wrap}
@@ -4810,6 +4811,9 @@ const BAND5=['Ages 4–6','Ages 7–9','Ages 10–12','Ages 13–14','Ages 15–
 function dayKey(p,d=new Date()){try{return new Intl.DateTimeFormat('en-CA',{timeZone:p.tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){const x=d;return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}}
 function hhmm(p){try{return new Intl.DateTimeFormat('en-GB',{timeZone:p.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).replace(/^24/,'00')}catch(e){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}}
 function addDays(key,n){const[y,m,d]=key.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+// quiet daily streak (owner review, Dec 22 2026): days in a row with any learning, counted on this device only. No sound, no mascot.
+function learnStreak(p){const act=d=>{const r=S.days[d]&&S.days[d][p.id];return !!r&&((r.sec||0)+(r.qsec||0)>=60||(r.tasks||0)>0||(r.stories||0)>0||((r.duas||[]).length>0))};let d=dayKey(p),n=0;if(!act(d))d=addDays(d,-1);for(let i=0;i<4000&&act(d);i++){n++;d=addDays(d,-1)}return n}
+const streakTag=p=>{const n=learnStreak(p);return n>=2?`<span class="streak" title="${n} days in a row">${n} ${L4({en:'days in a row',uz:'kun ketma-ket',ru:'дн. подряд',ar:'أيام متتالية'})}</span>`:''};
 function rec(p,key=dayKey(p)){S.days[key]=S.days[key]||{};const r=S.days[key][p.id]=S.days[key][p.id]||{sec:0,qsec:0,tasks:0,stars:0,first:0,graded:0,subj:{},skills:{},acts:{},quran:{sessions:0,reviews:0,surahs:[]},stories:0,mission:[]};return r}
 
 // ---------- activity registry ----------
@@ -5229,8 +5233,8 @@ VIEWS.who=app=>{
  .kid{min-height:140px;border-radius:24px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:20px;padding:10px}
  .kid.par{min-height:64px;flex-direction:row;font-size:16px;grid-column:1/-1;justify-self:start;padding:0 18px;border-radius:32px}.kid.par .av{width:40px;height:40px}.kid.par .av svg{width:22px;height:22px}
  .av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--brass);font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700}
- .kid small{font-size:14px;color:var(--mut);font-weight:700}.hero{display:grid;gap:6px;max-width:640px}</style>
- <div class="hero"><h1>Who’s learning today?</h1><p class="muted">Children tap their name to start. Parent Tools ask for the parent PIN.</p></div>
+ .kid small{font-size:14px;color:var(--mut);font-weight:700}.whohero{max-width:640px;padding:4px 2px}.whohero h1{margin:0;color:var(--ink);font-size:clamp(26px,5vw,36px);letter-spacing:-.01em}</style>
+ <div class="whohero"><h1>Who’s learning today?</h1></div>
  <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade,k.age)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
  <button class="kid par" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent · PIN</button></div>
  ${S.pinReset?`<p class="small" style="margin-top:14px">A parent PIN reset was started on ${esc(new Date(S.pinReset.at).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}))}. Parents: if you didn’t start it, tap Parent · PIN and enter your PIN to cancel it.</p>`:''}<p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
@@ -5378,7 +5382,7 @@ VIEWS.play=app=>{
  const cats=subjOrderFor(v).map(s=>[s,pool.filter(([,a])=>a.subj===s)]).filter(([,x])=>x.length);
  const rms=roomsOf(v).filter(r=>roomItems(v,r).length);
  const hi=L4({en:'Salaam, '+p.name+'!',uz:'Salom, '+p.name+'!',ru:'Салам, '+p.name+'!',ar:'السلام عليكم يا '+p.name+'!'}),pickT=L4({en:'Pick a category to start.',uz:'Boshlash uchun boʻlimni tanlang.',ru:'Выбери раздел.',ar:'اختر قسمًا للبدء.'});
- app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>${kid?hwCard(p):''}
+ app.innerHTML=`<h1${kid?langAttr():''}>${p.role==='parent'?'Explore activities':esc(hi)}</h1>${kid?streakTag(p):''}${kid?hwCard(p):''}
  ${p.role==='parent'?`<div class="row" style="margin:4px 0 6px"><span class="small muted">Showing what this person sees:</span></div><div class="seg" style="margin-bottom:6px">${kids().length?`<button data-as="kids" class="${ui.as==='kids'?'on':''}">My children’s ages</button>`:''}<button data-as="" class="${!ui.as?'on':''}">Everything</button>${kids().map(k=>`<button data-as="${k.id}" class="${ui.as===k.id?'on':''}">${esc(k.name)} (${k.age})</button>`).join('')}</div>${SES.parent?'<p class="small muted">Tap ☆ on any activity to add it for a child or yourself.</p>':''}`:`<p class="muted" style="margin:-4px 0 10px"${langAttr()}>${esc(pickT)}</p>`}
  ${demoLim()?DEMO_NOTE():''}${mission}
  ${why?`<div class="card note-block" style="margin:10px 0"${langAttr()}>${esc(why)}</div>`:''}
@@ -21925,9 +21929,15 @@ VIEWS.duas=app=>{const p=P();if(!p)return go('who',{},false,true);const r=rec(p)
  const ui=SES.ui.du=SES.ui.du||{tab:'duas'};const n=duaStreak(p);
  app.innerHTML=`<h1>${esc(L4(DU_T.title))}</h1><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg"><button data-t="duas" class="${ui.tab==='duas'?'on':''}">${esc(L4(DU_T.daily))}</button><button data-t="tasbih" class="${ui.tab==='tasbih'?'on':''}">${esc(L4(DU_T.tasbih))}</button></div><span class="pill">${n?`${n} ${esc(L4(DU_T.streak))} · `:''}${r.duas.length} ${esc(L4(DU_T.today))}</span></div><div id="db"></div>`;
  $$('[data-t]',app).forEach(b=>b.onclick=()=>{ui.tab=b.dataset.t;VIEWS.duas(app)});const db=$('#db');
- if(ui.tab==='duas'){db.innerHTML=`<p class="small muted">${esc(L4(DU_T.intro))}</p><div class="grid">${DUAS.map(d=>`<div class="card dua"><p class="small muted" style="margin:0 0 6px;font-weight:800">${esc(d.when)}</p><p class="ar duaar" dir="rtl" lang="ar">${d.ar}</p><p style="margin:6px 0 2px;font-weight:700">${esc(d.tr)}</p><p class="small" style="margin:0 0 6px">${esc(d.en)}</p><p class="small muted dsrc" style="margin:0 0 10px">${esc(L4(DU_T.src))}: ${esc(d.src)}</p>
-  <div class="row">${sayBtn(d.ar.replace(/[،·]/g,','),'ar',L4(LR_T.listen))}<button class="btn sm ${r.duas.includes(d.id)?'pri':''}" data-said="${d.id}">${esc(L4(r.duas.includes(d.id)?DU_T.saidT:DU_T.said))}</button><button class="btn sm ${p.duaKnown.includes(d.id)?'pri':''}" data-know="${d.id}">${esc(L4(p.duaKnown.includes(d.id)?DU_T.knowT:DU_T.know))}</button></div></div>`).join('')}</div>`;
-  $$('[data-said]',db).forEach(b=>b.onclick=()=>{const id=b.dataset.said;if(!r.duas.includes(id)){r.duas.push(id);if(r.duas.length===1)award(p,1);save();sfx('good');toast(r.duas.length===1?'Masha’Allah! +1 star for today':'Masha’Allah!')}VIEWS.duas(app)});
+ // minimal redesign (owner review, Dec 22 2026): one dua at a time, big Arabic, meaning on tap, one ✓ to mark it said today
+ if(ui.tab==='duas'){ui.di=Math.max(0,Math.min(DUAS.length-1,ui.di||0));const d=DUAS[ui.di],said=r.duas.includes(d.id),known=p.duaKnown.includes(d.id);
+  db.innerHTML=`<div class="duf"><p class="duw">${esc(d.when)}</p><p class="ar duaar" dir="rtl" lang="ar">${d.ar}</p>
+  <details class="dum"><summary>${esc(d.tr)}</summary><p>${esc(d.en)}</p><p class="small muted">${esc(d.src)}</p></details>
+  <div class="dur">${sayBtn(d.ar.replace(/[،·]/g,','),'ar','')}<button class="duck ${said?'on':''}" data-said="${d.id}" aria-pressed="${said}" aria-label="${esc(L4(said?DU_T.saidT:DU_T.said))}">✓</button><button class="dustar ${known?'on':''}" data-know="${d.id}" aria-pressed="${known}" aria-label="${esc(L4(DU_T.know))}">★</button></div>
+  <div class="dunav"><button class="btn sm" id="dp" ${ui.di?'':'disabled'} aria-label="Previous">‹</button><span class="dudots">${DUAS.map((x,k)=>`<i class="${k===ui.di?'on':''}${r.duas.includes(x.id)?' ok':''}"></i>`).join('')}</span><button class="btn sm" id="dn" ${ui.di<DUAS.length-1?'':'disabled'} aria-label="Next">›</button></div></div>`;
+  $('#dp',db).onclick=()=>{ui.di--;VIEWS.duas(app)};$('#dn',db).onclick=()=>{ui.di++;VIEWS.duas(app)};
+  let x0=null;const f=$('.duf',db);f.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});f.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){ui.di=Math.max(0,Math.min(DUAS.length-1,ui.di+(dx<0?1:-1)));VIEWS.duas(app)}});
+  $$('[data-said]',db).forEach(b=>b.onclick=()=>{const id=b.dataset.said;if(!r.duas.includes(id)){r.duas.push(id);if(r.duas.length===1)award(p,1);save()}VIEWS.duas(app)});
   $$('[data-know]',db).forEach(b=>b.onclick=()=>{const id=b.dataset.know;p.duaKnown.includes(id)?p.duaKnown=p.duaKnown.filter(x=>x!==id):p.duaKnown.push(id);save();VIEWS.duas(app)})}
  else{ui.ti=ui.ti||0;ui.tc=ui.tc||0;const t=TASBIH[ui.ti];
   db.innerHTML=`<div class="card" style="text-align:center;max-width:420px;margin:0 auto"><p class="small muted" style="margin:0">${esc(L4(DU_T.after))}</p><p class="ar" dir="rtl" lang="ar" style="font-size:40px;margin:10px 0 0">${t[0]}</p><p style="font-weight:800;margin:4px 0 0">${t[1]}</p><p class="small muted">${t[2]}</p>
@@ -21935,7 +21945,7 @@ VIEWS.duas=app=>{const p=P();if(!p)return go('who',{},false,true);const r=rec(p)
   $('#tap').onclick=()=>{ui.tc++;try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}if(ui.tc>=t[3]){ui.tc=0;ui.ti++;sfx('pop');if(ui.ti>=3){ui.ti=0;toast('Tasbih complete — Masha’Allah!');if(!r.duas.includes('tasbih')){r.duas.push('tasbih');save()}}}else sfx('tap');VIEWS.duas(app)};
   $('#tr').onclick=()=>{ui.ti=0;ui.tc=0;VIEWS.duas(app)}}
 };
-css('ducss',`.duaar{font-size:30px;line-height:1.9;text-align:right;margin:0}.tasb{width:190px;height:190px;border-radius:50%;border:0;margin:18px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,var(--brass),var(--pri));color:#fff;box-shadow:0 10px 30px rgb(0 0 0/.2);transition:transform .06s}.tasb:active{transform:scale(.96)}.tasb b{font-size:64px;font-family:"Cormorant Garamond",serif;line-height:1}.tasb small{font-size:15px;opacity:.85}`);
+css('ducss',`.duf{max-width:560px;margin:8px auto 0;text-align:center}.duw{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}.duf .duaar{text-align:center;font-size:clamp(28px,6vw,40px)}.dum{margin:12px 0;color:var(--mut)}.dum summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none}.dum p{margin:6px 0}.dur{display:flex;gap:12px;justify-content:center;align-items:center;margin:8px 0}.duck,.dustar{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:24px;color:var(--mut);cursor:pointer}.duck.on{background:var(--pri);color:var(--onpri,#fff);border-color:transparent}.dustar.on{color:var(--brass);border-color:var(--brass)}.dunav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.dudots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.dudots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dudots i.ok{background:var(--pri)}.dudots i.on{outline:2px solid var(--ink);outline-offset:1px}.duaar{font-size:30px;line-height:1.9;text-align:right;margin:0}.tasb{width:190px;height:190px;border-radius:50%;border:0;margin:18px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,var(--brass),var(--pri));color:#fff;box-shadow:0 10px 30px rgb(0 0 0/.2);transition:transform .06s}.tasb:active{transform:scale(.96)}.tasb b{font-size:64px;font-family:"Cormorant Garamond",serif;line-height:1}.tasb small{font-size:15px;opacity:.85}`);
 
 // ---------- Letters in four languages: tracing + phonics ----------
 const ALPHA={
@@ -25245,7 +25255,7 @@ const AGE_FIT={
  balanceequation:[13,18],bodybuilder:[6,12],buildatom:[11,18],circuit:[7,13],foodchain:[6,11],littlelab:[5,9],mirrors:[8,14],moonwatch:[6,12],pendulumlab:[10,18],plantlab:[6,11],quizscience:[5,18],sinkfloat:[2,6],watercycle:[5,10],
  conversationcorner:[10,18],languages:[4,18],listentap:[2,6],loanword:[10,18],phrasebuilder:[8,15],quizlang:[6,18],quranicwords:[8,18],signs:[4,18],surahdetective:[7,18],wordgarden:[6,14]};
 Object.entries(AGE_FIT).forEach(([id,r])=>{if(ACT[id])ACT[id].ages=r});
-}</script><script>window.APPV="20261222-192620";
+}</script><script>window.APPV="20261222-192909";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}
