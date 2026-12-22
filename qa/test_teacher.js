@@ -5,7 +5,7 @@ const html=fs.readFileSync(process.argv[2],'utf8');
 const sw=html.indexOf('<script>window.APPV');const i=html.lastIndexOf('}</script>',sw);
 const H=html.slice(0,i)+';window.__QAe=function(s){return eval(s)};'+html.slice(i);
 const RES=[];const check=(n,ok,d='')=>{RES.push(!!ok);console.log((ok?'PASS ':'FAIL ')+n+(ok?'':' — '+String(d).slice(0,300)))};
-function dev(u='/'){const errs=[];const dom=new JSDOM(H,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost'+u,
+function dev(u='/'){const errs=[];const dom=new JSDOM(H,{runScripts:'dangerously',pretendToBeVisual:true,url:'http://localhost/?app=all'+u,
   beforeParse(w){w.TextEncoder=require('util').TextEncoder;w.TextDecoder=require('util').TextDecoder;w.navigator.share=async d=>{w.__shared=d};w.scrollTo=()=>{};w.matchMedia=w.matchMedia||(()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}));
    w.HTMLMediaElement.prototype.play=function(){return Promise.resolve()};w.HTMLMediaElement.prototype.pause=()=>{};w.speechSynthesis={speak(){},cancel(){},getVoices:()=>[],addEventListener(){}};
    w.addEventListener('error',e=>errs.push(e.message||String(e.error)));}});
