@@ -24868,20 +24868,20 @@ VIEWS.hw=app=>{const p=P();if(!p)return go('who',{},false,true);const s=pSch(p);
   if(t.k==='act')openAct(t.id,t.room?{room:t.room}:{});else if(t.k==='story')go('story',{id:t.id});else if(t.k==='quiz'||t.k==='read')go('hwtask',{hid:h.hid,i});else toast(V4('Show a grown-up when you finish this.','Tugatgach, kattalarga koʻrsating.','Покажи взрослому, когда закончишь.','أرِ أحد الكبار عندما تنتهي.'))})};
 // the school's own quiz or reading, run on the child's device
 VIEWS.hwtask=(app,{hid,i})=>{const p=P();if(!p)return go('who',{},false,true);const h=pSch(p).hw.find(x=>x.hid===hid);if(!h)return go('hw',{},false,true);const t=h.tasks[i];
- const qs=t.qs||[];let step=t.k==='read'?-1:0,tries=0;
+ const qs=t.qs||[];let step=t.k==='read'?-1:0,tries=0,right=0;
  const draw=()=>{if(step===-1){app.innerHTML=`<h1>${esc(t.title||'')}</h1><div class="story card" style="--fs:19px">${String(t.body||'').split(/\n\s*\n/).map(x=>`<p>${esc(x)}</p>`).join('')}</div><p style="text-align:center;margin-top:14px"><button class="btn pri" id="nx">${esc(qs.length?V4('Answer the questions','Savollarga javob berish','Ответить на вопросы','أجب عن الأسئلة'):V4('I finished reading','Oʻqib tugatdim','Я дочитал(а)','أنهيت القراءة'))}</button></p>`;$('#nx').onclick=()=>{if(qs.length){step=0;draw()}else{hwMark(p,h,i);go('hw',{},false,true)}};return}
-  if(step>=qs.length){hwMark(p,h,i);app.innerHTML=`<div class="card" style="text-align:center"><p class="wt" style="font-size:26px">✓ ${esc(V4('Finished!','Tugadi!','Готово!','انتهيت!'))}</p><button class="btn pri" id="bk">${esc(V4('Back to homework','Uy vazifasiga qaytish','К заданиям','العودة إلى الواجب'))}</button></div>`;$('#bk').onclick=()=>go('hw',{},false,true);sfx('win');return}
+  if(step>=qs.length){if(qs.length){h.sc=h.sc||[];h.sc[i]=[right,qs.length]}hwMark(p,h,i);save();app.innerHTML=`<div class="card" style="text-align:center"><p class="wt" style="font-size:26px">✓ ${esc(V4('Finished!','Tugadi!','Готово!','انتهيت!'))}</p><button class="btn pri" id="bk">${esc(V4('Back to homework','Uy vazifasiga qaytish','К заданиям','العودة إلى الواجب'))}</button></div>`;$('#bk').onclick=()=>go('hw',{},false,true);sfx('win');return}
   const q=qs[step];tries=0;
   app.innerHTML=`<p class="small muted">${esc(t.title||'')} · ${step+1} / ${qs.length}</p><h2 style="font-size:24px">${esc(q.q)}</h2><div id="opts">${q.o.map((o,j)=>`<button class="qopt2" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb" aria-live="polite"></div>`;
   say(q.q,curLang());
-  $$('[data-j]',app).forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===q.r){b.classList.add('ok');sfx('good');$('#fb').textContent=V4('Right!','Toʻgʻri!','Верно!','صحيح!');$$('[data-j]',app).forEach(x=>x.disabled=true);setTimeout(()=>{step++;draw()},800)}
+  $$('[data-j]',app).forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===q.r){if(!tries)right++;b.classList.add('ok');sfx('good');$('#fb').textContent=V4('Right!','Toʻgʻri!','Верно!','صحيح!');$$('[data-j]',app).forEach(x=>x.disabled=true);setTimeout(()=>{step++;draw()},800)}
    else{tries++;b.classList.add('no');b.disabled=true;sfx('bad');if(tries>=(q.o.length<=3?1:2)){$$('[data-j]',app).forEach(x=>{x.disabled=true;if(+x.dataset.j===q.r)x.classList.add('ok')});$('#fb').textContent=V4('The answer is: ','Javob: ','Ответ: ','الجواب: ')+q.o[q.r];setTimeout(()=>{step++;draw()},1800)}else $('#fb').textContent=V4('Try again.','Yana urinib koʻring.','Попробуй ещё раз.','حاول مرة أخرى.')}})};
  draw()};
 // ---------- parent: School page ----------
 VIEWS['p-school']=app=>{if(!guard(app))return;
  const draw=()=>{const kp=kidPicker(app,draw);const k=kp.k;if(!k){app.innerHTML='<div class="empty">Add a child first.</div>';return}const s=pSch(k),nm=esc(shortName(k));
   app.innerHTML=`<h1 class="ttl">School</h1>${kp.h}
-  <p class="muted">Nothing reaches ${nm} from a school until you approve it here, and nothing goes back unless you send it. The school only ever sees whether each homework task is done.</p>
+  <p class="muted">Nothing reaches ${nm} from a school until you approve it here, and nothing goes back unless you send it. The school sees whether each homework task is done, and quiz scores only if you tick the box when you send a report.</p>
   <h2>Classes</h2>${s.cls.length?`${s.cls.map(c=>`<div class="card" style="margin-bottom:10px"><b>🏫 ${esc(c.sname)} · ${esc(c.cname)}</b><br><small class="muted">${nm} is “${esc(c.name)}” here · joined ${dshort(c.at)}</small><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-rj="${c.cid}">Send join code again</button><button class="btn sm" data-lv="${c.cid}">Leave class</button></div></div>`).join('')}`:`<p class="small muted">${nm} is not in any class.</p>`}
   <h2>Homework</h2>${s.hw.length?s.hw.map(h=>{const d=h.done.filter(Boolean).length;return `<div class="card" style="margin-bottom:12px"><p class="small muted" style="margin:0">${esc(h.sname)} · ${esc(h.cname)}${h.due?' · due '+dshort(h.due):''}</p><b>${esc(h.title)}</b> <span class="tag">${d}/${h.tasks.length} done</span>
    ${h.tasks.map((t,i)=>t.k==='off'?`<label class="lrow" style="cursor:pointer"><span class="li">✓</span><span class="lt"><b>${esc(taskTitle(t))}</b><small>${esc(t.body||'')}</small></span><input type="checkbox" data-off="${h.hid}:${i}" ${h.done[i]?'checked':''} aria-label="Done"></label>`:'').join('')}
@@ -24915,9 +24915,13 @@ async function addHw(k,d,redraw){const s=pSch(k);const c=s.cls.find(x=>x.cid===d
  tasks.forEach(t=>{if(t.k==='act'){k.ap=k.ap||{};k.ap[t.id]=true;if(t.room&&t.room!==k.lang)k.rooms=[...new Set([...roomsOf(k),t.room])]}if(t.k==='story')k.storyOff=(k.storyOff||[]).filter(x=>x!==t.id)});
  s.hw.push({hid:d.hid,sid:d.sid,cid:d.cid,sname:d.sname,cname:d.cname,title:d.title,due:d.due||0,tasks,at:Date.now(),prog:tasks.map(()=>0),done:tasks.map(()=>0),sent:0});save();redraw&&redraw();toast('Homework added for '+shortName(k))}
 async function sendReport(k,h,redraw){const c=pSch(k).cls.find(x=>x.cid===h.cid);if(!c)return toast('This child is no longer in that class.');
- const d=h.done.filter(Boolean).length;
- if(!await askPin('Send report to school?',`<p class="small">The school will see only this: <b>${esc(c.name)}</b>, “${esc(h.title)}”, ${d} of ${h.tasks.length} tasks done.</p><ol class="small" style="text-align:start;padding-inline-start:20px">${h.tasks.map((t,i)=>`<li>${esc(taskTitle(t))}: <b>${h.done[i]?'done':'not done'}</b></li>`).join('')}</ol>`))return;
- const code=await codeOf('R',{sid:c.sid,cid:c.cid,tok:c.tok,name:c.name,hid:h.hid,done:h.done.map(x=>x?1:0),at:Date.now()});
+ const d=h.done.filter(Boolean).length;const sc=h.sc||[];const hasSc=h.tasks.some((t,i)=>sc[i]);
+ // quiz scores leave the device only if the parent ticks the box; done / not done is the default, as before
+ let withSc=false;const onCh=e=>{if(e.target&&e.target.id==='rsc')withSc=!!e.target.checked};document.addEventListener('change',onCh,true);
+ const ok=await askPin('Send report to school?',`<p class="small">The school will see: <b>${esc(c.name)}</b>, “${esc(h.title)}”, ${d} of ${h.tasks.length} tasks done.</p><ol class="small" style="text-align:start;padding-inline-start:20px">${h.tasks.map((t,i)=>`<li>${esc(taskTitle(t))}: <b>${h.done[i]?'done':'not done'}</b>${sc[i]?` <span class="muted">(right first time: ${sc[i][0]} of ${sc[i][1]})</span>`:''}</li>`).join('')}</ol>${hasSc?'<label class="small" style="display:flex;gap:8px;align-items:center;text-align:start"><input type="checkbox" id="rsc"> Also share the quiz scores shown in brackets</label><p class="small muted" style="text-align:start">Left unticked, the school sees only done or not done.</p>':''}`);
+ document.removeEventListener('change',onCh,true);if(!ok)return;
+ const body={sid:c.sid,cid:c.cid,tok:c.tok,name:c.name,hid:h.hid,done:h.done.map(x=>x?1:0),at:Date.now()};if(withSc&&hasSc)body.sc=h.tasks.map((t,i)=>sc[i]||0);
+ const code=await codeOf('R',body);
  h.sent=Date.now();save();redraw&&redraw();
  shareCode('Afia Kids report — '+h.title,`Homework report: ${c.name}, “${h.title}” (${c.cname}) — ${d}/${h.tasks.length} done. Teacher: open Afia Kids → School → Inbox and paste this code.`,code,'afia-report-'+c.name.replace(/\W+/g,'-'))}
 // ======================================================================
@@ -24954,7 +24958,7 @@ VIEWS['school-class']=(app,{cid})=>{if(!schGuard(app))return;const c=schClass(ci
  <div class="card" style="margin-bottom:16px"><h2 style="margin-top:0">Invite families</h2><p class="small">Send this to parents. They paste it in Afia Kids → Parent → School, approve with their PIN, and send you back a join code for your Inbox.</p><button class="btn pri" id="inv">Share invite</button></div>
  <div class="row" style="justify-content:space-between;align-items:center"><h2>Homework</h2><button class="btn pri" id="nh">+ New homework</button></div>
  ${c.hw.length?`<div style="overflow-x:auto"><table class="sch-roster" style="width:100%;border-collapse:collapse"><thead><tr><th>Student</th>${c.hw.map(h=>`<th><button class="btn sm" data-h="${h.hid}" title="${esc(h.title)}">${esc(h.title.slice(0,14))}${h.title.length>14?'…':''}</button><br><small>${h.due?'due '+dshort(h.due):''}</small></th>`).join('')}</tr></thead><tbody>
-  ${c.roster.map(s=>`<tr><td>${esc(s.name)}</td>${c.hw.map(h=>{const r=(h.rep||{})[s.tok];return `<td>${!r?'<span class="muted">—</span>':r.done.every(Boolean)?'<b style="color:#2f6b45">✓ done</b>':`${r.done.filter(Boolean).length}/${r.done.length}`}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${c.hw.length+1}" class="muted">No students yet. Join codes from parents go in the Inbox.</td></tr>`}</tbody></table></div><p class="small muted">— means no report yet. Reports arrive when a parent sends one.</p>`:'<p class="small muted">No homework yet.</p>'}
+  ${c.roster.map(s=>`<tr><td>${esc(s.name)}</td>${c.hw.map(h=>{const r=(h.rep||{})[s.tok];const scs=r&&Array.isArray(r.sc)?r.sc.filter(Boolean):[];const sct=scs.length?`<br><small>quiz ${scs.reduce((a,x)=>a+x[0],0)}/${scs.reduce((a,x)=>a+x[1],0)}</small>`:'';return `<td>${!r?'<span class="muted">—</span>':r.done.every(Boolean)?'<b style="color:#2f6b45">✓ done</b>'+sct:`${r.done.filter(Boolean).length}/${r.done.length}`+sct}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${c.hw.length+1}" class="muted">No students yet. Join codes from parents go in the Inbox.</td></tr>`}</tbody></table></div><p class="small muted">— means no report yet. Reports arrive when a parent sends one. Quiz scores show only when a parent chose to share them.</p>`:'<p class="small muted">No homework yet.</p>'}
  <h2>Students</h2>${c.roster.length?`<div class="lrows">${c.roster.map(s=>`<div class="lrow"><span class="li">👤</span><span class="lt"><b>${esc(s.name)}</b><small>joined ${dshort(s.at)}</small></span><button class="btn sm" data-rm="${s.tok}">Remove</button></div>`).join('')}</div>`:'<p class="small muted">None yet.</p>'}
  <p style="margin-top:20px"><button class="btn sm" id="dc">Delete class</button></p>`;
  $('#inv').onclick=async()=>{const code=await codeOf('J',{sid:SCH.sid,sname:SCH.name,teacher:SCH.teacher,cid:c.cid,cname:c.name});shareCode('Join '+c.name+' on Afia Kids',`${SCH.name} invites your child to ${c.name} on Afia Kids. Open Afia Kids → Parent → School and paste this code. You approve every homework with your parent PIN.`,code,'afia-invite-'+c.name.replace(/\W+/g,'-'))};
@@ -25026,9 +25030,137 @@ VIEWS['school-inbox']=app=>{if(!schGuard(app))return;
  const handle=async txt=>{const codes=String(txt).match(/AFIA:[AR]:[zr][A-Za-z0-9_-]+/g)||[];const out=[];
   for(const cd of codes){const r=await parseCode(cd);if(!r||r.err){out.push('✗ A damaged code was skipped');continue}const d=r.d;if(d.sid!==SCH.sid){out.push('✗ A code for another school was skipped');continue}const c=schClass(d.cid);if(!c){out.push('✗ A code for a deleted class was skipped');continue}
    if(r.type==='A'){const s=c.roster.find(x=>x.tok===d.tok);if(s){s.name=d.name;out.push(`✓ ${d.name} is already in ${c.name}`)}else{c.roster.push({tok:d.tok,name:d.name,at:Date.now()});out.push(`✓ ${d.name} joined ${c.name}`)}}
-   else{const h=c.hw.find(x=>x.hid===d.hid);if(!h){out.push(`✗ Report for unknown homework from ${d.name}`);continue}if(!c.roster.some(x=>x.tok===d.tok))c.roster.push({tok:d.tok,name:d.name,at:Date.now()});h.rep=h.rep||{};const old=h.rep[d.tok];if(!old||(d.at||0)>=(old.at||0))h.rep[d.tok]={done:d.done,at:d.at||Date.now()};out.push(`✓ ${d.name}: “${h.title}” ${d.done.filter(Boolean).length}/${d.done.length} done`)}}
+   else{const h=c.hw.find(x=>x.hid===d.hid);if(!h){out.push(`✗ Report for unknown homework from ${d.name}`);continue}if(!c.roster.some(x=>x.tok===d.tok))c.roster.push({tok:d.tok,name:d.name,at:Date.now()});h.rep=h.rep||{};const old=h.rep[d.tok];if(!old||(d.at||0)>=(old.at||0))h.rep[d.tok]=Array.isArray(d.sc)?{done:d.done,sc:d.sc,at:d.at||Date.now()}:{done:d.done,at:d.at||Date.now()};out.push(`✓ ${d.name}: “${h.title}” ${d.done.filter(Boolean).length}/${d.done.length} done`)}}
   schSave();$('#ibr').innerHTML=out.length?`<div class="card" style="margin-top:12px">${out.map(x=>`<p style="margin:4px 0">${esc(x)}</p>`).join('')}</div>`:'<p class="small">No family codes found.</p>'};
  $('[data-imp]',app).onclick=()=>handle($('#ib-in').value);$('[data-file]',app).onchange=async e=>{const f=e.target.files&&e.target.files[0];if(f)handle(await f.text())}};
+// ================= TEACHER TOOLS (school side only) =================
+// Everything here lives on the teacher's device inside SCH. Nothing is sent anywhere.
+// Children's data never comes here except what a parent chooses to send in a report.
+//   Term plan      : c.plan = [{wid,title,note,tasks}]  weeks of homework, sent one at a time
+//   Recitation log : c.rec  = {tok:[{id,k:'qaida'|'surah',n,mark,note,at}]}  the teacher listens and marks (no microphone)
+//   Show on screen : a full-screen class view of the school's own quizzes and readings, or the Arabic letters
+//   Print          : worksheets from the school's own content, and recitation certificates (no faces in any art)
+css('teacher',`.tt-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px;margin:8px 0 18px}
+.tt-tools button{text-align:start;font:inherit;color:inherit;cursor:pointer;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.tt-tools b{display:block;font-size:17px}.tt-tools small{color:var(--muted,#666)}
+.tt-wk{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px;margin:10px 0}
+.tt-wk h3{margin:0 0 4px}.tt-marks{display:flex;gap:8px;flex-wrap:wrap}
+.tt-marks button{flex:1 1 120px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font:inherit;font-weight:800;color:inherit;cursor:pointer}
+.tt-marks button.on{background:#2f6b45;color:#fff}
+.tt-show{position:fixed;inset:0;z-index:9999;background:#0f1e2b;color:#fff;display:flex;flex-direction:column}
+.tt-show .bar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;font-size:18px}
+.tt-show .bar button{font:inherit;font-size:18px;min-height:48px;padding:0 18px;border-radius:12px;border:0;background:#24384a;color:#fff;cursor:pointer}
+.tt-show .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:auto}
+.tt-show .big{font-size:clamp(40px,9vw,120px);font-weight:800;line-height:1.25}
+.tt-show .ar{font-size:clamp(90px,22vw,260px);line-height:1.2}
+.tt-show .opts{display:grid;gap:12px;margin-top:24px;width:min(100%,900px)}
+.tt-show .opts div{font-size:clamp(22px,4vw,44px);padding:12px 20px;border-radius:16px;background:#1b2d3d;text-align:start}
+.tt-show .opts div.ok{background:#2f6b45}
+.tt-show .read{font-size:clamp(22px,3.6vw,40px);line-height:1.5;max-width:1100px;text-align:start}
+.tt-print{background:#fff;color:#111;padding:20px;max-width:800px;margin:0 auto}
+.tt-print h1{font-size:26px}.tt-print .ln{border-bottom:1px solid #999;display:inline-block;min-width:260px}
+.tt-print ol li{margin:14px 0;font-size:18px}.tt-print .op{display:block;margin:6px 0 0 8px}
+.tt-cert{border:10px double #b08a3e;border-radius:18px;padding:48px 32px;text-align:center;margin:20px auto;max-width:760px;background:#fffdf6;color:#1d2a36}
+.tt-cert .t1{font-size:34px;font-weight:800;margin:0}.tt-cert .nm{font-size:40px;font-weight:800;margin:24px 0 8px;border-bottom:2px solid #b08a3e;display:inline-block;padding:0 24px}
+.tt-cert .it{font-size:22px;margin:10px 0}.tt-cert .ft{display:flex;justify-content:space-between;margin-top:40px;font-size:16px;gap:20px}
+@media print{body *{visibility:hidden}.tt-print,.tt-print *,.tt-cert,.tt-cert *{visibility:visible}.tt-print,.tt-cert{position:absolute;left:0;top:0;width:100%;margin:0}.tt-noprint{display:none!important}}`);
+const TT_MARK=[['ex','Excellent'],['good','Good'],['more','Keep practising']];
+const ttMarkName=m=>(TT_MARK.find(x=>x[0]===m)||[0,m])[1];
+const ttItem=e=>e.k==='surah'?(SURAHS[e.n-1]?`Surah ${SURAHS[e.n-1].name} (${e.n})`:'Surah '+e.n):`Qaida lesson ${e.n}`;
+const ttInp='font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line)';
+// ---------- Teacher tools on the class page ----------
+const ttClassView=VIEWS['school-class'];
+VIEWS['school-class']=(app,prm)=>{ttClassView(app,prm);if(!SCH||!SCH_OPEN)return;const c=schClass(prm.cid);if(!c)return;
+ const h2=[...app.querySelectorAll('h2')].find(x=>x.textContent.trim()==='Homework');const box=document.createElement('div');
+ box.innerHTML=`<h2>Teacher tools</h2><div class="tt-tools">
+  <button id="tt-plan"><b>📅 Term plan</b><small>${(c.plan||[]).length} week${(c.plan||[]).length===1?'':'s'} planned</small></button>
+  <button id="tt-rec"><b>📖 Recitation log</b><small>Mark Qaida and surah recitation you heard in class</small></button>
+  <button id="tt-show"><b>🖥️ Show on screen</b><small>Quizzes, readings or Arabic letters on a projector or TV</small></button>
+  <button id="tt-print"><b>🖨️ Print</b><small>Worksheets from your content</small></button></div>`;
+ const at=h2?(h2.closest('.row')||h2):null;if(at)at.parentNode.insertBefore(box,at);else app.appendChild(box);
+ $('#tt-plan',app).onclick=()=>go('school-plan',{cid:c.cid});$('#tt-rec',app).onclick=()=>go('school-recite',{cid:c.cid});
+ $('#tt-show',app).onclick=()=>go('school-show',{cid:c.cid});$('#tt-print',app).onclick=()=>go('school-print',{cid:c.cid})};
+// ---------- Homework editor: save a copy into the term plan ----------
+const ttHwView=VIEWS['school-hw'];
+VIEWS['school-hw']=(app,prm)=>{ttHwView(app,prm);if(!SCH||!SCH_OPEN)return;const c=schClass(prm.cid);const ui=SES.ui.schHw;if(!c||!ui||!$('#sv',app))return;
+ const b=document.createElement('button');b.className='btn';b.id='tt-toplan';b.textContent='Add to term plan';$('#sv',app).parentNode.appendChild(b);
+ b.onclick=()=>{const h=ui.d;h.title=$('#ht',app).value.trim();$$('[data-n]',app).forEach(x=>{h.tasks[+x.dataset.n].n=Math.max(1,Math.min(20,+x.value||1))});if(!h.title)return toast('Add a title first.');if(!h.tasks.length)return toast('Add at least one task first.');
+  c.plan=c.plan||[];c.plan.push({wid:sid8(),title:h.title,note:'',tasks:JSON.parse(JSON.stringify(h.tasks))});schSave();toast('Added to the term plan as week '+c.plan.length)}};
+// ---------- Term plan ----------
+VIEWS['school-plan']=(app,{cid})=>{if(!schGuard(app))return;const c=schClass(cid);if(!c)return go('school',{},false,true);c.plan=c.plan||[];
+ app.innerHTML=`<h1>Term plan</h1><p class="small muted">${esc(c.name)} · Plan the term week by week, then send each week as homework when you're ready. The plan stays on this device.</p>
+ <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn pri" id="tp-add">+ Add a week</button>${c.hw.length?`<select id="tp-from" aria-label="Copy a homework into the plan" style="font-size:16px;padding:8px;border-radius:10px"><option value="">Copy a homework into the plan…</option>${c.hw.map(h=>`<option value="${h.hid}">${esc(h.title)}</option>`).join('')}</select>`:''}</div>
+ ${c.plan.map((w,i)=>`<div class="tt-wk"><h3>Week ${i+1}: <input data-wt="${i}" value="${esc(w.title)}" maxlength="60" aria-label="Week title" style="${ttInp};font-weight:800;width:min(100%,420px)"></h3>
+  <label class="small">Notes for you (not sent to families)<br><textarea data-wn="${i}" rows="2" style="${ttInp};width:100%">${esc(w.note||'')}</textarea></label>
+  <ul class="small" style="margin:8px 0">${w.tasks.map(t=>`<li>${esc(taskTitle(t))} — ${esc(TASK_KIND[t.k])}, ${esc(taskSub(t))}</li>`).join('')||'<li class="muted">No tasks yet. Build the homework, then use “Add to term plan” in the homework editor, or copy one above.</li>'}</ul>
+  <div class="row" style="gap:8px;flex-wrap:wrap">${w.tasks.length?`<button class="btn pri sm" data-use="${i}">Make this week's homework</button>`:''}<button class="btn sm" data-up="${i}" ${i?'':'disabled'} aria-label="Move up">↑</button><button class="btn sm" data-dn="${i}" ${i<c.plan.length-1?'':'disabled'} aria-label="Move down">↓</button><button class="btn sm" data-rmw="${i}">Remove</button></div></div>`).join('')||'<div class="empty">No weeks yet.</div>'}`;
+ const keep=()=>{$$('[data-wt]',app).forEach(x=>{c.plan[+x.dataset.wt].title=x.value.trim()});$$('[data-wn]',app).forEach(x=>{c.plan[+x.dataset.wn].note=x.value});schSave()};
+ $$('[data-wt],[data-wn]',app).forEach(x=>x.onchange=keep);
+ $('#tp-add').onclick=()=>{keep();c.plan.push({wid:sid8(),title:'Week '+(c.plan.length+1),note:'',tasks:[]});schSave();render()};
+ if($('#tp-from'))$('#tp-from').onchange=e=>{const h=c.hw.find(x=>x.hid===e.target.value);if(!h)return;keep();c.plan.push({wid:sid8(),title:h.title,note:'',tasks:JSON.parse(JSON.stringify(h.tasks))});schSave();toast('Copied into the plan');render()};
+ $$('[data-up]',app).forEach(b=>b.onclick=()=>{keep();const i=+b.dataset.up;[c.plan[i-1],c.plan[i]]=[c.plan[i],c.plan[i-1]];schSave();render()});
+ $$('[data-dn]',app).forEach(b=>b.onclick=()=>{keep();const i=+b.dataset.dn;[c.plan[i+1],c.plan[i]]=[c.plan[i],c.plan[i+1]];schSave();render()});
+ $$('[data-rmw]',app).forEach(b=>b.onclick=async()=>{if(!await schPin('Remove this week from the plan?'))return;keep();c.plan.splice(+b.dataset.rmw,1);schSave();render()});
+ $$('[data-use]',app).forEach(b=>b.onclick=()=>{keep();const w=c.plan[+b.dataset.use];const hid=sid8();
+  SES.ui.schHw={cid,hid,d:{hid,title:w.title,due:0,tasks:JSON.parse(JSON.stringify(w.tasks))}};go('school-hw',{cid,hid})})};
+// ---------- Recitation log ----------
+VIEWS['school-recite']=(app,{cid})=>{if(!schGuard(app))return;const c=schClass(cid);if(!c)return go('school',{},false,true);c.rec=c.rec||{};
+ const ui=SES.ui.ttRec=SES.ui.ttRec&&SES.ui.ttRec.cid===cid?SES.ui.ttRec:{cid,tok:(c.roster[0]||{}).tok||'',k:'qaida',n:1,mark:'',note:''};
+ const st=c.roster.find(s=>s.tok===ui.tok);const log=(c.rec[ui.tok]||[]).slice().reverse();
+ app.innerHTML=`<h1>Recitation log</h1><p class="small muted">${esc(c.name)} · You listen to each child recite in class and mark it here. The app never records a voice. This log stays on this device.</p>
+ ${c.roster.length?`<div class="card"><label>Student<br><select id="rc-st" style="${ttInp}">${c.roster.map(s=>`<option value="${s.tok}" ${s.tok===ui.tok?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+  <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:12px;align-items:end"><label>What they recited<br><select id="rc-k" style="${ttInp}"><option value="qaida" ${ui.k==='qaida'?'selected':''}>Qaida lesson</option><option value="surah" ${ui.k==='surah'?'selected':''}>Surah</option></select></label>
+  ${ui.k==='qaida'?`<label>Lesson<br><input id="rc-n" type="number" min="1" max="40" value="${ui.n}" style="${ttInp};width:90px"></label>`:`<label>Surah<br><select id="rc-n" style="${ttInp};max-width:260px">${SURAHS.map(s=>`<option value="${s.n}" ${s.n===+ui.n?'selected':''}>${s.n}. ${esc(s.name)}</option>`).join('')}</select></label>`}</div>
+  <p style="margin:14px 0 6px"><b>How was it?</b></p><div class="tt-marks">${TT_MARK.map(([k,n])=>`<button data-mk="${k}" class="${ui.mark===k?'on':''}">${n}</button>`).join('')}</div>
+  <label class="small" style="display:block;margin-top:10px">Note (optional), for example which letters to practise<br><input id="rc-note" value="${esc(ui.note)}" maxlength="140" style="${ttInp};width:100%"></label>
+  <p style="margin-top:12px"><button class="btn pri" id="rc-save">Save to log</button></p></div>
+  <h2>${esc(st?st.name:'')}'s log</h2>${log.length?`<div class="lrows">${log.map(e=>`<div class="lrow"><span class="li">${e.mark==='ex'?'🌟':e.mark==='good'?'✓':'↻'}</span><span class="lt"><b>${esc(ttItem(e))} · ${esc(ttMarkName(e.mark))}</b><small>${dshort(e.at)}${e.note?' · '+esc(e.note):''}</small></span>${e.mark==='ex'?`<button class="btn sm" data-cert="${e.id}">Certificate</button>`:''}<button class="btn sm" data-rd="${e.id}" aria-label="Delete entry">✕</button></div>`).join('')}</div>
+   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="rc-share">Send this log to ${esc(st?st.name:'')}'s family</button></div>`:'<p class="small muted">Nothing logged yet.</p>'}`
+ :'<div class="empty">No students yet. Students appear here once their parents send a join code.</div>'}`;
+ if(!c.roster.length)return;
+ const keep=()=>{ui.tok=$('#rc-st').value;ui.k=$('#rc-k').value;ui.n=+$('#rc-n').value||1;ui.note=$('#rc-note').value.trim()};
+ $('#rc-st').onchange=()=>{keep();render()};$('#rc-k').onchange=()=>{keep();ui.n=1;render()};
+ $$('[data-mk]',app).forEach(b=>b.onclick=()=>{keep();ui.mark=b.dataset.mk;render()});
+ $('#rc-save').onclick=()=>{keep();if(!ui.mark)return toast('Choose how it went first.');if(ui.k==='surah'&&!SURAHS[ui.n-1])return toast('Choose a surah.');
+  (c.rec[ui.tok]=c.rec[ui.tok]||[]).push({id:sid8(),k:ui.k,n:ui.n,mark:ui.mark,note:ui.note,at:Date.now()});schSave();ui.mark='';ui.note='';toast('Saved');render()};
+ $$('[data-rd]',app).forEach(b=>b.onclick=async()=>{if(!await schPin('Delete this entry?'))return;c.rec[ui.tok]=(c.rec[ui.tok]||[]).filter(e=>e.id!==b.dataset.rd);schSave();render()});
+ $$('[data-cert]',app).forEach(b=>b.onclick=()=>go('school-print',{cid,cert:b.dataset.cert,tok:ui.tok}));
+ if($('#rc-share'))$('#rc-share').onclick=()=>{const L=(c.rec[ui.tok]||[]).slice(-10);
+  const text=`Recitation log for ${st.name} (${c.name}, ${SCH.name}):\n`+L.map(e=>`• ${dshort(e.at)}: ${ttItem(e)}, ${ttMarkName(e.mark)}${e.note?' ('+e.note+')':''}`).join('\n')+`\n\n— ${SCH.teacher||SCH.name}`;
+  shareCode('Recitation log: '+st.name,text,'','afia-recitation-'+st.name.replace(/\W+/g,'-'))}};
+// ---------- Show on screen ----------
+VIEWS['school-show']=(app,{cid})=>{if(!schGuard(app))return;const items=SCH.lib.filter(x=>x.k==='quiz'||x.k==='read');
+ app.innerHTML=`<h1>Show on screen</h1><p class="small muted">Opens full screen for a projector or TV. No child names or results are shown.</p>
+ <div class="lrows"><div class="lrow"><span class="li" lang="ar">ب</span><span class="lt"><b>Arabic letters</b><small>${ABT.length} letters, one at a time, with their names</small></span><button class="btn sm pri" data-sh="abt">Show</button></div>
+ ${items.map((x,i)=>`<div class="lrow"><span class="li">${TASK_ICON[x.k]}</span><span class="lt"><b>${esc(x.title)}</b><small>${esc(TASK_KIND[x.k])} · ${esc(taskSub(x))}</small></span><button class="btn sm pri" data-sh="${SCH.lib.indexOf(x)}">Show</button></div>`).join('')}</div>
+ ${items.length?'':'<p class="small muted">Your own quizzes and readings appear here too once you add them in My content.</p>'}`;
+ $$('[data-sh]',app).forEach(b=>b.onclick=()=>ttShow(b.dataset.sh==='abt'?{k:'abt'}:SCH.lib[+b.dataset.sh]))};
+function ttShow(x){const slides=x.k==='abt'?ABT.map(l=>({ar:l[0],cap:`${l[2]} · ${l[1]}`})):x.k==='read'?[{read:x.body,title:x.title},...(x.qs||[]).map(q=>({q}))]:(x.qs||[]).map(q=>({q}));
+ if(!slides.length)return toast('Nothing to show yet.');let i=0,rev=false;const d=document.createElement('div');d.className='tt-show';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+ const draw=()=>{const s=slides[i];d.innerHTML=`<div class="bar tt-noprint"><button data-x>✕ Close</button><span>${esc(x.title||'Arabic letters')} · ${i+1} / ${slides.length}</span><span><button data-p ${i?'':'disabled'}>‹ Back</button> ${s.q?`<button data-r>${rev?'Hide':'Show'} answer</button>`:''} <button data-n ${i<slides.length-1?'':'disabled'}>Next ›</button></span></div>
+  <div class="stage">${s.ar?`<div class="ar" lang="ar" dir="rtl">${esc(s.ar)}</div><div class="big" style="font-size:clamp(28px,5vw,64px)">${esc(s.cap)}</div>`:s.read!=null?`<div class="big" style="font-size:clamp(30px,5vw,64px);margin-bottom:20px">${esc(s.title)}</div><div class="read">${String(s.read||'').split(/\n\s*\n/).map(p=>`<p>${esc(p)}</p>`).join('')}</div>`:`<div class="big">${esc(s.q.q)}</div><div class="opts">${s.q.o.map((o,j)=>`<div class="${rev&&j===s.q.r?'ok':''}">${String.fromCharCode(65+j)}. ${esc(o)}</div>`).join('')}</div>`}</div>`;
+  $('[data-x]',d).onclick=close;if($('[data-p]',d))$('[data-p]',d).onclick=()=>{if(i){i--;rev=false;draw()}};if($('[data-n]',d))$('[data-n]',d).onclick=()=>{if(i<slides.length-1){i++;rev=false;draw()}};if($('[data-r]',d))$('[data-r]',d).onclick=()=>{rev=!rev;draw()}};
+ const key=e=>{if(e.key==='Escape')close();else if(e.key==='ArrowRight'||e.key===' '){if(i<slides.length-1){i++;rev=false;draw()}e.preventDefault()}else if(e.key==='ArrowLeft'){if(i){i--;rev=false;draw()}}};
+ function close(){document.removeEventListener('keydown',key);try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}d.remove()}
+ document.addEventListener('keydown',key);document.body.appendChild(d);draw();try{d.requestFullscreen&&d.requestFullscreen().catch(()=>{})}catch(e){}}
+// ---------- Print: worksheets and certificates ----------
+VIEWS['school-print']=(app,{cid,cert,tok,i})=>{if(!schGuard(app))return;const c=schClass(cid);
+ if(cert&&c){const st=c.roster.find(s=>s.tok===tok);const e=((c.rec||{})[tok]||[]).find(x=>x.id===cert);if(!st||!e)return go('school-recite',{cid},false,true);
+  app.innerHTML=`<div class="row tt-noprint" style="gap:8px;margin-bottom:10px"><button class="btn pri" id="pr">Print</button></div>
+  <div class="tt-cert"><p class="t1">Certificate of Recitation</p><p style="font-size:18px;margin:6px 0">This is to certify that</p><p class="nm">${esc(st.name)}</p>
+  <p class="it">recited <b>${esc(ttItem(e))}</b> with excellence</p><p class="it" style="font-size:18px">${esc(c.name)} · ${esc(SCH.name)}</p>
+  <div class="ft"><span>${new Date(e.at).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}</span><span>${esc(SCH.teacher||'')}<br>Teacher</span></div></div>`;
+  $('#pr').onclick=()=>window.print();return}
+ if(i!=null){const x=SCH.lib[+i];if(!x)return go('school-print',{cid},false,true);
+  app.innerHTML=`<div class="row tt-noprint" style="gap:8px;margin-bottom:10px"><button class="btn pri" id="pr">Print</button><label class="small"><input type="checkbox" id="ans"> Answer sheet</label></div>
+  <div class="tt-print"><p style="margin:0">${esc(SCH.name)}${c?' · '+esc(c.name):''}</p><h1>${esc(x.title)}</h1><p>Name: <span class="ln">&nbsp;</span> &nbsp; Date: <span class="ln" style="min-width:140px">&nbsp;</span></p>
+  ${x.k==='read'?`<div>${String(x.body||'').split(/\n\s*\n/).map(p=>`<p style="font-size:18px;line-height:1.6">${esc(p)}</p>`).join('')}</div>`:x.k==='off'?`<p style="font-size:18px">${esc(x.body||'')}</p>`:''}
+  ${(x.qs||[]).length?`<ol>${x.qs.map(q=>`<li>${esc(q.q)}${q.o.map((o,j)=>`<span class="op" data-ok="${j===q.r?1:0}">☐ ${esc(o)}</span>`).join('')}</li>`).join('')}</ol>`:''}</div>`;
+  $('#ans').onchange=e=>$$('[data-ok="1"]',app).forEach(s=>{s.style.fontWeight=e.target.checked?'800':'';s.textContent=(e.target.checked?'☑ ':'☐ ')+s.textContent.slice(2)});
+  $('#pr').onclick=()=>window.print();return}
+ app.innerHTML=`<h1>Print</h1><p class="small muted">Choose something from your content to print as a worksheet. Certificates are in the Recitation log, next to each “Excellent” entry.</p>
+ <div class="lrows">${SCH.lib.map((x,j)=>`<div class="lrow"><span class="li">${TASK_ICON[x.k]}</span><span class="lt"><b>${esc(x.title)}</b><small>${esc(TASK_KIND[x.k])} · ${esc(taskSub(x))}</small></span><button class="btn sm pri" data-pi="${j}">Open</button></div>`).join('')||'<div class="empty">No content yet. Add quizzes and readings in My content.</div>'}</div>`;
+ $$('[data-pi]',app).forEach(b=>b.onclick=()=>go('school-print',{cid,i:+b.dataset.pi}))};
 // ================= "WHO DO I WANT TO BE?" careers explorer (careers.js) =================
 // Ages 6+. Opens like any activity, so parent approval, age limits and screen time all apply.
 // Reading level follows age: 6–8 short line · 9–12 a paragraph · 13+ the full picture with path and school subjects.
