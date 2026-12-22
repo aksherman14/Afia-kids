@@ -6,7 +6,7 @@ under the badge), crescent horns up, no leaderboard, nothing paid.
 
 | Band | Look |
 |---|---|
-| 4-6 | Classic green and gold medallion (current app look) |
+| 4-6 | Soft chunky wavy badge, bright colours, big simple icons |
 | 6-8 | Bright flat: bold outlines, coral, yellow, green |
 | 8-12 | Explorer: shaded teal and amber, light bevel |
 | 12-14 | Matte 3D: sage and sand clay, soft shadow |
@@ -30,7 +30,8 @@ under the badge), crescent horns up, no leaderboard, nothing paid.
 - Owner's own badge designs (his ChatGPT grid) are used for ages 6-8, 8-12, 12-14, 14-16 and 16-18:
   `bands/<band>/{streak-3,streak-7,streak-30,surah-learned,lesson-qaida,parent-helped}.webp` (256 px, transparent).
   Cut from the grid; column labels left out. Checked: no faces, no crescents, no words in the art.
-- Ages 4-6: no row in his grid, so the drawn medallions stay (`bands/4-6/*.svg`).
+- Ages 4-6 (owner: "improve the Ages 4-6 badge"): own softer, chunkier set drawn by `make_little_badges.py` (wavy
+  bright badge, white centre, big simple icons, same six ids plus `surah-<n>`). `make_badges.py` no longer writes 4-6.
 - Streak steps: 3, 7 and 30 days. Rest day: one missed day in any 7 keeps a streak going (owner: "Allow one rest day").
 - The 114 per-surah badges stay drawn in code (`surah-<n>.svg`, centre star varies by surah), in each band's look;
   `surah-learned.webp` is the general "surah learned" badge.
