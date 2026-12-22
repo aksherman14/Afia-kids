@@ -24,6 +24,17 @@ An ad-free learning app for Muslim families: games, school practice, Quran, duas
 | ![Pick a category](.github/assets/play.webp)<br>**Pick a category** | ![Play and practise](.github/assets/ten.webp)<br>**Play and practise** |
 | ![Games by subject](.github/assets/math.webp)<br>**Games by subject** | ![Stories of great Muslims](.github/assets/stories.webp)<br>**Stories of great Muslims** |
 
+## Built with AI agents
+
+I direct the product and Claude agents do much of the building. The commit history shows which changes they co-wrote.
+
+| Agent | Job |
+|---|---|
+| Coding agent | Builds games, screens and translations from my specs |
+| [QA agent](qa/QA_AGENT.md) | Tests each major release in a real browser, grades every issue from Blocker to Low, and is not allowed to edit app code |
+
+The QA agent opens every activity at several ages, checks offline use, PIN locks and all four languages, and blocks a release that has a serious issue.
+
 ## Install on an iPad or iPhone
 
 1. Open **https://kids.afiaon.com/** in **Safari**.
