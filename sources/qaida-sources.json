@@ -5,7 +5,7 @@
   "originator": "Shaykh Noor Muhammad Haqqani Ludhianvi (d. 1343 AH)",
   "owners_copy": "Al-Qawaid an-Nooraniyyah / Noorani Qa'idah, Arabic-English, Uthmani script, compiled by Prof. Muhammad ar-Ra'ee, Noorani Publishing (US), ISBN 9780979461903",
   "used": "lesson order and the rules taught only; all wording, drills, quizzes, colours, layout and audio are Afia Kids' own",
-  "lesson_titles_status": "pending: owner to confirm against his copy (reviews/qaida/confirm-with-book.md)"
+  "lesson_titles_status": "kept as the standard Noorani Qaida order; lesson 18 (makharij) pending scholar confirmation"
  },
  "quran_text": {
   "shown": "Tanzil Uthmani text (Tanzil Project, tanzil.net), as packaged in npm quran@0.0.9 (data/qurandb)",

@@ -1,5 +1,8 @@
 # Noorani Qaida path: things to check in your copy of the book
 
+**Decided Dec 22 (owner: decide non-critical choices):** the titles below stay as they are; the scholar confirms lesson 18
+(sign-off list, section A). This page is optional reference only.
+
 The app follows the standard Noorani Qaida order. Your edition (Noorani Publishing, Arabic-English, Uthmani script) has 18
 lessons. Please compare these titles with your book's contents page and note any that differ.
 
