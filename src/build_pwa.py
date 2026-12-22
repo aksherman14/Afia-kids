@@ -33,7 +33,7 @@ media=[sub+'/'+os.path.basename(f) for sub in ['art','art-signs','audio'] for f 
 man={"name":"AFIA Kids","short_name":"AFIA Kids","description":"Ad-free learning, Quran and games for Muslim families.","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#F8F5EE","theme_color":"#F8F5EE",
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 open(f'{D}/manifest.webmanifest','w').write(json.dumps(man,indent=1))
-pre=['./','index.html','fonts.css','manifest.webmanifest']+['fonts/'+os.path.basename(f) for f in glob.glob(f'{D}/fonts/*')]+['icons/'+os.path.basename(f) for f in glob.glob(f'{D}/icons/*') if '1024' not in f]
+pre=['./','index.html','parents.html','fonts.css','manifest.webmanifest','parents.webmanifest']+['fonts/'+os.path.basename(f) for f in glob.glob(f'{D}/fonts/*')]+['icons/'+os.path.basename(f) for f in glob.glob(f'{D}/icons/*') if '1024' not in f]
 sw=f"""// Little Language Club — offline service worker. Version {V}
 const V='llc-{V}';const PRE={json.dumps(pre)};const MEDIA={json.dumps(media)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)))}});
@@ -45,7 +45,7 @@ self.addEventListener('fetch',e=>{{const u=new URL(e.request.url);if(e.request.m
  if(u.hostname==='api.alquran.cloud'){{e.respondWith(fetch(e.request).then(res=>{{const cl=res.clone();caches.open('llc-quran-text').then(c=>c.put(e.request,cl));return res}}).catch(()=>caches.match(e.request)));return}}
  if(u.origin!==location.origin)return;
  if(/[/](audio|art)[/]/.test(u.pathname)){{e.respondWith(caches.open('llc-media').then(c=>c.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request).then(res=>{{if(res.ok)c.put(e.request,res.clone());return res}}))));return}}
- if(e.request.mode==='navigate'){{e.respondWith(caches.match('index.html').then(r=>r||fetch(e.request)));return}}
+ if(e.request.mode==='navigate'){{e.respondWith(caches.match(/parents(\\.html)?$/.test(u.pathname)?'parents.html':'index.html').then(r=>r||fetch(e.request)));return}}
  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))}});
 """
 open(f'{D}/sw.js','w').write(sw)

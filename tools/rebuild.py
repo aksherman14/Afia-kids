@@ -8,6 +8,10 @@ start=py.index('h=src'); end=py.index("os.makedirs(D,exist_ok=True)")
 ns={'re':re,'src':open('/tmp/raw.html').read(),'V':V}
 exec(py[start:end],ns)
 open(R+'/index.html','w').write(ns['h'])
+# parents app (Stage 1): the same page with its own manifest, so it installs as a second app on this device
+open(R+'/parents.html','w').write(ns['h'].replace('href="manifest.webmanifest"','href="parents.webmanifest"'))
+_m=json.load(open(R+'/manifest.webmanifest')); _m.update({'name':'AFIA Kids Parents','short_name':'AFIA Parents','start_url':'./parents.html','id':'./parents.html','description':'Parent tools for AFIA Kids: screen time, activities, goals and reports. Stays on this device.'})
+open(R+'/parents.webmanifest','w').write(json.dumps(_m,indent=1))
 if mode=='sw':
     # regenerate sw.js from build_pwa.py's template using the media already in the repo
     D=R; s2=py.index("media=["); e2=py.index("open(f'{D}/sw.js','w').write(sw)")
