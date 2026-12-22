@@ -22,6 +22,9 @@ Nothing here replaces any picture until the owner approves a style. Samples: `sa
 | 14-16 | Glass tech | Frosted glass 3D objects with inner glow; teal-to-violet light, small gold accent; dark navy background. |
 | 16-18 | Dark premium | Minimal 3D render on matte black; one hero object; thin gold and cyan hologram lines; rim light. |
 
+## Generator
+Owner rule (Dec 22): no paid tools. Pictures come from ChatGPT in the owner's Chrome with these prompts, or are drawn as SVG in code. The 25 samples were made with Higgsfield before that rule.
+
 ## Prompt template
 `<band style sentence> Subject: <subject>. Strict rules: no people, no human figures, no faces, no hands, no animals,
 no text, no letters, no numbers, no logos, no pork, no alcohol.` Add "starry sky with stars only, no moon" to night
