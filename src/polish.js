@@ -50,19 +50,8 @@ body:not(.par) #fm,body:not(.par) #fp{min-width:56px;min-height:56px;font-size:2
  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;fix(document.body)})}).observe(document.body,{childList:true,subtree:true});fix(document.body)})();
 
 // ================= AGE BANDS (owner review, Dec 22 2026) =================
-// Bands: up to 6, 6–8, 8–12, 12–14, 14–16, 16–18. Each activity shows only for the ages below (hidden, not deleted).
-// Older bands keep very few games (Orbit Lab and Sudoku for 16–18) so time goes to reading, language and math.
-const AGE_FIT={
- archery:[6,12],familypaddle:[5,10],gaterunner:[6,10],girihbreaker:[8,12],lettercatch:[3,7],merge:[6,10],orbitlab:[10,18],redlantern:[4,8],snake:[5,9],stack:[4,8],umar:[5,10],
- algorithmbazaar:[9,16],binarylanterns:[7,13],camel:[6,10],cipherlab:[10,18],makerstudio:[8,13],pathbuilder:[5,8],patternturtle:[9,16],
- countrypuzzle:[6,12],ibnbattuta:[8,13],packtrip:[6,9],treasuremap:[6,12],worldmap:[6,18],
- hijri:[6,18],historydetective:[12,18],thennow:[4,7],timeline:[7,18],whoami:[8,14],
- dailyword:[9,18],letters:[3,8],memory:[3,8],minicrossword:[7,18],sentencebuilder:[6,12],soundblender:[4,7],spelling:[5,12],syllablesteps:[3,6],talkletters:[5,8],teachfriend:[4,7],wordhunt:[5,12],wordroots:[9,18],wordsorter:[7,12],
- beepaths:[2,4],bigpuzzles:[2,5],datepalmpath:[4,6],feedcamel:[3,5],firstletter:[4,6],guidedtoybox:[2,5],huntogether:[2,6],shadowmatch:[2,5],soundgarden:[2,5],tidybaskets:[2,5],tiny:[2,5],whatnext:[3,6],
- cluedetective:[8,16],codebreaker:[6,14],garage:[6,12],hanoi:[7,14],islandbridges:[9,16],lanternswitch:[7,14],patterns:[4,8],picturegrid:[7,14],rollmazes:[5,9],shapebuilder:[4,10],sortit:[2,6],sudoku:[7,18],
- bakery:[6,10],balance:[6,11],balancepuzzles:[8,13],beadsnakes:[5,8],cagesums:[7,18],clock:[5,10],datadetective:[8,14],estimationjar:[5,10],factstudio:[8,12],gardenplots:[7,12],linerider:[11,18],makenumber:[8,18],mathpractice:[5,18],peekcount:[2,5],quizmath:[5,18],rocket:[5,10],tables:[7,14],tenframe:[2,7],trails:[4,8],
- coinjars:[3,6],market:[6,12],
- careers:[4,18],evidencehunter:[11,18],gapreader:[8,14],quizreading:[6,18],readexped:[8,12],readmatch:[5,7],readpractice:[6,18],review:[6,18],speedladder:[8,18],storycheck:[6,18],
- balanceequation:[13,18],bodybuilder:[6,12],buildatom:[11,18],circuit:[7,13],foodchain:[6,11],littlelab:[5,9],mirrors:[8,14],moonwatch:[6,12],pendulumlab:[10,18],plantlab:[6,11],quizscience:[5,18],sinkfloat:[2,6],watercycle:[5,10],
- conversationcorner:[10,18],languages:[4,18],listentap:[2,6],loanword:[10,18],phrasebuilder:[8,15],quizlang:[6,18],quranicwords:[8,18],signs:[4,18],surahdetective:[7,18],wordgarden:[6,14]};
-Object.entries(AGE_FIT).forEach(([id,r])=>{if(ACT[id])ACT[id].ages=r});
+// The table lives in content/agebands.js (ACT_AGE, AGE_BANDS). Each activity shows only for its ages (hidden, not
+// deleted). From 12 up only two play games stay (Orbit Lab, Sudoku) so time goes to reading, language and math.
+Object.entries(ACT_AGE).forEach(([id,[t,lo,hi]])=>{if(ACT[id]){ACT[id].ages=[lo,hi];ACT[id].ageType=t}});
+// An activity added later without a row in ACT_AGE is hidden from children until it gets one (parents still see it).
+Object.entries(ACT).forEach(([id,a])=>{if(!ACT_AGE[id]&&a.subj!=='Quran'){a.ages=[99,99];a.ageMissing=true}});
