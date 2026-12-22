@@ -161,7 +161,7 @@ ACT.firstletter={kind:'game',subj:'Little ones',ages:[4,7],title:'First Letter',
  const lang=FLPOOL[ctx.lang]?ctx.lang:'en',rtl=lang==='ar',AR=rtl?' dir="rtl" lang="ar"':'';const pool=FLPOOL[lang];const T=o=>o[lang]||o.en;
  const disp=o=>rtl?o:o.charAt(0).toUpperCase()+o.slice(1);
  // say the letter's SOUND (EN/UZ/RU), not its name; Arabic keeps the traditional letter name
- const letterName=o=>rtl?((ABT.find(x=>x[0]===o)||[0,o])[1]):((LR_SND[lang]||{})[disp(o)]||disp(o));
+ const letterName=o=>rtl?((ABT.find(x=>x[0]===o)||[0,o])[1]):sndWait(lang,disp(o))?sndWord(lang,disp(o)):((LR_SND[lang]||{})[disp(o)]||disp(o));
  // English letters that can spell the same first sound: never offer them as wrong answers
  const SAME={c:'ckq',k:'ckq',q:'ckq',g:'gj',j:'gj'};const sameAs=(a,w)=>lang==='en'&&SAME[a]&&(a!=='g'||/^g[eiy]/i.test(w))?[...SAME[a]]:[a];
  let deck=[],last=null,tries,sel=null;

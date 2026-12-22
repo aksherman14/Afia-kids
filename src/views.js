@@ -219,6 +219,8 @@ VIEWS.goals=app=>{
 const SETUP_T={
  hi:{en:'Welcome to AFIA Kids',uz:'AFIA Kids ilovasiga xush kelibsiz',ru:'Добро пожаловать в AFIA Kids',ar:'مرحبًا بكم في AFIA Kids'},
  intro:{en:'Games, school practice, Quran memorization and stories for your children. Sign up in one minute: your name, a PIN, and your children. No email needed.',uz:'Farzandlaringiz uchun oʻyinlar, maktab mashqlari, Qurʼon yodlash va hikoyalar. Bir daqiqada roʻyxatdan oʻting: ismingiz, PIN va farzandlaringiz. Email kerak emas.',ru:'Игры, школьные занятия, заучивание Корана и рассказы для ваших детей. Регистрация за минуту: ваше имя, PIN и дети. Email не нужен.',ar:'ألعاب وتمارين مدرسية وحفظ القرآن وقصص لأطفالك. سجّل في دقيقة: اسمك ورمز PIN وأطفالك. لا حاجة لبريد إلكتروني.'},
+ prom:{en:'No ads|No music|No microphone|Works offline',uz:'Reklama yoʻq|Musiqa yoʻq|Mikrofon yoʻq|Internetsiz ishlaydi',ru:'Без рекламы|Без музыки|Без микрофона|Работает без интернета',ar:'بلا إعلانات|بلا موسيقى|بلا ميكروفون|يعمل بدون إنترنت'},
+ price:{en:'Free for children and parents. Only schools pay.',uz:'Bolalar va ota-onalar uchun bepul. Faqat maktablar toʻlaydi.',ru:'Бесплатно для детей и родителей. Платят только школы.',ar:'مجاني للأطفال والآباء. المدارس فقط تدفع.'},
  lang:{en:'Language',uz:'Til',ru:'Язык',ar:'اللغة'},
  langh:{en:'Used for you and your children. You can change it for each child later.',uz:'Siz va farzandlaringiz uchun. Keyin har bir farzand uchun oʻzgartirish mumkin.',ru:'Для вас и детей. Позже можно изменить для каждого ребёнка.',ar:'للغتك ولغة أطفالك. يمكن تغييرها لكل طفل لاحقًا.'},
  parent:{en:'Parent',uz:'Ota-ona',ru:'Родитель',ar:'وليّ الأمر'},
@@ -261,7 +263,7 @@ VIEWS.setup=(app,prm)=>{
  const T=k=>LT(SETUP_T[k],su.lang);
  const keep=()=>{['pn','p1','p2'].forEach(i=>{if($('#'+i))su[i]=$('#'+i).value});['lim','qso','sto'].forEach(i=>{if($('#'+i))su[i]=$('#'+i).checked})};
  const draw=()=>{const ar=su.lang==='ar';
- app.innerHTML=`<div style="max-width:620px;margin:0 auto" ${ar?'dir="rtl" lang="ar"':`lang="${su.lang}"`}><h1>${T('hi')}</h1><p class="muted">${T('intro')}</p>
+ app.innerHTML=`<div style="max-width:620px;margin:0 auto" ${ar?'dir="rtl" lang="ar"':`lang="${su.lang}"`}><h1>${T('hi')}</h1><p class="muted">${T('intro')}</p><ul class="prom" style="list-style:none;padding:0;margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:8px">${T('prom').split('|').map(x=>`<li style="background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800">✓ ${esc(x)}</li>`).join('')}</ul><p style="font-weight:800;margin:6px 0 14px">${T('price')}</p>
  <form class="card" id="sf"><h3 style="margin-top:0">${T('lang')}</h3><div class="seg lgseg" role="group">${Object.entries(LANGS).map(([c,n])=>`<button type="button" data-lg="${c}" class="${c===su.lang?'on':''}" lang="${c}">${n}</button>`).join('')}</div><p class="small muted">${T('langh')}</p>
  <h3 style="margin-top:18px">${T('parent')}</h3><div class="two"><div><label for="pn">${T('name')}</label><input type="text" id="pn" maxlength="30" required autocomplete="off" value="${esc(su.pn)}"></div><input type="hidden" id="pa" value="35">
  <div><label for="p1">${T('pin')}</label><input type="password" inputmode="numeric" id="p1" maxlength="6" pattern="[0-9]{6}" required value="${esc(su.p1)}"></div><div><label for="p2">${T('pin2')}</label><input type="password" inputmode="numeric" id="p2" maxlength="6" pattern="[0-9]{6}" required value="${esc(su.p2)}"></div></div>

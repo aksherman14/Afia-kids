@@ -104,7 +104,12 @@ const LR_NOTC={ru:['Э','Е','Ё','Ю','Я','Й','Ь','Ъ'],uz:['Ng']};
 // Russian spelling rule: no ы after ж ш ч щ ц к г х (жи-ши, ки-ги-хи)
 const okSylRU=(c,v)=>!(v==='Ы'&&'ЖШЧЩЦКГХ'.includes(c));
 const lName=(lang,ch)=>lang==='en'?ch:lang==='ar'?LR_NAME.ar[ALPHA.ar.items.findIndex(x=>x.ch===ch)]||ch:(LR_NAME[lang][ch]||ch.toLowerCase());
-const lSnd=(lang,ch)=>lang==='ar'?(ch==='ا'?'أَ':ch+'َ'):(LR_SND[lang][ch]||ch.toLowerCase());
+// LING-001: the recorded Russian "sound" clips for these letters say the letter's NAME (бэ, гэ, дэ, пэ, тэ, цэ), and a device voice does the same.
+// Until a person records the bare sounds, these letters speak their example word instead ("Б … банан"), so no game teaches the name as the sound.
+const LR_SNDWAIT={ru:['Б','Г','Д','П','Т','Ц']};
+const sndWait=(lang,ch)=>!!(LR_SNDWAIT[lang]&&LR_SNDWAIT[lang].includes(ch));
+const sndWord=(lang,ch)=>((ALPHA[lang]&&ALPHA[lang].items.find(x=>x.ch===ch))||{}).word||ch;
+const lSnd=(lang,ch)=>lang==='ar'?(ch==='ا'?'أَ':ch+'َ'):sndWait(lang,ch)?sndWord(lang,ch):(LR_SND[lang][ch]||ch.toLowerCase());
 const uzAlt=(lang,ch)=>{if(lang!=='uz'||!uzOldOf(ch))return'';const other=uzNew()?ch:uz27(ch);return `<small class="uzalt" data-uzkeep title="${uzNew()?'1995':'2027'}">${esc(other)}</small>`};
 const uzNote=lang=>lang!=='uz'?'':`<div class="uznote" data-uzkeep lang="uz"><b>Yangi alifbo · 2027</b> <span>Oʻ → Ö</span><span>Gʻ → Ğ</span><span>Sh → Ş</span><span>Ch → Ç</span><small>${uzNew()?'Eski yozuv kichik harf bilan yonida koʻrsatiladi.':'Yangi harflar kichik qilib yonida koʻrsatiladi.'}</small></div>`;
 const lOrder=lang=>{const A=ALPHA[lang].items;if(!LR_PHON[lang])return A;const o=LR_PHON[lang].split(' ').map(c=>A.find(x=>x.ch===c)).filter(Boolean);return o.concat(A.filter(x=>!o.includes(x)))};
@@ -165,7 +170,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
   let fk=ar?(SES.ui.letForm||'alone'):(SES.ui.letCase||'up');if(!fs.some(f=>f[0]===fk)||little)fk=fs[0][0];const glyph=fs.find(f=>f[0]===fk)[1];
   el.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn sm" id="lb">${esc(L4(LL_T.all))}</button><div class="row"><button class="btn sm" id="lp" ${idx?'':'disabled'}>‹</button><span class="small muted">${idx+1} / ${A.items.length}</span><button class="btn sm" id="ln" ${idx<A.items.length-1?'':'disabled'}>›</button></div></div>
   <div class="lhead" lang="${lang}" dir="${ar?'rtl':'ltr'}"><div class="lbig ${ar?'ar':'lzz'}" ${ar?'lang="ar"':''}>${esc(up)}${low&&low!==up&&!little?`<span style="font-size:.6em;opacity:.7"> ${esc(low)}</span>`:''}${uzOldOf(it.ch)?`<div class="uzbig" data-uzkeep>${uzNew()?'eski: ':'2027: '}${esc(uzNew()?it.ch:uz27(it.ch))}</div>`:''}</div><div><div style="font-size:56px;line-height:1">${pic(it.pic)}</div><b class="${ar?'ar':''}" ${ar?'lang="ar"':''} style="font-size:26px">${esc(it.word)}</b>${it.note?`<p class="small muted" style="margin:0">${esc(lNote(it.note))}</p>`:''}
-  <div class="row" style="margin-top:6px">${sayBtn(nm,lang,L4(LL_T.name))}${LR_NOSND[lang+it.ch]?'':sayBtn(sd,lang,L4(LL_T.snd))}${sayBtn(it.word,lang,L4(LL_T.word))}</div>${LR_NOSND[lang+it.ch]?`<p class="small muted" style="margin:4px 0 0">${esc(L4(LR_NOSND[lang+it.ch]))}</p>`:''}</div></div>
+  <div class="row" style="margin-top:6px">${sayBtn(nm,lang,L4(LL_T.name))}${LR_NOSND[lang+it.ch]||sndWait(lang,it.ch)?'':sayBtn(sd,lang,L4(LL_T.snd))}${sayBtn(it.word,lang,L4(LL_T.word))}</div>${LR_NOSND[lang+it.ch]?`<p class="small muted" style="margin:4px 0 0">${esc(L4(LR_NOSND[lang+it.ch]))}</p>`:''}</div></div>
   ${fs.length>1?`${ar?`<p class="small muted" style="margin:12px 0 4px">${esc(L4(LL_T.forms2))}</p>`:''}<div class="lforms ${ar?'ar':''}" style="margin-top:10px">${fs.map(([k,g])=>`<button data-f="${k}" class="${k===fk?'on':''}"><b class="${ar?'':'lzz'}" ${ar?'lang="ar"':''}>${esc(g)}</b>${ar?esc(L4(LL_T[k])):(k==='up'?'ABC':'abc')}</button>`).join('')}</div>`:''}
   <p class="prompt" style="text-align:center;margin:14px 0 0">${esc(L4(LL_T.tr))} ${sayBtn(L4(LL_T.tr),curLang(),'')}</p><div class="trace" id="tr"><canvas id="tg"></canvas><canvas id="td"></canvas></div>
   <div class="row" style="justify-content:center"><button class="btn" id="tc">${esc(L4(LL_T.clear))}</button><button class="btn pri" id="tk">${esc(L4(LL_T.check))}</button></div><div class="fb" id="tf" style="text-align:center"></div>`;

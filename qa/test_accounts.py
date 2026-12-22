@@ -130,10 +130,15 @@ with sync_playwright() as pw:
     a, bb = q('(()=>{const t=document.querySelector("label[for=ra]").textContent.match(/(\\d+) × (\\d+)/);return [+t[1],+t[2]]})()')
     pg.fill('#rn', 'qa parent'); pg.fill('#ra', str(a * bb)); pg.click('#rf button.pri'); pg.wait_for_timeout(300)
     step2 = pg.is_visible('#rw')
-    parname_visible = 'QA Parent' in q("document.body.innerText") or False
-    check('PIN-08', 'Parent PIN', 'child 10+', '10+', 'en', 'PIN reset needs only parent name + one multiplication (child-solvable)', False,
-          f'Reached 60-s wait with name in lower case + arithmetic: {step2}. Parent name shown on screen: {parname_visible}',
-          'A reset a child cannot complete alone (e.g. backup code, longer delay, or account recovery)')
+    no_new = not pg.is_visible('#n1')
+    q("go('pinreset',{to:'hub'},false,true)"); pg.wait_for_timeout(200)
+    still_wait = pg.is_visible('#rw') and not pg.is_visible('#n1')
+    check('PIN-08', 'Parent PIN', 'child 10+', '10+', 'en', 'PIN reset makes a 24-hour wait (a child cannot finish it in one sitting); reopening does not skip it',
+          step2 and no_new and still_wait, f'wait shown={step2}, new-PIN boxes hidden={no_new}, reopen still waits={still_wait}')
+    q("go('who',{},false,true)"); pg.wait_for_timeout(200)
+    warn = 'PIN reset was started' in q("document.body.innerText")
+    check('PIN-09', 'Parent PIN', 'parent', '-', 'en', 'Who screen tells the parent a PIN reset is waiting', warn, warn)
+    q("delete S.pinReset;save()")
     q("go('who',{},false,true)")
 
     # ================= CHILD PIN + PROFILE SWITCHING =================

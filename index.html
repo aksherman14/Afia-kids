@@ -12,6 +12,7 @@
 <link rel="icon" href="icons/icon-32.png">
 <meta name="theme-color" content="#F6EFE3">
 <title>AFIA Kids</title>
+<meta name="description" content="Games, school practice, Quran memorization and stories in English, Uzbek, Russian and Arabic. No ads, no music, no microphone, works offline. Free for children and parents; only schools pay.">
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE: calm, warm, Afia — a quiet learning room, not an arcade.
@@ -5204,7 +5205,7 @@ VIEWS.who=app=>{
  <div class="hero"><h1>Who’s learning today?</h1><p class="muted">Children tap their name to start. Parent Tools ask for the parent PIN.</p></div>
  <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade,k.age)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
  <button class="kid par" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent · PIN</button></div>
- <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
+ ${S.pinReset?`<p class="small" style="margin-top:14px">A parent PIN reset was started on ${esc(new Date(S.pinReset.at).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}))}. Parents: if you didn’t start it, tap Parent · PIN and enter your PIN to cancel it.</p>`:''}<p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
  <div class="row" style="margin-top:6px"><button class="btn sm" id="fbk">Send feedback</button>${S.demo?'<button class="btn sm pri" id="own">Create my own family</button>':''}</div>`;
  $('#fbk',app).onclick=()=>go('feedback');if($('#own',app))$('#own',app).onclick=()=>go('setup',{fromDemo:1});
  $$('[data-k]',app).forEach(b=>b.onclick=()=>{const k=byId(b.dataset.k);if(k&&k.kpin){go('kpin',{id:k.id});return}SES.pid=b.dataset.k;SES.parent=false;go('play',{},false,true)});
@@ -5216,7 +5217,7 @@ VIEWS.pin=(app,prm)=>{if(S&&S.demo&&S.pin!=='111111'){S.pin='111111';save()}cons
  <div class="row" style="margin-top:10px"><button class="btn" id="pcx" style="flex:1">Cancel</button><button class="btn" id="fgt" style="flex:1">Forgot PIN?</button></div></div>`;
  $('#pcx').onclick=back;$('#fgt').onclick=()=>go('pinreset',{to:prm.to});
  const m=$('#pmsg');let tl=0;
- const bx=bindPin(app,v=>{const c=checkPin(v);if(c.ok){if(String(S.pin).length!==6&&!S.demo){SES.pinOK=Date.now();go('pinnew',{to:prm.to},false);return}unlockParent(prm.to);return}m.textContent=c.msg;bx.shake();bx.clear();tickLock()});
+ const bx=bindPin(app,v=>{const c=checkPin(v);if(c.ok){if(S.pinReset){delete S.pinReset;save();toast('PIN reset request cancelled')}if(String(S.pin).length!==6&&!S.demo){SES.pinOK=Date.now();go('pinnew',{to:prm.to},false);return}unlockParent(prm.to);return}m.textContent=c.msg;bx.shake();bx.clear();tickLock()});
  const tickLock=()=>{const w=pinWait();bx.dis(!!w);clearTimeout(tl);if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';tl=setTimeout(()=>{if(m.isConnected)tickLock()},1000)}else if(/^Too many/.test(m.textContent)){m.textContent='';bx.clear()}};
  tickLock();
 };
@@ -5230,25 +5231,29 @@ VIEWS.kpin=(app,{id})=>{const k=byId(id);if(!k||!k.kpin)return go('who',{},false
  app.innerHTML=`<div class="card pinc" style="text-align:center">${demoBanner()}<span class="avt lg" style="margin:0 auto 8px">${esc((Array.from(k.name)[0]||'?').toUpperCase())}</span><h2${langAttr()}>${esc(k.name)}</h2><p class="muted"${langAttr()}>${esc(L4({en:'Type your 4-digit PIN.',uz:'4 xonali PIN kodingizni kiriting.',ru:'Введи свой PIN из 4 цифр.',ar:'اكتب رمزك المكوّن من 4 أرقام.'}))}</p>${pinBoxes(4,'PIN')}<div class="fb bad" id="kmsg" aria-live="polite"></div><p class="small muted"${langAttr()}>${esc(L4({en:'Forgot it? Ask a parent.',uz:'Unutdingizmi? Ota-onangizdan soʻrang.',ru:'Забыл? Спроси у родителя.',ar:'نسيته؟ اسأل أحد والديك.'}))}</p></div>`;
  const m=$('#kmsg');const wait=()=>{const w=Math.ceil((f.until-Date.now())/1000);bx.dis(w>0);if(w>0){m.textContent=L4({en:'Wait',uz:'Kuting',ru:'Подожди',ar:'انتظر'})+' '+w+' s';setTimeout(()=>{if(m.isConnected)wait()},1000)}else if(f.until){f.until=0;m.textContent='';bx.clear();save()}};
  const bx=bindPin(app,v=>{if(v===String(k.kpin)){f.n=0;save();SES.pid=k.id;SES.parent=false;go('play',{},false,true);return}f.n++;bx.shake();bx.clear();m.textContent=L4({en:'That’s not your PIN.',uz:'Bu sizning PIN kodingiz emas.',ru:'Это не твой PIN.',ar:'هذا ليس رمزك.'});if(f.n>=5){f.n=0;f.until=Date.now()+30000;wait()}save()});wait()};
-// PIN reset: parent's full name + a 3-digit × 2-digit product (wrong answers count toward the PIN lockout), then a 60-second wait.
+// PIN reset: parent's full name + a 3-digit × 2-digit product (wrong answers count toward the PIN lockout), then a 24-hour wait on this device
+// (AC-03: a child could otherwise reset the PIN in one sitting). Entering the right parent PIN during the wait cancels the reset,
+// and the Who's learning screen shows that a reset is waiting, so a parent sees it.
+const PIN_RESET_WAIT=24*3600*1000;
 VIEWS.pinreset=(app,prm)=>{
- const par=S.profiles.find(p=>p.role==='parent');let a,b,step=1,iv=0;const newQ=()=>{a=rnd(112,989);b=rnd(13,97)};newQ();
+ const par=S.profiles.find(p=>p.role==='parent');let a,b,step=S.pinReset?(Date.now()-S.pinReset.at>=PIN_RESET_WAIT?3:2):1,iv=0;const newQ=()=>{a=rnd(112,989);b=rnd(13,97)};newQ();
+ const readyAt=()=>new Date(S.pinReset.at+PIN_RESET_WAIT).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});
  const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
  const draw=msg=>{clearInterval(iv);app.innerHTML=`<div class="card" style="max-width:460px;margin:30px auto"><h2>Reset parent PIN</h2>
  ${step===1?`<p class="muted small">Grown-ups only. Wrong answers count toward the PIN lockout.</p>
  <form id="rf"><label for="rn">Parent’s full name, exactly as it was set up</label><input type="text" id="rn" autocomplete="off" autocapitalize="words" spellcheck="false"><label for="ra">What is ${a} × ${b}?</label><input type="text" inputmode="numeric" id="ra" autocomplete="off"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Continue</button></form>`
- :step===2?`<p>For safety, please wait <b id="rw">60</b> seconds. A grown-up should stay with the device.</p>`
+ :step===2?`<p id="rw">For safety, a new PIN can be chosen on this device after 24 hours: <b>${esc(readyAt())}</b>.</p><p class="muted small">The app keeps working for the children meanwhile. If you remember the PIN, enter it on the Parent PIN screen and this reset is cancelled.</p>`
  :`<p class="muted small">Choose a new 6-digit PIN.</p><form id="rf"><label for="n1">New PIN</label><input type="password" inputmode="numeric" id="n1" maxlength="6" autocomplete="new-password"><label for="n2">Repeat new PIN</label><input type="password" inputmode="numeric" id="n2" maxlength="12" autocomplete="new-password"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Save new PIN</button></form>`}
  <button class="btn" id="rcx" style="width:100%;margin-top:10px">Cancel</button></div>`;
   $('#rcx').onclick=back;
-  if(step===2){let n=60;iv=setInterval(()=>{if(!$('#rw')){clearInterval(iv);return}n--;$('#rw').textContent=n;if(n<=0){step=3;draw()}},1000);return}
+  if(step===2)return;
   const m=$('#rm');if(msg)m.textContent=msg;else if(step===1&&pinWait())m.textContent='Too many tries. Wait '+fmtWait(pinWait())+'.';
   $('#rf').onsubmit=e=>{e.preventDefault();
    if(step===1){const w=pinWait();if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';return}
-    if(par&&norm($('#rn').value)===norm(par.name)&&+$('#ra').value.trim()===a*b){step=2;draw();return}
+    if(par&&norm($('#rn').value)===norm(par.name)&&+$('#ra').value.trim()===a*b){S.pinReset={at:Date.now()};save();step=2;draw();return}
     pinFail();newQ();draw(pinWait()?'Too many tries. Wait '+fmtWait(pinWait())+'.':'That’s not right. Ask a parent to help.');return}
    const p1=$('#n1').value,p2=$('#n2').value;if(!/^\d{6}$/.test(p1)){m.textContent='Use exactly 6 digits.';return}if(p1!==p2){m.textContent='The PINs don’t match.';return}
-   S.pin=p1;S.fails=0;S.lockUntil=0;S.lockN=0;save();toast('PIN reset. Parent Tools unlocked.');unlockParent(prm.to)};
+   if(!S.pinReset||Date.now()-S.pinReset.at<PIN_RESET_WAIT){step=S.pinReset?2:1;draw();return}delete S.pinReset;S.pin=p1;S.fails=0;S.lockUntil=0;S.lockN=0;save();toast('PIN reset. Parent Tools unlocked.');unlockParent(prm.to)};
   const f=$('#rn')||$('#n1');f&&f.focus()};
  draw();
 };
@@ -21937,7 +21942,12 @@ const LR_NOTC={ru:['Э','Е','Ё','Ю','Я','Й','Ь','Ъ'],uz:['Ng']};
 // Russian spelling rule: no ы after ж ш ч щ ц к г х (жи-ши, ки-ги-хи)
 const okSylRU=(c,v)=>!(v==='Ы'&&'ЖШЧЩЦКГХ'.includes(c));
 const lName=(lang,ch)=>lang==='en'?ch:lang==='ar'?LR_NAME.ar[ALPHA.ar.items.findIndex(x=>x.ch===ch)]||ch:(LR_NAME[lang][ch]||ch.toLowerCase());
-const lSnd=(lang,ch)=>lang==='ar'?(ch==='ا'?'أَ':ch+'َ'):(LR_SND[lang][ch]||ch.toLowerCase());
+// LING-001: the recorded Russian "sound" clips for these letters say the letter's NAME (бэ, гэ, дэ, пэ, тэ, цэ), and a device voice does the same.
+// Until a person records the bare sounds, these letters speak their example word instead ("Б … банан"), so no game teaches the name as the sound.
+const LR_SNDWAIT={ru:['Б','Г','Д','П','Т','Ц']};
+const sndWait=(lang,ch)=>!!(LR_SNDWAIT[lang]&&LR_SNDWAIT[lang].includes(ch));
+const sndWord=(lang,ch)=>((ALPHA[lang]&&ALPHA[lang].items.find(x=>x.ch===ch))||{}).word||ch;
+const lSnd=(lang,ch)=>lang==='ar'?(ch==='ا'?'أَ':ch+'َ'):sndWait(lang,ch)?sndWord(lang,ch):(LR_SND[lang][ch]||ch.toLowerCase());
 const uzAlt=(lang,ch)=>{if(lang!=='uz'||!uzOldOf(ch))return'';const other=uzNew()?ch:uz27(ch);return `<small class="uzalt" data-uzkeep title="${uzNew()?'1995':'2027'}">${esc(other)}</small>`};
 const uzNote=lang=>lang!=='uz'?'':`<div class="uznote" data-uzkeep lang="uz"><b>Yangi alifbo · 2027</b> <span>Oʻ → Ö</span><span>Gʻ → Ğ</span><span>Sh → Ş</span><span>Ch → Ç</span><small>${uzNew()?'Eski yozuv kichik harf bilan yonida koʻrsatiladi.':'Yangi harflar kichik qilib yonida koʻrsatiladi.'}</small></div>`;
 const lOrder=lang=>{const A=ALPHA[lang].items;if(!LR_PHON[lang])return A;const o=LR_PHON[lang].split(' ').map(c=>A.find(x=>x.ch===c)).filter(Boolean);return o.concat(A.filter(x=>!o.includes(x)))};
@@ -21998,7 +22008,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
   let fk=ar?(SES.ui.letForm||'alone'):(SES.ui.letCase||'up');if(!fs.some(f=>f[0]===fk)||little)fk=fs[0][0];const glyph=fs.find(f=>f[0]===fk)[1];
   el.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:8px"><button class="btn sm" id="lb">${esc(L4(LL_T.all))}</button><div class="row"><button class="btn sm" id="lp" ${idx?'':'disabled'}>‹</button><span class="small muted">${idx+1} / ${A.items.length}</span><button class="btn sm" id="ln" ${idx<A.items.length-1?'':'disabled'}>›</button></div></div>
   <div class="lhead" lang="${lang}" dir="${ar?'rtl':'ltr'}"><div class="lbig ${ar?'ar':'lzz'}" ${ar?'lang="ar"':''}>${esc(up)}${low&&low!==up&&!little?`<span style="font-size:.6em;opacity:.7"> ${esc(low)}</span>`:''}${uzOldOf(it.ch)?`<div class="uzbig" data-uzkeep>${uzNew()?'eski: ':'2027: '}${esc(uzNew()?it.ch:uz27(it.ch))}</div>`:''}</div><div><div style="font-size:56px;line-height:1">${pic(it.pic)}</div><b class="${ar?'ar':''}" ${ar?'lang="ar"':''} style="font-size:26px">${esc(it.word)}</b>${it.note?`<p class="small muted" style="margin:0">${esc(lNote(it.note))}</p>`:''}
-  <div class="row" style="margin-top:6px">${sayBtn(nm,lang,L4(LL_T.name))}${LR_NOSND[lang+it.ch]?'':sayBtn(sd,lang,L4(LL_T.snd))}${sayBtn(it.word,lang,L4(LL_T.word))}</div>${LR_NOSND[lang+it.ch]?`<p class="small muted" style="margin:4px 0 0">${esc(L4(LR_NOSND[lang+it.ch]))}</p>`:''}</div></div>
+  <div class="row" style="margin-top:6px">${sayBtn(nm,lang,L4(LL_T.name))}${LR_NOSND[lang+it.ch]||sndWait(lang,it.ch)?'':sayBtn(sd,lang,L4(LL_T.snd))}${sayBtn(it.word,lang,L4(LL_T.word))}</div>${LR_NOSND[lang+it.ch]?`<p class="small muted" style="margin:4px 0 0">${esc(L4(LR_NOSND[lang+it.ch]))}</p>`:''}</div></div>
   ${fs.length>1?`${ar?`<p class="small muted" style="margin:12px 0 4px">${esc(L4(LL_T.forms2))}</p>`:''}<div class="lforms ${ar?'ar':''}" style="margin-top:10px">${fs.map(([k,g])=>`<button data-f="${k}" class="${k===fk?'on':''}"><b class="${ar?'':'lzz'}" ${ar?'lang="ar"':''}>${esc(g)}</b>${ar?esc(L4(LL_T[k])):(k==='up'?'ABC':'abc')}</button>`).join('')}</div>`:''}
   <p class="prompt" style="text-align:center;margin:14px 0 0">${esc(L4(LL_T.tr))} ${sayBtn(L4(LL_T.tr),curLang(),'')}</p><div class="trace" id="tr"><canvas id="tg"></canvas><canvas id="td"></canvas></div>
   <div class="row" style="justify-content:center"><button class="btn" id="tc">${esc(L4(LL_T.clear))}</button><button class="btn pri" id="tk">${esc(L4(LL_T.check))}</button></div><div class="fb" id="tf" style="text-align:center"></div>`;
@@ -22543,7 +22553,7 @@ ACT.firstletter={kind:'game',subj:'Little ones',ages:[4,7],title:'First Letter',
  const lang=FLPOOL[ctx.lang]?ctx.lang:'en',rtl=lang==='ar',AR=rtl?' dir="rtl" lang="ar"':'';const pool=FLPOOL[lang];const T=o=>o[lang]||o.en;
  const disp=o=>rtl?o:o.charAt(0).toUpperCase()+o.slice(1);
  // say the letter's SOUND (EN/UZ/RU), not its name; Arabic keeps the traditional letter name
- const letterName=o=>rtl?((ABT.find(x=>x[0]===o)||[0,o])[1]):((LR_SND[lang]||{})[disp(o)]||disp(o));
+ const letterName=o=>rtl?((ABT.find(x=>x[0]===o)||[0,o])[1]):sndWait(lang,disp(o))?sndWord(lang,disp(o)):((LR_SND[lang]||{})[disp(o)]||disp(o));
  // English letters that can spell the same first sound: never offer them as wrong answers
  const SAME={c:'ckq',k:'ckq',q:'ckq',g:'gj',j:'gj'};const sameAs=(a,w)=>lang==='en'&&SAME[a]&&(a!=='g'||/^g[eiy]/i.test(w))?[...SAME[a]]:[a];
  let deck=[],last=null,tries,sel=null;
@@ -23661,6 +23671,8 @@ VIEWS.goals=app=>{
 const SETUP_T={
  hi:{en:'Welcome to AFIA Kids',uz:'AFIA Kids ilovasiga xush kelibsiz',ru:'Добро пожаловать в AFIA Kids',ar:'مرحبًا بكم في AFIA Kids'},
  intro:{en:'Games, school practice, Quran memorization and stories for your children. Sign up in one minute: your name, a PIN, and your children. No email needed.',uz:'Farzandlaringiz uchun oʻyinlar, maktab mashqlari, Qurʼon yodlash va hikoyalar. Bir daqiqada roʻyxatdan oʻting: ismingiz, PIN va farzandlaringiz. Email kerak emas.',ru:'Игры, школьные занятия, заучивание Корана и рассказы для ваших детей. Регистрация за минуту: ваше имя, PIN и дети. Email не нужен.',ar:'ألعاب وتمارين مدرسية وحفظ القرآن وقصص لأطفالك. سجّل في دقيقة: اسمك ورمز PIN وأطفالك. لا حاجة لبريد إلكتروني.'},
+ prom:{en:'No ads|No music|No microphone|Works offline',uz:'Reklama yoʻq|Musiqa yoʻq|Mikrofon yoʻq|Internetsiz ishlaydi',ru:'Без рекламы|Без музыки|Без микрофона|Работает без интернета',ar:'بلا إعلانات|بلا موسيقى|بلا ميكروفون|يعمل بدون إنترنت'},
+ price:{en:'Free for children and parents. Only schools pay.',uz:'Bolalar va ota-onalar uchun bepul. Faqat maktablar toʻlaydi.',ru:'Бесплатно для детей и родителей. Платят только школы.',ar:'مجاني للأطفال والآباء. المدارس فقط تدفع.'},
  lang:{en:'Language',uz:'Til',ru:'Язык',ar:'اللغة'},
  langh:{en:'Used for you and your children. You can change it for each child later.',uz:'Siz va farzandlaringiz uchun. Keyin har bir farzand uchun oʻzgartirish mumkin.',ru:'Для вас и детей. Позже можно изменить для каждого ребёнка.',ar:'للغتك ولغة أطفالك. يمكن تغييرها لكل طفل لاحقًا.'},
  parent:{en:'Parent',uz:'Ota-ona',ru:'Родитель',ar:'وليّ الأمر'},
@@ -23703,7 +23715,7 @@ VIEWS.setup=(app,prm)=>{
  const T=k=>LT(SETUP_T[k],su.lang);
  const keep=()=>{['pn','p1','p2'].forEach(i=>{if($('#'+i))su[i]=$('#'+i).value});['lim','qso','sto'].forEach(i=>{if($('#'+i))su[i]=$('#'+i).checked})};
  const draw=()=>{const ar=su.lang==='ar';
- app.innerHTML=`<div style="max-width:620px;margin:0 auto" ${ar?'dir="rtl" lang="ar"':`lang="${su.lang}"`}><h1>${T('hi')}</h1><p class="muted">${T('intro')}</p>
+ app.innerHTML=`<div style="max-width:620px;margin:0 auto" ${ar?'dir="rtl" lang="ar"':`lang="${su.lang}"`}><h1>${T('hi')}</h1><p class="muted">${T('intro')}</p><ul class="prom" style="list-style:none;padding:0;margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:8px">${T('prom').split('|').map(x=>`<li style="background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800">✓ ${esc(x)}</li>`).join('')}</ul><p style="font-weight:800;margin:6px 0 14px">${T('price')}</p>
  <form class="card" id="sf"><h3 style="margin-top:0">${T('lang')}</h3><div class="seg lgseg" role="group">${Object.entries(LANGS).map(([c,n])=>`<button type="button" data-lg="${c}" class="${c===su.lang?'on':''}" lang="${c}">${n}</button>`).join('')}</div><p class="small muted">${T('langh')}</p>
  <h3 style="margin-top:18px">${T('parent')}</h3><div class="two"><div><label for="pn">${T('name')}</label><input type="text" id="pn" maxlength="30" required autocomplete="off" value="${esc(su.pn)}"></div><input type="hidden" id="pa" value="35">
  <div><label for="p1">${T('pin')}</label><input type="password" inputmode="numeric" id="p1" maxlength="6" pattern="[0-9]{6}" required value="${esc(su.p1)}"></div><div><label for="p2">${T('pin2')}</label><input type="password" inputmode="numeric" id="p2" maxlength="6" pattern="[0-9]{6}" required value="${esc(su.p2)}"></div></div>
@@ -25142,7 +25154,7 @@ body:not(.par) #fm,body:not(.par) #fp{min-width:56px;min-height:56px;font-size:2
  if(e.placeholder)return e.placeholder;const c=e.closest('.tog,.card,details,.row,label,.sec');const t=c&&(c.querySelector('b,summary,h2,h3,legend'));return t?t.textContent.trim().slice(0,60):''};
  const fix=root=>{(root.querySelectorAll?root:document).querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea').forEach(e=>{const n=nm(e);if(n)e.setAttribute('aria-label',n)})};
  let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;fix(document.body)})}).observe(document.body,{childList:true,subtree:true});fix(document.body)})();
-}</script><script>window.APPV="20261222-050424";
+}</script><script>window.APPV="20261222-160559";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

@@ -479,7 +479,7 @@ VIEWS.who=app=>{
  <div class="hero"><h1>Who’s learning today?</h1><p class="muted">Children tap their name to start. Parent Tools ask for the parent PIN.</p></div>
  <div class="who">${kids.map(k=>`<button class="kid" data-k="${k.id}" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][2]};border-color:${KID_THEMES[k.theme][1]}33"`:''}><span class="av" ${k.theme&&KID_THEMES[k.theme]&&k.theme!=='afia'?`style="background:${KID_THEMES[k.theme][1]};color:#fff"`:''}>${esc(Array.from(k.name||'?')[0]||'?')}</span>${esc(k.name)}<small>${gradeName(k.grade,k.age)} · ${k.stars.toLocaleString()} stars</small></button>`).join('')}
  <button class="kid par" data-parent="1"><span class="av"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Parent · PIN</button></div>
- <p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
+ ${S.pinReset?`<p class="small" style="margin-top:14px">A parent PIN reset was started on ${esc(new Date(S.pinReset.at).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}))}. Parents: if you didn’t start it, tap Parent · PIN and enter your PIN to cancel it.</p>`:''}<p class="small muted" style="margin-top:18px">${S.demo?'You’re looking at a sample family (parent PIN 111111). ':''}${SYNC_ON?'Saved on this device and in your private Claude storage, so it follows you to your other devices.':'Saved on this device and browser.'}</p>
  <div class="row" style="margin-top:6px"><button class="btn sm" id="fbk">Send feedback</button>${S.demo?'<button class="btn sm pri" id="own">Create my own family</button>':''}</div>`;
  $('#fbk',app).onclick=()=>go('feedback');if($('#own',app))$('#own',app).onclick=()=>go('setup',{fromDemo:1});
  $$('[data-k]',app).forEach(b=>b.onclick=()=>{const k=byId(b.dataset.k);if(k&&k.kpin){go('kpin',{id:k.id});return}SES.pid=b.dataset.k;SES.parent=false;go('play',{},false,true)});
@@ -491,7 +491,7 @@ VIEWS.pin=(app,prm)=>{if(S&&S.demo&&S.pin!=='111111'){S.pin='111111';save()}cons
  <div class="row" style="margin-top:10px"><button class="btn" id="pcx" style="flex:1">Cancel</button><button class="btn" id="fgt" style="flex:1">Forgot PIN?</button></div></div>`;
  $('#pcx').onclick=back;$('#fgt').onclick=()=>go('pinreset',{to:prm.to});
  const m=$('#pmsg');let tl=0;
- const bx=bindPin(app,v=>{const c=checkPin(v);if(c.ok){if(String(S.pin).length!==6&&!S.demo){SES.pinOK=Date.now();go('pinnew',{to:prm.to},false);return}unlockParent(prm.to);return}m.textContent=c.msg;bx.shake();bx.clear();tickLock()});
+ const bx=bindPin(app,v=>{const c=checkPin(v);if(c.ok){if(S.pinReset){delete S.pinReset;save();toast('PIN reset request cancelled')}if(String(S.pin).length!==6&&!S.demo){SES.pinOK=Date.now();go('pinnew',{to:prm.to},false);return}unlockParent(prm.to);return}m.textContent=c.msg;bx.shake();bx.clear();tickLock()});
  const tickLock=()=>{const w=pinWait();bx.dis(!!w);clearTimeout(tl);if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';tl=setTimeout(()=>{if(m.isConnected)tickLock()},1000)}else if(/^Too many/.test(m.textContent)){m.textContent='';bx.clear()}};
  tickLock();
 };
@@ -505,25 +505,29 @@ VIEWS.kpin=(app,{id})=>{const k=byId(id);if(!k||!k.kpin)return go('who',{},false
  app.innerHTML=`<div class="card pinc" style="text-align:center">${demoBanner()}<span class="avt lg" style="margin:0 auto 8px">${esc((Array.from(k.name)[0]||'?').toUpperCase())}</span><h2${langAttr()}>${esc(k.name)}</h2><p class="muted"${langAttr()}>${esc(L4({en:'Type your 4-digit PIN.',uz:'4 xonali PIN kodingizni kiriting.',ru:'Введи свой PIN из 4 цифр.',ar:'اكتب رمزك المكوّن من 4 أرقام.'}))}</p>${pinBoxes(4,'PIN')}<div class="fb bad" id="kmsg" aria-live="polite"></div><p class="small muted"${langAttr()}>${esc(L4({en:'Forgot it? Ask a parent.',uz:'Unutdingizmi? Ota-onangizdan soʻrang.',ru:'Забыл? Спроси у родителя.',ar:'نسيته؟ اسأل أحد والديك.'}))}</p></div>`;
  const m=$('#kmsg');const wait=()=>{const w=Math.ceil((f.until-Date.now())/1000);bx.dis(w>0);if(w>0){m.textContent=L4({en:'Wait',uz:'Kuting',ru:'Подожди',ar:'انتظر'})+' '+w+' s';setTimeout(()=>{if(m.isConnected)wait()},1000)}else if(f.until){f.until=0;m.textContent='';bx.clear();save()}};
  const bx=bindPin(app,v=>{if(v===String(k.kpin)){f.n=0;save();SES.pid=k.id;SES.parent=false;go('play',{},false,true);return}f.n++;bx.shake();bx.clear();m.textContent=L4({en:'That’s not your PIN.',uz:'Bu sizning PIN kodingiz emas.',ru:'Это не твой PIN.',ar:'هذا ليس رمزك.'});if(f.n>=5){f.n=0;f.until=Date.now()+30000;wait()}save()});wait()};
-// PIN reset: parent's full name + a 3-digit × 2-digit product (wrong answers count toward the PIN lockout), then a 60-second wait.
+// PIN reset: parent's full name + a 3-digit × 2-digit product (wrong answers count toward the PIN lockout), then a 24-hour wait on this device
+// (AC-03: a child could otherwise reset the PIN in one sitting). Entering the right parent PIN during the wait cancels the reset,
+// and the Who's learning screen shows that a reset is waiting, so a parent sees it.
+const PIN_RESET_WAIT=24*3600*1000;
 VIEWS.pinreset=(app,prm)=>{
- const par=S.profiles.find(p=>p.role==='parent');let a,b,step=1,iv=0;const newQ=()=>{a=rnd(112,989);b=rnd(13,97)};newQ();
+ const par=S.profiles.find(p=>p.role==='parent');let a,b,step=S.pinReset?(Date.now()-S.pinReset.at>=PIN_RESET_WAIT?3:2):1,iv=0;const newQ=()=>{a=rnd(112,989);b=rnd(13,97)};newQ();
+ const readyAt=()=>new Date(S.pinReset.at+PIN_RESET_WAIT).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});
  const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
  const draw=msg=>{clearInterval(iv);app.innerHTML=`<div class="card" style="max-width:460px;margin:30px auto"><h2>Reset parent PIN</h2>
  ${step===1?`<p class="muted small">Grown-ups only. Wrong answers count toward the PIN lockout.</p>
  <form id="rf"><label for="rn">Parent’s full name, exactly as it was set up</label><input type="text" id="rn" autocomplete="off" autocapitalize="words" spellcheck="false"><label for="ra">What is ${a} × ${b}?</label><input type="text" inputmode="numeric" id="ra" autocomplete="off"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Continue</button></form>`
- :step===2?`<p>For safety, please wait <b id="rw">60</b> seconds. A grown-up should stay with the device.</p>`
+ :step===2?`<p id="rw">For safety, a new PIN can be chosen on this device after 24 hours: <b>${esc(readyAt())}</b>.</p><p class="muted small">The app keeps working for the children meanwhile. If you remember the PIN, enter it on the Parent PIN screen and this reset is cancelled.</p>`
  :`<p class="muted small">Choose a new 6-digit PIN.</p><form id="rf"><label for="n1">New PIN</label><input type="password" inputmode="numeric" id="n1" maxlength="6" autocomplete="new-password"><label for="n2">Repeat new PIN</label><input type="password" inputmode="numeric" id="n2" maxlength="12" autocomplete="new-password"><div class="fb bad" id="rm" aria-live="polite"></div><button class="btn pri" style="width:100%">Save new PIN</button></form>`}
  <button class="btn" id="rcx" style="width:100%;margin-top:10px">Cancel</button></div>`;
   $('#rcx').onclick=back;
-  if(step===2){let n=60;iv=setInterval(()=>{if(!$('#rw')){clearInterval(iv);return}n--;$('#rw').textContent=n;if(n<=0){step=3;draw()}},1000);return}
+  if(step===2)return;
   const m=$('#rm');if(msg)m.textContent=msg;else if(step===1&&pinWait())m.textContent='Too many tries. Wait '+fmtWait(pinWait())+'.';
   $('#rf').onsubmit=e=>{e.preventDefault();
    if(step===1){const w=pinWait();if(w){m.textContent='Too many tries. Wait '+fmtWait(w)+'.';return}
-    if(par&&norm($('#rn').value)===norm(par.name)&&+$('#ra').value.trim()===a*b){step=2;draw();return}
+    if(par&&norm($('#rn').value)===norm(par.name)&&+$('#ra').value.trim()===a*b){S.pinReset={at:Date.now()};save();step=2;draw();return}
     pinFail();newQ();draw(pinWait()?'Too many tries. Wait '+fmtWait(pinWait())+'.':'That’s not right. Ask a parent to help.');return}
    const p1=$('#n1').value,p2=$('#n2').value;if(!/^\d{6}$/.test(p1)){m.textContent='Use exactly 6 digits.';return}if(p1!==p2){m.textContent='The PINs don’t match.';return}
-   S.pin=p1;S.fails=0;S.lockUntil=0;S.lockN=0;save();toast('PIN reset. Parent Tools unlocked.');unlockParent(prm.to)};
+   if(!S.pinReset||Date.now()-S.pinReset.at<PIN_RESET_WAIT){step=S.pinReset?2:1;draw();return}delete S.pinReset;S.pin=p1;S.fails=0;S.lockUntil=0;S.lockN=0;save();toast('PIN reset. Parent Tools unlocked.');unlockParent(prm.to)};
   const f=$('#rn')||$('#n1');f&&f.focus()};
  draw();
 };
