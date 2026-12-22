@@ -128,4 +128,35 @@ Points to check:
 - Left out: the many lawsuits in detail, criticism of his interim government (law and order, minority protection), and the November 2026 fire at his family home.
 - Start of his US teaching job: Wikipedia 1969, Nobel biography 1970.
 
+## Muhammad Abduh (1849–1905) — book no. 84
+37. Biography (chapter 1)
+38. Story: The Boy Who Almost Gave Up
+39. Story: A Teacher Far From Home
+40. Story: Born to Be a Teacher
+
+Points to check:
+- Muslims hold different views on his reform ideas and some of his fatwas; the older text says so in one calm sentence. Scholar should check the wording.
+- Birth: most sources give 1849; Adil Salahi gives 1845. The village is named differently (Mahallat Nasr, Shubra Khit, Hissat Shabsheer), so texts say only 'a village in the Nile Delta'.
+- Year he entered al-Azhar: 1866 (Wikipedia, Encyclopedia.com) or 1865 (Salahi, Haddad). Used 1866.
+- Exile: sentenced to three years (Encyclopedia of Religion, Salahi) but away about six years, 1882–1888. Texts say 'sentenced to exile' and 'about six years away'.
+- Salahi says he resigned as mufti shortly before his death; Wikipedia, the Dar al-Ifta list and Sedgwick's page say he held the post until 1905. Texts follow the majority.
+- Chapter 3 quote ('I am not made to be a judge...') comes only from Adil Salahi's Arab News article.
+- Left out: his early marriage (no romance), Freemasonry, contacts with Abdu'l-Baha, accusations about Tafsir al-Manar, specific disputed fatwas (interest, meat), the often-quoted 'I went to the West...' line and the Lord Cromer anecdote (single-source or poorly sourced).
+- Britannica's page was not opened; Encyclopedia.com and Wikipedia are the main sources.
+
+## Muhammad Ali Jinnah (1876–1948) — book no. 70
+41. Biography (chapter 1)
+42. Story: A Student Who Spoke Up
+43. Story: Ambassador of Unity
+44. Story: Working to the Very End
+
+Points to check:
+- Modern political figure whom Indians and Pakistanis see very differently; the older text says so calmly in one paragraph. Owner/scholar should check the tone is balanced.
+- Partition violence is mentioned in one plain sentence with no detail, as asked.
+- Date of call to the bar: Wikipedia and the Open University page say 1895; Lincoln's Inn's own archive page says 29 April 1896 (its caption says 28 April). Texts use 1896 / April 1896, following the Inn's records.
+- Birth: Wikipedia says 'most likely' 25 December 1876 (the official date); Lincoln's Inn notes his admission register gave an age that does not match. Texts say 'most likely'.
+- Arrival in London: 1892 (Wikipedia, Banglapedia) or early 1893 (Open University). Bio says 1892; chapter 1 avoids a year.
+- Left out: his marriages and family life (no romance), Direct Action Day and the 1946 riots, Kashmir and Junagadh, the 1947 dismissal of the NWFP government, the 1948 Urdu-language speech in Dhaka, Nehru's comment on his death, and the story that he chose Lincoln's Inn because of an inscription naming the Prophet Muhammad ﷺ among lawgivers (Wolpert found no inscription; the Watts mural could not be confirmed in a page opened).
+- Britannica's page was not opened; Wikipedia, Lincoln's Inn, the Open University and Banglapedia are the sources.
+
 The list of people in these stories comes from The Muslim 100: The Lives, Thoughts and Achievements of the Most Influential Muslims in History by Muhammad Mojlum Khan (Kube Publishing, 2008), and its Young Adult Edition adapted by Imran Mogra (Kube Publishing). The stories themselves are written by Afia Kids from the sources named on each one.
