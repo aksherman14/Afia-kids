@@ -1,0 +1,31 @@
+# Opens the app in a real browser and blocks a release that has a Blocker or High issue.
+name: release gate
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ["src/**", "index.html", "sw.js", "qa/**", ".github/workflows/release-gate.yml"]
+  schedule:
+    - cron: "17 9 * * 1"   # Mondays, to catch problems that appear without a code change
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-gate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python .github/scripts/check_agents.py
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python qa/run_qa.py --quick
+      - if: always()
+        run: cat qa/report-*.md | head -c 60000 >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: qa-report, path: "qa/report-*.md\nqa/shots/*.png", retention-days: 14 }
