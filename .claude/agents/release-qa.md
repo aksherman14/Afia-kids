@@ -1,6 +1,6 @@
 ---
 name: release-qa
-description: Runs the full AFIA Kids test suite and grades every issue. Use before every release.
+description: Runs the full automated suite and grades every issue. Use before every release.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -21,7 +21,8 @@ Decide with evidence whether this build is safe to publish. The full instruction
 - Never edit app code. Write only inside `qa/`.
 - Never loosen a check to make it pass.
 - Any Blocker or High stops the release.
+- Work on a review branch. Never push to `main`: it publishes to families at once.
 
 ## Hands off
 
-A report with counts per severity. No Blocker or High: `release-manager`. Otherwise back to `activity-builder`.
+A report with counts per severity, to `release-director`.

@@ -1,55 +1,68 @@
 # How a change reaches a family
 
-Families get every merge to `main` at once, so the checks come before the merge.
+Families get every merge to `main` at once, so the checks come before the merge. Each audit runs as one chat per role, with one shared tracker.
 
 ```mermaid
 flowchart TD
-    S[Owner writes a spec] --> B[Activity builder]
-    B --> T[Translator]
-    T --> C{{Content reviewer}}
-    C -->|rule broken| B
-    C -->|pass| PR[Pull request]
-    PR --> G{{Release gate<br/>160+ browser checks}}
-    G -->|Blocker or High| B
-    G -->|pass| M[Release manager<br/>writes the note]
-    M --> O{{Owner approves}}
-    O -->|changes| B
-    O -->|merge| L[Live on every device<br/>as an update]
-    L --> V[Check the live app]
-    V -->|problem| X[Go back to the<br/>last good version]
+    O[Owner's plan] --> P[Age band planner]
+    P --> W[Content writers<br/>and researchers]
+    P --> B[Builders, artists<br/>and voice]
+    W --> S{{Content standard<br/>check}}
+    B --> S
+    S -->|incomplete| W
+    S -->|complete| A[QA architect<br/>assigns every item]
+    A --> L[Linguists and<br/>audio QA]
+    A --> C[Curriculum and<br/>Islamic review]
+    A --> G[Game QA and<br/>eight reviewers]
+    A --> D[Design and<br/>family data QA]
+    L --> T[(Shared tracker)]
+    C --> T
+    G --> T
+    D --> T
+    T --> F[Frontend engineer]
+    F --> I[Integrator]
+    I --> R{{Release gate<br/>160+ browser checks}}
+    R -->|Blocker or High| F
+    R -->|pass| V{{Release director<br/>retests independently}}
+    V -->|not ready| F
+    V -->|ready| M{{Owner merges}}
+    M --> X[Live on every device]
 ```
 
 ## Step by step
 
 | Step | Starts when | Who | Produces | Gate to pass |
 |---|---|---|---|---|
-| 1. Build | The owner writes a spec | Activity builder | A branch | Opens at a young and an older age |
-| 2. Translate | New text was added | Translator | All four languages | No missing or untranslated text |
-| 3. Review content | Text, art or audio changed | Content reviewer | Pass, or problems with the rule broken | No hard rule broken, and every claim has a source |
-| 4. Test | A pull request is opened | `release gate` workflow, then Release QA | Report and screenshots | No Blocker or High |
-| 5. Prepare | Tests pass | Release manager | Release note | New version number in `index.html` and `sw.js` |
-| 6. Release | The owner merges | GitHub Pages | "New version ready" in the app | The live app opens, one game works, offline works |
-| 7. Watch | Every Monday | `release gate` workflow | Fresh report | Still no Blocker or High |
+| 1. Plan | The owner has an idea | Age band planner | Ages, limits and tools | Every number has a source |
+| 2. Create | The plan is set | Writers, researchers, builders, artists, voice | Drafts on their own branches | Content standard: ages, art, text, audio, sources |
+| 3. Assign | Drafts are complete | QA architect | A tracker row for every item | Every row has an owner and an expected result |
+| 4. Review | Rows are assigned | Linguists, curriculum, Islamic, audio, game, design and family QA | Findings with evidence | Every row has a status |
+| 5. Fix | Findings are confirmed | Frontend engineer | Fix and regression check | Reproduced before, passing after |
+| 6. Combine | Fixes are ready | Integrator | One build and a release note | All test suites pass together |
+| 7. Gate | A pull request is opened | `release gate` workflow, Regression tester | Report and pictures | No Blocker or High |
+| 8. Decide | The gate is green | Release director | Ready or not ready | Fixes seen working by someone who didn't write them |
+| 9. Release | The owner merges | GitHub Pages | "New version ready" in the app | The live app opens, one game works, offline works |
 
 ## When something goes wrong
 
 | What happens | Response |
 |---|---|
-| A test finds a Blocker or High | The gate turns red. Back to the builder, then retest the same area. |
-| The content reviewer is unsure | It counts as not passed. A qualified person decides. |
+| A reviewer is unsure | It counts as not passed. A native speaker, teacher or scholar decides. |
+| Two branches change the same file | The integrator asks both owners. Nothing is dropped silently. |
+| The gate finds a Blocker or High | Back to the engineer, then the same area is tested again. |
+| Something can't be tested | It is marked Blocked with the reason, and listed in the release note. |
 | A problem appears after release | Revert the merge. Devices pick up the earlier build as a new update. |
-| Something can't be tested here | It is listed in the release note, such as Safari on a real iPad. |
 
 ## What only a person can do
 
-- Approve and merge a release.
-- Decide religious questions, with a qualified scholar.
-- Confirm Uzbek, Russian and Arabic wording as a native speaker.
+- Sign off Islamic content, as a qualified scholar.
+- Confirm wording as a native speaker, and signs as a fluent signer.
 - Test on a real iPad.
+- Approve and merge a release.
 
 ## Run it
 
-Open the repo in Claude Code and ask for an agent by name, for example *"Use release-qa on this branch."*
+Open the repo in Claude Code and ask for an agent by name, for example *"Use linguist-uzbek with the shared brief."* Start each role in its own chat, and give them all the same tracker.
 
 ```bash
 python3 qa/run_qa.py --quick    # what the gate runs, about 8 minutes
