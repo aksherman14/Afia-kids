@@ -2374,6 +2374,763 @@
     }
    ],
    "reference": "afia-kids-art/kit/worlds-01.jpg (project folder)"
+  },
+  {
+   "id": "covers-06b",
+   "section": "covers",
+   "cols": 3,
+   "rows": 2,
+   "cell": [
+    400,
+    400
+   ],
+   "gap": 24,
+   "size": [
+    1296,
+    872
+   ],
+   "target": [
+    720,
+    720
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "cv-yaqub.webp",
+     "label": "Prophet Yaqub (peace be upon him)"
+    },
+    {
+     "file": "cv-yunus.webp",
+     "label": "Prophet Yunus (peace be upon him)"
+    },
+    {
+     "file": "cv-yusuf.webp",
+     "label": "Prophet Yusuf (peace be upon him)"
+    },
+    {
+     "file": "cv-zakariya.webp",
+     "label": "Prophet Zakariya (peace be upon him)"
+    },
+    {
+     "file": "cv-ismail.webp",
+     "label": "Prophet Ismail"
+    },
+    {
+     "file": "cv-khadijah.webp",
+     "label": "Khadijah bint Khuwaylid"
+    }
+   ],
+   "reference": "afia-kids-art/kit/covers-06.jpg (project folder)"
+  },
+  {
+   "id": "careers16-01",
+   "section": "careers16",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    0,
+    0
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-accountant.webp",
+     "label": "Accountant"
+    },
+    {
+     "file": "job-aerospace.webp",
+     "label": "Aerospace engineer"
+    },
+    {
+     "file": "job-ai.webp",
+     "label": "AI engineer"
+    },
+    {
+     "file": "job-aidworker.webp",
+     "label": "Humanitarian aid worker"
+    },
+    {
+     "file": "job-animator.webp",
+     "label": "Animator"
+    },
+    {
+     "file": "job-appdev.webp",
+     "label": "App developer"
+    },
+    {
+     "file": "job-archaeologist.webp",
+     "label": "Archaeologist"
+    },
+    {
+     "file": "job-architect.webp",
+     "label": "Architect"
+    },
+    {
+     "file": "job-artist.webp",
+     "label": "Artist / illustrator"
+    },
+    {
+     "file": "job-astronaut.webp",
+     "label": "Astronaut"
+    },
+    {
+     "file": "job-astronomer.webp",
+     "label": "Astronomer"
+    },
+    {
+     "file": "job-atc.webp",
+     "label": "Air traffic controller"
+    },
+    {
+     "file": "job-athlete.webp",
+     "label": "Professional athlete"
+    },
+    {
+     "file": "job-author.webp",
+     "label": "Author"
+    },
+    {
+     "file": "job-baker.webp",
+     "label": "Baker"
+    },
+    {
+     "file": "job-banker.webp",
+     "label": "Islamic finance expert"
+    }
+   ]
+  },
+  {
+   "id": "careers16-02",
+   "section": "careers16",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    0,
+    0
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-barber.webp",
+     "label": "Barber"
+    },
+    {
+     "file": "job-beekeeper.webp",
+     "label": "Beekeeper"
+    },
+    {
+     "file": "job-botanist.webp",
+     "label": "Plant scientist (botanist)"
+    },
+    {
+     "file": "job-busdriver.webp",
+     "label": "Bus driver"
+    },
+    {
+     "file": "job-calligrapher.webp",
+     "label": "Calligrapher"
+    },
+    {
+     "file": "job-captain.webp",
+     "label": "Ship captain"
+    },
+    {
+     "file": "job-carpenter.webp",
+     "label": "Carpenter"
+    },
+    {
+     "file": "job-chef.webp",
+     "label": "Chef"
+    },
+    {
+     "file": "job-chemist.webp",
+     "label": "Chemist"
+    },
+    {
+     "file": "job-cityleader.webp",
+     "label": "Mayor / city leader"
+    },
+    {
+     "file": "job-civileng.webp",
+     "label": "Civil engineer"
+    },
+    {
+     "file": "job-cleaner.webp",
+     "label": "Cleaner / custodian"
+    },
+    {
+     "file": "job-coach.webp",
+     "label": "Coach"
+    },
+    {
+     "file": "job-comic.webp",
+     "label": "Comic artist"
+    },
+    {
+     "file": "job-construction.webp",
+     "label": "Construction worker"
+    },
+    {
+     "file": "job-cyber.webp",
+     "label": "Cybersecurity expert"
+    }
+   ]
+  },
+  {
+   "id": "careers16-03",
+   "section": "careers16",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    0,
+    0
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-datasci.webp",
+     "label": "Data scientist"
+    },
+    {
+     "file": "job-dentist.webp",
+     "label": "Dentist"
+    },
+    {
+     "file": "job-diplomat.webp",
+     "label": "Diplomat"
+    },
+    {
+     "file": "job-doctor.webp",
+     "label": "Doctor"
+    },
+    {
+     "file": "job-dronepilot.webp",
+     "label": "Drone pilot"
+    },
+    {
+     "file": "job-ecommerce.webp",
+     "label": "Online seller"
+    },
+    {
+     "file": "job-economist.webp",
+     "label": "Economist"
+    },
+    {
+     "file": "job-editor.webp",
+     "label": "Video editor"
+    },
+    {
+     "file": "job-electeng.webp",
+     "label": "Electrical engineer"
+    },
+    {
+     "file": "job-electrician.webp",
+     "label": "Electrician"
+    },
+    {
+     "file": "job-entrepreneur.webp",
+     "label": "Entrepreneur"
+    },
+    {
+     "file": "job-envscientist.webp",
+     "label": "Environmental scientist"
+    },
+    {
+     "file": "job-esports.webp",
+     "label": "Esports player"
+    },
+    {
+     "file": "job-eventplanner.webp",
+     "label": "Event planner"
+    },
+    {
+     "file": "job-evtech.webp",
+     "label": "Electric car technician"
+    },
+    {
+     "file": "job-farmer.webp",
+     "label": "Farmer"
+    }
+   ]
+  },
+  {
+   "id": "careers16-04",
+   "section": "careers16",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    0,
+    0
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-fashion.webp",
+     "label": "Fashion designer"
+    },
+    {
+     "file": "job-firefighter.webp",
+     "label": "Firefighter"
+    },
+    {
+     "file": "job-flightattend.webp",
+     "label": "Flight attendant"
+    },
+    {
+     "file": "job-foodsci.webp",
+     "label": "Food scientist"
+    },
+    {
+     "file": "job-gamedesign.webp",
+     "label": "Game designer"
+    },
+    {
+     "file": "job-gardener.webp",
+     "label": "Gardener / landscaper"
+    },
+    {
+     "file": "job-geologist.webp",
+     "label": "Geologist"
+    },
+    {
+     "file": "job-graphic.webp",
+     "label": "Graphic designer"
+    },
+    {
+     "file": "job-halalinspector.webp",
+     "label": "Halal food inspector"
+    },
+    {
+     "file": "job-imam.webp",
+     "label": "Imam"
+    },
+    {
+     "file": "job-influencer.webp",
+     "label": "Social media creator (influencer)"
+    },
+    {
+     "file": "job-interior.webp",
+     "label": "Interior designer"
+    },
+    {
+     "file": "job-itsupport.webp",
+     "label": "IT support specialist"
+    },
+    {
+     "file": "job-jeweler.webp",
+     "label": "Jewelry maker"
+    },
+    {
+     "file": "job-journalist.webp",
+     "label": "Journalist"
+    },
+    {
+     "file": "job-judge.webp",
+     "label": "Judge"
+    }
+   ]
+  },
+  {
+   "id": "careers16-05",
+   "section": "careers16",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    0,
+    0
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-lawyer.webp",
+     "label": "Lawyer"
+    },
+    {
+     "file": "job-librarian.webp",
+     "label": "Librarian"
+    },
+    {
+     "file": "job-lifeguard.webp",
+     "label": "Lifeguard"
+    },
+    {
+     "file": "job-logistics.webp",
+     "label": "Logistics manager"
+    },
+    {
+     "file": "job-mailcarrier.webp",
+     "label": "Mail carrier"
+    },
+    {
+     "file": "job-marinebio.webp",
+     "label": "Marine biologist"
+    },
+    {
+     "file": "job-marketing.webp",
+     "label": "Marketing manager"
+    },
+    {
+     "file": "job-martial.webp",
+     "label": "Martial arts instructor"
+    },
+    {
+     "file": "job-mechanic.webp",
+     "label": "Car mechanic"
+    },
+    {
+     "file": "job-mecheng.webp",
+     "label": "Mechanical engineer"
+    },
+    {
+     "file": "job-meteorologist.webp",
+     "label": "Weather scientist"
+    },
+    {
+     "file": "job-network.webp",
+     "label": "Network engineer"
+    },
+    {
+     "file": "job-nurse.webp",
+     "label": "Nurse"
+    },
+    {
+     "file": "job-optometrist.webp",
+     "label": "Eye doctor"
+    },
+    {
+     "file": "job-paleontologist.webp",
+     "label": "Fossil hunter (paleontologist)"
+    },
+    {
+     "file": "job-paramedic.webp",
+     "label": "Paramedic"
+    }
+   ]
+  },
+  {
+   "id": "careers16-06",
+   "section": "careers16",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    0,
+    0
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-pharmacist.webp",
+     "label": "Pharmacist"
+    },
+    {
+     "file": "job-photographer.webp",
+     "label": "Photographer"
+    },
+    {
+     "file": "job-physicist.webp",
+     "label": "Physicist"
+    },
+    {
+     "file": "job-pilot.webp",
+     "label": "Airline pilot"
+    },
+    {
+     "file": "job-plumber.webp",
+     "label": "Plumber"
+    },
+    {
+     "file": "job-podcaster.webp",
+     "label": "Podcaster"
+    },
+    {
+     "file": "job-police.webp",
+     "label": "Police officer"
+    },
+    {
+     "file": "job-potter.webp",
+     "label": "Potter"
+    },
+    {
+     "file": "job-psychologist.webp",
+     "label": "Psychologist"
+    },
+    {
+     "file": "job-qurant.webp",
+     "label": "Quran teacher"
+    },
+    {
+     "file": "job-ranger.webp",
+     "label": "Park ranger"
+    },
+    {
+     "file": "job-realestate.webp",
+     "label": "Real estate agent"
+    },
+    {
+     "file": "job-referee.webp",
+     "label": "Referee"
+    },
+    {
+     "file": "job-researcher.webp",
+     "label": "Medical researcher"
+    },
+    {
+     "file": "job-robotics.webp",
+     "label": "Robotics engineer"
+    },
+    {
+     "file": "job-scholar.webp",
+     "label": "Islamic scholar"
+    }
+   ]
+  },
+  {
+   "id": "careers16-07",
+   "section": "careers16",
+   "cols": 4,
+   "rows": 4,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    0,
+    0
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-shopkeeper.webp",
+     "label": "Shop owner"
+    },
+    {
+     "file": "job-socialmgr.webp",
+     "label": "Social media manager"
+    },
+    {
+     "file": "job-socialworker.webp",
+     "label": "Social worker"
+    },
+    {
+     "file": "job-softeng.webp",
+     "label": "Software engineer"
+    },
+    {
+     "file": "job-solar.webp",
+     "label": "Solar panel installer"
+    },
+    {
+     "file": "job-streamer.webp",
+     "label": "Game streamer"
+    },
+    {
+     "file": "job-surgeon.webp",
+     "label": "Surgeon"
+    },
+    {
+     "file": "job-tailor.webp",
+     "label": "Tailor"
+    },
+    {
+     "file": "job-teacher.webp",
+     "label": "Teacher"
+    },
+    {
+     "file": "job-therapist.webp",
+     "label": "Physical therapist"
+    },
+    {
+     "file": "job-tourguide.webp",
+     "label": "Tour guide"
+    },
+    {
+     "file": "job-traindriver.webp",
+     "label": "Train driver"
+    },
+    {
+     "file": "job-trainer.webp",
+     "label": "Fitness trainer"
+    },
+    {
+     "file": "job-translator.webp",
+     "label": "Translator / interpreter"
+    },
+    {
+     "file": "job-trucker.webp",
+     "label": "Truck driver"
+    },
+    {
+     "file": "job-uxdesign.webp",
+     "label": "UX designer"
+    }
+   ]
+  },
+  {
+   "id": "careers16-08",
+   "section": "careers16",
+   "cols": 4,
+   "rows": 2,
+   "cell": [
+    300,
+    300
+   ],
+   "gap": 24,
+   "size": [
+    0,
+    0
+   ],
+   "target": [
+    256,
+    256
+   ],
+   "bands": [
+    "6-8",
+    "8-12",
+    "12-14",
+    "14-16",
+    "16-18"
+   ],
+   "cells": [
+    {
+     "file": "job-vet.webp",
+     "label": "Veterinarian"
+    },
+    {
+     "file": "job-webdesign.webp",
+     "label": "Web designer"
+    },
+    {
+     "file": "job-welder.webp",
+     "label": "Welder"
+    },
+    {
+     "file": "job-wildphoto.webp",
+     "label": "Wildlife photographer"
+    },
+    {
+     "file": "job-windtech.webp",
+     "label": "Wind turbine technician"
+    },
+    {
+     "file": "job-youtuber.webp",
+     "label": "YouTuber / video creator"
+    },
+    {
+     "file": "job-zookeeper.webp",
+     "label": "Zookeeper"
+    },
+    {
+     "file": "_spare.webp",
+     "label": "spare"
+    }
+   ]
   }
  ]
 }
