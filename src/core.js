@@ -76,9 +76,9 @@ function learnStreak(p){const act=d=>{const r=S.days[d]&&S.days[d][p.id];return 
  for(let i=0;i<4000;i++){if(act(d)){n++;gap++}else if(n&&gap>=6&&act(addDays(d,-1))){gap=0}else break;d=addDays(d,-1)}return n}
 const STREAK_STEPS=[3,7,30];// badge steps from the owner's badge grid; the art thread draws the badges
 const streakStep=n=>STREAK_STEPS.filter(x=>n>=x).pop()||0
-// streak badges (owner's badge grid, Dec 22): art/badges/streak-<3|7|30>-<band>.webp from the art thread; no badge row for under 6, and a missing file is simply not shown
-const badgeBand=a=>a<6?'':a<8?'6-8':a<12?'8-12':a<14?'12-14':a<16?'14-16':'16-18';
-const streakBadge=(p,n)=>{const st=streakStep(n),b=badgeBand(p.age||0);return st&&b?`<img class="sbadge" src="art/badges/streak-${st}-${b}.webp" alt="" onerror="this.remove()">`:''};
+// streak badges (owner's badge grid, Dec 22): art-bands/badges/bands/<band>/streak-<3|7|30> from the art thread; a missing file is simply not shown
+const badgeBand=a=>a<6?'4-6':a<8?'6-8':a<12?'8-12':a<14?'12-14':a<16?'14-16':'16-18';
+const streakBadge=(p,n)=>{const st=streakStep(n),b=badgeBand(p.age||0);return st?`<img class="sbadge" src="art-bands/badges/bands/${b}/streak-${st}.${b==='4-6'?'svg':'webp'}" alt="" onerror="this.remove()">`:''};
 const streakTag=p=>{const n=learnStreak(p);return n>=2?`<span class="streak" title="${n} days in a row">${streakBadge(p,n)}${n} ${L4({en:'days in a row',uz:'kun ketma-ket',ru:'дн. подряд',ar:'أيام متتالية'})}</span>`:''};
 function rec(p,key=dayKey(p)){S.days[key]=S.days[key]||{};const r=S.days[key][p.id]=S.days[key][p.id]||{sec:0,qsec:0,tasks:0,stars:0,first:0,graded:0,subj:{},skills:{},acts:{},quran:{sessions:0,reviews:0,surahs:[]},stories:0,mission:[]};return r}
 

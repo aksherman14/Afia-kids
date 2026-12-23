@@ -44,7 +44,7 @@ self.addEventListener('fetch',e=>{{const u=new URL(e.request.url);if(e.request.m
  if(u.hostname==='cdn.islamic.network'){{e.respondWith(caches.open('llc-quran-audio').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(res=>{{if(res.ok)c.put(e.request,res.clone());return res}}))));return}}
  if(u.hostname==='api.alquran.cloud'){{e.respondWith(fetch(e.request).then(res=>{{const cl=res.clone();caches.open('llc-quran-text').then(c=>c.put(e.request,cl));return res}}).catch(()=>caches.match(e.request)));return}}
  if(u.origin!==location.origin)return;
- if(/[/](audio|art)[/]/.test(u.pathname)){{e.respondWith(caches.open('llc-media').then(c=>c.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request).then(res=>{{if(res.ok)c.put(e.request,res.clone());return res}}))));return}}
+ if(/[/](audio|art|art-bands)[/]/.test(u.pathname)){{e.respondWith(caches.open('llc-media').then(c=>c.match(e.request,{{ignoreSearch:true}}).then(r=>r||fetch(e.request).then(res=>{{if(res.ok)c.put(e.request,res.clone());return res}}))));return}}
  if(e.request.mode==='navigate'){{e.respondWith(caches.match(/parents(\\.html)?$/.test(u.pathname)?'parents.html':'index.html').then(r=>r||fetch(e.request)));return}}
  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))}});
 """
