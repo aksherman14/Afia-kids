@@ -37,7 +37,7 @@ jobs:
           run test_mode node qa/test_mode.js
           run test_teacher node qa/test_teacher.js index.html
           run test_qaida node qa/test_qaida.js
-          for t in qa/test_*.py; do run "$(basename "$t" .py)" python "$t"; done
+          for t in qa/test_*.py; do if [ "$t" = qa/test_quran_reader.py ]; then run test_quran_reader python "$t" index.html; else run "$(basename "$t" .py)" python "$t"; fi; done
           cp qa/report-*.md /tmp/out/ 2>/dev/null || true
           cat /tmp/out/summary.txt
       - name: Save results to the qa-results branch

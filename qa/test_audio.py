@@ -74,6 +74,7 @@ with sync_playwright() as p:
     L = run(lambda: q("READ_TAP=Date.now();say('qa line without clip','en');setTimeout(()=>{READ_TAP=Date.now();say('cat','en')},30);1")); check('A11 a line without a clip is silent and does not block the next clip', ended(L) == [cat] and not [x for x in L if x[1].startswith('tts')], L)
     check('A12 lines without a clip are listed for recording', q("window.__noClip&&window.__noClip.has('en|qa line without clip')"))
     # per-child mute
+    q('stopSpeak()'); pg.wait_for_timeout(300); pg.evaluate('window.__L.length=0')  # start A13 with a clean log: earlier Read me checks played 'cat'
     q("const k=S.profiles.find(p=>p.role!=='parent'&&+p.age===9);k.muted=true;k.lang='en';save();SES.pid=k.id;1"); act('letters'); tap(pg.locator('.lg').nth(2)); pg.wait_for_timeout(1200)
     L = pg.evaluate('window.__L.slice()'); check('A13 muted child: no speaker buttons and no voice', pg.locator('.lhead .say').count() == 0 and not [x for x in L if x[1] == 'a.playing'], L[-5:])
     check('A14 no page errors', not errs, errs)
