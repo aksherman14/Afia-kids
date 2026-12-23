@@ -4,11 +4,22 @@
 
 [![release gate](https://github.com/aksherman14/Afia-kids/actions/workflows/release-gate.yml/badge.svg)](https://github.com/aksherman14/Afia-kids/actions/workflows/release-gate.yml) ![Agents](https://img.shields.io/badge/AI%20agents-42-2E3B2A) ![Languages](https://img.shields.io/badge/languages-4-B08A3E) ![Offline](https://img.shields.io/badge/works-offline-2E3B2A)
 
-![PWA](https://img.shields.io/badge/PWA-installable-2E3B2A) ![Offline](https://img.shields.io/badge/offline-ready-2E3B2A) ![Languages](https://img.shields.io/badge/languages-EN%20·%20UZ%20·%20RU%20·%20AR-B08A3E) ![Ads](https://img.shields.io/badge/ads-none-B08A3E)
+![PWA](https://img.shields.io/badge/PWA-installable-2E3B2A) ![Ads](https://img.shields.io/badge/ads-none-B08A3E)
 
 An ad-free learning app for Muslim families: games, school practice, Quran, duas, stories and parent tools. It runs entirely on the device and works offline after the first open.
 
 **[Open the app → kids.afiaon.com](https://kids.afiaon.com/)**
+
+## At a glance
+
+| | |
+|---|---|
+| **The problem** | Families want one safe app for school, languages and Quran, and every answer has to be right. |
+| **What this does** | 120 activities in four languages, with no ads, working offline. |
+| **The team** | 42 agents: auditors, linguists, game testers, writers, artists and builders |
+| **What keeps it safe** | A release gate tests every change in a real browser and blocks serious faults. |
+| **Who decides** | Scholars, native speakers and the owner make the final calls. |
+| **Proof** | The [live app](https://kids.afiaon.com/) |
 
 ## What's inside
 
