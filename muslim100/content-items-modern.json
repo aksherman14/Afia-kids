@@ -1,0 +1,716 @@
+{
+ "_about": "Declarations for sources/content-items.json (content standard v1) for the Muslim 100 modern-era stories. To merge: copy each entry into items, and fill each band's text from text_ref. Still missing before these show to children: art per band (images only from ChatGPT in Ali's Chrome, no faces), uz/ru/ar text, and recorded Read me clips (Azure). Until then the check lists them as pending, which hides them from children.",
+ "items": {
+  "story:shah-waliullah": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=shah-waliullah].little (+ chapters[shah-waliullah][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=shah-waliullah].little (+ chapters[shah-waliullah][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=shah-waliullah].young (+ chapters[shah-waliullah][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=shah-waliullah].older (+ chapters[shah-waliullah][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=shah-waliullah].older (+ chapters[shah-waliullah][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=shah-waliullah].older (+ chapters[shah-waliullah][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Shah_Waliullah_Dehlawi",
+    "https://www.iranicaonline.org/articles/dehlavi/",
+    "https://www.encyclopedia.com/doc/1G2-2506300051.html",
+    "https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/wali-allah-shah",
+    "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/wali-allah-shah-1703-1762",
+    "https://en.wikipedia.org/wiki/Hujjat_Allah_al-Baligha",
+    "https://en.wikipedia.org/wiki/Persian_language_in_the_Indian_subcontinent",
+    "https://en.wikipedia.org/wiki/Nader_Shah%27s_invasion_of_India",
+    "https://en.wikipedia.org/wiki/Third_Battle_of_Panipat",
+    "https://en.wikipedia.org/wiki/Shah_Abdur_Rahim",
+    "https://en.wikipedia.org/wiki/Shah_Abdul_Aziz_Dehlavi",
+    "https://en.wikipedia.org/wiki/Madrasah-i_Rahimiyah",
+    "https://en.wikipedia.org/wiki/Mehdiyan",
+    "https://en.wikipedia.org/wiki/Al-Fawz_al-Kabir",
+    "https://www.ilmgate.org/wp-content/uploads/2011/02/%CA%BFAbdallah-ibn-Salim-al-Basri-and-18th-Century-Hadith-Scholarship.pdf",
+    "https://gloqur.de/?p=2179",
+    "https://gloqur.de/quran-translation-of-the-week-39-mu%E1%B8%8Di%E1%B8%A5-al-qur%CA%BCan-the-first-urdu-quran-translation-in-idiomatic-urdu/",
+    "https://gloqur.de/quran-translation-of-the-week-59-the-first-complete-verbatim-urdu-quran-translation/",
+    "https://quran.com/6/149",
+    "https://en.wikipedia.org/wiki/Ibrahim_al-Kurani",
+    "https://jqrs.qurancomplex.gov.sa/en/?p=128",
+    "https://quran.com/1/7",
+    "https://quran.com/4/69"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:dan-fodio": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=dan-fodio].little (+ chapters[dan-fodio][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=dan-fodio].little (+ chapters[dan-fodio][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=dan-fodio].young (+ chapters[dan-fodio][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=dan-fodio].older (+ chapters[dan-fodio][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=dan-fodio].older (+ chapters[dan-fodio][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=dan-fodio].older (+ chapters[dan-fodio][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Usman_dan_Fodio",
+    "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/fodio-usuman-dan",
+    "https://en.wikipedia.org/wiki/Nana_Asma%CA%BCu",
+    "https://en.wikipedia.org/wiki/Yan_Taru",
+    "https://www.webpulaaku.site/defte/balogun/ubf-life-works/chap1.html",
+    "https://www.webpulaaku.site/defte/balogun/ubf-life-works/chap2.html",
+    "https://en.wikipedia.org/wiki/Sokoto_Caliphate",
+    "https://en.wikipedia.org/wiki/Jibril_ibn_Umar",
+    "https://en.wikipedia.org/wiki/Gobir",
+    "https://en.wikipedia.org/wiki/Abdullahi_dan_Fodio",
+    "https://en.wikipedia.org/wiki/Muhammed_Bello",
+    "https://www.webpulaaku.site/defte/balogun/ubf-life-works/chap3.html",
+    "https://sites.bu.edu/nehajami/the-four-languages/hausa",
+    "https://open.bu.edu/items/d78d493f-066a-4299-a4ab-202bb48b6717",
+    "https://en.wikipedia.org/wiki/Ajami_script",
+    "https://open.bu.edu/items/2397dd01-c7a2-447c-b675-e793e5b9751a"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:imam-shamil": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=imam-shamil].little (+ chapters[imam-shamil][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=imam-shamil].little (+ chapters[imam-shamil][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=imam-shamil].young (+ chapters[imam-shamil][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=imam-shamil].older (+ chapters[imam-shamil][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=imam-shamil].older (+ chapters[imam-shamil][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=imam-shamil].older (+ chapters[imam-shamil][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Imam_Shamil",
+    "https://muse.jhu.edu/books/9780253001849/9780253001849-15.pdf",
+    "https://en.wikipedia.org/wiki/Battle_of_Ghunib",
+    "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/shamil",
+    "https://islamansiklopedisi.org.tr/seyh-samil",
+    "https://en.wikipedia.org/wiki/Ghazi_Muhammad",
+    "https://en.wikipedia.org/wiki/Gimry",
+    "https://en.wikipedia.org/wiki/Islam_in_Dagestan",
+    "https://en.wikipedia.org/wiki/Caucasian_Imamate",
+    "https://en.wikipedia.org/wiki/Hamzat_Bek",
+    "https://dergipark.org.tr/tr/download/article-file/3595909",
+    "https://muse.jhu.edu/books/9780791482971/9780791482971-10.pdf",
+    "https://www.dailysabah.com/feature/2015/08/28/imam-shamil-a-pioneer-of-the-caucusess-struggle-for-freedom",
+    "https://en.wikipedia.org/wiki/Murid_War",
+    "https://en.wikipedia.org/wiki/Aleksandr_Baryatinsky",
+    "https://en.wikipedia.org/wiki/Gunib",
+    "https://en.wikipedia.org/wiki/Kaluga",
+    "https://sites.evergreen.edu/russiawinter/wp-content/uploads/sites/47/2015/01/Jan-27-Shamil-in-Captivity.pdf",
+    "https://en.nlobooks.ru/books/chto_takoe_rossiya/964/review/19189/",
+    "https://dergipark.org.tr/tr/download/article-file/1829719",
+    "https://en.wikipedia.org/wiki/Emir_Abdelkader",
+    "https://en.wikipedia.org/wiki/Jannat_al-Baqi",
+    "https://library.oapen.org/bitstream/20.500.12657/88186/1/9781501701313.pdf",
+    "https://quran.com/3/97",
+    "https://sunnah.com/bukhari:8"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:sir-sayyid": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=sir-sayyid].little (+ chapters[sir-sayyid][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=sir-sayyid].little (+ chapters[sir-sayyid][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=sir-sayyid].young (+ chapters[sir-sayyid][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=sir-sayyid].older (+ chapters[sir-sayyid][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=sir-sayyid].older (+ chapters[sir-sayyid][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=sir-sayyid].older (+ chapters[sir-sayyid][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Sir_Syed",
+    "https://www.amu.ac.in/about-us/history",
+    "https://en.wikipedia.org/wiki/Scientific_Society_of_Aligarh",
+    "https://en.wikipedia.org/wiki/Aligarh_Movement",
+    "https://studylight.org/encyclopedias/eng/bri/s/sir-sayyid-ahmad-khan.html",
+    "https://university.open.ac.uk/research-projects/making-britain/content/syed-ahmed-khan",
+    "https://encyclopedia.com/people/history/south-asian-history-biographies/sir-sayyid-ahmad-khan",
+    "https://scroll.in/article/892514/scroll_in",
+    "https://english-heritage.org.uk/visit/blue-plaques/syed-ahmed-khan",
+    "https://en.wikipedia.org/wiki/History_of_Aligarh_Muslim_University",
+    "https://en.wikipedia.org/wiki/Muhammadan_Anglo-Oriental_College",
+    "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/ahmad-khan-sir-sayyid-1817-1898",
+    "https://franpritchett.com/00urdu/asbab/bijnor/malik_intro.html",
+    "https://franpritchett.com/00urdu/asbab/bijnor/01chapter.html",
+    "https://franpritchett.com/00urdu/asbab/bijnor/00preface.html",
+    "https://franpritchett.com/00urdu/asbab/bijnor/04chapter.html",
+    "https://franpritchett.com/00urdu/asbab/bijnor/fwp_intro.html",
+    "https://franpritchett.com/00urdu/asbab/outline.html",
+    "https://twocircles.net/?p=161217",
+    "https://archive.nptel.ac.in/content/storage2/courses/109103024/module5/lec26/2.html",
+    "https://en.wikipedia.org/wiki/Aligarh_Institute_Gazette",
+    "https://en.wikipedia.org/wiki/Tehzeeb-ul-Akhlaq",
+    "https://amu.ac.in/miscellaneous/tahzeeb-ul-akhlaq",
+    "https://en.wikipedia.org/wiki/Charles_Rollin",
+    "https://en.wikipedia.org/wiki/Mountstuart_Elphinstone",
+    "https://en.wikipedia.org/wiki/Justus_von_Liebig",
+    "https://en.wikipedia.org/wiki/Hugh_Miller",
+    "https://archive.nptel.ac.in/content/storage2/courses/109103024/module5/lec26/1.html"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:iqbal": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=iqbal].little (+ chapters[iqbal][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=iqbal].little (+ chapters[iqbal][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=iqbal].young (+ chapters[iqbal][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=iqbal].older (+ chapters[iqbal][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=iqbal].older (+ chapters[iqbal][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=iqbal].older (+ chapters[iqbal][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Muhammad_Iqbal",
+    "https://en.wikipedia.org/wiki/Lab_Pe_Aati_Hai_Dua",
+    "https://www.rekhta.org/nazms/bachche-kii-duaa-lab-pe-aatii-hai-duaa-ban-ke-tamannaa-merii-allama-iqbal-nazms-1",
+    "https://en.wikipedia.org/wiki/Idea_of_Pakistan",
+    "https://en.wikipedia.org/wiki/Shikwa_and_Jawab-e-Shikwa",
+    "https://en.wikipedia.org/wiki/Asrar-i-Khudi",
+    "https://allamaiqbal.com/biography/en/chronology.php",
+    "https://encyclopedia.com/people/history/south-asian-history-biographies/muhammad-iqbal",
+    "https://www.uni-muenster.de/MIFS/muhammad-iqbal/leben/index.shtml",
+    "https://en.wikipedia.org/wiki/Sare_Jahan_se_Accha",
+    "https://en.wikipedia.org/wiki/The_Reconstruction_of_Religious_Thought_in_Islam",
+    "https://en.wikipedia.org/wiki/Bal-e-Jibril",
+    "https://www.allamaiqbal.com/publications/journals/review/oct08/5.htm",
+    "https://www.uni-heidelberg.de/studium/journal/2011/04/iqbal.html",
+    "https://dawn.com/news/1218406",
+    "https://en.wikipedia.org/wiki/Bang-i-Dara",
+    "https://en.wikipedia.org/wiki/Javid_Nama",
+    "https://www.allamaiqbal.com/works/poetry/urdu/bang/translation/part05/09.htm",
+    "https://www.allamaiqbal.com/works/poetry/urdu/bang/translation/part02/2life-06.htm",
+    "https://www.iqbal.com.pk/poetical-works/kuliyat-e-iqbal-urdu/baang-e-dara/bang-e-dara-hisa-1/4-poetical-works/kuliyat-e-iqbal-urdu/bang-e-dra/bang-e-dra-part-one",
+    "https://quran.com/40/60",
+    "https://quran.com/20/114",
+    "https://en.wikipedia.org/wiki/Asrar-e-Khudi",
+    "https://en.wikipedia.org/wiki/Payam-i-Mashriq",
+    "https://en.wikipedia.org/wiki/Armaghan-i-Hijaz"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:said-nursi": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=said-nursi].little (+ chapters[said-nursi][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=said-nursi].little (+ chapters[said-nursi][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=said-nursi].young (+ chapters[said-nursi][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=said-nursi].older (+ chapters[said-nursi][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=said-nursi].older (+ chapters[said-nursi][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=said-nursi].older (+ chapters[said-nursi][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Said_Nursi",
+    "https://en.wikipedia.org/wiki/Risale-i_Nur",
+    "https://ktb.gov.tr/EN-119463/nurs-bediuzzaman-said.html",
+    "https://www.encyclopedia.com/people/philosophy-and-religion/islam-biographies/said-nursi",
+    "https://risaleinur.com/risale-i-nur-collection/75-words/3654-00be-an-outline-of-said-nursis-life-after-1925.html",
+    "https://risaleinur.com/bediuzzaman-said-nursi/155-who-is-bediuzzaman-said-nursi/2458-a-brief-account-of-the-life-of-ustad-bediuzzaman-said-nursi.html",
+    "https://islamansiklopedisi.org.tr/said-nursi",
+    "https://encyclopedia.1914-1918-online.net/article/said-nursi/",
+    "https://discover.jcu.edu/sites/default/files/2023-08/RoutledgeHandbooks-9780203019139-chapter33.pdf",
+    "https://muse.jhu.edu/books/9780791482971/9780791482971-10.pdf",
+    "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/nursi-said-1876-1960",
+    "https://muse.jhu.edu/books/9780791482971/9780791482971-20.pdf",
+    "https://dergipark.org.tr/en/pub/katre/article/1007691",
+    "https://dergipark.org.tr/en/download/article-file/2019005"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:muhammad-ilyas": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-ilyas].little (+ chapters[muhammad-ilyas][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-ilyas].little (+ chapters[muhammad-ilyas][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-ilyas].young (+ chapters[muhammad-ilyas][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-ilyas].older (+ chapters[muhammad-ilyas][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-ilyas].older (+ chapters[muhammad-ilyas][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-ilyas].older (+ chapters[muhammad-ilyas][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Ilyas_Kandhlawi",
+    "https://en.wikipedia.org/wiki/Tabliq",
+    "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/tablighi-jamaat",
+    "https://archive.org/download/EnglishislamicBooks_MAE/276LifeAndMissionOfMoMuhammadIlyas.pdf",
+    "https://twocircles.net/?p=178205",
+    "https://en.wikipedia.org/wiki/Meo_(ethnic_group)",
+    "https://en.wikipedia.org/wiki/Mewat",
+    "https://en.wikipedia.org/wiki/Nizamuddin_Markaz_Mosque",
+    "https://en.wikipedia.org/wiki/Nizamuddin_Dargah",
+    "https://en.wikipedia.org/wiki/Darul_Uloom_Deoband",
+    "https://en.wikipedia.org/wiki/Mazahir_Uloom",
+    "https://en.wikipedia.org/wiki/Rashid_Ahmad_Gangohi",
+    "https://en.wikipedia.org/wiki/Muhammad_Yusuf_Kandhlawi",
+    "https://en.wikipedia.org/wiki/Abul_Hasan_Ali_Hasani_Nadwi",
+    "https://en.wikipedia.org/wiki/Kandhla",
+    "https://en.wikipedia.org/wiki/Mahmud_Hasan_Deobandi",
+    "https://en.wikipedia.org/wiki/Khalil_Ahmad_Saharanpuri",
+    "https://sunnah.com/bukhari:1117"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:malcolm-x": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=malcolm-x].little (+ chapters[malcolm-x][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=malcolm-x].little (+ chapters[malcolm-x][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=malcolm-x].young (+ chapters[malcolm-x][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=malcolm-x].older (+ chapters[malcolm-x][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=malcolm-x].older (+ chapters[malcolm-x][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=malcolm-x].older (+ chapters[malcolm-x][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Malcolm_X",
+    "https://web.stanford.edu/~ccarson/articles/Malcolm%20X%20in%20ANB.htm",
+    "https://massmoments.org/moment-details/malcolm-x-imprisoned.html",
+    "https://www.norfolkmass.gov/government/boards___committees/historical_commission/famous_people_in_norfolk/malcolm_x_(1950s).php",
+    "https://columbia.edu/cu/ccbh/mxp/mecca.html",
+    "https://arabnews.com/node/1359091",
+    "https://en.wikipedia.org/wiki/Abdul_Rahman_Hassan_Azzam",
+    "https://quran.com/49/13"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:muhammad-yunus": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-yunus].little (+ chapters[muhammad-yunus][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-yunus].little (+ chapters[muhammad-yunus][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-yunus].young (+ chapters[muhammad-yunus][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-yunus].older (+ chapters[muhammad-yunus][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-yunus].older (+ chapters[muhammad-yunus][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-yunus].older (+ chapters[muhammad-yunus][*].older)"
+    }
+   },
+   "sources": [
+    "https://www.nobelprize.org/prizes/peace/2006/yunus/biographical/",
+    "https://www.nobelprize.org/prizes/peace/2006/yunus/lecture/",
+    "https://nobelprize.org/prizes/peace/2006/summary",
+    "https://www.nobelprize.org/prizes/peace/2006/press-release/",
+    "https://www.nobelprize.org/prizes/peace/2006/ceremony-speech/",
+    "https://en.wikipedia.org/wiki/Muhammad_Yunus",
+    "https://en.wikipedia.org/wiki/Grameen_Bank",
+    "https://en.banglapedia.org/index.php/Grameen_Bank",
+    "https://nelsonmandela.org/muhammad-yunus-bio",
+    "https://snl.no/Muhammad_Yunus",
+    "https://www.vanderbilt.edu/trailblazers/person/muhammad-yunus",
+    "https://news.vanderbilt.edu/2007/05/02/vanderbilts-graduate-program-in-economic-development-producing-movers-and-shakers-for-half-a-century-58621",
+    "https://en.wikipedia.org/wiki/University_of_Chittagong",
+    "https://en.wikipedia.org/wiki/Bangladesh_famine_of_1974",
+    "https://en.wikipedia.org/wiki/Grameen_Danone",
+    "https://www.aljazeera.com/news/2026/2/16/bangladeshs-interim-leader-yunus-steps-down-as-new-govt-set-to-take-over",
+    "https://bdnews24.com/bangladesh/5eab4a2d6f4a",
+    "https://www.npr.org/6504397",
+    "https://scu.edu/mcae/architects-of-peace/Yunus/essay.html",
+    "https://archive.thedailystar.net/suppliments/2006/december/bangladeshstandingtall/conversation.htm",
+    "https://www.nobelprize.org/prizes/peace/2006/grameen/speedread/",
+    "https://en.wikipedia.org/wiki/Amartya_Sen",
+    "https://muhammadyunus.org/news/1439/nobel-laureate-professor-muhammad-yunus-inaugurated-the-jobra-museum-and-archives-in-the-village-of-jobra-where-grameen-bank-was-born-in-1976-on-september-19",
+    "https://www.thedailystar.net/business/yunus-opens-jobra-museum-146248",
+    "https://www.encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/grameen-bank",
+    "https://en.wikipedia.org/wiki/Microcredit"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:muhammad-abduh": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-abduh].little (+ chapters[muhammad-abduh][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-abduh].little (+ chapters[muhammad-abduh][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-abduh].young (+ chapters[muhammad-abduh][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-abduh].older (+ chapters[muhammad-abduh][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-abduh].older (+ chapters[muhammad-abduh][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=muhammad-abduh].older (+ chapters[muhammad-abduh][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Muhammad_Abduh",
+    "https://www.encyclopedia.com/people/philosophy-and-religion/islam-biographies/muhammad-abduh",
+    "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/abduh-muhammad-1849-1905",
+    "https://www.arabnews.com/archive/211114",
+    "https://www.arabnews.com/node/211138",
+    "https://en.wikipedia.org/wiki/Dar_al-Ifta_al-Misriyyah",
+    "https://link.springer.com/chapter/10.1007/978-3-030-36774-9_2",
+    "https://icsru.au.dk/en/projects/individual/sedgwick/abduh",
+    "https://en.wikipedia.org/wiki/Jamal_al-Din_al-Afghani",
+    "https://en.wikipedia.org/wiki/Urabi_revolt",
+    "https://en.wikipedia.org/wiki/Al-Urwah_al-Wuthqa",
+    "https://en.wikipedia.org/wiki/Muhammad_Rashid_Rida",
+    "https://en.wikipedia.org/wiki/Al-Manar_(magazine)",
+    "https://en.wikipedia.org/wiki/Tafsir_al-Manar",
+    "https://en.wikipedia.org/wiki/Al-Azhar_University",
+    "https://en.wikipedia.org/wiki/Abbas_II_of_Egypt",
+    "https://www.bpb.de/kurz-knapp/lexika/islam-lexikon/281746/abduh-muhammad/",
+    "https://dergipark.org.tr/tr/download/article-file/5422253",
+    "https://en.wikipedia.org/wiki/Ahmad_al-Badawi",
+    "https://en.wikipedia.org/wiki/Senussi",
+    "https://en.wikipedia.org/wiki/Shadhiliyya",
+    "https://en.wikipedia.org/wiki/Avicenna",
+    "https://en.wikipedia.org/wiki/Muqaddimah",
+    "https://quran.com/2/256",
+    "https://en.wikipedia.org/wiki/Wilfrid_Scawen_Blunt",
+    "https://en.wikipedia.org/wiki/Beirut_Vilayet",
+    "https://quran.com/103",
+    "https://en.wikipedia.org/wiki/Herbert_Spencer",
+    "https://en.wikipedia.org/wiki/Abd_al-Qahir_al-Jurjani",
+    "https://en.wikipedia.org/wiki/Ibn_Sidah"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  },
+  "story:jinnah": {
+   "ages": [
+    4,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Read > Stories > Modern times",
+   "bands": {
+    "0-6": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=jinnah].little (+ chapters[jinnah][*].little)"
+    },
+    "6-8": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=jinnah].little (+ chapters[jinnah][*].little)"
+    },
+    "8-12": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=jinnah].young (+ chapters[jinnah][*].young)"
+    },
+    "12-14": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=jinnah].older (+ chapters[jinnah][*].older)"
+    },
+    "14-16": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=jinnah].older (+ chapters[jinnah][*].older)"
+    },
+    "16-18": {
+     "art": null,
+     "text_ref": "muslim100/modern.json stories[id=jinnah].older (+ chapters[jinnah][*].older)"
+    }
+   },
+   "sources": [
+    "https://en.wikipedia.org/wiki/Muhammad_Ali_Jinnah",
+    "https://www.lincolnsinn.org.uk/?p=2000",
+    "https://www5.open.ac.uk/research-projects/making-britain/taxonomy/term/824",
+    "https://en.banglapedia.org/index.php/Jinnah,_Mohammed_Ali",
+    "https://en.wikipedia.org/wiki/Lucknow_Pact",
+    "https://en.wikipedia.org/wiki/Wazir_Mansion",
+    "https://en.wikipedia.org/wiki/Sindh_Madressatul_Islam_University",
+    "https://en.wikipedia.org/wiki/Dadabhai_Naoroji",
+    "https://en.wikipedia.org/wiki/All_India_Home_Rule_League",
+    "https://en.wikipedia.org/wiki/Fatima_Jinnah",
+    "https://en.wikipedia.org/wiki/Partition_of_India",
+    "https://en.wikipedia.org/wiki/Mazar-e-Quaid",
+    "https://en.wikipedia.org/wiki/Inns_of_Court",
+    "https://en.wikipedia.org/wiki/Lincoln%27s_Inn",
+    "https://en.wikipedia.org/wiki/British_Museum_Reading_Room",
+    "https://en.wikipedia.org/wiki/Cornelia_Sorabji",
+    "https://en.wikipedia.org/wiki/All-India_Muslim_League",
+    "https://en.wikipedia.org/wiki/Indian_Councils_Act_1909",
+    "https://en.wikipedia.org/wiki/Bal_Gangadhar_Tilak",
+    "https://en.wikipedia.org/wiki/Sarojini_Naidu",
+    "https://en.wikipedia.org/wiki/Montagu%E2%80%93Chelmsford_Reforms",
+    "https://en.wikipedia.org/wiki/Quaid-e-Azam_Residency",
+    "https://en.wikipedia.org/wiki/Governor-General_of_Pakistan",
+    "https://en.wikipedia.org/wiki/Bengali_language_movement",
+    "https://www.dawn.com/news/1369880"
+   ],
+   "islamic": true,
+   "scholar": "pending"
+  }
+ }
+}
