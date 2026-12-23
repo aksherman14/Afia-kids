@@ -1,0 +1,51 @@
+# Real-browser checks for the test branch before anything goes to main (integration thread, Dec 23 2026).
+# Same steps as release-gate.yml, plus every other suite in qa/. It never deploys and never merges.
+# Results are written to the qa-results branch (one commit, replaced each run) so they can be read without the Actions page.
+name: test branch gate
+on:
+  push:
+    branches: [review/all-fixes-2026-12-21]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: test-branch-gate
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: npm install --prefix /tmp/js jsdom@24 >/dev/null
+      - name: Run every suite
+        env: { NODE_PATH: /tmp/js/node_modules }
+        run: |
+          mkdir -p /tmp/out; : > /tmp/out/summary.txt
+          run() { name="$1"; shift; if "$@" > "/tmp/out/$name.log" 2>&1; then echo "PASS $name" >> /tmp/out/summary.txt; else echo "FAIL $name" >> /tmp/out/summary.txt; fi; }
+          run check_agents python .github/scripts/check_agents.py
+          run release_gate_run_qa python qa/run_qa.py --quick
+          run check_sources node qa/check_sources.js
+          run check_content node qa/check_content.js
+          run check_age_bands node qa/check_age_bands.js
+          run test_mode node qa/test_mode.js
+          run test_teacher node qa/test_teacher.js index.html
+          run test_qaida node qa/test_qaida.js
+          for t in qa/test_*.py; do run "$(basename "$t" .py)" python "$t"; done
+          cp qa/report-*.md /tmp/out/ 2>/dev/null || true
+          cat /tmp/out/summary.txt
+      - name: Save results to the qa-results branch
+        if: always()
+        run: |
+          cd /tmp/out && echo "commit ${GITHUB_SHA}" > COMMIT.txt
+          git init -q && git checkout -q -b qa-results && git add . 
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "QA results for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" qa-results
+      - name: Fail the run if any suite failed
+        run: "! grep -q '^FAIL' /tmp/out/summary.txt"

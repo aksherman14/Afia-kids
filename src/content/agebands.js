@@ -99,7 +99,8 @@ const ACT_AGE={
  listentap:['L',2,6],languages:['L',4,18],signs:['L',4,18],wordgarden:['L',6,11],quizlang:['L',6,18],phrasebuilder:['L',8,13],
  surahdetective:['L',7,18],quranicwords:['L',8,18],loanword:['L',10,18],conversationcorner:['L',10,15],
  // Quran tab
- quizquran:['L',4,18]};
+ quizquran:['L',4,18],
+ qaida:['L',5,18]};// Noorani Qaida (integration thread, Dec 23): same range as the activity; it stays hidden from children until its sign-offs
 // Story levels in the Read tab (stories.js, prophets.js): which bands read which level.
 // little = bands 2–4, 4–6, 6–8 · young = 8–12 · older = 12–14, 14–16, 16–18. From 12 up only 'older' is shown,
 // so teens never see the first-reader versions (a parent can still change the level in the child's settings).
