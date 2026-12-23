@@ -53,7 +53,7 @@ function applyHtml(a,age){if(!a)return'';const src=a.source_url?`<p class="small
  if(facts.length)h+=`<ul>${facts.map(li).join('')}</ul>`;
  const ev=(a.events||[]).filter(e=>e.date);
  if(a.visit||ev.length)h+=`<p><b>Visit</b></p>${a.visit&&a.visit.text?`<p class="small">${esc(a.visit.text)}${a.visit.url?` <span class="muted">${esc(a.visit.url)}</span>`:''}</p>`:''}${ev.length?`<ul>${ev.map(e=>li(`${esc(e.name)}: usually ${jbRange(e.date)}`)).join('')}</ul>`:''}`;
- if((a.tips||[]).length)h+=`<p><b>Good to know</b></p><ul>${a.tips.map(t=>li(esc(t))).join('')}</ul>`;
+ if((a.tips||[]).length)h+=`<p><b>Good to know</b></p><ul>${a.tips.map(t=>li(esc(String(t).replace(/\(no year printed[^)]*\)/i,'(these come around the same time each year; check the school\'s site)')))).join('')}</ul>`;
  if(!h)return'';return `<div class="jb-box"><h3>Applying</h3>${h}<p class="small muted">These are the usual times each year. Exact dates change, so check the school's own site before you apply.</p>${src}</div>`}
 const IU_HTML=(m,age)=>{if(!m)return'';const L=a=>(a||[]).length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
  return `<h2>${esc(m.name)}</h2><p class="muted">${esc(m.name_ar||'')} · ${esc(m.city)}, ${esc(m.country)} · ${esc(m.type||'')}${m.founded?' · founded '+esc(String(m.founded)):''}</p>${m.founded_note?`<p class="small">${esc(m.founded_note)}</p>`:''}
