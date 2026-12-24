@@ -78,7 +78,7 @@ with sync_playwright() as pw:
     check('No script errors', not errs, errs)
     # new family
     pg, errs, q = dev('/')
-    for s, v in (('#pn', 'QA'), ('#p1', '246810'), ('#p2', '246810'), ('#kn0', 'Tiny'), ('#ka0', '2')): pg.fill(s, v)
+    for s, v in (('#pn', 'QA'), ('#p1', '246810'), ('#p2', '246810'), ('#kn0', 'Toddler'), ('#ka0', '2')): pg.fill(s, v)
     pg.click('#ak'); pg.fill('#kn1', 'Teen'); pg.fill('#ka1', '18'); pg.click('#sf button.pri'); pg.wait_for_timeout(400)
     t = pg.inner_text('#app'); check('Setup ends on the notice for both children', q('CUR.v') == 'screentime' and U6 in t and O6 in t, t[:200])
     pg.screenshot(path=str(SHOTS / 'screentime-setup.png'), full_page=True); ack(pg)
