@@ -109,6 +109,13 @@ What each age now sees in Play (test profile, no parent limits): age 2: 12 · 4:
 | Sudoku | Logic | Play | 7–18 |  |  | ● | ● | ● | ● | ● |
 | Clue Detective | Logic | Play | 8–11 |  |  |  | ● |  |  |  |
 | Island Bridges | Logic | Play | 9–11 |  |  |  | ● |  |  |  |
+| Copy the Lights | Logic | Play | 4–10 |  | ● | ● | ● |  |  |  |
+| Four Lanterns | Logic | Play | 5–11 |  | ● | ● | ● |  |  |  |
+| Checkers | Logic | Play | 6–11 |  |  | ● | ● |  |  |  |
+| Dots and Boxes | Logic | Play | 6–11 |  |  | ● | ● |  |  |  |
+| Mancala | Logic | Play | 6–11 |  |  | ● | ● |  |  |  |
+| Chess | Logic | Play | 7–11 |  |  | ● | ● |  |  |  |
+| Reversi | Logic | Play | 7–11 |  |  | ● | ● |  |  |  |
 | Letters & tracing | Language | Learn | 3–8 | ● | ● | ● | ● |  |  |  |
 | Memory | Language | Play | 3–8 | ● | ● | ● | ● |  |  |  |
 | Syllable Steps & Rhyme | Language | Learn | 3–6 | ● | ● | ● |  |  |  |  |
@@ -157,6 +164,7 @@ What each age now sees in Play (test profile, no parent limits): age 2: 12 · 4:
 | Ibn Battuta’s Journey | Geography | Learn | 8–13 |  |  |  | ● | ● |  |  |
 | Coin Jars | Money | Learn | 3–6 | ● | ● | ● |  |  |  |  |
 | Market Stall | Money | Learn | 6–11 |  |  | ● | ● |  |  |  |
+| Silk Road Trader | Money | Play | 8–11 |  |  |  | ● |  |  |  |
 | Path Builder | Coding | Learn | 5–8 |  | ● | ● | ● |  |  |  |
 | Camel to the Oasis | Coding | Learn | 6–10 |  |  | ● | ● |  |  |  |
 | Binary Lanterns | Coding | Learn | 7–13 |  |  | ● | ● | ● |  |  |

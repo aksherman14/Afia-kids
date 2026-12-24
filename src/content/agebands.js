@@ -83,12 +83,14 @@ const ACT_AGE={
  // Logic (puzzles)
  sortit:['P',2,6],patterns:['P',4,8],shapebuilder:['P',4,10],rollmazes:['P',5,9],garage:['P',6,11],codebreaker:['P',6,11],hanoi:['P',7,11],
  picturegrid:['P',7,11],lanternswitch:['P',7,11],cluedetective:['P',8,11],islandbridges:['P',9,11],sudoku:['P',7,18],
+ // Board and brain games (owner request, Dec 24): play type, so they stop at 11 and the 12+ limit of two play games holds
+ lightecho:['P',4,10],fourrow:['P',5,11],checkers:['P',6,11],dotsboxes:['P',6,11],mancala:['P',6,11],chess:['P',7,11],reversi:['P',7,11],
  // Math
  peekcount:['L',2,5],tenframe:['L',2,7],trails:['L',4,8],beadsnakes:['L',5,8],rocket:['L',5,10],estimationjar:['L',5,10],clock:['L',5,10],
  bakery:['L',6,10],balance:['L',6,11],gardenplots:['L',7,11],tables:['L',7,11],factstudio:['L',8,11],cagesums:['P',7,11],
  datadetective:['L',8,13],balancepuzzles:['L',8,13],makenumber:['L',8,18],linerider:['L',11,18],mathpractice:['L',5,18],quizmath:['L',5,18],
  // Money
- coinjars:['L',3,6],market:['L',6,11],
+ coinjars:['L',3,6],market:['L',6,11],silkroad:['P',8,11],
  // Reading
  readmatch:['L',5,7],readexped:['L',8,11],gapreader:['L',8,14],speedladder:['L',8,18],evidencehunter:['L',11,18],
  readpractice:['L',6,18],quizreading:['L',6,18],review:['L',6,18],storycheck:['L',6,18],careers:['L',4,18],
