@@ -33,7 +33,7 @@ media=[sub+'/'+os.path.basename(f) for sub in ['art','art-signs','audio'] for f 
 man={"name":"AFIA Kids","short_name":"AFIA Kids","description":"Ad-free learning, Quran and games for Muslim families.","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#F8F5EE","theme_color":"#F8F5EE",
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 open(f'{D}/manifest.webmanifest','w').write(json.dumps(man,indent=1))
-pre=['./','index.html','parents.html','fonts.css','manifest.webmanifest','parents.webmanifest']+['fonts/'+os.path.basename(f) for f in glob.glob(f'{D}/fonts/*')]+['icons/'+os.path.basename(f) for f in glob.glob(f'{D}/icons/*') if '1024' not in f]
+pre=['./','index.html','parents.html','fonts.css','manifest.webmanifest','parents.webmanifest']+(['m100.json'] if os.path.exists(f'{D}/m100.json') else [])+['fonts/'+os.path.basename(f) for f in glob.glob(f'{D}/fonts/*')]+['icons/'+os.path.basename(f) for f in glob.glob(f'{D}/icons/*') if '1024' not in f]
 sw=f"""// Little Language Club — offline service worker. Version {V}
 const V='llc-{V}';const PRE={json.dumps(pre)};const MEDIA={json.dumps(media)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(V).then(c=>c.addAll(PRE)))}});

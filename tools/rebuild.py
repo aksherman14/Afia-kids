@@ -1,6 +1,8 @@
 # Rebuild index.html (and optionally sw.js) from src, using build.sh + build_pwa.py's html transforms, without copying media.
 import re,sys,subprocess,os,json,glob
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); V=sys.argv[1]; mode=sys.argv[2] if len(sys.argv)>2 else 'html'
+# Muslim 100 stories: m100.json from the drafts (loaded by the parents app)
+if os.path.exists(R+'/tools/gen_m100.py'): subprocess.run([sys.executable,R+'/tools/gen_m100.py'],check=True,stdout=subprocess.DEVNULL)
 # age-band pictures: list the files that exist per band (src/content/zbandart.js), so the app only points at real files
 _bands={}
 for _b in sorted(os.listdir(R+'/art-bands/out')) if os.path.isdir(R+'/art-bands/out') else []:

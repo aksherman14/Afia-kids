@@ -1,9 +1,9 @@
 // Kids app / parents app split (Stage 1). Run after a build: node qa/test_mode.js   (needs jsdom: npm i jsdom@24)
 const {JSDOM,VirtualConsole}=require('jsdom');const fs=require('fs'),path=require('path');const R=path.resolve(__dirname,'..');
-function load(file,url){let h=fs.readFileSync(R+'/'+file,'utf8');const sw=h.indexOf('<script>window.APPV');const i=h.lastIndexOf('}</script>',sw);
+function load(file,url,withM100){let h=fs.readFileSync(R+'/'+file,'utf8');const sw=h.indexOf('<script>window.APPV');const i=h.lastIndexOf('}</script>',sw);
  h=h.slice(0,i)+';window.__QAe=function(s){return eval(s)};'+h.slice(i);const errs=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>{const m=String(e.message||e);if(!/getContext|scrollTo/.test(m))errs.push(m.slice(0,200))});
- const dom=new JSDOM(h,{runScripts:'dangerously',url,virtualConsole:vc,pretendToBeVisual:true,beforeParse(w){w.speechSynthesis={getVoices:()=>[],speak(){},cancel(){},speaking:false,addEventListener(){}};w.HTMLMediaElement.prototype.play=()=>Promise.resolve();w.HTMLMediaElement.prototype.pause=()=>{}}});return {dom,errs}}
-const K=load('index.html','http://localhost/?testfamily=1'),P=load('parents.html','http://localhost/parents.html?testfamily=1'),E=load('index.html','http://localhost/'),A=load('index.html','http://localhost/?app=all&testfamily=1');
+ const dom=new JSDOM(h,{runScripts:'dangerously',url,virtualConsole:vc,pretendToBeVisual:true,beforeParse(w){if(withM100){const j=fs.readFileSync(R+'/m100.json','utf8');w.fetch=u=>Promise.resolve(/m100\.json/.test(String(u))?{ok:true,json:()=>Promise.resolve(JSON.parse(j))}:{ok:false})}w.speechSynthesis={getVoices:()=>[],speak(){},cancel(){},speaking:false,addEventListener(){}};w.HTMLMediaElement.prototype.play=()=>Promise.resolve();w.HTMLMediaElement.prototype.pause=()=>{}}});return {dom,errs}}
+const K=load('index.html','http://localhost/?testfamily=1',true),P=load('parents.html','http://localhost/parents.html?testfamily=1',true),E=load('index.html','http://localhost/'),A=load('index.html','http://localhost/?app=all&testfamily=1');
 let fail=0;const t=(name,ok)=>{console.log((ok?'PASS ':'FAIL ')+name);if(!ok)fail++};
 setTimeout(async()=>{const q=(d,s)=>{try{return d.dom.window.__QAe(s)}catch(e){return 'ERR '+e.message}};const txt=d=>d.dom.window.document.getElementById('app').textContent;
  t('M1 index.html is the kids app',q(K,'APP_MODE')==='kids');
@@ -23,6 +23,9 @@ setTimeout(async()=>{const q=(d,s)=>{try{return d.dom.window.__QAe(s)}catch(e){r
  t('M15 parents.html links its own manifest',/href="parents.webmanifest"/.test(fs.readFileSync(R+'/parents.html','utf8'))&&JSON.parse(fs.readFileSync(R+'/parents.webmanifest','utf8')).start_url==='./parents.html');
  t('M16 sw.js caches parents.html and serves it offline',/parents\.html/.test(fs.readFileSync(R+'/sw.js','utf8')));
  t('M17 ?app=all keeps the combined app for qa suites',q(A,'APP_MODE')==='all'&&q(A,"(go('who',{},false,true),!!document.querySelector('.kid.par'))")===true);
+ t('M19 parents app loads the Muslim 100 stories',q(P,"STORIES.filter(s=>s.m100).length")>=60&&q(P,"Object.keys(STORYCH).length")>60);
+ t('M20 parents app marks them as a preview',q(P,"(()=>{const s=STORIES.find(x=>x.m100);unlockParent('hub');go('story',{id:s.id});return !!document.querySelector('.m100n')})()")===true);
+ t('M21 kids app does not load them',q(K,"STORIES.filter(s=>s.m100).length")===0);
  t('M18 no script errors',!K.errs.length&&!P.errs.length&&!E.errs.length);
  if(K.errs.length||P.errs.length)console.log(K.errs,P.errs);
  console.log(fail?fail+' failed':'all passed');process.exit(fail?1:0)},3000);
