@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 pass
 ROOT = Path(__file__).resolve().parents[1]
-HOOK = ';window.__QAe=function(s){return eval(s)};'
+HOOK = ';window.__QAe=function(s){return eval(s)};' + Path(__file__).with_name('screentime_ack.js').read_text()
 SAY_SIG = "async function say(text,lang='en',btn=null){"
 SAY_REC = "try{(window.__said=window.__said||[]).push([lang,String(text)])}catch(e){}"
 h = (ROOT / 'index.html').read_text()

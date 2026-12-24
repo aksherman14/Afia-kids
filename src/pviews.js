@@ -25,7 +25,9 @@ css('pvcss',`.pvh{display:flex;align-items:center;justify-content:space-between;
 .vlab{min-width:110px;text-align:left;unicode-bidi:isolate}.pvbox{padding-bottom:110px}
 .status{background:var(--soft);border-radius:16px;padding:14px;margin-bottom:12px}.status .big{font-size:22px;font-weight:800;color:var(--ink)}
 .ghist{display:grid;gap:6px}.ghist div{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:12px;background:var(--soft);font-size:14px}`);
-function guard(app){if(!SES.parent){go('pin',{to:CUR.v},false);return false}return true}
+function guard(app){if(!SES.parent){go('pin',{to:CUR.v},false);return false}
+ if(stPending().length){go('screentime',{to:CUR.v,tp:CUR.params},false);return false}// recommended screen time: read and acknowledged first (screentime.js)
+ return true}
 const kids=()=>S.profiles.filter(p=>p.role==='child');
 const shortName=p=>String(p.name).replace(/\s*\(sample\)\s*$/,'');
 // children first, the parent last; remembers the last child chosen
@@ -111,7 +113,7 @@ const PICO={'p-profiles':'<svg viewBox="0 0 32 32" fill="none" stroke="currentCo
 function addChildSheet(after){const d=pvSheet('Add a child',`<label for="acn">Name</label><input type="text" id="acn" maxlength="30" autocomplete="off"><label for="aca">Age (2–18)</label><input type="number" id="aca" min="2" max="18" inputmode="numeric">
  <label class="chk" style="margin-top:10px"><input type="checkbox" id="acq"> Show Quran practice and Quran Questions</label><p class="small muted" id="acqn" style="margin:2px 0 0">Your choice. We leave it off for children under 5.</p><div class="fb bad" id="acm"></div>`,
  [['Add',dd=>{const n=$('#acn',dd).value.trim(),a=+$('#aca',dd).value;if(!n){$('#acm',dd).textContent='Please enter a name.';return false}if(!(a>=2&&a<=18&&Number.isInteger(a))){$('#acm',dd).textContent='Age must be a whole number from 2 to 18.';return false}
-  const c=mkProfile(n,a,suggestGrade(a),'en','child');c.quranOK=$('#acq',dd).checked;initAp(c);c.apKnown=Object.keys(ACT);c.stKnown=ALL_STORIES();if(a<6)c.cap=60;S.profiles.push(c);SES.ui.pk=c.id;save();toast(`${n} added`);after&&after()},true]]);
+  const c=mkProfile(n,a,suggestGrade(a),'en','child');c.quranOK=$('#acq',dd).checked;initAp(c);c.apKnown=Object.keys(ACT);c.stKnown=ALL_STORIES();if(a<6)c.cap=60;S.profiles.push(c);SES.ui.pk=c.id;save();toast(`${n} added`);after&&after();if(CUR.v!=='screentime')guard()},true]]);
  $('#aca',d).oninput=()=>{const a=+$('#aca',d).value;$('#acq',d).checked=a>=5}}
 VIEWS['p-profiles']=(app,prm={})=>{if(!guard(app))return;pvMigrate();
  const ui=SES.ui.ap=SES.ui.ap||{tab:'ap',f:'fit',open:{}};
@@ -210,7 +212,7 @@ VIEWS['p-limits']=app=>{if(!guard(app))return;
   k.sched=k.sched||{split:false,days:[0,6],we:{hoursOn:k.hoursOn,from:k.from,to:k.to,cap:k.cap}};const sc=k.sched;if(!sc.split)ui.set='wd';
   const R=ui.set==='we'?sc.we:k;const why=blockReason(k);const isWe=sc.split&&(sc.days||[]).includes(dowOf(k));
   const winTxt=x=>x.hoursOn?(x.from<x.to?`Allowed ${x.from}–${x.to}`:x.from>x.to?`Allowed ${x.from} → ${x.to} next day`:''):'Any time of day';
-  app.innerHTML=`<div class="pvbox"><h1>Screen time</h1>${kp.h}
+  app.innerHTML=`<div class="pvbox"><h1>Screen time</h1>${kp.h}${stLine(k)}
   <div class="status" aria-live="polite"><div class="big">${r.ended?'Ended for today':capT?`Used ${mins(used)} of ${capT} min · ${mins(left)} left`:`Used ${mins(used)} min today · no daily cap`}</div>
    ${capT?`<div class="bar" style="margin:8px 0"><i style="width:${Math.min(100,used/(capT*60)*100)}%"></i></div>`:''}
    <p class="small muted" style="margin:4px 0 10px">${isWe?'Weekend rules today · ':''}${winTxt(L)}${r.extra?` · +${r.extra} min added today`:''}${r.noCap?' · no limit for the rest of today':''}${r.winUntil?' · allowed until '+esc(r.winUntil)+' today':''}${why&&!r.ended?' · <b>'+esc(why)+'</b>':''}</p>

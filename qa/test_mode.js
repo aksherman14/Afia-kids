@@ -1,7 +1,7 @@
 // Kids app / parents app split (Stage 1). Run after a build: node qa/test_mode.js   (needs jsdom: npm i jsdom@24)
 const {JSDOM,VirtualConsole}=require('jsdom');const fs=require('fs'),path=require('path');const R=path.resolve(__dirname,'..');
 function load(file,url){let h=fs.readFileSync(R+'/'+file,'utf8');const sw=h.indexOf('<script>window.APPV');const i=h.lastIndexOf('}</script>',sw);
- h=h.slice(0,i)+';window.__QAe=function(s){return eval(s)};'+h.slice(i);const errs=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>{const m=String(e.message||e);if(!/getContext|scrollTo/.test(m))errs.push(m.slice(0,200))});
+ h=h.slice(0,i)+';window.__QAe=function(s){return eval(s)};'+fs.readFileSync(__dirname+'/screentime_ack.js','utf8')+h.slice(i);const errs=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>{const m=String(e.message||e);if(!/getContext|scrollTo/.test(m))errs.push(m.slice(0,200))});
  const dom=new JSDOM(h,{runScripts:'dangerously',url,virtualConsole:vc,pretendToBeVisual:true,beforeParse(w){w.speechSynthesis={getVoices:()=>[],speak(){},cancel(){},speaking:false,addEventListener(){}};w.HTMLMediaElement.prototype.play=()=>Promise.resolve();w.HTMLMediaElement.prototype.pause=()=>{}}});return {dom,errs}}
 const K=load('index.html','http://localhost/?testfamily=1'),P=load('parents.html','http://localhost/parents.html?testfamily=1'),E=load('index.html','http://localhost/'),A=load('index.html','http://localhost/?app=all&testfamily=1');
 let fail=0;const t=(name,ok)=>{console.log((ok?'PASS ':'FAIL ')+name);if(!ok)fail++};
