@@ -1,0 +1,37 @@
+PASS setup page offers "I’m a school or teacher"
+PASS school profile created and opened
+PASS class created
+PASS invite shared as a code in a message
+PASS school quiz saved to My content
+PASS catalog lists activities
+PASS homework has 6 tasks (2 activities, story, quiz, offline, reading)
+PASS homework saved
+PASS homework shared as a code
+URL http://127.0.0.1:46617/?testfamily=1 []
+PASS child cannot open the parent School page
+PASS homework refused before joining the class
+PASS joining asks for the parent PIN
+PASS child joined the class with the chosen name
+PASS join reply code produced for the teacher
+PASS homework approval lists tasks and what it turns on
+PASS homework added after parent PIN
+PASS approving turned on the activities and the Arabic room
+PASS child sees a homework card on Play
+PASS homework list shows 6 tasks
+PASS main-language Sound Blender does not count for the Arabic-room task
+PASS activity tasks complete after their rounds
+PASS story task completes when the story is read
+PASS school quiz plays and completes
+PASS school reading + question completes
+PASS offline task not done until a parent ticks it
+PASS parent ticks the offline task
+PASS report preview shows only done / not done
+PASS report code produced
+PASS report carries no scores, times or other data
+PASS inbox reads join + report pasted together
+PASS due date survives editing round trips
+PASS class table shows the student done
+PASS no JS errors (school device)
+PASS no JS errors (family device)
+
+34/34 passed

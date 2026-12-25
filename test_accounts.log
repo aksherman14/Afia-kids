@@ -1,0 +1,101 @@
+PASSED  SU-01    Setup screen opens on first visit
+PASSED  SU-02uz  Setup form switches to uz (ltr)
+PASSED  SU-02ru  Setup form switches to ru (ltr)
+PASSED  SU-02ar  Setup form switches to ar (rtl)
+PASSED  SU-03    Empty form: name error shown, no family created
+PASSED  SU-04    5-digit PIN rejected
+PASSED  SU-05    Non-digit PIN rejected
+PASSED  SU-06    Mismatched PIN rejected
+PASSED  SU-07    No children rejected
+PASSED  SU-080   Invalid age 1 rejected
+PASSED  SU-081   Invalid age 19 rejected
+PASSED  SU-082   Invalid age 7.5 rejected
+PASSED  SU-09    Age without a name rejected
+PASSED  SU-10    Under-6 child shows the 60-min limit option
+PASSED  SU-11    Reload mid-setup: no half family saved
+PASSED  SU-12    Family created with parent + 3 children, Who’s learning opens
+PASSED  SU-13    Age 3: Quran off, 60-min cap
+PASSED  SU-14    Age 8: Quran on, no cap, grade suggested
+PASSED  SU-15    Age 14: Quran on, grade suggested
+PASSED  SU-16    Family persists after reload; opens on Who’s learning
+PASSED  PIN-01   Wrong PIN refused with message
+PASSED  PIN-02   5 wrong PINs → 30 s lockout, boxes disabled
+PASSED  PIN-03   Lockout survives reload
+PASSED  PIN-04   Pasting the 6-digit PIN unlocks Parent Tools
+PASSED  PIN-05   Parent Tools auto-lock after 5 min idle
+PASSED  PIN-06   Parent Tools lock when app was in background ≥20 s
+PASSED  PIN-07-p-settings Parent view “p-settings” without PIN goes to PIN screen
+PASSED  PIN-07-p-limits Parent view “p-limits” without PIN goes to PIN screen
+PASSED  PIN-07-p-goals Parent view “p-goals” without PIN goes to PIN screen
+PASSED  PIN-07-p-quran Parent view “p-quran” without PIN goes to PIN screen
+PASSED  PIN-07-reports Parent view “reports” without PIN goes to PIN screen
+PASSED  PIN-07-settings Parent view “settings” without PIN goes to PIN screen
+PASSED  PIN-07-p-school Parent view “p-school” without PIN goes to PIN screen
+PASSED  PIN-07-shop Parent view “shop” without PIN goes to PIN screen
+PASSED  PIN-08   PIN reset makes a 24-hour wait (a child cannot finish it in one sitting); reopening does not skip it
+PASSED  PIN-09   Who screen tells the parent a PIN reset is waiting
+PASSED  KP-01    Parent sets 4-digit PIN for 8-year-old; “No PIN” not offered over age 4
+PASSED  KP-02    “No PIN” offered for age 3
+PASSED  KP-03    Tapping a child with a PIN opens the child PIN screen
+PASSED  KP-04    Wrong child PIN refused
+PASSED  KP-05    5 wrong child PINs → 30 s wait
+PASSED  KP-06    Child-PIN wait survives reload
+PASSED  KP-07    Correct child PIN opens that child’s Play
+PASSED  SW-01    Top “switch person” button returns to Who’s learning (no PIN)
+PASSED  SW-02    Age 3 with “No PIN” opens directly
+PASSED  SW-03    Stars earned by Kid Eight stay on Kid Eight; Kid Three shows own count
+PASSED  SW-04    Reload returns to Who’s learning, not into a child (no silent sign-in)
+PASSED  SW-05    Stars per child persist after reload
+PASSED  LG-01    Kid Fourteen in Russian, Kid Eight stays English after switching
+PASSED  LG-02    Game voice off saved only for Kid Eight
+PASSED  LG-03    Language survives reload
+PASSED  LG-04    Parent profile language unchanged
+PASSED  AP-01    Turning every approval off hides activities from the child
+PASSED  AP-02    Approving one activity shows exactly that one
+PASSED  GR-01    Changing grade 3→7 changes the activity list or levels
+PASSED  TL-01    Over the daily cap, opening an activity shows Time to rest
+PASSED  TL-02    Back does nothing while Time to rest shows
+PASSED  TL-03    Reload does not reset used time
+PASSED  TL-04    Wrong PIN in Time-to-rest does not add time
+PASSED  TL-05    Parent PIN adds +15 min for today
+PASSED  TL-06    Outside allowed hours, play is blocked with hours message + “Allow until” parent options
+PASSED  TL-07    “Turn off screen now” covers the child’s screen within a second
+PASSED  TL-08    Kid Three’s used-up cap does not block Kid Eight
+PASSED  ST-01    Max 3 stars per activity per day
+PASSED  ST-02    Max 20 stars per child per day
+PASSED  ST-03    Kid Fourteen’s stars do not change Kid Eight
+PASSED  MI-01    Mission completes after all steps; +2 bonus once; repeat gives nothing
+PASSED  MI-02    Parent profile never gets mission steps
+PASSED  GO-01    Child sees Toy Goal page with “parent says yes first”
+PASSED  GO-02    Parent approves $10 toy at 10 stars/$ → 100 stars needed
+PASSED  GO-03    Child page shows stars now / needed / to go
+PASSED  GO-04    Goals off hides the Goals tab
+PASSED  QA-01    Under-5 child: Quran tab hidden by default
+PASSED  QA-02    Under-5 child cannot open Quran by navigation
+PASSED  QA-03    Child’s Quran list = approved surah 112 (+ Al-Fatihah, always on by design)
+FAILED  QA-04    Unticking Al-Fatihah in Quran surahs removes it from the child’s reader  — ['1', '112']
+FAILED  RE-01    Summary counts the 2 completed activities (1 failed attempt not counted as complete)  — Kid Eight’s report | Today | This week | Quran practice | 0 sessions • 0 min | 0 | Stories read | 0 stories | 0 | Activities completed | 3 activities | 3 | Full report | Time, accuracy, questions answ
+PASSED  RE-01b   Full report shows ~10 min play time today
+PASSED  RE-02    Kid Three’s report does not contain Kid Eight’s time
+PASSED  BK-01    Backup code has no parent PIN or lockout state
+PASSED  BK-02    Backup keeps stars, languages, child PINs, goals
+PASSED  BK-03    Backup file downloads (LLC1 code)
+PASSED  BK-04    In-app restore (PIN) brings back the backed-up stars
+PASSED  BK-05    After restore, app returns to Who’s learning and Parent Tools are locked
+PASSED  BK-06    Restored data survives reload; child PIN still set
+PASSED  BK-07    Undo restore available for 24 h
+PASSED  BK-08a   Fresh device, no PIN typed: restore explains that a new parent PIN is needed
+PASSED  BK-08    Fresh device: “I already have a family → restore from backup” accepts the app’s own backup
+PASSED  BK-08b   Fresh-device restore keeps stars and child PIN, uses the new parent PIN
+PASSED  BK-09    Fresh device: restore from the downloaded backup file
+PASSED  BK-10    Invalid backup text shows an error, nothing saved
+PASSED  BK-11    Restore rejects a family whose PIN is not 4–12 digits / profile without fields
+PASSED  SC-01    School/teacher button is on the child-facing Who’s learning screen
+PASSED  SC-02b   With the parent PIN, school setup opens
+PASSED  SC-02    A child can start “create school profile” on the family device without the parent PIN
+PASSED  SH-01    Shop opens afiaon.com only from Parent Tools
+PASSED  SH-02    Child tabs have no Shop and Play screen has no outside links
+PASSED  SH-03    No outside web links on child top screens (play, stories, goals, quran, rooms)
+PASSED  ER-01    No JS errors during the whole family run
+BLOCKED TB-01    App can pin a device to one child (no Who’s learning / sibling switching)  — No such setting in Parent Tools; README points to iPadOS Guided Access
+SUMMARY {"Passed": 97, "Failed": 2, "Blocked": 1} rows 100

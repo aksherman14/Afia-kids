@@ -1,0 +1,55 @@
+PASS Hub → Quran: main nav hidden, Quran bar shown
+PASS Bar order: Repeat · Previous · Play · Next · Settings
+PASS Bar labels
+PASS Reader shows surah name + "Surah 1 · 7 verses"
+PASS Reader shows Read/Listen, reciter, Arabic card, Ayah X of Y
+PASS Previous disabled on first ayah
+PASS Repeat badge from 0: 1,2,3,4,5,0,1
+PASS Stopped: Next only changes the ayah (no audio)
+PASS Repeat 2 = exactly 3 plays of the same ayah, then stops on it
+PASS Repeat ayah setting shows the same saved value
+PASS Next while playing switches playback to the next ayah
+PASS Previous while playing switches playback back
+PASS Stop cancels audio and queued repeats, keeps the ayah
+PASS Play after Stop restarts the ayah from the beginning
+PASS Rapid taps: never more than one recitation at once
+PASS Rapid taps: audio follows the displayed ayah
+PASS Rapid Play/Stop + arrows: still one recitation max
+PASS First ayah: Previous disabled
+PASS Last ayah: Next disabled
+PASS Last ayah while playing: Next does nothing
+PASS First ayah while playing: Previous does nothing
+PASS Gear opens full-page Quran Settings (no main nav)
+PASS Settings rows
+PASS Reciters are recorded audio editions only
+PASS Repeat ayah setting = badge value (0)
+PASS Settings saved immediately
+PASS Back from Settings returns to the same surah + ayah
+PASS Reader shortcut reflects the reciter
+PASS Translation language applied
+PASS Badge shows the setting value
+PASS Full surah: auto-advances, updates display, stops at end
+PASS Reciter change while playing stops and keeps the ayah
+PASS Next Play uses the new reciter
+PASS Opening Settings / changing mode while playing stops audio
+PASS …and the selected ayah is kept
+PASS Back from reader → Parent Hub with its normal nav
+PASS Reopen: resumes same surah + ayah
+PASS Reopen: reciter / repeat / translation persist
+PASS Other profile has its own settings
+PASS Changing one profile doesn't touch another
+PASS Kid bar replaces the kids nav too
+PASS Kid surah list = parent-approved surahs
+PASS Non-approved surah still blocked for the kid
+PASS No speech synthesis used for Quran recitation
+PASS 360×640: five buttons ≥48px, centre ≥64px, all tappable
+PASS 360×640: bar clears the bottom edge / home indicator
+PASS 360×640: Ayah X of Y + progress stay visible above the bar
+PASS 360×640: last line of the reader clears the bar
+PASS 1024×1366: five buttons ≥48px, centre ≥64px, all tappable
+PASS 1024×1366: bar clears the bottom edge / home indicator
+PASS 1024×1366: Ayah X of Y + progress stay visible above the bar
+PASS 1024×1366: last line of the reader clears the bar
+PASS No JS errors
+
+53/53 passed

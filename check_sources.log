@@ -1,0 +1,2 @@
+vocabulary sources by language: {"uz":{"verified":169,"pending":14,"differs":11},"ru":{"verified":166,"pending":13,"differs":15},"ar":{"verified":162,"pending":16,"differs":16},"zh":{"verified":39,"pending":2,"differs":5}}
+OK: every vocabulary word has an approved source entry (pending entries are listed in sources/vocab-sources.json).

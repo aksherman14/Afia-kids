@@ -1,0 +1,49 @@
+PASS 100+ jobs
+PASS job ids unique
+FAIL every job has 4-language title and short line — 
+PASS every job has 9–12 and 13+ text, path and subjects
+PASS every job has 3+ known tools
+PASS every related activity exists
+PASS modern jobs included (YouTuber, influencer, streamer, esports, podcaster, AI)
+PASS online jobs carry the grown-up flag
+FAIL short lines are short for ages 6–8 (≤ 16 words in English) — ['hafiz', 'muezzin']
+PASS no music or acting jobs
+PASS no face emojis on jobs, tools or categories
+FAIL activity registered for ages 6+ — 
+kids [['0cz57l9', 2], ['muwo9h4', 3], ['egb6q9q', 4], ['ruvsit0', 5], ['ja51wvt', 6], ['wrn5tmw', 7], ['ucfla54', 8], ['gzazyrr', 9], ['v10lxvr', 10], ['ek0a5q4', 11], ['ixjvpjg', 12], ['6dwkrq7', 13], ['ul24lq0', 14], ['9aqi0mj', 15], ['50mreaa', 16], ['0b3srdz', 17], ['2e8on90', 18]]
+PASS not shown to a child under 6
+PASS hidden until a parent approves it
+PASS visible after approval
+PASS Play has a "Who do I want to be?" tile
+FAIL opens the explorer with all jobs — 
+PASS category chip filters
+PASS search finds YouTuber
+FAIL 9–12 child sees the paragraph text — ← All jobs
+YouTuber / video creator
+🎙️ Media & stories
+
+A video creator, sometimes called a YouTuber, makes videos and shares them on websites such as YouTube. Good creators teach, explain or entertai
+PASS 9–12 child does not see the 13+ path box
+PASS tools listed
+PASS grown-up warning on online jobs
+PASS heart saves to dreams
+PASS Next opens another job
+PASS My dreams lists the hearted job
+PASS related activity hidden when not approved
+PASS related activity shown when approved
+PASS Help me choose ends with suggested jobs
+FAIL age 7 sees only the short line — ← All jobs
+Doctor
+🩺 Health
+
+Doctors are like body detectives. When you visit, the doctor asks questions, checks your heart, ears and throat, and sometimes asks for a test, like a blood test or an X-ray picture of your bones. Then the doctor puts the clues together to find out what is wrong and choos
+FAIL age 15 sees 13+ text, path and subjects — ← All jobs
+Doctor
+🩺 Health
+
+Becoming a doctor is one of the longest training paths of any career, so it helps to understand it early. The core of the job, as described by the US Bureau of Labor Statistics (BLS), is diagnosis and treatment: doctors take histories, examine patients, order and interpre
+PASS Uzbek child sees Uzbek title, line and tools
+PASS Uzbek child sees no English long text
+PASS Arabic view is right-to-left
+PASS no page errors
+28/35 passed

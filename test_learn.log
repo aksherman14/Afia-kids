@@ -1,0 +1,35 @@
+PASS quiz opens on Learn first cards
+PASS at most 6 cards
+PASS "I’m ready" starts the quiz
+PASS the same quiz again: no cards for facts already learned
+PASS no "skip" button for children under 8
+PASS quizreading: no answer preview cards
+PASS readpractice: no answer preview cards
+PASS historydetective: no answer preview cards
+PASS speedladder: no answer preview cards
+PASS loanword: no answer preview cards
+PASS storycheck: no answer preview cards
+PASS science quiz for 7+: guess first, no answer cards
+PASS previewed answers go to Daily Review
+PASS math starts with a worked example
+PASS then the child tries a question
+PASS no second example on the same level
+PASS a new example when the level goes up
+PASS first play of a game shows How to play
+PASS second play: no How to play
+PASS "?" opens How to play again
+PASS sudoku: How to play stays on screen with its button visible
+PASS umar: How to play stays on screen with its button visible
+PASS hanoi: How to play stays on screen with its button visible
+PASS How to play uses the game’s own instructions, not its description
+FAIL every game has How to play text in 4 languages — 
+PASS careers explorer has no game how-to
+PASS word length rises with level (3 → 4 → 5 …)
+PASS Ibrahim’s Journey: words grow with the level
+PASS Ibrahim’s Journey: no long word in the first 20 levels
+PASS Ibrahim’s Journey: no short word like "book" near level 90+
+PASS Uzbek digraphs count once (sh, ch, oʻ, gʻ)
+PASS Arabic vowel marks are not counted
+PASS every level has room for every letter
+PASS no page errors
+33/34 passed

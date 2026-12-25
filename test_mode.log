@@ -1,0 +1,22 @@
+PASS M1 index.html is the kids app
+PASS M2 kids who screen has no parent button
+PASS M3 kids who screen lists the children
+PASS M4 kids app: PIN screen sends back to who
+PASS M5 kids app: unlockParent does nothing
+PASS M6 kids app: parent pages send back to who
+PASS M7 kids app: askPin always refuses
+PASS M8 kids app: no school setup button
+PASS M9 empty kids app asks for a grown-up
+PASS M10 kids app: child feedback link on play page
+PASS M11 parents.html is the parents app
+PASS M12 parents app opens at the PIN
+PASS M13 parents app: PIN unlock opens parent tools
+PASS M14 parents app: lock returns to the PIN
+PASS M15 parents.html links its own manifest
+PASS M16 sw.js caches parents.html and serves it offline
+PASS M17 ?app=all keeps the combined app for qa suites
+PASS M19 parents app loads the Muslim 100 stories
+PASS M20 parents app marks them as a preview
+PASS M21 kids app does not load them
+PASS M18 no script errors
+all passed
