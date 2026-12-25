@@ -48,7 +48,7 @@ HTMLMediaElement.prototype.play=function(){const src=this.src||'';
    document.querySelectorAll('audio,video').forEach(m=>{if(!window.__qels.has(m)&&!m.paused&&!m.ended)k++});window.__qmax=Math.max(window.__qmax,k)})}}
  return __pl.apply(this,arguments)};
 """
-HOOK = ';window.__QAe=function(s){return eval(s)};'
+HOOK = ';window.__QAe=function(s){return eval(s)};' + Path(__file__).with_name('screentime_ack.js').read_text()
 
 
 def build_copy(tmp):

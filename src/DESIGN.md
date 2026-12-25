@@ -42,6 +42,7 @@ Legacy names (`--bg --card --pri --brass --line`) map to these.
 | Shop | `shop` (opens afiaon.com) |
 | Kids Mode | `play`, `cat {s}`, `act {id}`, `stories`, `story {id}`, `quran`, `goals` |
 | Parent PIN (6 boxes) | `pin {to}`; old-length PIN upgrade `pinnew`; reset `pinreset` |
+| Recommended screen time (acknowledged once per child and age group; `guard()` opens it) | `screentime {to,tp}` in `src/screentime.js` |
 | Child PIN (4 boxes) | `kpin {id}` from `who` |
 
 Parent views call `guard()` (PIN). Screen locks: `rec(child).ended` (+`endAt/unlockAt`) and `S.pauseAll {on,at,day}`; newer locks win in sync (`mergeLocks`). Demo family: one item per category (`demoLim()`); tests set `localStorage.llcTestFull='1'`.

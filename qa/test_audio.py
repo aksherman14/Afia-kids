@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ENGINE = sys.argv[sys.argv.index('--engine') + 1] if '--engine' in sys.argv else 'safari'
 h = (ROOT / 'index.html').read_text(encoding='utf-8')
 i = h.rfind('}</script>', 0, h.find("<script>\n(function(){if(!('serviceWorker'"))
-H2 = h[:i] + ';window.__QAe=function(s){return eval(s)};' + h[i:]
+H2 = h[:i] + ';window.__QAe=function(s){return eval(s)};' + Path(__file__).with_name('screentime_ack.js').read_text() + h[i:]
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 socketserver.TCPServer.allow_reuse_address = True

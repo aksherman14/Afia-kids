@@ -77,7 +77,7 @@ try{const s=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=u=
 window.__said=new Map();window.__rec=(l,t,hit)=>{const k=l+'\u0001'+t;const o=window.__said.get(k);if(o)o.n++;else window.__said.set(k,{l,t,hit,n:1})};
 try{const pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__qa.play++;return pl.apply(this,arguments)}}catch(e){}
 """
-HOOK = ';window.__QAe=function(s){return eval(s)};'
+HOOK = ';window.__QAe=function(s){return eval(s)};' + Path(__file__).with_name('screentime_ack.js').read_text()
 SAY_SIG = "async function say(text,lang='en',btn=null){"
 # voice coverage: record every say() line and whether a recorded clip exists for it (else device TTS)
 SAY_REC = "try{const __t=String(text).trim();if(__t&&window.__rec)window.__rec(lang||'en',__t,typeof AUD!=='undefined'&&AUD.has(clipId(lang||'en',text)))}catch(e){}"

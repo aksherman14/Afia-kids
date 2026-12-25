@@ -6,7 +6,7 @@ import re, sys, json, threading, http.server, socketserver, functools
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
-HOOK = ';window.__QAe=function(s){return eval(s)};'
+HOOK = ';window.__QAe=function(s){return eval(s)};' + Path(__file__).with_name('screentime_ack.js').read_text()
 h = (ROOT / 'index.html').read_text(encoding='utf-8')
 sw = h.find("<script>window.APPV"); i = h.rfind('}</script>', 0, sw if sw > 0 else len(h))
 HTML = h[:i] + HOOK + h[i:]
