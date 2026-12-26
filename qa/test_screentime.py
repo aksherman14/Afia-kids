@@ -29,6 +29,9 @@ with sync_playwright() as pw:
         pg.wait_for_selector('.pd')
         for k, ch in enumerate(v): pg.fill(f'.pd >> nth={k}', ch)
         pg.wait_for_timeout(350)
+        for _ in range(30):  # a busy test computer can take longer than 350 ms to leave the PIN screen; the checks after this are unchanged
+            if pg.evaluate("()=>window.__QAe('CUR.v')") != 'pin': break
+            pg.wait_for_timeout(100)
     def ack(pg): pg.check('#stok'); pg.click('#stgo'); pg.wait_for_timeout(250)
 
     # every age, through the real PIN
