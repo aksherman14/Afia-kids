@@ -137,7 +137,7 @@ G('wordgarden',{title:'Word Garden',subj:'World languages',ages:[6,18],langs:'EN
  function grade(it,v,ok){if(it.redo)return;// the second look at a missed word is practice only
   if(S.practice){if(ok)S.ok++;S.graded++;if(!ok)S.redo.push(v.en);return}
   const g=G0(),c=g.c[v.en];if(!c)return;S.graded++;c.n=(c.n||0)+1;
-  if(ok){S.ok++;c.b=Math.min(5,c.b+1);c.d=today()+WORDGARDEN_INT[c.b]}else{c.b=Math.max(0,c.b-1);c.d=today()+1;S.redo.push(v.en)}
+  if(ok){S.ok++;c.b=Math.min(5,c.b+1);c.d=today()+WORDGARDEN_INT[c.b]}else{c.b=Math.max(0,c.b-1);c.d=today()+1;S.redo.push(v.en);missWord(p,W.lang,v.en)}
   g.done=(g.done||0)+1;save();
   try{logQ(p,{act:ctx.id,q:hw(v)+' → '+W.lang,given:ok?tw(v):'?',correct:tw(v),ok,first:true})}catch(e){}}
  function finish(){if(!ctx.el.isConnected)return;

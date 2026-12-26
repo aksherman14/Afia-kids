@@ -9,6 +9,8 @@
 - Run `node qa/check_sources.js` and the browser suites in `qa/` before proposing a merge. `main` deploys live to
   families through GitHub Pages; never merge without the owner's go-ahead and passing tests.
 - Art rule: no faces; animals have closed eyes. The Islamic crescent faces up.
+- Learning order: every activity needs one place in `src/content/steps.js` (what a child needs first comes first, then easier before
+  harder). The category pages, language rooms, approvals and missions all follow it. `node qa/test_order.js` fails if one is missing.
 - Age bands: every activity needs a row in `src/content/agebands.js` (`ACT_AGE`: type and ages), or children won't see it.
   From 12 up keep at most two play games. Write stories, chapters and passages to `AGE_BANDS[].read` limits
   (`readLimitsFor(profile)`); sources and the full table are in `sources/age-bands.md`. Run `node qa/check_age_bands.js`.

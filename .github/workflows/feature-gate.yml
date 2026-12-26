@@ -1,0 +1,69 @@
+# The same checks as test-branch-gate.yml for feature branches, kept apart from it: its own group and its own results branch
+# (qa-results-feature, one commit, replaced each run). Suites run side by side in separate jobs. It never deploys and never merges.
+name: feature branch gate
+on:
+  push:
+    branches: ['feature/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: feature-branch-gate
+  cancel-in-progress: true
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [node, run_qa, a, b, c, d]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - if: matrix.part != 'node'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q playwright && playwright install --with-deps chromium
+      - run: npm install --prefix /tmp/js jsdom@24 >/dev/null
+      - name: Run this part
+        env: { NODE_PATH: /tmp/js/node_modules, PART: "${{ matrix.part }}" }
+        run: |
+          mkdir -p /tmp/out/shots; S=/tmp/out/summary-$PART.txt; : > "$S"
+          run() { name="$1"; shift; if "$@" > "/tmp/out/$name.log" 2>&1; then echo "PASS $name" >> "$S"; else echo "FAIL $name" >> "$S"; fi; }
+          case "$PART" in
+          node)
+            run test_order node qa/test_order.js
+            run check_agents python .github/scripts/check_agents.py
+            run check_sources node qa/check_sources.js
+            run check_content node qa/check_content.js
+            run check_age_bands node qa/check_age_bands.js
+            run test_mode node qa/test_mode.js
+            run test_teacher node qa/test_teacher.js index.html
+            run test_qaida node qa/test_qaida.js ;;
+          run_qa) run release_gate_run_qa python qa/run_qa.py --quick; cp qa/report-*.md /tmp/out/ 2>/dev/null || true ;;
+          *)
+            [ "$PART" = a ] && run shots_order python qa/shots_order.py /tmp/out/shots
+            n=0; for t in qa/test_*.py; do k=$(echo a b c d | cut -d' ' -f$((n % 4 + 1))); n=$((n+1)); [ "$k" = "$PART" ] || continue
+              if [ "$t" = qa/test_quran_reader.py ]; then run test_quran_reader python "$t" index.html; else run "$(basename "$t" .py)" python "$t"; fi; done ;;
+          esac
+          cat "$S"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.part }}", path: /tmp/out }
+  save:
+    needs: suite
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/out, merge-multiple: true }
+      - name: Save results to the qa-results-feature branch
+        run: |
+          cd /tmp/out && cat summary-*.txt > summary.txt && echo "commit ${GITHUB_SHA}" > COMMIT.txt
+          git init -q && git checkout -q -b qa-results-feature && git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "QA results for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" qa-results-feature
+      - name: Fail the run if any suite failed
+        run: "! grep -q '^FAIL' /tmp/out/summary.txt"

@@ -82,7 +82,7 @@ G('spelling',{title:'Spelling',subj:'Language',desc:'Build the word from letter 
  const lstFor=lg=>{const a=SP_LST[lg]||SP_LST.en;const t=age<=7?0:age<=9?1:2;return a.slice(0,t+1).flat()};
  const modeBar=()=>avail.length>1?`<div class="smodes" role="tablist">${avail.map(m=>`<button data-m="${m.id}" class="${m.id===mode?'on':''}" role="tab" aria-selected="${m.id===mode}">${esc(T(m.n))}</button>`).join('')}</div>`:'';
  const bindModes=()=>$$('[data-m]',ctx.el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;p.spMode=mode;save();sfx('tap');round()});
- const logResult=(word,lg,given,ok,first,tries)=>{try{logQ(p,{act:ctx.id,q:T({en:'Spell',uz:'Yoz',ru:'Напиши',ar:'اكتب'})+': '+word,given,correct:word,ok,first,tries});const m=miss(),k=lg+'|'+word;if(!ok)m[k]=(m[k]||0)+1;else if(m[k]){m[k]--;if(!m[k])delete m[k]}save()}catch(e){}};
+ const logResult=(word,lg,given,ok,first,tries)=>{try{logQ(p,{act:ctx.id,q:T({en:'Spell',uz:'Yoz',ru:'Напиши',ar:'اكتب'})+': '+word,given,correct:word,ok,first,tries});const m=miss(),k=lg+'|'+word;if(!ok){m[k]=(m[k]||0)+1;missWord(p,lg,word)}else if(m[k]){m[k]--;if(!m[k])delete m[k]}save()}catch(e){}};
 
  // ---- tile engine: o={word,lg,clue,model,flash,extra,fixed:Set,submit,auto,def,skill}
  function spell(o){const lg=o.lg,rtl=lg==='ar',t=toks(o.word,lg),fixed=o.fixed||new Set();let tries=0,hinted=false,done=false,showModel=!!(o.model||o.flash),msg='',skipped=false;

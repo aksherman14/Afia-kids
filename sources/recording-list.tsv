@@ -1493,3 +1493,618 @@ uz	«Keyin nima» yoki «Tahorat qadamlari»ni tanlang. Rasmlarni tartib bilan b
 uz	«Mayatnik» yoki «Qiya tekislik»ni tanla. Nima boʻlishini taxmin qil va taxminingni saqla. Keyin slayderlarni surib sinovlar oʻtkaz, har safar faqat bitta narsani oʻzgartir va xulosa qil.
 uz	«Oʻqishni boshlash»ni bosing va matnni ichingizda odatiy tezlikda oʻqing. Soʻng «Oʻqib boʻldim»ni bosing. Tinglang, yana oʻqing va orqaga qaramasdan 3 ta savolga javob bering.
 uz	«Yangi tergovni boshlash»ni bosing. Topshiriqni oʻqing va soʻzga qarang. U qayerdan kelganini aniqlang: eshitish uchun javobni bosing, keyin «Javob berish»ni bosing.
+en	Every Arabic word is one of three kinds: a noun, a verb or a particle.
+uz	Arab tilidagi har bir soʻz uch turdan biri: ism, feʼl yoki harf.
+ru	Каждое арабское слово относится к одному из трёх видов: имя, глагол или частица.
+ar	كل كلمة في العربية واحدة من ثلاثة: اسم أو فعل أو حرف.
+ar	اِسْم
+ar	فِعْل
+ar	حَرْف
+en	A noun (ism) names a person, a thing or a place. Describing words like “big” are nouns too.
+uz	Ism odam, narsa yoki joyni bildiradi. «Katta» kabi sifatlar ham arabchada ism hisoblanadi.
+ru	Имя (исм) называет человека, предмет или место. Слова вроде «большой» в арабском тоже имена.
+ar	الاسم يسمّي شخصًا أو شيئًا أو مكانًا، والصفات مثل «كبير» أسماء أيضًا.
+ar	وَلَدٌ
+ar	كِتَابٌ
+ar	كَبِيرٌ
+en	A verb (fiʿl) tells an action and when it happens.
+uz	Feʼl harakatni va uning qachon boʻlishini bildiradi.
+ru	Глагол (фи‘ль) говорит о действии и о том, когда оно происходит.
+ar	الفعل يدل على عمل وعلى زمن وقوعه.
+ar	يَشْرَبُ
+en	A particle (ḥarf) is a small word that only makes full sense next to other words.
+uz	Harf kichik soʻz boʻlib, maʼnosi boshqa soʻzlar yonida toʻliq bilinadi. Bu alifbodagi harf emas.
+ru	Частица (харф) — маленькое слово. Её смысл ясен только рядом с другими словами.
+ar	الحرف كلمة صغيرة لا يظهر معناها كاملًا إلا مع غيرها.
+ar	فِي
+ar	مِنْ
+en	Two small marks at the end of a noun are called tanween. They add an “n” sound and mean any one: a book.
+uz	Ism oxiridagi ikki kichik belgi tanvin deyiladi. U «n» tovushini qoʻshadi va «qandaydir bir» maʼnosini beradi.
+ru	Два маленьких знака в конце имени называются танвин. Они добавляют звук «н» и значат «какой-то, любой».
+ar	علامتان صغيرتان في آخر الاسم تسمّيان التنوين، تزيدان صوت النون وتدلان على أي واحد.
+ar	قَلَمٌ
+en	Add al- to the front and it becomes one we already know: the book.
+uz	Old tomoniga al- qoʻshsangiz, soʻz bizga maʼlum narsani bildiradi.
+ru	Добавь впереди аль-, и слово станет определённым: та самая, известная книга.
+ar	أضف «ال» في أول الاسم فيصير معروفًا لنا.
+ar	الكِتَابُ
+ar	القَلَمُ
+en	When al- comes in, tanween goes out. Only one mark stays at the end.
+uz	Al- kelsa, tanvin ketadi. Oxirida faqat bitta belgi qoladi.
+ru	Когда приходит аль-, танвин уходит. В конце остаётся один знак.
+ar	إذا دخلت «ال» ذهب التنوين وبقيت حركة واحدة.
+ar	بَيْتٌ
+ar	البَيْتُ
+en	Before a moon letter, you hear the l of al-.
+uz	Oy harfidan oldin al- ning «l» tovushi eshitiladi.
+ru	Перед лунной буквой «ль» в аль- слышно.
+ar	قبل الحرف القمري تُسمع لام «ال».
+ar	القَمَرُ
+ar	البَابُ
+en	Before a sun letter, you write the l but don’t say it. The next letter is doubled: ash-shams, not al-shams.
+uz	Quyosh harfidan oldin «l» yoziladi, lekin oʻqilmaydi. Keyingi harf ikkilanadi: al-shams emas, ash-shams.
+ru	Перед солнечной буквой «ль» пишем, но не читаем. Следующая буква удваивается: аш-шамс, а не аль-шамс.
+ar	قبل الحرف الشمسي تُكتب اللام ولا تُنطق، ويُشدّد الحرف الذي بعدها.
+ar	الشَّمْسُ
+ar	السَّيَّارَةُ
+en	Fourteen letters are sun letters. Your tongue makes them near the same place as l. All the others are moon letters.
+uz	Quyosh harflari oʻn toʻrtta. Ularda til «l» ga yaqin joyga tegadi. Qolganlari oy harflari.
+ru	Солнечных букв четырнадцать. Язык произносит их рядом с тем местом, где звучит «ль». Остальные лунные.
+ar	الحروف الشمسية أربعة عشر، ومخارجها قريبة من مخرج اللام، والباقي حروف قمرية.
+en	Every Arabic noun is a he word (masculine) or a she word (feminine), even things like a door or a car.
+uz	Arabchada har bir ism muzakkar (erkak jinsi) yoki muannas (ayol jinsi) boʻladi, hatto eshik va mashina ham.
+ru	Каждое арабское имя мужского или женского рода, даже «дверь» и «машина». Среднего рода нет.
+ar	كل اسم في العربية مذكر أو مؤنث، حتى الأشياء مثل الباب والسيارة.
+ar	بَابٌ
+ar	سَيَّارَةٌ
+en	Look at the end of the word. The round letter ة is the usual sign of a she word.
+uz	Soʻz oxiriga qarang. Dumaloq ة harfi odatda muannas belgisi.
+ru	Смотри на конец слова. Круглая буква ة — обычный знак женского рода.
+ar	انظر إلى آخر الكلمة، فالتاء المربوطة علامة المؤنث غالبًا.
+ar	مَدْرَسَةٌ
+ar	شَجَرَةٌ
+ar	حَقِيبَةٌ
+en	Some she words have no ة. Learn these by heart.
+uz	Baʼzi muannas soʻzlarda ة yoʻq. Ularni yod oling.
+ru	У некоторых слов женского рода нет ة. Их нужно запомнить.
+ar	بعض الأسماء المؤنثة بلا تاء مربوطة، فاحفظها.
+ar	أُمٌّ
+ar	أُخْتٌ
+ar	شَمْسٌ
+ar	يَدٌ
+en	Arabic has a special form for exactly two. You don’t even need the word “two”.
+uz	Arabchada aynan ikkita uchun alohida shakl bor. «Ikki» soʻzi ham shart emas.
+ru	В арабском есть особая форма для двух предметов. Даже слово «два» не нужно.
+ar	في العربية صيغة خاصة للاثنين، فلا نحتاج إلى كلمة «اثنان».
+ar	كِتَابَانِ
+en	Add ـَانِ (-aani) to the end. After a word like مِنَ it becomes ـَيْنِ.
+uz	Soʻz oxiriga ـَانِ (-aani) qoʻshing. مِنَ kabi soʻzdan keyin u ـَيْنِ boʻladi.
+ru	Добавь в конец ـَانِ (-аани). После слов вроде مِنَ оно становится ـَيْنِ.
+ar	أضف ـَانِ إلى آخر الاسم، وتصير ـَيْنِ بعد حرف الجر.
+ar	قَلَمَانِ
+ar	بَابَانِ
+en	If the word ends in ة, it opens into ت before the ending.
+uz	Soʻz ة bilan tugasa, u qoʻshimchadan oldin ت ga aylanadi.
+ru	Если слово кончается на ة, перед окончанием она становится ت.
+ar	إذا انتهى الاسم بتاء مربوطة فُتحت قبل العلامة.
+ar	سَيَّارَتَانِ
+en	For three or more people, many words keep their shape and add ـُونَ (-oona).
+uz	Uch va undan koʻp odam uchun koʻp soʻzlar oʻzgarmaydi, faqat ـُونَ (-uuna) qoʻshiladi.
+ru	Для трёх и более людей многие слова не меняются, а только добавляют ـُونَ (-ууна).
+ar	للثلاثة فأكثر من الناس تبقى الكلمة كما هي ونضيف ـُونَ.
+ar	مُعَلِّمٌ
+ar	مُعَلِّمُونَ
+en	This form is for men, or for men and women together.
+uz	Bu shakl erkaklar yoki erkaklar va ayollar birga boʻlgan guruh uchun.
+ru	Эта форма для мужчин или для мужчин и женщин вместе.
+ar	هذه الصيغة للرجال، أو للرجال والنساء معًا.
+ar	مُهَنْدِسُونَ
+ar	مُسْلِمُونَ
+en	After a word like مِنَ (from), ـُونَ changes to ـِينَ.
+uz	مِنَ (-dan) kabi soʻzdan keyin ـُونَ oʻrniga ـِينَ keladi.
+ru	После слова вроде مِنَ (из, от) ـُونَ меняется на ـِينَ.
+ar	بعد حرف جر مثل «مِنَ» تصير ـُونَ ـِينَ.
+ar	مِنَ المُعَلِّمِينَ
+en	For many she words, take away ة and add ـَات (-aat).
+uz	Koʻp muannas soʻzlarda ة oʻrniga ـَات (-aat) keladi.
+ru	Во многих словах женского рода ة убирают и добавляют ـَات (-аат).
+ar	في كثير من الأسماء المؤنثة نحذف التاء المربوطة ونضيف ـَات.
+ar	مُعَلِّمَةٌ
+ar	مُعَلِّمَاتٌ
+en	It works for things too, not only people.
+uz	Bu faqat odamlar emas, narsalar uchun ham ishlaydi.
+ru	Это работает и для предметов, не только для людей.
+ar	وهذا يصلح للأشياء أيضًا لا للناس فقط.
+ar	سَيَّارَاتٌ
+ar	شَجَرَاتٌ
+en	English does this too: man, men. In Arabic it is very common. The word breaks and gets a new shape.
+uz	Arabchada koʻp soʻzlarning koʻpligi soʻz ichida oʻzgaradi. Soʻz «sinib», yangi shaklga kiradi.
+ru	Как в русском «друг — друзья», только в арабском это бывает очень часто. Слово «ломается» и получает новую форму.
+ar	تنكسر الكلمة وتأخذ شكلًا جديدًا، وهذا كثير جدًا في العربية.
+ar	كُتُبٌ
+en	The main letters stay in the same order. Only the vowels and helper letters change.
+uz	Asosiy harflar oʻz tartibida qoladi. Faqat unlilar va yordamchi harflar oʻzgaradi.
+ru	Главные буквы остаются в том же порядке. Меняются только гласные и вспомогательные буквы.
+ar	تبقى الحروف الأصلية على ترتيبها وتتغير الحركات والحروف الزائدة.
+ar	أَقْلَامٌ
+ar	بُيُوتٌ
+en	There are patterns, but the best way is to learn a word and its plural together.
+uz	Qoliplari bor, lekin eng yaxshisi soʻzni koʻpligi bilan birga yodlash.
+ru	Есть образцы, но лучше всего учить слово вместе с его множественным числом.
+ar	لها أوزان، لكن الأفضل أن تحفظ الكلمة مع جمعها.
+ar	أَوْلَادٌ
+ar	صُورَةٌ
+ar	صُوَرٌ
+en	These little words stand in place of a name.
+uz	Bu kichik soʻzlar ism oʻrnida keladi.
+ru	Эти маленькие слова заменяют имя.
+ar	هذه الكلمات الصغيرة تحل محل الاسم.
+ar	أَنَا
+ar	نَحْنُ
+en	He, she and they. Because every noun is he or she, هُوَ and هِيَ are used for things too.
+uz	Har bir ism muzakkar yoki muannas boʻlgani uchun هُوَ va هِيَ narsalarga ham ishlatiladi.
+ru	Каждое имя мужского или женского рода, поэтому هُوَ и هِيَ говорят и о предметах.
+ar	كل اسم مذكر أو مؤنث، لذلك نستعمل هُوَ وهِيَ للأشياء أيضًا.
+ar	هُوَ
+ar	هِيَ
+ar	هُمْ
+en	“You” ends in -a for a boy and in -i for a girl. For a group, say أَنْتُمْ.
+uz	«Sen» oʻgʻil bolaga -a, qiz bolaga -i bilan tugaydi. Koʻpchilikka أَنْتُمْ deyiladi.
+ru	«Ты» мальчику кончается на -а, девочке на -и. Группе говорят أَنْتُمْ.
+ar	للولد أَنْتَ بالفتح وللبنت أَنْتِ بالكسر، وللجماعة أَنْتُمْ.
+ar	أَنْتَ
+ar	أَنْتِ
+ar	أَنْتُمْ
+en	Say هَذَا for a he word.
+uz	Muzakkar soʻz uchun هَذَا deng.
+ru	Со словом мужского рода говори هَذَا.
+ar	قل هَذَا مع المذكر.
+ar	هَذَا كِتَابٌ
+ar	هَذَا بَيْتٌ
+en	Say هَذِهِ for a she word.
+uz	Muannas soʻz uchun هَذِهِ deng.
+ru	Со словом женского рода говори هَذِهِ.
+ar	قل هَذِهِ مع المؤنث.
+ar	هَذِهِ سَيَّارَةٌ
+ar	هَذِهِ مَدْرَسَةٌ
+en	Did you notice? There is no word for “is”. We’ll use that in the next lesson.
+uz	Eʼtibor berdingizmi? Gapda qoʻshimcha feʼl yoʻq. Keyingi darsda shundan foydalanamiz.
+ru	Обрати внимание: глагол «есть» не нужен, как и в русском. Это пригодится в следующем уроке.
+ar	هل لاحظت؟ لا نحتاج إلى فعل في هذه الجملة، وسنستفيد من ذلك في الدرس التالي.
+ar	هَذِهِ شَجَرَةٌ
+en	Arabic can make a whole sentence with no word for “is”.
+uz	Arabchada feʼlsiz ham toʻliq gap tuzish mumkin.
+ru	В арабском можно составить целое предложение без глагола.
+ar	يمكن أن نصنع جملة كاملة بلا فعل.
+ar	البَيْتُ كَبِيرٌ
+en	First comes what we talk about, with al-. Then what we say about it, with tanween.
+uz	Avval nima haqida gapirsak, oʻsha soʻz al- bilan keladi. Keyin u haqidagi xabar tanvin bilan.
+ru	Сначала то, о чём говорим, с аль-. Потом то, что о нём сообщаем, с танвином.
+ar	أولًا ما نتحدث عنه معرّفًا، ثم الخبر عنه منوّنًا.
+ar	الكِتَابُ جَدِيدٌ
+en	A she word needs a she description, so add ة.
+uz	Muannas soʻzning xabari ham muannas boʻladi, ة qoʻshing.
+ru	К слову женского рода нужно описание женского рода: добавь ة.
+ar	المؤنث يحتاج إلى خبر مؤنث، فأضف التاء المربوطة.
+ar	السَّيَّارَةُ جَدِيدَةٌ
+ar	الفَتَاةُ جَمِيلَةٌ
+en	In Arabic the describing word comes after the noun.
+uz	Arabchada sifat ismdan keyin keladi.
+ru	В арабском прилагательное стоит после имени.
+ar	تأتي الصفة في العربية بعد الاسم.
+ar	بَيْتٌ كَبِيرٌ
+en	It copies the noun. A she word gets a she description.
+uz	U ismga moslashadi. Muannas ismga muannas sifat keladi.
+ru	Оно повторяет имя. К женскому роду — прилагательное женского рода.
+ar	وهي تتبع الاسم، فالمؤنث صفته مؤنثة.
+ar	سَيَّارَةٌ جَدِيدَةٌ
+ar	حَدِيقَةٌ جَمِيلَةٌ
+en	If the noun has al-, the description has al- too. If only the noun has it, you get a sentence.
+uz	Ismda al- boʻlsa, sifatda ham boʻladi. Faqat ismda boʻlsa, bu gap boʻladi.
+ru	Если у имени есть аль-, он есть и у прилагательного. Если только у имени, получается предложение.
+ar	إذا كان الاسم معرّفًا كانت الصفة معرّفة، وإن عُرّف الاسم وحده صارت جملة.
+ar	البَيْتُ الكَبِيرُ
+en	Most Arabic words grow from a root of three letters. ك ت ب is about writing.
+uz	Koʻp arabcha soʻzlar uch harfli ildizdan chiqadi. ك ت ب yozish haqida.
+ru	Большинство арабских слов растёт из корня в три буквы. ك ت ب — это о письме.
+ar	أكثر الكلمات العربية من جذر من ثلاثة أحرف، والجذر ك ت ب يدل على الكتابة.
+ar	كَاتِبٌ
+en	The simplest verb form means he did it: it is finished.
+uz	Feʼlning eng sodda shakli «u qildi» degani: ish tugagan.
+ru	Самая простая форма глагола значит «он сделал»: действие закончено.
+ar	أبسط صيغة للفعل تعني أنه فعل وانتهى.
+ar	شَرِبَ
+ar	فَتَحَ
+en	The form with يَ in front means he is doing it, or he does it often. The vowels inside change too.
+uz	Oldida يَ turgan shakl u hozir yoki doim qiladi degani. Ichidagi unlilar ham oʻzgaradi.
+ru	Форма с يَ впереди значит «он делает» сейчас или обычно. Гласные внутри тоже меняются.
+ar	إذا بدأ بالياء دل على أنه يفعل الآن أو عادة، وتتغير حركاته أيضًا.
+ar	يَفْتَحُ
+en	You don’t need a separate word for I or we. The first letter of the verb tells you.
+uz	«Men» yoki «biz» deb alohida aytish shart emas. Feʼlning birinchi harfi buni bildiradi.
+ru	Отдельное слово «я» или «мы» не нужно. Об этом говорит первая буква глагола.
+ar	لا نحتاج إلى ضمير منفصل، فالحرف الأول من الفعل يكفي.
+ar	أَكْتُبُ
+ar	نَكْتُبُ
+en	يَ is for he. تَ is for she, and also for you when you talk to a boy.
+uz	يَ erkak uchun. تَ ayol uchun, oʻgʻil bolaga «sen» deganda ham.
+ru	يَ — он. تَ — она, а ещё «ты», когда говоришь мальчику.
+ar	يَ للغائب، وتَ للغائبة وللمخاطب المذكر أيضًا.
+ar	يَكْتُبُ
+ar	تَكْتُبُ
+en	The last vowel of a noun can change. It shows the job of the word in the sentence.
+uz	Ismning oxirgi harakati oʻzgarishi mumkin. U soʻzning gapdagi vazifasini koʻrsatadi.
+ru	Последняя гласная имени может меняться. Она показывает роль слова в предложении.
+ar	تتغير الحركة الأخيرة للاسم لتدل على وظيفته في الجملة.
+ar	البَيْتَ
+ar	البَيْتِ
+en	The one who does the action ends in ـُ. This is called rafʿ.
+uz	Ishni bajaruvchi ـُ bilan tugaydi. Bu rafʼ deyiladi.
+ru	Тот, кто делает, кончается на ـُ. Это называется раф‘.
+ar	الذي يقوم بالفعل آخره ضمة، وهذا هو الرفع.
+ar	يَفْتَحُ الوَلَدُ البَابَ
+en	The thing the action is done to ends in ـَ. This is called naṣb.
+uz	Ish kimga yoki nimaga qaratilsa, u ـَ bilan tugaydi. Bu nasb deyiladi.
+ru	То, над чем совершают действие, кончается на ـَ. Это называется насб.
+ar	الذي وقع عليه الفعل آخره فتحة، وهذا هو النصب.
+ar	يَشْرَبُ الوَلَدُ الحَلِيبَ
+en	The third ending, ـِ, is called jarr. The next lesson is about it.
+uz	Uchinchi harakat, ـِ, jarr deyiladi. Keyingi dars shu haqida.
+ru	Третье окончание, ـِ, называется джарр. О нём следующий урок.
+ar	العلامة الثالثة الكسرة، وهذا هو الجر، وهو موضوع الدرس التالي.
+ar	فِي البَيْتِ
+en	Four small words you will meet everywhere.
+uz	Hamma joyda uchraydigan toʻrtta kichik soʻz.
+ru	Четыре маленьких слова, которые встречаются везде.
+ar	أربع كلمات صغيرة ستجدها في كل مكان.
+ar	إِلَى
+ar	عَلَى
+en	The noun after them ends in ـِ.
+uz	Ulardan keyingi ism ـِ bilan tugaydi.
+ru	Имя после них кончается на ـِ.
+ar	الاسم بعدها آخره كسرة.
+ar	إِلَى المَدْرَسَةِ
+ar	عَلَى الجَبَلِ
+en	Without al-, the ending is ـٍ. And مِنْ becomes مِنَ before al-.
+uz	Al- boʻlmasa, soʻz ـٍ bilan tugaydi. مِنْ esa al- dan oldin مِنَ boʻladi.
+ru	Без аль- окончание ـٍ. А مِنْ перед аль- читается مِنَ.
+ar	بلا «ال» تكون العلامة ـٍ، وتصير «مِنْ» «مِنَ» قبل «ال».
+ar	فِي بَيْتٍ
+ar	مِنَ البَيْتِ
+en	To say whose, put two nouns side by side. The owner comes second.
+uz	Kimniki ekanini aytish uchun ikki ismni yonma-yon qoʻying. Egasi ikkinchi keladi.
+ru	Чтобы сказать «чей», поставь два имени рядом. Владелец стоит вторым.
+ar	لنقول لمن الشيء نضع اسمين متجاورين، والمالك هو الثاني.
+ar	كِتَابُ الطَّالِبِ
+en	The first noun drops al- and tanween. It just ends in one vowel.
+uz	Birinchi ism al- va tanvinni tashlaydi. Oxirida bitta harakat qoladi.
+ru	Первое имя теряет аль- и танвин. В конце остаётся одна гласная.
+ar	الاسم الأول يترك «ال» والتنوين وتبقى حركة واحدة.
+ar	بَابُ البَيْتِ
+en	The second noun usually ends in ـِ.
+uz	Ikkinchi ism odatda ـِ bilan tugaydi.
+ru	Второе имя обычно кончается на ـِ.
+ar	الاسم الثاني مجرور دائمًا.
+ar	مِفْتَاحُ السَّيَّارَةِ
+ar	قَلَمُ المُعَلِّمِ
+en	إِنَّ comes at the start of a sentence and makes it stronger: indeed, truly.
+uz	إِنَّ gap boshida keladi va uni kuchaytiradi: albatta, haqiqatan.
+ru	إِنَّ стоит в начале предложения и усиливает его: поистине, действительно.
+ar	تأتي إِنَّ في أول الجملة لتؤكد معناها.
+ar	إِنَّ البَيْتَ كَبِيرٌ
+en	It changes the noun after it from ـُ to ـَ. The second part does not change.
+uz	U oʻzidan keyingi ismning ـُ sini ـَ ga aylantiradi. Ikkinchi qism oʻzgarmaydi.
+ru	Она меняет ـُ следующего имени на ـَ. Вторая часть не меняется.
+ar	تغيّر الاسم بعدها من الضمة إلى الفتحة، والجزء الثاني لا يتغير.
+ar	إِنَّ الكِتَابَ جَدِيدٌ
+en	A small group of nouns never takes tanween. We call them light here, because they carry fewer marks.
+uz	Bir guruh ismlar hech qachon tanvin olmaydi. Belgilari kam boʻlgani uchun ularni yengil deymiz.
+ru	Небольшая группа имён никогда не берёт танвин. Здесь мы называем их лёгкими: знаков у них меньше.
+ar	مجموعة من الأسماء لا تقبل التنوين، وتسمّى «الممنوع من الصرف».
+ar	مَدَارِسُ
+en	Which ones? Plurals shaped like مَدَارِس and مَفَاتِيح, colours like أَحْمَر, and many names, like مَكَّة.
+uz	Qaysilari? مَدَارِس va مَفَاتِيح qolipidagi koʻpliklar, أَحْمَر kabi ranglar va مَكَّة kabi koʻp nomlar.
+ru	Какие? Формы множественного числа вида مَدَارِس и مَفَاتِيح, цвета вроде أَحْمَر и многие имена, как مَكَّة.
+ar	منها الجموع على وزن مَدَارِس ومَفَاتِيح، والألوان مثل أَحْمَر، وكثير من الأعلام مثل مَكَّة.
+ar	مَفَاتِيحُ
+ar	أَحْمَرُ
+ar	مَكَّةُ
+en	After فِي a light noun ends in ـَ, not ـِ. Add al- and it is normal again.
+uz	فِي dan keyin yengil ism ـِ emas, ـَ oladi. Al- qoʻshilsa, yana odatdagidek boʻladi.
+ru	После فِي лёгкое имя кончается на ـَ, а не на ـِ. С аль- оно снова обычное.
+ar	بعد فِي يكون آخره فتحة لا كسرة، وإذا دخلت «ال» عاد إلى الكسرة.
+ar	فِي مَدَارِسَ
+ar	فِي المَدَارِسِ
+ar	قَرَأَ
+ar	ذَهَبَ
+ar	جَلَسَ
+ar	يَقْرَأُ
+ar	هَلْ
+ar	المِفْتَاحُ
+ar	مِفْتَاحٌ
+ar	الصُّنْدُوقُ
+ar	صُنْدُوقٌ
+ar	السَّيَّارَةُ
+ar	المَدْرَسَةُ
+ar	الحَقِيبَةُ
+ar	الوَلَدُ
+ar	الشَّمْسُ
+ar	الشَّجَرَةُ
+ar	الصُّورَةُ
+ar	النَّافِذَةُ
+ar	الطَّالِبُ
+ar	قَمَرٌ
+ar	بَحْرٌ
+ar	حَدِيقَةٌ
+ar	تُفَّاحَةٌ
+ar	أُمٌّ
+ar	بَيْتَانِ
+ar	مِفْتَاحَانِ
+ar	وَلَدَانِ
+ar	شَجَرَتَانِ
+ar	حَقِيبَتَانِ
+ar	مَدْرَسَتَانِ
+ar	صُورَتَانِ
+ar	تُفَّاحَتَانِ
+ar	مِنَ المُهَنْدِسِينَ
+ar	مُزَارِعُونَ
+ar	مِنَ المُزَارِعِينَ
+ar	مِنَ المُسْلِمِينَ
+ar	مُهَنْدِسَاتٌ
+ar	مُهَنْدِسَةٌ
+ar	طَالِبَاتٌ
+ar	طَالِبَةٌ
+ar	تُفَّاحَاتٌ
+ar	كُتُب
+ar	أَقْلَام
+ar	أَبْوَاب
+ar	بُيُوت
+ar	جِبَال
+ar	صَنَادِيق
+ar	مَفَاتِيح
+ar	دَفَاتِر
+ar	طُلَّاب
+ar	أَوْلَاد
+ar	حَدَائِق
+ar	حَقَائِب
+ar	صُوَر
+ar	مَدَارِس
+ar	هَذَا قَلَمٌ
+ar	هَذَا بَابٌ
+ar	هَذَا مِفْتَاحٌ
+ar	هَذِهِ حَقِيبَةٌ
+ar	هَذِهِ تُفَّاحَةٌ
+ar	هَذِهِ صُورَةٌ
+ar	السَّيَّارَةُ جَدِيدَةٌ
+ar	الحَدِيقَةُ جَمِيلَةٌ
+ar	المَدْرَسَةُ كَبِيرَةٌ
+ar	الحَقِيبَةُ صَغِيرَةٌ
+ar	البَابُ كَبِيرٌ
+ar	الصُّورَةُ جَمِيلَةٌ
+ar	البَيْتُ نَظِيفٌ
+ar	الشَّجَرَةُ كَبِيرَةٌ
+ar	المِفْتَاحُ صَغِيرٌ
+ar	المَدْرَسَةُ نَظِيفَةٌ
+ar	كِتَابٌ جَدِيدٌ
+ar	مَدْرَسَةٌ كَبِيرَةٌ
+ar	حَقِيبَةٌ صَغِيرَةٌ
+ar	بَابٌ كَبِيرٌ
+ar	صُورَةٌ جَمِيلَةٌ
+ar	بَيْتٌ نَظِيفٌ
+ar	شَجَرَةٌ كَبِيرَةٌ
+ar	مِفْتَاحٌ صَغِيرٌ
+ar	مَدْرَسَةٌ نَظِيفَةٌ
+ar	يَذْهَبُ
+ar	يَجْلِسُ
+ar	أَقْرَأُ
+ar	نَقْرَأُ
+ar	أَشْرَبُ
+ar	نَشْرَبُ
+ar	أَفْتَحُ
+ar	نَفْتَحُ
+ar	أَذْهَبُ
+ar	نَذْهَبُ
+ar	أَجْلِسُ
+ar	نَجْلِسُ
+ar	تَفْتَحُ الفَتَاةُ النَّافِذَةَ
+ar	يَقْرَأُ الطَّالِبُ الكِتَابَ
+ar	تَشْرَبُ الأُمُّ الشَّايَ
+ar	يَفْتَحُ المُعَلِّمُ الصُّنْدُوقَ
+ar	تَقْرَأُ الأُخْتُ الكِتَابَ
+ar	فِي الحَدِيقَةِ
+ar	فِي السَّيَّارَةِ
+ar	عَلَى الصُّنْدُوقِ
+ar	مِنَ المَدْرَسَةِ
+ar	فِي الحَقِيبَةِ
+ar	إِلَى البَحْرِ
+ar	كِتَابُ الطَّالِبِ
+ar	مِفْتَاحُ السَّيَّارَةِ
+ar	حَقِيبَةُ الوَلَدِ
+ar	نَافِذَةُ المَدْرَسَةِ
+ar	حَدِيقَةُ البَيْتِ
+ar	صُورَةُ القَمَرِ
+ar	إِنَّ السَّيَّارَةَ جَدِيدَةٌ
+ar	إِنَّ الحَدِيقَةَ جَمِيلَةٌ
+ar	إِنَّ المَدْرَسَةَ كَبِيرَةٌ
+ar	إِنَّ الحَقِيبَةَ صَغِيرَةٌ
+ar	إِنَّ البَابَ كَبِيرٌ
+ar	إِنَّ الصُّورَةَ جَمِيلَةٌ
+ar	إِنَّ البَيْتَ نَظِيفٌ
+ar	إِنَّ الشَّجَرَةَ كَبِيرَةٌ
+ar	صَنَادِيقُ
+ar	حَدَائِقُ
+ar	دَفَاتِرُ
+ar	أَزْرَقُ
+ar	أَبْيَضُ
+ar	فِي مَفَاتِيحَ
+ar	فِي المَفَاتِيحِ
+ar	فِي صَنَادِيقَ
+ar	فِي الصَّنَادِيقِ
+ar	فِي حَدَائِقَ
+ar	فِي الحَدَائِقِ
+ar	فِي دَفَاتِرَ
+ar	فِي الدَّفَاتِرِ
+en	go
+en	in
+en	it
+en	we
+en	me
+en	my
+en	The bird flies high.
+en	Birds sit in the tree.
+en	I read a book every day.
+en	The cat sleeps on the bed.
+en	Grandma bakes bread in the morning.
+en	I open my umbrella.
+en	The camel walks in the desert.
+en	My sister eats a red apple.
+en	Grandpa drinks tea with honey.
+en	The train goes to the big city.
+en	The plane flies above the clouds.
+en	We share the cake with friends.
+en	The bee sits on a flower.
+en	Ducks swim in the lake.
+en	My brother drinks apple juice.
+en	The lantern gives warm light.
+en	The horse runs in the field.
+en	Stars shine at night.
+en	Mother gives me a nice gift.
+en	The bear sleeps in winter.
+en	Honey is sweet and healthy.
+en	I drink milk every morning.
+en	We build a house from bricks.
+en	The fox lives in the forest.
+en	The fir tree is green all year.
+en	My father works in a tall building.
+en	We wash the grapes with water.
+en	The giraffe has a long neck.
+en	Grandma pours tea for the guests.
+uz	bu
+uz	un
+uz	oʻt
+uz	Chaqaloq tinch uxlayapti.
+uz	Bu fil katta.
+uz	Biz suv ichamiz.
+uz	Qushlar daraxt ustida oʻtiribdi.
+uz	Men har kuni kitob oʻqiyman.
+uz	Mushuk karavot ustida uxlayapti.
+uz	Buvim ertalab non yopadi.
+uz	Men soyabonimni ochaman.
+uz	Tuya choʻl boʻylab yuradi.
+uz	Singlim qizil olma yeyapti.
+uz	Bobom asal bilan choy ichadi.
+uz	Poyezd katta shaharga ketyapti.
+uz	Samolyot bulutlar ustida uchyapti.
+uz	Biz tortni doʻstlar bilan baham koʻramiz.
+uz	Ari gul ustida oʻtiribdi.
+uz	Oʻrdaklar koʻlda suzib yuribdi.
+uz	Ukam olma sharbatini ichyapti.
+uz	Fonar iliq yorugʻlik beradi.
+uz	Ot dalada chopib yuribdi.
+uz	Yulduzlar kechasi porlaydi.
+uz	Onam menga chiroyli sovgʻa beradi.
+uz	Ayiq qishda uxlaydi.
+uz	Asal shirin va foydali.
+uz	Men har kuni ertalab sut ichaman.
+uz	Biz gʻishtdan uy quramiz.
+uz	Tulki oʻrmonda yashaydi.
+uz	Archa yil boʻyi yashil turadi.
+uz	Otam baland binoda ishlaydi.
+uz	Biz uzumni suv bilan yuvamiz.
+uz	Jirafaning boʻyni uzun.
+uz	Buvim mehmonlarga choy quyadi.
+ru	он
+ru	мы
+ru	ты
+ru	ус
+ru	ум
+ru	Этот поезд быстрый.
+ru	Я люблю сыр.
+ru	Кролик ест морковь.
+ru	Этот цветок розовый.
+ru	Птицы сидят на дереве.
+ru	Я читаю книгу каждый день.
+ru	Кошка спит на кровати.
+ru	Бабушка печёт хлеб утром.
+ru	Я открываю свой зонт.
+ru	Верблюд идёт по пустыне.
+ru	Сестра ест красное яблоко.
+ru	Дедушка пьёт чай с мёдом.
+ru	Поезд едет в большой город.
+ru	Самолёт летит над облаками.
+ru	Мы делимся тортом с друзьями.
+ru	Пчела сидит на цветке.
+ru	Утки плавают в озере.
+ru	Брат пьёт яблочный сок.
+ru	Фонарь даёт тёплый свет.
+ru	Лошадь бежит по полю.
+ru	Звёзды светят ночью.
+ru	Мама дарит мне красивый подарок.
+ru	Медведь спит зимой.
+ru	Мёд сладкий и полезный.
+ru	Я пью молоко каждое утро.
+ru	Мы строим дом из кирпича.
+ru	Лиса живёт в лесу.
+ru	Ель зелёная круглый год.
+ru	Папа работает в высоком здании.
+ru	Мы моем виноград водой.
+ru	У жирафа длинная шея.
+ru	Бабушка наливает чай гостям.
+ar	لَا
+ar	القِطَّةُ تَشْرَبُ الحَلِيبَ.
+ar	أُمِّي تَقْرَأُ كِتَابًا.
+ar	البَقَرَةُ تَأْكُلُ العُشْبَ.
+ar	الكَلْبُ يَجْرِي بِسُرْعَةٍ.
+ar	أَبِي يَشْرَبُ الشَّايَ.
+ar	الطَّائِرُ يَطِيرُ عَالِيًا.
+ar	السَّمَكَةُ تَسْبَحُ بِبُطْءٍ.
+ar	النَّحْلُ يَصْنَعُ العَسَلَ.
+ar	أَنَا آكُلُ تُفَّاحَةً.
+ar	هَذَا البَالُونُ أَحْمَرُ.
+ar	هَذِهِ الشَّجَرَةُ طَوِيلَةٌ.
+ar	هَذَا البَيْتُ كَبِيرٌ.
+ar	الجَمَلُ يَحْمِلُ المَاءَ.
+ar	هَذَا الفِيلُ كَبِيرٌ.
+ar	الأَسَدُ قَوِيٌّ.
+ar	الطُّيُورُ تَجْلِسُ عَلَى الشَّجَرَةِ.
+ar	القِطَّةُ تَنَامُ عَلَى السَّرِيرِ.
+ar	الجَمَلُ يَمْشِي فِي الصَّحْرَاءِ.
+ar	أُخْتِي تَأْكُلُ تُفَّاحَةً حَمْرَاءَ.
+ar	الحِصَانُ يَجْرِي فِي الحَقْلِ.
+ar	النُّجُومُ تَلْمَعُ فِي اللَّيْلِ.
+ar	الدُّبُّ يَنَامُ فِي الشِّتَاءِ.
+ar	العَسَلُ حُلْوٌ وَمُفِيدٌ.
+ar	أَنَا أَشْرَبُ الحَلِيبَ كُلَّ صَبَاحٍ.
+ar	الثَّعْلَبُ يَعِيشُ فِي الغَابَةِ.
+en	Climb one step at a time: two letters, three letters, longer words, then whole sentences.
+en	Say each letter, then join them. Look at six words, then answer.
+uz	Pogʻonama-pogʻona koʻtariling: ikki harf, uch harf, uzunroq soʻzlar, keyin butun gaplar.
+uz	Har bir harfni ayting, keyin qoʻshib oʻqing. Olti soʻzni koʻring, keyin javob bering.
+ru	Поднимайся ступенька за ступенькой: две буквы, три буквы, длинные слова, а потом целые предложения.
+ru	Назови каждую букву, потом соедини их. Посмотри на шесть слов, потом ответь.
+ar	اصعد درجة درجة: حرفان، ثم ثلاثة أحرف، ثم كلمات أطول، ثم جمل كاملة.
+ar	انطق كل حرف ثم صِل الحروف. انظر إلى ست كلمات ثم أجب.
+en	See how Arabic works, one small step at a time: words, plurals, first sentences and word endings.
+en	Read the short cards, then answer six questions. Words you miss come back in your flashcards.
+uz	Arab tili qanday tuzilganini kichik qadamlar bilan oʻrganing: soʻzlar, koʻplik, ilk gaplar va soʻz oxirlari.
+uz	Qisqa kartalarni oʻqing, keyin olti savolga javob bering. Adashgan soʻzlaringiz kartochkalarda qaytib keladi.
+ru	Узнай, как устроен арабский, маленькими шагами: слова, множественное число, первые предложения и окончания.
+ru	Прочитай короткие карточки, потом ответь на шесть вопросов. Слова с ошибками вернутся в карточках.
+ar	تعرّف على بناء العربية خطوة خطوة: الكلمات والجمع والجمل الأولى وأواخر الكلمات.
+ar	اقرأ البطاقات القصيرة ثم أجب عن ستة أسئلة. الكلمات التي تخطئ فيها تعود في بطاقاتك.
+en	The words you missed come back here until you know them.
+en	Look at the card and say the answer to yourself. Turn it over. Did you know it?
+uz	Adashgan soʻzlaringiz ularni bilib olguningizcha shu yerda qaytib keladi.
+uz	Kartaga qarang va javobni oʻzingizga ayting. Keyin uni oʻgiring. Bilarmidingiz?
+ru	Слова, в которых была ошибка, возвращаются сюда, пока ты их не выучишь.
+ru	Посмотри на карточку и скажи ответ про себя. Переверни. Ответ был верный?
+ar	الكلمات التي أخطأت فيها تعود هنا حتى تعرفها.
+ar	انظر إلى البطاقة وقل الجواب لنفسك، ثم اقلبها. هل عرفتها؟
+en	Say each letter, then join them.
+uz	Har bir harfni ayting, keyin qoʻshib oʻqing.
+ru	Назови каждую букву, потом соедини их.
+ar	انطق كل حرف ثم صِل الحروف.
+en	Read slowly, word by word. Then read it again.
+uz	Sekin, soʻzma-soʻz oʻqing. Keyin yana bir marta oʻqing.
+ru	Читай медленно, слово за словом. Потом прочитай ещё раз.
+ar	اقرأ ببطء كلمة كلمة، ثم اقرأ مرة أخرى.

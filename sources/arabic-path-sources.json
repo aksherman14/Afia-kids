@@ -1,0 +1,519 @@
+{
+ "about": "Understand Arabic (src/content/arabicpath.js) and Reading Ladder (src/content/ladder.js): where each rule and word was checked. Lessons, examples and questions are our own words. The idea of a short step-by-step grammar road with practice came from https://malekblog.com (owner request, Dec 25 2026); nothing is copied from it. status: verified = matches the entry at ref; pending = standard form, not confirmed at a source yet.",
+ "checked": "2026-12-26",
+ "rules": {
+  "kinds": [
+   "https://en.wikipedia.org/wiki/Nahawi"
+  ],
+  "al": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "sunmoon": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "gender": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "dual": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "menpl": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives",
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "womenpl": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives",
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "broken": [
+   "https://en.wikipedia.org/wiki/Broken_plural",
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html",
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "pro": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "this": [
+   "https://dictionary.cambridge.org/us/dictionary/english-arabic/this"
+  ],
+  "nosis": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "adj": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "verbs": [
+   "https://dictionary.cambridge.org/us/dictionary/english-arabic/write",
+   "https://malekblog.com/arabic (order of topics only)"
+  ],
+  "who": [
+   "https://dictionary.cambridge.org/us/dictionary/english-arabic/write"
+  ],
+  "endings": [
+   "https://en.wikipedia.org/wiki/Nahawi",
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "jarr": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "idafa": [
+   "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives"
+  ],
+  "inna": [
+   "https://en.wikipedia.org/wiki/Nahawi"
+  ],
+  "light": [
+   "https://en.wikipedia.org/wiki/Diptote"
+  ]
+ },
+ "plurals": {
+  "كُتُب": [
+   "https://en.wikipedia.org/wiki/Broken_plural",
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html",
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "أَقْلَام": [
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html",
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "أَبْوَاب": [
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html"
+  ],
+  "بُيُوت": [
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html",
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "جِبَال": [
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html",
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "صَنَادِيق": [
+   "https://en.wikipedia.org/wiki/Broken_plural",
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "مَفَاتِيح": [
+   "https://en.wikipedia.org/wiki/Broken_plural",
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html",
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "دَفَاتِر": [
+   "https://en.wikipedia.org/wiki/Broken_plural"
+  ],
+  "طُلَّاب": [
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "أَوْلَاد": [
+   "https://learnarabicstepbystep.blogspot.com/2018/11/broken-plurals-patterns-in-arabic.html"
+  ],
+  "حَدَائِق": [
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html"
+  ],
+  "حَقَائِب": [
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html"
+  ],
+  "صُوَر": [
+   "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html"
+  ],
+  "مَدَارِس": "pending: same pattern as مَسَاجِد (mafāʿil); this word itself is not in the lists read"
+ },
+ "words": {
+  "boy": {
+   "app": "وَلَد",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/boy",
+   "dict_says": "وَلَد / طِفْل",
+   "checked": "2026-12-26"
+  },
+  "girl": {
+   "app": "فَتَاة",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/girl",
+   "dict_says": "فَتاة",
+   "checked": "2026-12-26"
+  },
+  "student": {
+   "app": "طَالِب",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/student",
+   "dict_says": "طالِب",
+   "checked": "2026-12-26"
+  },
+  "engineer": {
+   "app": "مُهَنْدِس",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/engineer",
+   "dict_says": "مُهَنْدِس",
+   "checked": "2026-12-26"
+  },
+  "farmer": {
+   "app": "مُزَارِع",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/farmer",
+   "dict_says": "مُزارِع",
+   "checked": "2026-12-26"
+  },
+  "Muslim": {
+   "app": "مُسْلِم",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/muslim",
+   "dict_says": "مُسْلِم",
+   "checked": "2026-12-26"
+  },
+  "writer": {
+   "app": "كَاتِب",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/writer",
+   "dict_says": "كاتِب",
+   "checked": "2026-12-26"
+  },
+  "garden": {
+   "app": "حَدِيقَة",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/garden",
+   "dict_says": "حَديقة",
+   "checked": "2026-12-26"
+  },
+  "big": {
+   "app": "كَبِير",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/big",
+   "dict_says": "كَبير",
+   "checked": "2026-12-26"
+  },
+  "small": {
+   "app": "صَغِير",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/small",
+   "dict_says": "صَغير",
+   "checked": "2026-12-26"
+  },
+  "new": {
+   "app": "جَدِيد",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/new",
+   "dict_says": "جَديد (sense: different from before)",
+   "checked": "2026-12-26"
+  },
+  "beautiful": {
+   "app": "جَمِيل",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/beautiful",
+   "dict_says": "جَميل",
+   "checked": "2026-12-26"
+  },
+  "clean": {
+   "app": "نَظِيف",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/clean",
+   "dict_says": "نَظيف",
+   "checked": "2026-12-26"
+  },
+  "write": {
+   "app": "يَكْتُبُ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/write",
+   "dict_says": "يَكْتُب",
+   "checked": "2026-12-26"
+  },
+  "read": {
+   "app": "يَقْرَأُ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/read",
+   "dict_says": "يَقْرَأ",
+   "checked": "2026-12-26"
+  },
+  "drink": {
+   "app": "يَشْرَبُ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/drink",
+   "dict_says": "يَشْرَب",
+   "checked": "2026-12-26"
+  },
+  "open": {
+   "app": "يَفْتَحُ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/open",
+   "dict_says": "يَفْتَح",
+   "checked": "2026-12-26"
+  },
+  "go": {
+   "app": "يَذْهَبُ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/go",
+   "dict_says": "يَذْهَب",
+   "checked": "2026-12-26"
+  },
+  "sit": {
+   "app": "يَجْلِسُ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/sit",
+   "dict_says": "يَجْلِس",
+   "checked": "2026-12-26"
+  },
+  "in": {
+   "app": "فِي",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/in",
+   "dict_says": "في",
+   "checked": "2026-12-26"
+  },
+  "on": {
+   "app": "عَلَى",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/on",
+   "dict_says": "عَلى",
+   "checked": "2026-12-26"
+  },
+  "from": {
+   "app": "مِنْ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/from",
+   "dict_says": "مِن",
+   "checked": "2026-12-26"
+  },
+  "to": {
+   "app": "إِلَى",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/to",
+   "dict_says": "إلى",
+   "checked": "2026-12-26"
+  },
+  "I": {
+   "app": "أَنَا",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/i-i",
+   "dict_says": "أنا",
+   "checked": "2026-12-26"
+  },
+  "he": {
+   "app": "هُوَ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/he",
+   "dict_says": "هُوَ",
+   "checked": "2026-12-26"
+  },
+  "she": {
+   "app": "هِيَ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/she",
+   "dict_says": "هِيَ",
+   "checked": "2026-12-26"
+  },
+  "we": {
+   "app": "نَحْنُ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/we",
+   "dict_says": "نَحْن",
+   "checked": "2026-12-26"
+  },
+  "they": {
+   "app": "هُمْ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/they",
+   "dict_says": "هُمْ / هُنَّ",
+   "checked": "2026-12-26"
+  },
+  "this": {
+   "app": "هَذَا / هَذِهِ",
+   "dict": "Cambridge English–Arabic",
+   "status": "verified",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/this",
+   "dict_says": "هَذا / هَذِه",
+   "checked": "2026-12-26"
+  },
+  "book": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/book"
+  },
+  "pen": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/pen"
+  },
+  "door": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/door"
+  },
+  "house": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/house"
+  },
+  "mountain": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/mountain"
+  },
+  "box": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/box"
+  },
+  "key": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/key"
+  },
+  "notebook": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/notebook"
+  },
+  "picture": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/picture"
+  },
+  "school": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/school"
+  },
+  "car": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/car"
+  },
+  "tree": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/tree"
+  },
+  "apple": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/apple"
+  },
+  "window": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/window"
+  },
+  "sun": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/sun"
+  },
+  "moon": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/moon"
+  },
+  "mother": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/mother"
+  },
+  "sister": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/sister"
+  },
+  "hand": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/hand"
+  },
+  "sea": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/sea"
+  },
+  "milk": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/milk"
+  },
+  "bread": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/bread"
+  },
+  "tea": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/tea"
+  },
+  "teacher": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/teacher"
+  },
+  "red": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/red"
+  },
+  "blue": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/blue"
+  },
+  "white": {
+   "status": "verified",
+   "see": "vocab-sources.json",
+   "ref": "https://dictionary.cambridge.org/us/dictionary/english-arabic/white"
+  },
+  "bag": {
+   "app": "حَقِيبَة",
+   "dict": "plural list in Tutorial on Arabic grammar (adamiturabi.github.io)",
+   "status": "verified",
+   "ref": "https://adamiturabi.github.io/arabic-tutorial-book/broken-plurals.html",
+   "dict_says": "حَقِيبَة: حَقَائِب (bag)",
+   "checked": "2026-12-26"
+  },
+  "you (boy, girl, group)": {
+   "app": "أَنْتَ / أَنْتِ / أَنْتُمْ",
+   "dict": "Cambridge English–Arabic",
+   "status": "pending",
+   "note": "Cambridge gives only \"second person pronoun\" for you; the other two were not looked up. Standard forms, waiting for a native speaker to confirm."
+  },
+  "and": {
+   "app": "وَ",
+   "dict": "Cambridge English–Arabic",
+   "status": "pending",
+   "note": "Not looked up in Cambridge yet. Standard form, waiting for confirmation."
+  },
+  "question word": {
+   "app": "هَلْ",
+   "dict": "Cambridge English–Arabic",
+   "status": "pending",
+   "note": "Not looked up in Cambridge yet. Standard form, waiting for confirmation."
+  }
+ },
+ "conjugation": {
+  "status": "pending",
+  "note": "The he-form of each present verb is verified in Cambridge. The past forms and the I, we and she forms are the regular pattern and wait for a native speaker to confirm."
+ },
+ "ladder": "Words with pictures come from the word bank (sources/vocab-sources.json). The extra two-letter words are shown without a translation. Arabic sentences are the Sentence Builder sentences with vowel marks added; the marks wait for a native speaker to confirm."
+}

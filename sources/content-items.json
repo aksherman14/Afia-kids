@@ -354,5 +354,186 @@
    "wake"
   ]
  },
- "items": {}
+ "items": {
+  "act:arabicpath": {
+   "ages": [
+    10,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Languages > Arabic room > How the language works",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Arabic_nouns_and_adjectives",
+    "https://en.wikipedia.org/wiki/Broken_plural",
+    "https://en.wikipedia.org/wiki/Diptote",
+    "https://dictionary.cambridge.org/us/dictionary/english-arabic/",
+    "sources/arabic-path-sources.json (every rule and word)"
+   ],
+   "islamic": false,
+   "bands": {
+    "8-12": {
+     "art": "art-bands/out/8-12/cat-worldlang.webp",
+     "text": {
+      "en": "See how Arabic works, one small step at a time: words, plurals, first sentences and word endings.",
+      "uz": "Arab tili qanday tuzilganini kichik qadamlar bilan oʻrganing: soʻzlar, koʻplik, ilk gaplar va soʻz oxirlari.",
+      "ru": "Узнай, как устроен арабский, маленькими шагами: слова, множественное число, первые предложения и окончания.",
+      "ar": "تعرّف على بناء العربية خطوة خطوة: الكلمات والجمع والجمل الأولى وأواخر الكلمات."
+     }
+    },
+    "12-14": {
+     "art": "art-bands/out/12-14/cat-worldlang.webp",
+     "text": {
+      "en": "See how Arabic works, one small step at a time: words, plurals, first sentences and word endings.",
+      "uz": "Arab tili qanday tuzilganini kichik qadamlar bilan oʻrganing: soʻzlar, koʻplik, ilk gaplar va soʻz oxirlari.",
+      "ru": "Узнай, как устроен арабский, маленькими шагами: слова, множественное число, первые предложения и окончания.",
+      "ar": "تعرّف على بناء العربية خطوة خطوة: الكلمات والجمع والجمل الأولى وأواخر الكلمات."
+     }
+    },
+    "14-16": {
+     "art": "art-bands/out/14-16/cat-worldlang.webp",
+     "text": {
+      "en": "See how Arabic works, one small step at a time: words, plurals, first sentences and word endings.",
+      "uz": "Arab tili qanday tuzilganini kichik qadamlar bilan oʻrganing: soʻzlar, koʻplik, ilk gaplar va soʻz oxirlari.",
+      "ru": "Узнай, как устроен арабский, маленькими шагами: слова, множественное число, первые предложения и окончания.",
+      "ar": "تعرّف على بناء العربية خطوة خطوة: الكلمات والجمع والجمل الأولى وأواخر الكلمات."
+     }
+    },
+    "16-18": {
+     "art": "art-bands/out/16-18/cat-worldlang.webp",
+     "text": {
+      "en": "See how Arabic works, one small step at a time: words, plurals, first sentences and word endings.",
+      "uz": "Arab tili qanday tuzilganini kichik qadamlar bilan oʻrganing: soʻzlar, koʻplik, ilk gaplar va soʻz oxirlari.",
+      "ru": "Узнай, как устроен арабский, маленькими шагами: слова, множественное число, первые предложения и окончания.",
+      "ar": "تعرّف على بناء العربية خطوة خطوة: الكلمات والجمع والجمل الأولى وأواخر الكلمات."
+     }
+    }
+   }
+  },
+  "act:readladder": {
+   "ages": [
+    5,
+    13
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Words & spelling > First reading, and every language room",
+   "sources": [
+    "sources/vocab-sources.json (word bank)",
+    "sources/arabic-path-sources.json (ladder notes)"
+   ],
+   "islamic": false,
+   "bands": {
+    "0-6": {
+     "art": "art/cat-language.webp",
+     "text": {
+      "en": "Climb one step at a time: two letters, three letters, longer words, then whole sentences.",
+      "uz": "Pogʻonama-pogʻona koʻtariling: ikki harf, uch harf, uzunroq soʻzlar, keyin butun gaplar.",
+      "ru": "Поднимайся ступенька за ступенькой: две буквы, три буквы, длинные слова, а потом целые предложения.",
+      "ar": "اصعد درجة درجة: حرفان، ثم ثلاثة أحرف، ثم كلمات أطول، ثم جمل كاملة."
+     }
+    },
+    "6-8": {
+     "art": "art-bands/out/6-8/cat-language.webp",
+     "text": {
+      "en": "Climb one step at a time: two letters, three letters, longer words, then whole sentences.",
+      "uz": "Pogʻonama-pogʻona koʻtariling: ikki harf, uch harf, uzunroq soʻzlar, keyin butun gaplar.",
+      "ru": "Поднимайся ступенька за ступенькой: две буквы, три буквы, длинные слова, а потом целые предложения.",
+      "ar": "اصعد درجة درجة: حرفان، ثم ثلاثة أحرف، ثم كلمات أطول، ثم جمل كاملة."
+     }
+    },
+    "8-12": {
+     "art": "art-bands/out/8-12/cat-language.webp",
+     "text": {
+      "en": "Climb one step at a time: two letters, three letters, longer words, then whole sentences.",
+      "uz": "Pogʻonama-pogʻona koʻtariling: ikki harf, uch harf, uzunroq soʻzlar, keyin butun gaplar.",
+      "ru": "Поднимайся ступенька за ступенькой: две буквы, три буквы, длинные слова, а потом целые предложения.",
+      "ar": "اصعد درجة درجة: حرفان، ثم ثلاثة أحرف، ثم كلمات أطول، ثم جمل كاملة."
+     }
+    },
+    "12-14": {
+     "art": "art-bands/out/12-14/cat-language.webp",
+     "text": {
+      "en": "Climb one step at a time: two letters, three letters, longer words, then whole sentences.",
+      "uz": "Pogʻonama-pogʻona koʻtariling: ikki harf, uch harf, uzunroq soʻzlar, keyin butun gaplar.",
+      "ru": "Поднимайся ступенька за ступенькой: две буквы, три буквы, длинные слова, а потом целые предложения.",
+      "ar": "اصعد درجة درجة: حرفان، ثم ثلاثة أحرف، ثم كلمات أطول، ثم جمل كاملة."
+     }
+    }
+   }
+  },
+  "act:flashcards": {
+   "ages": [
+    6,
+    18
+   ],
+   "langs": [
+    "en",
+    "uz",
+    "ru",
+    "ar"
+   ],
+   "placement": "Words & spelling > Words, and every language room",
+   "sources": [
+    "sources/vocab-sources.json (word bank)",
+    "sources/arabic-path-sources.json (Arabic path words)"
+   ],
+   "islamic": false,
+   "bands": {
+    "6-8": {
+     "art": "art-bands/out/6-8/cat-language.webp",
+     "text": {
+      "en": "The words you missed come back here until you know them.",
+      "uz": "Adashgan soʻzlaringiz ularni bilib olguningizcha shu yerda qaytib keladi.",
+      "ru": "Слова, в которых была ошибка, возвращаются сюда, пока ты их не выучишь.",
+      "ar": "الكلمات التي أخطأت فيها تعود هنا حتى تعرفها."
+     }
+    },
+    "8-12": {
+     "art": "art-bands/out/8-12/cat-language.webp",
+     "text": {
+      "en": "The words you missed come back here until you know them.",
+      "uz": "Adashgan soʻzlaringiz ularni bilib olguningizcha shu yerda qaytib keladi.",
+      "ru": "Слова, в которых была ошибка, возвращаются сюда, пока ты их не выучишь.",
+      "ar": "الكلمات التي أخطأت فيها تعود هنا حتى تعرفها."
+     }
+    },
+    "12-14": {
+     "art": "art-bands/out/12-14/cat-language.webp",
+     "text": {
+      "en": "The words you missed come back here until you know them.",
+      "uz": "Adashgan soʻzlaringiz ularni bilib olguningizcha shu yerda qaytib keladi.",
+      "ru": "Слова, в которых была ошибка, возвращаются сюда, пока ты их не выучишь.",
+      "ar": "الكلمات التي أخطأت فيها تعود هنا حتى تعرفها."
+     }
+    },
+    "14-16": {
+     "art": "art-bands/out/14-16/cat-language.webp",
+     "text": {
+      "en": "The words you missed come back here until you know them.",
+      "uz": "Adashgan soʻzlaringiz ularni bilib olguningizcha shu yerda qaytib keladi.",
+      "ru": "Слова, в которых была ошибка, возвращаются сюда, пока ты их не выучишь.",
+      "ar": "الكلمات التي أخطأت فيها تعود هنا حتى تعرفها."
+     }
+    },
+    "16-18": {
+     "art": "art-bands/out/16-18/cat-language.webp",
+     "text": {
+      "en": "The words you missed come back here until you know them.",
+      "uz": "Adashgan soʻzlaringiz ularni bilib olguningizcha shu yerda qaytib keladi.",
+      "ru": "Слова, в которых была ошибка, возвращаются сюда, пока ты их не выучишь.",
+      "ar": "الكلمات التي أخطأت فيها تعود هنا حتى تعرفها."
+     }
+    }
+   }
+  }
+ }
 }

@@ -76,7 +76,7 @@ const ACT_AGE={
  thennow:['L',4,7],hijri:['L',6,18],timeline:['L',7,18],whoami:['L',8,13],historydetective:['L',12,18],
  // Language
  letters:['L',3,8],syllablesteps:['L',3,6],memory:['P',3,8],soundblender:['L',4,7],teachfriend:['L',4,7],talkletters:['L',5,8],spelling:['L',5,11],wordhunt:['L',5,11],
- sentencebuilder:['L',6,11],wordsorter:['L',7,11],minicrossword:['P',7,11],dailyword:['P',9,11],wordroots:['L',9,18],
+ sentencebuilder:['L',6,11],wordsorter:['L',7,11],minicrossword:['P',7,11],dailyword:['P',9,11],wordroots:['L',9,18],readladder:['L',5,13],flashcards:['L',6,18],
  // Little ones
  beepaths:['P',2,4],shadowmatch:['P',2,5],tidybaskets:['P',2,5],bigpuzzles:['P',2,5],soundgarden:['P',2,5],guidedtoybox:['P',2,5],tiny:['P',2,5],
  huntogether:['L',2,6],feedcamel:['P',3,5],whatnext:['L',3,6],datepalmpath:['P',4,6],firstletter:['L',4,6],
@@ -97,7 +97,7 @@ const ACT_AGE={
  circuit:['L',7,13],mirrors:['L',8,14],pendulumlab:['L',10,18],buildatom:['L',11,18],balanceequation:['L',13,18],quizscience:['L',5,18],
  // World languages
  listentap:['L',2,6],languages:['L',4,18],signs:['L',4,18],wordgarden:['L',6,11],quizlang:['L',6,18],phrasebuilder:['L',8,13],
- surahdetective:['L',7,18],quranicwords:['L',8,18],loanword:['L',10,18],conversationcorner:['L',10,15],
+ surahdetective:['L',7,18],quranicwords:['L',8,18],loanword:['L',10,18],arabicpath:['L',10,18],conversationcorner:['L',10,15],
  // Quran tab
  quizquran:['L',4,18],
  qaida:['L',5,18]};// Noorani Qaida (integration thread, Dec 23): same range as the activity; it stays hidden from children until its sign-offs
