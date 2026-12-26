@@ -1,0 +1,8 @@
+PASS play home: Uzbek shows the 2027 letters, no old digraphs
+PASS letters grid: Ş with old Sh beside it
+PASS letters: 2027 note card shown
+PASS letter page: big Ş, old form beside it
+PASS audio still uses the 1995 spelling (clips)
+PASS parent setting 1995: old digraphs shown
+PASS all 68 activities open in Uzbek without errors
+7/7 passed

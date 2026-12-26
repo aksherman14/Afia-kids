@@ -1,0 +1,37 @@
+PASS test family loaded
+PASS play: no "World languages" category
+PASS play: Languages tile shows only Arabic by default
+PASS main sections exclude activities that cannot run in the app language
+PASS rooms page lists only enabled rooms
+PASS turning on Uzbek adds an Uzbek room
+PASS parent "Languages to learn" page lists rooms except the app language
+PASS parent toggle saves the room
+PASS Arabic room lists activities
+PASS Quranic Words lives in the Arabic room
+PASS Arabic room › sentencebuilder: Arabic content, no visible language switcher
+PASS Arabic room › wordgarden: Arabic content, no visible language switcher
+PASS Arabic room › phrasebuilder: Arabic content, no visible language switcher
+PASS Arabic room › languages: Arabic content, no visible language switcher
+PASS Arabic room › spelling: Arabic content, no visible language switcher
+PASS main Letters: no language tabs
+PASS main Letters: no Arabic shown
+PASS Practice: teaching cards come before the first question
+PASS Practice: (got it right first or after one miss) win shown
+PASS Sound Blender: word not spoken before the child picks
+PASS Sound Blender: 4 pictures to choose from
+PASS Uzbek letter names follow the alphabet law
+PASS Uzbek vowels include Oʻ
+PASS Russian order is the Goretsky primer order (Э late)
+PASS Arabic alif + kasra is إِ
+PASS مَوْز is a level-2 word
+PASS salam has sukun
+PASS ar room (age 7) › letters: room language, no switcher
+PASS ar room (age 7) › soundblender: room language, no switcher
+PASS ru room (age 7) › letters: room language, no switcher
+PASS ru room (age 7) › soundblender: room language, no switcher
+PASS uz room (age 7) › letters: room language, no switcher
+PASS uz room (age 7) › soundblender: room language, no switcher
+PASS Russian Sound Hunt: no impossible syllables
+PASS no JS errors during the run
+
+35/35 passed

@@ -1,0 +1,8 @@
+PASS test_order
+PASS check_agents
+PASS check_sources
+PASS check_content
+PASS check_age_bands
+PASS test_mode
+PASS test_teacher
+PASS test_qaida

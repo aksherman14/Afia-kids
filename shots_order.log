@@ -1,0 +1,104 @@
+[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+PASS phone room-arabic: no sideways scroll
+PASS phone room-arabic: buttons are big enough
+PASS phone room-arabic-ru: no sideways scroll
+PASS phone room-arabic-ru: buttons are big enough
+PASS phone cat-language: no sideways scroll
+PASS phone cat-language: buttons are big enough
+PASS phone cat-math: no sideways scroll
+PASS phone cat-math: buttons are big enough
+PASS phone path-home: no sideways scroll
+PASS phone path-home: buttons are big enough
+PASS phone path-card-en: no sideways scroll
+PASS phone path-card-en: buttons are big enough
+PASS phone path-quiz-en: no sideways scroll
+PASS phone path-quiz-en: buttons are big enough
+PASS phone path-card-uz: no sideways scroll
+PASS phone path-card-uz: buttons are big enough
+PASS phone path-quiz-uz: no sideways scroll
+PASS phone path-quiz-uz: buttons are big enough
+PASS phone path-card-ru: no sideways scroll
+PASS phone path-card-ru: buttons are big enough
+PASS phone path-quiz-ru: no sideways scroll
+PASS phone path-quiz-ru: buttons are big enough
+PASS phone path-card-ar: no sideways scroll
+PASS phone path-card-ar: buttons are big enough
+PASS phone path-quiz-ar: no sideways scroll
+PASS phone path-quiz-ar: buttons are big enough
+PASS phone path-miss: no sideways scroll
+PASS phone path-miss: buttons are big enough
+PASS phone ladder-home: no sideways scroll
+PASS phone ladder-home: buttons are big enough
+PASS phone ladder-card-en: no sideways scroll
+PASS phone ladder-card-en: buttons are big enough
+PASS phone ladder-card-uz: no sideways scroll
+PASS phone ladder-card-uz: buttons are big enough
+PASS phone ladder-card-ru: no sideways scroll
+PASS phone ladder-card-ru: buttons are big enough
+PASS phone ladder-card-ar: no sideways scroll
+PASS phone ladder-card-ar: buttons are big enough
+PASS phone ladder-two-ar: no sideways scroll
+PASS phone ladder-two-ar: buttons are big enough
+PASS phone ladder-sent-ar: no sideways scroll
+PASS phone ladder-sent-ar: buttons are big enough
+PASS phone ladder-quiz: no sideways scroll
+PASS phone ladder-quiz: buttons are big enough
+PASS phone cards-home: no sideways scroll
+PASS phone cards-home: buttons are big enough
+PASS phone cards-front: no sideways scroll
+PASS phone cards-front: buttons are big enough
+PASS phone cards-back: no sideways scroll
+PASS phone cards-back: buttons are big enough
+PASS phone: no script errors
+[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+PASS tablet room-arabic: no sideways scroll
+PASS tablet room-arabic: buttons are big enough
+PASS tablet room-arabic-ru: no sideways scroll
+PASS tablet room-arabic-ru: buttons are big enough
+PASS tablet cat-language: no sideways scroll
+PASS tablet cat-language: buttons are big enough
+PASS tablet cat-math: no sideways scroll
+PASS tablet cat-math: buttons are big enough
+PASS tablet path-home: no sideways scroll
+PASS tablet path-home: buttons are big enough
+PASS tablet path-card-en: no sideways scroll
+PASS tablet path-card-en: buttons are big enough
+PASS tablet path-quiz-en: no sideways scroll
+PASS tablet path-quiz-en: buttons are big enough
+PASS tablet path-card-uz: no sideways scroll
+PASS tablet path-card-uz: buttons are big enough
+PASS tablet path-quiz-uz: no sideways scroll
+PASS tablet path-quiz-uz: buttons are big enough
+PASS tablet path-card-ru: no sideways scroll
+PASS tablet path-card-ru: buttons are big enough
+PASS tablet path-quiz-ru: no sideways scroll
+PASS tablet path-quiz-ru: buttons are big enough
+PASS tablet path-card-ar: no sideways scroll
+PASS tablet path-card-ar: buttons are big enough
+PASS tablet path-quiz-ar: no sideways scroll
+PASS tablet path-quiz-ar: buttons are big enough
+PASS tablet path-miss: no sideways scroll
+PASS tablet path-miss: buttons are big enough
+PASS tablet ladder-home: no sideways scroll
+PASS tablet ladder-home: buttons are big enough
+PASS tablet ladder-card-en: no sideways scroll
+PASS tablet ladder-card-en: buttons are big enough
+PASS tablet ladder-card-uz: no sideways scroll
+PASS tablet ladder-card-uz: buttons are big enough
+PASS tablet ladder-card-ru: no sideways scroll
+PASS tablet ladder-card-ru: buttons are big enough
+PASS tablet ladder-card-ar: no sideways scroll
+PASS tablet ladder-card-ar: buttons are big enough
+PASS tablet ladder-two-ar: no sideways scroll
+PASS tablet ladder-two-ar: buttons are big enough
+PASS tablet ladder-sent-ar: no sideways scroll
+PASS tablet ladder-sent-ar: buttons are big enough
+PASS tablet ladder-quiz: no sideways scroll
+PASS tablet ladder-quiz: buttons are big enough
+PASS tablet cards-home: no sideways scroll
+PASS tablet cards-home: buttons are big enough
+PASS tablet cards-front: no sideways scroll
+PASS tablet cards-front: buttons are big enough
+PASS tablet cards-back: no sideways scroll
+PASS tablet cards-back: buttons are big enough
+PASS tablet: no script errors

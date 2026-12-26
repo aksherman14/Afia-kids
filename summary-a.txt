@@ -1,0 +1,3 @@
+PASS shots_order
+PASS test_accounts
+PASS test_nav

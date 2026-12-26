@@ -1,0 +1,34 @@
+PASS Uzbek room lists activities for an English child
+PASS DEF-002: no English UI string shows 2027 letters in any Uzbek-room activity
+PASS DEF-002: Uzbek content in the room still shows 2027 letters
+PASS DEF-001: Uzbek child sees no old-letter UI words in the EN room
+PASS DEF-001: Uzbek child sees no old-letter UI words in the AR room
+PASS DEF-001: Uzbek child, main Letters: UI in 2027 letters
+PASS DEF-001: parent chose 1995 spelling → nothing converted
+PASS switching from an English to an Uzbek child resets protected UI strings
+PASS DEF-001: trace guide UZ Ş has an outline but no seam inside the letter
+PASS DEF-001: trace guide UZ Ç has an outline but no seam inside the letter
+PASS DEF-001: trace guide RU Й has an outline but no seam inside the letter
+PASS DEF-001: trace guide EN A has an outline but no seam inside the letter
+PASS DEF-011: Conversation Corner listed in the EN room for age 12
+PASS DEF-011: Conversation Corner listed in the UZ room for age 12
+PASS DEF-011: Conversation Corner listed in the RU room for age 12
+PASS DEF-011: Conversation Corner listed in the AR room for age 12
+PASS DEF-011: Conversation Corner opens from the room with scene cards
+PASS DEF-011: in the Uzbek room the other person speaks Uzbek
+PASS DEF-011: no JS errors while playing Conversation Corner
+PASS DEF-011: still hidden below its age range (age 9)
+PASS DEF-011: still not in main sections
+PASS DEF-005: uz room card describes that room
+PASS DEF-005: ar room card describes that room
+PASS DEF-005: more room card describes that room
+PASS DEF-005: activity header in the room uses the room description
+PASS DEF-005: room description is in the child's UI language
+PASS DEF-004: no "Little Language Club" or "Little Club" left in the app page
+PASS DEF-004: setup welcome says AFIA Kids
+PASS DEF-004: manifest name and Home Screen label are AFIA Kids
+PASS DEF-004: Apple Home Screen title is AFIA Kids
+PASS reload keeps the child's stars and progress
+PASS no page errors in the whole run
+
+32/32 passed
