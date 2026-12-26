@@ -45,13 +45,14 @@ G('spelling',{title:'Spelling',subj:'Language',desc:'Build the word from letter 
  .sclue{text-align:center;font-size:19px;font-weight:700;margin:6px 0}.sbig{display:grid;place-items:center;margin:8px auto}.sbig .say{min-height:72px;padding:0 26px;font-size:18px}
  .slist textarea{width:100%;min-height:120px;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--line)}`);
  const p=ctx.p,lg0=ctx.lang||'en',age=p.age||(ctx.grade+6),pre=isPreReader(p),L=ctx.L,T=o=>L4(o);
- const MODES=[{id:'build',min:4,max:99,n:{en:'Build the Word',uz:'Soʻz yasa',ru:'Собери слово',ar:'ركّب الكلمة'}},
+ const MODES=[
   {id:'missing',min:4,max:9,n:{en:'Missing Letter',uz:'Tushib qolgan harf',ru:'Пропущенная буква',ar:'الحرف الناقص'}},
+  {id:'build',min:4,max:99,n:{en:'Build the Word',uz:'Soʻz yasa',ru:'Собери слово',ar:'ركّب الكلمة'}},
   {id:'listen',min:6,max:99,n:{en:'Listen & Spell',uz:'Tingla va yoz',ru:'Слушай и пиши',ar:'استمع واكتب'}},
-  {id:'list',min:6,max:99,n:{en:'My Spelling List',uz:'Mening roʻyxatim',ru:'Мой список слов',ar:'قائمتي'}},
   {id:'ladder',min:7,max:99,n:{en:'Word Ladder',uz:'Soʻz zinapoyasi',ru:'Лесенка слов',ar:'سلّم الكلمات'}},
   {id:'tricky',min:8,max:99,n:{en:'Tricky Patterns',uz:'Qiyin soʻzlar',ru:'Трудные слова',ar:'كلمات صعبة'}},
-  {id:'arw',min:9,max:99,n:{en:'Words from Arabic',uz:'Arabchadan kelgan soʻzlar',ru:'Слова из арабского',ar:'كلمات من العربية'}}];
+  {id:'arw',min:9,max:99,n:{en:'Words from Arabic',uz:'Arabchadan kelgan soʻzlar',ru:'Слова из арабского',ar:'كلمات من العربية'}},
+  {id:'list',min:6,max:99,n:{en:'My Spelling List',uz:'Mening roʻyxatim',ru:'Мой список слов',ar:'قائمتي'}}];
  const avail=MODES.filter(m=>age>=m.min&&age<=m.max);
  let mode=avail.find(m=>m.id===p.spMode)?p.spMode:'build';
  const TX={hear:{en:'Hear the word',uz:'Soʻzni tinglash',ru:'Послушать слово',ar:'استمع إلى الكلمة'},clue:{en:'Read the clue',uz:'Topishmoqni oʻqish',ru:'Прочитать подсказку',ar:'اقرأ التلميح'},

@@ -55,3 +55,15 @@ body:not(.par) #fm,body:not(.par) #fp{min-width:56px;min-height:56px;font-size:2
 Object.entries(ACT_AGE).forEach(([id,[t,lo,hi]])=>{if(ACT[id]){ACT[id].ages=[lo,hi];ACT[id].ageType=t}});
 // An activity added later without a row in ACT_AGE is hidden from children until it gets one (parents still see it).
 Object.entries(ACT).forEach(([id,a])=>{if(!ACT_AGE[id]&&a.subj!=='Quran'){a.ages=[99,99];a.ageMissing=true}});
+
+// ================= LEARNING ORDER (owner request, Dec 25 2026) =================
+// Every activity is registered by now: put them in the order of content/steps.js (approvals, missions, catalog, next activity).
+applyLearningOrder(ACT);
+// the lists inside sections: life stories by time, duas by the day, little ones' cards, sports, jobs children meet youngest first
+sortBySeq(STORIES,[...ERAS.flatMap(e=>{const xs=STORIES.filter(s=>s.era===e).map(s=>s.id);return[...STORY_SEQ.filter(id=>xs.includes(id)),...xs.filter(id=>!STORY_SEQ.includes(id))]})]);
+sortBySeq(DUAS,DUA_SEQ);sortBySeq(TCARDS,TCARD_SEQ);sortBySeq(SPORTS,SPORT_SEQ);
+if(typeof JOBS!=='undefined'){const at=new Map(JOBS.map((j,i)=>[j,i]));JOBS.sort((a,b)=>jxMin(a.id)-jxMin(b.id)||at.get(a)-at.get(b))}
+css('stepcss',`.stph{display:flex;align-items:center;gap:12px;margin:22px 0 10px;scroll-margin-top:12px}.stph .no{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:var(--onpri);font-weight:900;font-size:17px}.stph h2{margin:0;flex:1}.stph .cnt{font-size:14px;color:var(--mut);font-weight:700}
+.road{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:10px 0 6px}.roadl{display:flex;gap:6px;flex-wrap:wrap}.roadl button{flex:1 1 130px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;padding:6px 10px;display:flex;align-items:center;gap:8px;text-align:start;cursor:pointer}
+.roadl .no{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--brass);font-size:14px;font-weight:900}.roadl .full .no{background:var(--pri);border-color:var(--pri);color:var(--onpri)}.roadl .here{border-color:var(--brass);box-shadow:0 0 0 2px var(--brass)}
+.roadn{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}.roadn .btn{min-height:56px}`);

@@ -109,7 +109,7 @@ G('signs',{title:'Sign Language',subj:'World languages',ages:[2,18],langs:'ASL',
  const credit=()=>`<p class="sgcr"${langAttr()}>${esc(T(SIGN_CREDIT))}</p>`;
  const fin=(first,next,skill)=>{save();ctx.win(T(TX.win),first,next,skill||'sign language')};
  // ---------- menu ----------
- const MODES_BY=[['learn','count'],['abc','nums','name','match','words','learn','review'],['read','phr','cul','abc','nums','name','review']];
+ const MODES_BY=[['learn','count'],['abc','nums','name','learn','words','match','review'],['abc','nums','name','read','phr','cul','review']];// alphabet first, then numbers, names, signs
  const MICON={learn:hsImg('B'),count:hsImg('5'),abc:hsImg('A'),nums:hsImg('3'),name:hsImg('L'),match:hsImg('C'),words:hsImg('W'),read:hsImg('R'),phr:hsImg('Y'),cul:hsImg('F'),review:hsImg('O')};
  function menu(){clear();const nd=dueKeys().length;
   el.innerHTML=`<div class="sgw"><h2 style="margin:4px 0 8px">${esc(T({en:'Sign Language',uz:'Imo-ishora tili',ru:'Язык жестов',ar:'لغة الإشارة'}))} <small style="color:var(--mut)">ASL</small></h2>

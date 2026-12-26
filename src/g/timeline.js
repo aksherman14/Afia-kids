@@ -158,7 +158,7 @@ function tlCss(){ordCss();css('tlcss2',`.tlv{position:relative;max-width:620px;m
 G('timeline',{title:'Timeline',subj:'History',desc:'Put events in order: daily steps, the Seerah and Islamic history.',run(ctx){
  tlCss();const st=tlSt(ctx),lang=curLang(),pre=!!ctx.pre,L=Math.max(0,Math.min(3,ctx.L|0)),g=prog(ctx.p,'timeline');
  const speakOn=pre||L<=1,big=pre||(L===0&&tier(ctx,3)===0);
- const modes=()=>[{id:'order',n:TLX.order},{id:'first',n:L===0?TLX.first0:TLX.first},
+ const modes=()=>[{id:'first',n:L===0?TLX.first0:TLX.first},{id:'order',n:TLX.order},
   ...(L>=1?[{id:'era',n:TLX.era,lock:L>=2||ctx.lvl>=4?0:4}]:[]),...(L>=2?[{id:'place',n:TLX.place,lock:L>=3||ctx.lvl>=4?0:4}]:[]),
   ...(L>=2||ctx.teen?[{id:'streak',n:TLX.streak}]:[])];
  if(!st.mode||!modes().some(m=>m.id===st.mode&&!m.lock))st.mode=L===0&&(pre||ctx.lvl<=5)?'first':'order';

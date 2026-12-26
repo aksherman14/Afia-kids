@@ -146,8 +146,8 @@ G('languages',{title:'Language Explorer',subj:'World languages',ages:[2,18],lang
  // ---------- menu ----------
  function modes(){const cyrLat=['latin','cyr'].includes(LI(lg).type);
   if(band===0)return['tap','hello','count'];
-  if(band===1)return['abc','tap','match','trace','hello','review','count'];
-  return['read','hear','build',...(cyrLat?['spell']:[]),'review','abc','trace','match']}
+  if(band===1)return['abc','trace','tap','match','hello','count','review'];
+  return['abc','trace','read','match','hear',...(cyrLat?['spell']:[]),'build','review']}// letters first, then reading, words, phrases
  function menu(){clear();stopSpeak();const nd=dueKeys().length;
   el.innerHTML=`<div class="wlw"><div class="wlh">${lock?'<span></span>':`<button class="wlb" data-chg>‹ ${esc(T(TX.change))}</button>`}<b${D(lg)} style="font-size:26px">${esc(LI(lg).self)}</b><span></span></div>
   <div class="wlm ${pre?'pre':''}">${modes().map(m=>`<button data-m="${m}">${ico(m)}<span>${esc(T(m==='abc'&&lg==='zh'?TX.abczh:TX[m]))}</span>${m==='review'&&nd?`<span class="due">${nd} ${esc(T(TX.due))}</span>`:''}</button>`).join('')}</div></div>`;

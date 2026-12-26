@@ -84,9 +84,9 @@ function rec(p,key=dayKey(p)){S.days[key]=S.days[key]||{};const r=S.days[key][p.
 
 // ---------- activity registry ----------
 const ACT={};// id -> {title,kind,subj,desc,langs,run}
-const SUBJ_ORDER=['Little ones','Action','Math','Logic','Language','Reading','Science','History','Geography','Money','Coding','World languages'];
+const SUBJ_ORDER=SUBJ_LEARN;// learning order: content/steps.js
 // older children see reading, language and math first (owner review, Dec 22 2026)
-const subjOrderFor=p=>{const g=p&&+p.age;return g>=12?['Reading','Language','Math','World languages','Science','History','Geography','Coding','Logic','Money','Action','Little ones']:g>=8?['Reading','Math','Language','Science','World languages','History','Geography','Coding','Logic','Money','Action','Little ones']:SUBJ_ORDER};
+const subjOrderFor=p=>p&&+p.age>=8?SUBJ_LEARN8:SUBJ_ORDER;
 const ageLabel=a=>{const[lo,hi]=a.ages||[3,99];return hi>=99?`Ages ${lo}+`:`Ages ${lo}–${hi}`};
 const CORE_SUBJ=['Math','Reading','Language','Science'];
 function allowed(p,id){if(p.role==='parent')return true;if(!p.apInit)return true;return !!p.ap[id]}
@@ -617,7 +617,7 @@ const DEMO_NOTE=()=>`<div class="demon"><span${langAttr()}>${esc(L4({en:'Preview
 function visibleFor(p){const r=visibleFor0(p);return demoLim()?firstPer(r):r}
 function visibleFor0(p){if(p.range){const[lo,hi]=p.range;return Object.entries(ACT).filter(([id,a])=>{const[a1,a2]=a.ages||[3,99];return !a.hidden&&a.subj!=='Quran'&&a.subj!=='World languages'&&a1<=hi&&a2>=lo})}return Object.entries(ACT).filter(([id,a])=>!a.hidden&&a.subj!=='Quran'&&mainOK(p,a)&&(p.role==='parent'||(allowed(p,id)&&fitsAge(p,a))||(p.starred||[]).includes(id)))}
 // activities in room r that this profile may open (age + parent approval, like the main sections)
-function roomItems(p,r){const out=roomItems0(p,r);return demoLim()?out.slice(0,1):out}
+function roomItems(p,r){const out=flatSteps(ROOM_STEPS,roomItems0(p,r));return demoLim()?out.slice(0,1):out}
 function roomItems0(p,r){return Object.entries(ACT).filter(([id,a])=>inRoom(id,a,r)&&(p.range?(()=>{const[lo,hi]=p.range,[a1,a2]=a.ages||[3,99];return a1<=hi&&a2>=lo})():(p.role==='parent'||(allowed(p,id)&&fitsAge(p,a))||(p.starred||[]).includes(id))))}
 function viewer(){const p=P();const ui=SES.ui.play=SES.ui.play||{};if(p.role==='parent'){const ks=S.profiles.filter(x=>x.role==='child');if(ui.as===undefined&&ks.length)ui.as='kids';if(ui.as==='kids'&&ks.length){const ag=ks.map(k=>k.age);return{...p,range:[Math.min(...ag)-1,Math.max(...ag)+1],starred:p.starred}}if(ui.as){const k=byId(ui.as);if(k)return k}}return p}
 const STAR_O='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
@@ -670,19 +670,28 @@ VIEWS.rooms=app=>{const p=P();if(!p)return go('who',{},false,true);const v=viewe
  <div class="cats">${rms.map(r=>{const R=roomOf(r),n=roomItems(v,r).length;return `<button class="catt" data-room="${r}" style="--tint:#E5DFE3"><span class="mot" style="font-size:${R.b.length>2?18:24}px;font-weight:900;display:grid;place-items:center"${r==='ar'?' lang="ar"':''}>${esc(R.b)}</span><b${langAttr()}>${esc(L4(R.n))}</b><small${langAttr()}>${esc(L4(R.d))}</small><span class="tag"${langAttr()}>${esc(nAct(n))}</span></button>`}).join('')||`<div class="empty"${langAttr()}>${esc(L4({en:'No language rooms are turned on. Ask a parent.',uz:'Til xonalari yoqilmagan. Ota-onangizdan soʻrang.',ru:'Языковые комнаты не включены. Попроси родителей.',ar:'لم تُفعَّل غرف اللغات. اطلب من والديك.'}))}</div>`}</div>`;
  $$('[data-room]',app).forEach(b=>b.onclick=()=>go('room',{r:b.dataset.room}));bindCrumbs(app,CR)};
 VIEWS.room=(app,{r})=>{const p=P();if(!p)return go('who',{},false,true);const v=viewer();const R=roomOf(r);if(!R||!roomsOf(v).includes(r))return go('rooms',{},false,true);
- const items=roomItems(v,r);const CR=[[L4(NAVN.play),'play'],[L4(NAVN.rooms),'rooms'],[L4(R.n),'room',{r}]];
- app.innerHTML=`${crumbs(CR)}<h1${langAttr()}>${esc(L4(R.n))}</h1><p class="muted"${langAttr()}>${esc(L4(R.d))}</p><div class="grid${items.length>=10?' many':''}${SES.parent?'':' kidc'}">${items.map(([id,a])=>roomCard(v,id,a,r)).join('')||'<div class="empty">Nothing here for this age yet.</div>'}</div>`;
+ const items=roomItems(v,r),groups=stepGroups(ROOM_STEPS,items),tried=g=>g.items.filter(([id])=>roomTried(v,id,r)).length;const CR=[[L4(NAVN.play),'play'],[L4(NAVN.rooms),'rooms'],[L4(R.n),'room',{r}]];
+ app.innerHTML=`${crumbs(CR)}<h1${langAttr()}>${esc(L4(R.n))}</h1><p class="muted"${langAttr()}>${esc(L4(R.d))}</p>${roadBar(v,r,groups)}${groups.map((g,i)=>`${groups.length>1?stepHead(i,g,'rs'+i,tried(g)):''}<div class="grid${items.length>=10?' many':''}${SES.parent?'':' kidc'}">${g.items.map(([id,a])=>roomCard(v,id,a,r)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
+ $$('[data-rs]',app).forEach(b=>b.onclick=()=>{const t=$('#'+b.dataset.rs,app);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});if($('#rdnx',app))$('#rdnx',app).onclick=()=>openAct($('#rdnx',app).dataset.id,{room:r});
  $$('.act .go',app).forEach(b=>b.onclick=()=>openAct(b.dataset.id,{room:r}));bindCrumbs(app,CR)};
+// ---------- learning steps (content/steps.js) ----------
+const stepHead=(i,g,id,n)=>`<div class="stph" id="${id}"><span class="no" aria-hidden="true">${i+1}</span><h2${langAttr()}>${esc(L4(g.t))}</h2>${n==null?'':`<span class="cnt"${langAttr()}>${n} / ${g.items.length}</span>`}</div>`;
+// has this child opened and finished at least one round of it in this room? (reads saved progress only)
+function roomTried(p,id,r){const g=progR(p,id+'@'+r);if(g.lvl>1||g.n>0)return true;if(id==='arabicpath')return !!(p.arp&&Object.keys(p.arp.done||{}).length);if(id==='qaida')return !!(p.qd&&Object.keys(p.qd.done||{}).length);if(id==='readladder')return !!(p.rlad&&p.rlad[r]&&Object.keys(p.rlad[r].done||{}).length);
+ const a=ACT[id];return !!(a&&(a.noLevel||a.kind==='quiz')&&S&&Object.values(S.days||{}).some(d=>d&&d[p.id]&&d[p.id].acts&&d[p.id].acts[id]))}
+// the whole road of a language on one page: every step, where the child is, and the next thing to open
+function roadBar(p,r,groups){if(groups.length<2)return'';const kid=p.role==='child';const st=groups.map(g=>g.items.filter(([id])=>roomTried(p,id,r)).length);let at=-1,nx=null;groups.some((g,i)=>g.items.some(([id])=>{if(!roomTried(p,id,r)){at=i;nx=id;return true}}));
+ return `<div class="road"><div class="roadl">${groups.map((g,i)=>`<button type="button" data-rs="rs${i}" class="${st[i]===g.items.length?'full':''} ${kid&&i===at?'here':''}"><span class="no">${st[i]===g.items.length?'✓':i+1}</span><span${langAttr()}>${esc(L4(g.t))}</span></button>`).join('')}</div>${kid&&nx?`<div class="roadn"><span${langAttr()}>${esc(L4({en:'Next for you:',uz:'Keyingisi:',ru:'Дальше для тебя:',ar:'التالي لك:'}))} <b>${esc(aT(nx))}</b></span><button class="btn pri" id="rdnx" data-id="${nx}"${langAttr()}>${esc(L4({en:'Open',uz:'Ochish',ru:'Открыть',ar:'افتح'}))}</button></div>`:''}</div>`}
 function roomCard(v,id,a,r){const g=progR(v,id+'@'+r),kid=!SES.parent&&P()&&P().role!=='parent';
  return `<div class="act"><button class="go" data-id="${id}"><span class="mot">${actIcon(id,a)}</span><b${langAttr()}>${esc(aT(id,a))}</b><small${langAttr()}>${esc(aD(id,a,r))}</small><span class="meta">${kid?'':`<span class="tag">${ageLabel(a)}</span>`}${a.kind!=='quiz'&&!a.noLevel&&!isPreReader(P())?`<span class="tag lv"${langAttr()}>${esc(lvlWord())} ${g.lvl}</span>`:''}</span></button></div>`}
 VIEWS.cat=(app,{s})=>{
  const p=P();if(!p)return go('who',{},false,true);const v=viewer();const ui=SES.ui.play||{};
  const items=visibleFor(v).filter(([,a])=>a.subj===s);
- const groups=[[L4({en:'Games',uz:'Oʻyinlar',ru:'Игры',ar:'ألعاب'}),items.filter(([,a])=>a.kind!=='lesson'&&a.kind!=='quiz')],[L4({en:'Practice',uz:'Mashq',ru:'Тренировка',ar:'تدريب'}),items.filter(([,a])=>a.kind==='lesson')],[L4({en:'Quizzes',uz:'Testlar',ru:'Тесты',ar:'اختبارات'}),items.filter(([,a])=>a.kind==='quiz')]].filter(([,x])=>x.length);
+ const groups=stepGroups(SEC_STEPS[s],items);const stepH=groups.length>1;
  const kidC=!SES.parent;const CR=[[L4(NAVN.play),'play'],[catN(s),'cat',{s}]];
  app.innerHTML=`${crumbs(CR)}<h1${langAttr()}>${esc(catN(s))}</h1><p class="muted"${langAttr()}>${esc(catD(s))}${v!==p?` · showing what ${ui.as==='kids'?'your children’s ages':esc(v.name)} see${ui.as==='kids'?'':'s'}`:''}</p>${demoLim()?DEMO_NOTE():''}
- ${items.length>=10&&groups.length>1?`<nav class="cjump" aria-label="Jump to">${groups.map(([t,x],i)=>`<a href="#cg${i}" data-cj="cg${i}"${langAttr()}>${esc(t)} (${x.length})</a>`).join('')}</nav>`:''}
- ${groups.map(([t,x],i)=>`${groups.length>1?`<div class="sec" id="cg${i}"><h2${langAttr()}>${esc(t)}</h2></div>`:''}<div class="grid${items.length>=10?' many':''}${kidC?' kidc':''}">${x.map(([id,a])=>card(id,a)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
+ ${items.length>=10&&groups.length>1?`<nav class="cjump" aria-label="Jump to">${groups.map((g,i)=>`<a href="#cg${i}" data-cj="cg${i}"${langAttr()}>${i+1}. ${esc(L4(g.t))}</a>`).join('')}</nav>`:''}
+ ${groups.map((g,i)=>`${stepH?stepHead(i,g,'cg'+i):''}<div class="grid${items.length>=10?' many':''}${kidC?' kidc':''}">${g.items.map(([id,a])=>card(id,a)).join('')}</div>`).join('')||'<div class="empty">Nothing here for this age yet.</div>'}`;
  bindCards(app,()=>VIEWS.cat(app,{s}));bindCrumbs(app,CR);
  $$('[data-cj]',app).forEach(b=>b.onclick=e=>{e.preventDefault();const t=$('#'+b.dataset.cj,app);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 };

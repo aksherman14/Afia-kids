@@ -66,7 +66,7 @@ G('foodchain',{title:'Food Chain',subj:'Science',desc:'Build food chains and see
  const roleTxt=r=>L4(FC_ROLE[r]||{});
  const modeList=()=>L===0?['build','missing',...(ctx.lvl>=11?['odd']:[])]:L===1?['build','missing','odd','roles']:['build','roles','web','energy'];
  if(st.mode!=='mix'&&!modeList().includes(st.mode))st.mode='mix';
- const chips=()=>oChips([{id:'mix',n:FCX.mix},...modeList().map(id=>({id,n:FCX[id]}))],st.mode);
+ const chips=()=>oChips([...modeList().map(id=>({id,n:FCX[id]})),{id:'mix',n:FCX.mix}],st.mode);
  // Pool by band and level: short chains first; the top third of levels adds the next band's chains. No repeats until the pool is used up.
  const pool=()=>{const t=tier(ctx,3);let p=[...FOOD_CHAINS[L]];
   if(L===0)p=t===0?p.filter(c=>c.items.length===3):t===1?p:p.concat(FOOD_CHAINS[1].filter(c=>c.items.length<=4));

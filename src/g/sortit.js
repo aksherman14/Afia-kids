@@ -96,7 +96,7 @@ G('sortit',{title:'Sort It!',subj:'Logic',ages:[2,6],desc:'Sort stickers into ba
  const COLS=['red','yellow','green','white','brown'],KINDS=['fruit','animal','toy','go','plant','food'];
  const byKind=k=>sortit_ITEMS.filter(i=>i[1]===k),byCol=c=>sortit_ITEMS.filter(i=>i[2]===c);
  const vennOK=age>=5;
- const MODES=['mix','sort','odd',...(vennOK?['venn']:[])];
+ const MODES=['sort','odd',...(vennOK?['venn']:[]),'mix'];
  let mode=MODES.includes(p.sortitMode)?p.sortitMode:'mix',rnd=0,cur=null,mistakes=0,sel=null;
  const ICON={mix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h4l8 10h4M4 17h4l2.5-3M13.5 10L16 7h4M18 5l2 2-2 2M18 15l2 2-2 2"/></svg>',
   sort:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11h9l-1.5 8h-6zM13 11h9l-1.5 8h-6z"/><circle cx="6.5" cy="6" r="2"/><path d="M15.5 4l2 4h-4z"/></svg>',

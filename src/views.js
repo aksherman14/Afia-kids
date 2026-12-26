@@ -63,7 +63,7 @@ VIEWS.quran=function(app){
  $$('.seg button',app).forEach(b=>{b.classList.toggle('on',b.dataset.t===ui.tab);b.onclick=()=>{ui.tab=b.dataset.t;VIEWS.quran(app)}});$('#gdu').onclick=()=>go('duas');if($('#grd'))$('#grd').onclick=()=>go('reader');if($('#rdc'))$('#rdc').onclick=()=>go('reader',{n:rpos.n,i:rpos.i});
  const qb=$('#qb');
  if(ui.tab==='qs'){qb.innerHTML=`<div class="card"><h3>${V4('Quran questions','Qurʼon savollari','Вопросы о Коране','أسئلة عن القرآن')}</h3><p class="muted">${V4('Questions about the Quran — its surahs, its history and its meanings. No games are made from the ayahs themselves.','Qurʼon haqida savollar — suralari, tarixi va maʼnolari. Oyatlarning oʻzidan oʻyin qilinmaydi.','Вопросы о Коране — его сурах, истории и смыслах. Из самих аятов игры не делаются.','أسئلة عن القرآن: سوره وتاريخه ومعانيه. لا تُصنع ألعاب من الآيات نفسها.')}</p><p class="small muted">${BAND[bandOf(p.grade)]}</p><button class="btn pri" id="sq">${V4('Start questions','Savollarni boshlash','Начать вопросы','ابدأ الأسئلة')}</button></div>`;$('#sq').onclick=()=>openAct('quizquran');return}
- const items=Object.entries(p.quran).map(([n,v])=>({s:SURAHS[n-1],...v}));
+ const items=Object.entries(p.quran).map(([n,v])=>({s:SURAHS[n-1],...v})).sort((a,b)=>surahLearnRank(a.s.n)-surahLearnRank(b.s.n));
  if(ui.tab==='mem'){
   const due=items.filter(x=>x.st==='memorized'&&x.due<=today),learning=items.filter(x=>x.st==='learning'),mem=items.filter(x=>x.st==='memorized');
   qb.innerHTML=`<div class="card" id="sess"></div>

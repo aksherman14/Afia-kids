@@ -185,8 +185,8 @@ VIEWS.psurahs=(app,{pid})=>{if(!guard(app))return;const k=byId(pid);if(!k)return
  app.innerHTML=`<h1 class="ttl">Quran surahs</h1><p class="muted">Choose the surahs ${esc(shortName(k))} learns. Only these show in ${esc(shortName(k))}’s Quran reader.</p>
  <input type="search" id="psq" placeholder="Search: name, number or Arabic" value="${esc(ui.q)}"><p class="small" style="margin:10px 0"><span class="tag lv" id="psn"></span></p><div id="psl"></div>`;
  const row=s=>`<label class="qchk"><input type="checkbox" data-qs="${s.n}" ${k.quran[s.n]?'checked':''}><span class="qn">${s.n}</span><span class="nm">${esc(s.name)}</span><span class="ar" dir="rtl" lang="ar">${SURAH_AR[s.n-1]}</span></label>`;
- const dl=()=>{const hit=SURAHS.filter(s=>rdSurahHit(s,ui.q));const am=hit.filter(s=>s.n>=78),ot=hit.filter(s=>s.n<78);$('#psn').textContent=Object.keys(k.quran).length+' approved';
-  $('#psl').innerHTML=(am.length?`<h2 class="sub2">Juz ʿAmma</h2>${am.map(row).join('')}`:'')+(ot.length?`<h2 class="sub2">All other surahs</h2>${ot.map(row).join('')}`:'')||'<div class="empty">No surahs match.</div>';
+ const dl=()=>{const hit=SURAHS.filter(s=>rdSurahHit(s,ui.q));const am=hit.filter(s=>s.n>=78||s.n===1).sort((a,b)=>surahLearnRank(a.n)-surahLearnRank(b.n)),ot=hit.filter(s=>s.n<78&&s.n!==1);$('#psn').textContent=Object.keys(k.quran).length+' approved';
+  $('#psl').innerHTML=(am.length?`<h2 class="sub2">Start here: Al-Fatihah, then from An-Nas back to An-Naba</h2>${am.map(row).join('')}`:'')+(ot.length?`<h2 class="sub2">All other surahs</h2>${ot.map(row).join('')}`:'')||'<div class="empty">No surahs match.</div>';
   $$('[data-qs]',app).forEach(c=>c.onchange=()=>{const n=c.dataset.qs,it=k.quran[n];
    if(c.checked){k.quran[n]={st:'learning',done:0,step:0,due:null};k.qSet=true;save();$('#psn').textContent=Object.keys(k.quran).length+' approved';return}
    const rm=()=>{delete k.quran[n];k.qSet=true;save();$('#psn').textContent=Object.keys(k.quran).length+' approved'};

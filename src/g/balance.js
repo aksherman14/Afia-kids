@@ -91,6 +91,7 @@ G('balance',{title:'Balance Scale',subj:'Math',desc:'Find the mystery weight tha
  if(ag>=8||ctx.L>=1)modes.push(['heavy',BT.heavy]);
  if(ag>=9||ctx.L>=2)modes.push(['moves',BT.moves],['khw',BT.khw]);
  if(ag>=10||ctx.L>=2)modes.push(['mobile',BT.mobile]);
+ {const BO=['heavy','scale','bag','market','shape','moves','khw','mobile','daily'];modes.sort((a,b)=>BO.indexOf(a[0])-BO.indexOf(b[0]))}// compare first, then find the weight, then equations
  let mode=(p.gm&&p.gm.balance)||'scale';if(!modes.some(m=>m[0]===mode))mode='scale';
  const head=()=>tbModeBar(ctx,'balance',modes,mode);
  const bindHead=()=>tbBindModes(ctx,'balance',m=>{mode=m;round()});

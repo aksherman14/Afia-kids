@@ -86,7 +86,7 @@ G('patterns',{title:'Pattern Builder',subj:'Logic',desc:'Spot the rule and conti
  const rng=s=>()=>{s=s+0x6D2B79F5|0;let x=Math.imul(s^s>>>15,1|s);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
  const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h|0};
  const speak=s=>{if(!p.muted)say(s,lang)};
- const MODES=[['mix',0],['shapes',0],['day',0,9],['tiles',5],['numbers',6],['grid',7],['star',8],['maker',0],['daily',5]].filter(m=>age>=m[1]&&age<=(m[2]||99)&&!(m[0]==='numbers'&&pre)).map(m=>m[0]);
+ const MODES=[['shapes',0],['day',0,9],['tiles',5],['numbers',6],['grid',7],['star',8],['mix',0],['maker',0],['daily',5]].filter(m=>age>=m[1]&&age<=(m[2]||99)&&!(m[0]==='numbers'&&pre)).map(m=>m[0]);
  let mode=MODES.includes(p.ptMode)?p.ptMode:'mix',tries=0,cur='',daily=false;
  // ---------- drawing ----------
  const SH={c:'<circle cx="20" cy="20" r="15"/>',s:'<rect x="6" y="6" width="28" height="28" rx="4"/>',t:'<path d="M20 5l16 29H4z"/>',d:'<path d="M20 3l17 17-17 17L3 20z"/>'};

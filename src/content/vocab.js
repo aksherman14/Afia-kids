@@ -178,7 +178,7 @@ const VOCAB_SACRED=[
  vocW('🕋','kaaba','Kaaba','Kaʼba','Кааба','الكَعْبَة','deen',4,{sacred:true}),
  vocW('🟫',null,'prayer (salah)','namoz','намаз','صَلَاة','deen',5,{sacred:true})
 ];
-const VOCAB_THEMES=['home','food','animals','nature','travel','school','deen','family','colours','numbers','polite','body'];
+const VOCAB_THEMES=['family','body','colours','numbers','home','food','animals','nature','school','travel','polite','deen'];// a child's own world first
 const VOCAB_THEME_NAMES={home:{en:'Home',uz:'Uy',ru:'Дом',ar:'البَيْت'},food:{en:'Food',uz:'Taomlar',ru:'Еда',ar:'الطَّعَام'},animals:{en:'Animals',uz:'Hayvonlar',ru:'Животные',ar:'الحَيَوَانَات'},
  nature:{en:'Nature',uz:'Tabiat',ru:'Природа',ar:'الطَّبِيعَة'},travel:{en:'Travel',uz:'Sayohat',ru:'Транспорт',ar:'السَّفَر'},school:{en:'School',uz:'Maktab',ru:'Школа',ar:'المَدْرَسَة'},
  deen:{en:'Masjid & deen',uz:'Masjid va din',ru:'Мечеть и религия',ar:'المَسْجِد وَالدِّين'},family:{en:'Family',uz:'Oila',ru:'Семья',ar:'العَائِلَة'},colours:{en:'Colours',uz:'Ranglar',ru:'Цвета',ar:'الأَلْوَان'},

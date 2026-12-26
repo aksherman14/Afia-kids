@@ -51,12 +51,12 @@ G('memory',{title:'Memory',subj:'Language',desc:'Flip cards and find the matchin
  const T=o=>L4(o);
  const MODES=[
   {id:'twin',ic:'🍎',min:2,max:7,n:{en:'Twin Pictures',uz:'Juft rasmlar',ru:'Одинаковые картинки',ar:'صور متشابهة'}},
-  {id:'pw',ic:'📖',min:4,max:99,n:{en:'Picture ↔ Word',uz:'Rasm ↔ soʻz',ru:'Картинка ↔ слово',ar:'صورة ↔ كلمة'}},
-  {id:'two',ic:'✉',min:7,max:99,n:{en:'Two Languages',uz:'Ikki til',ru:'Два языка',ar:'لغتان'}},
-  {id:'listen',ic:'👂',min:5,max:99,n:{en:'Listen Memory',uz:'Tingla va top',ru:'Слушай и найди',ar:'استمع وطابق'}},
   {id:'from',ic:'🐝',min:3,max:10,n:{en:'What Comes From What',uz:'Nima nimadan',ru:'Что из чего',ar:'ماذا يأتي من ماذا'}},
   {id:'arl',ic:'ب',min:5,max:99,n:{en:'Arabic Letters',uz:'Arab harflari',ru:'Арабские буквы',ar:'الحروف العربية'}},
+  {id:'pw',ic:'📖',min:4,max:99,n:{en:'Picture ↔ Word',uz:'Rasm ↔ soʻz',ru:'Картинка ↔ слово',ar:'صورة ↔ كلمة'}},
+  {id:'listen',ic:'👂',min:5,max:99,n:{en:'Listen Memory',uz:'Tingla va top',ru:'Слушай и найди',ar:'استمع وطابق'}},
   {id:'isl',ic:'🏮',min:4,max:99,n:{en:'Islamic Words',uz:'Islomiy soʻzlar',ru:'Исламские слова',ar:'كلمات إسلامية'}},
+  {id:'two',ic:'✉',min:7,max:99,n:{en:'Two Languages',uz:'Ikki til',ru:'Два языка',ar:'لغتان'}},
   {id:'num',ic:'✏',min:10,max:99,n:{en:'Number Facts',uz:'Sonlar',ru:'Числа',ar:'حقائق الأعداد'}}];
  const avail=MODES.filter(m=>age>=m.min&&age<=m.max);
  let mode=avail.find(m=>m.id===p.memMode)?p.memMode:(age<=5?'twin':age>=12?'two':'pw');

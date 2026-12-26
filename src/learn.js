@@ -153,7 +153,7 @@ ACT.letters={kind:'lesson',subj:'Language',title:'Letters & tracing',desc:'Trace
  .cmt.hit{border-color:var(--brass)}.cml{width:76px;height:76px;border-radius:18px;border:0;background:linear-gradient(#FFFBF2,#EFE4CE);box-shadow:0 4px 0 #CDBB97;font-size:36px;font-weight:800;color:#313B33;touch-action:none;transition:transform .25s}.cml.sel{box-shadow:0 0 0 3px var(--brass)}.cml.drag{transition:none;z-index:9;position:relative}
  .mword{font-size:44px;font-weight:800;letter-spacing:4px;text-align:center;margin:4px 0 10px}.mword i{font-style:normal;color:var(--brass);border-bottom:4px solid var(--brass);padding:0 6px}.lpic{text-align:center;font-size:72px;line-height:1}.lpic .pic{width:96px;height:96px}
  .arw{font-family:Amiri,serif;font-size:34px}.hb{font-family:Amiri,serif;font-size:48px;line-height:1.3}`);
- const modes=()=>[['trace',L4(LL_T.trace)],['hunt',L4(LL_T.hunt)],...(lang!=='ar'&&!little&&age>=4?[['cas',L4(LL_T.cas)]]:[]),...(lang!=='ar'&&age>=5?[['miss',L4(LL_T.miss)]]:[]),...(lang==='ar'&&age>=5?[['forms',L4(LL_T.forms)],['hara',L4(LL_T.hara)]]:[])];
+ const modes=()=>[['trace',L4(LL_T.trace)],...(lang==='ar'&&age>=5?[['forms',L4(LL_T.forms)]]:[]),...(lang!=='ar'&&!little&&age>=4?[['cas',L4(LL_T.cas)]]:[]),['hunt',L4(LL_T.hunt)],...(lang!=='ar'&&age>=5?[['miss',L4(LL_T.miss)]]:[]),...(lang==='ar'&&age>=5?[['hara',L4(LL_T.hara)]]:[])];// shape, then big and small or joined forms, then sound, then in words
  const poolN=n=>Math.max(little?4:6,Math.ceil(n*(tier(ctx,5)+1)/5));
  function top(){const ms=modes();if(!ms.some(m=>m[0]===mode))mode='trace';
   const langSeg=ctx.fixed?'':little?`<button class="btn sm" id="loth">${esc(L4(LL_T.other))}</button>`:`<div class="seg" style="margin-bottom:8px">${Object.entries(ALPHA).map(([k,v])=>`<button data-lg="${k}" class="${k===lang?'on':''} lzz" ${k==='ar'?'lang="ar"':''}>${v.n}</button>`).join('')}</div>`;
@@ -289,7 +289,7 @@ ACT.tables={kind:'lesson',subj:'Math',title:'Times Tables Challenge',noLevel:tru
   <div class="tiers">${(young?TT_TIERS.slice(0,1):TT_TIERS).map((T,i)=>`<span class="${i>t?'lk':''}" style="background:${T.c}" title="${i>t?esc(L4(TT_T.unlock)):''}">${T.n}${T.t.length?' ×'+T.t.join(' ×'):' ÷'}${i>t?' · '+esc(L4(TT_T.locked)):''}</span>`).join('')}</div>
   <div class="ttg" style="grid-template-columns:28px repeat(${cols.length},minmax(0,1fr))"><span class="h">×</span>${cols.map(n=>`<span class="h">${n}</span>`).join('')}${rows.map(a=>`<span class="h">${a}</span>`+cols.map(b=>{const l=level(key(a,b)),on=seen.has(key(a,b));return `<span class="${on?'m'+l:''}">${l===2?'✓':a*b}</span>`}).join('')).join('')}</div>
   <p class="small muted">${esc(L4(TT_T.key))}</p>
-  <div class="row"><button class="btn pri" id="gc">${esc(L4(TT_T.calm))}</button><button class="btn" id="gt" ${timedOK?'':'disabled'}>${esc(L4(TT_T.timed))}</button><button class="btn" id="gm">${esc(L4(TT_T.miss))}</button></div>
+  <div class="row"><button class="btn pri" id="gc">${esc(L4(TT_T.calm))}</button><button class="btn" id="gm">${esc(L4(TT_T.miss))}</button><button class="btn" id="gt" ${timedOK?'':'disabled'}>${esc(L4(TT_T.timed))}</button></div>
   ${timedOK?(p.ttBest.timed?`<p class="small muted">${esc(L4(TT_T.best))} (60 s): ${p.ttBest.timed}</p>`:''):`<p class="small muted">${esc(L4(TT_T.timedLock))}</p>`}`;
   $('#gc').onclick=()=>round('calm');$('#gt').onclick=()=>round('timed');$('#gm').onclick=()=>round('miss')}
  function round(mode){const timed=mode==='timed',N=10,end=performance.now()+60000;let q=null,qt,ans='',right=0,wrong=0,asked=0,timer=null,pend=null,done=false,lock=false,lastK=null;
@@ -489,9 +489,9 @@ const MP_REG={af:'Africa',as:'Asia',eu:'Europe'};
 const mpLL=(x,y)=>[(417.6-y)/6.253,(x-124.9)/6.253];
 ACT.worldmap={kind:'game',subj:'Geography',title:'Map Explorer',desc:'Find countries, continents, cities, capitals, Muslim heritage places, rivers, seas and mountains on the map.',run(ctx){
  const p=ctx.p,age=ageOf(p),lang=curLang(),pre=isPreReader(p);
- const MODES=[['countries',6,99],['cont',5,9],['city',6,99],['cap',8,99],['her',7,99],['wat',8,99],['mtn',9,99],['qibla',12,99]].filter(m=>age>=m[1]&&age<=m[2]).map(m=>[m[0],L4(MP_T[m[0]])]);
+ const MODES=[['cont',5,9],['countries',6,99],['cap',8,99],['city',6,99],['wat',8,99],['mtn',9,99],['her',7,99],['qibla',12,99]].filter(m=>age>=m[1]&&age<=m[2]).map(m=>[m[0],L4(MP_T[m[0]])]);
  if(!MODES.length)MODES.push(['cont',L4(MP_T.cont)]);
- let mode=SES.ui.mapMode;if(!MODES.some(m=>m[0]===mode))mode=MODES.some(m=>m[0]==='cont')&&age<7?'cont':MODES[0][0];
+ let mode=SES.ui.mapMode;if(!MODES.some(m=>m[0]===mode))mode=MODES.some(m=>m[0]==='cont')&&age<7?'cont':(MODES.find(m=>m[0]==='countries')||MODES[0])[0];
  const named=[...new Set(GEO.map(g=>g[0]).filter(Boolean)),...Object.keys(GEODOT)];
  const reg={};['af','as','eu'].forEach(r=>{GEOREG[r].split(' ').forEach(n=>reg[n.replace(/_/g,' ')]=r);GEOREG.idx[r].forEach(i=>reg['#'+i]=r)});
  const TWO=['Russia','Türkiye','Kazakhstan','Georgia','Armenia','Azerbaijan'];
