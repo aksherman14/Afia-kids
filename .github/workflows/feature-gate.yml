@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [node, run_qa, a, b, c, d]
+        part: [node, run_qa, a, b, c, d, e, f, g, h]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,7 +45,7 @@ jobs:
           run_qa) run release_gate_run_qa python qa/run_qa.py --quick; cp qa/report-*.md /tmp/out/ 2>/dev/null || true ;;
           *)
             [ "$PART" = a ] && run shots_order python qa/shots_order.py /tmp/out/shots
-            n=0; for t in qa/test_*.py; do k=$(echo a b c d | cut -d' ' -f$((n % 4 + 1))); n=$((n+1)); [ "$k" = "$PART" ] || continue
+            n=0; for t in qa/test_*.py; do k=$(echo a b c d e f g h | cut -d' ' -f$((n % 8 + 1))); n=$((n+1)); [ "$k" = "$PART" ] || continue
               if [ "$t" = qa/test_quran_reader.py ]; then run test_quran_reader python "$t" index.html; else run "$(basename "$t" .py)" python "$t"; fi; done ;;
           esac
           cat "$S"

@@ -72,5 +72,8 @@ for(const lang of ['en','uz','ru','ar']){q(kid(12,lang));const p=q("P()");p.arp=
 {const p=q("P()");p.fc={};w.__pp=p;q("reviewAdd(window.__pp,{q:'x',o:['a','b'],r:0,olang:'ar',about:'cat'},'wordhunt')");q("missWord(window.__pp,'ru','кошка')");q("missWord(window.__pp,'ar','not a word')");ok(p.fc.ar&&p.fc.ar.c.cat&&Object.keys(p.fc.ar.c).length===1,'a missed Word Hunt word becomes a flashcard');ok(p.fc.ru&&p.fc.ru.c.cat,'a missed spelling word becomes a flashcard')}
 // two-letter step really has two-letter words, and so on up
 for(const l of ['en','uz','ru','ar'])for(const n of [2,3,4])for(const x of J(`ladWords('${l}',${n})`))ok(q(`ladToks(${JSON.stringify(x.s)},'${l}').length`)===n,`${l}: "${x.s}" has ${n} letters`);
+// ---- 6. every line the three activities can speak has a recording, and they are not on the hidden list ----
+const silent=J("[...apLines(),...ladLines(),...['arabicpath','readladder','flashcards'].flatMap(id=>['en','uz','ru','ar'].flatMap(l=>[[l,ACT[id].d4[l]],[l,ACT[id].how[l]]]))].filter(x=>!hasClip(x[1],x[0])).map(x=>x.join(' '))");ok(!silent.length,silent.length+' lines have no recording: '+silent.slice(0,5).join(' | '));
+for(const id of ['arabicpath','readladder','flashcards'])ok(!q(`CONTENT_PENDING['act:${id}']`),id+' meets the content standard and is shown to children');
 ok(!errs.length,'no script errors: '+errs.slice(0,3).join(' || '));
 console.log(`${fails?'FAILED':'PASS'}: ${checks-fails}/${checks} checks`);process.exit(fails?1:0);
