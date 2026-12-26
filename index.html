@@ -22210,6 +22210,8 @@ Object.defineProperty(ACT.qaida,'hidden',{get(){return !qdReady()&&!qdAdult()},e
 // pathRun(ctx,{store, lessons, units?, head, quiz(L) → [question], card(c) → html, rule?(L), miss?(question), skill, extra?()})
 //  lesson: {id, t, u? unit id, cards?: […], mix?: practice only}. Progress: store.done = {lessonId:1}, kept by id, so adding or moving a lesson later never loses it.
 //  question: {q (4 languages or text), arq?, sub?, big?, html?, o:[text, {en,uz,ru,ar} or {html}], oar? options are in `ol`, r: 0 = right answer first; shuffled here, say?, sl? language of say}
+// the runner turns the stage to the direction of the language being learned; these screens speak the child's own language, so they follow that one
+const uiStage=el=>{el.lang=curLang();el.dir=curLang()==='ar'?'rtl':'ltr'};
 const PATHT={all:{en:'All lessons',uz:'Barcha darslar',ru:'Все уроки',ar:'كل الدروس'},next:{en:'Next',uz:'Keyingisi',ru:'Дальше',ar:'التالي'},back:{en:'Back',uz:'Orqaga',ru:'Назад',ar:'رجوع'},
  done:{en:'Done',uz:'Bajarildi',ru:'Пройдено',ar:'تمّ'},go:{en:'Practice now',uz:'Endi mashq',ru:'К практике',ar:'إلى التدريب'},here:{en:'Next for you',uz:'Navbatdagi',ru:'Следующий для тебя',ar:'التالي لك'},
  prac:{en:'Practice only',uz:'Faqat mashq',ru:'Только практика',ar:'تدريب فقط'},again:{en:'Not yet. The right answer is marked in green.',uz:'Hali emas. Toʻgʻri javob yashil rangda.',ru:'Пока нет. Верный ответ отмечен зелёным.',ar:'ليس بعد. الجواب الصحيح بالأخضر.'},
@@ -22218,7 +22220,7 @@ const PATHT={all:{en:'All lessons',uz:'Barcha darslar',ru:'Все уроки',ar
 // text in any app language with Arabic words inside it: each Arabic piece keeps its own direction, so the sentence reads in the right order
 const arMix=s=>{const h=esc(s);return curLang()==='ar'?h:h.replace(/[\u0600-\u060B\u060D-\u06FF]+(?: [\u0600-\u060B\u060D-\u06FF]+)*/g,m=>`<bdi class="ar" lang="ar" dir="rtl">${m}</bdi>`)};
 function pathNext(st,lessons){return lessons.find(L=>!(st.done||{})[L.id])||null}
-function pathRun(ctx,o){const el=ctx.el,p=ctx.p,T=L4,LS=o.lessons,st=o.store;st.done=st.done||{};
+function pathRun(ctx,o){const el=ctx.el,p=ctx.p,T=L4,LS=o.lessons,st=o.store;st.done=st.done||{};uiStage(el);
  css('pathcss',`.pth{max-width:760px;margin:0 auto}.pth .ar{font-family:var(--afia-arabic);direction:rtl;unicode-bidi:isolate}
  .pth-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.pth-bar{flex:1 1 100%;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pth-bar i{display:block;height:100%;background:var(--ok)}
  .pth h3{margin:18px 0 8px;font-size:22px}.pth-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px}
@@ -22235,7 +22237,7 @@ function pathRun(ctx,o){const el=ctx.el,p=ctx.p,T=L4,LS=o.lessons,st=o.store;st.
  .pth-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:12px 0}.pth-o.pics{grid-template-columns:repeat(3,1fr)}.pth-o button{min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:800;padding:6px 10px}
  .pth-o button.ar{font-size:30px;line-height:1.7}.pth-o img.pic{width:min(96px,24vw);height:auto}.pth-o button.ok{border-color:var(--ok);background:var(--okbg)}.pth-o button.bad{border-color:var(--bad);background:var(--badbg)}.pth-fb{text-align:center;min-height:28px}.pth-fb p{margin:6px auto;max-width:36em;font-size:17px}`);
  const tx=t=>t&&typeof t==='object'?(t.html!=null?t.html:arMix(T(t))):esc(t==null?'':t);
- const lgA=l=>l==='ar'?' lang="ar" dir="rtl"':l?` lang="${l}"`:langAttr();
+ const lgA=l=>l==='ar'?' lang="ar" dir="rtl"':l?` lang="${l}" dir="ltr"`:langAttr();
  const hear=(s,l)=>s?sayBtn(s,l||'ar',T(PATHT.listen)):'';
  const nx=()=>pathNext(st,LS);const nOf=L=>LS.indexOf(L)+1;
  function home(){if(!el.isConnected)return;const n=LS.filter(L=>st.done[L.id]).length,N=nx();const us=o.units||[{id:null,t:null}];
@@ -22296,7 +22298,7 @@ G('flashcards',{title:'Flashcards',subj:'Language',langs:'EN · UZ · RU · AR',
   css('fccss',`.fcw{max-width:620px;margin:0 auto;text-align:center}.fc-c{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh);padding:22px 16px;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:10px 0}
   .fc-w{font-size:clamp(36px,10vw,54px);font-weight:900;line-height:1.5}.fc-w.ar{font-family:var(--afia-arabic);font-weight:700}.fc-m{font-size:24px;font-weight:800;color:var(--mut)}.fc-c img.pic{width:min(150px,40vw);height:auto}.fc-b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.fc-b .btn{min-height:54px;min-width:140px}
   .fc-s{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}.fc-s span{background:var(--soft);border-radius:14px;padding:8px 14px;font-weight:800}.fc-l{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.fc-l button{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:800}.fc-l button.on{background:var(--pri);color:var(--onpri)}`);
-  const lgA=l=>l==='ar'?' dir="rtl" lang="ar"':` lang="${l}"`;const today=()=>dayNo(p);
+  const lgA=l=>l==='ar'?' dir="rtl" lang="ar"':` lang="${l}" dir="ltr"`;uiStage(el);const today=()=>dayNo(p);
   const due=()=>{const g=fcBox(p,lang);return Object.keys(g.c).filter(k=>g.c[k].d<=today()&&fcWord(lang,k)).sort((a,b)=>(g.c[b].m||0)-(g.c[a].m||0)||g.c[a].b-g.c[b].b)};
   // new words: only while few are waiting, shortest first, for this age; in the child's own language a word needs a picture
   const fresh=()=>{const g=fcBox(p,lang),ui=curLang(),n=Math.max(0,4-(g.day===today()?g.nw||0:0)),dn=due().length;if(!n||dn>=8)return[];return vocabPick({age:age<8?5:age<11?6:9}).filter(v=>v[lang]&&!g.c[v.en]&&!(g.k||[]).includes(v.en)&&(ui!==lang||hasArt(v))).sort((a,b)=>a.age-b.age||wlen(a[lang],lang)-wlen(b[lang],lang)).slice(0,Math.min(n,8-dn)).map(v=>v.en)};
@@ -22347,7 +22349,7 @@ G('readladder',{title:'Reading Ladder',subj:'Language',langs:'EN · UZ · RU · 
  how:{en:'Say each letter, then join them. Look at six words, then answer.',uz:'Har bir harfni ayting, keyin qoʻshib oʻqing. Olti soʻzni koʻring, keyin javob bering.',ru:'Назови каждую букву, потом соедини их. Посмотри на шесть слов, потом ответь.',ar:'انطق كل حرف ثم صِل الحروف. انظر إلى ست كلمات ثم أجب.'},
  run(ctx){const p=ctx.p;let lg=ctx.tgt||ctx.lang||p.lang||'en';if(!['en','uz','ru','ar'].includes(lg))lg='en';p.rlad=p.rlad||{};const st=p.rlad[lg]=p.rlad[lg]||{done:{}};
   css('ladcss',`.lad-w{display:flex;flex-direction:column;align-items:center;gap:4px}.lad-t{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}.lad-t i{font-style:normal;min-width:36px;padding:2px 6px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:24px;font-weight:800;text-align:center}.lad-w b{font-size:clamp(28px,8vw,38px);line-height:1.6}.lad-w img.pic{width:84px;height:84px;object-fit:contain}.lad-s b{font-size:clamp(21px,5.4vw,27px)}.pth-o.sent button{font-size:21px}.pth-o.sent button.ar{font-size:27px}`);
-  const ar=lg==='ar',lgA=ar?' lang="ar" dir="rtl"':` lang="${lg}"`,name=x=>x.p?vshow(x.p,curLang()):'';
+  const ar=lg==='ar',lgA=ar?' lang="ar" dir="rtl"':` lang="${lg}" dir="ltr"`,name=x=>x.p?vshow(x.p,curLang()):'';
   const face=x=>x.e?pic(x.e):x.p?vpic(x.p):'';const D={en:'Say each letter, then join them.',uz:'Har bir harfni ayting, keyin qoʻshib oʻqing.',ru:'Назови каждую букву, потом соедини их.',ar:'انطق كل حرف ثم صِل الحروف.'},DS={en:'Read slowly, word by word. Then read it again.',uz:'Sekin, soʻzma-soʻz oʻqing. Keyin yana bir marta oʻqing.',ru:'Читай медленно, слово за словом. Потом прочитай ещё раз.',ar:'اقرأ ببطء كلمة كلمة، ثم اقرأ مرة أخرى.'};
   const say6=(LAD_RUNGS.map(([n,k,s])=>({id:'r'+n,n,k,s,t:ladTitle(lg,n),pool:k==='w'?ladWords(lg,n):ladSents(lg,s),cards:[{}],set:[]})).filter(L=>L.pool.length>=5));
   const other=(L,x,n,f)=>shuffle(L.pool.filter(y=>y!==x&&f(y)&&f(y)!==f(x)&&!ladClash(x,y))).slice(0,n);
@@ -26512,7 +26514,7 @@ function bandUrl(u){if(typeof u!=='string'||typeof BAND_ART==='undefined')return
 {const d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(d&&d.set)Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get(){return d.get.call(this)},set(v){d.set.call(this,bandUrl(v))}})}
 const fixBandImgs=root=>{if(!root||!root.querySelectorAll)return;(root.tagName==='IMG'?[root]:[...root.querySelectorAll('img[src^="art/"],img[src^="./art/"]')]).forEach(i=>{const s=i.getAttribute('src'),n=bandUrl(s);if(n!==s)i.setAttribute('src',n)})};
 try{new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fixBandImgs))).observe(document.body,{childList:true,subtree:true})}catch(e){}
-}</script><script>window.APPV="20261226-050000";
+}</script><script>window.APPV="20261226-060000";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

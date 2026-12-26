@@ -3,6 +3,8 @@
 // pathRun(ctx,{store, lessons, units?, head, quiz(L) → [question], card(c) → html, rule?(L), miss?(question), skill, extra?()})
 //  lesson: {id, t, u? unit id, cards?: […], mix?: practice only}. Progress: store.done = {lessonId:1}, kept by id, so adding or moving a lesson later never loses it.
 //  question: {q (4 languages or text), arq?, sub?, big?, html?, o:[text, {en,uz,ru,ar} or {html}], oar? options are in `ol`, r: 0 = right answer first; shuffled here, say?, sl? language of say}
+// the runner turns the stage to the direction of the language being learned; these screens speak the child's own language, so they follow that one
+const uiStage=el=>{el.lang=curLang();el.dir=curLang()==='ar'?'rtl':'ltr'};
 const PATHT={all:{en:'All lessons',uz:'Barcha darslar',ru:'Все уроки',ar:'كل الدروس'},next:{en:'Next',uz:'Keyingisi',ru:'Дальше',ar:'التالي'},back:{en:'Back',uz:'Orqaga',ru:'Назад',ar:'رجوع'},
  done:{en:'Done',uz:'Bajarildi',ru:'Пройдено',ar:'تمّ'},go:{en:'Practice now',uz:'Endi mashq',ru:'К практике',ar:'إلى التدريب'},here:{en:'Next for you',uz:'Navbatdagi',ru:'Следующий для тебя',ar:'التالي لك'},
  prac:{en:'Practice only',uz:'Faqat mashq',ru:'Только практика',ar:'تدريب فقط'},again:{en:'Not yet. The right answer is marked in green.',uz:'Hali emas. Toʻgʻri javob yashil rangda.',ru:'Пока нет. Верный ответ отмечен зелёным.',ar:'ليس بعد. الجواب الصحيح بالأخضر.'},
@@ -11,7 +13,7 @@ const PATHT={all:{en:'All lessons',uz:'Barcha darslar',ru:'Все уроки',ar
 // text in any app language with Arabic words inside it: each Arabic piece keeps its own direction, so the sentence reads in the right order
 const arMix=s=>{const h=esc(s);return curLang()==='ar'?h:h.replace(/[\u0600-\u060B\u060D-\u06FF]+(?: [\u0600-\u060B\u060D-\u06FF]+)*/g,m=>`<bdi class="ar" lang="ar" dir="rtl">${m}</bdi>`)};
 function pathNext(st,lessons){return lessons.find(L=>!(st.done||{})[L.id])||null}
-function pathRun(ctx,o){const el=ctx.el,p=ctx.p,T=L4,LS=o.lessons,st=o.store;st.done=st.done||{};
+function pathRun(ctx,o){const el=ctx.el,p=ctx.p,T=L4,LS=o.lessons,st=o.store;st.done=st.done||{};uiStage(el);
  css('pathcss',`.pth{max-width:760px;margin:0 auto}.pth .ar{font-family:var(--afia-arabic);direction:rtl;unicode-bidi:isolate}
  .pth-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.pth-bar{flex:1 1 100%;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pth-bar i{display:block;height:100%;background:var(--ok)}
  .pth h3{margin:18px 0 8px;font-size:22px}.pth-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px}
@@ -28,7 +30,7 @@ function pathRun(ctx,o){const el=ctx.el,p=ctx.p,T=L4,LS=o.lessons,st=o.store;st.
  .pth-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:12px 0}.pth-o.pics{grid-template-columns:repeat(3,1fr)}.pth-o button{min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:800;padding:6px 10px}
  .pth-o button.ar{font-size:30px;line-height:1.7}.pth-o img.pic{width:min(96px,24vw);height:auto}.pth-o button.ok{border-color:var(--ok);background:var(--okbg)}.pth-o button.bad{border-color:var(--bad);background:var(--badbg)}.pth-fb{text-align:center;min-height:28px}.pth-fb p{margin:6px auto;max-width:36em;font-size:17px}`);
  const tx=t=>t&&typeof t==='object'?(t.html!=null?t.html:arMix(T(t))):esc(t==null?'':t);
- const lgA=l=>l==='ar'?' lang="ar" dir="rtl"':l?` lang="${l}"`:langAttr();
+ const lgA=l=>l==='ar'?' lang="ar" dir="rtl"':l?` lang="${l}" dir="ltr"`:langAttr();
  const hear=(s,l)=>s?sayBtn(s,l||'ar',T(PATHT.listen)):'';
  const nx=()=>pathNext(st,LS);const nOf=L=>LS.indexOf(L)+1;
  function home(){if(!el.isConnected)return;const n=LS.filter(L=>st.done[L.id]).length,N=nx();const us=o.units||[{id:null,t:null}];

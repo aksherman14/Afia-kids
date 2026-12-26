@@ -54,8 +54,8 @@ for(const a of J("AP_N.map(n=>[n.s,apAl(n)])"))ok(a[0]===/^ال.ّ/.test(a[1]),'
 ok(!/QURAN|SURAH|islamic\.network/.test(fs.readFileSync(R+'src/content/arabicpath.js','utf8').replace(/^\/\/.*$/gm,'')),'Understand Arabic uses no Quran text');
 
 // ---- 5. play all three, by tapping, in every app language ----
-function play(id,room,p,step){const el=w.document.createElement('div');w.document.body.appendChild(el);w.__el=el;w.__won=0;w.__lost=0;w.__pp=p;
- q(`(()=>{const c={p:window.__pp,el:window.__el,id:'${id}',room:${room?`'${room}'`:'null'},tgt:${room?`'${room}'`:'null'},lang:window.__pp.lang,lvl:1,muted:!!window.__pp.muted,win:(m,f,n)=>{window.__won++;window.__msg=m},lose:()=>{window.__lost++},play(){},task(){}};ACT['${id}'].run(c)})()`);step(el);el.remove()}
+function play(id,room,p,step){const el=w.document.createElement('div');w.document.body.appendChild(el);w.__el=el;w.__won=0;w.__lost=0;w.__pp=p;el.dir=room==='ar'?'rtl':'ltr';
+ q(`(()=>{const c={p:window.__pp,el:window.__el,id:'${id}',room:${room?`'${room}'`:'null'},tgt:${room?`'${room}'`:'null'},lang:window.__pp.lang,lvl:1,muted:!!window.__pp.muted,win:(m,f,n)=>{window.__won++;window.__msg=m},lose:()=>{window.__lost++},play(){},task(){}};ACT['${id}'].run(c)})()`);ok(el.dir===(p.lang==='ar'?'rtl':'ltr'),`${id} in the ${room} room reads in the child's own direction (${p.lang})`);step(el);el.remove()}
 const T=n=>w.__llcTest[n],right=el=>{let n=0;const end=w.__won+w.__lost;while(w.__won+w.__lost===end&&el.querySelector('.pth-o')&&n++<30){const b=el.querySelector('.pth-o button[data-k="0"]');if(!b)break;b.click();const nx=el.querySelector('#pthnx');if(!nx)break;nx.click()}return n};
 for(const lang of ['en','uz','ru','ar']){q(kid(12,lang));const p=q("P()");p.arp={done:{}};p.fc={};p.rlad={};
  play('arabicpath','ar',p,el=>{const L=J("AP_L.map(l=>l.id)");ok(el.querySelectorAll('[data-l]').length===L.length,lang+': the whole path is on one page');
