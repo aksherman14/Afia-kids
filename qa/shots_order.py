@@ -51,7 +51,7 @@ with sync_playwright() as pw:
         show('ladder-quiz', 7, 'en', 'room', "{r:'ar'}", act('readladder', 'ar') + ";__llcTest.readladder.open(__llcTest.readladder.lessons[1]);document.querySelector('#pthn').click();document.querySelector('#pthn').click()")
         show('cards-home', 9, 'en', 'room', "{r:'ar'}", "['cat','book','house'].forEach(w=>missWord(P(),'ar',w));" + act('flashcards', 'ar'))
         show('cards-front', 9, 'en', 'room', "{r:'ar'}", act('flashcards', 'ar') + ";document.querySelector('#fcgo').click()")
-        show('cards-back', 9, 'en', 'room', "{r:'ar'}", act('flashcards', 'ar') + ";document.querySelector('#fcgo').click();document.querySelector('#fct').click()")
+        show('cards-back', 9, 'en', 'room', "{r:'ar'}", act('flashcards', 'ar') + ";document.querySelector('#fcgo').click();(document.querySelector('#fct')||document.querySelector('#fcok')).click()")
         check(f'{tag}: no script errors', not errs, errs[:3]); ctx.close()
     b.close()
 sys.exit(1 if bad else 0)

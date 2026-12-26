@@ -22215,14 +22215,17 @@ const PATHT={all:{en:'All lessons',uz:'Barcha darslar',ru:'Все уроки',ar
  prac:{en:'Practice only',uz:'Faqat mashq',ru:'Только практика',ar:'تدريب فقط'},again:{en:'Not yet. The right answer is marked in green.',uz:'Hali emas. Toʻgʻri javob yashil rangda.',ru:'Пока нет. Верный ответ отмечен зелёным.',ar:'ليس بعد. الجواب الصحيح بالأخضر.'},
  yes:{en:'Right!',uz:'Toʻgʻri!',ru:'Верно!',ar:'صحيح!'},back2:{en:'This one comes back. Try it again.',uz:'Bu savol qaytib keldi. Yana urinib koʻring.',ru:'Этот вопрос вернулся. Попробуй ещё раз.',ar:'عاد هذا السؤال. حاول مرة أخرى.'},
  see:{en:'See the lesson again',uz:'Darsni yana koʻrish',ru:'Посмотреть урок ещё раз',ar:'راجع الدرس'},start:{en:'Continue',uz:'Davom etish',ru:'Продолжить',ar:'تابع'},listen:{en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'}};
+// text in any app language with Arabic words inside it: each Arabic piece keeps its own direction, so the sentence reads in the right order
+const arMix=s=>{const h=esc(s);return curLang()==='ar'?h:h.replace(/[\u0600-\u060B\u060D-\u06FF]+(?: [\u0600-\u060B\u060D-\u06FF]+)*/g,m=>`<bdi class="ar" lang="ar" dir="rtl">${m}</bdi>`)};
 function pathNext(st,lessons){return lessons.find(L=>!(st.done||{})[L.id])||null}
 function pathRun(ctx,o){const el=ctx.el,p=ctx.p,T=L4,LS=o.lessons,st=o.store;st.done=st.done||{};
  css('pathcss',`.pth{max-width:760px;margin:0 auto}.pth .ar{font-family:var(--afia-arabic);direction:rtl;unicode-bidi:isolate}
- .pth-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.pth-top p{flex:1 1 260px;margin:0}.pth-bar{flex:1 1 100%;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pth-bar i{display:block;height:100%;background:var(--ok)}
+ .pth-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.pth-bar{flex:1 1 100%;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.pth-bar i{display:block;height:100%;background:var(--ok)}
  .pth h3{margin:18px 0 8px;font-size:22px}.pth-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px}
  .pth-l{display:flex;gap:10px;align-items:center;text-align:start;min-height:62px;padding:8px 12px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:17px}
  .pth-l .no{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:2px solid var(--line);font-weight:900}.pth-l small{display:block;font-weight:600;color:var(--mut)}
  .pth-l.done .no{background:var(--ok);color:var(--card);border-color:var(--ok)}.pth-l.next{border-color:var(--pri);box-shadow:0 0 0 3px var(--soft)}.pth-l.mix{border-style:dashed}
+ .pth bdi.ar{font-size:1.15em;font-weight:700}.pth-o bdi.ar{font-size:1em}
  .pth-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
  .pth-c{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 16px;text-align:center;box-shadow:var(--sh)}.pth-c h2{margin:0 0 8px}.pth-c>p{font-size:19px;line-height:1.5;margin:6px auto;max-width:34em}
  .pth-x{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:14px 0 4px}.pth-x>div{background:var(--soft);border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -22231,32 +22234,32 @@ function pathRun(ctx,o){const el=ctx.el,p=ctx.p,T=L4,LS=o.lessons,st=o.store;st.
  .pth-q{font-size:21px;font-weight:800;text-align:center;margin:8px 0}.pth-big{text-align:center;font-size:clamp(34px,10vw,54px);line-height:1.6;font-weight:800;margin:4px 0}.pth-big img.pic{width:min(150px,38vw);height:auto}.pth-sub{text-align:center;color:var(--mut);font-weight:700;margin:0 0 6px}
  .pth-o{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:12px 0}.pth-o.pics{grid-template-columns:repeat(3,1fr)}.pth-o button{min-height:64px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:800;padding:6px 10px}
  .pth-o button.ar{font-size:30px;line-height:1.7}.pth-o img.pic{width:min(96px,24vw);height:auto}.pth-o button.ok{border-color:var(--ok);background:var(--okbg)}.pth-o button.bad{border-color:var(--bad);background:var(--badbg)}.pth-fb{text-align:center;min-height:28px}.pth-fb p{margin:6px auto;max-width:36em;font-size:17px}`);
- const tx=t=>t&&typeof t==='object'?(t.html!=null?t.html:esc(T(t))):esc(t==null?'':t);
+ const tx=t=>t&&typeof t==='object'?(t.html!=null?t.html:arMix(T(t))):esc(t==null?'':t);
  const lgA=l=>l==='ar'?' lang="ar" dir="rtl"':l?` lang="${l}"`:langAttr();
  const hear=(s,l)=>s?sayBtn(s,l||'ar',T(PATHT.listen)):'';
  const nx=()=>pathNext(st,LS);const nOf=L=>LS.indexOf(L)+1;
  function home(){if(!el.isConnected)return;const n=LS.filter(L=>st.done[L.id]).length,N=nx();const us=o.units||[{id:null,t:null}];
-  el.innerHTML=`<div class="pth"><div class="pth-top"><p${langAttr()}>${esc(T(o.head))}</p>${hear(T(o.head),curLang())}<b>${n} / ${LS.length}</b><div class="pth-bar" role="img" aria-label="${n} / ${LS.length}"><i style="width:${Math.round(100*n/LS.length)}%"></i></div>${N&&n?`<button class="btn pri" id="pthgo"${langAttr()}>${esc(T(PATHT.start))}: ${esc(T(N.t))}</button>`:''}</div>${o.extra?o.extra():''}
-  ${us.map(u=>`${u.t?`<h3${langAttr()}>${esc(T(u.t))}</h3>`:''}<div class="pth-list">${LS.filter(L=>u.id==null||L.u===u.id).map(L=>`<button class="pth-l ${st.done[L.id]?'done':''} ${N===L?'next':''} ${L.mix?'mix':''}" data-l="${L.id}"><span class="no">${st.done[L.id]?'✓':nOf(L)}</span><span${langAttr()}>${esc(T(L.t))}<small>${st.done[L.id]?esc(T(PATHT.done)):N===L?esc(T(PATHT.here)):L.mix?esc(T(PATHT.prac)):L.sub?esc(L.sub):''}</small></span></button>`).join('')}</div>`).join('')}</div>`;
+  el.innerHTML=`<div class="pth"><div class="pth-top">${hear(T(o.head),curLang())}<b>${n} / ${LS.length}</b><div class="pth-bar" role="img" aria-label="${n} / ${LS.length}"><i style="width:${Math.round(100*n/LS.length)}%"></i></div>${N&&n?`<button class="btn pri" id="pthgo"${langAttr()}>${esc(T(PATHT.start))}: ${esc(T(N.t))}</button>`:''}</div>${o.extra?o.extra():''}
+  ${us.map(u=>`${u.t?`<h3${langAttr()}>${esc(T(u.t))}</h3>`:''}<div class="pth-list">${LS.filter(L=>u.id==null||L.u===u.id).map(L=>`<button class="pth-l ${st.done[L.id]?'done':''} ${N===L?'next':''} ${L.mix?'mix':''}" data-l="${L.id}"><span class="no">${st.done[L.id]?'✓':nOf(L)}</span><span${langAttr()}>${arMix(T(L.t))}<small>${st.done[L.id]?esc(T(PATHT.done)):N===L?esc(T(PATHT.here)):L.mix?esc(T(PATHT.prac)):L.sub?esc(L.sub):''}</small></span></button>`).join('')}</div>`).join('')}</div>`;
   $$('[data-l]',el).forEach(b=>b.onclick=()=>{sfx('tap');open(LS.find(L=>L.id===b.dataset.l))});if($('#pthgo',el))$('#pthgo',el).onclick=()=>{sfx('tap');open(nx())};if(o.bind)o.bind(el,home)}
  function open(L){if(!L)return home();if(o.prep)o.prep(L);if(L.cards&&L.cards.length)cards(L,0);else quiz(L)}
  const head=(L,r)=>`<div class="pth-hd"><button class="btn sm" id="pthh"${langAttr()}>‹ ${esc(T(PATHT.all))}</button><span class="pill">${r}</span></div>`;
  const top=()=>{try{el.scrollIntoView({block:'start'})}catch(e){}};
  function cards(L,i){if(!el.isConnected)return;const c=L.cards[i],last=i===L.cards.length-1;
-  el.innerHTML=`<div class="pth">${head(L,`${i+1} / ${L.cards.length}`)}<div class="pth-c"><h2${langAttr()}>${esc(T(L.t))}</h2>${o.card(c,L)}</div>
+  el.innerHTML=`<div class="pth">${head(L,`${i+1} / ${L.cards.length}`)}<div class="pth-c"><h2${langAttr()}>${arMix(T(L.t))}</h2>${o.card(c,L)}</div>
    <div class="pth-b">${i?`<button class="btn" id="pthp"${langAttr()}>${esc(T(PATHT.back))}</button>`:''}<button class="btn pri" id="pthn"${langAttr()}>${esc(T(last?PATHT.go:PATHT.next))}</button></div></div>`;
   $('#pthh',el).onclick=home;if($('#pthp',el))$('#pthp',el).onclick=()=>{sfx('tap');cards(L,i-1)};$('#pthn',el).onclick=()=>{sfx('tap');last?quiz(L):cards(L,i+1)};top()}
  function quiz(L){const Q=o.quiz(L).map(x=>({...x}));const N=Q.length;let i=0,right=0;
   function draw(){if(!el.isConnected)return;const x=Q[i],arUI=curLang()==='ar',opts=arUI&&x.oa?x.oa:x.o,ord=shuffle(opts.map((_,k)=>k)),oar=x.oar||arUI&&x.oa,ol=x.ol||'ar';let solved=false;
    const sub=x.sub?T(x.sub):'';
-   el.innerHTML=`<div class="pth">${head(L,`${Math.min(i+1,N)} / ${N}`)}${x.redo?`<p class="pth-sub"${langAttr()}>${esc(T(PATHT.back2))}</p>`:''}<p class="pth-q"${langAttr()}>${esc(T(arUI&&x.arq?x.arq:x.q))}</p>
-    ${x.html?`<div class="pth-big">${x.html}</div>`:x.big?`<div class="pth-big ${(x.bl||'ar')==='ar'?'ar':''}"${lgA(x.bl||'ar')}>${esc(x.big)}</div>`:''}${sub&&!(arUI&&x.big)?`<p class="pth-sub"${langAttr()}>${esc(sub)}</p>`:''}${x.ask?`<div class="pth-b">${hear(x.ask,x.sl)}</div>`:''}
+   el.innerHTML=`<div class="pth">${head(L,`${Math.min(i+1,N)} / ${N}`)}${x.redo?`<p class="pth-sub"${langAttr()}>${esc(T(PATHT.back2))}</p>`:''}<p class="pth-q"${langAttr()}>${arMix(T(arUI&&x.arq?x.arq:x.q))}</p>
+    ${x.html?`<div class="pth-big">${x.html}</div>`:x.big?`<div class="pth-big ${(x.bl||'ar')==='ar'?'ar':''}"${lgA(x.bl||'ar')}>${esc(x.big)}</div>`:''}${sub&&!(arUI&&x.big)?`<p class="pth-sub"${langAttr()}>${arMix(sub)}</p>`:''}${x.ask?`<div class="pth-b">${hear(x.ask,x.sl)}</div>`:''}
     <div class="pth-o ${x.pics?'pics':''} ${x.sent?'sent':''}">${ord.map(k=>`<button data-k="${k}" class="${oar&&ol==='ar'?'ar':''}"${oar?lgA(ol):langAttr()}${opts[k]&&opts[k].name?` aria-label="${esc(opts[k].name)}"`:''}>${tx(opts[k])}</button>`).join('')}</div><div class="pth-fb" id="pthfb" aria-live="polite"></div></div>`;
    $('#pthh',el).onclick=home;
    $$('.pth-o button',el).forEach(b=>b.onclick=()=>{if(solved)return;solved=true;const ok=+b.dataset.k===0;$$('.pth-o button',el).forEach(z=>{z.disabled=true;if(+z.dataset.k===0)z.classList.add('ok')});
     if(ok){sfx('good');if(!x.redo)right++}else{b.classList.add('bad');sfx('bad');if(o.miss)o.miss(x);if((x.redo||0)<2)Q.push({...x,redo:(x.redo||0)+1})}
     const rule=!ok&&o.rule?o.rule(L,x):'';
-    $('#pthfb',el).innerHTML=`<p class="fb ${ok?'ok':'bad'}"${langAttr()}>${esc(T(ok?PATHT.yes:PATHT.again))}</p>${rule?`<p${langAttr()}>${esc(T(rule))}</p>`:''}<div class="pth-b">${hear(x.say,x.sl)}<button class="btn pri" id="pthnx"${langAttr()}>${esc(T(PATHT.next))}</button></div>`;
+    $('#pthfb',el).innerHTML=`<p class="fb ${ok?'ok':'bad'}"${langAttr()}>${esc(T(ok?PATHT.yes:PATHT.again))}</p>${rule?`<p${langAttr()}>${arMix(T(rule))}</p>`:''}<div class="pth-b">${hear(x.say,x.sl)}<button class="btn pri" id="pthnx"${langAttr()}>${esc(T(PATHT.next))}</button></div>`;
     $('#pthnx',el).onclick=()=>{sfx('tap');i++;i<Q.length?draw():done()};$('#pthnx',el).focus()})}
   function done(){const need=Math.ceil(N*.8),pass=right>=need;if(pass)st.done[L.id]=1;save();
    const msg=T(pass?{en:`${right} of ${N} right the first time. This lesson is done.`,uz:`${N} tadan ${right} tasi birinchi urinishda toʻgʻri. Dars bajarildi.`,ru:`С первого раза верно ${right} из ${N}. Урок пройден.`,ar:`${right} من ${N} صحيحة من أول مرة. تمّ الدرس.`}
@@ -22298,7 +22301,7 @@ G('flashcards',{title:'Flashcards',subj:'Language',langs:'EN · UZ · RU · AR',
   // new words: only while few are waiting, shortest first, for this age; in the child's own language a word needs a picture
   const fresh=()=>{const g=fcBox(p,lang),ui=curLang(),n=Math.max(0,4-(g.day===today()?g.nw||0:0)),dn=due().length;if(!n||dn>=8)return[];return vocabPick({age:age<8?5:age<11?6:9}).filter(v=>v[lang]&&!g.c[v.en]&&!(g.k||[]).includes(v.en)&&(ui!==lang||hasArt(v))).sort((a,b)=>a.age-b.age||wlen(a[lang],lang)-wlen(b[lang],lang)).slice(0,Math.min(n,8-dn)).map(v=>v.en)};
   function home(){if(!el.isConnected)return;const g=fcBox(p,lang),d=due(),f=fresh(),mis=d.filter(k=>g.c[k].m);const ls=room?[]:['en','uz','ru','ar'].filter(l=>l===(ctx.lang||p.lang)||l===lang||p.fc&&p.fc[l]&&Object.keys(p.fc[l].c||{}).length);
-   el.innerHTML=`<div class="fcw">${ls.length>1?`<div class="fc-l">${ls.map(l=>`<button data-fl="${l}" class="${l===lang?'on':''}"${lgA(l)}>${esc(LANGS[l])}</button>`).join('')}</div>`:''}<p${langAttr()}>${esc(T(ACT.flashcards.d4))}</p>${sayBtn(T(ACT.flashcards.d4),curLang(),T(PATHT.listen))}
+   el.innerHTML=`<div class="fcw">${ls.length>1?`<div class="fc-l">${ls.map(l=>`<button data-fl="${l}" class="${l===lang?'on':''}"${lgA(l)}>${esc(LANGS[l])}</button>`).join('')}</div>`:''}${sayBtn(T(ACT.flashcards.d4),curLang(),T(PATHT.listen))}
     <div class="fc-s"${langAttr()}><span>${d.length+f.length} ${esc(T(TX.wait))}</span>${mis.length?`<span>${mis.length} ${esc(T(TX.missed))}</span>`:''}<span>${g.known||0} ${esc(T(TX.known))}</span></div>
     ${d.length+f.length?`<button class="btn pri" id="fcgo" style="min-height:56px;min-width:200px"${langAttr()}>${esc(T(TX.go))}</button>`:`<p class="fb"${langAttr()}>${esc(T(TX.none))}</p>${Object.keys(g.c).length?`<button class="btn" id="fcag"${langAttr()}>${esc(T(TX.again))}</button>`:''}`}</div>`;
    $$('[data-fl]',el).forEach(b=>b.onclick=()=>{lang=b.dataset.fl;sfx('tap');home()});
@@ -22332,7 +22335,7 @@ G('arabicpath',{title:'Understand Arabic',subj:'World languages',langs:'AR',ages
  run(ctx){const p=ctx.p;p.arp=p.arp||{done:{}};const i=['en','uz','ru'].indexOf(curLang());
   const P=pathRun(ctx,{store:p.arp,lessons:AP_L,units:AP_UNITS,head:ACT.arabicpath.d4,skill:'Arabic grammar',
    quiz:L=>apQuiz(L,L.mix?8:6,curLang()),rule:(L,x)=>(AP_L.find(l=>l.id===(x.from||L.id))||{}).rule,miss:x=>{if(x.w)missWord(p,'ar',x.w)},
-   card:c=>`<p${langAttr()}>${esc(L4(c.t))}</p>${sayBtn(L4(c.t),curLang(),L4(PATHT.listen))}<div class="pth-x">${c.x.map(x=>`<div><span class="ar" lang="ar" dir="rtl">${esc(x[0])}</span>${i>=0&&x[i+1]?`<small${langAttr()}>${esc(x[i+1])}</small>`:''}${c.quiet?'':sayBtn(x[0],'ar',L4(PATHT.listen))}</div>`).join('')}</div>`});
+   card:c=>`<p${langAttr()}>${arMix(L4(c.t))}</p>${sayBtn(L4(c.t),curLang(),L4(PATHT.listen))}<div class="pth-x">${c.x.map(x=>`<div><span class="ar" lang="ar" dir="rtl">${esc(x[0])}</span>${i>=0&&x[i+1]?`<small${langAttr()}>${esc(x[i+1])}</small>`:''}${c.quiet?'':sayBtn(x[0],'ar',L4(PATHT.listen))}</div>`).join('')}</div>`});
   if(window.__llcTest)window.__llcTest.arabicpath={...P,store:p.arp};P.home()}});
 // ================= READING LADDER (Language, ages 5–13, EN · UZ · RU · AR) — words and sentences in src/content/ladder.js =================
 // Two letters, then three, four, five, longer words, short sentences, longer sentences. Every round shows six words (or four sentences) first,
@@ -24395,7 +24398,7 @@ ACT.quizlang={kind:'quiz',title:'Language Quiz',subj:'World languages',langs:'EN
    if(lv===0)return{q:qt('pickPic'),lang:curLang(),pre:`<div class="qtools">${sayBtn(v[tl],tl,qt('hear')+' · '+LANGS[tl])}</div><p class="${tl==='ar'?'ar':''}" style="font-size:30px;font-weight:800;text-align:center;margin:4px 0"${isAr(tl)}>${esc(vshow(v,tl))}</p>`,say:v[tl],o:o.map(x=>vshow(x,lg)),oh:o.map(x=>hasArt(x)?vpic(x):esc(vshow(x,lg))),os:o.map(x=>x[tl]),olang:tl,pics:true,r:o.indexOf(v),ex,skill:'translation',w:v.en,wl:tl,big:true};
    if(lv===3)return{q:qt('mean',{w:vshow(v,tl)}),lang:curLang(),say:qt('mean',{w:''}),pre:`<div class="qtools">${sayBtn(v[tl],tl,qt('hear')+' · '+LANGS[tl])}</div>`,o:o.map(x=>vshow(x,lg)),os:o.map(x=>x[lg]),olang:lg,r:o.indexOf(v),ex,skill:'translation',w:v.en,wl:tl};
    return{q:qt('sayIn',{w:vshow(v,lg),L:LNAME[lg]?LNAME[lg][tl]:LANGS[tl]}),lang:lg,pre:lv===1&&hasArt(v)?`<div style="font-size:72px;text-align:center">${vpic(v)}</div>`:'',o:o.map(x=>vshow(x,tl)),os:o.map(x=>x[tl]),olang:tl,r:o.indexOf(v),ex,skill:'translation',w:v.en,wl:tl}})};
- quizRun(ctx,{items:build(),again:build,key:ctx.runKey,skill:'translation',w:v.en,wl:tl})}};
+ quizRun(ctx,{items:build(),again:build,key:ctx.runKey,skill:'translation'})}};
 
 // ================= M1 DAILY REVIEW =================
 ACT.review={kind:'quiz',title:'Daily Review',subj:'Reading',noLevel:true,desc:'Questions you missed come back on the right day (1, 3, 7, 14, 30, 60 days).',run(ctx){

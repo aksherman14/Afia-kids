@@ -445,7 +445,7 @@ ACT.quizlang={kind:'quiz',title:'Language Quiz',subj:'World languages',langs:'EN
    if(lv===0)return{q:qt('pickPic'),lang:curLang(),pre:`<div class="qtools">${sayBtn(v[tl],tl,qt('hear')+' · '+LANGS[tl])}</div><p class="${tl==='ar'?'ar':''}" style="font-size:30px;font-weight:800;text-align:center;margin:4px 0"${isAr(tl)}>${esc(vshow(v,tl))}</p>`,say:v[tl],o:o.map(x=>vshow(x,lg)),oh:o.map(x=>hasArt(x)?vpic(x):esc(vshow(x,lg))),os:o.map(x=>x[tl]),olang:tl,pics:true,r:o.indexOf(v),ex,skill:'translation',w:v.en,wl:tl,big:true};
    if(lv===3)return{q:qt('mean',{w:vshow(v,tl)}),lang:curLang(),say:qt('mean',{w:''}),pre:`<div class="qtools">${sayBtn(v[tl],tl,qt('hear')+' · '+LANGS[tl])}</div>`,o:o.map(x=>vshow(x,lg)),os:o.map(x=>x[lg]),olang:lg,r:o.indexOf(v),ex,skill:'translation',w:v.en,wl:tl};
    return{q:qt('sayIn',{w:vshow(v,lg),L:LNAME[lg]?LNAME[lg][tl]:LANGS[tl]}),lang:lg,pre:lv===1&&hasArt(v)?`<div style="font-size:72px;text-align:center">${vpic(v)}</div>`:'',o:o.map(x=>vshow(x,tl)),os:o.map(x=>x[tl]),olang:tl,r:o.indexOf(v),ex,skill:'translation',w:v.en,wl:tl}})};
- quizRun(ctx,{items:build(),again:build,key:ctx.runKey,skill:'translation',w:v.en,wl:tl})}};
+ quizRun(ctx,{items:build(),again:build,key:ctx.runKey,skill:'translation'})}};
 
 // ================= M1 DAILY REVIEW =================
 ACT.review={kind:'quiz',title:'Daily Review',subj:'Reading',noLevel:true,desc:'Questions you missed come back on the right day (1, 3, 7, 14, 30, 60 days).',run(ctx){

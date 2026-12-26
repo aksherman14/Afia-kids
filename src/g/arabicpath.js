@@ -9,5 +9,5 @@ G('arabicpath',{title:'Understand Arabic',subj:'World languages',langs:'AR',ages
  run(ctx){const p=ctx.p;p.arp=p.arp||{done:{}};const i=['en','uz','ru'].indexOf(curLang());
   const P=pathRun(ctx,{store:p.arp,lessons:AP_L,units:AP_UNITS,head:ACT.arabicpath.d4,skill:'Arabic grammar',
    quiz:L=>apQuiz(L,L.mix?8:6,curLang()),rule:(L,x)=>(AP_L.find(l=>l.id===(x.from||L.id))||{}).rule,miss:x=>{if(x.w)missWord(p,'ar',x.w)},
-   card:c=>`<p${langAttr()}>${esc(L4(c.t))}</p>${sayBtn(L4(c.t),curLang(),L4(PATHT.listen))}<div class="pth-x">${c.x.map(x=>`<div><span class="ar" lang="ar" dir="rtl">${esc(x[0])}</span>${i>=0&&x[i+1]?`<small${langAttr()}>${esc(x[i+1])}</small>`:''}${c.quiet?'':sayBtn(x[0],'ar',L4(PATHT.listen))}</div>`).join('')}</div>`});
+   card:c=>`<p${langAttr()}>${arMix(L4(c.t))}</p>${sayBtn(L4(c.t),curLang(),L4(PATHT.listen))}<div class="pth-x">${c.x.map(x=>`<div><span class="ar" lang="ar" dir="rtl">${esc(x[0])}</span>${i>=0&&x[i+1]?`<small${langAttr()}>${esc(x[i+1])}</small>`:''}${c.quiet?'':sayBtn(x[0],'ar',L4(PATHT.listen))}</div>`).join('')}</div>`});
   if(window.__llcTest)window.__llcTest.arabicpath={...P,store:p.arp};P.home()}});
