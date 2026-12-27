@@ -1,0 +1,6 @@
+ok   every age 2–18 is in exactly one band
+ok   reading limits and tools grow with age
+ok   all 121 activities found in src have an age row
+ok   every row has type L or P and a range inside 2–18
+ok   ages 12–18 have at most 2 play games
+all age-band checks pass

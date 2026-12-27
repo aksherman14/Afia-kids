@@ -1,0 +1,44 @@
+PASS PIN opens the notice, not the hub
+PASS Age 2: Less than 1 hour a day
+PASS Age 3: Less than 1 hour a day
+PASS Age 4: Less than 1 hour a day
+PASS Age 5: Less than 1 hour a day
+PASS Age 6: Up to 2 hours a day
+PASS Age 7: Up to 2 hours a day
+PASS Age 8: Up to 2 hours a day
+PASS Age 9: Up to 2 hours a day
+PASS Age 10: Up to 2 hours a day
+PASS Age 11: Up to 2 hours a day
+PASS Age 12: Up to 2 hours a day
+PASS Age 13: Up to 2 hours a day
+PASS Age 14: Up to 2 hours a day
+PASS Age 15: Up to 2 hours a day
+PASS Age 16: Up to 2 hours a day
+PASS Age 17: Up to 2 hours a day
+PASS Age 18: Up to 2 hours a day
+PASS Source and warning shown
+PASS No sideways scroll on a phone
+PASS Continue without the tick is refused
+PASS No parent screen opens before the acknowledgement
+PASS Back does not skip it
+PASS After acknowledging, the asked-for screen opens
+PASS Saved: not asked again after a reload
+PASS Screen time page shows the recommendation and date, age 4
+PASS Screen time page shows the recommendation and date, age 15
+PASS Birthday inside a group: not asked
+PASS Turning 6: asked again for that child only
+PASS Adding a child asks for that child
+PASS ...then returns to Settings
+PASS Acknowledgement survives a data refresh
+PASS A child never sees the notice
+PASS Notice in uz
+PASS No sideways scroll in uz
+PASS Notice in ru
+PASS No sideways scroll in ru
+PASS Notice in ar
+PASS No sideways scroll in ar
+PASS No script errors
+PASS Setup ends on the notice for both children
+PASS ...then Who’s learning, with the parent area locked
+PASS No script errors in setup
+all passed

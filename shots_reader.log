@@ -1,0 +1,52 @@
+PASS phone list ayah 1: right view
+PASS phone list ayah 29: right view
+PASS phone list: ayah 11 on screen after Next
+PASS phone list: ayah 12 on screen after Next
+PASS phone one ayah 1: right view
+PASS phone one ayah 29: right view
+PASS phone one: ayah 11 on screen after Next
+PASS phone one: ayah 12 on screen after Next
+PASS phone uz: no sideways scroll
+PASS phone ru: no sideways scroll
+PASS phone ar: no sideways scroll
+PASS phone: parents page has the choice
+PASS phone: no script errors
+PASS small list ayah 1: right view
+PASS small list ayah 29: right view
+PASS small list: ayah 11 on screen after Next
+PASS small list: ayah 12 on screen after Next
+PASS small one ayah 1: right view
+PASS small one ayah 29: right view
+PASS small one: ayah 11 on screen after Next
+PASS small one: ayah 12 on screen after Next
+PASS small uz: no sideways scroll
+PASS small ru: no sideways scroll
+PASS small ar: no sideways scroll
+PASS small: parents page has the choice
+PASS small: no script errors
+PASS ipad list ayah 1: right view
+PASS ipad list ayah 29: right view
+PASS ipad list: ayah 11 on screen after Next
+PASS ipad list: ayah 12 on screen after Next
+PASS ipad one ayah 1: right view
+PASS ipad one ayah 29: right view
+PASS ipad one: ayah 11 on screen after Next
+PASS ipad one: ayah 12 on screen after Next
+PASS ipad uz: no sideways scroll
+PASS ipad ru: no sideways scroll
+PASS ipad ar: no sideways scroll
+PASS ipad: parents page has the choice
+PASS ipad: no script errors
+PASS ipad-wide list ayah 1: right view
+PASS ipad-wide list ayah 29: right view
+PASS ipad-wide list: ayah 11 on screen after Next
+PASS ipad-wide list: ayah 12 on screen after Next
+PASS ipad-wide one ayah 1: right view
+PASS ipad-wide one ayah 29: right view
+PASS ipad-wide one: ayah 11 on screen after Next
+PASS ipad-wide one: ayah 12 on screen after Next
+PASS ipad-wide uz: no sideways scroll
+PASS ipad-wide ru: no sideways scroll
+PASS ipad-wide ar: no sideways scroll
+PASS ipad-wide: parents page has the choice
+PASS ipad-wide: no script errors

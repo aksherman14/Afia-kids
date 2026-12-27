@@ -1,0 +1,17 @@
+PASS A1 first tap plays the letter-name clip to the end
+PASS A2 fast double-tap on one speaker still plays the clip
+PASS A3 fast triple-tap plays the clip once to the end
+PASS A4 rapid Name->Sound->Word: only Word finishes, no overlap
+PASS A5 replay after the clip ended plays again
+PASS A6 deliberate second tap after 0.8 s still stops (Stop kept)
+PASS A7 after a system interruption, one tap replays the clip
+PASS A8 navigating away stops the clip
+PASS A9 tapping answers speaks nothing (voice only on Read me)
+PASS A10 an automatic prompt is held and a Read me button appears
+PASS A10b tapping Read me speaks the held line
+PASS A11 a line without a clip is silent and does not block the next clip
+PASS A12 lines without a clip are listed for recording
+PASS A13 muted child: no speaker buttons and no voice
+PASS A14 no page errors
+
+15/15 passed

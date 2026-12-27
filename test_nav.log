@@ -1,0 +1,14 @@
+PASS category: path shows Play › Math
+PASS category: Back says Play
+PASS activity: Back says Math
+PASS activity: path Play › Math › title
+PASS Back from activity returns to Math
+PASS tapping Play in the path goes home
+PASS activity opened directly: Back says Math, path still shows its category
+PASS …and Back goes home
+PASS room activity: path Play › Languages › Arabic › title
+PASS Arabic: path is right-to-left
+PASS level up needs ~80% right first try (guessing does not climb)
+PASS right answers also go into Daily Review (3-day box)
+PASS no page errors
+13/13 passed

@@ -1,0 +1,38 @@
+PASS class page shows Teacher tools
+PASS Teacher tools sit above Homework
+PASS term plan opens
+PASS a week can be added
+PASS editor offers Add to term plan
+PASS homework copied into the plan
+PASS plan week opens as a new homework draft
+PASS draft saves as class homework
+PASS recitation log opens with roster
+PASS needs a mark before saving
+PASS Qaida entry saved
+PASS surah list has 114 surahs
+PASS surah entry saved
+PASS log lists both entries, certificate only for Excellent
+PASS log shared to family as plain text with no code
+PASS certificate page
+PASS certificate has no images
+PASS print lists my content
+PASS worksheet shows questions
+PASS answer sheet marks right answers
+PASS letters show full screen
+PASS next letter
+PASS closes
+PASS quiz on screen hides the answer
+PASS show answer marks it
+PASS no child names on screen
+PASS inbox keeps scores only when sent
+PASS class table shows a shared score only
+PASS no page errors on school device
+PASS family profiles available
+PASS child quiz records right-first-time (1 of 2)
+PASS homework marked done
+PASS report dialog offers the score tick, unticked
+PASS report without the tick carries no score
+PASS report with the tick carries the score
+PASS no page errors on family device
+
+36/36 passed

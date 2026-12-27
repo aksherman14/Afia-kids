@@ -1,0 +1,85 @@
+PASS Hub → Quran: main nav hidden, Quran bar shown
+PASS Bar order: Repeat · Previous · Play · Next · Settings
+PASS Bar labels
+PASS Reader shows surah name + "Surah 1 · 7 verses"
+PASS One screen, no Read / Listen choice: Arabic text, Ayah X of Y, List / One by one
+PASS Opens as a list: every ayah shown, no big ayah card
+PASS Previous disabled on first ayah
+PASS Repeat badge from 0: 1,2,3,4,5,0,1
+PASS Stopped: Next only changes the ayah (no audio)
+PASS Repeat 2 = exactly 3 plays of the same ayah, then stops on it
+PASS Repeat ayah setting shows the same saved value
+PASS Next while playing switches playback to the next ayah
+PASS Previous while playing switches playback back
+PASS Stop cancels audio and queued repeats, keeps the ayah
+PASS Play after Stop restarts the ayah from the beginning
+PASS Rapid taps: never more than one recitation at once
+PASS Rapid taps: audio follows the displayed ayah
+PASS Rapid Play/Stop + arrows: still one recitation max
+PASS First ayah: Previous disabled
+PASS Last ayah: Next disabled
+PASS Last ayah while playing: Next does nothing
+PASS First ayah while playing: Previous does nothing
+PASS Gear opens full-page Quran Settings (no main nav)
+PASS Settings rows
+PASS Reciters are recorded audio editions only
+PASS Repeat ayah setting = badge value (0)
+PASS Settings saved immediately
+PASS Back from Settings returns to the same surah + ayah
+PASS The new reciter is kept
+PASS Translation language applied
+PASS Badge shows the setting value
+PASS Full surah: auto-advances, updates display, stops at end
+PASS Reciter change while playing stops and keeps the ayah
+PASS Next Play uses the new reciter
+PASS Opening Settings / changing mode while playing stops audio
+PASS …and the selected ayah is kept
+PASS one: opening a surah never starts audio
+PASS one: Play, three times, repeats the same ayah and stays on it
+PASS one: Next goes to the next ayah, silent until Play
+PASS list: opening a surah never starts audio
+PASS list: Play, three times, repeats the same ayah and stays on it
+PASS list: Next goes to the next ayah, silent until Play
+PASS One by one: only the card, same ayah, no list
+PASS One by one: Next / Previous change the card
+PASS One by one: a tap on the card plays that ayah
+PASS Switch to List while playing: audio carries on, the playing ayah is marked and on screen
+PASS Switch to One by one while playing: audio carries on
+PASS one: full surah moves ayah by ayah, ends on 7 and it is on screen
+PASS list: full surah moves ayah by ayah, ends on 7 and it is on screen
+PASS One by one: the basmala stands apart from ayah 1
+PASS One by one: no basmala on ayah 2
+PASS Memorize mode: card covered, first tap uncovers without playing, next ayah covered again
+PASS One by one: load error and Retry are visible
+PASS Quran Settings: Show ayahs sets the view
+PASS Back from reader → Parent Hub with its normal nav
+PASS Reopen: resumes same surah + ayah
+PASS Reopen: reciter / repeat / translation persist
+PASS Reopen: One by one is remembered
+PASS Other profile has its own settings
+PASS Changing one profile doesn't touch another
+PASS Each profile has its own view: the child still sees the list
+PASS A child can switch, for that child only
+PASS Parents can set a child's view
+PASS The parent's choice is what the child opens
+PASS Kid bar replaces the kids nav too
+PASS Kid surah list = parent-approved surahs
+PASS Non-approved surah still blocked for the kid
+PASS No speech synthesis used for Quran recitation
+PASS 360×640: five buttons ≥48px, centre ≥64px, all tappable
+PASS 360×640: bar clears the bottom edge / home indicator
+PASS 360×640 one: view buttons ≥44px and on screen, no sideways scroll
+PASS 360×640 list: view buttons ≥44px and on screen, no sideways scroll
+PASS 360×640: the verse shows without scrolling
+PASS 360×640: Ayah X of Y + progress stay visible above the bar
+PASS 360×640: last line of the reader clears the bar
+PASS 1024×1366: five buttons ≥48px, centre ≥64px, all tappable
+PASS 1024×1366: bar clears the bottom edge / home indicator
+PASS 1024×1366 one: view buttons ≥44px and on screen, no sideways scroll
+PASS 1024×1366 list: view buttons ≥44px and on screen, no sideways scroll
+PASS 1024×1366: the verse shows without scrolling
+PASS 1024×1366: Ayah X of Y + progress stay visible above the bar
+PASS 1024×1366: last line of the reader clears the bar
+PASS No JS errors
+
+83/83 passed

@@ -1,0 +1,2 @@
+PASS test_art
+PASS test_quran_reader
