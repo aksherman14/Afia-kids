@@ -140,7 +140,8 @@ def main():
         check('Bar labels', lab == ['Repeat', 'Previous', 'Play', 'Next', 'Settings'], lab)
         head = pg.inner_text('.rq-head')
         check('Reader shows surah name + "Surah 1 · 7 verses"', 'Al-Fatihah' in head and 'Surah 1 · 7 verses' in head, head)
-        check('Reader shows Read/Listen, reciter, Arabic card, Ayah X of Y', pg.is_visible('#rmd') and pg.is_visible('#rr2') and pg.inner_text('#rqa').strip() != '' and pos() == 'Ayah 1 of 7', pos())
+        check('Reader shows Read/Listen, reciter, Arabic text, Ayah X of Y', pg.is_visible('#rmd') and pg.is_visible('#rr2') and pg.inner_text('.rd-ay .rd-main').strip() != '' and pos() == 'Ayah 1 of 7', pos())
+        check('Read: no big ayah card, the ayah list is shown', not pg.is_visible('#rqc') and pg.is_visible('#ays .rd-ay'))
         check('Previous disabled on first ayah', pg.is_disabled('#qpv'))
 
         # ---- 2. repeat badge cycle
@@ -293,6 +294,7 @@ def main():
             check(f'{w}×{h}: five buttons ≥48px, centre ≥64px, all tappable', okb, m['bs'])
             check(f'{w}×{h}: bar clears the bottom edge / home indicator', m['gap'] >= 10, m['gap'])
             pg.click('[data-md=listen]'); W(200); pg.click('#pp'); W(100)
+            check(f'{w}×{h}: Listen shows the ayah card', pg.is_visible('#rqc') and pg.inner_text('#rqa').strip() != '')
             pg.evaluate('scrollTo(0,document.body.scrollHeight)'); W(250)
             pr = pg.evaluate("(()=>{const r=document.querySelector('.rq-at').getBoundingClientRect(),b=document.getElementById('qbar').getBoundingClientRect();return {pb:Math.round(r.bottom),bt:Math.round(b.top)}})()")
             check(f'{w}×{h}: Ayah X of Y + progress stay visible above the bar', pr['pb'] <= pr['bt'], pr)

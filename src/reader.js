@@ -108,6 +108,8 @@ css('rdcss',`.rd-ay{padding:14px 4px;border-bottom:1px solid var(--line);scroll-
 .rq-pl{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.rq-pl b{font-family:var(--afia-serif);font-size:19px}.rq-prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.rq-prog i{display:block;height:100%;width:0;background:var(--pri);border-radius:3px;transition:width .3s}
 .rq-pl .rd-pos{all:unset;cursor:pointer;font-size:12px;color:var(--mut)}
 .rq-nav{justify-content:center;margin:4px 0 12px}.rq-listen #ays,.rq-listen #rhint,.rq-listen #rend{display:none}
+/* Read shows the ayahs in the list below, so the big ayah card shows only in Listen, where the list is hidden */
+.rq:not(.rq-listen) .rq-card{display:none}
 .rd-list .qrow{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:56px}.rd-list .ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;color:var(--brass);margin-inline-start:auto;padding:0 8px}`);
 const RL={read:{en:'Read',uz:'Oʻqish',ru:'Читать',ar:'اقرأ'},listen:{en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'},surah:{en:'Surah',uz:'Sura',ru:'Сура',ar:'سورة'},stop:{en:'Stop',uz:'Toʻxtatish',ru:'Стоп',ar:'إيقاف'}};
 // Quran control bar + Quran Settings (labels in the 4 app languages)

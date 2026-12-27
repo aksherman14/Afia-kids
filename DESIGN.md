@@ -29,7 +29,7 @@ Legacy names (`--bg --card --pri --brass --line`) map to these.
 - **Hero card** `.hero` (Quran continue); **tiles** `.tiles > .tile`; **carousel** `.car > .scard`.
 - **Tab bar** `.nav` (`#navP` parent set, `#navK` kids set; centre `button.mid > .mc`; active `.on`).
 - **PIN boxes** `.pinbx > input.pd` (`pinBoxes(n)` + `bindPin()` in core.js); demo banner `.demob`; preview note `.demon`.
-- **Quran reader** `.rq` > `.rq-head`, `.seg2#rmd`, `.dd` reciter, `.rq-card` (ornate ayah), `.rd-bar` mini player (`.rq-prog`, `#rstop`).
+- **Quran reader** `.rq` > `.rq-head`, `.seg2#rmd`, `.dd` reciter, `.rq-card` (ornate ayah, Listen only; Read shows the ayah list), `.rd-bar` mini player (`.rq-prog`, `#rstop`).
 
 ## Route map (`go(view, params)`)
 | Screen | View |

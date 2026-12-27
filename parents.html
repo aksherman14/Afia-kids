@@ -23221,6 +23221,8 @@ css('rdcss',`.rd-ay{padding:14px 4px;border-bottom:1px solid var(--line);scroll-
 .rq-pl{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.rq-pl b{font-family:var(--afia-serif);font-size:19px}.rq-prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.rq-prog i{display:block;height:100%;width:0;background:var(--pri);border-radius:3px;transition:width .3s}
 .rq-pl .rd-pos{all:unset;cursor:pointer;font-size:12px;color:var(--mut)}
 .rq-nav{justify-content:center;margin:4px 0 12px}.rq-listen #ays,.rq-listen #rhint,.rq-listen #rend{display:none}
+/* Read shows the ayahs in the list below, so the big ayah card shows only in Listen, where the list is hidden */
+.rq:not(.rq-listen) .rq-card{display:none}
 .rd-list .qrow{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:56px}.rd-list .ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;color:var(--brass);margin-inline-start:auto;padding:0 8px}`);
 const RL={read:{en:'Read',uz:'Oʻqish',ru:'Читать',ar:'اقرأ'},listen:{en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'},surah:{en:'Surah',uz:'Sura',ru:'Сура',ar:'سورة'},stop:{en:'Stop',uz:'Toʻxtatish',ru:'Стоп',ar:'إيقاف'}};
 // Quran control bar + Quran Settings (labels in the 4 app languages)
@@ -25953,7 +25955,7 @@ function bandUrl(u){if(typeof u!=='string'||typeof BAND_ART==='undefined')return
 {const d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(d&&d.set)Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get(){return d.get.call(this)},set(v){d.set.call(this,bandUrl(v))}})}
 const fixBandImgs=root=>{if(!root||!root.querySelectorAll)return;(root.tagName==='IMG'?[root]:[...root.querySelectorAll('img[src^="art/"],img[src^="./art/"]')]).forEach(i=>{const s=i.getAttribute('src'),n=bandUrl(s);if(n!==s)i.setAttribute('src',n)})};
 try{new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fixBandImgs))).observe(document.body,{childList:true,subtree:true})}catch(e){}
-}</script><script>window.APPV="20261224-025536";
+}</script><script>window.APPV="20261227-145852";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}
