@@ -77,7 +77,7 @@ async function qFetch(n,tr){const eds=['quran-uthmani'];if(tr&&tr!=='none')eds.p
  try{const r=await fetch(`${QAPI}/surah/${n}/editions/${eds.join(',')}`);if(!r.ok)throw 0;const j=await r.json();try{localStorage.setItem(key,JSON.stringify(j.data))}catch(e){}return j.data}
  catch(e){try{const c=localStorage.getItem(key);if(c)return JSON.parse(c)}catch(_){}throw e}}
 // per-profile reader settings + resume position
-function rdState(p){p.rd=p.rd||{};const d=p.rd;if(!TRNAME[d.trl])d.trl=TRNAME[d.tr]?d.tr:TRNAME[p.lang]?p.lang:'en';if(typeof d.trOn!=='boolean')d.trOn=d.tr?d.tr!=='none':p.lang!=='ar';d.tr=rdTr(d);if(!RECITERS[d.rec])d.rec='ar.alafasy';d.fs=d.fs||30;d.rep=d.rep||1;if(!(d.rx>=0&&d.rx<=5))d.rx=Math.max(0,Math.min(5,d.rep-1));d.rx=d.rx|0;d.pm=d.pm==='surah'?'surah':'ayah';d.mem=!!d.mem;d.rng=d.rng||{a:1,b:3,t:3,gap:0,on:false};return d}
+function rdState(p){p.rd=p.rd||{};const d=p.rd;if(!TRNAME[d.trl])d.trl=TRNAME[d.tr]?d.tr:TRNAME[p.lang]?p.lang:'en';if(typeof d.trOn!=='boolean')d.trOn=d.tr?d.tr!=='none':p.lang!=='ar';d.tr=rdTr(d);if(!RECITERS[d.rec])d.rec='ar.alafasy';d.fs=d.fs||30;d.rep=d.rep||1;if(!(d.rx>=0&&d.rx<=5))d.rx=Math.max(0,Math.min(5,d.rep-1));d.rx=d.rx|0;d.pm=d.pm==='surah'?'surah':'ayah';d.vw=d.vw==='one'?'one':'list';d.mem=!!d.mem;d.rng=d.rng||{a:1,b:3,t:3,gap:0,on:false};return d}
 const rdOff=()=>{try{return JSON.parse(localStorage.getItem('llc-qoff')||'[]')}catch(e){return[]}};
 const rdOffSet=(k,on)=>{let a=rdOff().filter(x=>x!==k);if(on)a.push(k);try{localStorage.setItem('llc-qoff',JSON.stringify(a))}catch(e){}};
 // approved surahs = the child's Quran list (p.quran). Until a parent chooses, a child with an empty list gets Al-Fatihah + the last 10 surahs.
@@ -89,7 +89,7 @@ let RD_AU=null,RD_CTL=null;
 function stopQuranAudio(now){if(RD_CTL)RD_CTL.stop(!!now);else if(RD_AU&&now)RD_AU.pause()}
 try{window.stopQuranAudio=stopQuranAudio}catch(e){}
 ['timesup','llc-timesup','llc:timesup'].forEach(ev=>addEventListener(ev,()=>stopQuranAudio(false)));
-css('rdcss',`.rd-ay{padding:14px 4px;border-bottom:1px solid var(--line);scroll-margin-top:140px;cursor:pointer;border-radius:14px}.rd-ay.cur{background:color-mix(in srgb,var(--brass) 12%,transparent)}.rd-ay:focus-visible{outline:3px solid var(--brass)}
+css('rdcss',`.rd-ay{padding:14px 4px;border-bottom:1px solid var(--line);scroll-margin:100px 0 150px;cursor:pointer;border-radius:14px}.rd-ay.cur{background:color-mix(in srgb,var(--brass) 12%,transparent)}.rd-ay:focus-visible{outline:3px solid var(--brass)}
 .rd-ar{font-family:Amiri,"Noto Naskh Arabic","Geeza Pro","Arabic Typesetting",serif;direction:rtl;text-align:right;font-size:var(--qfs,30px);line-height:2.1;margin:0}.rd-ar.hide{filter:blur(9px)}.rd-bs{text-align:center;font-size:.85em}.rd-bs.cur{color:var(--brass)}
 .rd-num{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;border:2px solid var(--brass);font-size:15px;margin:0 8px;font-family:"Nunito Sans",sans-serif;direction:ltr;vertical-align:middle}
 .rd-tr{font-size:16px;color:var(--mut);margin:6px 0 0}@media(min-width:760px){.rd-tr{font-size:17px}}
@@ -102,14 +102,18 @@ css('rdcss',`.rd-ay{padding:14px 4px;border-bottom:1px solid var(--line);scroll-
 .rq-head{text-align:center;margin:0 0 14px}.rq-head h1{margin:0;font-size:46px}.rq-sub{display:flex;align-items:center;gap:12px;margin:4px 0 0;font-family:var(--afia-serif);font-size:20px;color:var(--brasst)}.rq-sub::before,.rq-sub::after{content:'';flex:1;height:1px;background:var(--brass);opacity:.6}
 .rq-card{position:relative;margin:26px 4px 20px;padding:40px 22px 36px;text-align:center;background:var(--card);border:1.5px solid var(--brass);border-radius:48px;box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px color-mix(in srgb,var(--brass) 55%,transparent)}
 .rq-card .orn{position:absolute;left:50%;width:40px;height:40px;transform:translateX(-50%);color:var(--brass);background:var(--bg);border-radius:50%}.rq-card .ot{top:-21px}.rq-card .ob{bottom:-21px}.rq-card .orn svg{width:40px;height:40px}
-.rq-ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:clamp(22px,6.6vw,34px);line-height:2;margin:0 0 10px;color:var(--ink)}.rq-tr{font-family:var(--afia-serif);font-size:21px;line-height:1.35;margin:0;color:var(--ink)}
+.rq-ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:clamp(22px,6.6vw,34px);line-height:2;margin:0 0 10px;color:var(--ink)}.rq-one .rq-ar{font-size:var(--qfs,30px)}.rq-tr{font-family:var(--afia-serif);font-size:21px;line-height:1.35;margin:0;color:var(--ink)}
 .rq{padding-bottom:90px}.rq .rd-bar{position:fixed;top:auto;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 86px);width:min(500px,calc(100vw - 28px));z-index:25;display:flex;align-items:center;gap:4px;padding:10px 10px 10px 16px;border-radius:var(--afia-radius);margin:0}
 .rq .rd-bar .btn{min-height:42px;min-width:42px;padding:0;border-radius:12px}.rq .rd-bar .rd-big{min-width:48px}.rq .rd-bar #rstop{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
 .rq-pl{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.rq-pl b{font-family:var(--afia-serif);font-size:19px}.rq-prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.rq-prog i{display:block;height:100%;width:0;background:var(--pri);border-radius:3px;transition:width .3s}
 .rq-pl .rd-pos{all:unset;cursor:pointer;font-size:12px;color:var(--mut)}
-.rq-nav{justify-content:center;margin:4px 0 12px}.rq-listen #ays,.rq-listen #rhint,.rq-listen #rend{display:none}
-/* Read shows the ayahs in the list below, so the big ayah card shows only in Listen, where the list is hidden */
-.rq:not(.rq-listen) .rq-card{display:none}
+.rq-nav{justify-content:center;margin:4px 0 12px}
+/* two views of a surah (ui.vw, kept per profile): the whole list, or one ayah at a time in the card. While loading, only the list area shows (its message or Retry). */
+.rq:not(.rq-one) .rq-card,.rq-wait .rq-card{display:none}.rq-one:not(.rq-wait) #ays,.rq-one #rend{display:none}
+.rq-card{scroll-margin-top:100px;cursor:pointer}.rq-card:focus-visible{outline:3px solid var(--brass);outline-offset:3px}.rq-ar.hide{filter:blur(9px)}
+.rq-bs{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;line-height:1.8;margin:0 0 6px;color:var(--ink)}.rq-bs.cur{color:var(--brass)}
+.rq-ar1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:10px}
+.rq-vw{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}.rq-vw button{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;border:0;background:transparent;color:var(--ink);font:700 14px/1.1 var(--afia-sans);white-space:nowrap;cursor:pointer}.rq-vw button svg{width:18px;height:18px;flex:none}.rq-vw button.on{background:var(--pri);color:var(--onpri);border-radius:13px}.rq-vw button:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
 .rd-list .qrow{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:56px}.rd-list .ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;color:var(--brass);margin-inline-start:auto;padding:0 8px}`);
 const RL={read:{en:'Read',uz:'Oʻqish',ru:'Читать',ar:'اقرأ'},listen:{en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'},surah:{en:'Surah',uz:'Sura',ru:'Сура',ar:'سورة'},stop:{en:'Stop',uz:'Toʻxtatish',ru:'Стоп',ar:'إيقاف'}};
 // Quran control bar + Quran Settings (labels in the 4 app languages)
@@ -119,13 +123,14 @@ const QB={bar:{en:'Quran controls',uz:'Qurʼon boshqaruvi',ru:'Управлен�
  qs:{en:'Quran Settings',uz:'Qurʼon sozlamalari',ru:'Настройки Корана',ar:'إعدادات القرآن'},pm:{en:'Playback mode',uz:'Ijro rejimi',ru:'Режим воспроизведения',ar:'وضع التشغيل'},
  pmA:{en:'Ayah by ayah',uz:'Oyatma-oyat',ru:'По одному аяту',ar:'آية آية'},pmS:{en:'Full surah',uz:'Butun sura',ru:'Вся сура',ar:'السورة كاملة'},
  trl:{en:'Translation language',uz:'Tarjima tili',ru:'Язык перевода',ar:'لغة الترجمة'},trOn:{en:'Show translation',uz:'Tarjimani koʻrsatish',ru:'Показывать перевод',ar:'إظهار الترجمة'},
+ vw:{en:'Show ayahs',uz:'Oyatlarni koʻrsatish',ru:'Показ аятов',ar:'عرض الآيات'},vwL:{en:'List',uz:'Roʻyxat',ru:'Списком',ar:'قائمة'},vwO:{en:'One by one',uz:'Birma-bir',ru:'По одному',ar:'آية آية'},
  repA:{en:'Repeat ayah',uz:'Oyatni takrorlash',ru:'Повтор аята',ar:'تكرار الآية'},
  of:(a,b)=>({en:`Ayah ${a} of ${b}`,uz:`${b} tadan ${a}-oyat`,ru:`Аят ${a} из ${b}`,ar:`الآية ${a} من ${b}`})};
 const TRLANG={en:'English',uz:'Oʻzbekcha',ru:'Русский'};
 const QI=(d,f)=>`<svg viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const QIC={rep:QI('<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h16M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/>'),prev:QI('<path d="M19 12H5M11 6l-6 6 6 6"/>'),next:QI('<path d="M5 12h14M13 6l6 6-6 6"/>'),
  gear:QI('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
- play:QI('<path d="M8.5 5.5v13l10-6.5z"/>',1),stop:QI('<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',1),pm:QI('<path d="M7 4.5v15l12-7.5z"/>'),
+ play:QI('<path d="M8.5 5.5v13l10-6.5z"/>',1),stop:QI('<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',1),pm:QI('<path d="M7 4.5v15l12-7.5z"/>'),list:QI('<path d="M4 6h16M4 12h16M4 18h16"/>'),one:QI('<rect x="4" y="5" width="16" height="14" rx="4"/><path d="M8 12h8"/>'),
  lang:QI('<path d="M3 5h9M7.5 3v2M5 5c.5 3.5 3 6.5 6.5 8M10 5c-.8 3.8-3 6.5-6.5 8.5M13 21l4-9 4 9M14.4 18h5.2"/>')};
 const rdTr=d=>d.trOn&&TRNAME[d.trl]?d.trl:'none';
 const rdRecOpts=v=>Object.entries(RECITERS).map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l}</option>`).join('');
@@ -138,7 +143,7 @@ css('qbcss',`.qbar{position:fixed;z-index:30;left:50%;bottom:calc(env(safe-area-
 .qbadge{position:absolute;top:2px;left:calc(50% + 5px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--pri);color:var(--onpri);font:800 12px/20px var(--afia-sans);box-shadow:0 0 0 2px var(--card)}.qbadge.z{background:var(--soft);color:var(--ink)}
 body:has(#qbar) #nav,body:has(#qsp) #nav{display:none!important}
 .rq{padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}.qsp{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
-.rq-at{margin:6px 4px 14px}.rq-at #pos{display:block;font-family:var(--afia-serif);font-size:20px;color:var(--ink);margin-bottom:10px;cursor:pointer}
+.rq-at{margin:6px 4px 14px}.rq-at #pos{font-family:var(--afia-serif);font-size:20px;color:var(--ink);cursor:pointer}
 .rq-at .rq-prog{height:4px;overflow:visible}.rq-at .rq-prog i{position:relative;min-width:6px}.rq-at .rq-prog i::after{content:'';position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--pri)}
 .qsp .lrow{min-height:68px}.qsp .lrow .li{width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--ink)}.qsp .lrow .li svg{width:26px;height:26px}
 .qsp .qsel{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F2A1D' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 2px center/18px;padding:0 26px 0 4px;min-height:48px;width:auto;flex:0 1 auto;min-width:0;max-width:58%;font-family:var(--afia-serif);font-size:19px;color:var(--ink);text-align:right;text-align-last:right;cursor:pointer}@media(max-width:400px){.qsp .qsel{font-size:17px;max-width:64%}.qsp .lrow{gap:10px;padding:10px 12px}}`);
@@ -169,11 +174,11 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  const au=RD_AU||(RD_AU=new Audio());au.preload='auto';try{au.pause()}catch(e){}
  if(prm.md)ui.md=prm.md;ui.md=ui.md==='listen'?'listen':'read';
  const ORN='<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4l4.6 11.4L36 20l-11.4 4.6L20 36l-4.6-11.4L4 20l11.4-4.6z"/><path d="M20 9l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="20" cy="20" r="3"/></g></svg>';
- app.innerHTML=`<div class="rq ${ui.md==='listen'?'rq-listen':''}" id="rqw"><div class="rq-head"><h1>${S0.name}</h1><p class="rq-sub"><span>${L4(RL.surah)} ${n} · ${S0.ay} ${rdT('verses')}</span></p></div>
+ app.innerHTML=`<div class="rq rq-wait ${ui.md==='listen'?'rq-listen':''} ${ui.vw==='one'?'rq-one':''}" id="rqw"><div class="rq-head"><h1>${S0.name}</h1><p class="rq-sub"><span>${L4(RL.surah)} ${n} · ${S0.ay} ${rdT('verses')}</span></p></div>
  <div class="seg2" id="rmd" role="tablist"><button data-md="read" role="tab" class="${ui.md==='read'?'on':''}">${AIC.book}${L4(RL.read)}</button><button data-md="listen" role="tab" class="${ui.md==='listen'?'on':''}">${AIC.headph}${L4(RL.listen)}</button></div>
  <label class="dd" style="margin:12px 0 16px"><span class="di">${AIC.mic}</span><select id="rr2" aria-label="${esc(rdT('reciter'))}">${rdRecOpts(ui.rec)}</select></label>
- <div class="rq-card" id="rqc"><span class="orn ot">${ORN}</span><p class="rq-ar" id="rqa" lang="ar" dir="rtl"><span class="rd-arn">${SURAH_AR[n-1]}</span></p><p class="rq-tr" id="rqt" hidden></p><span class="orn ob">${ORN}</span></div>
- <div class="rq-at"><span id="pos" aria-live="polite"></span><div class="rq-prog"><i id="rqp"></i></div></div>
+ <div class="rq-at"><div class="rq-ar1"><span id="pos" aria-live="polite"></span><div class="rq-vw" id="rvw" role="group" aria-label="${esc(L4(QB.vw))}">${[['list',QB.vwL],['one',QB.vwO]].map(([k,l])=>`<button data-vw="${k}" class="${ui.vw===k?'on':''}" aria-pressed="${ui.vw===k}">${QIC[k]}${esc(L4(l))}</button>`).join('')}</div></div><div class="rq-prog"><i id="rqp"></i></div></div>
+ <div class="rq-card" id="rqc" tabindex="0" role="button"><span class="orn ot">${ORN}</span><p class="rq-bs" id="rqb" lang="ar" dir="rtl" hidden></p><p class="rq-ar" id="rqa" lang="ar" dir="rtl"></p><p class="rq-tr" id="rqt" hidden></p><span class="orn ob">${ORN}</span></div>
  <div class="row rq-nav">${prevN?`<button class="btn sm" data-go="${prevN}" aria-label="${esc(rdT('prev'))}">‹ ${SURAHS[prevN-1].name}</button>`:''}<button class="btn sm" id="rlist2">${rdT('list')}</button>${nextN?`<button class="btn sm" data-go="${nextN}" aria-label="${esc(rdT('next'))}">${SURAHS[nextN-1].name} ›</button>`:''}<button class="btn sm" id="st" aria-expanded="false">${rdT('more')}</button></div>
  <div class="card rd-set" id="rset" style="display:none;margin-bottom:10px"><div class="grid2">
   <div><label for="rgo">${rdT('goto')}</label><input type="number" id="rgo" min="1" max="${S0.ay}" inputmode="numeric" placeholder="1–${S0.ay}"></div>
@@ -196,16 +201,18 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
   <button id="qset" aria-label="${esc(L4(QB.qs))}">${QIC.gear}<span class="ql">${L4(QB.set)}</span></button></nav>`;
  $('#nav').hidden=true;// the Quran bar replaces the whole bottom navigation (restored by the next render)
  const hint=()=>{const tr=rdTr(ui);$('#rhint').textContent=(ui.mem?rdT('tapHintMem'):rdT('tapHint'))+(tr!=='none'?' · '+rdT('trBy')+' '+TRNAME[tr]:'')};hint();
- const ays=$('#ays');ays.style.setProperty('--qfs',ui.fs+'px');
+ const ays=$('#ays'),rqw=$('#rqw');rqw.style.setProperty('--qfs',ui.fs+'px');
  const len=()=>data?data[0].ayahs.length:S0.ay;
  const url=(i,low)=>QAUD.replace('/128/',low?'/64/':'/128/')+ui.rec+'/'+data[0].ayahs[i].number+'.mp3',basUrl=low=>QAUD.replace('/128/',low?'/64/':'/128/')+ui.rec+'/1.mp3';
  const srcNow=()=>bas?basUrl(lo):url(cur,lo);
  const setPP=()=>{const b=$('#pp');if(!b)return;$('.mc',b).innerHTML=playing?QIC.stop:QIC.play;$('.ql',b).textContent=L4(playing?QB.stop:QB.play);b.setAttribute('aria-label',L4(playing?QB.stop:QB.play));b.classList.toggle('on',playing)};
  const repUI=()=>{const b=$('#qrb');if(b){b.textContent=ui.rx;b.classList.toggle('z',!ui.rx)}const r=$('#qrep');if(r)r.setAttribute('aria-label',L4(QB.rep)+': '+ui.rx)};
  const navUI=()=>{const a=$('#qpv'),b=$('#qnx');if(a)a.disabled=!data||cur<=0;if(b)b.disabled=!data||cur>=len()-1};
+ const splitBas=(i,x)=>{const t=String(x||'').replace(/^﻿/,'');if(i===0&&hasBas){const w=t.split(' ');if(w[0].startsWith('بِسْمِ')&&w.length>4)return[w.slice(0,4).join(' '),w.slice(4).join(' ')]}return['',t]};
+ let seen=-1;// Memorize mode in the card: the ayah already uncovered
  const mark=()=>{$$('.rd-ay',ays).forEach((e,i)=>e.classList.toggle('cur',i===cur));const bs=$('.rd-bs',ays);if(bs)bs.classList.toggle('cur',bas);
   if($('#pos'))$('#pos').textContent=L4(QB.of(cur+1,S0.ay))+(ui.rng.on?' · ⟲ '+ui.rng.a+'–'+ui.rng.b:'');
-  const qa=$('#rqa');if(qa&&data){const A=data[0].ayahs[cur];qa.textContent=String(A?A.text:'').replace(/^﻿/,'');const T=data[1]&&data[1].ayahs[cur];$('#rqt').textContent=T?T.text:'';$('#rqt').hidden=!T}
+  const qa=$('#rqa');if(qa&&data){const A=data[0].ayahs[cur];const[b0,t0]=splitBas(cur,A&&A.text);qa.textContent=t0;if(seen!==cur)seen=-1;qa.classList.toggle('hide',ui.mem&&seen<0);const rb=$('#rqb');rb.textContent=b0;rb.hidden=!b0;rb.classList.toggle('cur',bas);$('#rqc').setAttribute('aria-label',rdT('ayah')+' '+(cur+1));const T=data[1]&&data[1].ayahs[cur];$('#rqt').textContent=T?T.text:'';$('#rqt').hidden=!T}
   const pb=$('#rqp');if(pb)pb.style.width=((cur+1)/S0.ay*100).toFixed(1)+'%';navUI()};
  const media=()=>{try{if('mediaSession'in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:`${S0.name} · ${cur+1}`,artist:RECITERS[ui.rec],album:'Quran'});navigator.mediaSession.setActionHandler('play',()=>toggle());navigator.mediaSession.setActionHandler('pause',()=>{if(playing)toggle()});navigator.mediaSession.setActionHandler('previoustrack',()=>step(-1));navigator.mediaSession.setActionHandler('nexttrack',()=>step(1))}}catch(e){}};
  // halt = Stop: cancels the audio and every queued repeat / advance; the selected ayah stays
@@ -217,13 +224,15 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  const bad=g=>{if(g!==gen||!playing)return;if(!lo){lo=true;gen++;au.src=srcNow();go1();return}fail()};
  const blocked=()=>kid?blockReason(p,'quran'):null;
  const savePos=()=>{ui.pos={n,i:cur};save()};
- function startAyah(i){gen++;clearTimeout(gapT);cur=i;repLeft=ui.rx;bas=i===0&&hasBas;lo=false;savePos();mark();const el=$$('.rd-ay',ays)[i];if(el&&ui.md==='read')el.scrollIntoView({block:'nearest',behavior:'smooth'});
+ const see=smooth=>{const o=smooth?{behavior:'smooth'}:{};if(ui.vw==='list'){const el=$$('.rd-ay',ays)[cur];if(el)el.scrollIntoView({block:'nearest',...o});return}
+  const c=$('#rqc');if(!c)return;const b=c.getBoundingClientRect();if(b.top<90||b.bottom>innerHeight-130)c.scrollIntoView({block:'start',...o})};
+ function startAyah(i){gen++;clearTimeout(gapT);cur=i;repLeft=ui.rx;bas=i===0&&hasBas;lo=false;savePos();mark();see(true);
   playing=true;setPP();au.src=srcNow();go1()}
  function playAt(i){if(!data)return;const why=blocked();if(why){halt();timesUp(why);return}stopAfter=false;if(ui.rng.on){if(i<ui.rng.a-1||i>ui.rng.b-1)i=ui.rng.a-1;if(!rLeft)rLeft=ui.rng.t}startAyah(i)}
  // Play always starts the selected ayah from the beginning; Stop keeps it selected
  function toggle(){if(!data)return;if(playing){halt();try{au.currentTime=0}catch(e){}return}playAt(cur)}
  // Previous / Next: switch playback if playing, otherwise just select the ayah (repeat counter resets)
- function step(d){if(!data)return;const j=cur+d;if(j<0||j>=len())return;if(playing){playAt(j);return}gen++;cur=j;repLeft=ui.rx;bas=false;savePos();mark();const el=$$('.rd-ay',ays)[j];if(el&&ui.md==='read')el.scrollIntoView({block:'nearest'})}
+ function step(d){if(!data)return;const j=cur+d;if(j<0||j>=len())return;if(playing){playAt(j);return}gen++;cur=j;repLeft=ui.rx;bas=false;savePos();mark();see()}
  function finish(){halt();const r=rec(p);r.quran.sessions++;if(!r.quran.surahs.includes(n))r.quran.surahs.push(n);savePos();toast(rdT('done'));
   if(ui.auto&&ui.pm==='surah'&&nextN){go('reader',{n:nextN,i:0,play:1},false);return}}
  const ctl={stop(now){if(now||!playing){halt();return}stopAfter=true}};RD_CTL=ctl;
@@ -243,17 +252,20 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  $('#qrep').onclick=()=>{ui.rx=(ui.rx+1)%6;save();repUI()};
  $('#qset').onclick=()=>{halt();if(CUR&&CUR.v==='reader')CUR.params={...CUR.params,n,i:cur,play:0};go('qset',{n})};
  $$('[data-md]',app).forEach(b=>b.onclick=()=>{ui.md=b.dataset.md;save();$$('[data-md]',app).forEach(x=>x.classList.toggle('on',x===b));$('#rqw').classList.toggle('rq-listen',ui.md==='listen');if(ui.md==='listen'&&!playing)toggle()});
+ // List / One by one: only the view changes; the ayah, and the recitation if it is playing, carry on
+ $$('[data-vw]',app).forEach(b=>b.onclick=()=>{if(ui.vw===b.dataset.vw)return;ui.vw=b.dataset.vw;save();$$('[data-vw]',app).forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});rqw.classList.toggle('rq-one',ui.vw==='one');mark();if(cur>0||playing)see()});
+ {const h=()=>{if(!data)return;if(ui.mem&&seen!==cur){seen=cur;mark();return}playAt(cur)},c=$('#rqc');c.onclick=h;c.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();h()}}}
  $('#rr2').onchange=e=>{if(!RECITERS[e.target.value])return;ui.rec=e.target.value;save();if(playing)halt();$('#dld').hidden=!rdOff().includes(ui.rec+':'+n)};
  $('#rlist2').onclick=()=>{halt();go('reader',{},false)};
  const panel=show=>{const s=$('#rset');const on=show!=null?show:s.style.display==='none';s.style.display=on?'':'none';$('#st').setAttribute('aria-expanded',on)};
  $('#st').onclick=()=>panel();$('#pos').onclick=()=>{panel(true);setTimeout(()=>{const g=$('#rgo');if(g)g.focus()},50)};
  $('#rgo').onchange=e=>{const v=Math.round(+e.target.value);if(v>=1&&v<=S0.ay&&data){if(playing)playAt(v-1);else step(v-1-cur);panel(false)}};
- $('#rmem').onchange=e=>{ui.mem=e.target.checked;save();$$('.rd-ay .rd-main',ays).forEach(x=>x.classList.toggle('hide',ui.mem));hint()};
+ $('#rmem').onchange=e=>{ui.mem=e.target.checked;save();$$('.rd-ay .rd-main',ays).forEach(x=>x.classList.toggle('hide',ui.mem));seen=-1;mark();hint()};
  $('#rauto').onchange=e=>{ui.auto=e.target.checked;save()};
  const rngRead=()=>{let a=Math.round(+$('#ra').value)||1,b=Math.round(+$('#rb').value)||a;a=Math.max(1,Math.min(S0.ay,a));b=Math.max(a,Math.min(S0.ay,b));$('#ra').value=a;$('#rb').value=b;ui.rng.a=a;ui.rng.b=b;ui.rng.t=+$('#rx').value;ui.rng.gap=+$('#rg').value;save()};
  ['#ra','#rb','#rx','#rg'].forEach(s=>$(s).onchange=()=>{rngRead();rLeft=ui.rng.on?ui.rng.t:0;mark()});
  $('#rgo2').onclick=()=>{rngRead();ui.rng.on=!ui.rng.on;rLeft=0;save();const b=$('#rgo2');b.textContent=ui.rng.on?rdT('rangeOff'):rdT('rangeOn');b.classList.toggle('pri',!ui.rng.on);mark();if(ui.rng.on){panel(false);playAt(ui.rng.a-1)}};
- $('#fs').oninput=e=>{ui.fs=+e.target.value;ays.style.setProperty('--qfs',ui.fs+'px')};$('#fs').onchange=()=>save();
+ $('#fs').oninput=e=>{ui.fs=+e.target.value;rqw.style.setProperty('--qfs',ui.fs+'px')};$('#fs').onchange=()=>save();
  const slTxt=()=>{const s=$('#rsls');if(s)s.textContent=RD_SLEEP?' '+rdT('sleepAt')+' '+new Date(RD_SLEEP).toTimeString().slice(0,5):''};
  $('#rsl').onchange=e=>{const m=+e.target.value;RD_SLEEP=m?Date.now()+m*60000:0;slTxt()};slTxt();
  $$('[data-go]',app).forEach(b=>b.onclick=()=>{halt();go('reader',{n:+b.dataset.go,i:0},false)});
@@ -268,12 +280,12 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  $('#dld').onclick=async()=>{if(!data||!('caches'in window))return;try{const c=await caches.open('llc-quran-audio');for(let i=0;i<data[0].ayahs.length;i++)await c.delete(url(i))}catch(e){}rdOffSet(ui.rec+':'+n,false);$('#dld').hidden=true;$('#dls').textContent='';toast(rdT('dlGone'))};
  const obs=setInterval(()=>{if(!ays.isConnected){clearInterval(obs);clearTimeout(gapT);if(RD_CTL===ctl){RD_CTL=null;gen++;try{au.pause()}catch(e){}}}},500);
  repUI();setPP();navUI();if($('#pos'))$('#pos').textContent=L4(QB.of(cur+1,S0.ay));
- async function load(){ays.innerHTML=`<p class="muted">${rdT('loading')}</p>`;navUI();try{data=await qFetch(n,rdTr(ui))}catch(e){data=null;ays.innerHTML=`<div class="empty">${rdT('loadErr')}<br><button class="btn pri" id="rtry" style="margin-top:12px">${rdT('retry')}</button></div>`;$('#rtry').onclick=load;return}
+ async function load(){rqw.classList.add('rq-wait');ays.innerHTML=`<p class="muted">${rdT('loading')}</p>`;navUI();try{data=await qFetch(n,rdTr(ui))}catch(e){data=null;ays.innerHTML=`<div class="empty">${rdT('loadErr')}<br><button class="btn pri" id="rtry" style="margin-top:12px">${rdT('retry')}</button></div>`;$('#rtry').onclick=load;return}
   if(!ays.isConnected)return;const ar=data[0].ayahs,tr=data[1]?data[1].ayahs:null;if(cur>=ar.length)cur=0;
-  ays.innerHTML=ar.map((a,i)=>{let t=String(a.text).replace(/^﻿/,''),bs='';if(i===0&&hasBas){const w=t.split(' ');if(w[0].startsWith('بِسْمِ')&&w.length>4){bs=w.slice(0,4).join(' ');t=w.slice(4).join(' ')}}
+  ays.innerHTML=ar.map((a,i)=>{const[bs,t]=splitBas(i,a.text);
    return `${bs?`<p class="rd-ar rd-bs" lang="ar" dir="rtl">${esc(bs)}</p>`:''}<div class="rd-ay" data-i="${i}" tabindex="0" role="button" aria-label="${esc(rdT('ayah')+' '+a.numberInSurah)}"><p class="rd-ar rd-main ${ui.mem?'hide':''}" lang="ar" dir="rtl">${esc(t)}<span class="rd-num">${a.numberInSurah}</span></p>${tr?`<p class="rd-tr">${esc(tr[i].text)}</p>`:''}</div>`}).join('');
   $$('.rd-ay',ays).forEach(e=>{const h=()=>{const m=$('.rd-main',e);if(m&&m.classList.contains('hide')){m.classList.remove('hide');return}playAt(+e.dataset.i)};e.onclick=h;e.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();h()}}});
-  mark();if(cur>0&&ui.md==='read'){const el=$$('.rd-ay',ays)[cur];if(el)el.scrollIntoView({block:'center'})}
+  rqw.classList.remove('rq-wait');mark();if(cur>0&&ui.vw==='list'){const el=$$('.rd-ay',ays)[cur];if(el)el.scrollIntoView({block:'center'})}
   if(prm.play)playAt(cur)}
  load();
 };
@@ -283,6 +295,7 @@ VIEWS.qset=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const ui
  const row=(ic,lab,ctl,f)=>`<label class="lrow" for="${f}"><span class="li">${ic}</span><span class="lt"><b>${esc(lab)}</b></span>${ctl}</label>`;
  app.innerHTML=`<div class="qsp" id="qsp"><h1 class="ttl">${esc(L4(QB.qs))}</h1><div class="lrows">
  ${row(AIC.mic,rdT('reciter'),sel('qsRec',Object.entries(RECITERS),ui.rec),'qsRec')}
+ ${row(QIC.list,L4(QB.vw),sel('qsVw',[['list',L4(QB.vwL)],['one',L4(QB.vwO)]],ui.vw),'qsVw')}
  ${row(QIC.pm,L4(QB.pm),sel('qsPm',[['ayah',L4(QB.pmA)],['surah',L4(QB.pmS)]],ui.pm),'qsPm')}
  ${row(QIC.lang,L4(QB.trl),sel('qsTrl',Object.keys(TRNAME).map(k=>[k,TRLANG[k]]),ui.trl),'qsTrl')}
  ${row(AIC.book,L4(QB.trOn),`<input type="checkbox" id="qsTr" ${ui.trOn?'checked':''}>`,'qsTr')}
@@ -290,6 +303,6 @@ VIEWS.qset=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const ui
  <p class="small muted" style="margin:14px 2px 0">${esc(rdT('credit'))}</p></div>`;
  $('#nav').hidden=true;
  const ch=(id,f)=>$(id).onchange=e=>{f(e.target);ui.tr=rdTr(ui);save()};
- ch('#qsRec',t=>{if(RECITERS[t.value])ui.rec=t.value});ch('#qsPm',t=>ui.pm=t.value==='surah'?'surah':'ayah');
+ ch('#qsRec',t=>{if(RECITERS[t.value])ui.rec=t.value});ch('#qsVw',t=>ui.vw=t.value==='one'?'one':'list');ch('#qsPm',t=>ui.pm=t.value==='surah'?'surah':'ayah');
  ch('#qsTrl',t=>{if(TRNAME[t.value])ui.trl=t.value});ch('#qsTr',t=>ui.trOn=t.checked);ch('#qsRep',t=>ui.rx=Math.max(0,Math.min(5,+t.value|0)));
 };

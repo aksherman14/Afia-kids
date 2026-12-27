@@ -141,7 +141,7 @@ def main():
         head = pg.inner_text('.rq-head')
         check('Reader shows surah name + "Surah 1 · 7 verses"', 'Al-Fatihah' in head and 'Surah 1 · 7 verses' in head, head)
         check('Reader shows Read/Listen, reciter, Arabic text, Ayah X of Y', pg.is_visible('#rmd') and pg.is_visible('#rr2') and pg.inner_text('.rd-ay .rd-main').strip() != '' and pos() == 'Ayah 1 of 7', pos())
-        check('Read: no big ayah card, the ayah list is shown', not pg.is_visible('#rqc') and pg.is_visible('#ays .rd-ay'))
+        check('Opens as a list: every ayah shown, no big ayah card', not pg.is_visible('#rqc') and pg.locator('#ays .rd-ay:visible').count() == 7 and pg.get_attribute('[data-vw=list]', 'aria-pressed') == 'true')
         check('Previous disabled on first ayah', pg.is_disabled('#qpv'))
 
         # ---- 2. repeat badge cycle
@@ -211,7 +211,7 @@ def main():
         pg.click('#qset'); W(400)
         check('Gear opens full-page Quran Settings (no main nav)', pg.is_visible('#qsp') and 'Quran Settings' in pg.inner_text('h1') and not pg.is_visible('#nav') and not pg.is_visible('#qbar'))
         rows = pg.eval_on_selector_all('#qsp .lrow b', 'e=>e.map(x=>x.textContent)')
-        check('Settings rows', rows == ['Reciter', 'Playback mode', 'Translation language', 'Show translation', 'Repeat ayah'], rows)
+        check('Settings rows', rows == ['Reciter', 'Show ayahs', 'Playback mode', 'Translation language', 'Show translation', 'Repeat ayah'], rows)
         recs = pg.eval_on_selector_all('#qsRec option', 'e=>e.map(x=>x.value)')
         check('Reciters are recorded audio editions only', recs and all(r in ('ar.alafasy', 'ar.husary', 'ar.mahermuaiqly') for r in recs), recs)
         check('Repeat ayah setting = badge value (0)', pg.input_value('#qsRep') == '0')
@@ -253,6 +253,55 @@ def main():
         pg.click('#backBtn'); W(600)
         check('…and the selected ayah is kept', pos() == 'Ayah 2 of 7')
 
+        # ---- 8b. List / One by one
+        in_view = lambda sel: pg.evaluate("s=>{const e=document.querySelector(s);if(!e)return false;const r=e.getBoundingClientRect(),b=document.getElementById('qbar').getBoundingClientRect();return r.height>0&&r.top>=60&&r.bottom<=b.top}", sel)
+        one = lambda: pg.is_visible('#rqc') and not pg.is_visible('#ays') and pg.locator('.rd-ay:visible').count() == 0
+        lst = lambda: not pg.is_visible('#rqc') and pg.is_visible('.rd-ay')
+        pg.click('[data-vw=one]'); W(150)
+        check('One by one: only the card, same ayah, no list', one() and pos() == 'Ayah 2 of 7' and pg.inner_text('#rqt').strip().endswith('Translation 2'), (pos(), pg.inner_text('#rqt')))
+        pg.click('#qnx'); W(80); a3 = pg.inner_text('#rqt').strip(); pg.click('#qpv'); W(80)
+        check('One by one: Next / Previous change the card', a3.endswith('Translation 3') and pg.inner_text('#rqt').strip().endswith('Translation 2'), a3)
+        set_rep(5); n0 = plays(); pg.click('#rqc'); W(300)
+        check('One by one: a tap on the card plays that ayah', plays() == n0 + 1 and pg.get_attribute('#pp', 'aria-label') == 'Stop', plays() - n0)
+        pg.click('[data-vw=list]'); W(700)
+        check('Switch to List while playing: audio carries on, the playing ayah is marked and on screen', pg.get_attribute('#pp', 'aria-label') == 'Stop' and pos() == 'Ayah 2 of 7' and lst() and pg.get_attribute('.rd-ay.cur', 'data-i') == '1' and in_view('.rd-ay.cur'))
+        pg.click('[data-vw=one]'); W(300)
+        check('Switch to One by one while playing: audio carries on', pg.get_attribute('#pp', 'aria-label') == 'Stop' and pos() == 'Ayah 2 of 7' and one())
+        pg.click('#pp'); W(100)
+        # the whole surah in each view: the ayah playing is always the one on screen
+        for v in ('one', 'list'):
+            q(f"P().rd.pm='surah';P().rd.rx=0;P().rd.vw='{v}';P().rd.pos={{n:1,i:0}};save();go('reader',{{n:1,i:0}},false,true)"); W(600)
+            pg.click('#pp'); ok = True; got = set()
+            for _ in range(60):
+                st = pg.evaluate("()=>({p:document.querySelector('#pos').textContent,t:document.querySelector('#rqt').textContent,c:(document.querySelector('.rd-ay.cur')||{dataset:{}}).dataset.i,s:document.querySelector('#pp').getAttribute('aria-label')})")
+                k = int(re.search(r'\d+', st['p']).group()); got.add(k)
+                ok = ok and st['t'].endswith(f'Translation {k}') and st['c'] == str(k - 1)
+                if st['s'] == 'Play': break
+                W(100)
+            W(700)
+            check(f'{v}: full surah moves ayah by ayah, ends on 7 and it is on screen', ok and got >= {1, 7} and in_view('#rqa' if v == 'one' else '.rd-ay.cur'), (ok, got))
+        # basmala apart from ayah 1; memorize mode covers the card until it is tapped
+        q("P().rd.vw='one';save();go('reader',{n:112,i:0},false,true)"); W(700)
+        check('One by one: the basmala stands apart from ayah 1', pg.is_visible('#rqb') and pg.inner_text('#rqb').startswith('بِسْمِ') and not pg.inner_text('#rqa').startswith('بِسْمِ'))
+        pg.click('#qnx'); W(80); check('One by one: no basmala on ayah 2', not pg.is_visible('#rqb'))
+        q("P().rd.mem=true;save();go('reader',{n:112,i:1},false,true)"); W(700); n0 = plays()
+        hid = pg.evaluate("document.querySelector('#rqa').classList.contains('hide')"); pg.click('#rqc'); W(100)
+        shown = not pg.evaluate("document.querySelector('#rqa').classList.contains('hide')")
+        pg.click('#qnx'); W(80)
+        check('Memorize mode: card covered, first tap uncovers without playing, next ayah covered again', hid and shown and plays() == n0 and pg.evaluate("document.querySelector('#rqa').classList.contains('hide')"), (hid, shown, plays() - n0))
+        q("P().rd.mem=false;save()")
+        # a surah that can't load shows its message and Retry in this view too
+        ctx.route('**/surah/36/**', lambda r: r.abort())
+        q("go('reader',{n:36,i:0},false,true)"); W(700)
+        check('One by one: load error and Retry are visible', pg.is_visible('#rtry') and not pg.is_visible('#rqc'))
+        # Quran Settings has the same choice
+        q("go('reader',{n:1,i:1},false,true)"); W(600); pg.click('#qset'); W(300)
+        v0 = pg.input_value('#qsVw'); pg.select_option('#qsVw', 'list'); pg.click('#backBtn'); W(600)
+        check('Quran Settings: Show ayahs sets the view', v0 == 'one' and lst())
+        pg.click('[data-vw=one]'); W(100)
+        q("P().rd.pm='ayah';P().rd.rx=2;P().rd.pos={n:1,i:1};save();go('hub',{},false,true)"); W(300)
+        pg.click('#nav [data-tab=reader]'); W(700)
+
         # ---- 9. back to Parent Hub restores the nav
         pg.click('#backBtn'); W(400)
         check('Back from reader → Parent Hub with its normal nav', q("CUR.v") == 'hub' and pg.is_visible('#nav') and pg.is_visible('#navP') and not pg.query_selector('#qbar'))
@@ -263,6 +312,7 @@ def main():
         pg.click('#nav [data-tab=reader]'); W(700)
         check('Reopen: resumes same surah + ayah', pos() == 'Ayah 2 of 7' and 'Al-Fatihah' in pg.inner_text('.rq-head'), pos())
         check('Reopen: reciter / repeat / translation persist', pg.input_value('#rr2') == 'ar.husary' and pg.inner_text('#qrb').strip() == '2' and '[ru.kuliev]' in pg.inner_text('#rqt'))
+        check('Reopen: One by one is remembered', one() and pg.get_attribute('[data-vw=one]', 'aria-pressed') == 'true')
         kid = q("S.profiles.find(p=>p.role==='child').id")
         q(f"lockParent();SES.pid='{kid}';SES.parent=false;P().rd={{}};save();go('reader',{{n:1}},false,true)"); W(700)
         kid_rec, kid_rep = pg.input_value('#rr2'), pg.inner_text('#qrb').strip()
@@ -270,6 +320,17 @@ def main():
         pg.select_option('#rr2', 'ar.mahermuaiqly'); pg.click('#qrep'); goto_ayah(3)
         par = q("JSON.stringify(S.profiles.find(p=>p.role==='parent').rd)")
         check("Changing one profile doesn't touch another", '"rec":"ar.husary"' in par and '"rx":2' in par and '"i":1' in par, par)
+        check('Each profile has its own view: the child still sees the list', lst())
+        pg.click('[data-vw=one]'); W(100)
+        ks = q("S.profiles.filter(p=>p.role==='child').map(p=>(p.rd||{}).vw||'list')")
+        check('A child can switch, for that child only', one() and ks[0] == 'one' and 'one' not in ks[1:], ks)
+        q("unlockParent('hub')"); W(200); q(f"SES.ui.pk='{kid}';go('p-profiles',{{}},false,true)"); W(400)
+        if not pg.query_selector('#rvwk'):
+            pg.click('[data-tb=ap]'); W(300)
+        pv = pg.input_value('#rvwk'); pg.select_option('#rvwk', 'list'); W(200)
+        check("Parents can set a child's view", pv == 'one' and q(f"S.profiles.find(p=>p.id==='{kid}').rd.vw") == 'list', pv)
+        q(f"lockParent();SES.pid='{kid}';SES.parent=false;go('reader',{{n:1,i:2}},false,true)"); W(700)
+        check("The parent's choice is what the child opens", lst())
         check('Kid bar replaces the kids nav too', not pg.is_visible('#nav') and pg.is_visible('#qbar'))
 
         # ---- 11. kid Quran features + approvals still work
@@ -293,14 +354,18 @@ def main():
             okb = all(x['w'] >= 48 and x['h'] >= 48 and x['ok'] and x['in'] for x in m['bs']) and [x for x in m['bs'] if x['id'] == 'pp'][0]['cw'] >= 64
             check(f'{w}×{h}: five buttons ≥48px, centre ≥64px, all tappable', okb, m['bs'])
             check(f'{w}×{h}: bar clears the bottom edge / home indicator', m['gap'] >= 10, m['gap'])
+            for v in ('one', 'list'):
+                pg.click(f'[data-vw={v}]'); W(150)
+                bx = pg.eval_on_selector_all('#rvw button', 'e=>e.map(x=>{const r=x.getBoundingClientRect();return [Math.round(r.height),r.left>=0&&r.right<=innerWidth]})')
+                check(f'{w}×{h} {v}: view buttons ≥44px and on screen, no sideways scroll', all(a >= 44 and c for a, c in bx) and pg.evaluate('document.documentElement.scrollWidth-innerWidth') <= 1, bx)
+            pg.click('[data-vw=one]'); W(100)
             pg.click('[data-md=listen]'); W(200); pg.click('#pp'); W(100)
-            check(f'{w}×{h}: Listen shows the ayah card', pg.is_visible('#rqc') and pg.inner_text('#rqa').strip() != '')
             pg.evaluate('scrollTo(0,document.body.scrollHeight)'); W(250)
             pr = pg.evaluate("(()=>{const r=document.querySelector('.rq-at').getBoundingClientRect(),b=document.getElementById('qbar').getBoundingClientRect();return {pb:Math.round(r.bottom),bt:Math.round(b.top)}})()")
             check(f'{w}×{h}: Ayah X of Y + progress stay visible above the bar', pr['pb'] <= pr['bt'], pr)
             pg.evaluate('scrollTo(0,0)'); W(150)
             pg.screenshot(path=str(SHOTS / f'quran-reader-{w}x{h}.png'))
-            pg.click('[data-md=read]'); W(150)
+            pg.click('[data-md=read]'); pg.click('[data-vw=list]'); W(150)
             pg.evaluate('scrollTo(0,document.body.scrollHeight)'); W(250)
             pr = pg.evaluate("(()=>{const r=document.getElementById('rend').getBoundingClientRect(),b=document.getElementById('qbar').getBoundingClientRect();return {eb:Math.round(r.bottom),bt:Math.round(b.top)}})()")
             check(f'{w}×{h}: last line of the reader clears the bar', pr['eb'] <= pr['bt'], pr)
