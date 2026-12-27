@@ -86,7 +86,7 @@ VIEWS.hub=app=>{if(!guard(app))return;pvMigrate();const ks=kids(),k=pickKid();
  :`<div class="card"><h2>Add your first child</h2><button class="btn pri" id="add1">+ Add a child</button></div>`}
  ${ks.length?`<button class="btn offb ${pauseOn()?'on':''}" id="offall" style="margin-top:12px"><span class="bi">${AIC.lock}</span>${pauseOn()?'Turn kids’ screens back on':'Turn off all kids’ screens'}</button>`:''}
  ${(()=>{const np=S.demo?[]:ks.filter(x=>!x.kpin&&!x.kpinNone);return np.length?`<div class="pinwarn"><b>Set a PIN so children can’t open each other’s profiles</b>${np.map(x=>`<button class="btn sm" data-go="pman" data-prm='${JSON.stringify({pid:x.id,pin:1})}'>Set PIN for ${esc(shortName(x))}</button>`).join('')}</div>`:''})()}
- <section class="hero"><h2>Quran</h2><p>Continue ${esc(sur.name)}</p><div class="row"><button class="btn pri" id="hrd"><span class="bi">${AIC.book}</span>Read</button><button class="btn" id="hls"><span class="bi">${AIC.headph}</span>Listen</button></div><img src="art/stk-quran.webp" alt=""></section>
+ <section class="hero"><h2>Quran</h2><p>Continue ${esc(sur.name)}</p><div class="row"><button class="btn pri" id="hrd"><span class="bi">${AIC.book}</span>Open Quran</button></div><img src="art/stk-quran.webp" alt=""></section>
  <h2 class="sub2">Family Learning</h2>
  <div class="tiles"><button class="tile" data-go="play">${AIC.puzzle}Activities</button><button class="tile" data-go="cat" data-prm='{"s":"Reading"}'>${AIC.book}Reading</button><button class="tile" data-go="stories">${AIC.star}Stories</button></div>
  ${sts.length?`<h2 class="sub2">Popular Stories</h2><div class="car">${sts.map(s=>`<button class="scard" data-st="${s.id}">${covImg(s,'')}<span class="st"><b>${saw(esc(s.name.replace(/\s*\(may Allah[^)]*\)/,'')))}</b>${liked.includes(s.id)?`<span class="heart" aria-label="${esc(shortName(k))} liked this">${AIC.heart.replace('fill="none"','fill="currentColor"')}</span>`:''}</span></button>`).join('')}</div>`:''}`;
@@ -96,7 +96,6 @@ VIEWS.hub=app=>{if(!guard(app))return;pvMigrate();const ks=kids(),k=pickKid();
  if($('#kmode'))$('#kmode').onclick=()=>{const c=pickKid();if(!c)return;SES.parent=false;SES.prevPid=null;SES.pid=c.id;toast('Kids Mode: '+shortName(c));go('play',{},false,true)};
  if($('#offall'))$('#offall').onclick=()=>{const on=!pauseOn();S.pauseAll={on,at:Date.now(),day:on?todayKey():null};save();toast(on?'All kids’ screens are off until you turn them back on (or tomorrow)':'Kids’ screens are back on');VIEWS.hub(app)};
  $('#hrd').onclick=()=>go('reader',{n:sur.n,i:pos.n===sur.n?pos.i||0:0});
- $('#hls').onclick=()=>go('reader',{n:sur.n,i:pos.n===sur.n?pos.i||0:0,md:'listen'});
 };
 
 // ---------- Learn ----------

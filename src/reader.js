@@ -77,7 +77,7 @@ async function qFetch(n,tr){const eds=['quran-uthmani'];if(tr&&tr!=='none')eds.p
  try{const r=await fetch(`${QAPI}/surah/${n}/editions/${eds.join(',')}`);if(!r.ok)throw 0;const j=await r.json();try{localStorage.setItem(key,JSON.stringify(j.data))}catch(e){}return j.data}
  catch(e){try{const c=localStorage.getItem(key);if(c)return JSON.parse(c)}catch(_){}throw e}}
 // per-profile reader settings + resume position
-function rdState(p){p.rd=p.rd||{};const d=p.rd;if(!TRNAME[d.trl])d.trl=TRNAME[d.tr]?d.tr:TRNAME[p.lang]?p.lang:'en';if(typeof d.trOn!=='boolean')d.trOn=d.tr?d.tr!=='none':p.lang!=='ar';d.tr=rdTr(d);if(!RECITERS[d.rec])d.rec='ar.alafasy';d.fs=d.fs||30;d.rep=d.rep||1;if(!(d.rx>=0&&d.rx<=5))d.rx=Math.max(0,Math.min(5,d.rep-1));d.rx=d.rx|0;d.pm=d.pm==='surah'?'surah':'ayah';d.vw=d.vw==='one'?'one':'list';d.mem=!!d.mem;d.rng=d.rng||{a:1,b:3,t:3,gap:0,on:false};return d}
+function rdState(p){p.rd=p.rd||{};const d=p.rd;if(!TRNAME[d.trl])d.trl=TRNAME[d.tr]?d.tr:TRNAME[p.lang]?p.lang:'en';if(typeof d.trOn!=='boolean')d.trOn=d.tr?d.tr!=='none':p.lang!=='ar';d.tr=rdTr(d);if(!RECITERS[d.rec])d.rec='ar.alafasy';d.fs=d.fs||30;d.rep=d.rep||1;if(!(d.rx>=0&&d.rx<=5))d.rx=Math.max(0,Math.min(5,d.rep-1));d.rx=d.rx|0;if(!d.v2){d.v2=1;d.pm='ayah';delete d.md}d.pm=d.pm==='surah'?'surah':'ayah';d.vw=d.vw==='one'?'one':'list';d.mem=!!d.mem;d.rng=d.rng||{a:1,b:3,t:3,gap:0,on:false};return d}
 const rdOff=()=>{try{return JSON.parse(localStorage.getItem('llc-qoff')||'[]')}catch(e){return[]}};
 const rdOffSet=(k,on)=>{let a=rdOff().filter(x=>x!==k);if(on)a.push(k);try{localStorage.setItem('llc-qoff',JSON.stringify(a))}catch(e){}};
 // approved surahs = the child's Quran list (p.quran). Until a parent chooses, a child with an empty list gets Al-Fatihah + the last 10 surahs.
@@ -112,10 +112,10 @@ css('rdcss',`.rd-ay{padding:14px 4px;border-bottom:1px solid var(--line);scroll-
 .rq:not(.rq-one) .rq-card,.rq-wait .rq-card{display:none}.rq-one:not(.rq-wait) #ays,.rq-one #rend{display:none}
 .rq-card{scroll-margin-top:100px;cursor:pointer}.rq-card:focus-visible{outline:3px solid var(--brass);outline-offset:3px}.rq-ar.hide{filter:blur(9px)}
 .rq-bs{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;line-height:1.8;margin:0 0 6px;color:var(--ink)}.rq-bs.cur{color:var(--brass)}
-.rq-ar1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:10px}
+.rq .rq-head{margin-bottom:10px}.rq-ar1{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:10px}
 .rq-vw{display:inline-flex;flex:none;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}.rq-vw button{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 12px;border:0;background:transparent;color:var(--ink);font:700 14px/1.1 var(--afia-sans);white-space:nowrap;cursor:pointer}.rq-vw button svg{width:18px;height:18px;flex:none}.rq-vw button.on{background:var(--pri);color:var(--onpri);border-radius:13px}.rq-vw button:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
 .rd-list .qrow{width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:56px}.rd-list .ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;color:var(--brass);margin-inline-start:auto;padding:0 8px}`);
-const RL={read:{en:'Read',uz:'Oʻqish',ru:'Читать',ar:'اقرأ'},listen:{en:'Listen',uz:'Tinglash',ru:'Слушать',ar:'استمع'},surah:{en:'Surah',uz:'Sura',ru:'Сура',ar:'سورة'},stop:{en:'Stop',uz:'Toʻxtatish',ru:'Стоп',ar:'إيقاف'}};
+const RL={surah:{en:'Surah',uz:'Sura',ru:'Сура',ar:'سورة'},stop:{en:'Stop',uz:'Toʻxtatish',ru:'Стоп',ar:'إيقاف'}};
 // Quran control bar + Quran Settings (labels in the 4 app languages)
 const QB={bar:{en:'Quran controls',uz:'Qurʼon boshqaruvi',ru:'Управление Кораном',ar:'أزرار القرآن'},
  rep:{en:'Repeat',uz:'Takror',ru:'Повтор',ar:'تكرار'},prev:{en:'Previous',uz:'Oldingi',ru:'Назад',ar:'السابق'},next:{en:'Next',uz:'Keyingi',ru:'Далее',ar:'التالي'},
@@ -133,7 +133,6 @@ const QIC={rep:QI('<path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h16M7 22l-3-3 3-3M
  play:QI('<path d="M8.5 5.5v13l10-6.5z"/>',1),stop:QI('<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>',1),pm:QI('<path d="M7 4.5v15l12-7.5z"/>'),list:QI('<path d="M4 6h16M4 12h16M4 18h16"/>'),one:QI('<rect x="4" y="5" width="16" height="14" rx="4"/><path d="M8 12h8"/>'),
  lang:QI('<path d="M3 5h9M7.5 3v2M5 5c.5 3.5 3 6.5 6.5 8M10 5c-.8 3.8-3 6.5-6.5 8.5M13 21l4-9 4 9M14.4 18h5.2"/>')};
 const rdTr=d=>d.trOn&&TRNAME[d.trl]?d.trl:'none';
-const rdRecOpts=v=>Object.entries(RECITERS).map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l}</option>`).join('');
 let RD_SLEEP=0;// bedtime timer (ms timestamp), survives a trip to Quran Settings
 css('qbcss',`.qbar{position:fixed;z-index:30;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);transform:translateX(-50%);direction:ltr;display:flex;align-items:flex-end;gap:2px;padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 28px rgb(46 59 42/.16);width:min(520px,calc(100vw - 20px))}
 .qbar button{flex:1;min-width:48px;min-height:58px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:22px;background:transparent;color:var(--ink);font:600 12px/1.1 var(--afia-sans);padding:4px 2px;cursor:pointer}
@@ -172,11 +171,8 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  let data=null,cur=(prm.i!=null?+prm.i:(ui.pos&&ui.pos.n===n?ui.pos.i:0))||0,repLeft=ui.rx,playing=false,bas=false,lo=false,stopAfter=false,rLeft=0,gapT=null,dlBusy=false,gen=0;
  if(cur<0||cur>=S0.ay)cur=0;
  const au=RD_AU||(RD_AU=new Audio());au.preload='auto';try{au.pause()}catch(e){}
- if(prm.md)ui.md=prm.md;ui.md=ui.md==='listen'?'listen':'read';
  const ORN='<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20 4l4.6 11.4L36 20l-11.4 4.6L20 36l-4.6-11.4L4 20l11.4-4.6z"/><path d="M20 9l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><circle cx="20" cy="20" r="3"/></g></svg>';
- app.innerHTML=`<div class="rq rq-wait ${ui.md==='listen'?'rq-listen':''} ${ui.vw==='one'?'rq-one':''}" id="rqw"><div class="rq-head"><h1>${S0.name}</h1><p class="rq-sub"><span>${L4(RL.surah)} ${n} · ${S0.ay} ${rdT('verses')}</span></p></div>
- <div class="seg2" id="rmd" role="tablist"><button data-md="read" role="tab" class="${ui.md==='read'?'on':''}">${AIC.book}${L4(RL.read)}</button><button data-md="listen" role="tab" class="${ui.md==='listen'?'on':''}">${AIC.headph}${L4(RL.listen)}</button></div>
- <label class="dd" style="margin:12px 0 16px"><span class="di">${AIC.mic}</span><select id="rr2" aria-label="${esc(rdT('reciter'))}">${rdRecOpts(ui.rec)}</select></label>
+ app.innerHTML=`<div class="rq rq-wait ${ui.vw==='one'?'rq-one':''}" id="rqw"><div class="rq-head"><h1>${S0.name}</h1><p class="rq-sub"><span>${L4(RL.surah)} ${n} · ${S0.ay} ${rdT('verses')}</span></p></div>
  <div class="rq-at"><div class="rq-ar1"><span id="pos" aria-live="polite"></span><div class="rq-vw" id="rvw" role="group" aria-label="${esc(L4(QB.vw))}">${[['list',QB.vwL],['one',QB.vwO]].map(([k,l])=>`<button data-vw="${k}" class="${ui.vw===k?'on':''}" aria-pressed="${ui.vw===k}">${QIC[k]}${esc(L4(l))}</button>`).join('')}</div></div><div class="rq-prog"><i id="rqp"></i></div></div>
  <div class="rq-card" id="rqc" tabindex="0" role="button"><span class="orn ot">${ORN}</span><p class="rq-bs" id="rqb" lang="ar" dir="rtl" hidden></p><p class="rq-ar" id="rqa" lang="ar" dir="rtl"></p><p class="rq-tr" id="rqt" hidden></p><span class="orn ob">${ORN}</span></div>
  <div class="row rq-nav">${prevN?`<button class="btn sm" data-go="${prevN}" aria-label="${esc(rdT('prev'))}">‹ ${SURAHS[prevN-1].name}</button>`:''}<button class="btn sm" id="rlist2">${rdT('list')}</button>${nextN?`<button class="btn sm" data-go="${nextN}" aria-label="${esc(rdT('next'))}">${SURAHS[nextN-1].name} ›</button>`:''}<button class="btn sm" id="st" aria-expanded="false">${rdT('more')}</button></div>
@@ -251,11 +247,9 @@ VIEWS.reader=(app,prm)=>{const p=P();if(!p)return go('who',{},false,true);const 
  $('#pp').onclick=toggle;$('#qpv').onclick=()=>step(-1);$('#qnx').onclick=()=>step(1);
  $('#qrep').onclick=()=>{ui.rx=(ui.rx+1)%6;save();repUI()};
  $('#qset').onclick=()=>{halt();if(CUR&&CUR.v==='reader')CUR.params={...CUR.params,n,i:cur,play:0};go('qset',{n})};
- $$('[data-md]',app).forEach(b=>b.onclick=()=>{ui.md=b.dataset.md;save();$$('[data-md]',app).forEach(x=>x.classList.toggle('on',x===b));$('#rqw').classList.toggle('rq-listen',ui.md==='listen');if(ui.md==='listen'&&!playing)toggle()});
  // List / One by one: only the view changes; the ayah, and the recitation if it is playing, carry on
  $$('[data-vw]',app).forEach(b=>b.onclick=()=>{if(ui.vw===b.dataset.vw)return;ui.vw=b.dataset.vw;save();$$('[data-vw]',app).forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});rqw.classList.toggle('rq-one',ui.vw==='one');mark();if(cur>0||playing)see()});
  {const h=()=>{if(!data)return;if(ui.mem&&seen!==cur){seen=cur;mark();return}playAt(cur)},c=$('#rqc');c.onclick=h;c.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();h()}}}
- $('#rr2').onchange=e=>{if(!RECITERS[e.target.value])return;ui.rec=e.target.value;save();if(playing)halt();$('#dld').hidden=!rdOff().includes(ui.rec+':'+n)};
  $('#rlist2').onclick=()=>{halt();go('reader',{},false)};
  const panel=show=>{const s=$('#rset');const on=show!=null?show:s.style.display==='none';s.style.display=on?'':'none';$('#st').setAttribute('aria-expanded',on)};
  $('#st').onclick=()=>panel();$('#pos').onclick=()=>{panel(true);setTimeout(()=>{const g=$('#rgo');if(g)g.focus()},50)};
