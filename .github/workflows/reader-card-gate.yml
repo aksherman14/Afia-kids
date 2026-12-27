@@ -48,6 +48,13 @@ jobs:
               if [ "$t" = qa/test_quran_reader.py ]; then run test_quran_reader python "$t" index.html; else run "$(basename "$t" .py)" python "$t"; fi; done ;;
           esac
           cat "$S"
+      - name: Save this part's pictures and logs early
+        if: matrix.part == 'a' || matrix.part == 'b'
+        run: |
+          cp -r /tmp/out /tmp/early && cd /tmp/early && cp $GITHUB_WORKSPACE/qa/shots/quran-*.png . 2>/dev/null || true
+          cd /tmp/early && echo "commit ${GITHUB_SHA}" > COMMIT.txt && git init -q && git checkout -q -b x && git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Part ${{ matrix.part }} for ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" x:qa-results-reader-card-${{ matrix.part }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "out-${{ matrix.part }}", path: /tmp/out }
