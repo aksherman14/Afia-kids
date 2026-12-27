@@ -597,7 +597,7 @@ def t_parent(browser, base, family):
     tabs = pg.eval_on_selector_all('#navP button', 'e=>e.map(b=>b.dataset.tab)')
     check('Parent', 'Parent tab bar: Shop / Learn / Quran / Reports / Settings', tabs == ['shop', 'learn', 'reader', 'reports', 'settings'], tabs)
     # Hub widgets
-    check('Parent', 'Hub: child picker, Kids Mode, turn off all, Quran Read/Listen', pg.evaluate("['#hk','#kmode','#offall','#hrd','#hls'].every(s=>document.querySelector(s))"))
+    check('Parent', 'Hub: child picker, Kids Mode, turn off all, one Open Quran button', pg.evaluate("['#hk','#kmode','#offall','#hrd'].every(s=>document.querySelector(s))"))
     hub_imgs = pg.evaluate("[...document.images].filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src'))")
     check('Parent', 'Hub: story covers / art load', not hub_imgs, hub_imgs[:5])
     # Learn rows
@@ -1162,15 +1162,13 @@ def t_quran(browser, base, family):
     ok = res[1]['bs'] == 0 and res[9]['bs'] == 0 and res[112]['bs'] == 1 and not res[112]['first'].startswith('بِسْمِ')
     check('Quran', 'Basmala: separate line for 112, none for 1 (ayah 1) and 9', ok, res)
     shot(pg, 'quran-112-read')
-    # Read / Listen UI
-    pg.click('[data-md=listen]')
-    pg.wait_for_timeout(300)
-    lis = pg.evaluate("!!document.querySelector('.rq-listen')")
-    pg.click('[data-md=read]')
-    pg.wait_for_timeout(300)
-    check('Quran', 'Read / Listen toggle switches the view', lis and not pg.evaluate("!!document.querySelector('.rq-listen')"))
-    # play + time-up stops after current ayah
-    NOTES.append('Quran reader: tapping the Listen tab starts recitation immediately; switching back to Read keeps it playing (by design?)' if a.q("[...MEDIA].some(m=>!m.paused)") else 'Quran reader: Listen tab does not auto-play')
+    # one screen: the ayah always shows, as a list or one by one; nothing plays until Play is tapped
+    seen = {}
+    for v in ('one', 'list'):
+        pg.click(f'[data-vw={v}]')
+        pg.wait_for_timeout(300)
+        seen[v] = (pg.is_visible('#rqc'), pg.is_visible('#ays .rd-ay'), a.q("[...MEDIA].some(m=>!m.paused)"))
+    check('Quran', 'List / One by one switch the view, the ayah always shows, no audio starts', seen == {'one': (True, False, False), 'list': (False, True, False)}, seen)
     if not a.q("[...MEDIA].some(m=>!m.paused)"):
         pg.click('#pp')
     playing = False
