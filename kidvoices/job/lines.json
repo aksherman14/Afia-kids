@@ -1,0 +1,57 @@
+{
+ "voices": {
+  "ibrahim": "goldenspark",
+  "madina": "madina"
+ },
+ "takes": 2,
+ "lines": [
+  {
+   "n": 1,
+   "who": "madina",
+   "text": "Ibrahim! Look, a boat!",
+   "feel": "excited"
+  },
+  {
+   "n": 2,
+   "who": "ibrahim",
+   "text": "Whoa! On a hill?",
+   "feel": "surprised"
+  },
+  {
+   "n": 3,
+   "who": "madina",
+   "text": "Ibrahim... who said that?",
+   "feel": "fearful"
+  },
+  {
+   "n": 4,
+   "who": "ibrahim",
+   "text": "I think... the boat.",
+   "feel": "quiet"
+  },
+  {
+   "n": 5,
+   "who": "madina",
+   "text": "Aaaah!",
+   "feel": "terrified"
+  },
+  {
+   "n": 6,
+   "who": "ibrahim",
+   "text": "Aaaah!",
+   "feel": "terrified"
+  },
+  {
+   "n": 7,
+   "who": "ibrahim",
+   "text": "It's just wood!",
+   "feel": "laughing"
+  },
+  {
+   "n": 8,
+   "who": "madina",
+   "text": "Make it talk again!",
+   "feel": "laughing"
+  }
+ ]
+}

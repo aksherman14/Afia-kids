@@ -1,0 +1,10 @@
+{
+ "madina": {
+  "maker": "azure",
+  "voice_id": "en-us-jelly:DragonHDOmniLatestNeural"
+ },
+ "goldenspark": {
+  "maker": "azure",
+  "voice_id": "en-us-goldenspark:DragonHDOmniLatestNeural"
+ }
+}
