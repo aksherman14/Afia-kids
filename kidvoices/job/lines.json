@@ -6,52 +6,34 @@
  "takes": 2,
  "lines": [
   {
-   "n": 1,
+   "n": 21,
    "who": "madina",
-   "text": "Ibrahim! Look, a boat!",
+   "text": "Ibrahim, look! A boat!",
    "feel": "excited"
   },
   {
-   "n": 2,
-   "who": "ibrahim",
-   "text": "Whoa! On a hill?",
-   "feel": "surprised"
-  },
-  {
-   "n": 3,
+   "n": 25,
    "who": "madina",
-   "text": "Ibrahim... who said that?",
-   "feel": "fearful"
-  },
-  {
-   "n": 4,
-   "who": "ibrahim",
-   "text": "I think... the boat.",
-   "feel": "quiet"
-  },
-  {
-   "n": 5,
-   "who": "madina",
-   "text": "Aaaah!",
+   "text": "Aaaaaaaaah!",
    "feel": "terrified"
   },
   {
-   "n": 6,
+   "n": 26,
    "who": "ibrahim",
-   "text": "Aaaah!",
+   "text": "Aaaaaaaaah!",
    "feel": "terrified"
   },
   {
-   "n": 7,
-   "who": "ibrahim",
-   "text": "It's just wood!",
-   "feel": "laughing"
+   "n": 35,
+   "who": "madina",
+   "text": "Aaaaaaaaah!",
+   "feel": "shouting"
   },
   {
-   "n": 8,
-   "who": "madina",
-   "text": "Make it talk again!",
-   "feel": "laughing"
+   "n": 36,
+   "who": "ibrahim",
+   "text": "Aaaaaaaaah!",
+   "feel": "shouting"
   }
  ]
 }
