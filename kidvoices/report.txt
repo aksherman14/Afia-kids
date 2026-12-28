@@ -1,0 +1,11 @@
+made 21-madina-a.wav 278444
+made 21-madina-b.wav 336044
+made 25-madina-a.wav 174764
+made 25-madina-b.wav 174764
+made 26-ibrahim-a.wav 174764
+made 26-ibrahim-b.wav 174764
+made 35-madina-a.wav 174764
+made 35-madina-b.wav 174764
+made 36-ibrahim-a.wav 174764
+made 36-ibrahim-b.wav 220844
+characters: {'azure': 132, 'typecast': 0}
