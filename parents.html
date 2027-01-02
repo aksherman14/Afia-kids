@@ -25958,7 +25958,7 @@ const RAM_DEEDS={
  adhkar:{n:['I said my adhkar','I said my adhkar','I said my morning and evening adhkar'],from:8,go:['duas','Open duas and adhkar']},
  istighfar:{n:['I said Astaghfirullah','I said Astaghfirullah','I said Astaghfirullah'],from:8,h:'It means: I ask Allah to forgive me.'},
  taraweeh:{n:['I prayed Taraweeh','I prayed Taraweeh','I prayed Taraweeh'],from:6}};
-const RAM_FAST={off:['Not shown',''],part:['Part of the day','I fasted for part of the day'],full:['Full day','I fasted today']};
+const RAM_FAST={off:['Off',''],part:['Part day','I fasted for part of the day'],full:['Full day','I fasted today']};
 const RAM_MAX=7;
 const ramBand=p=>p.age<8?0:p.age<12?1:2;
 const ramDefault=p=>[['pray','dua','kind','share'],['pray','quran','dua','kind','share'],['pray','quran','adhkar','istighfar','share']][ramBand(p)];
@@ -26226,7 +26226,7 @@ function bandUrl(u){if(typeof u!=='string'||typeof BAND_ART==='undefined')return
 {const d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');if(d&&d.set)Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable,get(){return d.get.call(this)},set(v){d.set.call(this,bandUrl(v))}})}
 const fixBandImgs=root=>{if(!root||!root.querySelectorAll)return;(root.tagName==='IMG'?[root]:[...root.querySelectorAll('img[src^="art/"],img[src^="./art/"]')]).forEach(i=>{const s=i.getAttribute('src'),n=bandUrl(s);if(n!==s)i.setAttribute('src',n)})};
 try{new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fixBandImgs))).observe(document.body,{childList:true,subtree:true})}catch(e){}
-}</script><script>window.APPV="20270102-050345";
+}</script><script>window.APPV="20270102-050637";
 (function(){if(!('serviceWorker'in navigator))return;let reloading=false;
 navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
 function banner(w){if(document.querySelector('.upd'))return;const d=document.createElement('div');d.className='upd';d.innerHTML='New version ready <button>Update</button>';d.querySelector('button').onclick=()=>{w.postMessage('skip');d.remove()};document.body.appendChild(d)}

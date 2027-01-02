@@ -35,7 +35,7 @@ const RAM_DEEDS={
  adhkar:{n:['I said my adhkar','I said my adhkar','I said my morning and evening adhkar'],from:8,go:['duas','Open duas and adhkar']},
  istighfar:{n:['I said Astaghfirullah','I said Astaghfirullah','I said Astaghfirullah'],from:8,h:'It means: I ask Allah to forgive me.'},
  taraweeh:{n:['I prayed Taraweeh','I prayed Taraweeh','I prayed Taraweeh'],from:6}};
-const RAM_FAST={off:['Not shown',''],part:['Part of the day','I fasted for part of the day'],full:['Full day','I fasted today']};
+const RAM_FAST={off:['Off',''],part:['Part day','I fasted for part of the day'],full:['Full day','I fasted today']};
 const RAM_MAX=7;
 const ramBand=p=>p.age<8?0:p.age<12?1:2;
 const ramDefault=p=>[['pray','dua','kind','share'],['pray','quran','dua','kind','share'],['pray','quran','adhkar','istighfar','share']][ramBand(p)];
