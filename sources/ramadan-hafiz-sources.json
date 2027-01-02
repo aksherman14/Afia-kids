@@ -1,0 +1,83 @@
+{
+ "note": "What the religious lines on the Ramadan page (src/ramadan.js) and the hafiz path (src/hafiz.js) rest on. Read on January 1, 2027. scholar: pending = on the list for the scholar check, like every other Islamic item.",
+ "scholar": "pending",
+ "read_on": "2027-01-01",
+ "items": [
+  {
+   "id": "ramadan-start",
+   "where": "ramAuto: the calculated first day",
+   "says": "Ramadan 1448 is expected on February 8, 2027; the moon announcement decides, so a parent can change it",
+   "sources": [
+    "Umm al-Qura calendar in the browser (Intl islamic-umalqura)",
+    "https://www.khaleejtimes.com/uae/ramadan-eid-al-fitr-eid-al-adha-2027-likely-dates"
+   ]
+  },
+  {
+   "id": "iftar-dua",
+   "where": "RAM_DUAS[0]",
+   "says": "Dua when breaking the fast, Arabic as printed in the source",
+   "sources": [
+    "Abu Dawud 2357, hasan (al-Albani): https://sunnah.com/abudawud:2357"
+   ]
+  },
+  {
+   "id": "qadr-dua",
+   "where": "RAM_DUAS[1], shown from the evening before day 21",
+   "says": "Dua taught to Aishah for Laylat al-Qadr. Printed without the word Karim, as in Ibn Majah; some printed copies of Tirmidhi add it.",
+   "sources": [
+    "Ibn Majah 3850: https://en.tohed.com/hadith/ibn-majah/3850",
+    "Tirmidhi 3513 (hasan sahih): https://sunnah.com/tirmidhi:3513"
+   ],
+   "graders_differ": "al-Albani and Tirmidhi: authentic. Zubair Ali Zai: weak chain."
+  },
+  {
+   "id": "regular-deeds",
+   "where": "the line under the 30 moons",
+   "says": "The deeds Allah loves most are the regular ones, even if small (our wording)",
+   "sources": [
+    "Bukhari 6464: https://sunnah.com/bukhari:6464"
+   ]
+  },
+  {
+   "id": "smile",
+   "where": "RAM_DEEDS.share",
+   "says": "Smiling at your brother is charity (our wording)",
+   "sources": [
+    "Tirmidhi 1956: https://en.tohed.com/hadith/tirmidhi/1956"
+   ]
+  },
+  {
+   "id": "children-fasting",
+   "where": "parent page, Fasting",
+   "says": "The Companions let children practise fasting and gave them wool toys until iftar. The report is about Ashura.",
+   "sources": [
+    "Bukhari 1960: https://sunnah.com/bukhari:1960"
+   ]
+  },
+  {
+   "id": "best-among-you",
+   "where": "hafiz path, ages 8 and up",
+   "says": "The best among you are those who learn the Quran and teach it",
+   "sources": [
+    "Bukhari 5027, already used in src/content/jobsx.js"
+   ]
+  },
+  {
+   "id": "juz",
+   "where": "JUZ in src/hafiz.js",
+   "says": "Where each of the 30 juz starts (Madani division)",
+   "sources": [
+    "https://alquran.cloud/juzs",
+    "https://en.wikipedia.org/wiki/Juz%27 (agrees, except that it starts juz 14 at 15:2 instead of 15:1)"
+   ]
+  },
+  {
+   "id": "daily-ideas",
+   "where": "RAM_IDEAS",
+   "says": "60 everyday good-manners ideas in our own words. They claim no reward and quote nothing.",
+   "sources": [
+    "own wording"
+   ]
+  }
+ ]
+}

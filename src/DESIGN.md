@@ -56,3 +56,18 @@ Parent views call `guard()` (PIN). Screen locks: `rec(child).ended` (+`endAt/unl
 - Parent bottom bar carries `data-uzkeep` (English-only; keeps the 2027 Uzbek converter away).
 - Any field without a `<label>` gets an `aria-label` from its placeholder or row heading.
 - Audit: `python3 qa/design/audit.py --tag after` (add `--acts` for all activities, `--dark` for dark mode).
+
+## Ramadan page and hafiz path (January 2027)
+| Screen | View |
+|---|---|
+| Child: 30 moons, good deeds, duas | `ramadan` (card on `play`, only after a parent turns it on) |
+| Page to print, one sheet, Letter or A4 | `ramprint {pid}` |
+| Parent: on/off, first day, deeds, fasting, what was ticked | `p-ramadan` (rows on `hub`, `pman`, `parent`) |
+| Child: target, next surah, 30-book shelf | `hafiz` (card on `quran`) |
+| Parent: say yes or not yet, pace, finish month | card `#hzp` in `familyQuran` for a child |
+
+- `src/ramadan.js` and `src/hafiz.js` attach through `hWrap`, so no other source file holds their code. English only for now (`EN_ONLY` keeps the 2027 Uzbek converter away).
+- Crescents come from `moonPath(cx,cy,R)`: always lying on their back, horns up.
+- Data: `S.ram {start,len}`, `child.ram {on,deeds,fast,log:{date}}`, `child.hz {t,s,order,pace,opened,ask,no}`. Ticks are stored by date, so a changed first day keeps them right.
+- No app stars, streaks or rankings on either screen. The finish month is shown to parents only.
+- Checks: `python3 qa/test_ramadan_hafiz.py`. Sources: `sources/ramadan-hafiz-sources.json`.
